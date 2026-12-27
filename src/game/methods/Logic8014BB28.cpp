@@ -1,5 +1,7 @@
 #include "game/MapWorld.h"
 #ifdef AWL_HOST
+#include "game/PlayerActor.h"
+#include "game/SaveGame.h"
 #include "game/SoundPlayback.h"
 #else
 #include "game/Field.h"
@@ -22,6 +24,7 @@ struct EventTrack {
     EventFrame* frames;
 };
 
+#ifndef AWL_HOST
 struct AnimationPlayer {
     EventTrack* track;
     f32 current;
@@ -30,6 +33,7 @@ struct AnimationPlayer {
     Vec* direction;
     void* model;
 };
+#endif
 
 extern "C" {
 void DispatchAnimationFrameEvents(AnimationPlayer*, EventFrame*);
@@ -62,7 +66,9 @@ s32 FindAnimationEventFrame(AnimationPlayer* self, f32 time) {
 }
 }
 
+#ifndef AWL_HOST
 enum FrameActorId { LastActor = 64 };
+#endif
 
 enum AnimationEventKind { JointEffect = 2, PositionEffect = 3, ActorEffect = 9 };
 
@@ -91,6 +97,9 @@ struct AnimationEvent {
     };
 };
 
+#ifdef AWL_HOST
+struct IconManager;
+#else
 struct ActorLocations {
     u8 prefix[0x29C78];
     Vec positions[LastActor + 1];
@@ -99,13 +108,19 @@ struct ActorLocations {
         return &positions[actor];
     }
 };
+#endif
 
 struct EffectManager;
 struct SoundVoice;
 
 extern "C" {
+#ifdef AWL_HOST
+extern IconManager* gIconManager;
+void CreateCurrentRoomObjectIcon(IconManager*, s32, const Vec*, bool, f32, f32);
+#else
 extern ActorLocations* gSaveGame;
 extern void* gIconManager;
+#endif
 extern EffectManager* gEffectManager;
 #ifndef AWL_HOST
 extern void* gSoundManager;
@@ -117,7 +132,9 @@ void CreateEffectOnJoint(EffectManager*, s32, void*, u32, Vec*, Vec*, f32);
 void CreateWorldEffect(EffectManager*, s32, Vec*, Vec*, Vec*, Vec*, f32);
 s32 PlayGroundStep(AnimationPlayer*, u8);
 s32 PlayGroundStepVariant(AnimationPlayer*, u8);
+#ifndef AWL_HOST
 void CreateCurrentRoomObjectIcon(void*, s32, Vec*, f32, f32, s32);
+#endif
 s32 PlayRumblePattern(s32);
 void TrySpawnGroundStepEffect(AnimationPlayer*, u32);
 f64 atan2(f64, f64);
@@ -166,10 +183,16 @@ void DispatchAnimationFrameEvents(AnimationPlayer* self, EventFrame* frame) {
             PlayGroundStepVariant(self, 1);
             break;
         case ActorEffect:
+#ifdef AWL_HOST
+            CreateCurrentRoomObjectIcon(gIconManager, event->actorEffect.type,
+                        &gSaveGame->positions[event->actorEffect.actor], event->actorEffect.flags != 0,
+                        event->actorEffect.height, event->actorEffect.scale);
+#else
             CreateCurrentRoomObjectIcon(gIconManager, event->actorEffect.type,
                         gSaveGame->Position(static_cast<FrameActorId>(event->actorEffect.actor)),
                         event->actorEffect.height, event->actorEffect.scale,
                         event->actorEffect.flags);
+#endif
             break;
         case 10:
             PlayRumblePattern(event->value);

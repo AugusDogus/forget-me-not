@@ -36,6 +36,7 @@ void AwlDestroyRoomActors();
 void InitializeChapterResidents(RoomActors*, u32);
 void CreateResidentActors(RoomActors*, s32);
 void DestroyResidentActors(RoomActors*);
+bool IsActorAtFarm(s32);
 void ChangeResidentActivity(Resident*, s32);
 void SetResident4Bedtime(RoomActors*);
 void UpdateChildStatsFromActivity(Resident*);
@@ -360,6 +361,16 @@ int main(int argc, char** argv) {
     assert(SendActorMessage(&move) == 0);
     assert(actor->position.x == placement.position.x && save.positions[7].x == placement.position.x);
     assert(actor->direction.x == 1 && save.directions[7].x == 1);
+
+    // Outdoors, crossing the farm boundary changes the answer without changing rooms.
+    const auto indoors = placement;
+    placement.room = 1;
+    placement.position = {157.0f, 0.0f, 135.0f};
+    assert(SendActorMessage(&move) == 0 && IsActorAtFarm(7));
+    placement.position.x -= 0.5f;
+    assert(SendActorMessage(&move) == 0 && !IsActorAtFarm(7));
+    placement = indoors;
+    assert(SendActorMessage(&move) == 0);
 
     // A room partner can request departure once during this visit.
     FieldEvent request(actor->ActorId::id, 26, ResolveEventActorId(8));

@@ -2,6 +2,20 @@
 #include "game/RoomActors.h"
 #include "game/RoomGroup.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+
+extern "C" bool IsActorAtFarm(s32 actor) {
+    const s32 room = gSaveGame->rooms[actor];
+    if (roomActors->InRoom(actor, 1)) {
+        return gMapWorld->InFarm(room, &gSaveGame->positions[actor]);
+    }
+    for (s32 group = 1; group <= 8; ++group) {
+        if (RoomGroup(group).Contains(room)) return true;
+    }
+    return false;
+}
+#else
 struct SavedActorLocations {
     u8 field00[0x29C78];
     Vec positions[65];
@@ -52,3 +66,4 @@ extern "C" u8 IsActorAtFarm(s32 actor) {
     }
     return 0;
 }
+#endif

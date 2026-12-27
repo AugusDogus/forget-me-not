@@ -21,6 +21,7 @@ extern "C" {
 bool LoadChapterEventArchives(EventManager*, u32);
 Livestock* CreateCowRecord(AnimalData*, s32, s32, s32);
 bool HasChildPreferredResident(u32);
+bool IsActorAtFarm(s32);
 s32 PickChildPreferredResident(u32);
 void SelectResidentGiftPreferences(ResidentProfiles::PreferenceView*, s32);
 u32 GetAverageResidentAffinity(RoomActors*);
@@ -42,6 +43,14 @@ void ResolveSecondDialogueReply(s32, u32, s32*, s32*);
 static void checkFamilyProfiles(SaveGame& save, RuntimeState& state, RoomActors& actors) {
     gClock->Set(1, 0, 0, 0, 6, 0, 0);
     auto* child = SavedResident(&save, 1);
+    // The conversation threshold follows the child's room even when the player stays home.
+    save.rooms[0] = 3;
+    save.rooms[1] = 14;
+    assert(!IsActorAtFarm(1));
+    save.rooms[1] = 13;
+    assert(IsActorAtFarm(1));
+    save.rooms[1] = 3;
+    assert(IsActorAtFarm(1));
     child->AssignProfile(1);
     for (int spouse : {2, 3, 4}) {
         save.spouse = spouse;

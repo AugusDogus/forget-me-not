@@ -88,6 +88,8 @@ foreach(name act anm boot choice cooking courtship disc_stream event_actors even
              rucksack script shortcut skn slot_display tam wild_plants)
     awl_test(${name} GAME DISC)
 endforeach()
+# Observe the player icon's sound position at the SDK boundary.
+target_link_options(test-anm PRIVATE "-Wl,--wrap=sndAddEmitterEx")
 
 # Drop the scene startup list without removing ASan registrations.
 set(wlp1_test_object "${out}/wlp1-test.o")

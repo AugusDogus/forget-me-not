@@ -1,8 +1,53 @@
 #include "actor_data.h"
 #include "game/Animation.h"
+#include "game/Frame.h"
+#include "game/PlayerActor.h"
+#include "game/SaveGame.h"
+#include "game/Scene.h"
+#include "sdk/aram.h"
+#include "sdk/boot.h"
+#include "sdk/dvd.h"
+#include "sdk/musyx.h"
 
 #include <cmath>
 #include <iostream>
+
+void InitializeGame();
+extern "C" {
+extern EventTrack* animationTracks[];
+void UpdateAnimationEvents(AnimationPlayer*);
+decltype(sndAddEmitterEx) __real_sndAddEmitterEx;
+}
+
+// The icon's positional sound uses the same point as its sprite.
+static const void* iconPosition;
+extern "C" u32 __wrap_sndAddEmitterEx(void* emitter, void* position, void* direction, f32 distance,
+                                      f32 compression, u32 flags, u16 effect, u16 group, u8 maximum,
+                                      u8 minimum, void* room) {
+    if (effect == 0xf1) iconPosition = position;
+    return __real_sndAddEmitterEx(emitter, position, direction, distance, compression, flags, effect,
+                                 group, maximum, minimum, room);
+}
+
+static void checkPlayerIcon(const awl::Disc& disc) {
+    awl::dvd::mount(disc);
+    ARInit(nullptr, 0);
+    ARQInit();
+    InitializeGame();
+    SceneController scenes;
+    SaveGame save;
+    scenes.currentMode = 1;
+    AwlCreateIconManager("anm", 1);
+    AnimationPlayer motion{};
+    motion.track = animationTracks[12];
+    motion.current = 1;
+    UpdateAnimationEvents(&motion);
+    actor_test::check(iconPosition == &save.positions[0], "The animation icon did not follow the player");
+    // Expire the two-second icon. Each frame advances at least 16 ms.
+    for (int i = 0; i < 126; ++i) AdvanceFrame();
+    gTasks->BeginUpdate(0);
+    AwlDestroyIconManager();
+}
 
 int main(int argc, char** argv) try {
     using namespace actor_test;
@@ -45,6 +90,7 @@ int main(int argc, char** argv) try {
     awl::data::Buffer bad(raw.begin(), raw.end());
     bad[8 + 12] = 0x40;
     reject(bad, convertAnm, "Accepted a float track as signed halfwords");
+    checkPlayerIcon(disc);
 } catch (const std::exception& error) {
     std::cerr << "ANM test failed. " << error.what() << '\n';
     return 1;
