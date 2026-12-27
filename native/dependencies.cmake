@@ -65,6 +65,15 @@ target_link_libraries(PkgConfig::THP INTERFACE ${ffmpeg_libraries})
 # The archive needs notices from the exact dependencies compiled into this
 # build, including any local FetchContent source overrides.
 function(awl_dependency_notices component)
+    set(root "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/..")
+    install(FILES "${root}/LICENSE" "${root}/THIRD_PARTY.md" DESTINATION . COMPONENT ${component} EXCLUDE_FROM_ALL)
+    file(GLOB library_licenses "${root}/libs/*/LICENSE*" "${root}/libs/*/THIRD_PARTY_NOTICES.md")
+    foreach(license IN LISTS library_licenses)
+        cmake_path(GET license PARENT_PATH directory)
+        cmake_path(GET directory FILENAME library)
+        install(FILES "${license}" DESTINATION licenses/${library} COMPONENT ${component} EXCLUDE_FROM_ALL)
+    endforeach()
+
     foreach(package aurora SDL abseil-cpp fmt imgui nlohmann_json tracy xxhash PNG ZLIB Freetype zstd)
         FetchContent_GetProperties(${package} SOURCE_DIR source)
         if(source)
