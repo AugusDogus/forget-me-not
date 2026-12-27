@@ -91,7 +91,18 @@ function(awl_build_renderer)
             target_compile_definitions(${target} PRIVATE ${symbol}=Aurora_${symbol})
         endforeach()
     endforeach()
-    target_sources(aurora_gx PRIVATE "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/sdk/gx_aurora.cc")
+    set(renderer "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/sdk/gx_aurora.cc")
+    target_sources(aurora_gx PRIVATE "${renderer}")
+    if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+        # SDL needs RGBA pixels. Embed the PNG so the window icon works from any directory.
+        set(icon "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../assets/Forget-Me-Not.png")
+        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${icon}")
+        file(READ "${icon}" pixels HEX)
+        string(REGEX REPLACE "(..)" "0x\\1," pixels "${pixels}")
+        file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/awl_icon.inc" CONTENT "${pixels}\n")
+        set_property(SOURCE "${renderer}" TARGET_DIRECTORY aurora_gx APPEND
+                     PROPERTY INCLUDE_DIRECTORIES "${CMAKE_CURRENT_BINARY_DIR}")
+    endif()
     add_library(awl-renderer INTERFACE)
     target_link_libraries(awl-renderer INTERFACE
         "$<LINK_ONLY:aurora::gx>" "$<LINK_ONLY:aurora::vi>" "$<LINK_ONLY:aurora::os>"

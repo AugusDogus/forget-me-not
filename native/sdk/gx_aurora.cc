@@ -12,6 +12,7 @@
 #include <dolphin/vi.h>
 #include <png.h>
 
+#include <array>
 #include <atomic>
 #include <bit>
 #include <cerrno>
@@ -38,6 +39,28 @@ struct Renderer {
 };
 Renderer state;
 std::atomic_bool shuttingDown{};
+
+#ifdef __linux__
+void windowIcon(AuroraConfig& config) {
+    static constexpr u8 data[] = {
+#include "awl_icon.inc"
+    };
+    static std::array<u8, 32 * 32 * 4> pixels;
+    png_image icon{};
+    icon.version = PNG_IMAGE_VERSION;
+    if (png_image_begin_read_from_memory(&icon, data, sizeof(data))) {
+        icon.format = PNG_FORMAT_RGBA;
+        if (icon.width == 32 && icon.height == 32 &&
+            png_image_finish_read(&icon, nullptr, pixels.data(), 0, nullptr)) {
+            config.iconRGBA8 = pixels.data();
+            config.iconWidth = icon.width;
+            config.iconHeight = icon.height;
+        }
+        png_image_free(&icon);
+    }
+    if (!config.iconRGBA8) std::fprintf(stderr, "Cannot read the embedded 32x32 window icon. %s\n", icon.message);
+}
+#endif
 
 void logMessage(AuroraLogLevel level, const char* module, const char* message, unsigned length) {
     // Dawn also reports intentional device destruction via the lost-device callback.
@@ -165,6 +188,9 @@ void initialize() {
     config.vsync = !state.settings.headless;
     config.windowWidth = display().width;
     config.windowHeight = display().margin ? display().height : 480;
+#ifdef __linux__
+    if (!state.settings.headless) windowIcon(config);
+#endif
     if (state.settings.headless) {
         config.surface.type = AURORA_SURFACE_HEADLESS;
         config.surface.width = config.windowWidth;
