@@ -31,6 +31,8 @@ struct Renderer {
     Settings settings;
     std::string cache;
     std::string screenshot;
+    unsigned resolution{};
+    bool filtering{};
     bool started{}, frameOpen{}, quit{};
     AuroraReadbackStream color{};
     u64 captureNumber{};
@@ -129,6 +131,15 @@ void configure(Settings settings) {
     state.settings = std::move(settings);
 }
 
+void setResolution(unsigned scale) {
+    if (scale > 4) unsupported("setResolution", "Use 0 to fit the window or a scale from 1 to 4");
+    state.resolution = scale;
+    if (state.started) VISetFrameBufferScale(float(scale));
+}
+
+void setFiltering(bool enabled) { state.filtering = enabled; }
+bool filteringEnabled() noexcept { return state.filtering; }
+
 void setFullscreen(bool value) {
     if (state.started && !state.settings.headless) VISetWindowFullscreen(value);
 }
@@ -206,6 +217,7 @@ void initialize() {
     if (state.settings.fullscreen) VISetWindowFullscreen(true);
     GXInit(nullptr, 0);
     AuroraSetViewportPolicy(AURORA_VIEWPORT_FIT);
+    VISetFrameBufferScale(float(state.resolution));
     AuroraSetDrawsBlocking(true);
     state.color = AuroraReadbackCreateStream();
     state.started = true;

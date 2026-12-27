@@ -1,0 +1,23 @@
+diff --git a/lib/gfx/texture.cpp b/lib/gfx/texture.cpp
+--- a/lib/gfx/texture.cpp
++++ b/lib/gfx/texture.cpp
+@@ -20,3 +20,7 @@
++namespace awl::gx {
++bool filteringEnabled() noexcept;
++}
++
+ namespace aurora::gfx {
+ using webgpu::g_device;
+ using webgpu::g_queue;
+@@ -309,7 +313,10 @@ wgpu::SamplerDescriptor TextureBind::get_descriptor() const noexcept {
+   const bool mipsEnabled = mipFilter != wgpu::MipmapFilterMode::Undefined;
+   float minLod = texObj.min_lod();
+   float maxLod = texObj.max_lod();
+-  u16 maxAnisotropy = wgpu_aniso(texObj.max_aniso());
++  // Apply to both GD display lists and direct GX textures. Leave Aurora's
++  // exclusions for arbitrary mip chains and non-mipmapped artwork intact.
++  const bool filter = texObj.has_mips() && maxLod > minLod && awl::gx::filteringEnabled();
++  u16 maxAnisotropy = wgpu_aniso(filter ? GX_ANISO_4 : texObj.max_aniso());
+   if (ref && ref->isReplacement) {
+     minLod = 0.f;
+     maxLod = 1000.f;

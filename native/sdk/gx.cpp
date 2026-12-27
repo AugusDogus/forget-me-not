@@ -61,6 +61,8 @@ void setAspect(Aspect value) {
 
 #ifndef AWL_AURORA
 void configure(Settings settings) { setAspect(settings.aspect); }
+void setResolution(unsigned) {}
+void setFiltering(bool) {}
 void setFullscreen(bool) {}
 bool fullscreen() { return false; }
 void capture(const char*) {
