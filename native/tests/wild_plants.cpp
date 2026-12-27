@@ -4,6 +4,7 @@
 #include "game/FieldActor.inl"
 #include "game/FieldEvent.h"
 #include "game/FrameEvents.h"
+#include "game/Geometry.h"
 #include "game/List.inl"
 #include "game/LoadQueue.h"
 #include "game/ObjectPool.h"
@@ -30,6 +31,8 @@ extern u32 lowArenaAllocationCount, highArenaAllocationCount;
 extern u32 cameraVisibilityCell;
 extern OcclusionManager* gOcclusionManager;
 void BuildOcclusionFrustum(OcclusionManager*, f32, f32);
+bool AreBoundsVisible(OcclusionManager*, const Bounds*);
+bool AwlInOriginalFrustum(const Bounds*);
 u32 CountFreeRingBufferSlots(RingBuffer*);
 s32 SendActorMessage(ItemMessage*);
 }
@@ -155,6 +158,14 @@ int main(int argc, char** argv) try {
     view[0][3] = -100.0f;
     view[2][3] = -640.0f;
     gCamera->SetView(view);
+    // A plant just beyond the old right edge should draw in widescreen.
+    // Visibility checks for leaf spawns and wildlife still use the old edge.
+    const Bounds edge(499, 0, -1, 501, 2, 1);
+    check(!AreBoundsVisible(gOcclusionManager, &edge), "Original camera drew outside the frustum");
+    awl::gx::setAspect(awl::gx::Aspect::Wide);
+    check(AreBoundsVisible(gOcclusionManager, &edge) && !AwlInOriginalFrustum(&edge),
+          "Widening the draw area changed the simulation frustum");
+    awl::gx::setAspect(awl::gx::Aspect::Original);
     SaveGame save;
     checkScene(false);
     FileBuffer common;

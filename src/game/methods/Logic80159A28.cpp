@@ -178,6 +178,9 @@ void StartModelMotionSequence(Animation*, ActorModel**, AnimationBank*, s32, s32
 bool IsCurrentMotionFinished(Animation*);
 void UpdateMotionSequence(Animation*);
 bool AreBoundsVisible(OcclusionManager*, const Bounds*);
+#ifdef AWL_HOST
+bool AwlInOriginalFrustum(const Bounds*);
+#endif
 }
 
 static inline s32 Mode(s32 species) {
@@ -304,6 +307,13 @@ Actor::~Actor() {
 #endif
 }
 
+#ifdef AWL_HOST
+static Bounds WildlifeBounds(const Actor* self) {
+    const Vec& p = self->motion.location;
+    return Bounds(p.x - 1.0f, p.y, p.z - 1.0f, p.x + 1.0f, p.y + 2.0f, p.z + 1.0f);
+}
+#endif
+
 extern "C" s32 PrepareWildlifeActorDraw(Actor* self, u32) {
 #ifdef AWL_HOST
     if (IsActorControlledByEvent(&gEventManager->script, self->species))
@@ -330,22 +340,35 @@ extern "C" s32 PrepareWildlifeActorDraw(Actor* self, u32) {
     self->body.model->Pose()->SetTranslation(x, y, z);
     self->body.model->Pose()->SetScale(scale, scale, scale);
     self->body.model->Update();
+#ifdef AWL_HOST
+    // SetActive uses this flag to delay weather transitions. An animal in
+    // the extra side area must not keep advancing its movement and RNG.
+    const Bounds bounds = WildlifeBounds(self);
+    const bool visible = AreBoundsVisible(gOcclusionManager, &bounds);
+    self->motion.visible = visible && AwlInOriginalFrustum(&bounds);
+    if (!self->active || !visible)
+#else
     self->motion.visible = IsWildlifeVisible(self);
     if (!self->active)
         return 0;
     if (!self->motion.visible)
+#endif
         return 0;
     gTasks->DrawQueue::Register(self, 0x2003);
     return 0;
 }
 
 extern "C" bool IsWildlifeVisible(Actor* self) {
+#ifdef AWL_HOST
+    const Bounds bounds = WildlifeBounds(self);
+#else
     Vec low = {-1.0f, 0.0f, -1.0f};
     Vec high = {1.0f, 2.0f, 1.0f};
     Vec minimum, maximum;
     PSVECAdd(&self->motion.location, &low, &minimum);
     PSVECAdd(&self->motion.location, &high, &maximum);
     Bounds bounds(minimum.x, minimum.y, minimum.z, maximum.x, maximum.y, maximum.z);
+#endif
     return AreBoundsVisible(gOcclusionManager, &bounds);
 }
 } // namespace Wildlife
