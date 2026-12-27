@@ -360,7 +360,11 @@ void InitializeTreeFruitSlots(CropPlot*);
 LayerMask GetTreeLayerSnapshot(CropPlot*);
 FruitMask BuildTreeFruitMask(CropPlot*);
 bool RollCropStageAdvance(CropPlot*);
+#ifdef AWL_HOST
+s32 EnterCropActorState(CropController*, s32, StateEvent*);
+#else
 void EnterCropActorState(CropController*, s32, bool);
+#endif
 void DropReadyTreeFruit(CropPlot*, CropGraphic*);
 void AdvanceTreeFruitStages(CropPlot*);
 void AdvanceTreeLayerCycle(CropPlot*);
@@ -509,7 +513,7 @@ void TryFinishTreeGrowth(CropController* self, u32 events) {
         if (RollCropStageAdvance(plot)) {
             s32 seed = plot->seed;
             if (!CropItem(seed).TreeInSeason(time->Season())) {
-                EnterCropActorState(self, 23, false);
+                EnterCropActorState(self, 23, 0);
             }
         }
     }
@@ -525,7 +529,7 @@ void TryStartTreeFruitSeason(CropController* self, u32 events) {
         SetSeason(self, time);
     }
     if ((events & 0x10) && InSeason(GetCropActorSave(self)->seed, time)) {
-        EnterCropActorState(self, 24, false);
+        EnterCropActorState(self, 24, 0);
     }
 }
 
@@ -538,7 +542,7 @@ static inline bool RefreshSeason(CropController* self, CropPlot* plot) {
 void UpdateFruitingTreeSeason(CropController* self, u32 events) {
     CropPlot* plot = GetCropActorSave(self);
     if ((events & 0x10) && !RefreshSeason(self, plot)) {
-        EnterCropActorState(self, 23, false);
+        EnterCropActorState(self, 23, 0);
         return;
     }
     if (events & 1) {

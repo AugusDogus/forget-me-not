@@ -20,6 +20,7 @@ typedef RingBuffer Pool;
 extern "C" {
 Pool lbl_802F320C;
 Pool lbl_802F323C;
+Path* SetWaypointPathData(Path*, const Vec*, u32, f32);
 }
 static Pool& actorPool = lbl_802F320C;
 static Pool& displayPool = lbl_802F323C;
@@ -477,7 +478,11 @@ void Actor::BeginPath() {
         }
     }
     path.Reset();
+#ifdef AWL_HOST
+    SetWaypointPathData(&path, pathData, waypointCount, magnitude);
+#else
     path.Begin(pathData, waypointCount, magnitude);
+#endif
     path.SetPosition(&position);
     PlayMovement(clip, magnitude / 1.5f);
 }

@@ -362,7 +362,11 @@ bool IsEventEffectPlaying(void*);
 bool IsEventSequenceValid(void*);
 bool AreAllStreamChannelsNonIdle(void*);
 bool IsEventDiscStreamPlaying(void*);
+#ifdef AWL_HOST
+void SetEventMasterVolume(void*, s32, s32);
+#else
 void SetEventMasterVolume(void*, u8, s32);
+#endif
 bool IsEventMasterVolumeFading(void*);
 bool IsDiscStreamVolumeFading(void*);
 void FadeMapSoundVolume(void*, f32, f32);
@@ -434,8 +438,13 @@ void SelectEventActorModelVariant(void*, s32);
 
 s32 GetSavedOrderNoticeAnimalId(void*, s32);
 s32 GetAnimalIdForSaleOrder(void*);
+#ifdef AWL_HOST
+s32 GetBreedingOrderAnimalId(void*, s32);
+s32 GetBreedingEventAnimalId(void*, s32);
+#else
 s32 GetBreedingOrderAnimalId(void*, bool);
 s32 GetBreedingEventAnimalId(void*, bool);
+#endif
 s32 FindFlaggedAnimalId(s32, s32, s32);
 s32 GetEventSpouseId(void*);
 void RemoveEventActor(EventState*, s32);

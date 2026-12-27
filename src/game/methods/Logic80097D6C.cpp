@@ -12,16 +12,26 @@ struct CropEvent {
 
 extern "C" {
 CropSave* GetCropActorSave(ObjectFarm*);
+#ifdef AWL_HOST
+s32 EnterCropActorState(ObjectFarm*, s32, StateEvent*);
+#else
 void EnterCropActorState(ObjectFarm*, s32, s32);
+#endif
 s32 HandleCommonFarmRequest(ObjectFarm*, CropEvent*);
 void BeginFarmAction(ObjectFarm*, s32);
 void ClearFarmAction(ObjectFarm*);
 void DropCropProduce(ObjectFarm*);
 void ResetCropGraphic(CropVisual*);
 void CreateWorldEffect(void*, s32, Vec*, Vec*, Vec*, Vec*, f32);
-void TryStartEventById(void*, s32, u8, s32);
 extern void* gEffectManager;
+#ifdef AWL_HOST
+struct EventManager;
+bool TryStartEventById(EventManager*, s32, s32, s32);
+extern EventManager* gEventManager;
+#else
+void TryStartEventById(void*, s32, u8, s32);
 extern void* gEventManager;
+#endif
 }
 
 extern "C" s32 HandleTreeGrowthStage3Request(ObjectFarm* self, CropEvent* event) {

@@ -37,7 +37,9 @@ extern "C" {
 extern ShelfEntry lbl_2_data_2770[];
 void ConfigureConsoleItem(void*, Agc*, u16, u16, u8, void*);
 void ConfigureIconElement(void*, Agc*, u16, u16, u8, void*);
+#ifndef AWL_HOST
 void ConfigureMenuTab(void*, Agc*, u16, u16);
+#endif
 }
 
 static inline void InitBackground(MenuPicture& background, u32 index) {
@@ -101,8 +103,12 @@ extern "C" void InitializeToolShelfWidgets(ToolShelf* self) {
 
     for (s32 i = 0; i < ToolRack::Count; i++) {
         const AgcKey* keys = frameKeys_Wlp1_2C78.entries + i * 2;
+#ifdef AWL_HOST
+        self->tools[i].Set(&toolShelfGraphics, keys[ShelfFrame::FirstTab].root, keys[ShelfFrame::FirstTab].group);
+#else
         ConfigureMenuTab(&self->tools[i], &toolShelfGraphics, keys[ShelfFrame::FirstTab].root,
                          keys[ShelfFrame::FirstTab].group);
+#endif
         self->tools[i].SetDepth(900.0f);
         if (self->rack->Active(i)) {
             self->tools[i].selected = 1;

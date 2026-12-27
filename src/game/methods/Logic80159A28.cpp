@@ -150,10 +150,12 @@ extern s32 lbl_80348878, lbl_8034887C;
 
 f64 atan2(f64, f64);
 AnimationBank* GetMotionSlots();
+#ifndef AWL_HOST
 Clip SelectLizardMotion(u8*, u32, u8);
-Clip SelectMouseMotion(u8*, u32);
 Clip SelectTanukiMotion(u8*, u32, u8, u8);
 Clip SelectTurtleMotion(u8*, u32, u8);
+#endif
+Clip SelectMouseMotion(u8*, u32);
 Clip SelectOwlMotion(u8*, u32);
 void CreateCharacterModel(Model*, s32, s32);
 void ReleaseCharacterModel(Model*);

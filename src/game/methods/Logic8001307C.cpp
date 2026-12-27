@@ -61,7 +61,11 @@ void LoadCommonFaceAnimations();
 void QueueBarnAnimalPalettes();
 void LoadPendingLivestockPalettes();
 void AllocateAnimalModelStorage(void*);
+#ifdef AWL_HOST
+void CreateResidentActors(RoomActors*, s32);
+#else
 void CreateResidentActors(RoomActors*, bool);
+#endif
 void LoadScenePetTextures(s32, s32);
 void LoadGrassField(void*);
 void InitializeCropField(void*);

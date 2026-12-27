@@ -122,10 +122,15 @@ void UpdateCardTransferProgress(CardConsole::Menu*, s32, s8);
 s32 SelectCardSaveSlot(CardConsole::Menu*, s32);
 void LoadLogoSprite(ConsoleLogo::Screen*, s32);
 s32 GetMemoryCardTransferredBytes(const MemoryCards::Manager*, s32);
-void DestroyConsoleAgc(Agc*, s16);
 s32 LoadSaveSlotData(SaveDataManager*, s32);
 s32 ReadSaveFileHeader(SaveDataManager*);
+#ifdef AWL_HOST
+void DestroyConsoleAgc(void*, s32);
+void* RegisterConsoleModuleDestructor(void*, void (*)(void*, s32), DestructorEntry*);
+#else
+void DestroyConsoleAgc(Agc*, s16);
 void RegisterConsoleModuleDestructor(Agc*, void (*)(Agc*, s16), DestructorEntry*);
+#endif
 void UnblockSystemReset();
 u32 GetGameTimeSecond(const GameTime*);
 bool RoundGameTimeUpToMinute(GameTime*);

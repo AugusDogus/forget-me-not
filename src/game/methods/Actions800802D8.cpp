@@ -84,7 +84,11 @@ void DrawActorDisplay(EventModel*);
 void PlayActorStateMotionAtSpeed(EventModel*, s32, s32, s32, s32, f32);
 void PlayPlayerActionVariantAtSpeed(EventModel*, s32, s32, s32, s32, s32, f32);
 void PlayLivestockStateMotionAtSpeed(EventModel*, s32, s32, s32, f32);
+#ifdef AWL_HOST
+void PlayBirdStateMotionAtSpeed(EventModel*, s32, s32, s32, s32, f32);
+#else
 void PlayBirdStateMotionAtSpeed(EventModel*, s32, s32, s32, bool, f32);
+#endif
 void PlayHorseActionMotionAtSpeed(EventModel*, s32, s32, f32);
 void PlayCowActionMotionAtSpeed(EventModel*, s32, s32, s32, f32);
 void PlaySheepActionMotionAtSpeed(EventModel*, s32, s32, s32, f32);

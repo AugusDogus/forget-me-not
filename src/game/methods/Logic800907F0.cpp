@@ -33,7 +33,11 @@ extern s32 lbl_80346ED0;
 extern s32 lbl_80346ED4;
 extern void* gMapItemObjects;
 FarmPlot* GetSavedCropRecord(void*, s32);
+#ifdef AWL_HOST
+void SpawnTimedMapItem(void*, s32, s32, const Vec*, const Vec*, const GameTime*);
+#else
 void SpawnTimedMapItem(void*, s16, s32, const Vec*, const Vec*, const GameTime*);
+#endif
 
 void GetCropActorTarget(ObjectFarm* self, FarmLabel* label) {
     s32 state = GetSavedCropRecord(gSaveGame, self->index)->field07;

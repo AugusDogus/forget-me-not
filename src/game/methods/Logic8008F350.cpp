@@ -40,7 +40,11 @@ FarmPlot* GetSavedCropRecord(void*, s32);
 ObjectFarm* BeginFarmAction(ObjectFarm*, s8);
 void ClearFarmAction(ObjectFarm*);
 bool HasAdjacentTree(FarmGrid*, s32);
+#ifdef AWL_HOST
+bool TrySetCropSeed(FarmPlot*, s32);
+#else
 bool TrySetCropSeed(FarmPlot*, s16);
+#endif
 void RefillCropWater(FarmPlot*);
 u32 ConsumeCropWater(FarmPlot*, u32);
 s32 SetCropPlotState(FarmPlot*, s32);

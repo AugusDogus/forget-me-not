@@ -94,7 +94,12 @@ void SetAmbientLighting(GXColor ambient) {
     GXSetChanMatColor(GX_ALPHA1, alpha);
 }
 
+#ifdef AWL_HOST
+void ConfigureDisplayLightChannels(bool lit, bool vertexColors) {
+    const GXColorSrc material = vertexColors ? GX_SRC_VTX : GX_SRC_REG;
+#else
 void ConfigureDisplayLightChannels(bool lit, GXColorSrc material) {
+#endif
     if (!lit || !lightingEnabled) {
         GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, material, GX_LIGHT_NULL, GX_DF_NONE,
                       GX_AF_NONE);

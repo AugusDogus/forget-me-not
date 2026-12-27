@@ -11,6 +11,12 @@ typedef MotionSequence Animation;
 typedef ResidentExpression TextureSequence;
 typedef const MotionStep* Clip;
 
+extern "C" {
+Clip SelectLizardMotion(void*, s32, s32);
+Clip SelectTanukiMotion(void*, s32, s32, u8);
+Clip SelectTurtleMotion(void*, s32, s32);
+}
+
 struct Motion {
     bool visible, moving, field02;
     s32 response, previousResponse;
