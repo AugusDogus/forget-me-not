@@ -220,7 +220,8 @@ def package(build: Path, disc: Path | None) -> Path:
         shutil.copy(HERE / "desktop/AppRun", folder / "AppRun")
         (folder / "AppRun").chmod(0o755)
         shutil.copyfile(HERE / f"desktop/{DESKTOP_ID}.desktop", folder / f"{DESKTOP_ID}.desktop")
-        shutil.copyfile(ROOT / "assets/Forget-Me-Not.png", folder / f"{DESKTOP_ID}.png")
+        shutil.copyfile(ROOT / "assets/Forget-Me-Not.png", folder / f"{DESKTOP_ID}-32.png")
+        shutil.copyfile(ROOT / "assets/Forget-Me-Not-256.png", folder / f"{DESKTOP_ID}.png")
         if baseline:
             check_sdl(Path(cache.get("FETCHCONTENT_BASE_DIR", build / "_deps")))
             portable_notices(build, folder, nod)

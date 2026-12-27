@@ -50,12 +50,13 @@ void windowIcon(AuroraConfig& config) {
     static constexpr u8 data[] = {
 #include "awl_icon.inc"
     };
-    static std::array<u8, 32 * 32 * 4> pixels;
+    constexpr unsigned edge = 256;
+    static std::array<u8, edge * edge * 4> pixels;
     png_image icon{};
     icon.version = PNG_IMAGE_VERSION;
     if (png_image_begin_read_from_memory(&icon, data, sizeof(data))) {
         icon.format = PNG_FORMAT_RGBA;
-        if (icon.width == 32 && icon.height == 32 &&
+        if (icon.width == edge && icon.height == edge &&
             png_image_finish_read(&icon, nullptr, pixels.data(), 0, nullptr)) {
             config.iconRGBA8 = pixels.data();
             config.iconWidth = icon.width;
@@ -63,7 +64,9 @@ void windowIcon(AuroraConfig& config) {
         }
         png_image_free(&icon);
     }
-    if (!config.iconRGBA8) std::fprintf(stderr, "Cannot read the embedded 32x32 window icon. %s\n", icon.message);
+    if (!config.iconRGBA8) {
+        std::fprintf(stderr, "Cannot read the embedded %ux%u window icon. %s\n", edge, edge, icon.message);
+    }
 }
 #endif
 

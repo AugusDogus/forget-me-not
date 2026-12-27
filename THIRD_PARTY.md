@@ -123,4 +123,4 @@ The [code map generator](assets/progress.py) adapts the squarified treemap from 
 
 The [README banner](assets/banner.jpg) combines the game's title logo and a view of the valley rendered in [Dolphin](https://dolphin-emu.org/) from the US GameCube disc. Both were sharpened with [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN).
 
-The [app icon](assets/Forget-Me-Not.png) is the middle frame of the game's [memory card animation](src/wlp1/methods/Logic00041F3C.cpp) from `card_icon.tpl`, with the black background removed. Run `python3 assets/icons.py` with Pillow to regenerate the Windows and macOS sizes. The original artwork and trademarks belong to their respective rights holders and are excluded from the project's license.
+The [app icon](assets/Forget-Me-Not.png) is the middle frame of the game's [memory card animation](src/wlp1/methods/Logic00041F3C.cpp) from `card_icon.tpl`, with the black background removed. Run `python3 assets/icons.py` with Pillow to regenerate the Linux, Windows and macOS sizes. The original artwork and trademarks belong to their respective rights holders and are excluded from the project's license.

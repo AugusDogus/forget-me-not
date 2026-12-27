@@ -1,4 +1,4 @@
-"""Build the Windows and macOS app icons from the memory card sprite with Pillow."""
+"""Build desktop app icons from the memory card sprite with Pillow."""
 
 from pathlib import Path
 
@@ -25,5 +25,6 @@ if __name__ == "__main__":
     with Image.open(source) as sprite:
         windows = [scale(sprite, n) for n in (16, 24, 32, 48, 64, 128, 256)]
         windows[-1].save(source.with_suffix(".ico"), append_images=windows[:-1])
+        windows[-1].save(source.with_name("Forget-Me-Not-256.png"))
         mac = [scale(sprite, n, dock=True) for n in (32, 64, 128, 256, 512, 1024)]
         mac[-1].save(source.with_suffix(".icns"), append_images=mac)

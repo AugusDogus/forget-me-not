@@ -36,10 +36,11 @@ fi
 id=org.forget-me-not.hmawl
 entry=$data/applications/$id.desktop
 icon=$data/icons/hicolor/32x32/apps/$id.png
+large_icon=$data/icons/hicolor/256x256/apps/$id.png
 marker=X-Forget-Me-Not-Menu=true
 
 # Only replace shortcuts installed by this script and copies of our own artwork.
-for file in "$entry" "$icon"; do
+for file in "$entry" "$icon" "$large_icon"; do
     if [ -L "$file" ] || { [ -e "$file" ] && [ ! -f "$file" ]; }; then
         fail "Cannot change $file. Move the existing link or directory first."
     fi
@@ -47,18 +48,22 @@ done
 if [ -f "$entry" ] && ! grep -Fxq "$marker" "$entry"; then
     fail "A different shortcut already uses $entry. Move it first."
 fi
-if [ -f "$icon" ] && ! cmp -s "$here/$id.png" "$icon"; then
-    fail "Cannot verify the existing icon at $icon. Check the game folder and move any custom icon first."
-fi
+check_icon() {
+    if [ -f "$1" ] && ! cmp -s "$2" "$1"; then
+        fail "Cannot verify the existing icon at $1. Check the game folder and move any custom icon first."
+    fi
+}
+check_icon "$icon" "$here/$id-32.png"
+check_icon "$large_icon" "$here/$id.png"
 if [ "$1" = --remove-from-menu ]; then
-    rm -f -- "$entry" "$icon"
+    rm -f -- "$entry" "$icon" "$large_icon"
     echo "Forget-Me-Not removed from the menu. Settings and saved games are unchanged."
     exit 0
 fi
 
 target=${APPIMAGE:-$launcher}
 case $target in *[[:cntrl:]]*) fail "Move the game to a path without control characters and try again." ;; esac
-[ -x "$here/hmawl" ] && [ -r "$here/$id.desktop" ] && [ -r "$here/$id.png" ] ||
+[ -x "$here/hmawl" ] && [ -r "$here/$id.desktop" ] && [ -r "$here/$id-32.png" ] && [ -r "$here/$id.png" ] ||
     fail "The player, desktop file or icon is missing. Extract the complete package and try again."
 
 # Exec has its own quoting rules inside the desktop file's string escaping.
@@ -67,12 +72,15 @@ escaped=$(printf %s "$target" | sed 's/[\\"`$]/\\&/g; s/\\/\\\\/g; s/%/%%/g')
 # the program name. In those paths, pass it as an argument to a fixed command.
 prefix=
 case $target in *[%=]*) prefix='sh -c "exec \\"\\$@\\"" sh ' ;; esac
-mkdir -p "${entry%/*}" "${icon%/*}"
+mkdir -p "${entry%/*}" "${icon%/*}" "${large_icon%/*}"
 tmp_entry=$(mktemp "$entry.XXXXXX")
 tmp_icon=
-trap 'rm -f -- "$tmp_entry" "$tmp_icon"' EXIT
+tmp_large=
+trap 'rm -f -- "$tmp_entry" "$tmp_icon" "$tmp_large"' EXIT
 tmp_icon=$(mktemp "$icon.XXXXXX")
-cp "$here/$id.png" "$tmp_icon"
+tmp_large=$(mktemp "$large_icon.XXXXXX")
+cp "$here/$id-32.png" "$tmp_icon"
+cp "$here/$id.png" "$tmp_large"
 while IFS= read -r line; do
     case $line in
         Exec=*) printf 'Exec=%s"%s" %%f\n' "$prefix" "$escaped" ;;
@@ -80,7 +88,8 @@ while IFS= read -r line; do
     esac
 done < "$here/$id.desktop" > "$tmp_entry"
 printf '%s\n' "$marker" >> "$tmp_entry"
-chmod 644 "$tmp_entry" "$tmp_icon"
+chmod 644 "$tmp_entry" "$tmp_icon" "$tmp_large"
 mv -T "$tmp_icon" "$icon"
+mv -T "$tmp_large" "$large_icon"
 mv -T "$tmp_entry" "$entry"
 printf 'Added Forget-Me-Not to the menu at %s\n' "$entry"

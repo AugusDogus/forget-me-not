@@ -8,7 +8,7 @@
 [![GameCube](https://img.shields.io/badge/GameCube-100%25%20matching-486a98)](docs/code_map.md#what-matches)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
-<img align="right" width="64" height="64" src="assets/Forget-Me-Not.png" alt="The dog from the GameCube memory card">
+<img align="right" width="64" height="64" src="assets/Forget-Me-Not-256.png" alt="The dog from the GameCube memory card">
 
 A native desktop port of *Harvest Moon: A Wonderful Life* for GameCube. It runs the original [game loop](src/game/Main.cpp), scene modules, dialogue, farming and family systems from the [matching decompilation](https://github.com/AugusDogus/hmawl). No emulator is needed to play.
 

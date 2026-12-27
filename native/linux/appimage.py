@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 BUILD = HERE.parents[1] / "build"
 ID = "org.forget-me-not.hmawl"
 REQUIRED = {
-    "AppRun", f"{ID}.desktop", f"{ID}.png", "hmawl", "libwlp0.so", "libwlp1.so", "libwlp2.so",
+    "AppRun", f"{ID}.desktop", f"{ID}.png", f"{ID}-32.png", "hmawl", "libwlp0.so", "libwlp1.so", "libwlp2.so",
     "lib/libavcodec.so.63", "lib/libavutil.so.61", "initial_pipeline_cache.db",
     "LICENSE", "README.txt", "THIRD_PARTY.md", "licenses/GCC/COPYING.RUNTIME", "licenses/FFmpeg/COPYING.LGPLv2.1",
 }

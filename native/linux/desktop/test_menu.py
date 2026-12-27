@@ -22,11 +22,13 @@ class MenuTests(unittest.TestCase):
         self.data = self.root / "User Data"
         self.entry = self.data / "applications" / f"{ID}.desktop"
         self.icon = self.data / "icons/hicolor/32x32/apps" / f"{ID}.png"
+        self.large_icon = self.data / "icons/hicolor/256x256/apps" / f"{ID}.png"
         self.env = dict(PATH=os.environ["PATH"], HOME=str(self.root), XDG_DATA_HOME=str(self.data),
                         XDG_RUNTIME_DIR=str(self.root), DBUS_SESSION_BUS_ADDRESS=f"unix:path={self.root}/no-bus")
         shutil.copy2(HERE / "AppRun", self.launcher)
         shutil.copy2(HERE / self.entry.name, self.app)
-        shutil.copy2(HERE.parents[2] / "assets/Forget-Me-Not.png", self.app / self.icon.name)
+        shutil.copy2(HERE.parents[2] / "assets/Forget-Me-Not.png", self.app / f"{ID}-32.png")
+        shutil.copy2(HERE.parents[2] / "assets/Forget-Me-Not-256.png", self.app / self.large_icon.name)
         player = self.app / "hmawl"
         player.write_text('#!/bin/sh\nprintf "%s\\n" "$PWD" "$APPIMAGE" "$@"\n')
         player.chmod(0o755)
@@ -50,6 +52,9 @@ class MenuTests(unittest.TestCase):
         card = self.data / "forget-me-not/GYWEE9.awlcard"
         card.parent.mkdir(parents=True)
         card.write_bytes(b"private")
+        # Earlier releases installed only the small icon.
+        self.icon.parent.mkdir(parents=True)
+        shutil.copy2(self.app / f"{ID}-32.png", self.icon)
         self.env.update(APPIMAGE=str(self.app / "hmawl"), APPDIR=str(self.root))
         for folder in (self.app, self.root / "Another folder"):
             if folder != self.app:
@@ -60,10 +65,12 @@ class MenuTests(unittest.TestCase):
             self.assertIn(f'Exec="{self.launcher}" %f', entry)
             self.assertIn(f"Icon={ID}", entry)
             self.assertIn(f"StartupWMClass={ID}", entry)
-            self.assertEqual(self.icon.read_bytes(), (folder / self.icon.name).read_bytes())
+            self.assertEqual(self.icon.read_bytes(), (folder / f"{ID}-32.png").read_bytes())
+            self.assertEqual(self.large_icon.read_bytes(), (folder / self.large_icon.name).read_bytes())
         for _ in range(2):
             self.run_app("--remove-from-menu")
             self.assertFalse(self.icon.exists())
+            self.assertFalse(self.large_icon.exists())
             self.assertFalse(self.entry.exists())
         self.assertEqual(card.read_bytes(), b"private")
 
@@ -80,7 +87,7 @@ class MenuTests(unittest.TestCase):
         self.assertFalse(entry.exists())
 
     def test_unrelated_launcher_and_icon_are_preserved(self):
-        for path in (self.entry, self.icon):
+        for path in (self.entry, self.icon, self.large_icon):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("unrelated")
             for action in ("--add-to-menu", "--remove-from-menu"):

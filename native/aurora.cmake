@@ -151,7 +151,7 @@ function(awl_build_renderer)
                  PROPERTY INCLUDE_DIRECTORIES "${aurora_SOURCE_DIR}/lib")
     if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
         # SDL needs RGBA pixels. Embed the PNG so the window icon works from any directory.
-        set(icon "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../assets/Forget-Me-Not.png")
+        set(icon "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../assets/Forget-Me-Not-256.png")
         set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${icon}")
         file(READ "${icon}" pixels HEX)
         string(REGEX REPLACE "(..)" "0x\\1," pixels "${pixels}")
