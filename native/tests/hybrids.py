@@ -35,7 +35,7 @@ INSPECT = (
     (27, DOWN), (10, IDLE), (4, LEFT), (10, IDLE), (9, DOWN), (12, IDLE), (2, A), (165, IDLE),
     (132, DOWN), (10, IDLE), (12, LEFT), (10, IDLE), (2, A), (200, IDLE),
     # Finish the introduction and talk to Tartan until he offers to inspect an item.
-    *TALK * 145, (90, IDLE), (2, RIGHT), (16, IDLE), *TALK * 27,
+    *TALK * 147, (90, IDLE), (2, RIGHT), (16, IDLE), *TALK * 27,
     # Decline a second inspection after he returns the seed.
     (48, IDLE), (2, DOWN), (14, IDLE), *TALK * 2, (2, B), (10, IDLE), (2, A), (10, IDLE),
 )
@@ -43,7 +43,7 @@ CROSS = (
     # Up and A choose the last answer, skipping further inspections while chatting.
     *((1, UP_A), (17, IDLE)) * 450,
     # Choose crossing, reserve both tomato seeds and accept the result.
-    *TALK * 8, (2, RIGHT), (16, IDLE), *TALK * 42,
+    *TALK * 30, (2, RIGHT), (16, IDLE), *TALK * 42,
     (34, IDLE), (2, DOWN), (14, IDLE), *TALK * 2, (60, IDLE), (2, A), (90, IDLE),
     # Leave Takakura's house, walk home and save the returned seed.
     (23, DOWN), (10, IDLE), (2, A), (170, IDLE),
@@ -82,33 +82,34 @@ def verify(executable: str, disc: str, path: Path, card: Path) -> None:
             1385: dict(ticks=35996900, takakura_room=1, **ready),
             6190: dict(scene=6, takakura_room=13, takakura_schedule=7, **ready),
         })
-        crossed = dict(room=3, seeds=1, shelf_seeds=0, item=0, hybrid_points=84, hybrid_active=0, tartan=1)
+        crossed = dict(room=3, seeds=1, shelf_seeds=0, item=0, hybrid_points=90, hybrid_active=0, tartan=1)
         check_frames(play(INSPECT + CROSS), {
             1385: dict(ticks=36071280, takakura_room=13, **ready),
             1996: dict(room=13, tartan=0),
             1997: dict(room=13, event=334, status=1, tartan=1),
-            4434: dict(event=334, status=0, hybrid_points=0),
-            5364: dict(hybrid_points=30, hybrid_active=1),
-            5541: dict(scene=35, seeds=2),
-            5661: dict(scene=35, seeds=1),
-            5741: dict(scene=6, event=397, parent1=283, parent2=0),
-            5963: dict(event=398, seeds=1),
-            6304: dict(event=400, status=0, seeds=2),
-            6436: dict(room=13, seeds=2, hybrid_active=0),
-            13756: dict(hybrid_points=80),
-            14701: dict(scene=35, seeds=2, hybrid_points=84),
-            14755: dict(scene=35, seeds=1),
-            14779: dict(scene=35, seeds=0),
-            14860: dict(scene=6, event=397, first=0, parent1=283, parent2=283, result=283),
-            15082: dict(event=397, first=1),
-            15304: dict(event=399, status=1, seeds=0),
-            15741: dict(event=399, status=0, seeds=0),
-            15742: dict(seeds=1, result=283),
-            16011: dict(room=13, hybrid_active=0, seeds=1),
-            16800: dict(scene=31, ticks=36099560, **crossed),
-            17547: dict(scene=6, ticks=36100920, **crossed),
+            4314: dict(event=334, status=0, hybrid_points=0),
+            4429: dict(hybrid_active=1, hybrid_points=2),
+            5365: dict(hybrid_points=30, hybrid_active=1),
+            5589: dict(scene=35, seeds=2),
+            5709: dict(scene=35, seeds=1),
+            5789: dict(scene=6, event=397, parent1=283, parent2=0),
+            6011: dict(event=398, seeds=1),
+            6352: dict(event=400, status=0, seeds=2),
+            6484: dict(room=13, seeds=2, hybrid_active=0),
+            13390: dict(hybrid_points=80),
+            15277: dict(scene=35, seeds=2, hybrid_points=90),
+            15331: dict(scene=35, seeds=1),
+            15355: dict(scene=35, seeds=0),
+            15436: dict(scene=6, event=397, first=0, parent1=283, parent2=283, result=283),
+            15657: dict(event=397, first=1),
+            15879: dict(event=399, status=1, seeds=0),
+            16317: dict(event=399, status=0, seeds=0),
+            16318: dict(seeds=1, result=283),
+            16500: dict(room=13, hybrid_active=0, seeds=1),
+            17366: dict(scene=31, ticks=36099900, **crossed),
+            18123: dict(scene=6, ticks=36101260, **crossed),
         })
         check_frames(play(()), {
-            1385: dict(scene=6, ticks=36099560, **crossed),
-            1466: dict(scene=6, ticks=36100560, **crossed),
+            1385: dict(scene=6, ticks=36099900, **crossed),
+            1466: dict(scene=6, ticks=36100900, **crossed),
         })

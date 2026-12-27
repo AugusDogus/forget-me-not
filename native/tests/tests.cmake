@@ -116,7 +116,9 @@ foreach(route IN LISTS launcher_routes)
                                     "$<TARGET_FILE:hmawl>" "${AWL_TEST_ISO}")
     set_tests_properties(${route} PROPERTIES ENVIRONMENT "LD_BIND_NOW=1" TIMEOUT 900 LABELS integration)
 endforeach()
-set_tests_properties(morning chapter PROPERTIES TIMEOUT 2400)
+# These two routes each run hundreds of thousands of frames. Allow for
+# instrumented builds and Vulkan drivers rendering well below real time.
+set_tests_properties(morning chapter PROPERTIES TIMEOUT 7200)
 if(AWL_AURORA)
     # Aurora writes its pipeline cache throughout a session. Keep parallel
     # launcher tests independent of each other and of the player's cache.
