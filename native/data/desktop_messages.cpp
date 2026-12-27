@@ -79,8 +79,7 @@ constexpr auto missing = encode("No save file found.\nUse the diary by\nyour bed
 
 // Keep left and right modifiers distinct. The disc font lacks a number of
 // punctuation marks, including the symbols on several common keys.
-std::string compact(Control control) {
-    const auto name = hints::label(control);
+std::string compact(std::string_view name) {
     constexpr std::pair<std::string_view, const char*> aliases[] = {
         {"Return", "Enter"}, {"Backspace", "Bksp"}, {"PageDown", "PgDn"}, {"PageUp", "PgUp"},
         {"CapsLock", "Caps"}, {"PrintScreen", "PrtSc"}, {"ScrollLock", "ScrLk"}, {"Application", "Menu"},
@@ -116,9 +115,16 @@ struct Literal {
 
 struct Edit {
     Literal phrase;
-    Control control;
+    std::string_view key;
     Literal before{}, after{};
 };
+
+const u8* keep(std::vector<u8> result) {
+    // Callers borrow this pointer. A different controller can become active
+    // while a menu still references an earlier version of the same prompt.
+    static std::set<std::vector<u8>> messages;
+    return messages.insert(std::move(result)).first->data();
+}
 
 const u8* substitute(const u8* original, std::initializer_list<Edit> edits) {
     Message reader;
@@ -126,8 +132,8 @@ const u8* substitute(const u8* original, std::initializer_list<Edit> edits) {
     while (*end) end = reader.Next(end);
     std::vector<u8> result;
     auto start = original;
-    for (const auto& [phrase, control, before, after] : edits) {
-        const auto label = compact(control);
+    for (const auto& [phrase, key, before, after] : edits) {
+        const auto label = compact(key);
         if (label.empty() || label.size() > 8) return original;
         auto pos = start;
         while (std::size_t(end - pos) >= phrase.size && !std::equal(phrase.begin(), phrase.end(), pos)) {
@@ -142,37 +148,97 @@ const u8* substitute(const u8* original, std::initializer_list<Edit> edits) {
         start = pos + phrase.size;
     }
     result.insert(result.end(), start, end + 1);
-    // Callers borrow this pointer. A different controller can become active
-    // while a menu still references an earlier version of the same prompt.
-    static std::set<std::vector<u8>> messages;
-    return messages.insert(std::move(result)).first->data();
+    return keep(std::move(result));
+}
+
+// The two link prompts and the board tutorial each contain six runs of
+// plain text. Copy the original waits, scrolling and flags between them.
+const u8* instructions(const u8* original, const std::array<std::string_view, 6>& lines) {
+    Message reader;
+    std::vector<u8> result;
+    auto out = std::back_inserter(result);
+    auto line = lines.begin();
+    auto token = original;
+    auto printable = [](u8 tag) { return tag == 2 || (tag & 0xf0) == 0x80; };
+    while (*token) {
+        if (printable(*token)) {
+            if (line == lines.end() || line->empty() || line->size() > 21) return original;
+            for (char c : *line) if (c == '\n' || !put(out, c)) return original;
+            ++line;
+            do token = reader.Next(token); while (printable(*token));
+        } else {
+            const auto next = reader.Next(token);
+            result.insert(result.end(), token, next);
+            token = next;
+        }
+    }
+    if (line != lines.end() || result.size() > std::size_t(token - original)) return original;
+    result.push_back(0);
+    return keep(std::move(result));
+}
+
+std::string movementKeys() {
+    std::string keys;
+    for (auto control : {ControlStickUp, ControlStickLeft, ControlStickDown, ControlStickRight}) {
+        const auto key = compact(hints::label(control));
+        if (key.size() != 1) return "movement keys";
+        if (!keys.empty()) keys += ' ';
+        keys += key;
+    }
+    return keys;
+}
+
+const u8* boardTutorial(const u8* original) {
+    const auto select = compact(hints::label(ControlA));
+    const auto speed = compact(hints::label(ControlB));
+    if (select.empty() || speed.empty() || select.size() > 8 || speed.size() > 8) return original;
+    const std::array directions{hints::label(ControlUp), hints::label(ControlLeft),
+                                hints::label(ControlDown), hints::label(ControlRight)};
+    std::string movement = "with the left stick";
+    std::string_view alternative = "or the D-pad.";
+    if (hints::usingKeyboard()) {
+        movement = "with " + movementKeys();
+        constexpr std::array<std::string_view, 4> arrows{"Up", "Left", "Down", "Right"};
+        alternative = directions == arrows ? "or the arrow keys." : "or the D-pad keys.";
+    } else {
+        constexpr std::array<std::string_view, 4> pad{"D-pad up", "D-pad left", "D-pad down", "D-pad right"};
+        if (directions != pad) {
+            movement = "around the board";
+            alternative = "with the left stick.";
+        }
+    }
+    return instructions(original, {"Move the cursor", movement, alternative,
+                                   "Hold " + speed + " to", "move it faster.", select + " to decide."});
 }
 
 const u8* buttonPrompt(u8 bank, u32 index, const u8* original) {
-    constexpr Edit pressA{"the A Button", ControlA};
-    constexpr Edit highlightA{"the \x13" "A Button", ControlA, "\x13"};
-    constexpr Edit nextA{" the\n\x13" "A Button", ControlA, "\n\x13"};
-    constexpr Edit pressB{"the B Button", ControlB};
-    constexpr Edit a{"A Button", ControlA};
+    const auto a = hints::label(ControlA);
+    const Edit pressA{"the A Button", a};
+    const Edit highlightA{"the \x13" "A Button", a, "\x13"};
+    const Edit nextA{" the\n\x13" "A Button", a, "\n\x13"};
     switch (bank) {
     case 3:
-        if (index == 2) return substitute(original, {{"The A button let's", ControlA, {}, " lets"}});
-        if (index == 167) return substitute(original, {{"The A Button", ControlA}});
+        if (index == 2) return substitute(original, {{"The A button let's", a, {}, " lets"}});
+        if (index == 167) return substitute(original, {{"The A Button", a}});
         break;
     case 6:
-        if (index == 70) return substitute(original, {{" the\nB Button", ControlB, "\n"}});
-        if (index == 71) return substitute(original, {pressB});
+        if (index == 70 || index == 71) {
+            const auto cancel = compact(hints::label(ControlB));
+            if (cancel.empty() || cancel.size() > 8) return original;
+            return instructions(original, {"GBA links do not", "work on desktop.", cancel + " cancels.",
+                                           "No data was sent.", "Press " + cancel, "to return."});
+        }
         break;
     case 8:
-        if (index == 4) return substitute(original, {{"The A button", ControlA}});
+        if (index == 4) return substitute(original, {{"The A button", a}});
         break;
     case 35:
         if (index == 9) return substitute(original, {highlightA});
         break;
     case 41:
         if (index == 213 || index == 214) return substitute(original, {pressA});
-        if (index == 240) return substitute(original, {{"R Button", ControlR}, a});
-        if (index == 243) return substitute(original, {{"START", ControlStart}});
+        if (index == 240) return substitute(original, {{"R Button", hints::rightTriggerLabel()}, {"A Button", a}});
+        if (index == 243) return substitute(original, {{"START", hints::label(ControlStart)}});
         break;
     case 51:
         if ((index >= 196 && index <= 199) || index == 215 || index == 218 || index == 220 ||
@@ -182,7 +248,7 @@ const u8* buttonPrompt(u8 bank, u32 index, const u8* original) {
     case 52:
         if (index == 0) return substitute(original, {highlightA});
         if (index == 11) return substitute(original, {nextA});
-        if (index == 27) return substitute(original, {pressB, a});
+        if (index == 27) return boardTutorial(original);
         break;
     case 62:
         if (index >= 265 && index <= 273 && index != 270) return substitute(original, {pressA});
