@@ -32,6 +32,16 @@ if(WIN32)
         --enable-cross-compile --target-os=mingw64 --arch=x86_64)
     set(ffmpeg_libraries "${ffmpeg}/lib/libavcodec.dll.a" "${ffmpeg}/lib/libavutil.dll.a")
     set(ffmpeg_runtime "${ffmpeg}/bin/avcodec-63.dll" "${ffmpeg}/bin/avutil-61.dll")
+elseif(ANDROID)
+    set(ffmpeg_target android-ffmpeg)
+    set(ffmpeg_jobs 1)
+    get_filename_component(ffmpeg_toolchain "${CMAKE_C_COMPILER}" DIRECTORY)
+    set(ffmpeg_options --target-os=android --arch=aarch64 --enable-cross-compile
+        "--cc=toolchain/clang --target=${CMAKE_C_COMPILER_TARGET}"
+        "--cxx=toolchain/clang++ --target=${CMAKE_CXX_COMPILER_TARGET}"
+        --ar=toolchain/llvm-ar --ranlib=toolchain/llvm-ranlib --nm=toolchain/llvm-nm)
+    set(ffmpeg_libraries "${ffmpeg}/lib/libavcodec.so" "${ffmpeg}/lib/libavutil.so")
+    set(ffmpeg_runtime ${ffmpeg_libraries})
 elseif(AWL_LINUX_SYSROOT)
     set(ffmpeg_target linux-ffmpeg)
     set(AWL_LINUX_JOBS 2 CACHE STRING "Parallel jobs in Linux dependency builds")

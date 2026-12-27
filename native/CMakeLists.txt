@@ -19,6 +19,12 @@ if(ANDROID)
     if(NOT CMAKE_ANDROID_ARCH_ABI STREQUAL "arm64-v8a")
         message(FATAL_ERROR "The Android compile check requires -DANDROID_ABI=arm64-v8a.")
     endif()
+    option(AWL_ANDROID_HEADLESS "Link the Android replay runner and static scenes" OFF)
+    if(AWL_ANDROID_HEADLESS)
+        set(AWL_AURORA OFF)
+        set(AWL_STATIC_MODULES ON)
+        include(android/dependencies.cmake)
+    endif()
 elseif(WIN32)
     include(windows/dependencies.cmake)
 elseif(APPLE)
@@ -40,7 +46,7 @@ execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/too
                 OUTPUT_FILE "${CMAKE_CURRENT_BINARY_DIR}/units.cmake" COMMAND_ERROR_IS_FATAL ANY)
 include("${CMAKE_CURRENT_BINARY_DIR}/units.cmake")
 
-if(NOT ANDROID)
+if(NOT ANDROID OR AWL_ANDROID_HEADLESS)
     include(CTest)
     include(aurora.cmake)
 endif()
@@ -85,8 +91,8 @@ set_source_files_properties("${root}/src/game/methods/Logic800D45D0.cpp"
                             "${root}/src/wlp1/methods/Logic00013E3C.cpp"
     PROPERTIES COMPILE_OPTIONS "-fmacro-prefix-map=${source_root}/=")
 
-# Android currently checks only the four game images, without a platform or launcher.
-if(ANDROID)
+# Keep the four-image Android compile check independent of host tools and multimedia libraries.
+if(ANDROID AND NOT AWL_ANDROID_HEADLESS)
     return()
 endif()
 

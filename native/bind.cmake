@@ -6,9 +6,14 @@ if(WIN32 OR APPLE)
 endif()
 if(AWL_STATIC_MODULES)
     # COFF and Mach-O lack ELF's objcopy visibility and partial link support.
+    # Keep all three Android scenes inside the runner to avoid runtime module searches.
     # Bind Clang IR before lowering it to the target's native object format.
     foreach(image game wlp0 wlp1 wlp2)
         target_compile_options(${image}-objects PRIVATE -S -emit-llvm -Wno-unused-command-line-argument)
+        if(ANDROID)
+            # NDK release builds include debug metadata in the IR by default.
+            target_compile_options(${image}-objects PRIVATE -g0)
+        endif()
         if(NOT image STREQUAL "game")
             target_compile_options(${image}-objects PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:-fno-use-cxa-atexit>")
         endif()

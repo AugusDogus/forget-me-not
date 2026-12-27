@@ -24,6 +24,8 @@
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include <windows.h>
+#elif defined(__ANDROID__)
+#include "android/context.h"
 #else
 #include <ucontext.h>
 #endif
@@ -54,7 +56,11 @@ struct Thread {
         if (entry && fiber) DeleteFiber(fiber);
     }
 #else
+#ifdef __ANDROID__
+    awl::android::Context context{};
+#else
     ucontext_t context{};
+#endif
     std::unique_ptr<std::byte[]> stack;
 #ifdef AWL_ASAN_CONTEXT
     void* fakeStack{};
@@ -156,6 +162,8 @@ void switchTo(Thread* next) {
 #endif
 #ifdef _WIN32
     SwitchToFiber(next->fiber);
+#elif defined(__ANDROID__)
+    from->context.switchTo(next->context);
 #else
     if (swapcontext(&from->context, &next->context) < 0) fail("swapcontext failed", next->handle);
 #endif
@@ -343,11 +351,16 @@ BOOL OSCreateThread(OSThread* handle, OSThreadEntry entry, void* arg, void*, u32
     }
 #else
     thread.stack = std::make_unique_for_overwrite<std::byte[]>(stackSize);
+#ifdef __ANDROID__
+    if (!thread.context.initialize<beginThread>(thread.stack.get(), stackSize))
+        fail("Cannot initialize Android thread stack", handle);
+#else
     if (getcontext(&thread.context) < 0) fail("getcontext failed", handle);
     thread.context.uc_stack.ss_sp = thread.stack.get();
     thread.context.uc_stack.ss_size = stackSize;
     thread.context.uc_link = nullptr;
     makecontext(&thread.context, beginThread, 0);
+#endif
 #endif
     return TRUE;
 }
