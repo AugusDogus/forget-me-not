@@ -21,6 +21,17 @@ def floating_mismatch(actual, expected):
     return actual != expected and (actual in ("float", "double") or expected in ("float", "double"))
 
 
+def narrow_argument(actual, expected, index):
+    if not actual.startswith("i") or not (expected.startswith("i") or expected == "ptr"):
+        return False
+    # Win64 may write only the low byte or word of a register. Writing a
+    # 32-bit register clears its high bits, but a 32-bit stack store does not.
+    written = max(8, int(actual[1:]))  # Clang passes i1 booleans as bytes.
+    if index <= 4 and written == 32:
+        written = 64
+    return written < (64 if expected == "ptr" else int(expected[1:]))
+
+
 def check(folder):
     definitions, aliases, imports = {}, {}, []
     for unit in linked_units(folder):
@@ -48,10 +59,8 @@ def check(folder):
         if result != "void" and floating_mismatch(result, returns):
             errors.append(f"{caller} expects {result} from {name}, but {owner} returns {returns}.")
         # Win64 assigns integer and floating registers by argument position.
-        # Stack slots after the fourth argument also need a full-width pointer.
         for index, (actual, wanted) in enumerate(zip(supplied, expected), 1):
-            narrow = index > 4 and wanted in ("ptr", "i64") and actual not in ("ptr", "i64")
-            if floating_mismatch(actual, wanted) or narrow:
+            if floating_mismatch(actual, wanted) or narrow_argument(actual, wanted, index):
                 errors.append(f"{caller} passes {actual} to {name} argument {index}, but {owner} expects {wanted}.")
     if errors:
         sys.exit("Check the host declarations and symbol bindings.\n" + "\n".join(sorted(errors)))
