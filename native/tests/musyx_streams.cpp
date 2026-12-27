@@ -4,6 +4,7 @@
 #include "game/Memory.h"
 #include "game/SoundPlayback.h"
 #include "game/Task.h"
+#include "sdk/audio.h"
 #include "sdk/boot.h"
 #include "sdk/dvd.h"
 #include "sdk/musyx.h"
@@ -32,18 +33,18 @@ void update(TaskManager* tasks) {
 }
 
 struct Refill {
-    alignas(32) u8 silence[0x8000]{};
+    alignas(32) u8 buffer[0x8000]{};
     unsigned calls{}, played{};
     bool wrapped{};
 };
-constexpr u32 samples = sizeof(Refill::silence) * 14 / 8;
+constexpr u32 samples = sizeof(Refill::buffer) * 14 / 8;
 u32 refill(void* first, u32 size, void* second, u32 extra, uaddr token) {
     auto& state = *reinterpret_cast<Refill*>(token);
     const auto offset = state.played % samples;
-    assert(first == state.silence + (offset / 14) * 8);
+    assert(first == state.buffer + (offset / 14) * 8);
     assert(size && size <= samples - offset);
     if (extra) {
-        assert(second == state.silence && offset + size == samples);
+        assert(second == state.buffer && offset + size == samples);
         state.wrapped = true;
     }
     // Leave one partial update for the game thread to retry.
@@ -52,9 +53,9 @@ u32 refill(void* first, u32 size, void* second, u32 extra, uaddr token) {
     return consumed;
 }
 
-void silentBuffer() {
+void streamBuffer() {
     Refill state;
-    const auto id = sndStreamAllocEx(255, state.silence, samples, 48000, 127, 64, 0, 0, 0, 0,
+    const auto id = sndStreamAllocEx(255, state.buffer, samples, 48000, 127, 64, 0, 0, 0, 0,
                                      0x30001, refill, reinterpret_cast<uaddr>(&state), nullptr);
     assert(id != invalidId);
     s16 coefficients[8][2]{};
@@ -72,7 +73,19 @@ void silentBuffer() {
         awl::vi::retrace();
     }
     assert(state.played > samples && state.wrapped);
+    // A constant ADPCM signal on the same live stream, no predictor history.
+    for (unsigned i = 0; i < sizeof(state.buffer); i += 8) {
+        state.buffer[i] = 11;
+        std::fill_n(state.buffer + i + 1, 7, 0x11);
+    }
+    sndStreamARAMUpdate(id, 0, samples, 0, 0);
+    awl::audio::setLevels(100, 100, 0);
     for (int i = 0; i < 5; ++i) assert(awl::musyx::render(block));
+    assert(std::all_of(block.begin(), block.end(), [](s16 sample) { return sample > 0; }));
+    awl::audio::setLevels(100, 0, 100);
+    assert(awl::musyx::render(block));
+    assert(std::all_of(block.begin(), block.end(), [](s16 sample) { return sample == 0; }));
+    awl::audio::setLevels(100, 100, 100);
     sndStreamDeactivate(id);
     const auto calls = state.calls;
     awl::vi::retrace();
@@ -94,7 +107,7 @@ int main(int argc, char** argv) {
     awl::musyx::configure(awl::musyx::Output::Offline);
     auto* sound = AwlCreateSoundManager("test", 2);
     assert(awl::musyx::stats().output == awl::musyx::Output::Offline);
-    silentBuffer();
+    streamBuffer();
 
     assert(LoadStreamHeaderArchive(sound));
     // Exercise both sides of the DVD callback and group recycling. Never

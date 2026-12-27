@@ -5,6 +5,7 @@
 #include "game/RecordPlayer.h"
 #include "game/SoundPlayback.h"
 #include "game/Task.h"
+#include "sdk/audio.h"
 #include "sdk/boot.h"
 #include "sdk/dvd.h"
 #include "sdk/musyx.h"
@@ -96,6 +97,7 @@ int main(int argc, char** argv) {
     DvdErrorScreen errors;
     FileManager files;
     auto* tasks = new ("test", 1) TaskManager;
+    awl::audio::setLevels(100, 0, 100);
     awl::musyx::configure(awl::musyx::Output::Offline);
     auto* sound = AwlCreateSoundManager("test", 2);
     void* archives = AwlGetSoundArchives(sound);
@@ -120,6 +122,25 @@ int main(int argc, char** argv) {
     check(voice == invalidId && !FindNextSoundEffectVoice(sound->voices, 1, nullptr),
           "The sound manager did not release the finished menu voice");
 
+    awl::audio::setLevels(100, 100, 0);
+    check(PlaySoundEffect(sound, 1, &voice) != -1, "Muting effects prevented playback");
+    awl::audio::pause(true);
+    const auto paused = mix(45);
+    check(!paused.left && !paused.right && sndFXCheck(voice) == voice,
+          "The options menu advanced a paused voice");
+    awl::audio::pause(false);
+    const auto disabled = mix(45);
+    check(!disabled.left && !disabled.right && sndFXCheck(voice) == invalidId,
+          "Muting effects did not let the sound finish silently");
+    update(tasks);
+    awl::audio::setLevels(50, 0, 50);
+    check(PlaySoundEffect(sound, 1, nullptr) != -1, "Could not play a reduced effect");
+    const auto reduced = mix(45);
+    check(reduced.left * 5 > menu.left && reduced.left * 3 < menu.left &&
+              reduced.right * 5 > menu.right && reduced.right * 3 < menu.right,
+          "Master and effects gains did not combine");
+    update(tasks);
+    awl::audio::setLevels(100, 100, 100);
     sndMasterVolume(0, 0, 0, 1);
     mix(5);
     check(PlaySoundEffect(sound, 1, nullptr) != -1, "Muted effect failed to start");

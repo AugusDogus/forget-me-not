@@ -103,6 +103,7 @@ void initOutput(u8 voices, u8 music, u8 effects, u8 studios, u32 flags, u32 byte
         return;
     }
     state.output = requested;
+    if (state.paused && requested == Output::Device) pc::sndPCPauseAudio(true);
 }
 
 // The SDK's validity lookup is unlocked. Speed and resume assume a live
@@ -138,9 +139,22 @@ bool validParameters(const pc::SND_PLAYPARA& params) {
 awl::musyx::Stats awl::musyx::stats() { return state; }
 void awl::musyx::configure(Output output) { requested = output; }
 
+void awl::musyx::setLevels(int master, int music, int effects) {
+    pc::sndPCSetMixLevels(master, music, effects);
+}
+
+void awl::musyx::pause(bool value) {
+    state.paused = value;
+    if (state.output == Output::Device) pc::sndPCPauseAudio(value);
+}
+
 bool awl::musyx::render(std::span<s16> stereo) {
-    return state.output == Output::Offline && stereo.size() % 2 == 0 &&
-           pc::sndPCRender(stereo.data(), stereo.size() / 2);
+    if (state.output != Output::Offline || stereo.size() % 2) return false;
+    if (state.paused) {
+        std::fill(stereo.begin(), stereo.end(), 0);
+        return true;
+    }
+    return pc::sndPCRender(stereo.data(), stereo.size() / 2);
 }
 
 void awl::musyx::pump() {

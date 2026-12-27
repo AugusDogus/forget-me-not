@@ -17,12 +17,14 @@ struct Stats {
     u32 groups{}, aramBytes{};
     s32 outputMode{};
     u8 musicVolume{}, effectsVolume{};
-    bool initialized{};
+    bool initialized{}, paused{};
     Output output{};
 };
 
 Stats stats();
 void configure(Output output);
+void setLevels(int master, int music, int effects);
+void pause(bool paused);
 bool render(std::span<s16> stereo);
 void pump();
 

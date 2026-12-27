@@ -43,6 +43,10 @@ bool sndPCSetSynchronization(void (*enter)(void), void (*leave)(void));
 bool sndPCRender(s16* output, size_t frames);
 SND_PC_RENDER_INFO sndPCGetRenderInfo(void);
 
+/* Independent host levels in percent. The music level includes streamed
+ * voices. All three default to 100 and persist across sndQuit. */
+void sndPCSetMixLevels(int master, int music, int effects);
+
 /* Optional application mixer, called once per completed 5 ms cycle with the
  * interleaved output before it is queued. Runs under the render lock; it must
  * not allocate, block or reenter sndPCRender. Passing NULL detaches it.

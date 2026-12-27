@@ -32,6 +32,16 @@ static s32 depop[8][11][DEPOP_RING];
 static s32 lastContribution[SYNTH_MAX_VOICES][11];
 static u32 depopCursor, renderOffset;
 
+static int masterLevel = 100, musicLevel = 100, effectsLevel = 100;
+
+void sndPCSetMixLevels(int master, int music, int effects) {
+  hwIRQEnterCritical();
+  masterLevel = CLAMP(master, 0, 100);
+  musicLevel = CLAMP(music, 0, 100);
+  effectsLevel = CLAMP(effects, 0, 100);
+  hwIRQLeaveCritical();
+}
+
 void salPCBeginCycle(u64 tick) {
   cycleTick = tick;
   u32 rate = salPCMixRate();
@@ -295,6 +305,14 @@ static int renderVoiceSegment(DSPvoice *vp, s32 *mainL, s32 *mainR, s32 *mainS, 
   }
 #endif
 
+  /* Streams reserve an FX voice with voiceBlock. Scale the local envelope
+   * for both dry and AUX sends, leaving the game's faders and timing intact. */
+  const SYNTH_VOICE *voice = &synthVoice[voiceIdx];
+  const int level = voice->fxFlag && !voice->block ? effectsLevel : musicLevel;
+  if (level != 100) {
+    adsrStart = adsrStart * level / 100;
+    adsrEnd = adsrEnd * level / 100;
+  }
   applyITD(vp, state, nSamples, frameOffset);
   lastContribution[voiceIdx][0] =
       mixRampChannel(mainL ? mainL + frameOffset : NULL, itdOutput[0], nSamples, (s16)vp->lastVolL,
@@ -675,6 +693,9 @@ void salCtrlDsp(s16 *dest) {
         frame[rear + 1] = clamp16(right);
       }
     }
+    if (masterLevel != 100)
+      for (u32 i = 0; i < cycleFrames * channels; ++i)
+        dest[i] = dest[i] * masterLevel / 100;
   }
 }
 
