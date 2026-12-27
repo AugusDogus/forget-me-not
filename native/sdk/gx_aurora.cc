@@ -1,5 +1,8 @@
 // Compiled with Aurora's Dolphin headers, separately from the original game.
 #include "gx_renderer.h"
+#ifdef _WIN32
+#include "../paths.h"
+#endif
 
 #include <aurora/aurora.h>
 #include <aurora/event.h>
@@ -11,6 +14,7 @@
 
 #include <atomic>
 #include <bit>
+#include <cerrno>
 #include <chrono>
 #include <cstdio>
 #include <cstring>
@@ -79,8 +83,16 @@ void saveFrame(u32 width, u32 height) {
     image.width = width;
     image.height = height;
     image.format = PNG_FORMAT_RGBA;
-    if (!png_image_write_to_file(&image, state.screenshot.c_str(), false, rgba.data(), 0, nullptr)) {
-        std::fprintf(stderr, "Could not save %s. %s\n", state.screenshot.c_str(), image.message);
+#ifdef _WIN32
+    auto* output = _wfopen(fromUtf8(state.screenshot).c_str(), L"wb");
+#else
+    auto* output = std::fopen(state.screenshot.c_str(), "wb");
+#endif
+    const bool written = output && png_image_write_to_stdio(&image, output, false, rgba.data(), 0, nullptr);
+    const bool closed = output && std::fclose(output) == 0;
+    if (!written || !closed) {
+        const char* reason = image.message[0] ? image.message : std::strerror(errno);
+        std::fprintf(stderr, "Could not save %s. %s\n", state.screenshot.c_str(), reason);
         unsupported("capture", "Check the destination directory and available disk space");
     }
     state.screenshot.clear();
