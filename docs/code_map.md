@@ -17,7 +17,12 @@ The [startup routine](../libs/pikmin2/src/Dolphin/os/__start.c) at `0x80003154` 
 | Characters | [Movement](../src/game/ActorMovement.cpp), [model](../src/game/ActorModel.cpp), [skeleton](../src/game/Skeleton.cpp), [animation](../src/game/Animation.cpp) |
 | Module entry points | [Minigames](../src/wlp0/RelocationMinigame.cpp), [console](../src/wlp1/RelocationConsole.cpp), [rooms](../src/wlp2/RelocationRoom.cpp) |
 
-The [README map](../README.md) groups neighboring functions in the main executable by their most common purpose. For example, the livestock range includes riding, feeding and animal movement. A system can also have code in other ranges. The three red tiles each represent a whole module, including any shared routines linked into that module.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/progress-dark.svg">
+  <img alt="PowerPC code size by game system and module" src="../assets/progress.svg">
+</picture>
+
+The [map](../assets/progress.svg) groups neighboring functions in the main executable by their most common purpose. For example, the livestock range includes riding, feeding and animal movement. A system can also have code in other ranges. The three red tiles each represent a whole module, including any shared routines linked into that module.
 
 [The generator](../assets/progress.py) sums the function sizes in the four [symbol lists](../config/GYWEE9). Rectangle areas represent bytes of PowerPC code, with the displayed sizes rounded to the nearest KiB. The labels are a reading guide. The boundaries between original source files are unknown.
 

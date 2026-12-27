@@ -2,46 +2,58 @@
 
 # Forget-Me-Not
 
-[![Linux](https://img.shields.io/badge/Linux-x86__64-35745e)](native/README.md)
+[![Linux](https://img.shields.io/badge/Linux-x86__64-35745e)](native/linux/README.md)
+[![Windows](https://img.shields.io/badge/Windows-x64-2264ae)](native/windows/README.md)
+[![macOS](https://img.shields.io/badge/macOS-Intel%20%2B%20Apple%20Silicon-555a62)](native/macos/README.md)
 [![GameCube](https://img.shields.io/badge/GameCube-100%25%20matching-486a98)](docs/code_map.md#what-matches)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
-A native Linux port of *Harvest Moon: A Wonderful Life* for GameCube. Forget-Me-Not is a separate fork of the [matching decompilation](https://github.com/AugusDogus/hmawl). The game runs its own [main loop](src/game/Main.cpp), scene modules, dialogue scripts and drawing code. Aurora renders its GameCube graphics commands and SDL3 handles controllers and sound.
+<img align="right" width="64" height="64" src="assets/Forget-Me-Not.png" alt="The dog from the GameCube memory card">
+
+A native desktop port of *Harvest Moon: A Wonderful Life* for GameCube. It runs the original [game loop](src/game/Main.cpp), scene modules, dialogue, farming and family systems from the [matching decompilation](https://github.com/AugusDogus/hmawl). No emulator is needed to play.
 
 > [!IMPORTANT]
-> You need your own US revision 0 disc image (`GYWEE9`) to play. The game, disc image, movies and sound data are not included. The launcher reads the ISO in place and checks it before starting.
+> Bring your own US revision 0 disc image (`GYWEE9`). A complete ISO or lossless RVZ works. The launcher verifies the disc and reads the game data in place. The disc, movies and audio are not included.
 
-**Playable, still in development.** A controller replay has gone from a blank memory card through all six chapters, the credits and back to the title screen. Separate tests cover growing crops, raising animals, shipping milk, fishing, excavation and all three minigames. These are selected routes through the game. Keep a backup of your saves. The matching badge covers the GameCube build only.
+## Play
 
-## Play on Linux
+Open the game and choose the image when prompted. You can also put `game.iso` or `game.rvz` beside the executable or Mac app. Leave the rest of the package together.
 
-Install Clang and LLVM tools (LLD, llvm-nm, llvm-cxxfilt and llvm-objcopy), CMake 3.25+, Ninja, Cargo, Python 3.10+, pkg-config and the development packages for SDL3, libpng, libavcodec and libavutil. Use a Vulkan-capable driver. The first build downloads Aurora, its graphics dependencies and the Rust demangler.
+| System | Launch | Build guide |
+| --- | --- | --- |
+| Linux x86-64 | Extract the archive and run `hmawl` with a Vulkan driver. | [Development build](native/README.md#build-on-linux) · [Portable archive](native/linux/README.md) |
+| Windows x64 | Extract the ZIP and open `hmawl.exe`. Keep the DLLs beside it. | [Cross-build on Linux](native/windows/README.md) |
+| macOS 13+ | Open `Forget-Me-Not.app`. Use the Universal build for both Intel and Apple Silicon. | [Mac and Universal builds](native/macos/README.md) |
 
-From this directory, run the following commands. Replace the quoted ISO path with your own.
+Building locally on Linux with the [development packages](native/README.md#build-on-linux) installed takes two commands.
 
 ```sh
-./build-linux.sh "/path/to/Harvest Moon.iso"
+./build-linux.sh
 build/linux/hmawl
 ```
 
-The script checks your disc, links it at `orig/GYWEE9/game.iso` and builds the game. Run `./build-linux.sh` again to rebuild. You can also pass `--iso PATH` directly to the game. Keep the three `libwlp*.so` files beside the executable. The game loads them as you move between scenes.
+**Start a farm.** Use W and S or the left stick to select New Game. Space confirms, Shift cancels and WASD moves. Press X for the shortcut menu and Q or E to change categories. Press Esc or Back + Start for display, sound and [control settings](native/README.md#controls). F11 toggles fullscreen.
 
-**Start with a gamepad or keyboard.** On the title screen, use W and S to choose New Game or Continue. Press Space to confirm and Shift to cancel. Move with WASD. X opens the shortcut menu, Q and E change categories, and Enter presses Start. F11 toggles fullscreen. See [all controls](native/README.md#controls).
+**Save at the diary by the bed.** Creating a file when you start prepares the memory card. The first diary entry saves your progress. Choose Continue next time. Both entries share one [card file](native/README.md#saves-and-settings). Back it up before updating.
 
-**Save from the diary by the bed.** Creating a file at New Game prepares the card. The first diary entry records your progress. Choose Continue next time. Both diary entries live in `~/.local/share/forget-me-not/GYWEE9.awlcard` (under `$XDG_DATA_HOME` if set). To use another card, pass `--card DIRECTORY`. Keep native saves separate from Dolphin cards.
+For a quicker test, [start on the first morning](native/README.md#start-on-the-first-morning) with a recorded introduction and a separate card.
 
-To skip the introduction on a test farm, follow [Start on the first morning](native/README.md#start-on-the-first-morning). It uses recorded controller inputs to create a separate save from scratch.
+## What works
+
+A [controller replay](native/tests/chapter.py) has played all six chapters, watched the credits, returned to the title and reloaded the final diary. It sleeps through much of the calendar. Separate routes cover crops and hybrids, raising animals, shipping milk, fishing, excavation, shop orders and the three minigames.
+
+This is a work in progress. Some events and combinations of choices remain untested. The [GBA link](native/sdk/gba.cpp) reports a disconnected device. Movie timing can differ from the disc during loading. The GameCube matching badge applies to the original four binaries.
 
 ## How it works
 
-- [Native guide](native/README.md) covers saves, input recordings, the headless build and tests.
-- [Dolphin comparisons](native/reference/README.md) check the same controller input against the original game one frame at a time.
-- [Code map](docs/code_map.md) shows where the farm, valley, menus and engine live. [How the game runs](docs/how_the_game_runs.md) follows a frame, a resident's schedule and a trip to the memory card.
-- [Contributing](docs/contributing.md) covers comparing changes with the original GameCube binaries.
+- [Native guide](native/README.md) covers controls, saves, input recordings, tests and platform differences.
+- [Dolphin comparisons](native/reference/README.md) check 98,643 game-state frames and 482 distinct pictures across six routes.
+- [Code map](docs/code_map.md) locates the farm, valley, menus and engine. [How the game runs](docs/how_the_game_runs.md) follows a frame, a resident's schedule and a trip to the memory card.
+- [Contributing](docs/contributing.md) explains how to test a change on desktop and check the original GameCube binaries.
 
 ## GameCube build
 
-The same source can still build the US disc's main executable and all three loadable modules byte for byte. This optional check uses [uv](https://docs.astral.sh/uv/) on x86-64 Linux.
+The same source still builds the US disc's main executable and all three loadable modules byte for byte. This optional check uses [uv](https://docs.astral.sh/uv/) on x86-64 Linux.
 
 ```sh
 uv run ./build.sh "/path/to/Harvest Moon.iso"
@@ -51,6 +63,6 @@ Look for `4 files OK`. After source changes, run `uv run ninja`. The [expected h
 
 ## Credits
 
-Based on [hmawl](https://github.com/AugusDogus/hmawl), including research by [ChrisNonyminus](https://github.com/ChrisNonyminus/hmawl) and [AWL-Native](https://github.com/meiameiameia/AWL-Native). The native platform draws on the approach used for [Tak 2](https://github.com/AugusDogus/tak2), [Aurora](https://github.com/encounter/aurora) and [AxioDL's MusyX](https://github.com/AxioDL/musyx). See [prior work and licenses](THIRD_PARTY.md) for the full list.
+Based on [hmawl](https://github.com/AugusDogus/hmawl), including research by [ChrisNonyminus](https://github.com/ChrisNonyminus/hmawl) and [AWL-Native](https://github.com/meiameiameia/AWL-Native). The native platform draws on the approach used for [Tak 2](https://github.com/AugusDogus/tak2). It uses [Aurora](https://github.com/encounter/aurora) for GameCube graphics commands, [SDL3](https://www.libsdl.org/) for input and output, [MusyX](https://github.com/AxioDL/musyx) for audio and [nod](https://github.com/encounter/nod) for packed disc images.
 
-The project's own code is licensed under [GPL-3.0](LICENSE). Third-party code keeps its original licenses. The game and title artwork belong to their respective rights holders. This project is unaffiliated with them.
+The project's own code is licensed under [GPL-3.0](LICENSE). Third-party code keeps its original licenses. The game, artwork and trademarks belong to their respective rights holders. This project is unaffiliated with them. See [prior work and licenses](THIRD_PARTY.md).

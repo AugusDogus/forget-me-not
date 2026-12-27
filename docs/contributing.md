@@ -1,10 +1,10 @@
 # Contributing
 
-## Linux port
+## Native port
 
 Use the [native build and test guide](../native/README.md#test-without-a-window) to reproduce a bug. Include the starting chapter, room and actions. For a controller replay, describe the initial diary and include only the input tape. Keep disc data and memory cards out of commits.
 
-Platform code lives in [native](../native). For changes to the shared game code, use `AWL_HOST` where the Linux and GameCube calling conventions or layouts differ. Check a gameplay fix with a focused native test and keep the four GameCube binaries identical to the US release. The [Dolphin comparison guide](../native/reference/README.md) covers frame-by-frame checks.
+Platform code lives in [native](../native). For changes to the shared game code, use `AWL_HOST` where desktop and GameCube calling conventions or layouts differ. Check a gameplay fix with a focused native test and keep the four GameCube binaries identical to the US release. The [Dolphin comparison guide](../native/reference/README.md) covers frame-by-frame checks.
 
 GitHub Actions checks the native source inventory and PowerPC disc layouts without a game image. Run these checks locally from the repository root.
 
