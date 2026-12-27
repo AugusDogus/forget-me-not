@@ -11,6 +11,7 @@
 extern "C" {
 #ifdef AWL_HOST
 void SetFacilityAnimationRate(MiniObjectFacility*, f32);
+void AwlOfferBookshelfOptions();
 
 static inline void SetFacilitySpeed(MiniObjectFacility* self, f32 speed) {
     SetFacilityAnimationRate(self, speed);
@@ -209,6 +210,10 @@ bool IsScheduleEventAvailable(void*);
 s32 HandleMiniFacilityOption(MiniObjectFacility* self, StateEvent*) {
 #ifdef AWL_HOST
     ChoiceMenu* menu = self->menu;
+    if (facilityInteractionConfigs[self->kind].parameter == 0x99 &&
+        menu->state == &choiceMenuStateHandlers[ChoiceState::Active]) {
+        AwlOfferBookshelfOptions();
+    }
 #else
     void* menu = Field<void*>(self, 0xD8);
 #endif

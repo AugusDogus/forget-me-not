@@ -608,6 +608,14 @@ extern "C" void HandleChoiceMenuInput(ChoiceMenu* self) {
     }
 }
 
+#ifdef AWL_HOST
+// Construct the same bound text renderer used for the game's choice menus.
+extern "C" void AwlDrawOptionText(const u8* text, int font, float x, float y, u32 color) {
+    DialogText renderer(font, x, y, 0.5f, 0.0f, color, 0x000000FF);
+    DrawOutlinedText(&renderer, text, 0, 0, 0);
+}
+#endif
+
 extern "C" void DrawActiveChoiceMenu(ChoiceMenu* self) {
     DrawAgcWindowIfVisible(self->panel);
     MenuPoint point;

@@ -1,0 +1,139 @@
+#include "menu_scene.h"
+#include "options.h"
+#include "sdk/gx_display.h"
+
+namespace {
+using namespace menu_test;
+using namespace awl;
+
+void key(Options& menu, SDL_Scancode code, bool repeat = false) {
+    SDL_Event event{};
+    event.key.type = SDL_EVENT_KEY_DOWN;
+    event.key.scancode = code;
+    event.key.repeat = repeat;
+    menu.event(event);
+}
+
+void button(Options& menu, SDL_GamepadButton button, SDL_JoystickID pad = 1, bool down = true) {
+    SDL_Event event{};
+    event.gbutton.type = down ? SDL_EVENT_GAMEPAD_BUTTON_DOWN : SDL_EVENT_GAMEPAD_BUTTON_UP;
+    event.gbutton.which = pad;
+    event.gbutton.button = button;
+    menu.event(event);
+}
+
+void draw(Options& menu) {
+    const auto before = gx::stats();
+    const auto frame = GetFrameCount();
+    menu.draw();
+    const auto after = gx::stats();
+    check(after.textures > before.textures && after.draws > before.draws &&
+              after.unsupported == before.unsupported && frame == GetFrameCount(),
+          "Options must use the game's textures and leave the game clock paused");
+}
+
+void displayAndSound() {
+    Settings settings;
+    Options menu(settings, {});
+    key(menu, SDL_SCANCODE_ESCAPE, true);
+    check(!menu.active(), "Key repeat reopened options");
+    key(menu, SDL_SCANCODE_ESCAPE);
+    check(menu.active(), "Escape did not open options");
+    draw(menu);
+    key(menu, SDL_SCANCODE_RETURN);
+    key(menu, SDL_SCANCODE_RIGHT);
+    check(settings.fullscreen, "Fullscreen did not toggle");
+    key(menu, SDL_SCANCODE_DOWN);
+    key(menu, SDL_SCANCODE_RIGHT);
+    key(menu, SDL_SCANCODE_ESCAPE);
+    key(menu, SDL_SCANCODE_ESCAPE);
+    check(!menu.active() && settings.aspect == gx::Aspect::Wide && gx::display().width == 796,
+          "Closing immediately after a display change lost the new aspect ratio");
+
+    key(menu, SDL_SCANCODE_ESCAPE);
+    key(menu, SDL_SCANCODE_RETURN);
+    draw(menu);
+    key(menu, SDL_SCANCODE_DOWN);
+    key(menu, SDL_SCANCODE_DOWN);
+    key(menu, SDL_SCANCODE_RETURN);
+    key(menu, SDL_SCANCODE_ESCAPE);
+    check(settings.fullscreen, "Canceling Defaults changed the display settings");
+    key(menu, SDL_SCANCODE_RETURN);
+    key(menu, SDL_SCANCODE_RETURN);
+    check(settings == Settings{} && gx::display().width == 640, "Display defaults did not take effect");
+
+    key(menu, SDL_SCANCODE_ESCAPE);
+    key(menu, SDL_SCANCODE_DOWN);
+    key(menu, SDL_SCANCODE_RETURN);
+    for (int i = 0; i < 23; ++i) key(menu, SDL_SCANCODE_LEFT, true);
+    for (int i = 0; i < 3; ++i) {
+        key(menu, SDL_SCANCODE_DOWN);
+        key(menu, SDL_SCANCODE_LEFT);
+    }
+    draw(menu);
+    check(!settings.master && settings.music == 95 && settings.effects == 95 && settings.controls.rumble == 95,
+          "Volume controls changed a neighboring value or wrapped below zero");
+    key(menu, SDL_SCANCODE_ESCAPE);
+    key(menu, SDL_SCANCODE_ESCAPE);
+    check(!menu.active(), "Back did not resume play");
+}
+
+void remap() {
+    Settings settings;
+    Options menu(settings, {});
+    button(menu, SDL_GAMEPAD_BUTTON_BACK);
+    button(menu, SDL_GAMEPAD_BUTTON_START, 2);
+    check(!menu.active(), "Buttons from different gamepads opened options");
+    button(menu, SDL_GAMEPAD_BUTTON_START);
+    button(menu, SDL_GAMEPAD_BUTTON_START, 1, false);
+    button(menu, SDL_GAMEPAD_BUTTON_BACK, 1, false);
+    check(menu.active(), "Back and Start did not open options");
+    button(menu, SDL_GAMEPAD_BUTTON_DPAD_DOWN);
+    button(menu, SDL_GAMEPAD_BUTTON_DPAD_DOWN);
+    button(menu, SDL_GAMEPAD_BUTTON_SOUTH);
+    button(menu, SDL_GAMEPAD_BUTTON_SOUTH);
+    draw(menu);
+    key(menu, SDL_SCANCODE_F11);
+    key(menu, SDL_SCANCODE_X);
+    check(settings.controls.keys[ControlA] == SDL_SCANCODE_X &&
+              settings.controls.keys[ControlX] == SDL_SCANCODE_SPACE,
+          "A reserved key interrupted capture or a used key did not swap");
+    key(menu, SDL_SCANCODE_UP);
+    key(menu, SDL_SCANCODE_UP);
+    draw(menu);
+    key(menu, SDL_SCANCODE_RETURN);
+    key(menu, SDL_SCANCODE_RETURN);
+    check(settings.controls == Controls{}, "Keyboard defaults did not restore both swapped keys");
+
+    button(menu, SDL_GAMEPAD_BUTTON_EAST);
+    button(menu, SDL_GAMEPAD_BUTTON_DPAD_DOWN);
+    button(menu, SDL_GAMEPAD_BUTTON_SOUTH);
+    button(menu, SDL_GAMEPAD_BUTTON_SOUTH);
+    button(menu, SDL_GAMEPAD_BUTTON_EAST);
+    check(settings.controls.buttons[ControlA] == SDL_GAMEPAD_BUTTON_EAST &&
+              settings.controls.buttons[ControlB] == SDL_GAMEPAD_BUTTON_SOUTH,
+          "A physical menu button could not be bound to another game action");
+    button(menu, SDL_GAMEPAD_BUTTON_SOUTH);
+    SDL_Event focus{};
+    focus.type = SDL_EVENT_WINDOW_FOCUS_LOST;
+    menu.event(focus);
+    button(menu, SDL_GAMEPAD_BUTTON_NORTH);
+    focus.type = SDL_EVENT_WINDOW_FOCUS_GAINED;
+    menu.event(focus);
+    button(menu, SDL_GAMEPAD_BUTTON_NORTH);
+    check(settings.controls.buttons[ControlA] == SDL_GAMEPAD_BUTTON_EAST,
+          "A focus change left a gamepad capture active");
+    button(menu, SDL_GAMEPAD_BUTTON_EAST);
+    button(menu, SDL_GAMEPAD_BUTTON_EAST);
+    check(!menu.active(), "Rebinding East made it impossible to exit options");
+}
+
+void options(SceneController&, SaveGame&) {
+    displayAndSound();
+    remap();
+}
+} // namespace
+
+int main(int argc, char** argv) {
+    return menu_test::boot(argc, argv, "options", options);
+}
