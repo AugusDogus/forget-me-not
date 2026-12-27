@@ -22,7 +22,8 @@ def verify(tape: Path, replay: bool) -> None:
     if count >= 1800:
         sys.exit("Closing the window from options did not quit the game")
     # Z (or eight taped D-pad frames), Space, West, Shift, rebound V, South,
-    # Y, the new controller's East and ordinary Enter. No intervening menu keys should appear.
+    # Y, the new controller's East and ordinary Enter. Neither Enter nor
+    # Start used to resume after a disconnect should reach the recording.
     expected = [(8, 2) if replay else (1, 0x10)]
     expected += [(1, button) for button in (0x100, 0x400, 0x200, 0x100, 0x100, 0x800, 0x200, 0x1000)]
     if runs != expected:

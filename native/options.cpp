@@ -12,7 +12,8 @@ bool Options::active() const { return page != Page::Closed; }
 
 int Options::rows() const {
     switch (page) {
-    case Page::Closed: return 0;
+    case Page::Closed:
+    case Page::Disconnected: return 0;
     case Page::Home: return destinations.size();
     case Page::Display: return DisplayCount + 2;
     case Page::Sound: return 6;
@@ -92,6 +93,15 @@ void Options::reset() {
     }
 }
 
+void Options::open(Page destination) {
+    if (active()) return;
+    if (comparing) toggleComparison();
+    saved = settings;
+    horizontal = vertical = 0;
+    page = destination;
+    row = 0;
+}
+
 void Options::close(bool save) {
     const bool quit = page == Page::Quit || page == Page::QuitError;
     if (save && saved && settings != *saved && !saveSettings(file, settings)) {
@@ -105,15 +115,10 @@ void Options::close(bool save) {
 
 void Options::command(Command action) {
     if (!active()) {
-        if (action == Command::Back) {
-            if (comparing) toggleComparison();
-            saved = settings;
-            horizontal = vertical = 0;
-            page = Page::Home;
-            row = 0;
-        }
+        if (action == Command::Back) open(Page::Home);
         return;
     }
+    if (page == Page::Disconnected) return;
     if (mode != Mode::Browse) {
         if (action == Command::Back || (mode == Mode::Reset && action == Command::Accept)) {
             if (action == Command::Accept) reset();
@@ -166,6 +171,11 @@ void Options::command(Command action) {
 
 void Options::key(const SDL_KeyboardEvent& press) {
     usingPad = false;
+    if (page == Page::Disconnected) {
+        if (!press.repeat && (press.scancode == SDL_SCANCODE_RETURN || press.scancode == SDL_SCANCODE_KP_ENTER))
+            close();
+        return;
+    }
     if (press.scancode == SDL_SCANCODE_F11) return;
     if (press.scancode == SDL_SCANCODE_ESCAPE) {
         if (!press.repeat) command(Command::Back);
@@ -196,7 +206,9 @@ void Options::button(const SDL_GamepadButtonEvent& press) {
     if (!down || press.button >= SDL_GAMEPAD_BUTTON_COUNT) return;
     usingPad = true;
     const auto button = static_cast<SDL_GamepadButton>(press.button);
-    if (button == SDL_GAMEPAD_BUTTON_GUIDE ||
+    if (page == Page::Disconnected) {
+        if (button == SDL_GAMEPAD_BUTTON_START && SDL_GetGamepadFromID(press.which)) close();
+    } else if (button == SDL_GAMEPAD_BUTTON_GUIDE ||
         ((button == SDL_GAMEPAD_BUTTON_START || button == SDL_GAMEPAD_BUTTON_BACK) && back && back == start)) {
         command(Command::Back);
     } else if (mode == Mode::Capture) {

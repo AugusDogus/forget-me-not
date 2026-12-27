@@ -19,8 +19,13 @@ public:
     ~Input();
     void configure(const Controls& controls);
     void suspend(bool paused);
+    void resumeFromMenu(bool usingPad);
     void event(const SDL_Event& event);
     PadInput poll();
+    // Borrowed until the next SDL event. Null until a gamepad is used, and
+    // whenever the keyboard supplied the last action.
+    SDL_Gamepad* activeGamepad() const;
+    bool takeGamepadLoss();
 
 private:
     enum class Motor { Unavailable, Stopped, Running };
@@ -44,6 +49,8 @@ private:
     Motor motor = Motor::Unavailable;
     bool focused = true;
     bool suspended = false;
+    bool usingGamepad{};
+    bool gamepadLost{};
 };
 
 } // namespace awl

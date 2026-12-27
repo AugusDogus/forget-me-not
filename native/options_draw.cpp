@@ -237,16 +237,14 @@ extern "C" void AwlOfferBookshelfOptions() { bookshelfFrame = GetFrameCount() + 
 void Options::draw() const {
     if (!active()) return;
     project();
-    const int count = rows();
-    const int visible = std::min(count, 8);
-    const bool binding = page == Page::Keyboard || page == Page::Gamepad;
-    const int first = std::clamp(row - visible / 2, 0, count - visible);
-    const int top = 224 - (visible * 32 + 104) / 2;
-    const int bottom = 448 - top;
-    window(52, top, 536, bottom - top);
-
     std::string_view title;
     switch (page) {
+    case Page::Disconnected:
+        window(52, 148, 536, 152);
+        center("Game paused", 166, mint, 0);
+        center("Controller disconnected", 210);
+        center("Press Enter or Start to resume", 254, yellow);
+        return;
     case Page::Home: title = "Options"; break;
     case Page::Display: title = "Display"; break;
     case Page::Sound: title = "Sound & Rumble"; break;
@@ -257,6 +255,13 @@ void Options::draw() const {
     case Page::SaveError: title = "Could not save"; break;
     case Page::Closed: return;
     }
+    const int count = rows();
+    const int visible = std::min(count, 8);
+    const bool binding = page == Page::Keyboard || page == Page::Gamepad;
+    const int first = std::clamp(row - visible / 2, 0, count - visible);
+    const int top = 224 - (visible * 32 + 104) / 2;
+    const int bottom = 448 - top;
+    window(52, top, 536, bottom - top);
     center(title, top + 10, mint, 0);
     if (binding) text(std::to_string(row + 1) + "/" + std::to_string(count), 486, top + 16);
     for (int i = first; i < first + visible; ++i) {
@@ -316,6 +321,7 @@ void Options::draw() const {
 
 void Options::run(Input& input) {
     if (!gWindowAtlas || !activeMenu || !gPreloadManager || !gPreloadManager->groups[0].textures) return;
+    if (input.takeGamepadLoss()) open(Page::Disconnected);
     const bool title = titleMenu();
     const bool bookshelf = bookshelfFrame && bookshelfFrame == GetFrameCount();
     if (!saved && !title && !bookshelf) return;
@@ -336,7 +342,7 @@ void Options::run(Input& input) {
             if (!gx::shouldQuit()) backdrop(image, white);
         }
         input.configure(settings.controls);
-        input.suspend(false);
+        input.resumeFromMenu(usingPad);
         audio::setLevels(settings.master, settings.music, settings.effects);
         audio::pause(false);
         saved.reset();

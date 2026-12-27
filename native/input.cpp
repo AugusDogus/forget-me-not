@@ -58,9 +58,22 @@ void Input::suspend(bool paused) {
     }
 }
 
+void Input::resumeFromMenu(bool usingPad) {
+    suspend(false);
+    // The controller that closed the menu is now in use, even though the
+    // closing press itself must not reach the game.
+    usingGamepad = usingPad && controller();
+}
+
 SDL_Gamepad* Input::controller() const {
     return gamepads.empty() ? nullptr : gamepads.front().handle.get();
 }
+
+SDL_Gamepad* Input::activeGamepad() const {
+    return usingGamepad ? controller() : nullptr;
+}
+
+bool Input::takeGamepadLoss() { return std::exchange(gamepadLost, false); }
 
 void Input::connect(SDL_JoystickID id) {
     if (std::ranges::find(gamepads, id, &Gamepad::id) != gamepads.end()) return;
@@ -83,6 +96,7 @@ void Input::activate(SDL_JoystickID id) {
 }
 
 void Input::resetController() {
+    usingGamepad = false;
     pressedButtons.reset();
     blockedButtons.reset();
     blockedAxes.reset();
@@ -114,7 +128,13 @@ void Input::event(const SDL_Event& event) {
         if (focused && !suspended && !event.key.repeat &&
             key > SDL_SCANCODE_UNKNOWN && key < SDL_SCANCODE_COUNT) {
             keys[key] = event.type == SDL_EVENT_KEY_DOWN;
-            if (keys[key]) pressedKeys.set(key);
+            if (keys[key]) {
+                pressedKeys.set(key);
+                if (std::ranges::find(controls.keys, key) != controls.keys.end() ||
+                    (key == SDL_SCANCODE_RSHIFT && controls.keys[ControlB] == SDL_SCANCODE_LSHIFT)) {
+                    usingGamepad = false;
+                }
+            }
         }
         break;
     }
@@ -122,10 +142,16 @@ void Input::event(const SDL_Event& event) {
     case SDL_EVENT_GAMEPAD_BUTTON_UP: {
         const auto button = event.gbutton.button;
         if (button >= SDL_GAMEPAD_BUTTON_COUNT) break;
-        if (event.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) activate(event.gbutton.which);
+        if (event.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) {
+            if (!suspended && std::ranges::find(controls.buttons, button) == controls.buttons.end()) break;
+            activate(event.gbutton.which);
+        }
         if (!gamepads.empty() && gamepads.front().id == event.gbutton.which) {
             if (event.type == SDL_EVENT_GAMEPAD_BUTTON_UP) blockedButtons.reset(button);
-            else if (focused && !suspended && !blockedButtons[button]) pressedButtons.set(button);
+            else if (focused && !suspended && !blockedButtons[button]) {
+                usingGamepad = true;
+                pressedButtons.set(button);
+            }
         }
         break;
     }
@@ -135,8 +161,9 @@ void Input::event(const SDL_Event& event) {
         if (event.gaxis.axis >= SDL_GAMEPAD_AXIS_COUNT) break;
         const int magnitude = std::abs(event.gaxis.value);
         if (magnitude > SDL_JOYSTICK_AXIS_MAX / 2) activate(event.gaxis.which);
-        if (magnitude <= center && !gamepads.empty() && gamepads.front().id == event.gaxis.which) {
-            blockedAxes.reset(event.gaxis.axis);
+        if (!gamepads.empty() && gamepads.front().id == event.gaxis.which) {
+            if (magnitude <= center) blockedAxes.reset(event.gaxis.axis);
+            else if (focused && !suspended && !blockedAxes[event.gaxis.axis]) usingGamepad = true;
         }
         break;
     }
@@ -155,7 +182,10 @@ void Input::event(const SDL_Event& event) {
         if (found == gamepads.end()) break;
         const bool active = found == gamepads.begin();
         gamepads.erase(found);
-        if (active) resetController();
+        if (active) {
+            if (usingGamepad && !suspended) gamepadLost = true;
+            resetController();
+        }
         break;
     }
     }

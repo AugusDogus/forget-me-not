@@ -216,6 +216,7 @@ void gamepads() {
     Input input;
     auto* pad = SDL_GetJoystickFromID(first);
     check(pad, "Controller present at startup was not opened");
+    check(!input.activeGamepad(), "An idle controller claimed the controls at startup");
     check(SDL_SetJoystickVirtualAxis(pad, SDL_GAMEPAD_AXIS_LEFTX, SDL_JOYSTICK_AXIS_MIN) &&
               SDL_SetJoystickVirtualAxis(pad, SDL_GAMEPAD_AXIS_LEFTY, SDL_JOYSTICK_AXIS_MAX) &&
               SDL_SetJoystickVirtualAxis(pad, SDL_GAMEPAD_AXIS_RIGHTX, SDL_JOYSTICK_AXIS_MAX) &&
@@ -226,6 +227,7 @@ void gamepads() {
           "Cannot set virtual controls");
     pump(input);
     auto state = input.poll();
+    check(input.activeGamepad() == SDL_GetGamepadFromID(first), "The active controller was not identified");
     check(state.stickX == -1 && state.stickY == -1 && state.cStickX == 1 && state.cStickY == 1,
           "Gamepad axis sign or range incorrect");
     check(state.triggerL == 0 && state.triggerR == 1 && state.buttons == PadA,
@@ -241,6 +243,7 @@ void gamepads() {
     pump(input);
     key(input, SDL_SCANCODE_W);
     state = input.poll();
+    check(!input.activeGamepad(), "A held controller button overrode a fresh keyboard action");
     check(state.stickX == 0 && state.stickY == 1 && state.buttons == PadA,
           "Keyboard and controller state interfered");
     key(input, SDL_SCANCODE_W, false);
@@ -272,6 +275,8 @@ void gamepads() {
     vibration(input, motor);
     check(SDL_DetachVirtualJoystick(first), "Cannot disconnect controller");
     pump(input);
+    check(!input.activeGamepad() && input.takeGamepadLoss() && !input.takeGamepadLoss(),
+          "Losing the active controller must pause play exactly once");
     check(input.poll() == PadInput{}, "Disconnect left a controller button pressed");
     const auto second = SDL_AttachVirtualJoystick(&desc);
     pump(input);
@@ -298,11 +303,25 @@ void gamepads() {
           "Rumble did not follow the active controller");
     check(SDL_SetJoystickVirtualAxis(pad, SDL_GAMEPAD_AXIS_LEFTX, 500), "Cannot simulate idle drift");
     pump(input);
+    check(input.activeGamepad() == SDL_GetGamepadFromID(external), "Drift changed the active input hints");
     check(input.poll().buttons == PadA, "Idle drift on the built-in controller took over gameplay");
+    key(input, SDL_SCANCODE_F12);
+    key(input, SDL_SCANCODE_F12, false);
+    const auto idle = SDL_AttachVirtualJoystick(&desc);
+    pump(input);
+    auto* spare = SDL_GetJoystickFromID(idle);
+    check(spare && SDL_SetJoystickVirtualButton(spare, SDL_GAMEPAD_BUTTON_LEFT_STICK, true),
+          "Cannot press an unbound button on the idle controller");
+    pump(input);
+    check(SDL_DetachVirtualJoystick(idle), "Cannot detach an idle controller");
+    pump(input);
+    check(input.activeGamepad() == SDL_GetGamepadFromID(external) && !input.takeGamepadLoss(),
+          "An unbound input or idle controller disconnect changed the active device");
     check(SDL_SetJoystickVirtualAxis(pad, SDL_GAMEPAD_AXIS_LEFTX, SDL_JOYSTICK_AXIS_MAX),
           "Cannot move the built-in controller's stick");
     pump(input);
     state = input.poll();
+    check(input.activeGamepad() == SDL_GetGamepadFromID(second), "A deliberate movement did not change hints");
     check(state.buttons == PadUp && state.stickX == 1 && !otherMotor.low && motor.low,
           "Deliberate stick movement did not restore the built-in controller");
     check(SDL_SetJoystickVirtualButton(dock, SDL_GAMEPAD_BUTTON_SOUTH, false) &&
@@ -314,9 +333,38 @@ void gamepads() {
           "Controller state was mixed across devices");
     check(SDL_DetachVirtualJoystick(external), "Cannot detach the external controller");
     pump(input);
+    check(input.takeGamepadLoss() && !input.activeGamepad(),
+          "A connected fallback suppressed the active controller disconnect");
     check(input.poll().buttons == PadUp, "Disconnecting the active controller lost the fallback");
+    input.suspend(true);
+    check(SDL_SetJoystickVirtualButton(pad, SDL_GAMEPAD_BUTTON_START, true), "Cannot resume with Start");
+    pump(input);
+    input.resumeFromMenu(true);
+    check(input.activeGamepad() == SDL_GetGamepadFromID(second) && input.poll() == PadInput{},
+          "Resuming with Start did not select the replacement controller or leaked a button");
     check(SDL_DetachVirtualJoystick(second), "Cannot detach second controller");
     pump(input);
+    check(input.takeGamepadLoss(), "Losing the controller that resumed play did not pause again");
+
+    for (bool replay : {false, true}) {
+        const auto id = SDL_AttachVirtualJoystick(&desc);
+        pump(input);
+        auto* device = SDL_GetJoystickFromID(id);
+        check(device && SDL_IsJoystickVirtual(id), "Cannot connect the replacement gamepad");
+        input.suspend(replay);
+        check(SDL_SetJoystickVirtualButton(device, SDL_GAMEPAD_BUTTON_WEST, true), "Cannot press West");
+        pump(input);
+        if (!replay) {
+            key(input, SDL_SCANCODE_W);
+            key(input, SDL_SCANCODE_W, false);
+        }
+        check(!input.activeGamepad(), "A controller displaced the keyboard or claimed a replay");
+        check(SDL_DetachVirtualJoystick(id), "Cannot disconnect the replacement gamepad");
+        pump(input);
+        check(!input.takeGamepadLoss(), "Disconnect interrupted keyboard play or a replay");
+        input.suspend(false);
+        input.poll();
+    }
     keyboard(input);
     remappedKeyboard(input);
 }

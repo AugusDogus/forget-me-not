@@ -79,6 +79,8 @@ void update() {
     static unsigned replayFrame;
     if (replayFrame) {
         check(GetFrameCount() > replayFrame && !awl::musyx::stats().paused, "continue a minimized replay");
+        button(SDL_GAMEPAD_BUTTON_WEST, true);
+        check(SDL_DetachVirtualJoystick(device), "unplug a controller during replay");
         send(SDL_EVENT_WINDOW_RESTORED);
         replayFrame = 0;
     }
@@ -87,6 +89,7 @@ void update() {
         tap(SDL_SCANCODE_F);
         earlyTap = true;
         if (std::getenv("AWL_TEST_REPLAY")) {
+            attach();
             replayFrame = GetFrameCount();
             send(SDL_EVENT_WINDOW_MINIMIZED);
         }
@@ -128,56 +131,83 @@ void update() {
     case 28: button(SDL_GAMEPAD_BUTTON_EAST, true); break;
     case 30: button(SDL_GAMEPAD_BUTTON_EAST, false); break;
 
-    // Unplug a held button, use the keyboard, then connect a new controller.
+    // Losing a held button freezes play until a fresh Enter press.
     case 31: button(SDL_GAMEPAD_BUTTON_SOUTH, true); break;
     case 32: check(SDL_DetachVirtualJoystick(device), "unplug the first controller"); break;
-    case 33: tap(SDL_SCANCODE_Y); break;
-    case 34: attach(); break;
-    case 35: button(SDL_GAMEPAD_BUTTON_EAST, true); break;
-    case 36: button(SDL_GAMEPAD_BUTTON_EAST, false); break;
+    case 33:
+        frame = GetFrameCount();
+        check(paused(), "pause on a controller disconnect");
+        send(SDL_EVENT_KEY_DOWN, SDL_SCANCODE_RETURN, SDL_KMOD_NONE, true);
+        tap(SDL_SCANCODE_ESCAPE);
+        tap(SDL_SCANCODE_Y);
+        break;
+    case 34:
+        check(paused(), "ignore key repeat and other actions while disconnected");
+        tap(SDL_SCANCODE_RETURN);
+        break;
+    case 35: check(!awl::musyx::stats().paused, "resume with Enter"); break;
+    case 36: check(resumed(), "resume keyboard play"); tap(SDL_SCANCODE_Y); break;
+
+    // Reconnecting alone cannot unpause. Hold Start through the first sample.
+    case 37: attach(); break;
+    case 38: button(SDL_GAMEPAD_BUTTON_EAST, true); break;
+    case 39: button(SDL_GAMEPAD_BUTTON_EAST, false); break;
+    case 40: check(SDL_DetachVirtualJoystick(device), "unplug the second controller"); break;
+    case 41: frame = GetFrameCount(); check(paused(), "pause on a second disconnect"); attach(); break;
+    case 42: check(paused(), "stay paused after reconnect"); button(SDL_GAMEPAD_BUTTON_SOUTH, true); break;
+    case 43:
+        check(paused(), "ignore other controller buttons while disconnected");
+        button(SDL_GAMEPAD_BUTTON_SOUTH, false);
+        button(SDL_GAMEPAD_BUTTON_START, true);
+        break;
+    case 44: check(!awl::musyx::stats().paused, "resume with Start"); break;
+    case 45: check(resumed(), "resume controller play"); button(SDL_GAMEPAD_BUTTON_START, false); break;
 
     // Alt+Enter toggles once despite key repeat. Plain Enter still presses Start.
-    case 37: altEnter(SDL_SCANCODE_RETURN); break;
-    case 38:
+    case 46: altEnter(SDL_SCANCODE_RETURN); break;
+    case 47:
         check(fullscreenRequests == 1 && fullscreen, "enter fullscreen with Alt+Enter");
         tap(SDL_SCANCODE_F11);
         break;
-    case 39:
+    case 48:
         check(fullscreenRequests == 2 && !fullscreen, "leave fullscreen with F11");
         tap(SDL_SCANCODE_RETURN);
         break;
 
+    case 49: check(SDL_DetachVirtualJoystick(device), "unplug an idle controller"); break;
+    case 50: check(!awl::musyx::stats().paused, "continue keyboard play after an idle disconnect"); break;
+
     // Restoring a hidden window still leaves it hidden until shown.
-    case 40: frame = GetFrameCount(); send(SDL_EVENT_WINDOW_MINIMIZED); break;
-    case 41:
+    case 51: frame = GetFrameCount(); send(SDL_EVENT_WINDOW_MINIMIZED); break;
+    case 52:
         check(paused(), "pause the game and audio while minimized");
         tap(SDL_SCANCODE_Y);
         send(SDL_EVENT_WINDOW_HIDDEN);
         send(SDL_EVENT_WINDOW_RESTORED);
         break;
-    case 42: check(paused(), "remain paused while hidden"); send(SDL_EVENT_WINDOW_SHOWN); break;
-    case 43: check(resumed(), "resume after showing the window"); tap(SDL_SCANCODE_ESCAPE); break;
+    case 53: check(paused(), "remain paused while hidden"); send(SDL_EVENT_WINDOW_SHOWN); break;
+    case 54: check(resumed(), "resume after showing the window"); tap(SDL_SCANCODE_ESCAPE); break;
 
     // Alt+Enter must not select Display, and showing options must leave audio paused.
-    case 44: frame = GetFrameCount(); altEnter(SDL_SCANCODE_KP_ENTER); break;
-    case 45:
+    case 55: frame = GetFrameCount(); altEnter(SDL_SCANCODE_KP_ENTER); break;
+    case 56:
         check(fullscreenRequests == 3 && fullscreen, "toggle fullscreen in options");
         tap(SDL_SCANCODE_F11);
         send(SDL_EVENT_WINDOW_HIDDEN);
         break;
-    case 46:
+    case 57:
         check(fullscreenRequests == 4 && !fullscreen, "leave fullscreen in options");
         check(paused(), "pause hidden options");
         send(SDL_EVENT_WINDOW_SHOWN);
         break;
-    case 47: check(paused(), "keep options paused after restore"); tap(SDL_SCANCODE_ESCAPE); break;
+    case 58: check(paused(), "keep options paused after restore"); tap(SDL_SCANCODE_ESCAPE); break;
     // The next display update precedes AdvanceFrame. Audio has already resumed.
-    case 48: check(!awl::musyx::stats().paused, "close options with one Escape"); break;
-    case 49: check(resumed(), "resume without selecting a menu item"); tap(SDL_SCANCODE_ESCAPE); break;
+    case 59: check(!awl::musyx::stats().paused, "close options with one Escape"); break;
+    case 60: check(resumed(), "resume without selecting a menu item"); tap(SDL_SCANCODE_ESCAPE); break;
 
     // Closing a minimized window must still exit with the menu open.
-    case 50: send(SDL_EVENT_WINDOW_MINIMIZED); break;
-    case 51: send(SDL_EVENT_QUIT); break;
+    case 61: send(SDL_EVENT_WINDOW_MINIMIZED); break;
+    case 62: send(SDL_EVENT_QUIT); break;
     }
 }
 } // namespace

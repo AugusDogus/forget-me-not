@@ -21,7 +21,7 @@ public:
     void draw() const;
 
 private:
-    enum class Page { Closed, Home, Display, Sound, Keyboard, Gamepad, Quit, SaveError, QuitError };
+    enum class Page { Closed, Home, Display, Sound, Keyboard, Gamepad, Quit, SaveError, QuitError, Disconnected };
     enum class Command { Up, Down, Left, Right, Accept, Back };
     enum class Mode { Browse, Capture, Reset };
     enum DisplayRow { Fullscreen, AspectRatio, Resolution, Motion, Filtering, Lighting, DisplayCount };
@@ -39,6 +39,7 @@ private:
     int rows() const;
     void command(Command action);
     void reset();
+    void open(Page destination);
     void close(bool save = true);
     void adjustDisplay(int direction);
     void applyDisplay(const Settings& next);
