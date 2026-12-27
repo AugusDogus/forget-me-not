@@ -1,20 +1,23 @@
 #pragma once
 
 #include "pad.h"
+#include "settings.h"
 
 #include <SDL3/SDL_events.h>
-#include <SDL3/SDL_gamepad.h>
 
-#include <array>
+#include <bitset>
 #include <memory>
 
 namespace awl {
 
-// The caller owns SDL's gamepad subsystem and pumps its events.
+// The caller owns SDL's gamepad subsystem and pumps events, even when the
+// options menu has suspended gameplay.
 class Input {
 public:
     Input();
     ~Input();
+    void configure(const Controls& controls);
+    void suspend(bool paused);
     void event(const SDL_Event& event);
     PadInput poll();
 
@@ -22,11 +25,16 @@ private:
     enum class Motor { Unavailable, Stopped, Running };
     void connect();
     void rumble(bool enabled);
+    void release();
 
     std::unique_ptr<SDL_Gamepad, decltype(&SDL_CloseGamepad)> gamepad{nullptr, SDL_CloseGamepad};
-    std::array<bool, SDL_SCANCODE_COUNT> keys{};
+    Controls controls{};
+    std::bitset<SDL_SCANCODE_COUNT> keys, pressedKeys;
+    std::bitset<SDL_GAMEPAD_BUTTON_COUNT> pressedButtons, blockedButtons;
+    std::bitset<SDL_GAMEPAD_AXIS_COUNT> blockedAxes;
     Motor motor = Motor::Unavailable;
     bool focused = true;
+    bool suspended = false;
 };
 
 } // namespace awl

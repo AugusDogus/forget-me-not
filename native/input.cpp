@@ -4,29 +4,17 @@
 #include <SDL3/SDL_properties.h>
 
 #include <algorithm>
+#include <cstdlib>
+#include <utility>
 
 namespace awl {
 namespace {
-struct Button {
-    PadButton pad;
-    SDL_Scancode key;
-    SDL_GamepadButton button;
+constexpr PadButton buttons[] = {
+    PadA, PadB, PadX, PadY, PadZ, PadL, PadR, PadStart, PadLeft, PadRight, PadUp, PadDown
 };
-
-constexpr Button buttons[] = {
-    {PadA, SDL_SCANCODE_SPACE, SDL_GAMEPAD_BUTTON_SOUTH},
-    {PadB, SDL_SCANCODE_LSHIFT, SDL_GAMEPAD_BUTTON_EAST},
-    {PadX, SDL_SCANCODE_X, SDL_GAMEPAD_BUTTON_WEST},
-    {PadY, SDL_SCANCODE_Y, SDL_GAMEPAD_BUTTON_NORTH},
-    {PadZ, SDL_SCANCODE_F, SDL_GAMEPAD_BUTTON_BACK},
-    {PadL, SDL_SCANCODE_R, SDL_GAMEPAD_BUTTON_LEFT_SHOULDER},
-    {PadR, SDL_SCANCODE_T, SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER},
-    {PadStart, SDL_SCANCODE_RETURN, SDL_GAMEPAD_BUTTON_START},
-    {PadLeft, SDL_SCANCODE_LEFT, SDL_GAMEPAD_BUTTON_DPAD_LEFT},
-    {PadRight, SDL_SCANCODE_RIGHT, SDL_GAMEPAD_BUTTON_DPAD_RIGHT},
-    {PadUp, SDL_SCANCODE_UP, SDL_GAMEPAD_BUTTON_DPAD_UP},
-    {PadDown, SDL_SCANCODE_DOWN, SDL_GAMEPAD_BUTTON_DPAD_DOWN},
-};
+static_assert(std::size(buttons) == ControlStickLeft);
+constexpr Controls defaults{};
+constexpr int center = 8000;
 } // namespace
 
 Input::Input() {
@@ -34,6 +22,33 @@ Input::Input() {
 }
 
 Input::~Input() { rumble(false); }
+
+void Input::configure(const Controls& next) {
+    controls = next;
+    if (motor == Motor::Running) rumble(controls.rumble > 0);
+}
+
+void Input::release() {
+    keys.reset();
+    pressedKeys.reset();
+    pressedButtons.reset();
+    rumble(false);
+}
+
+void Input::suspend(bool paused) {
+    if (suspended == paused) return;
+    suspended = paused;
+    release();
+    if (suspended || !gamepad) return;
+
+    // Until released, a button or stick used to close the menu belongs to it.
+    for (int i = 0; i < SDL_GAMEPAD_BUTTON_COUNT; ++i) {
+        blockedButtons[i] = SDL_GetGamepadButton(gamepad.get(), static_cast<SDL_GamepadButton>(i));
+    }
+    for (int i = 0; i < SDL_GAMEPAD_AXIS_COUNT; ++i) {
+        blockedAxes[i] = std::abs(SDL_GetGamepadAxis(gamepad.get(), static_cast<SDL_GamepadAxis>(i))) > center;
+    }
+}
 
 void Input::connect() {
     int count = 0;
@@ -56,9 +71,10 @@ void Input::connect() {
 }
 
 void Input::rumble(bool enabled) {
+    enabled = enabled && controls.rumble > 0;
     if (motor == Motor::Unavailable || (!enabled && motor == Motor::Stopped)) return;
     // Renew the single GameCube motor while active. A stalled game cannot leave it running.
-    const Uint16 strength = enabled ? SDL_MAX_UINT16 : 0;
+    const Uint16 strength = enabled ? SDL_MAX_UINT16 * std::min(controls.rumble, 100) / 100 : 0;
     if (!SDL_RumbleGamepad(gamepad.get(), strength, strength, enabled ? 150 : 0)) {
         SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "Gamepad rumble failed. %s", SDL_GetError());
         motor = Motor::Unavailable;
@@ -72,28 +88,40 @@ void Input::event(const SDL_Event& event) {
     case SDL_EVENT_KEY_DOWN:
     case SDL_EVENT_KEY_UP: {
         const auto key = event.key.scancode;
-        if (focused && key > SDL_SCANCODE_UNKNOWN && key < SDL_SCANCODE_COUNT) {
+        if (focused && !suspended && !event.key.repeat &&
+            key > SDL_SCANCODE_UNKNOWN && key < SDL_SCANCODE_COUNT) {
             keys[key] = event.type == SDL_EVENT_KEY_DOWN;
+            if (keys[key]) pressedKeys.set(key);
+        }
+        break;
+    }
+    case SDL_EVENT_GAMEPAD_BUTTON_DOWN:
+    case SDL_EVENT_GAMEPAD_BUTTON_UP: {
+        const auto button = event.gbutton.button;
+        if (gamepad && event.gbutton.which == SDL_GetGamepadID(gamepad.get()) &&
+            button < SDL_GAMEPAD_BUTTON_COUNT) {
+            if (event.type == SDL_EVENT_GAMEPAD_BUTTON_UP) blockedButtons.reset(button);
+            else if (focused && !suspended && !blockedButtons[button]) pressedButtons.set(button);
         }
         break;
     }
     case SDL_EVENT_WINDOW_FOCUS_LOST:
-        keys.fill(false);
         focused = false;
-        rumble(false);
+        release();
         break;
     case SDL_EVENT_WINDOW_FOCUS_GAINED:
         focused = true;
         break;
     case SDL_EVENT_GAMEPAD_ADDED:
-        if (!gamepad) {
-            connect();
-        }
+        if (!gamepad) connect();
         break;
     case SDL_EVENT_GAMEPAD_REMOVED:
         if (gamepad && event.gdevice.which == SDL_GetGamepadID(gamepad.get())) {
             motor = Motor::Unavailable;
             gamepad.reset();
+            pressedButtons.reset();
+            blockedButtons.reset();
+            blockedAxes.reset();
             connect();
         }
         break;
@@ -101,21 +129,39 @@ void Input::event(const SDL_Event& event) {
 }
 
 PadInput Input::poll() {
-    if (!focused) return {};
+    if (!focused || suspended) return {};
     rumble(padMotorRunning());
+
+    // Preserve taps that began and ended between two samples.
+    const auto held = keys | std::exchange(pressedKeys, {});
+    const auto tapped = std::exchange(pressedButtons, {});
+    auto key = [&](Control control) {
+        const auto code = controls.keys[control];
+        return code > SDL_SCANCODE_UNKNOWN && code < SDL_SCANCODE_COUNT && held[code];
+    };
     PadInput input;
     auto* controller = gamepad.get();
-    for (const auto& button : buttons) {
-        if (keys[button.key] || (controller && SDL_GetGamepadButton(controller, button.button))) {
-            input.buttons |= button.pad;
+    for (std::size_t i = 0; i < controls.buttons.size(); ++i) {
+        const auto button = controls.buttons[i];
+        bool active = key(static_cast<Control>(i));
+        if (controller && button >= 0 && button < SDL_GAMEPAD_BUTTON_COUNT) {
+            const bool down = SDL_GetGamepadButton(controller, button);
+            if (!down) blockedButtons.reset(button);
+            active |= tapped[button] || (down && !blockedButtons[button]);
         }
+        if (active) input.buttons |= buttons[i];
     }
-    if (keys[SDL_SCANCODE_RSHIFT]) {
+    if (held[SDL_SCANCODE_RSHIFT] && controls.keys[ControlB] == SDL_SCANCODE_LSHIFT &&
+        std::ranges::find(controls.keys, SDL_SCANCODE_RSHIFT) == controls.keys.end()) {
         input.buttons |= PadB;
     }
     if (controller) {
-        auto axis = [controller](SDL_GamepadAxis id) {
+        auto axis = [&](SDL_GamepadAxis id) {
             const auto value = SDL_GetGamepadAxis(controller, id);
+            if (blockedAxes[id]) {
+                if (std::abs(value) > center) return 0.0f;
+                blockedAxes.reset(id);
+            }
             return std::max(-1.0f, value / 32767.0f);
         };
         input.stickX = axis(SDL_GAMEPAD_AXIS_LEFTX);
@@ -126,20 +172,25 @@ PadInput Input::poll() {
         input.triggerR = std::max(0.0f, axis(SDL_GAMEPAD_AXIS_RIGHT_TRIGGER));
     }
     // A keyboard shoulder represents a fully depressed GameCube trigger.
-    if (keys[SDL_SCANCODE_R]) input.triggerL = 1;
-    if (keys[SDL_SCANCODE_T]) input.triggerR = 1;
+    if (key(ControlL)) input.triggerL = 1;
+    if (key(ControlR)) input.triggerR = 1;
 
     // A keyboard direction takes over the entire stick so drift on the other
     // axis cannot turn a straight walk into a diagonal. HSD handles radial caps.
-    if (keys[SDL_SCANCODE_A] || keys[SDL_SCANCODE_D] || keys[SDL_SCANCODE_W] || keys[SDL_SCANCODE_S]) {
-        input.stickX = keys[SDL_SCANCODE_D] - keys[SDL_SCANCODE_A];
-        input.stickY = keys[SDL_SCANCODE_W] - keys[SDL_SCANCODE_S];
+    if (key(ControlStickLeft) || key(ControlStickRight) || key(ControlStickUp) || key(ControlStickDown)) {
+        input.stickX = key(ControlStickRight) - key(ControlStickLeft);
+        input.stickY = key(ControlStickUp) - key(ControlStickDown);
     }
-    const bool left = keys[SDL_SCANCODE_Q] || keys[SDL_SCANCODE_LEFT];
-    const bool right = keys[SDL_SCANCODE_E] || keys[SDL_SCANCODE_RIGHT];
-    if (left || right || keys[SDL_SCANCODE_DOWN] || keys[SDL_SCANCODE_UP]) {
+    // Keep arrow keys as C-stick aliases only while both actions use their defaults.
+    auto camera = [&](Control direction, Control arrow) {
+        return key(direction) || (controls.keys[direction] == defaults.keys[direction] &&
+                                  controls.keys[arrow] == defaults.keys[arrow] && key(arrow));
+    };
+    const bool left = camera(ControlCLeft, ControlLeft), right = camera(ControlCRight, ControlRight);
+    const bool up = camera(ControlCUp, ControlUp), down = camera(ControlCDown, ControlDown);
+    if (left || right || up || down) {
         input.cStickX = right - left;
-        input.cStickY = keys[SDL_SCANCODE_UP] - keys[SDL_SCANCODE_DOWN];
+        input.cStickY = up - down;
     }
     return input;
 }

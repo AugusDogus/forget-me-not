@@ -32,6 +32,11 @@ void key(Input& input, SDL_Scancode code, bool down = true) {
 }
 
 void keyboard(Input& input) {
+    key(input, SDL_SCANCODE_SPACE);
+    key(input, SDL_SCANCODE_SPACE, false);
+    check(input.poll().buttons == PadA && input.poll() == PadInput{},
+          "A short keyboard tap should reach exactly one sample");
+
     key(input, SDL_SCANCODE_W);
     key(input, SDL_SCANCODE_A);
     key(input, SDL_SCANCODE_LSHIFT);
@@ -76,6 +81,42 @@ void keyboard(Input& input) {
     gained.type = SDL_EVENT_WINDOW_FOCUS_GAINED;
     input.event(gained);
     check(input.poll() == PadInput{}, "Background key press reached the game after switching back");
+}
+
+void remappedKeyboard(Input& input) {
+    Controls controls;
+    std::swap(controls.keys[ControlL], controls.keys[ControlStickUp]);
+    std::swap(controls.keys[ControlA], controls.keys[ControlB]);
+    controls.keys[ControlCUp] = SDL_SCANCODE_RSHIFT;
+    input.configure(controls);
+    key(input, SDL_SCANCODE_R);
+    key(input, SDL_SCANCODE_SPACE);
+    key(input, SDL_SCANCODE_RSHIFT);
+    auto state = input.poll();
+    check(state.stickY == 1 && state.triggerL == 0 && state.cStickY == 1 && state.buttons == PadB,
+          "Remapped walk, B or C stick was overridden by the defaults");
+    key(input, SDL_SCANCODE_R, false);
+    key(input, SDL_SCANCODE_SPACE, false);
+    key(input, SDL_SCANCODE_RSHIFT, false);
+    key(input, SDL_SCANCODE_W);
+    key(input, SDL_SCANCODE_UP);
+    state = input.poll();
+    check(state.triggerL == 1 && state.stickY == 0 && state.cStickY == 0 &&
+          state.buttons == (PadL | PadUp), "A remapped key leaked into its old action");
+    input.suspend(true);
+    key(input, SDL_SCANCODE_LSHIFT);
+    check(input.poll() == PadInput{}, "Menu keys reached the game while suspended");
+    input.configure({});
+    input.suspend(false);
+    SDL_Event repeat{};
+    repeat.key.type = SDL_EVENT_KEY_DOWN;
+    repeat.key.scancode = SDL_SCANCODE_LSHIFT;
+    repeat.key.repeat = true;
+    input.event(repeat);
+    check(input.poll() == PadInput{}, "Closing the menu leaked a held key into play");
+    key(input, SDL_SCANCODE_LSHIFT);
+    check(input.poll().buttons == PadB, "Fresh key press did not use restored defaults");
+    key(input, SDL_SCANCODE_LSHIFT, false);
 }
 
 void pump(Input& input) {
@@ -125,6 +166,22 @@ void vibration(Input& input, const Motor& motor) {
     PADControlMotor(0, PAD_MOTOR_RUMBLE);
     input.poll();
     check(motor.low && motor.high, "Direct motor command did not start rumble");
+    input.configure({.rumble = 50});
+    check(motor.low == SDL_MAX_UINT16 / 2 && motor.high == motor.low,
+          "Rumble strength did not update during an active pulse");
+    input.configure({.rumble = 0});
+    input.poll();
+    check(!motor.low && !motor.high, "Disabling rumble left the motor running");
+    input.configure({});
+    input.poll();
+    check(motor.low == SDL_MAX_UINT16, "Default rumble strength was not restored");
+    input.suspend(true);
+    check(!motor.low && !motor.high, "Opening options left the motor running");
+    input.poll();
+    check(!motor.low && !motor.high, "Menu polling restarted a suspended motor");
+    input.suspend(false);
+    input.poll();
+    check(motor.low && motor.high, "Leaving options did not resume an active motor command");
     SDL_Event focus{};
     focus.type = SDL_EVENT_WINDOW_FOCUS_LOST;
     input.event(focus);
@@ -187,6 +244,30 @@ void gamepads() {
     check(state.stickX == 0 && state.stickY == 1 && state.buttons == PadA,
           "Keyboard and controller state interfered");
     key(input, SDL_SCANCODE_W, false);
+    Controls controls;
+    std::swap(controls.buttons[ControlA], controls.buttons[ControlY]);
+    input.configure(controls);
+    check(input.poll().buttons == PadY, "Controller did not apply the swapped buttons");
+    input.suspend(true);
+    check(input.poll() == PadInput{}, "Suspended controller was not neutral");
+    input.suspend(false);
+    check(input.poll() == PadInput{}, "Held buttons, sticks or triggers leaked from options");
+    check(SDL_SetJoystickVirtualButton(pad, SDL_GAMEPAD_BUTTON_SOUTH, false) &&
+          SDL_SetJoystickVirtualAxis(pad, SDL_GAMEPAD_AXIS_LEFTX, 0),
+          "Cannot release virtual controls");
+    pump(input);
+    check(input.poll() == PadInput{}, "Releasing controls after options caused an action");
+    check(SDL_SetJoystickVirtualButton(pad, SDL_GAMEPAD_BUTTON_SOUTH, true) &&
+          SDL_SetJoystickVirtualAxis(pad, SDL_GAMEPAD_AXIS_LEFTX, SDL_JOYSTICK_AXIS_MAX),
+          "Cannot reactivate virtual controls");
+    pump(input);
+    check(SDL_SetJoystickVirtualButton(pad, SDL_GAMEPAD_BUTTON_SOUTH, false),
+          "Cannot release a short controller tap");
+    pump(input);
+    state = input.poll();
+    check(state.stickX == 1 && state.buttons == PadY && input.poll().buttons == 0,
+          "A short controller tap should reach exactly one sample after resuming");
+    input.configure({});
     check(SDL_IsJoystickVirtual(first), "Refusing to test rumble on a physical device");
     vibration(input, motor);
     check(SDL_DetachVirtualJoystick(first), "Cannot disconnect controller");
@@ -204,12 +285,14 @@ void gamepads() {
     check(SDL_DetachVirtualJoystick(second), "Cannot detach second controller");
     pump(input);
     keyboard(input);
+    remappedKeyboard(input);
 }
 } // namespace
 
 int main() {
     try {
-        SDL_SetHint(SDL_HINT_GAMECONTROLLER_IGNORE_DEVICES_EXCEPT, "0xface/0xcafe");
+        check(SDL_SetHintWithPriority(SDL_HINT_GAMECONTROLLER_IGNORE_DEVICES_EXCEPT, "0xface/0xcafe",
+                                      SDL_HINT_OVERRIDE), "Cannot isolate virtual gamepads");
         check(SDL_Init(SDL_INIT_GAMEPAD), "Cannot initialize SDL gamepads");
         gamepads();
         SDL_Quit();
