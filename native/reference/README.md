@@ -179,12 +179,20 @@ later. The capture checks for movement after returning from scene 28.
 | 13976 | 27036 | Movement resumes, clock 398360 |
 | 14243 | 27570 | At rest near (-1, 0, -6.28), clock 403700 |
 
-The dream loops a 29-frame movie at 29.97 fps. Its texture advances on video
-retraces while the scene animation advances on game frames. In the original
-run Dolphin accumulated 17 more retraces than native between entering the
-dream and drawing frame 13,800. The displayed movie counters were 48 and 41.
-The difference grew to 21 retraces by frame 13,804. Both games returned to
-the house on the same frame.
+The dream loops a 29-frame movie at 29.97 fps. Its clock advances on video
+retraces while the scene animation advances on game frames. By the draw at
+frame 13,800, Dolphin had accumulated 17 more retraces than native since
+entering the dream. The movie clocks read 50 and 41, but the players showed
+pictures 48 and 41. The gap grew to 21 retraces by frame 13,804. Both games
+returned to the house on the same frame.
+
+Ten game updates took 22 extra retraces in Dolphin. Native took one extra.
+Fourteen of the 22 interrupted resident path searches, including all five
+at frame 13,803. An isolated native replay using Dolphin's retrace intervals
+matched all 201 movie clock readings. The original player held the previous
+picture four times while waiting for a decoded frame. The replay did so
+once. With frame availability inferred from the recorded THP decode calls
+and interrupt stacks, the replay also matched all 201 picture selections.
 
 The three selected dream pictures pass the same limits as the rest of the
 suite. A separate sweep of frames 13,717 through 13,916 found 11 pictures
