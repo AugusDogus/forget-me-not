@@ -13,18 +13,18 @@ namespace {
 
 // The five I4 images follow dvdErrorPalette in the main executable's
 // read-only data. They are not files in the disc directory.
-Bytes paletteBytes(Bytes disc) {
+Bytes paletteBytes() {
     constexpr std::size_t start = 0x80256c00;
     constexpr std::size_t length = 0x8026aa40 - start;
-    const std::size_t offset = be32(disc, 0x420);
-    const auto header = slice(disc, offset, 0x100);
+    const std::size_t offset = be32(bytes(0x420, 4), 0);
+    const auto header = bytes(offset, 0x100);
     // DOL has seven text and eleven data sections, with parallel tables
     // of file offsets, memory addresses and lengths.
     for (unsigned i = 7; i < 18; ++i) {
         const auto base = be32(header, 0x48 + 4 * i);
         const auto size = be32(header, 0x90 + 4 * i);
         if (start >= base && start - base + length <= size) {
-            const auto data = slice(disc, offset + be32(header, 4 * i), size);
+            const auto data = bytes(offset + be32(header, 4 * i), size);
             return slice(data, start - base, length);
         }
     }
@@ -34,7 +34,7 @@ Bytes paletteBytes(Bytes disc) {
 } // namespace
 
 TexturePalette* errorPalette() {
-    const auto source = paletteBytes(bytes());
+    const auto source = paletteBytes();
     if (be32(source, 0) != 0x20af30 || be32(source, 4) != 5) {
         throw std::runtime_error("Expected five DVD error textures in GYWEE9. Check the ISO.");
     }

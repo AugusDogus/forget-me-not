@@ -79,11 +79,16 @@ set_source_files_properties("${sdk}/src/mtx/quat.c" PROPERTIES
 set_source_files_properties(sdk/mtx.cpp PROPERTIES INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/sdk/math")
 set_source_files_properties(sdk/math.cpp PROPERTIES
     INCLUDE_DIRECTORIES "${root}/libs/fzero/include;${CMAKE_CURRENT_SOURCE_DIR}/sdk/math")
+include(nod.cmake)
 file(GLOB platform CONFIGURE_DEPENDS sdk/*.cpp data/*.cpp)
-add_library(awl-platform OBJECT ${platform} disc.cpp input.cpp options.cpp options_draw.cpp settings.cpp tape.cpp
+add_library(awl-platform OBJECT ${platform} disc.cpp disc_image.cpp input.cpp options.cpp options_draw.cpp settings.cpp tape.cpp
             "${sdk}/src/support/List.c" "${root}/src/sdk/Arc.cpp" ${kernels})
 awl_enable_aurora(awl-platform)
 target_link_libraries(awl-platform PUBLIC PkgConfig::THP SDL3::SDL3 ${CMAKE_DL_LIBS})
+if(AWL_NOD)
+    target_link_libraries(awl-platform PUBLIC awl-nod)
+    set_source_files_properties(disc_image.cpp PROPERTIES COMPILE_DEFINITIONS AWL_NOD=1)
+endif()
 include(sdk/musyx.cmake)
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/sdk/hsd.cmake")
     include(sdk/hsd.cmake)

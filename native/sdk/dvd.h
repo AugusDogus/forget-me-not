@@ -10,6 +10,7 @@ namespace dvd {
 // The disc must outlive the game and any requests it submits.
 void mount(const Disc& disc);
 Bytes bytes();
+Bytes bytes(std::size_t offset, std::size_t length);
 void pump();
 } // namespace dvd
 } // namespace awl

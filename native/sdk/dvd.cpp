@@ -23,7 +23,7 @@ struct Request {
 };
 
 struct Drive {
-    awl::Bytes data;
+    const awl::Disc* disc{};
     ARCHandle table{};
     std::vector<Request> requests;
     u64 serial{};
@@ -50,7 +50,7 @@ auto pending(const DVDCommandBlock* block) {
 bool submit(DVDCommandBlock* block, Command command, u32 offset, u32 length, void* dest,
             DVDCBCallback callback, s32 priority) {
     auto& requests = drive.requests;
-    if (!block || drive.data.empty() || priority < 0 || priority > 3 ||
+    if (!block || !drive.disc || priority < 0 || priority > 3 ||
         pending(block) != requests.end()) return false;
     block->command = command;
     block->state = requests.empty() ? DVD_STATE_BUSY : DVD_STATE_WAITING;
@@ -83,7 +83,7 @@ bool submitFile(DVDFileInfo* file, Command command, u32 offset, u32 length, void
     // actual bytes beyond EOF, up to 31 bytes of physical disc padding.
     const u32 padding = command == Read ? DVD_MIN_TRANSFER_SIZE - 1 : 0;
     const u64 start = u64(file->startAddr) + offset;
-    if (u64(offset) + length > u64(file->length) + padding || start + length > drive.data.size())
+    if (u64(offset) + length > u64(file->length) + padding || start + length > awl::DiscImage::size)
         return false;
     if (!submit(&file->cb, command, static_cast<u32>(start), length, dest, notifyFile, priority))
         return false;
@@ -108,14 +108,14 @@ void finish(std::vector<Request>::iterator position) {
         switch (block->command) {
         case Read:
             if (block->length) {
-                std::memcpy(block->addr, drive.data.data() + block->offset, block->length);
+                std::memcpy(block->addr, drive.disc->bytes(block->offset, block->length).data(), block->length);
             }
             block->currTransferSize = block->transferredSize = block->length;
             result = static_cast<s32>(block->length);
             break;
         case Seek: break;
         case PrepareStream:
-            awl::ai::prepareDisc(drive.data.subspan(block->offset, block->length));
+            awl::ai::prepareDisc(drive.disc->bytes(block->offset, block->length));
             break;
         case CancelStream: awl::ai::stopDisc(); break;
         case StreamStatus: result = awl::ai::discActive(); break;
@@ -135,14 +135,18 @@ s32 wait(DVDCommandBlock* block) {
 namespace awl::dvd {
 void mount(const Disc& disc) {
     if (!drive.requests.empty()) throw std::logic_error("Cannot change discs during a DVD transfer");
-    drive.data = disc.bytes();
+    drive.disc = &disc;
     drive.table = disc.filesystem();
     ai::stopDisc();
     drive.polls = 0;
 }
 
 Bytes bytes() {
-    return drive.data;
+    return drive.disc ? drive.disc->bytes() : Bytes{};
+}
+
+Bytes bytes(std::size_t offset, std::size_t length) {
+    return drive.disc ? drive.disc->bytes(offset, length) : Bytes{};
 }
 
 void pump() {
@@ -159,7 +163,7 @@ void DVDInit() {
 }
 
 s32 DVDGetDriveStatus() {
-    if (drive.data.empty()) return DVD_STATE_NO_DISK;
+    if (!drive.disc) return DVD_STATE_NO_DISK;
     // DvdFile::Read and ReadMovieFile spin in the error handler without a
     // retrace. Repeated polls also allow the pending interrupt to run.
     if (!drive.requests.empty() && ++drive.polls >= 2) awl::dvd::pump();
@@ -171,7 +175,7 @@ s32 DVDGetCommandBlockStatus(const DVDCommandBlock* block) {
 }
 
 s32 DVDConvertPathToEntrynum(const char* path) {
-    if (!path || drive.data.empty()) return -1;
+    if (!path || !drive.disc) return -1;
     return ARCConvertPathToEntrynum(&drive.table, path);
 }
 
@@ -207,7 +211,7 @@ BOOL DVDChangeDir(char* path) {
 }
 
 BOOL DVDGetCurrentDir(char* path, u32 size) {
-    if (!path || !size || drive.data.empty()) return FALSE;
+    if (!path || !size || !drive.disc) return FALSE;
     std::string current = "/";
     for (auto i = drive.table.currDir; i; i = drive.table.FSTStart[i].parentOrPosition) {
         current = "/" + std::string(name(i)) + current;

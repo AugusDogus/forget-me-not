@@ -29,6 +29,14 @@ void rejects(auto operation, const char* message) {
 
 void checkRetail(const Disc& disc) {
     disc.verify();
+    constexpr auto end = awl::DiscImage::size;
+    const auto cross = disc.bytes(128 * 1024 - 8, 16);
+    const auto tail = disc.bytes(end - 1, 1);
+    check(tail.size() == 1 && disc.bytes(end, 0).empty(), "Wrong end of disc");
+    check(cross.data() + 4 == disc.bytes(128 * 1024 - 4, 9).data(),
+          "Overlapping reads did not preserve the borrowed disc range");
+    rejects([&] { disc.bytes(end, 1); }, "Read beyond the disc");
+    rejects([&] { disc.bytes(16, SIZE_MAX); }, "Overflowed the disc length");
     const auto model = disc.file("boy_0.arc!boy_0.gpl");
     check(model.size() == 54395 && awl::be32(model, 0) == 0x005bbc61, "Wrong player model");
     check(model.data() == disc.entry("/BOY_0.arc", 2).data(),

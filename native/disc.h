@@ -1,6 +1,6 @@
 #pragma once
 
-#include "bytes.h"
+#include "disc_image.h"
 
 #include <cstdint>
 #include <filesystem>
@@ -11,7 +11,7 @@ struct ARCHandle;
 
 namespace awl {
 
-// Returned views refer to raw bytes in the read-only ISO mapping. Keep the Disc
+// Views borrow stable ranges from the raw or packed disc image. Keep the Disc
 // alive and the image unchanged for as long as those views are in use.
 class Disc {
 public:
@@ -29,7 +29,7 @@ public:
     // The SDK keeps its current directory in a private copy of this handle.
     // Its table and names are borrowed. DVD offsets address the complete image.
     ARCHandle filesystem() const;
-    Bytes bytes() const;
+    Bytes bytes(std::size_t offset = 0, std::size_t length = DiscImage::size) const;
 
 private:
     struct Image;
