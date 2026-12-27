@@ -1,7 +1,9 @@
 #include "disc.h"
 #include "dolphin/vi.h"
 #include "sdk/ai.h"
+#include "sdk/audio.h"
 #include "sdk/dvd.h"
+#include "sdk/musyx.h"
 #include "sdk/thp.h"
 #include "wlp1/MoviePlayer.h"
 
@@ -34,7 +36,42 @@ void checkStopped() {
               !movieReadThreadCreated && !movieVideoThreadCreated && !movieAudioThreadCreated,
           "Movie stop left a frame or worker active");
     check(VISetPostRetraceCallback(post) == post, "Movie stop lost the previous retrace callback");
+    std::array<s16, 2> pair;
+    check(awl::audio::readMovie(pair) == 0, "A stopped movie left audio in the device queue");
 }
+
+struct Playback {
+    u64 due{}, played{}, left{}, right{};
+    u32 luma{}, changes{};
+
+    void advance(const MovieFrame& frame, u32 field) {
+        if (!(field % 2)) {
+            // Sample one luma pixel from every sixteenth GX tile.
+            u32 total = 0;
+            const auto pixels = moviePlayer.video.width * moviePlayer.video.height;
+            for (u32 i = 0; i < pixels; i += 16 * 32) total += frame.y[i];
+            if (field && total != luma) ++changes;
+            luma = total;
+        }
+
+        // Pull exactly one NTSC field from SDL, carrying fractional samples.
+        const u64 next = u64(field + 1) * 32000 * 1001 / 60000;
+        std::array<s16, 2 * 534> pcm;
+        const int pairs = awl::audio::readMovie(std::span(pcm).first(2 * (next - due)));
+        check(pairs >= 0, "SDL could not deliver decoded movie audio");
+        due = next;
+        played += pairs;
+        if (!moviePlayer.hasAudio) {
+            check(!played, "A video-only movie played stale audio");
+            return;
+        }
+        check(due - played < MovieDmaSamples, "The soundtrack fell more than one DMA block behind video");
+        for (int i = 0; i < pairs; ++i) {
+            left += std::abs(pcm[2 * i]);
+            right += std::abs(pcm[2 * i + 1]);
+        }
+    }
+};
 
 void play(const char* path, u32 frames, BOOL preload, bool loop, u32 samples = 0) {
     check(InitializeMoviePlayer(2), "Movie initialization required an audio callback");
@@ -52,6 +89,7 @@ void play(const char* path, u32 frames, BOOL preload, bool loop, u32 samples = 0
     }
     check(StartMoviePlayback(), "Prepared movie did not start");
     const auto start = retraces;
+    Playback output;
     for (u32 field = 0; field < frames * 2 + (loop ? 8 : 1); ++field) {
         VIWaitForRetrace();
         check(retraces == start + field + 1, "Movie player skipped a chained retrace callback");
@@ -65,6 +103,7 @@ void play(const char* path, u32 frames, BOOL preload, bool loop, u32 samples = 0
             check(moviePlayer.videoFrame == frame->number + 1 &&
                       moviePlayer.audioFrame == (samples ? moviePlayer.videoFrame : 0),
                   "Audio and video advanced on different retraces");
+            output.advance(*frame, field);
         }
         if (preload && !field) {
             // Sample two tile rows of the first dreaming_bad frame. Allow IDCT rounding.
@@ -74,7 +113,12 @@ void play(const char* path, u32 frames, BOOL preload, bool loop, u32 samples = 0
         }
         RecycleUsedMovieFrames();
     }
+    check(output.changes > 1, "The movie produced a static image");
+    check(!samples || (output.left && output.right), "The soundtrack did not reach both output channels");
     check(moviePlayer.audioSamples == samples, "The player submitted the wrong number of samples");
+    std::array<s16, 2 * MovieDmaSamples> trailing;
+    const int remaining = awl::audio::readMovie(trailing);
+    check(remaining >= 0 && remaining < MovieDmaSamples, "Video finished before the soundtrack");
     StopMoviePlayback();
     checkStopped();
     check(CloseMovieFile(), "Could not close the stopped movie");
@@ -165,6 +209,9 @@ int main(int argc, char** argv) {
     awl::Disc disc(argv[1]);
     awl::dvd::mount(disc);
     DVDInit();
+    awl::musyx::configure(awl::musyx::Output::Offline);
+    check(!sndInit(64, 48, 16, 1, 0, 0xa00000) && awl::musyx::stats().output == awl::musyx::Output::Offline,
+          "Could not start the offline mixer");
     VISetPostRetraceCallback(post);
     silentAudio();
     skipStaffRoll(FALSE);
@@ -176,4 +223,5 @@ int main(int argc, char** argv) {
     play("staff.thp", 5682, FALSE, false, 6072265);
     check(!awl::ai::stats().dmaStarts, "Native movie playback started console audio DMA");
     invalidInput();
+    sndQuit();
 }

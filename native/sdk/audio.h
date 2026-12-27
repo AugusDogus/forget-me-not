@@ -14,4 +14,9 @@ void movie(std::span<const s16> samples, u32 rate);
 void disc(std::span<const s16> samples, u32 rate);
 void stopMovie();
 void stopDisc();
+
+// Offline playback uses the same SDL conversion and gain as a device. Read
+// interleaved stereo at the mixer rate (32 kHz), returning pairs or -1 on error.
+int readMovie(std::span<s16> stereo);
+int readDisc(std::span<s16> stereo);
 } // namespace awl::audio

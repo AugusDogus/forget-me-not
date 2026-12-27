@@ -1,4 +1,5 @@
 #include "sdk/ai.h"
+#include "sdk/audio.h"
 #include "sdk/musyx.h"
 
 #include <algorithm>
@@ -17,6 +18,34 @@ void check(bool ok, const char* message) {
 }
 
 void unexpectedDma() { check(false, "The silent device requested audio samples"); }
+
+void checkStreamLevels() {
+    constexpr std::array<s16, 4> input{12000, -8000, -16000, 20000};
+    std::array<s16, 4> result{};
+    awl::audio::movie(input, 32000);
+    awl::audio::disc(input, 32000);
+    awl::audio::pause(true);
+    check(!awl::audio::readMovie(result) && !awl::audio::readDisc(result),
+          "Pausing consumed queued movie or disc samples");
+    awl::audio::setLevels(50, 50, 0);
+    awl::audio::pause(false);
+    for (const auto read : {awl::audio::readMovie, awl::audio::readDisc}) {
+        check(read(result) == 2, "Resuming lost queued stereo samples");
+        for (std::size_t i = 0; i < result.size(); ++i)
+            check(std::abs(result[i] - input[i] / 4) <= 1, "The stream ignored live master or music gain");
+    }
+    awl::audio::setLevels(-1, 100, 100);
+    awl::audio::movie(input, 32000);
+    check(awl::audio::readMovie(result) == 2 && result == std::array<s16, 4>{},
+          "Muting the master left movie samples audible");
+    awl::audio::setLevels(100, 0, 100);
+    awl::audio::disc(input, 32000);
+    check(awl::audio::readDisc(result) == 2 && result == std::array<s16, 4>{},
+          "Muting music left disc samples audible");
+    awl::audio::setLevels(100, 100, 100);
+    awl::audio::stopMovie();
+    awl::audio::stopDisc();
+}
 
 void* unexpectedUpload(u32, u32) {
     check(false, "An empty sequence group requested samples");
@@ -193,5 +222,6 @@ int main() {
           "The mixer wrote a partial stereo frame");
     checkSequences();
     checkReverb();
+    checkStreamLevels();
     sndQuit();
 }

@@ -6,6 +6,7 @@
 #include <SDL3/SDL_error.h>
 
 #include <algorithm>
+#include <climits>
 #include <cstdio>
 
 namespace awl::audio {
@@ -38,19 +39,38 @@ struct Output {
     }
 
     void updatePause() {
-        if (!stream) return;
+        if (!stream || musyx::stats().output != musyx::Output::Device) return;
         if (!(musyx::stats().paused ? SDL_PauseAudioStreamDevice(stream) : SDL_ResumeAudioStreamDevice(stream)))
             error();
     }
 
+    int read(std::span<s16> stereo) {
+        const auto mixer = musyx::stats();
+        if (mixer.output != musyx::Output::Offline || failed || stereo.size() % 2 ||
+            stereo.size_bytes() > INT_MAX) return -1;
+        if (!stream || mixer.paused || stereo.empty()) return 0;
+        const int bytes = SDL_GetAudioStreamData(stream, stereo.data(), static_cast<int>(stereo.size_bytes()));
+        if (bytes < 0) {
+            error();
+            return -1;
+        }
+        return bytes / (2 * sizeof(s16));
+    }
+
     void submit(std::span<const s16> samples, u32 frequency) {
-        if (failed || musyx::stats().output != musyx::Output::Device) return;
+        const auto output = musyx::stats().output;
+        if (failed || output == musyx::Output::Silent) return;
         if (frequency < 8000 || frequency > 96000 || samples.empty() ||
             samples.size() % 2 || samples.size() / 2 > frequency) return;
         if (rate != frequency) {
             stop();
             const SDL_AudioSpec spec{SDL_AUDIO_S16, 2, static_cast<int>(frequency)};
-            stream = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec, nullptr, nullptr);
+            if (output == musyx::Output::Offline) {
+                const SDL_AudioSpec mixer{SDL_AUDIO_S16, 2, 32000};
+                stream = SDL_CreateAudioStream(&spec, &mixer);
+            } else {
+                stream = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec, nullptr, nullptr);
+            }
             if (!stream) return error();
             rate = frequency;
             updateGain();
@@ -89,4 +109,6 @@ void movie(std::span<const s16> samples, u32 rate) { movieOutput.submit(samples,
 void disc(std::span<const s16> samples, u32 rate) { discOutput.submit(samples, rate); }
 void stopMovie() { movieOutput.stop(); }
 void stopDisc() { discOutput.stop(); }
+int readMovie(std::span<s16> stereo) { return movieOutput.read(stereo); }
+int readDisc(std::span<s16> stereo) { return discOutput.read(stereo); }
 } // namespace awl::audio

@@ -87,6 +87,12 @@ static inline u16 NextMovieVolume() {
 // The host queues one PCM block at the same retrace as its video frame.
 // The sink consumes the block before it goes back to the decoder.
 extern "C" BOOL AwlPlayMovieAudioFrame(s32 frame) {
+    // The staff roll carries about 169 ms more audio than its picture clock
+    // at the nominal 32 kHz. Let SDL resample the whole track to its duration
+    // so the playback queue never has to drop a block to catch up.
+    const f64 rate = f64(moviePlayer.audio.samples) * moviePlayer.header.frameRate /
+                     moviePlayer.header.frameCount;
+    if (!(rate >= 8000 && rate <= 96000)) return FALSE;
     MovieAudioBuffer* audio = PopDecodedMovieAudioBuffer(0);
     if (!audio || audio->number != frame) return FALSE;
     for (u32 i = 0; i < audio->samples; ++i) {
@@ -94,7 +100,7 @@ extern "C" BOOL AwlPlayMovieAudioFrame(s32 frame) {
         audio->data[i * 2] = (gain * audio->data[i * 2]) >> 15;
         audio->data[i * 2 + 1] = (gain * audio->data[i * 2 + 1]) >> 15;
     }
-    THPSubmitAudio(audio->data, audio->samples, moviePlayer.audio.frequency);
+    THPSubmitAudio(audio->data, audio->samples, static_cast<u32>(rate + 0.5));
     moviePlayer.audioSamples += audio->samples;
     ++moviePlayer.audioFrame;
     PushFreeMovieAudioBuffer(audio);

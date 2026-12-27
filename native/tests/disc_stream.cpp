@@ -6,15 +6,19 @@
 #include "game/Memory.h"
 #include "game/SoundPlayback.h"
 #include "sdk/ai.h"
+#include "sdk/audio.h"
 #include "sdk/boot.h"
 #include "sdk/dvd.h"
+#include "sdk/musyx.h"
 #include "sdk/os.h"
 
 #include <array>
 #include <cstdio>
 #include <cstdlib>
+#include <string>
 
 extern "C" DiscStream* GetEventDiscStream(SoundManager*);
+extern "C" const char* discStreamFiles[];
 
 namespace {
 void check(bool ok, const char* message) {
@@ -80,6 +84,47 @@ void ranges() {
           "A canceled disc stream continued decoding");
 }
 
+void tracks() {
+    awl::musyx::configure(awl::musyx::Output::Offline);
+    check(!sndInit(64, 48, 16, 1, 0, 0xa00000) && awl::musyx::stats().output == awl::musyx::Output::Offline,
+          "Could not start the offline mixer");
+    for (int index = 0; index < 24; ++index) {
+        AIInit(nullptr);
+        AISetStreamSampleRate(1);
+        AISetStreamVolLeft(255);
+        AISetStreamVolRight(255);
+        DVDFileInfo file{};
+        const auto path = std::string("sound/") + discStreamFiles[index];
+        check(DVDOpen(path.c_str(), &file) && DVDPrepareStreamAsync(&file, 0, 0, nullptr),
+              "Cannot prepare a DVD track from the sound manager");
+        AISetStreamPlayState(1);
+        // Play the full file through its first loop at 48 kHz. A field can
+        // produce at most 29 DTK packets of 28 pairs, converted to 32 kHz.
+        const auto length = u64(file.length / 32) * 28;
+        const auto fields = (length * 60000 + 48000 * 1001 - 1) / (48000 * 1001);
+        u64 played = 0, left = 0, right = 0;
+        for (u64 field = 0; field < fields; ++field) {
+            advance(1);
+            std::array<s16, 2 * 544> pcm;
+            const int pairs = awl::audio::readDisc(pcm);
+            check(pairs > 0, "A DVD audio field produced no samples");
+            played += pairs;
+            for (int i = 0; i < pairs; ++i) {
+                left += std::abs(pcm[2 * i]);
+                right += std::abs(pcm[2 * i + 1]);
+            }
+        }
+        const auto state = awl::ai::stats();
+        check(state.discLoops == 1 && state.discSamples >= length && left && right &&
+                  played + 160 > state.discSamples * 2 / 3,
+              "A DVD track lost stereo audio or drifted before looping");
+        awl::ai::stopDisc();
+        check(DVDClose(&file), "Cannot close the DVD track");
+    }
+    sndQuit();
+    awl::musyx::configure(awl::musyx::Output::Silent);
+}
+
 void managed() {
     Memory::Initialize();
     DvdErrorScreen errors;
@@ -132,5 +177,6 @@ int main(int argc, char** argv) {
     DVDInit();
     silence();
     ranges();
+    tracks();
     managed();
 }
