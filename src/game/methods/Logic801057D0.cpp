@@ -12,6 +12,8 @@ void* operator new(size_t, void*);
 #include "game/ItemMenu.h"
 
 #ifdef AWL_HOST
+#include "game/SaveGame.h"
+
 extern "C" void ConstructPagedItemMenu(PagedMenu*);
 
 PagedMenu::PagedMenu() {
@@ -216,7 +218,9 @@ extern "C" {
 extern u32 padCopyStatus[];
 extern void* gSoundManager;
 extern void* gMessageBank;
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 extern const u32 lbl_80251AE8[];
 extern const u32 lbl_8034AF50;
 extern const s32 lbl_8034AF70;
@@ -429,7 +433,11 @@ extern "C" void DrawMoneyPanel(MoneyPanel* panel) {
     DrawAgcWindowIfVisible(panel);
     if (panel->visible) {
         MenuFormatter format;
+#ifdef AWL_HOST
+        format.numbers[0] = gSaveGame->money.amount.value;
+#else
         format.numbers[0] = Field<u32>(gSaveGame, 0x11A18);
+#endif
         DialogText render(0, 5.0f + panel->x, 3.0f + panel->y, 0.5f, 0.0f, defaultDialogueTextColor,
                           defaultDialogueShadowColor);
         DrawOutlinedText(&render,

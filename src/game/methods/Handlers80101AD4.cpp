@@ -21,6 +21,11 @@ struct DialogTask : TaskLinks {
     DialogContents dialog;
 };
 
+#ifdef AWL_HOST
+// The menu constructs different derived states in the same storage. Dispatch
+// through State() so a by-value MenuState cannot select the base handlers.
+#include "game/ItemMenu.h"
+#else
 struct MenuTextBlock;
 struct PagedMenu;
 
@@ -51,6 +56,7 @@ struct PagedMenu {
     // Only the base of the current in-place state is needed for dispatch.
     MenuState state;
 };
+#endif
 
 extern "C" {
 bool UpdateMessagePlayback(MessagePlayer*);
@@ -73,12 +79,20 @@ void BeginShaderEffect(WaterLayer* self) {
 }
 
 bool IsPagedItemMenuIdle(PagedMenu* self) {
+#ifdef AWL_HOST
+    return self->State()->IsIdle();
+#else
     return self->state.IsIdle();
+#endif
 }
 
 bool TryOpenPagedItemMenu(PagedMenu* self, s32 count, const u32* items, s32 selected, u8 cancel,
                           s32 style, f32 x, f32 y) {
+#ifdef AWL_HOST
+    return self->State()->Open(count, items, selected, cancel, style, x, y);
+#else
     return self->state.Open(count, items, selected, cancel, style, x, y);
+#endif
 }
 
 void ResetPagedItemMenu(PagedMenu* self) {
@@ -86,15 +100,27 @@ void ResetPagedItemMenu(PagedMenu* self) {
     self->cancel = 1;
     ClearItemMenuLines(&self->lines);
     SetPagedItemMenuBounds(self, -300.0f, -200.0f);
+#ifdef AWL_HOST
+    ChangePagedItemMenuState(self, 0);
+#else
     ChangePagedItemMenuState(self, MenuState::Idle);
+#endif
 }
 
 void UpdatePagedItemMenu(PagedMenu* self) {
+#ifdef AWL_HOST
+    self->State()->Update();
+#else
     self->state.Update();
+#endif
 }
 
 void DrawPagedItemMenu(PagedMenu* self) {
+#ifdef AWL_HOST
+    self->State()->Draw();
+#else
     self->state.Draw();
+#endif
 }
 
 void UpdateDialogueWindowPlayback(DialogTask* self) {
