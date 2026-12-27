@@ -340,11 +340,7 @@ int main(int argc, char** argv) try {
             if (!shortcut) menu.event(event);
         },
         .paused = paused,
-        .midpoint = [&] {
-            if (opts.headless) return true;
-            std::this_thread::sleep_until(deadline + fieldTime(1));
-            return Clock::now() < deadline + fieldTime(2);
-        }});
+        .midpoint = [&] { return deadline + fieldTime(1); }});
     awl::gx::setResolution(settings.resolution);
     awl::gx::setFiltering(settings.filtering);
     awl::gx::setPixelLighting(settings.pixelLighting);

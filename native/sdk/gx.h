@@ -1,5 +1,6 @@
 #pragma once
 
+#include <chrono>
 #include <cstdint>
 #include <functional>
 
@@ -17,8 +18,8 @@ struct Settings {
     std::function<void(const SDL_Event&)> event;
     // Keep pumping events without advancing a live, hidden window.
     std::function<bool()> paused;
-    // Wait one NTSC field, or skip the extra picture if the next tick is due.
-    std::function<bool()> midpoint;
+    // The extra picture is due one NTSC field into a two-field game tick.
+    std::function<std::chrono::steady_clock::time_point()> midpoint;
 };
 
 struct Stats {

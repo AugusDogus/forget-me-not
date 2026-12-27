@@ -35,6 +35,6 @@ struct Patches {
 bool record();
 unsigned offset();
 void submit(const Patches& patches, const char* capture);
-bool waitForMidpoint();
+bool canDrawMidpoint();
 void presentMidpoint(const char* capture);
 } // namespace awl::gx::between

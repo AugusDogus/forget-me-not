@@ -36,6 +36,7 @@ struct Renderer {
     bool filtering{};
     bool pixelLighting{};
     bool started{}, frameOpen{}, quit{};
+    std::chrono::steady_clock::time_point midpointDue;
     AuroraReadbackStream color{};
     u64 captureNumber{};
     std::vector<AuroraReadbackStream> depth;
@@ -134,11 +135,18 @@ void finishFrame(void* destination, u8 clear, const char* path) {
 }
 } // namespace
 
-bool between::waitForMidpoint() {
-    return state.frameOpen && !state.quit && state.settings.midpoint && state.settings.midpoint();
+bool between::canDrawMidpoint() {
+    if (!state.frameOpen || state.quit) return false;
+    if (state.settings.headless) return true;
+    if (!state.settings.midpoint) return false;
+    // Prepare GX commands before the deadline. If this field has already
+    // passed, leave the remaining time to the next original game picture.
+    state.midpointDue = state.settings.midpoint();
+    return std::chrono::steady_clock::now() < state.midpointDue;
 }
 
 void between::presentMidpoint(const char* path) {
+    if (!state.settings.headless) std::this_thread::sleep_until(state.midpointDue);
     finishFrame(nullptr, GX_TRUE, path);
     // Event pumping, depth samples and pending game captures belong to the
     // original frame. Only pump again if the surface needs to be restored.

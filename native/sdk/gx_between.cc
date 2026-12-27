@@ -88,7 +88,7 @@ unsigned offset() { return fifo::get_buffer_size(); }
 
 void submit(const Patches& patches, const char* capture) {
     fifo::begin_frame();
-    if ((patches.matrices.empty() && patches.skins.empty() && patches.waves.empty()) || !waitForMidpoint())
+    if ((patches.matrices.empty() && patches.skins.empty() && patches.waves.empty()) || !canDrawMidpoint())
         return fifo::publish();
 
     // No frame data escapes the draw queue. In particular the original skin
