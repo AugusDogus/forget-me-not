@@ -15,6 +15,28 @@ if(CMAKE_VERSION VERSION_LESS 3.25)
     message(FATAL_ERROR "Aurora requires CMake 3.25 or newer.")
 endif()
 
+# Keep downloaded or shared offline sources pristine. Apply each patch to
+# fresh inputs, then update only files that changed in the compiled tree.
+function(awl_stage_aurora source destination)
+    find_program(AWL_PATCH patch REQUIRED)
+    set(work "${destination}-work")
+    file(GLOB_RECURSE files RELATIVE "${source}" CONFIGURE_DEPENDS
+         "${source}/cmake/*" "${source}/lib/*" "${source}/include/*")
+    list(APPEND files CMakeLists.txt extern/CMakeLists.txt LICENSE)
+    foreach(path IN LISTS files)
+        configure_file("${source}/${path}" "${work}/${path}" COPYONLY)
+    endforeach()
+    foreach(name IN ITEMS aurora-lighting.patch aurora-filtering.patch)
+        set(patch "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/patches/${name}")
+        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${patch}")
+        execute_process(COMMAND "${AWL_PATCH}" -s -f -F 0 -p1 -i "${patch}"
+                        WORKING_DIRECTORY "${work}" COMMAND_ERROR_IS_FATAL ANY)
+    endforeach()
+    foreach(path IN LISTS files)
+        configure_file("${work}/${path}" "${destination}/${path}" COPYONLY)
+    endforeach()
+endfunction()
+
 # Configure before adding the game's Dolphin headers to the include path.
 # A local source tree can be selected with FETCHCONTENT_SOURCE_DIR_AURORA.
 function(awl_build_renderer)
@@ -59,8 +81,12 @@ function(awl_build_renderer)
         URL https://github.com/encounter/aurora/archive/f77492f74b0a81895511220bafa6bdc7e8bb9734.tar.gz
         URL_HASH SHA256=516201035e9ba621f4e363461e0f85f5d212100d8f17061aef2d0f1cc76e4c7d
         DOWNLOAD_EXTRACT_TIMESTAMP FALSE
-        SYSTEM EXCLUDE_FROM_ALL)
+        SOURCE_SUBDIR cmake)
     FetchContent_MakeAvailable(aurora)
+    set(staged "${CMAKE_CURRENT_BINARY_DIR}/aurora-src")
+    awl_stage_aurora("${aurora_SOURCE_DIR}" "${staged}")
+    set(aurora_SOURCE_DIR "${staged}")
+    add_subdirectory("${aurora_SOURCE_DIR}" "${aurora_BINARY_DIR}" EXCLUDE_FROM_ALL SYSTEM)
     if(WIN32)
         awl_aurora_for_mingw()
     endif()

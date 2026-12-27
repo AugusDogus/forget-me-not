@@ -34,6 +34,7 @@ void configureDisplay(std::uint16_t width, std::uint16_t height);
 void setAspect(Aspect aspect);
 void setResolution(unsigned scale);
 void setFiltering(bool enabled);
+void setPixelLighting(bool enabled);
 void setInterpolation(bool enabled);
 void setFullscreen(bool fullscreen);
 bool fullscreen();

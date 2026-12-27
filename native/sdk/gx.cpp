@@ -63,6 +63,7 @@ void setAspect(Aspect value) {
 void configure(Settings settings) { setAspect(settings.aspect); }
 void setResolution(unsigned) {}
 void setFiltering(bool) {}
+void setPixelLighting(bool) {}
 void setFullscreen(bool) {}
 bool fullscreen() { return false; }
 void capture(const char*) {

@@ -34,6 +34,7 @@ struct Renderer {
     std::string screenshot;
     unsigned resolution{};
     bool filtering{};
+    bool pixelLighting{};
     bool started{}, frameOpen{}, quit{};
     AuroraReadbackStream color{};
     u64 captureNumber{};
@@ -161,6 +162,11 @@ void setResolution(unsigned scale) {
 void setFiltering(bool enabled) { state.filtering = enabled; }
 bool filteringEnabled() noexcept { return state.filtering; }
 
+void setPixelLighting(bool enabled) {
+    state.pixelLighting = enabled;
+    if (state.started) AuroraSetPixelLighting(enabled);
+}
+
 void setFullscreen(bool value) {
     if (state.started && !state.settings.headless) VISetWindowFullscreen(value);
 }
@@ -240,6 +246,7 @@ void initialize() {
     AuroraSetViewportPolicy(AURORA_VIEWPORT_FIT);
     VISetFrameBufferScale(float(state.resolution));
     AuroraSetDrawsBlocking(true);
+    AuroraSetPixelLighting(state.pixelLighting);
     state.color = AuroraReadbackCreateStream();
     state.started = true;
     beginFrame();

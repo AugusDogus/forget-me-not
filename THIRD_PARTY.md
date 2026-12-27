@@ -50,6 +50,14 @@ The character pipeline in doshin-decomp informed the ACT skeleton layout. Its BÃ
 
 ## Native platform
 
+The [Jibolba port](https://github.com/AugusDogus/jibolba) informed frame
+pacing, the F9 comparison and the approach to interpolating GX commands.
+The [lighting patch](native/patches/aurora-lighting.patch) comes from
+[Jibolba's Aurora patch 0003](https://github.com/AugusDogus/jibolba/blob/ac90f80b87ef46388a303c868e4e49e6d43efcd2/docs/aurora/0003-Add-optional-per-pixel-lighting.patch)
+([GPL-3.0](LICENSE)). The build applies it and the local
+[filtering patch](native/patches/aurora-filtering.patch) to a private copy
+of Aurora so a shared dependency checkout stays unchanged.
+
 The native port follows the approach used for [Tak 2](https://github.com/AugusDogus/tak2). It compiles the recovered game and scene code with native pointers and replaces the console services underneath them. The [renderer configuration](native/aurora.cmake) pins [Aurora](https://github.com/encounter/aurora/tree/f77492f74b0a81895511220bafa6bdc7e8bb9734) (MIT) for GX rendering and window management. The [linker helper](native/tools/cw) uses [cwdemangle 1.0.0](https://github.com/encounter/cwdemangle) (MIT or Apache 2.0) to read CodeWarrior names.
 
 The port uses [SDL3](https://www.libsdl.org/) for controllers, file selection and audio, [FFmpeg](https://ffmpeg.org/) for disc verification and THP and DVD decoding, and [libpng](http://www.libpng.org/pub/png/libpng.html) for captures. Linux development builds use system packages. The Windows, macOS and portable Linux packages compile SDL 3.4.20 statically and bundle replaceable FFmpeg 9.0.3 libraries with the THP, ADPCM THP and ADPCM DTK decoders (LGPL-2.1 or later). The [reference tools](native/reference) use [Dolphin](https://dolphin-emu.org/) to compare gameplay with the GameCube build.

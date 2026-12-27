@@ -53,7 +53,7 @@ struct Options {
     std::optional<unsigned> resolution;
     u32 frames{};
     bool headless{}, fullscreen{}, trace{}, takeOver{}, chooseDisc{};
-    bool interpolate{}, filtering{};
+    bool interpolate{}, filtering{}, pixelLighting{};
 };
 
 bool fullscreenShortcut(const SDL_KeyboardEvent& key) {
@@ -101,11 +101,12 @@ Options parse(const std::vector<std::string>& args) {
                       "             [--replay TAPE [--take-over]] [--record TAPE] [--screenshot PNG]\n"
                       "             [--screenshots NEW_DIRECTORY --capture-frames LIST]\n"
                       "             [--card DIRECTORY | --no-card] [--aspect 4:3|16:9|16:10|21:9]\n"
-                      "             [--resolution auto|1|2|3|4] [--interpolate] [--filtering]\n"
+                      "             [--resolution auto|1|2|3|4] [--interpolate] [--filtering] [--pixel-lighting]\n"
                       "Place a disc image beside the launcher, or choose it in the system file picker.\n"
                       "Use --screenshot for the final frame or list increasing frame numbers, one per line.\n"
                       "Resolution fits the window by default. Numbers select a multiple of the game resolution.\n"
                       "Use --interpolate for smoother motion and --filtering for anisotropic texture filtering.\n"
+                      "Use --pixel-lighting to light 3D surfaces per pixel.\n"
                       "Live play uses the system data directory unless you specify --card DIRECTORY.\n"
                       "Headless runs and replays use an empty card slot unless you specify --card.\n"
                       "Use --take-over to switch to live controls after a windowed replay.\n"
@@ -127,6 +128,7 @@ Options parse(const std::vector<std::string>& args) {
         else if (arg == "--fullscreen") opts.fullscreen = true;
         else if (arg == "--interpolate") opts.interpolate = true;
         else if (arg == "--filtering") opts.filtering = true;
+        else if (arg == "--pixel-lighting") opts.pixelLighting = true;
         else if (arg == "--take-over") opts.takeOver = true;
         else if (arg == "--aspect") {
             opts.aspect = awl::parseAspect(value());
@@ -265,6 +267,7 @@ int main(int argc, char** argv) try {
     if (opts.fullscreen) settings.fullscreen = true;
     if (opts.interpolate) settings.interpolate = true;
     if (opts.filtering) settings.filtering = true;
+    if (opts.pixelLighting) settings.pixelLighting = true;
     if (opts.resolution) settings.resolution = *opts.resolution;
     if (opts.aspect) settings.aspect = *opts.aspect;
     awl::Options menu(settings, preferences);
@@ -292,7 +295,7 @@ int main(int argc, char** argv) try {
     std::string cache;
 #ifdef AWL_AURORA
     // Only warm pipelines compiled with the current GX material bindings.
-    const auto pipelineDirectory = awl::launch::cacheDirectory() / "gx-v1" / "";
+    const auto pipelineDirectory = awl::launch::cacheDirectory() / "gx-v2" / "";
     fs::create_directories(pipelineDirectory);
     cache = awl::utf8(pipelineDirectory);
 #endif
@@ -344,6 +347,7 @@ int main(int argc, char** argv) try {
         }});
     awl::gx::setResolution(settings.resolution);
     awl::gx::setFiltering(settings.filtering);
+    awl::gx::setPixelLighting(settings.pixelLighting);
     awl::gx::setInterpolation(settings.interpolate);
     awl::PadInput sample;
     awl::vi::configure({
