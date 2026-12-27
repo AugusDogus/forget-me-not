@@ -3,6 +3,9 @@
 #include "dolphin/gx/GXGeometry.h"
 #include "dolphin/gx/GXTev.h"
 #include "dolphin/gx/GXTransform.h"
+#ifdef AWL_HOST
+#include "dolphin/gx/GXGet.h"
+#endif
 
 static inline void SetStageInputs(GXTevStageID stage, GXTevColorArg color, GXTevAlphaArg b,
                                   GXTevAlphaArg c, GXTevAlphaArg d) {
@@ -53,10 +56,18 @@ void AppendEraseMaskStage(TevSetup* setup, MaterialState*) {
     }
 
     GXSetTexCoordGen(coord, GX_TG_MTX3x4, GX_TG_POS, matrix);
+#ifndef AWL_HOST
     SetTexCoordScale(coord, lbl_803495B0, lbl_803495B4);
+#endif
     Mtx projection;
     MtxPtr view = materialTextureMatrices[7];
     PSMTXConcat(view, GetDisplayMatrix(0), projection);
+#ifdef AWL_HOST
+    // Aurora samples direct textures in normalized coordinates. Project the
+    // repeating erase mask at one texel per screen pixel, as GX's scale does.
+    PSMTXScaleApply(projection, projection, lbl_803495B0 / GXGetTexObjWidth(texture),
+                    lbl_803495B4 / GXGetTexObjHeight(texture), 1.0f);
+#endif
     GXLoadTexMtxImm(projection, matrix, GX_MTX3x4);
 
     stage = setup->Stage();
