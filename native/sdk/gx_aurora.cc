@@ -77,10 +77,13 @@ void beginFrame() {
             if (event->type != AURORA_SDL_EVENT) continue;
             if (state.settings.event) state.settings.event(event->sdl);
         }
-        state.frameOpen = aurora_begin_frame();
+        // Use the same SDL pump for gameplay and options, even on desktops
+        // where a minimized surface still accepts new frames.
+        const bool paused = !state.settings.headless && !state.quit && state.settings.paused && state.settings.paused();
+        state.frameOpen = !paused && aurora_begin_frame();
         if (state.frameOpen || state.quit) return;
         if (state.settings.headless) unsupported("aurora_begin_frame", "Cannot begin offscreen rendering");
-        std::this_thread::sleep_for(std::chrono::milliseconds(8));
+        std::this_thread::sleep_for(std::chrono::milliseconds(paused ? 32 : 8));
     } while (!state.quit);
 }
 

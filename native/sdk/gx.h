@@ -15,6 +15,8 @@ struct Settings {
     Aspect aspect{Aspect::Original};
     const char* cachePath{};
     std::function<void(const SDL_Event&)> event;
+    // Keep pumping events without advancing a live, hidden window.
+    std::function<bool()> paused;
 };
 
 struct Stats {

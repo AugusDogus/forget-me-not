@@ -48,6 +48,11 @@ struct Options {
     bool headless{}, fullscreen{}, trace{}, takeOver{}, chooseDisc{};
 };
 
+bool fullscreenShortcut(const SDL_KeyboardEvent& key) {
+    const bool enter = key.scancode == SDL_SCANCODE_RETURN || key.scancode == SDL_SCANCODE_KP_ENTER;
+    return key.scancode == SDL_SCANCODE_F11 || (enter && (key.mod & SDL_KMOD_ALT));
+}
+
 bool sameFile(const fs::path& first, const fs::path& second) {
     if (first.empty() || second.empty()) return false;
     return fs::weakly_canonical(fs::absolute(first)) == fs::weakly_canonical(fs::absolute(second)) ||
@@ -93,7 +98,7 @@ Options parse(const std::vector<std::string>& args) {
                       "Live play uses the system data directory unless you specify --card DIRECTORY.\n"
                       "Headless runs and replays use an empty card slot unless you specify --card.\n"
                       "Use --take-over to switch to live controls after a windowed replay.\n"
-                      "Press Escape for options or F11 to toggle fullscreen.");
+                      "Press Escape for options. F11 or Alt+Enter toggles fullscreen.");
             std::_Exit(std::fflush(stdout) == 0 ? 0 : 1);
         } else if (arg == "--iso" || (!arg.empty() && arg.front() != '-')) {
             if (!opts.disc.empty()) throw std::runtime_error("Specify only one disc image.");
@@ -265,16 +270,36 @@ int main(int argc, char** argv) try {
     fs::create_directories(pipelineDirectory);
     cache = awl::utf8(pipelineDirectory);
 #endif
+    bool hidden{}, minimized{};
+    const auto paused = [&] { return !tape && (hidden || minimized); };
     awl::gx::configure({
         .headless = opts.headless, .fullscreen = settings.fullscreen, .aspect = settings.aspect,
         .cachePath = cache.c_str(),
         .event = [&](const SDL_Event& event) {
             if (!input) return;
-            input->event(event);
+            const bool wasPaused = paused();
+            switch (event.type) {
+            case SDL_EVENT_WINDOW_HIDDEN: hidden = true; break;
+            case SDL_EVENT_WINDOW_SHOWN: hidden = false; break;
+            case SDL_EVENT_WINDOW_MINIMIZED: minimized = true; break;
+            case SDL_EVENT_WINDOW_MAXIMIZED:
+            case SDL_EVENT_WINDOW_RESTORED: minimized = false; break;
+            }
+            if (paused() != wasPaused) {
+                const bool suspend = paused() || menu.active();
+                input->suspend(suspend);
+                awl::audio::pause(suspend);
+            }
+            // Still process focus changes, device removal and button releases.
+            if (paused() && (event.type == SDL_EVENT_KEY_DOWN || event.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN ||
+                             event.type == SDL_EVENT_GAMEPAD_AXIS_MOTION)) return;
+
+            const bool shortcut = event.type == SDL_EVENT_KEY_DOWN && fullscreenShortcut(event.key);
+            if (!shortcut) input->event(event);
             // SDL can complete a fullscreen transition several event pumps later.
             // Toggle the requested value, then reconcile OS-initiated transitions.
             const bool previous = settings.fullscreen;
-            if (event.type == SDL_EVENT_KEY_DOWN && !event.key.repeat && event.key.scancode == SDL_SCANCODE_F11) {
+            if (shortcut && !event.key.repeat) {
                 settings.fullscreen = !settings.fullscreen;
                 awl::gx::setFullscreen(settings.fullscreen);
             } else if (event.type == SDL_EVENT_WINDOW_ENTER_FULLSCREEN || event.type == SDL_EVENT_WINDOW_LEAVE_FULLSCREEN) {
@@ -282,15 +307,17 @@ int main(int argc, char** argv) try {
             }
             if (tape) return;
             if (previous != settings.fullscreen && !menu.active()) awl::saveSettings(preferences, settings);
-            menu.event(event);
-        }});
+            if (!shortcut) menu.event(event);
+        },
+        .paused = paused});
     awl::PadInput sample;
     auto deadline = Clock::now();
     awl::vi::configure({
         .input = [&](u32 index) {
             if (opts.takeOver && tape && index == tape->frames()) {
                 tape.reset();
-                input->suspend(false);
+                input->suspend(paused());
+                if (paused()) awl::audio::pause(true);
                 settings.fullscreen = awl::gx::fullscreen();
             }
             if (input && !tape) menu.run(*input);
