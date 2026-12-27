@@ -115,7 +115,7 @@ static void CheckMotion() {
     gClock = &clock;
     SimpleMotion simple = {};
     StartMotion6(&simple);
-    assert(simple.active && mode == 4 && clip == 6 && playback == 2 && plays == 1);
+    assert(simple.pose.arrived && mode == 4 && clip == 6 && playback == 2 && plays == 1);
     simple.Play(6, 3);
     assert(plays == 1 && simple.speed == 1.5f);
     simple.Restore();
@@ -129,7 +129,7 @@ static void CheckMotion() {
     VariantMotion actor = {};
     actor.id = 44;
     StartVariant11_2(&actor);
-    assert(actor.active && clip == 11 && variation == 2 && plays == 4);
+    assert(actor.status.active && clip == 11 && variation == 2 && plays == 4);
     actor.Restore();
     assert(plays == 5 && clip == 11 && variation == 2);
     clock.Set(0, 0, 0, 0, 6, 0, 0);
