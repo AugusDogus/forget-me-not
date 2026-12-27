@@ -65,6 +65,13 @@ The [startup pipeline generator](native/tools/pipelines.py) adapts
 Both use the [GPL-3.0 license](LICENSE). The [draw settings](native/tools/pipelines.txt)
 come from this game's boot sequence and title screen.
 
+The [render worker patch](native/patches/aurora-idle.patch) follows
+[Jibolba's work on idle waits](https://github.com/AugusDogus/jibolba/commit/33727155ec005c03d86e016dd14212e9f1f93825).
+The [AppImage packager](native/linux/appimage.py) uses the runtime and
+SquashFS approach from [Jibolba's Linux builds](https://github.com/AugusDogus/jibolba/commit/37ab296188ae6ae901e4be3a2c9e8976abbbff4a).
+The package includes [uruntime 0.8.5](https://github.com/VHSgunzo/uruntime/releases/tag/v0.8.5)
+and its [MIT license](native/linux/appimage-uruntime.LICENSE).
+
 The native port follows the approach used for [Tak 2](https://github.com/AugusDogus/tak2). It compiles the recovered game and scene code with native pointers and replaces the console services underneath them. The [renderer configuration](native/aurora.cmake) pins [Aurora](https://github.com/encounter/aurora/tree/f77492f74b0a81895511220bafa6bdc7e8bb9734) (MIT) for GX rendering and window management. The [linker helper](native/tools/cw) uses [cwdemangle 1.0.0](https://github.com/encounter/cwdemangle) (MIT or Apache 2.0) to read CodeWarrior names.
 
 The port uses [SDL3](https://www.libsdl.org/) for controllers, file selection and audio, [FFmpeg](https://ffmpeg.org/) for disc verification and THP and DVD decoding, and [libpng](http://www.libpng.org/pub/png/libpng.html) for captures. Linux development builds use system packages. The Windows, macOS and portable Linux packages compile SDL 3.4.20 statically and bundle replaceable FFmpeg 9.0.3 libraries with the THP, ADPCM THP and ADPCM DTK decoders (LGPL-2.1 or later). The [reference tools](native/reference) use [Dolphin](https://dolphin-emu.org/) to compare gameplay with the GameCube build.

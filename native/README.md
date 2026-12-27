@@ -16,6 +16,7 @@ audio tracks and DVD audio. Headless replays have no audio output.
 
 Open `hmawl` on [Linux](linux/README.md), `hmawl.exe` on
 [Windows](windows/README.md) or `Forget-Me-Not.app` on [macOS](macos/README.md).
+Linux also supports a [single-file AppImage](linux/APPIMAGE.md).
 You need a complete image of the [US revision 0 disc](../docs/contributing.md#disc-image).
 A raw ISO or a lossless RVZ made from the same disc works. The player checks the
 full uncompressed contents against the original SHA-1 before starting. Keep
@@ -35,6 +36,11 @@ the previous choice alone.
   selection. Pass an image path if the disc is outside the search directories.
 - For an image that fails verification, check the region, revision and dump.
   Converting a scrubbed image to ISO cannot recover discarded bytes.
+
+The player prepares the graphics used on the title screen during the opening
+logos. The bundled `initial_pipeline_cache.db` describes draw settings only.
+Aurora compiles them for the local GPU and keeps its writable cache in the
+user profile.
 
 ## Build on Linux
 
@@ -192,9 +198,19 @@ keys operate both the D-pad and C stick.
 
 Press X to open the shortcut menu. Use A and D to move between items,
 Q and E to change categories, Space to take the item and Shift to put it away.
+Press Enter to open the rucksack. The button guide, Town Map and Help icons
+follow the most recent keyboard or controller input. To hide the guide, use
+the game's own settings. Dialogue and menu instructions use the current
+bindings when they open. Long key names that cannot fit in the disc font
+keep the original instructions.
+
+If the controller in use disconnects, play pauses. Press Enter or Start to
+resume. This first press closes the prompt without triggering an action.
 F11 or Alt+Enter toggles fullscreen. Pass `--fullscreen` to start in
 fullscreen mode. Hiding or minimizing the window pauses live play and
 audio until you restore the window. A replay keeps running.
+Headless runs and recorded replays keep the original GameCube artwork
+and wording. Live hints resume when you take over a recording.
 
 ### Desktop options
 

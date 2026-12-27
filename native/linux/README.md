@@ -1,5 +1,7 @@
 # Linux builds
 
+For a single executable, see the [AppImage guide](APPIMAGE.md).
+
 ## Play the x86-64 archive
 
 Use a system with glibc 2.28 or newer and a Vulkan graphics driver.

@@ -21,7 +21,7 @@ Open the game and choose the image when prompted. You can also put `game.iso` or
 
 | System | Launch | Build guide |
 | --- | --- | --- |
-| Linux x86-64 | Extract the archive and run `hmawl` with a Vulkan driver. | [Development build](native/README.md#build-on-linux) · [Portable archive](native/linux/README.md) |
+| Linux x86-64 | Run the [AppImage](native/linux/APPIMAGE.md) or extract the archive and open `hmawl`. Requires Vulkan. | [Development build](native/README.md#build-on-linux) · [Portable archive](native/linux/README.md) |
 | Windows x64 | Extract the ZIP and open `hmawl.exe`. Keep the DLLs beside it. | [Cross-build on Linux](native/windows/README.md) |
 | macOS 13+ | Open `Forget-Me-Not.app`. Use the Universal build for both Intel and Apple Silicon. | [Mac and Universal builds](native/macos/README.md) |
 
@@ -32,7 +32,7 @@ Building locally on Linux with the [development packages](native/README.md#build
 build/linux/hmawl
 ```
 
-**Start a farm.** Use W and S or the left stick to select New Game. Space confirms, Shift cancels and WASD moves. Press X for the shortcut menu and Q or E to change categories. Press Esc or Back + Start for display, sound and [control settings](native/README.md#controls).
+**Start a farm.** Use W and S or the left stick to select New Game. Space confirms, Shift cancels and WASD moves. Press Enter for the rucksack, X for shortcuts and Q or E to change categories. The button guide follows your keyboard and controller bindings. Press Esc or Back + Start for display, sound and [control settings](native/README.md#controls).
 
 **Adjust the picture.** In [Display](native/README.md#desktop-options), choose widescreen, higher resolution, smoother motion up to 60 fps, texture filtering or per-pixel lighting. Press F9 to compare original and enhanced graphics. F11 or Alt+Enter toggles fullscreen. Minimizing the window pauses live play.
 
