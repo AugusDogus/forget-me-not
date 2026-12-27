@@ -57,19 +57,8 @@ function(awl_aurora_for_mingw)
     endforeach()
 endfunction()
 
-# The archive needs notices from the exact dependencies compiled into this
-# build, including any local FetchContent source overrides.
 function(awl_windows_notices)
-    foreach(package aurora SDL abseil-cpp fmt imgui nlohmann_json tracy xxhash PNG ZLIB Freetype zstd)
-        FetchContent_GetProperties(${package} SOURCE_DIR source)
-        if(source)
-            file(GLOB notices LIST_DIRECTORIES FALSE "${source}/LICENSE*" "${source}/docs/FTL.TXT")
-            install(FILES ${notices} DESTINATION licenses/${package} COMPONENT WindowsNotices EXCLUDE_FROM_ALL)
-        endif()
-    endforeach()
-    ExternalProject_Get_Property(windows-ffmpeg SOURCE_DIR)
-    install(FILES "${SOURCE_DIR}/COPYING.LGPLv2.1" "${SOURCE_DIR}/LICENSE.md"
-        DESTINATION licenses/FFmpeg COMPONENT WindowsNotices EXCLUDE_FROM_ALL)
+    awl_dependency_notices(WindowsNotices)
     install(FILES "${dawn}/LICENSE" DESTINATION licenses/Dawn COMPONENT WindowsNotices EXCLUDE_FROM_ALL)
     install(FILES "${LLVM_MINGW}/LICENSE.TXT" DESTINATION licenses/LLVM-MinGW COMPONENT WindowsNotices EXCLUDE_FROM_ALL)
 endfunction()

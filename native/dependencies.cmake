@@ -61,3 +61,18 @@ add_library(PkgConfig::THP INTERFACE IMPORTED GLOBAL)
 add_dependencies(PkgConfig::THP ${ffmpeg_target})
 target_include_directories(PkgConfig::THP INTERFACE "${ffmpeg}/include")
 target_link_libraries(PkgConfig::THP INTERFACE ${ffmpeg_libraries})
+
+# The archive needs notices from the exact dependencies compiled into this
+# build, including any local FetchContent source overrides.
+function(awl_dependency_notices component)
+    foreach(package aurora SDL abseil-cpp fmt imgui nlohmann_json tracy xxhash PNG ZLIB Freetype zstd)
+        FetchContent_GetProperties(${package} SOURCE_DIR source)
+        if(source)
+            file(GLOB notices LIST_DIRECTORIES FALSE "${source}/LICENSE*" "${source}/docs/FTL.TXT")
+            install(FILES ${notices} DESTINATION licenses/${package} COMPONENT ${component} EXCLUDE_FROM_ALL)
+        endif()
+    endforeach()
+    ExternalProject_Get_Property(${ffmpeg_target} SOURCE_DIR)
+    install(FILES "${SOURCE_DIR}/COPYING.LGPLv2.1" "${SOURCE_DIR}/LICENSE.md"
+        DESTINATION licenses/FFmpeg COMPONENT ${component} EXCLUDE_FROM_ALL)
+endfunction()
