@@ -1,6 +1,7 @@
 """Save to the second diary slot, overwrite it, and load each slot in a new session."""
 
 import shutil
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -40,6 +41,19 @@ SETTINGS = (
 )
 
 
+def check_transfer(image: Path, gci: Path) -> Path:
+    """Run both CLI directions and require the entire private card to survive."""
+    original = image.read_bytes()
+    root = Path(__file__).resolve().parents[2]
+    copy = gci.with_suffix(".imported")
+    for action, source, target in (("export", image, gci), ("import", gci, copy)):
+        subprocess.run([sys.executable, "-B", "-m", "native.diary", action, source.resolve(), target.resolve()],
+                       cwd=root, check=True)
+    if image.read_bytes() != original or (copy / image.name).read_bytes() != original:
+        sys.exit(f"The diary changed while transferring {gci.name}")
+    return copy
+
+
 def verify(executable: str, disc: str, path: Path, card: Path) -> None:
     first = Path(__file__).with_name("continue.tape").read_text()
     second = runs(LOAD_SECOND)
@@ -65,6 +79,7 @@ def verify(executable: str, disc: str, path: Path, card: Path) -> None:
             3311: dict(scene=6, events=0, ticks=189560),
         })
         saved = image.read_bytes()
+        check_transfer(image, copy / "both-slots.gci")
         # The console stores audio independently of the per-entry gameplay settings.
         path.write_text(second + runs(CANCEL_OVERWRITE))
         check_frames(replay_card(executable, disc, path, copy), {

@@ -6,6 +6,7 @@ import tempfile
 from pathlib import Path
 
 import child
+import diary
 import hybrids
 import morning
 import tomb
@@ -45,6 +46,7 @@ def verify_later_chapters(executable: str, disc: str, path: Path, card: Path, lo
             **(events or {}),
             end: dict(scene=6, room=3, chapter=chapter, status=0, spouse=2, partner=3),
         })
+        diary.check_transfer(card / "GYWEE9.awlcard", path.with_name(f"chapter-{chapter + 1}-{ticks}.gci"))
 
     # Rain delays the autumn cat visit until the 85th wake-up. Spend one
     # extra in-game minute at the diary to keep the next year's wake times.
@@ -131,8 +133,9 @@ def verify(executable: str, disc: str, all_chapters: bool = False) -> None:
             133256: dict(scene=31, ticks=34744360),
             134013: dict(scene=6, room=3, **family),
         })
+        family_card = diary.check_transfer(card / "GYWEE9.awlcard", path.with_name("family.gci"))
         path.write_text(load)
-        check_frames(replay_card(executable, disc, path, card), {
+        check_frames(replay_card(executable, disc, path, family_card), {
             1385: dict(scene=6, room=3, ticks=34744360, **family, **affection),
             1466: dict(scene=6, room=3, ticks=34745360, status=0, **family),
         })

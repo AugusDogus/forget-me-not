@@ -130,6 +130,8 @@ python3 Forget-Me-Not-Diary.pyz export "my-farm/GYWEE9.awlcard" "farm-copy.gci"
 Import the result into a spare card in Dolphin's Memory Card Manager.
 Raw card images, emulator save states and other regions are unsupported.
 The converter checks the file, header and occupied diary checksums.
+When exporting an older native card, it clears invalid feed counts in
+unused barn stalls in the GCI copy. The source card stays unchanged.
 Desktop controls and volume settings stay on the computer. See the
 [original game test](reference/README.md#first-morning-diary-transfer)
 for the controller replay used to verify transfers.
@@ -307,9 +309,9 @@ temporary card directories and leave personal saves untouched.
 | `attract` | Let the title movie finish, interrupt its next playback and enter the card screen. |
 | `new_game` | Reach the beach dialogue with no card, a blank card and an existing card file. |
 | `opening` | Complete all four names and walk across the farmhouse. |
-| `morning` | Reload the first diary entry for each activity. Cook, buy seeds, trade with Van, fish, dig with Carter, play territory and drink milk with Rock. Hatch a chick, ride the horse, order supplies and livestock, ship milk and collect payment. Check both diary entries and reload a planted farm after a GCI transfer. |
+| `morning` | Reload the first diary entry for each activity. Cook, buy seeds, trade with Van, fish, dig with Carter, play territory and drink milk with Rock. Hatch a chick, ride the horse, order supplies and livestock, ship milk and collect payment. Transfer a card with both slots occupied and reload a planted farm after a GCI transfer. |
 | `harvest` | Tend a tomato through ripening, pick the fruit, save and inspect the plant after reloading. |
-| `chapter` | Reach marriage and the first Chapter 2 diary. Carry the child, help Galen clean the grave and meet Tartan. Cross tomato and watermelon seeds, then equip the Gretoma Seed. |
+| `chapter` | Reach marriage and reload the first Chapter 2 diary through a GCI. Carry the child, help Galen clean the grave and meet Tartan. Cross tomato and watermelon seeds, then equip the Gretoma Seed. |
 | `breeding`, `digsite`, `room_menus`, `seed_maker` | Load the actual scene modules and exercise selection, cancellation, item counts and transitions back to the room. |
 | `cooking` | Load 93 recipes from the disc. Check successful and failed combinations, animations, dish history, experience and level requirements. |
 | `number_picker` | Check quantity limits, arrow visibility, confirmation and cancellation. |
@@ -318,9 +320,10 @@ temporary card directories and leave personal saves untouched.
 
 For the longer story check, run the command below. It starts with a fresh
 temporary card, reloads diary entries between chapters, checks the autumn
-cat visit and plays the credits. When the title returns, it loads the last
-diary again, walks across the farmhouse and checks that the save stayed
-unchanged. It can take a while.
+cat visit and plays the credits. Each story checkpoint passes through the
+GCI converter in both directions and must match the entire saved card.
+When the title returns, the replay loads the last diary, walks across
+the farmhouse and checks that the save stayed unchanged.
 
 ```sh
 python3 -B native/tests/chapter.py build/port/debug/hmawl orig/GYWEE9/game.iso --all
