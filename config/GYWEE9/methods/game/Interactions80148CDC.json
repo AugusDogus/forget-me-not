@@ -1,0 +1,13 @@
+{
+  "source": "game/methods/Interactions80148CDC.cpp",
+  "units": {
+    "Interactions_80148CDC": {
+      "symbols": [
+        "GetTargetActionVariant"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "source": "game/methods/Logic8017D7FC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8017D7FC": {
+      "symbols": [
+        "UpdateMotionSequence"
+      ]
+    },
+    "Logic_8017DB28": {
+      "symbols": [
+        "StartMotionStep"
+      ],
+      "imports": {
+        "@237": "lbl_8034BAA8",
+        "@238": "lbl_8034BAA4",
+        "@239": "lbl_8034BAA0"
+      }
+    },
+    "Logic_8017DF68": {
+      "symbols": [
+        "UpdateMotionAttachments"
+      ],
+      "imports": {
+        "SetActorModelFirstObject": "SetFirstObject__10ActorModelFP11GplInstance",
+        "FindFirstActorModelSection": "FirstSection__10ActorModelCFv"
+      }
+    },
+    "Constants_8034BAA0": {
+      "symbols": [
+        "@239",
+        "@238",
+        "@237"
+      ],
+      "exports": {
+        "@239": "lbl_8034BAA0",
+        "@238": "lbl_8034BAA4",
+        "@237": "lbl_8034BAA8"
+      }
+    }
+  }
+}

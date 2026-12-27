@@ -1,0 +1,32 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/StdReverb/reverb.c",
+  "units": {
+    "reverb": {
+      "symbols": [
+        "ReverbHICreate",
+        "DoCrossTalk",
+        "HandleReverb",
+        "ReverbHICallback",
+        "lens$33",
+        "@25",
+        "@158",
+        "@159",
+        "@160",
+        "@161",
+        "@162",
+        "@163",
+        "@164",
+        "@165",
+        "@167",
+        "i2fMagic",
+        "value0_6",
+        "value0_3",
+        "@256"
+      ],
+      "exports": {
+        "DoCrossTalk": "DoCrossTalk",
+        "HandleReverb": "StandardHandleReverb"
+      }
+    }
+  }
+}

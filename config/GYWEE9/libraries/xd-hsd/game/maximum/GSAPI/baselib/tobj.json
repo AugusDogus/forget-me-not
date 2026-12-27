@@ -1,0 +1,70 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/baselib/tobj.cpp",
+  "extra_cflags": [
+    "-lang=c"
+  ],
+  "units": {
+    "tobj_80204300": {
+      "symbols": [
+        "TObjUpdateFunc"
+      ],
+      "exports": {
+        "TObjUpdateFunc": "TObjUpdateFunc"
+      },
+      "imports": {
+        "@616": "jumptable_802E652C",
+        "@612": "lbl_802E651C",
+        "@611": "lbl_80348D50",
+        "@613": "lbl_8034C248",
+        "@614": "lbl_8034C24C",
+        "@615": "lbl_8034C250"
+      }
+    },
+    "tobj_data_802E64D0": {
+      "symbols": [
+        "hsdTObj",
+        "@612",
+        "@616"
+      ],
+      "exports": {
+        "hsdTObj": "lbl_802E64D0",
+        "@612": "lbl_802E651C",
+        "@616": "jumptable_802E652C"
+      },
+      "imports": {
+        "TObjInfoInit": "TObjInfoInit",
+        "TObjUpdateFunc": "TObjUpdateFunc"
+      },
+      "align": {
+        "@616": 4
+      }
+    },
+    "tobj_sdata2_8034C248": {
+      "symbols": [
+        "@613",
+        "@614",
+        "@615",
+        "@702",
+        "@704",
+        "@759",
+        "@760",
+        "@762",
+        "@763"
+      ],
+      "exports": {
+        "@613": "lbl_8034C248",
+        "@614": "lbl_8034C24C",
+        "@615": "lbl_8034C250",
+        "@702": "lbl_8034C254",
+        "@704": "lbl_8034C258",
+        "@759": "lbl_8034C260",
+        "@760": "lbl_8034C264",
+        "@762": "lbl_8034C268",
+        "@763": "lbl_8034C270"
+      },
+      "align": {
+        "@763": 8
+      }
+    }
+  }
+}

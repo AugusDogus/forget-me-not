@@ -1,0 +1,22 @@
+{
+  "source": "wlp0/methods/Actions0000C9F8.cpp",
+  "units": {
+    "Actions_0000C9F8": {
+      "symbols": [
+        "UpdateTombGuide"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Actions_0000EB7C": {
+      "symbols": [
+        "SetDrinkPlayerExpression"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "source": "wlp1/methods/Actions00002CE8.cpp",
+  "units": {
+    "Actions_00002CE8": {
+      "symbols": [
+        "ReleaseDigsiteMenuResources"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    },
+    "Actions_000063F4": {
+      "symbols": [
+        "DestroyConsoleMenuTab"
+      ],
+      "imports": {
+        "lbl_802CA018": "__vt__8AgcGroup"
+      }
+    },
+    "Actions_00006A50": {
+      "symbols": [
+        "ReleaseCropOutMenuResources"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

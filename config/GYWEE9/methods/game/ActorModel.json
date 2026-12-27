@@ -1,0 +1,75 @@
+{
+  "source": "game/ActorModel.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "ActorModel": {
+      "symbols": [
+        "SetVertices__10ActorModelFPv"
+      ]
+    },
+    "ActorModel_8019DBF4": {
+      "symbols": [
+        "SetObject__10ActorModelFP11GplInstanceUl"
+      ]
+    },
+    "ActorModel_8019DC98": {
+      "symbols": [
+        "ClearObject__10ActorModelFUl",
+        "SetTexture__10ActorModelFUlP12TextureEntry",
+        "SetOverrides__10ActorModelFP15TextureOverrideUl"
+      ]
+    },
+    "ActorModel_8019E0A4": {
+      "symbols": [
+        "SetCallback__10ActorModelFPFUlPA4_fPv_vPv"
+      ]
+    },
+    "ActorModel_8019E204": {
+      "symbols": [
+        "Hide__10ActorModelFv",
+        "Show__10ActorModelFv"
+      ]
+    },
+    "ActorModel_8019E7BC": {
+      "symbols": [
+        "Pose__10ActorModelFv",
+        "Sort__10ActorModelFv"
+      ]
+    },
+    "ActorModel_8019F7B0": {
+      "symbols": [
+        "Attach__10ActorModelFP10ActorModelUs",
+        "AttachDefault__10ActorModelFP10ActorModel"
+      ]
+    },
+    "ActorModel_8019FB78": {
+      "symbols": [
+        "ClearAttachmentFlags__10ActorModelFUl",
+        "Load__10ModelFilesFPCcPCc",
+        "CopyVertices__10ActorModelFPv"
+      ]
+    },
+    "ActorModel_8019FC38": {
+      "symbols": [
+        "SetAnimation__10ActorModelFP13AnimationBankUlUsf",
+        "SetRate__10ActorModelFf",
+        "Advance__10ActorModelFv",
+        "SetLoop__10ActorModelFUc",
+        "Looping__10ActorModelCFv",
+        "Rewind__10ActorModelFv",
+        "Unlink__10ActorModelFv"
+      ]
+    },
+    "ActorModel_801A03E4": {
+      "symbols": [
+        "Position__10ActorModelCFv",
+        "Player__10ActorModelCFv",
+        "Restore__10ActorModelFPC8Playback",
+        "Compatible__10ActorModelCFPC8Skeleton"
+      ]
+    }
+  }
+}

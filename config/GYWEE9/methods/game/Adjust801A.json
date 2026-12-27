@@ -1,0 +1,22 @@
+{
+  "source": "game/methods/Adjust801A.cpp",
+  "units": {
+    "Adjust_801AD3E4": {
+      "symbols": [
+        "@24@Dispatch__14Entry_801AD3E4Fv",
+        "@48@Dispatch__14Entry_801AD3ECFv",
+        "@72@Dispatch__14Entry_801AD3F4Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_801AD3E4Fv": "DestroyLinkManager",
+        "Dispatch__14Entry_801AD3ECFv": "DestroyLinkManager",
+        "Dispatch__14Entry_801AD3F4Fv": "DestroyLinkManager"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_801AD3E4Fv": "fn_801AD3E4",
+        "@48@Dispatch__14Entry_801AD3ECFv": "fn_801AD3EC",
+        "@72@Dispatch__14Entry_801AD3F4Fv": "fn_801AD3F4"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "source": "wlp2/methods/Updates000121F4.cpp",
+  "units": {
+    "Updates_000121F4": {
+      "symbols": [
+        "StartRoomFacilitySceneFade"
+      ],
+      "imports": {
+        "@19": "lbl_3_rodata_18E4",
+        "gClockAlias": "gClock",
+        "StartScreenFadeToColor": "Start__10ScreenFadeF8_GXColorfbb",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Updates_00012C78": {
+      "symbols": [
+        "StartRoomTelevisionEntryFade"
+      ],
+      "imports": {
+        "@27": "lbl_3_rodata_18F8",
+        "gClockAlias": "gClock",
+        "StartScreenFadeToColor": "Start__10ScreenFadeF8_GXColorfbb",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Updates_00015124": {
+      "symbols": [
+        "RefillRoomCoopFeed"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

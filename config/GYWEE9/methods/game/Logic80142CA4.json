@@ -1,0 +1,33 @@
+{
+  "source": "game/methods/Logic80142CA4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80142CA4": {
+      "symbols": [
+        "DrawPoints<1>__FPvP10ObjectTree"
+      ],
+      "exports": {
+        "DrawPoints<1>__FPvP10ObjectTree": "DrawVariableTextureStarPoints"
+      },
+      "imports": {
+        "Set__11PointBoundsFffffff": "Set__6BoundsFffffff",
+        "Transform__11PointBoundsFPA4_Cf": "Transform__6BoundsFPA4_Cf"
+      }
+    },
+    "Logic_80143190": {
+      "symbols": [
+        "DrawPoints<0>__FPvP10ObjectTree"
+      ],
+      "exports": {
+        "DrawPoints<0>__FPvP10ObjectTree": "DrawFixedTextureStarPoints"
+      },
+      "imports": {
+        "Set__11PointBoundsFffffff": "Set__6BoundsFffffff",
+        "Transform__11PointBoundsFPA4_Cf": "Transform__6BoundsFPA4_Cf"
+      }
+    }
+  }
+}

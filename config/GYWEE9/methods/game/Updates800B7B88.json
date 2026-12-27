@@ -1,0 +1,24 @@
+{
+  "source": "game/methods/Updates800B7B88.cpp",
+  "units": {
+    "Updates_800B7B88": {
+      "symbols": [
+        "HasPartialSheepWool"
+      ]
+    },
+    "Updates_800BA1F0": {
+      "symbols": [
+        "UpdateCompanionExitApproach"
+      ]
+    },
+    "Updates_800BA2F4": {
+      "symbols": [
+        "UpdateCompanionExitCrossing"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

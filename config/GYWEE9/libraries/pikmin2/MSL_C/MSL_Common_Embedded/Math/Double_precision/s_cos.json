@@ -1,0 +1,26 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_cos.c",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-str reuse,readonly",
+    "-inline deferred"
+  ],
+  "units": {
+    "s_cos": {
+      "symbols": [
+        "cos"
+      ],
+      "imports": {
+        "@24": "lbl_8034CBB8"
+      }
+    },
+    "s_cos_sdata2_8034CBB8": {
+      "symbols": [
+        "@24"
+      ],
+      "exports": {
+        "@24": "lbl_8034CBB8"
+      }
+    }
+  }
+}

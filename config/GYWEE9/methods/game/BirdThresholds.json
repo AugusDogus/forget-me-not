@@ -1,0 +1,75 @@
+{
+  "source": "game/BirdThresholds.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "BirdThresholds": {
+      "symbols": [
+        ".sdata"
+      ],
+      "exports": {
+        "healthDamageStress": "lbl_80347380",
+        "stressRecovery": "lbl_80347384",
+        "shortDelayMin": "lbl_80347388",
+        "shortDelayMax": "lbl_8034738C",
+        "longDelayMin": "lbl_80347390",
+        "longDelayMax": "lbl_80347394",
+        "fertileEggRollMin": "lbl_80347398",
+        "fertileEggRollMax": "lbl_8034739C",
+        "eggQualityAffection": "lbl_803473A0",
+        "eggQualityRollMin": "lbl_803473A4",
+        "eggQualityRollMax": "lbl_803473A8",
+        "motionStress": "lbl_803473AC",
+        "missedInteractionPenalty": "lbl_803473B0",
+        "illnessHealthLimit": "lbl_803473B4",
+        "initialIllness": "lbl_803473B8",
+        "treatmentRollMin": "lbl_803473BC",
+        "treatmentRollMax": "lbl_803473C0",
+        "treatedHealth": "lbl_803473C4",
+        "minutesPerEgg": "lbl_803473C8",
+        "eggDelayMin": "lbl_803473CC",
+        "eggDelayMax": "lbl_803473D0",
+        "illnessRollMin": "lbl_803473D4",
+        "illnessRollMax": "lbl_803473D8",
+        "illnessHealthDivisor": "lbl_803473DC",
+        "gradeRollMin": "lbl_803473E0",
+        "gradeRollMax": "lbl_803473E4",
+        "repeatTreatmentPenalty": "lbl_803473E8",
+        "healthyTreatmentPenalty": "lbl_803473EC",
+        "interactionAffection": "lbl_803473F0",
+        "interactionAffectionLimit": "lbl_803473F4",
+        "action5AffectionLoss": "lbl_803473F8",
+        "action6ChickAffectionLoss": "lbl_803473FC",
+        "action6StressGain": "lbl_80347400",
+        "feedingAffection": "lbl_80347404",
+        "birdDelayMin": "lbl_80347408",
+        "birdDelayMax": "lbl_8034740C",
+        "chickenCoopRollMin": "lbl_80347410",
+        "chickenCoopRollMax": "lbl_80347414",
+        "chickenCoopTurnMin": "lbl_80347418",
+        "chickenCoopTurnMax": "lbl_8034741C",
+        "duckCoopRollMin": "lbl_80347420",
+        "duckCoopRollMax": "lbl_80347424",
+        "duckCoopTurnMin": "lbl_80347428",
+        "duckCoopTurnMax": "lbl_8034742C",
+        "duckMode10RollMin": "lbl_80347430",
+        "duckMode10RollMax": "lbl_80347434",
+        "duckMode9RollMin": "lbl_80347438",
+        "duckMode9RollMax": "lbl_8034743C",
+        "ducklingMode9RollMin": "lbl_80347440",
+        "ducklingMode9RollMax": "lbl_80347444",
+        "hatchVariantRollMin": "lbl_80347448",
+        "hatchVariantRollMax": "lbl_8034744C",
+        "hatchGradeRollMin": "lbl_80347450",
+        "hatchGradeRollMax": "lbl_80347454",
+        "hatchSexRollMin": "lbl_80347458",
+        "hatchSexRollMax": "lbl_8034745C"
+      },
+      "align": {
+        ".sdata": 8
+      }
+    }
+  }
+}

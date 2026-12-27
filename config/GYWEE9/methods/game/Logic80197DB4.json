@@ -1,0 +1,65 @@
+{
+  "source": "game/methods/Logic80197DB4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80197DB4": {
+      "symbols": [
+        "CollectVisibilityCellHits"
+      ],
+      "imports": {
+        "@119": "lbl_8034BCA8",
+        "@115": "lbl_8034BCB0"
+      }
+    },
+    "Logic_80197FAC": {
+      "symbols": [
+        "UpdateCameraVisibilityCell"
+      ],
+      "imports": {
+        "@119": "lbl_8034BCA8",
+        "@115": "lbl_8034BCB0",
+        "@195": "lbl_8034BC88",
+        "@196": "lbl_8034BC9C",
+        "@197": "lbl_8034BCA0"
+      }
+    },
+    "Logic_801982CC": {
+      "symbols": [
+        "InitVisibilityObject"
+      ],
+      "imports": {
+        "@119": "lbl_8034BCA8",
+        "@115": "lbl_8034BCB0"
+      }
+    },
+    "Logic_801984B8": {
+      "symbols": [
+        "IsVisibilityObjectInFrustum"
+      ],
+      "imports": {
+        "@195": "lbl_8034BC88"
+      }
+    },
+    "Logic_8019858C": {
+      "symbols": [
+        "IsVisibilityObjectVisible"
+      ],
+      "imports": {
+        "@195": "lbl_8034BC88",
+        "@303": "lbl_8034BCB8",
+        "@115": "lbl_8034BCB0"
+      }
+    },
+    "Constants_8034BCA0": {
+      "symbols": [
+        "@197"
+      ],
+      "exports": {
+        "@197": "lbl_8034BCA0"
+      }
+    }
+  }
+}

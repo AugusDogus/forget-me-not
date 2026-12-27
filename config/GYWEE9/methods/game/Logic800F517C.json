@@ -1,0 +1,86 @@
+{
+  "source": "game/methods/Logic800F517C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800F517C": {
+      "symbols": [
+        "GetMapMarkerWorldPosition"
+      ],
+      "imports": {
+        "@130": "jumptable_802BBDE0"
+      }
+    },
+    "Logic_800F7208": {
+      "symbols": [
+        "__ct__11SavedDishesFv"
+      ],
+      "exports": {
+        "__ct__11SavedDishesFv": "fn_800F7208"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__11SavedDishes": "lbl_802BBFD0",
+        "Clear__11SavedDishesFv": "__ct__11DishHistoryFv"
+      }
+    },
+    "Logic_800F7280": {
+      "symbols": [
+        "__dt__11SavedDishesFv"
+      ],
+      "exports": {
+        "__dt__11SavedDishesFv": "DestroySavedDishes"
+      },
+      "imports": {
+        "__vt__11SavedDishes": "lbl_802BBFD0",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Logic_800F8928": {
+      "symbols": [
+        "Serialize__14OrderSelectionFPv"
+      ],
+      "exports": {
+        "Serialize__14OrderSelectionFPv": "SerializeOrderSelection"
+      }
+    },
+    "Logic_800F8998": {
+      "symbols": [
+        "Serialize__10BulkOrdersFPv"
+      ],
+      "exports": {
+        "Serialize__10BulkOrdersFPv": "SerializeBulkOrders"
+      }
+    },
+    "MapMarkerSwitch": {
+      "symbols": [
+        "@130"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "@130": "jumptable_802BBDE0"
+      }
+    },
+    "SavedDishesTable": {
+      "symbols": [
+        "__vt__11SavedDishes"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__11SavedDishes": "lbl_802BBFD0"
+      },
+      "imports": {
+        "__dt__11SavedDishesFv": "DestroySavedDishes",
+        "Serialize__11SavedDishesFPv": "SerializeSavedDishes",
+        "@20@4@__dt__11SavedDishesFv": "fn_800F8530",
+        "@20@4@Serialize__11SavedDishesFPv": "fn_800F851C"
+      }
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "source": "game/methods/Logic800A2B14.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800A2B14": {
+      "symbols": [
+        "SetTreeBGrowthStage"
+      ],
+      "imports": {
+        "SetActorModelFirstObject": "SetFirstObject__10ActorModelFP11GplInstance",
+        "@134": "lbl_8034A80C",
+        "@135": "lbl_8034A7F8",
+        "@136": "lbl_8034A834",
+        "@137": "lbl_8034A810"
+      }
+    },
+    "Logic_800A2DE0": {
+      "symbols": [
+        "SetTreeAGrowthStage"
+      ],
+      "imports": {
+        "SetActorModelFirstObject": "SetFirstObject__10ActorModelFP11GplInstance",
+        "@134": "lbl_8034A80C",
+        "@135": "lbl_8034A7F8",
+        "@136": "lbl_8034A834",
+        "@137": "lbl_8034A810"
+      }
+    },
+    "Logic_800A30AC": {
+      "symbols": [
+        "UpdateCropGraphicLayers"
+      ],
+      "imports": {
+        "__vt__Q210CropGrowth10FruitArray": "lbl_802ADDE8",
+        "__vt__Q210CropGrowth11FruitValues": "lbl_802ADDF4",
+        "__vt__Q210CropGrowth9FruitMask": "lbl_802ADE00",
+        "GetCropLayerTextureIndex": "Value0B__8CropItemCFb",
+        "SetActorModelFirstObject": "SetFirstObject__10ActorModelFP11GplInstance",
+        "ClearActorModelFirstObject": "ClearFirstObject__10ActorModelFv"
+      }
+    },
+    "Logic_800A328C": {
+      "symbols": [
+        "SetCropGraphicCondition"
+      ],
+      "imports": {
+        "__vt__Q210CropGrowth10FruitArray": "lbl_802ADDE8",
+        "__vt__Q210CropGrowth11FruitValues": "lbl_802ADDF4",
+        "__vt__Q210CropGrowth9FruitMask": "lbl_802ADE00",
+        "GetCropLayerTextureIndex": "Value0B__8CropItemCFb",
+        "SetActorModelFirstObject": "SetFirstObject__10ActorModelFP11GplInstance",
+        "ClearActorModelFirstObject": "ClearFirstObject__10ActorModelFv"
+      }
+    },
+    "Logic_800A3528": {
+      "symbols": [
+        "SetRootCropModelStage"
+      ],
+      "imports": {
+        "@135": "lbl_8034A7F8",
+        "@134": "lbl_8034A80C",
+        "ClearActorModelFirstObject": "ClearFirstObject__10ActorModelFv",
+        "GetCropSpecies": "Species__8CropItemCFv"
+      }
+    },
+    "Logic_800A381C": {
+      "symbols": [
+        "SetFoliageCropModelStage"
+      ],
+      "imports": {
+        "@135": "lbl_8034A7F8",
+        "@134": "lbl_8034A80C",
+        "ClearActorModelFirstObject": "ClearFirstObject__10ActorModelFv",
+        "GetCropSpecies": "Species__8CropItemCFv"
+      }
+    },
+    "Logic_800A3B10": {
+      "symbols": [
+        "SetCropGraphicItem"
+      ]
+    },
+    "Constants_8034A834": {
+      "symbols": [
+        "@136"
+      ],
+      "exports": {
+        "@136": "lbl_8034A834"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

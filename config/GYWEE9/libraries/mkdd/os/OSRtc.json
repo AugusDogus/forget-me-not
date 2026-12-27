@@ -1,0 +1,13 @@
+{
+  "source": "libs/mkdd/libs/dolphin/os/OSRtc.c",
+  "units": {
+    "OSRtc": {
+      "symbols": [
+        "WriteSram"
+      ],
+      "imports": {
+        "WriteSramCallback": "WriteSramCallback"
+      }
+    }
+  }
+}

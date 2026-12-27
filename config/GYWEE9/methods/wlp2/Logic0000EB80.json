@@ -1,0 +1,114 @@
+{
+  "source": "wlp2/methods/Logic0000EB80.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0000EB80": {
+      "symbols": [
+        "MatchesHybridSpecies19"
+      ]
+    },
+    "Logic_0000EBB4": {
+      "symbols": [
+        "MatchesHybridSpecies50"
+      ]
+    },
+    "Logic_0000EC18": {
+      "symbols": [
+        "MatchesHybridSpecies51"
+      ]
+    },
+    "Logic_0000EC50": {
+      "symbols": [
+        "MatchesHybridSpecies21"
+      ]
+    },
+    "Logic_0000EC84": {
+      "symbols": [
+        "MatchesHybridSpecies52"
+      ]
+    },
+    "Logic_0000ECD0": {
+      "symbols": [
+        "MatchesHybridSpecies22"
+      ]
+    },
+    "Logic_0000ED50": {
+      "symbols": [
+        "MatchesHybridSpecies53"
+      ]
+    },
+    "Logic_0000ED84": {
+      "symbols": [
+        "MatchesHybridSpecies23"
+      ]
+    },
+    "Logic_0000EDD4": {
+      "symbols": [
+        "MatchesHybridSpecies24"
+      ]
+    },
+    "Logic_0000EE08": {
+      "symbols": [
+        "MatchesHybridSpecies55"
+      ]
+    },
+    "Logic_0000EE60": {
+      "symbols": [
+        "MatchesHybridSpecies25"
+      ]
+    },
+    "Logic_0000EE94": {
+      "symbols": [
+        "MatchesHybridSpecies56"
+      ]
+    },
+    "Logic_0000EEE4": {
+      "symbols": [
+        "MatchesHybridSpecies57"
+      ]
+    },
+    "Logic_0000EF18": {
+      "symbols": [
+        "MatchesHybridSpecies27"
+      ]
+    },
+    "Logic_0000EF4C": {
+      "symbols": [
+        "MatchesHybridSpecies58"
+      ]
+    },
+    "Logic_0000F094": {
+      "symbols": [
+        "MatchesHybridSpecies30"
+      ]
+    },
+    "Logic_0000F0CC": {
+      "symbols": [
+        "MatchesHybridSpecies31"
+      ]
+    },
+    "Logic_0000F104": {
+      "symbols": [
+        "MatchesHybridSpecies76"
+      ]
+    },
+    "Logic_0000F19C": {
+      "symbols": [
+        "MatchesHybridSpecies78"
+      ]
+    },
+    "Logic_0000F218": {
+      "symbols": [
+        "MatchesHybridSpecies79"
+      ]
+    },
+    "Logic_0000F2E8": {
+      "symbols": [
+        "MatchesHybridSpecies83"
+      ]
+    }
+  }
+}

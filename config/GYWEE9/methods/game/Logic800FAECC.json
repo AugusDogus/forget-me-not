@@ -1,0 +1,178 @@
+{
+  "source": "game/methods/Logic800FAECC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800FAECC": {
+      "symbols": [
+        "__sinit_Logic800FAECC_cpp",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_Logic800FAECC_cpp": "fn_800FAECC"
+      },
+      "imports": {
+        "...bss.0": "lbl_802F3928",
+        "__vt__8LampGlow": "lbl_802BC118",
+        "__dt__8LampGlowFv": "fn_800FAE50",
+        "__vt__14LampReflection": "lbl_802BC104",
+        "__dt__14LampReflectionFv": "fn_800FADD4",
+        "__ct__9BillboardFv": "ConstructBillboard",
+        "__dt__13LampBillboardFv": "fn_800DA140"
+      },
+      "align": {
+        ".ctors": 4
+      }
+    },
+    "Logic_800FB324": {
+      "symbols": [
+        "__ct__4TextFi"
+      ]
+    },
+    "Logic_800FB3B0": {
+      "symbols": [
+        "LoadMessageArchive"
+      ],
+      "imports": {
+        "@138": "lbl_802BC5F0"
+      }
+    },
+    "Logic_800FB498": {
+      "symbols": [
+        "GetMessageText"
+      ],
+      "imports": {
+        "__vt__8TextPage": "lbl_802BCDF8"
+      }
+    },
+    "Logic_800FB540": {
+      "symbols": [
+        "LoadMessagePage"
+      ]
+    },
+    "Logic_800FB5E0": {
+      "symbols": [
+        "ResetMessageFormat"
+      ]
+    },
+    "Logic_800FB9D8": {
+      "symbols": [
+        "MeasureStringArgumentToken"
+      ]
+    },
+    "Logic_800FBA40": {
+      "symbols": [
+        "MeasureNumberArgumentToken"
+      ]
+    },
+    "Logic_800FBCC0": {
+      "symbols": [
+        "MeasureFormattedMessageBytes"
+      ],
+      "imports": {
+        "__vt__14MeasureMessage": "lbl_802BCD30"
+      }
+    },
+    "Logic_800FBDB0": {
+      "symbols": [
+        "WriteLiteralMessageToken"
+      ]
+    },
+    "Logic_800FC120": {
+      "symbols": [
+        "WriteStringArgumentToken"
+      ]
+    },
+    "LampDrawTables": {
+      "symbols": [
+        "__vt__14LampReflection",
+        "__vt__8LampGlow"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__14LampReflection": "lbl_802BC104",
+        "__vt__8LampGlow": "lbl_802BC118"
+      },
+      "imports": {
+        "__dt__14LampReflectionFv": "fn_800FADD4",
+        "Draw__14LampReflectionFUl": "DrawMapLampReflections",
+        "__dt__8LampGlowFv": "fn_800FAE50",
+        "Draw__8LampGlowFUl": "DrawMapLampGlows"
+      }
+    },
+    "Destroy_800FBD54": {
+      "symbols": [
+        "__dt__14MeasureMessageFv"
+      ],
+      "exports": {
+        "__dt__14MeasureMessageFv": "fn_800FBD54"
+      },
+      "imports": {
+        "__vt__14MeasureMessage": "lbl_802BCD30"
+      }
+    },
+    "Destroy_800FADD4": {
+      "symbols": [
+        "__dt__14LampReflectionFv",
+        "__dt__8LampGlowFv"
+      ],
+      "exports": {
+        "__dt__14LampReflectionFv": "fn_800FADD4",
+        "__dt__8LampGlowFv": "fn_800FAE50"
+      },
+      "imports": {
+        "__vt__14LampReflection": "lbl_802BC104",
+        "__vt__8LampGlow": "lbl_802BC118",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask"
+      }
+    },
+    "MeasureMessageTable": {
+      "symbols": [
+        "__vt__14MeasureMessage"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__14MeasureMessage": "lbl_802BCD30"
+      },
+      "imports": {
+        "__dt__14MeasureMessageFv": "fn_800FBD54",
+        "Unhandled__14MeasureMessageFPCUc": "MeasureLiteralMessageToken",
+        "On26__14MeasureMessageFPCUc": "MeasureFarmCropNameToken",
+        "On25__14MeasureMessageFPCUc": "MeasureItemNameToken",
+        "On21__14MeasureMessageFPCUc": "MeasureLivestockNameToken",
+        "On24__14MeasureMessageFPCUc": "MeasureSavedNameToken24",
+        "On20__14MeasureMessageFPCUc": "MeasurePersonNameToken",
+        "On23__14MeasureMessageFPCUc": "MeasureDogNameToken",
+        "On22__14MeasureMessageFPCUc": "MeasureCatNameToken",
+        "On27__14MeasureMessageFPCUc": "MeasureLineMessageToken",
+        "On28__14MeasureMessageFPCUc": "MeasureStringMessageToken",
+        "On29__14MeasureMessageFPCUc": "MeasureStringArgumentToken",
+        "On2A__14MeasureMessageFPCUc": "MeasureNumberArgumentToken",
+        "On2B__14MeasureMessageFPCUc": "MeasureStructureMessageToken",
+        "On2C__14MeasureMessageFPCUc": "MeasurePhraseMessageToken",
+        "On2D__14MeasureMessageFPCUc": "MeasureAlternatePlayerNameToken",
+        "On37__14MeasureMessageFPCUc": "MeasureInlineNumberToken",
+        "On38__14MeasureMessageFPCUc": "MeasureActorPhraseToken"
+      }
+    },
+    "LampStorage": {
+      "symbols": [
+        ".bss"
+      ],
+      "exports": {
+        "@62": "lbl_802F3928",
+        "glow": "lbl_802F3934",
+        "@63": "lbl_802F3950",
+        "reflection": "lbl_802F395C",
+        "@64": "lbl_802F3978",
+        "billboard": "lampBillboard"
+      }
+    }
+  }
+}

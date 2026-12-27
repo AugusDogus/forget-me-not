@@ -1,0 +1,64 @@
+{
+  "source": "game/methods/Logic80158840.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_80158840": {
+      "symbols": [
+        "DrawMushRippleGrid"
+      ],
+      "imports": {
+        "@210": "lbl_8034B72C",
+        "@216": "lbl_8034B750",
+        "@206": "lbl_8034B740",
+        "@207": "lbl_8034B764",
+        "@208": "lbl_8034B728",
+        "@209": "lbl_8034B768",
+        "@214": "lbl_8034B744",
+        "@213": "lbl_8034B748",
+        "@211": "lbl_8034B730",
+        "@212": "lbl_8034B738"
+      }
+    },
+    "Constants_8034B728": {
+      "symbols": [
+        "@208"
+      ],
+      "exports": {
+        "@208": "lbl_8034B728"
+      }
+    },
+    "Constants_8034B730": {
+      "symbols": [
+        "@211",
+        "@212",
+        "@206",
+        "@214",
+        "@213"
+      ],
+      "exports": {
+        "@211": "lbl_8034B730",
+        "@212": "lbl_8034B738",
+        "@206": "lbl_8034B740",
+        "@214": "lbl_8034B744",
+        "@213": "lbl_8034B748"
+      }
+    },
+    "Constants_8034B764": {
+      "symbols": [
+        "@207",
+        "@209"
+      ],
+      "exports": {
+        "@207": "lbl_8034B764",
+        "@209": "lbl_8034B768"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

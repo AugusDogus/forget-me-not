@@ -1,0 +1,65 @@
+{
+  "source": "game/methods/Logic800F121C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800F121C": {
+      "symbols": [
+        "__ct__10MenuDialogFv"
+      ],
+      "exports": {
+        "__ct__10MenuDialogFv": "fn_800F121C"
+      },
+      "imports": {
+        "__vt__10MenuDialog": "lbl_802BB2E0",
+        "@2": "lbl_802515A8"
+      }
+    },
+    "Logic_800F12C0": {
+      "symbols": [
+        "Start__10MenuDialogFv"
+      ],
+      "exports": {
+        "Start__10MenuDialogFv": "fn_800F12C0"
+      }
+    },
+    "Logic_800F138C": {
+      "symbols": [
+        "Tick__10MenuDialogFUlUl"
+      ],
+      "exports": {
+        "Tick__10MenuDialogFUlUl": "TickMenuDialog"
+      }
+    },
+    "Destroy_800F1260": {
+      "symbols": [
+        "__dt__10MenuDialogFv",
+        "__vt__10MenuDialog"
+      ],
+      "exports": {
+        "__dt__10MenuDialogFv": "fn_800F1260",
+        "__vt__10MenuDialog": "lbl_802BB2E0"
+      },
+      "imports": {
+        "Request__10MenuDialogFlll": "QueueMenuDialog",
+        "Cancel__10MenuDialogFv": "CancelMenuDialog",
+        "Start__10MenuDialogFv": "fn_800F12C0",
+        "Tick__10MenuDialogFUlUl": "TickMenuDialog",
+        "Show__10MenuDialogFllll": "ShowMenuDialog"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "DialogDefaults": {
+      "symbols": [
+        "@2"
+      ],
+      "exports": {
+        "@2": "lbl_802515A8"
+      }
+    }
+  }
+}

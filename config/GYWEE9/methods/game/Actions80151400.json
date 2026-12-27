@@ -1,0 +1,52 @@
+{
+  "source": "game/methods/Actions80151400.cpp",
+  "units": {
+    "Actions_80151400": {
+      "symbols": [
+        "SetWindSwayMode"
+      ]
+    },
+    "Actions_80151490": {
+      "symbols": [
+        "AdvanceWindSwayFrame"
+      ]
+    },
+    "Actions_8015200C": {
+      "symbols": [
+        "HasHighPartnerAffection"
+      ]
+    },
+    "Actions_80154864": {
+      "symbols": [
+        "BeginExtraFileUpdate",
+        "FinishExtraFileUpdate"
+      ]
+    },
+    "Actions_80159634": {
+      "symbols": [
+        "ReleaseWildlifeResources"
+      ]
+    },
+    "Actions_8015C88C": {
+      "symbols": [
+        "Draw__14ActorModelDrawFUl",
+        "__vt__14ActorModelDraw"
+      ],
+      "exports": {
+        "Draw__14ActorModelDrawFUl": "fn_8015C88C",
+        "__vt__14ActorModelDraw": "lbl_802C6278"
+      },
+      "imports": {
+        "__dt__14ActorModelDrawFv": "fn_8007B87C"
+      }
+    },
+    "Actions_8015D6F0": {
+      "symbols": [
+        "ResetPetForChapter"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

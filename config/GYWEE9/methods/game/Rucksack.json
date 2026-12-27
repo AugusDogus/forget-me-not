@@ -1,0 +1,38 @@
+{
+  "source": "game/Rucksack.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "Rucksack": {
+      "symbols": [
+        "Empty__8RucksackCFv",
+        "HasSpace__8RucksackCFv",
+        "PageForGroup__8RucksackFUl",
+        "CanChange__8RucksackCFll",
+        "HasItem__8RucksackCFl",
+        "Quantity__8RucksackCFl",
+        "Change__8RucksackFlll",
+        "ChangeAt__8RucksackFlllll",
+        "Read__8RucksackCFPlPlUlUl",
+        "Swap__8RucksackFUlUlUl",
+        "Find__8RucksackCFl",
+        "FindSlot__8RucksackCFl",
+        "FindPosition__8RucksackCFlUl",
+        "Slot__8RucksackCFUlUl",
+        "Insert__8RucksackFlll",
+        "Remove__8RucksackFl",
+        "Size__8RucksackCFUl",
+        "Count__8RucksackCFUl",
+        "UpgradeTools__8RucksackFv",
+        ".data"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "Rucksack_80131FCC": {
+      "symbols": [
+        "HasTool__Fl"
+      ]
+    }
+  }
+}

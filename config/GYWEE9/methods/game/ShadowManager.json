@@ -1,0 +1,100 @@
+{
+  "source": "game/ShadowManager.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "ShadowFogColor": {
+      "symbols": [
+        "@90"
+      ],
+      "exports": {
+        "@90": "lbl_8034CF40"
+      }
+    },
+    "Logic_8012AC64": {
+      "symbols": [
+        "__ct__13ShadowManagerFv"
+      ],
+      "imports": {
+        "__vt__13ShadowManager": "lbl_802C1164"
+      }
+    },
+    "Logic_8012AD44": {
+      "symbols": [
+        "InitializeShadowManager"
+      ],
+      "imports": {
+        "init$63": "lbl_803493A0",
+        "center$62": "lbl_802C10E8",
+        "@82": "lbl_802C10F4",
+        "__ct__12ShadowShaderFv": "ConstructShadowShader",
+        "__ct__13DepthReceiverFv": "ConstructDepthReceiver",
+        "@83": "lbl_8034B110",
+        "@84": "lbl_8034B114"
+      }
+    },
+    "Logic_8012AF94": {
+      "symbols": [
+        "SetShadowCameraFrustum"
+      ]
+    },
+    "Logic_8012B72C": {
+      "symbols": [
+        "CaptureShadowTexture"
+      ],
+      "imports": {
+        "@98": "lbl_8034B118",
+        "@90": "lbl_8034CF40",
+        "GetTexturePreloadRegion": "PreloadRegion__Fv",
+        "savedProjection__12ShadowPasses": "lbl_802FBFF4",
+        "transform__12ShadowPasses": "lbl_802FC080"
+      }
+    },
+    "Logic_8012B83C": {
+      "symbols": [
+        "BeginShadowShader"
+      ]
+    },
+    "ShadowGlobals": {
+      "symbols": [
+        "shadowBoundsPoints",
+        "shadowBoundsPointCount",
+        "shadowBoundsInWorldSpace",
+        "shadowViewportWidth",
+        "shadowViewportHeight",
+        "lbl_80349380",
+        "lbl_80349382",
+        "shadowCaptureTexture",
+        "shadowManagerInitialized",
+        "shadowReceiverShader",
+        "shadowStrength",
+        "shadowFogEnabled",
+        "shadowFogStart",
+        "shadowFogEnd",
+        "init$63"
+      ],
+      "align": {
+        "shadowReceiverShader": 4,
+        "shadowFogStart": 4
+      },
+      "exports": {
+        "shadowStrength": "shadowPassStrength",
+        "init$63": "lbl_803493A0"
+      }
+    },
+    "Constants_8034B110": {
+      "symbols": [
+        "@83",
+        "@84",
+        "@98"
+      ],
+      "exports": {
+        "@83": "lbl_8034B110",
+        "@84": "lbl_8034B114",
+        "@98": "lbl_8034B118"
+      }
+    }
+  }
+}

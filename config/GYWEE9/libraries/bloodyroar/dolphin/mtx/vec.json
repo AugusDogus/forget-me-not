@@ -1,0 +1,14 @@
+{
+  "source": "libs/bloodyroar/src/dolphin/mtx/vec.c",
+  "units": {
+    "vec": {
+      "symbols": [
+        "PSVECNormalize"
+      ],
+      "imports": {
+        "@5": "lbl_8034BEC8",
+        "@6": "lbl_8034BECC"
+      }
+    }
+  }
+}

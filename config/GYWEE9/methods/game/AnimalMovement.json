@@ -1,0 +1,80 @@
+{
+  "source": "game/AnimalMovement.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Destroy_800B2168": {
+      "symbols": [
+        "__dt__14AnimalMovementFv"
+      ],
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__14AnimalMovement": "lbl_802C1198"
+      },
+      "exports": {
+        "__dt__14AnimalMovementFv": "fn_800B2168"
+      }
+    },
+    "AnimalMovementTable": {
+      "symbols": [
+        "__vt__14AnimalMovement"
+      ],
+      "exports": {
+        "__vt__14AnimalMovement": "lbl_802C1198"
+      },
+      "imports": {
+        "Serialize__14AnimalMovementFPv": "SerializeAnimalMovement",
+        "__dt__14AnimalMovementFv": "fn_800B2168"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "Handlers_8012CFE8": {
+      "symbols": [
+        "Serialize__14AnimalMovementFPv"
+      ],
+      "exports": {
+        "Serialize__14AnimalMovementFPv": "SerializeAnimalMovement"
+      }
+    },
+    "Updates_8012CFB4": {
+      "symbols": [
+        "GetAnimalTargetDistanceSquared"
+      ]
+    },
+    "AnimalMovementReset": {
+      "symbols": [
+        "ResetAnimalMovement"
+      ]
+    },
+    "AnimalPointTarget": {
+      "symbols": [
+        "SetAnimalPointTarget"
+      ]
+    },
+    "AnimalFollowTarget": {
+      "symbols": [
+        "SetAnimalFollowTarget",
+        "SetAnimalTargetOnModeChange"
+      ]
+    },
+    "AnimalGroupTarget": {
+      "symbols": [
+        "SetAnimalGroupTarget"
+      ]
+    },
+    "AnimalCameraRegion": {
+      "symbols": [
+        "IsAnimalStepBlockedByCameraRegion"
+      ]
+    },
+    "AnimalMovementObject": {
+      "symbols": [
+        "SetAnimalMovementObject"
+      ]
+    }
+  }
+}

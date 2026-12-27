@@ -1,0 +1,18 @@
+{
+  "source": "game/methods/Interactions80029138.cpp",
+  "units": {
+    "Interactions_80029138": {
+      "symbols": [
+        "GetPlayerBasicMotionColumn"
+      ],
+      "imports": {
+        "itemTableBytes": "itemTable"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-O4,s -opt nopeephole"
+  ]
+}

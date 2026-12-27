@@ -1,0 +1,195 @@
+{
+  "source": "wlp0/methods/Logic00011980.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00011980": {
+      "symbols": [
+        "__ct__12BoardConsoleFb",
+        "@97"
+      ],
+      "exports": {
+        "__ct__12BoardConsoleFb": "fn_1_11980",
+        "@97": "lbl_1_rodata_54C"
+      },
+      "imports": {
+        "__vt__25ListNode<13ScheduledTask>": "lbl_1_data_2FC",
+        "__vt__13ScheduledTask": "lbl_1_data_2E0",
+        "__vt__4Task": "lbl_1_data_244",
+        "__vt__12BoardConsole": "lbl_1_data_1CF8",
+        "__vt__10UpdateTask": "lbl_1_data_2A0",
+        "__vt__11TaskControl": "lbl_1_data_294",
+        "__vt__8DrawTask": "lbl_1_data_2C0",
+        "__vt__19ListNode<8DrawTask>": "lbl_1_data_2D4",
+        "__vt__22ListNode<10UpdateTask>": "lbl_1_data_2B4",
+        "__ct__8BackdropFv": "ConstructBoardBackdrop",
+        "__ct__5PanelFv": "ConstructBoardPanel",
+        "__ct__10ScoreboardFv": "ConstructBoardScoreboard",
+        "__ct__6CursorFv": "fn_1_11834",
+        "__ct__4GridFv": "ConstructBoardGrid",
+        "__ct__7OverlayFv": "ConstructBoardOverlay",
+        "@96": "lbl_1_data_1CF0"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "Logic_00013068": {
+      "symbols": [
+        "__sinit_Logic00011980_cpp",
+        ".ctors",
+        "@136",
+        "boardSpriteAtlas",
+        "@137",
+        "@138",
+        "@139",
+        "@140",
+        "@141",
+        "@142",
+        "@143",
+        "@144",
+        "@145",
+        "@146",
+        "@147",
+        "@148",
+        "@149",
+        "@150",
+        "@151",
+        "@152",
+        "@153",
+        "@154",
+        "boardDisplayStates",
+        "@96"
+      ],
+      "exports": {
+        "__sinit_Logic00011980_cpp": "fn_1_13068",
+        "@136": "lbl_1_bss_10",
+        "@137": "lbl_1_data_1B40",
+        "@138": "lbl_1_data_1B4C",
+        "@139": "lbl_1_data_1B58",
+        "@140": "lbl_1_data_1B64",
+        "@141": "lbl_1_data_1B70",
+        "@142": "lbl_1_data_1B7C",
+        "@143": "lbl_1_data_1B88",
+        "@144": "lbl_1_data_1B94",
+        "@145": "lbl_1_data_1BA0",
+        "@146": "lbl_1_data_1BAC",
+        "@147": "lbl_1_data_1BB8",
+        "@148": "lbl_1_data_1BC4",
+        "@149": "lbl_1_data_1BD0",
+        "@150": "lbl_1_data_1BDC",
+        "@151": "lbl_1_data_1BE8",
+        "@152": "lbl_1_data_1BF4",
+        "@153": "lbl_1_data_1C00",
+        "@154": "lbl_1_data_1C0C",
+        "@96": "lbl_1_data_1CF0"
+      },
+      "imports": {
+        "__dt__3AgcFv": "fn_1_12F20",
+        "__register_global_object": "fn_1_2EE90",
+        "EnterBoardDisplayIdle__17BoardConsoleStateFv": "EnterBoardDisplayIdle",
+        "fn_1_12438__17BoardConsoleStateFP10StateEvent": "fn_1_12438",
+        "ShowBoardPauseOverlay__17BoardConsoleStateFv": "ShowBoardPauseOverlay",
+        "BlinkBoardPauseOverlay__17BoardConsoleStateFP10StateEvent": "BlinkBoardPauseOverlay",
+        "ResumeBoardDisplay__17BoardConsoleStateFv": "ResumeBoardDisplay",
+        "fn_1_12570__17BoardConsoleStateFP10StateEvent": "fn_1_12570",
+        "ShowBoardStartOverlay__17BoardConsoleStateFv": "ShowBoardStartOverlay",
+        "UpdateBoardStartOverlay__17BoardConsoleStateFP10StateEvent": "UpdateBoardStartOverlay",
+        "ShowBoardTimeoutOverlay__17BoardConsoleStateFv": "ShowBoardTimeoutOverlay",
+        "UpdateBoardTimeoutOverlay__17BoardConsoleStateFP10StateEvent": "UpdateBoardTimeoutOverlay",
+        "ShowBoardCompletionOverlay__17BoardConsoleStateFv": "ShowBoardCompletionOverlay",
+        "UpdateBoardCompletionOverlay__17BoardConsoleStateFP10StateEvent": "UpdateBoardCompletionOverlay",
+        "BeginBoardCaptureReveal__17BoardConsoleStateFv": "BeginBoardCaptureReveal",
+        "UpdateBoardCaptureReveal__17BoardConsoleStateFP10StateEvent": "UpdateBoardCaptureReveal",
+        "BeginBoardCursorMove__17BoardConsoleStateFv": "BeginBoardCursorMove",
+        "UpdateBoardCursorMove__17BoardConsoleStateFP10StateEvent": "UpdateBoardCursorMove",
+        "BeginBoardTileBlink__17BoardConsoleStateFv": "BeginBoardTileBlink",
+        "UpdateBoardTileBlink__17BoardConsoleStateFP10StateEvent": "UpdateBoardTileBlink"
+      },
+      "align": {
+        ".ctors": 4
+      }
+    },
+    "Logic_00014B78": {
+      "symbols": [
+        "ResetBoardEdgePool"
+      ],
+      "imports": {
+        "Detach__19ListNode<8EdgeLink>Fv": "DetachBoardEdgeLink"
+      }
+    },
+    "Logic_00014BDC": {
+      "symbols": [
+        "__ct__5BoardFv"
+      ],
+      "exports": {
+        "__ct__5BoardFv": "fn_1_14BDC"
+      },
+      "imports": {
+        "__vt__24IntrusiveList<8EdgeLink>": "lbl_1_data_A5C",
+        "__vt__19ListNode<8EdgeLink>": "boardEdgeListNodeVtable",
+        "InsertAfter__19ListNode<8EdgeLink>FP19ListNode<8EdgeLink>": "fn_1_17EA8",
+        "__vt__8EdgeList": "lbl_1_data_A68",
+        "__ct__8EdgeLinkFv": "ConstructBoardEdgeLink",
+        "__dt__8EdgeLinkFv": "DestroyBoardEdgeLink",
+        "Detach__19ListNode<8EdgeLink>Fv": "DetachBoardEdgeLink",
+        "__ct__10BorderListFv": "fn_1_17D88",
+        "__dt__10BorderListFv": "DestroyBoardBorderList",
+        "__ct__10BorderLinkFv": "ConstructBoardBorderLink",
+        "__dt__10BorderLinkFv": "DestroyBoardBorderLink",
+        "Detach__22ListNode<10BorderLink>Fv": "DetachBoardBorderLink"
+      }
+    },
+    "Logic_00014F20": {
+      "symbols": [
+        "PlayBoardMove"
+      ],
+      "imports": {
+        "ClearLinks__24IntrusiveList<8EdgeLink>Fv": "ClearBoardEdgeList",
+        "Detach__19ListNode<8EdgeLink>Fv": "DetachBoardEdgeLink"
+      }
+    },
+    "Logic_000150D0": {
+      "symbols": [
+        "IsBoardFull"
+      ]
+    },
+    "Logic_000151A4": {
+      "symbols": [
+        "SearchBoardBorders",
+        "@365",
+        "@366",
+        "@367"
+      ],
+      "imports": {
+        "ClearLinks__24IntrusiveList<8EdgeLink>Fv": "ClearBoardEdgeList",
+        "Detach__19ListNode<8EdgeLink>Fv": "DetachBoardEdgeLink"
+      },
+      "exports": {
+        "@365": "lbl_1_data_1D58",
+        "@366": "lbl_1_data_1D70",
+        "@367": "lbl_1_data_1DA4"
+      },
+      "align": {
+        "@366": 4,
+        "@367": 4
+      }
+    },
+    "BoardAgcTable": {
+      "symbols": [
+        "__vt__3Agc"
+      ],
+      "exports": {
+        "__vt__3Agc": "lbl_1_data_1D4C"
+      },
+      "imports": {
+        "__dt__3AgcFv": "fn_1_12F20"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

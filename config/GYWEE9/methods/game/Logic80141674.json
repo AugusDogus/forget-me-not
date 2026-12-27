@@ -1,0 +1,167 @@
+{
+  "source": "game/methods/Logic80141674.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_80141674": {
+      "symbols": [
+        "__ct__8SnowTaskFP10SnowRegion"
+      ],
+      "exports": {
+        "__ct__8SnowTaskFP10SnowRegion": "fn_80141674"
+      },
+      "imports": {
+        "__ct__16WeatherParticlesFv": "fn_800DCCEC",
+        "__vt__8SnowTask": "lbl_802C3BB4",
+        "@107": "lbl_802C3B88",
+        "@108": "lbl_8034B494",
+        "@112": "lbl_8034B4A0",
+        "@109": "lbl_8034B498",
+        "@110": "lbl_8034B488"
+      }
+    },
+    "Logic_801417F0": {
+      "symbols": [
+        "__dt__8SnowTaskFv"
+      ],
+      "exports": {
+        "__dt__8SnowTaskFv": "DestroySnowTask"
+      },
+      "imports": {
+        "__vt__8SnowTask": "lbl_802C3BB4",
+        "__dt__16WeatherParticlesFv": "fn_800DCD70",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask"
+      }
+    },
+    "Logic_801418A4": {
+      "symbols": [
+        "UpdateSnowflakes"
+      ]
+    },
+    "Logic_80141D48": {
+      "symbols": [
+        "UpdateSnowflake"
+      ],
+      "imports": {
+        "@177": "lbl_8034B4B4",
+        "@178": "lbl_8034B4B8",
+        "@179": "lbl_8034B4BC",
+        "@112": "lbl_8034B4A0",
+        "@180": "lbl_8034B4C0"
+      }
+    },
+    "Logic_80141F58": {
+      "symbols": [
+        "DrawSnowflake"
+      ],
+      "imports": {
+        "@199": "lbl_8034B48C",
+        "@200": "lbl_8034B490"
+      }
+    },
+    "Logic_801420AC": {
+      "symbols": [
+        "GetSnowflakeCount",
+        "snowIntensity"
+      ],
+      "imports": {
+        "@179": "lbl_8034B4BC"
+      },
+      "exports": {
+        "snowIntensity": "lbl_80254E48"
+      }
+    },
+    "Logic_801420E4": {
+      "symbols": [
+        "Emit__8SnowTaskFQ29SnowFlake5Phasef"
+      ],
+      "exports": {
+        "Emit__8SnowTaskFQ29SnowFlake5Phasef": "EmitSnowflake"
+      },
+      "imports": {
+        "@234": "lbl_802C3B94",
+        "@179": "lbl_8034B4BC",
+        "@112": "lbl_8034B4A0"
+      }
+    },
+    "Logic_80142324": {
+      "symbols": [
+        "Recycle__8SnowTaskFP20ListNode<9SnowFlake>"
+      ],
+      "exports": {
+        "Recycle__8SnowTaskFP20ListNode<9SnowFlake>": "RecycleSnowflake"
+      }
+    },
+    "SnowGlobals": {
+      "symbols": [
+        "snowTexturePalette",
+        "lbl_803493FC",
+        "snowSwayFrame"
+      ]
+    },
+    "SnowTaskData": {
+      "symbols": [
+        "@107",
+        "@234",
+        "__vt__8SnowTask"
+      ],
+      "exports": {
+        "@107": "lbl_802C3B88",
+        "@234": "lbl_802C3B94",
+        "__vt__8SnowTask": "lbl_802C3BB4"
+      },
+      "imports": {
+        "__dt__8SnowTaskFv": "DestroySnowTask",
+        "Draw__8SnowTaskFUl": "DrawSnowflakes",
+        "@24@__dt__8SnowTaskFv": "fn_8014238C",
+        "@24@Configure__8SnowTaskFPCv": "fn_80142384",
+        "@24@Emit__8SnowTaskFQ29SnowFlake5Phasef": "fn_8014237C",
+        "@24@Recycle__8SnowTaskFP20ListNode<9SnowFlake>": "fn_80142374",
+        "Configure__8SnowTaskFPCv": "ConfigureSnowflakeCounts",
+        "Emit__8SnowTaskFQ29SnowFlake5Phasef": "EmitSnowflake",
+        "Recycle__8SnowTaskFP20ListNode<9SnowFlake>": "RecycleSnowflake"
+      },
+      "align": {
+        ".data": 8,
+        "@234": 4,
+        "__vt__8SnowTask": 4
+      }
+    },
+    "Constants_8034B488": {
+      "symbols": [
+        "@110",
+        "@199",
+        "@200",
+        "@108",
+        "@109"
+      ],
+      "exports": {
+        "@110": "lbl_8034B488",
+        "@199": "lbl_8034B48C",
+        "@200": "lbl_8034B490",
+        "@108": "lbl_8034B494",
+        "@109": "lbl_8034B498"
+      }
+    },
+    "Constants_8034B4B4": {
+      "symbols": [
+        "@177",
+        "@178",
+        "@179",
+        "@180"
+      ],
+      "exports": {
+        "@177": "lbl_8034B4B4",
+        "@178": "lbl_8034B4B8",
+        "@179": "lbl_8034B4BC",
+        "@180": "lbl_8034B4C0"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "source": "game/methods/Logic800C660C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800C65C0": {
+      "symbols": [
+        "Sick__9LivestockCFv",
+        "Days__11AnimalTimerFPC8GameTime"
+      ],
+      "exports": {
+        "Sick__9LivestockCFv": "fn_800C65C0",
+        "Days__11AnimalTimerFPC8GameTime": "fn_800C65D8"
+      },
+      "imports": {
+        "Days__10AnimalDateFPC8GameTime": "GetElapsedGameDays"
+      }
+    },
+    "Logic_800C660C": {
+      "symbols": [
+        "__ct__9LivestockFll"
+      ],
+      "exports": {
+        "__ct__9LivestockFll": "fn_800C660C"
+      },
+      "imports": {
+        "__vt__12AnimalRecord": "lbl_802B4E08",
+        "__vt__10AnimalDate": "lbl_80297E90",
+        "__vt__9Livestock": "lbl_802B8218",
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__14AnimalMovement": "lbl_802C1198",
+        "@292": "lbl_8034AAB0",
+        "__vt__11AnimalTimer": "lbl_802B822C",
+        "@293": "lbl_8034AAB4",
+        "@294": "lbl_8034AAB8",
+        "@295": "lbl_8034AABC"
+      }
+    },
+    "Logic_800C6CE0": {
+      "symbols": [
+        "UpdateLivestockMinuteStats"
+      ]
+    },
+    "Logic_800C6F1C": {
+      "symbols": [
+        "UpdateLivestockHalfDayStats"
+      ]
+    },
+    "Logic_800C780C": {
+      "symbols": [
+        "HandFeedLivestock"
+      ]
+    },
+    "Logic_800C7B60": {
+      "symbols": [
+        "BrushLivestock"
+      ]
+    },
+    "Logic_800C7C48": {
+      "symbols": [
+        "WashLivestock"
+      ]
+    },
+    "Logic_800C7DAC": {
+      "symbols": [
+        "TreatLivestockIllness"
+      ]
+    },
+    "Logic_800C80DC": {
+      "symbols": [
+        "ApplyLivestockTalkReaction"
+      ]
+    },
+    "Logic_800C81C8": {
+      "symbols": [
+        "ApplyLivestockPetReaction"
+      ]
+    },
+    "Logic_800C82B4": {
+      "symbols": [
+        "SelectLivestockAffectionReaction"
+      ]
+    },
+    "Logic_800C845C": {
+      "symbols": [
+        "ApplyLivestockAnnoyanceReaction"
+      ]
+    },
+    "Logic_800C8628": {
+      "symbols": [
+        "HasLivestockItemReaction"
+      ]
+    },
+    "Constants_8034AAB0": {
+      "symbols": [
+        "@292",
+        "@293",
+        "@294",
+        "@295"
+      ],
+      "exports": {
+        "@292": "lbl_8034AAB0",
+        "@293": "lbl_8034AAB4",
+        "@294": "lbl_8034AAB8",
+        "@295": "lbl_8034AABC"
+      }
+    },
+    "LivestockVtables": {
+      "symbols": [
+        "__vt__9Livestock",
+        "__vt__11AnimalTimer"
+      ],
+      "exports": {
+        "__vt__9Livestock": "lbl_802B8218",
+        "__vt__11AnimalTimer": "lbl_802B822C"
+      },
+      "imports": {
+        "Sick__9LivestockCFv": "fn_800C65C0",
+        "State__9LivestockCFv": "IsCowCleanlinessLow",
+        "Affection__9LivestockCFv": "GetCowAffection",
+        "__dt__11AnimalTimerFv": "fn_800CDB88",
+        "Days__11AnimalTimerFPC8GameTime": "fn_800C65D8"
+      }
+    }
+  }
+}

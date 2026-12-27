@@ -1,0 +1,18 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/particle/billboard.cpp",
+  "extra_cflags": [
+    "-lang=c"
+  ],
+  "units": {
+    "billboard_80229AB8": {
+      "symbols": [
+        "psSetBillboardCamera"
+      ],
+      "imports": {
+        "psCamera": "lbl_80349D94",
+        "@69": "lbl_802E84AC",
+        "@70": "lbl_802E84B8"
+      }
+    }
+  }
+}

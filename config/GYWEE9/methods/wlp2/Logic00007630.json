@@ -1,0 +1,114 @@
+{
+  "source": "wlp2/methods/Logic00007630.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_00007630": {
+      "symbols": [
+        "__ct__Q26Hybrid5PlantFv"
+      ],
+      "exports": {
+        "__ct__Q26Hybrid5PlantFv": "fn_3_7630"
+      },
+      "imports": {
+        "__vt__Q26Hybrid11Interaction": "lbl_3_data_92C",
+        "__vt__Q26Hybrid14InteractionIds": "lbl_3_data_93C",
+        "__ct__Q26Hybrid9MapObjectFlll": "fn_80010904",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_3_data_950",
+        "__vt__13ScheduledTask": "lbl_3_data_95C",
+        "__vt__19ListNode<8DrawTask>": "lbl_3_data_978",
+        "__vt__8DrawTask": "lbl_3_data_984",
+        "__vt__22ListNode<10UpdateTask>": "lbl_3_data_998",
+        "__vt__10UpdateTask": "lbl_3_data_9A4",
+        "__vt__11TaskControl": "lbl_3_data_9B8",
+        "__vt__4Task": "lbl_3_data_9C4",
+        "__vt__Q26Hybrid5Plant": "lbl_3_data_4314",
+        "start__6Hybrid": "lbl_3_rodata_1640",
+        "@99": "lbl_3_rodata_1658",
+        "forward__6Hybrid": "lbl_3_rodata_164C",
+        "@51": "lbl_3_rodata_1634",
+        "@52": "lbl_3_rodata_1628",
+        "__ct__Q26Hybrid7MessageFv": "ConstructTextBuffer",
+        "Clear__Q26Hybrid7MessageFv": "ClearTextBuffer",
+        "SetRoom__Q26Hybrid7Link<2>FlPC3Vec": "SetActorLocation"
+      }
+    },
+    "Logic_00007990": {
+      "symbols": [
+        "__dt__Q26Hybrid5PlantFv"
+      ],
+      "exports": {
+        "__dt__Q26Hybrid5PlantFv": "DestroyHybridPlant"
+      },
+      "imports": {
+        "__vt__Q26Hybrid5Plant": "lbl_3_data_4314",
+        "__dt__Q26Hybrid7MessageFv": "DestroyTextBuffer",
+        "__vt__4Task": "lbl_3_data_9C4",
+        "__vt__11TaskControl": "lbl_3_data_9B8",
+        "__vt__10UpdateTask": "lbl_3_data_9A4",
+        "__vt__22ListNode<10UpdateTask>": "lbl_3_data_998",
+        "Detach__22ListNode<10UpdateTask>Fv": "DetachRoomUpdateTask",
+        "__vt__8DrawTask": "lbl_3_data_984",
+        "__vt__19ListNode<8DrawTask>": "lbl_3_data_978",
+        "Detach__19ListNode<8DrawTask>Fv": "DetachRoomDrawTask",
+        "__vt__13ScheduledTask": "lbl_3_data_95C",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_3_data_950",
+        "Detach__25ListNode<13ScheduledTask>Fv": "DetachRoomScheduledTask",
+        "__dt__Q26Hybrid9MapObjectFv": "DestroyRoomMapObject",
+        "__vt__Q26Hybrid14InteractionIds": "lbl_3_data_93C",
+        "__vt__Q26Hybrid11Interaction": "lbl_3_data_92C"
+      }
+    },
+    "Vtables_00004314": {
+      "symbols": [
+        "__vt__Q26Hybrid5Plant"
+      ],
+      "exports": {
+        "__vt__Q26Hybrid5Plant": "lbl_3_data_4314"
+      },
+      "imports": {
+        "__dt__Q26Hybrid5PlantFv": "DestroyHybridPlant",
+        "@24@__dt__Q26Hybrid5PlantFv": "fn_3_BC18",
+        "@48@__dt__Q26Hybrid5PlantFv": "fn_3_BC5C",
+        "@112@__dt__Q26Hybrid5PlantFv": "fn_3_BCA4",
+        "Unlink__13ScheduledTaskFv": "fn_3_197C",
+        "@112@BeginUpdate__Q26Hybrid5PlantFUl": "fn_3_BC74",
+        "@112@EndUpdate__Q26Hybrid5PlantFUl": "fn_3_BC6C",
+        "@112@Tick__Q26Hybrid5PlantFUl": "fn_3_BC64",
+        "@136@__dt__Q26Hybrid5PlantFv": "fn_3_BC84",
+        "Unlink__8DrawTaskFv": "fn_3_1A18",
+        "@136@Draw__Q26Hybrid5PlantFUl": "fn_3_BC7C",
+        "@160@__dt__Q26Hybrid5PlantFv": "fn_3_BC94",
+        "Unlink__10UpdateTaskFv": "fn_3_1AAC",
+        "@160@LateUpdate__Q26Hybrid5PlantFUl": "fn_3_BC8C",
+        "@184@__dt__Q26Hybrid5PlantFv": "fn_3_BC9C",
+        "Tick__Q26Hybrid5PlantFUl": "TickHybridPlant",
+        "BeginUpdate__Q26Hybrid5PlantFUl": "BeginHybridPlantUpdate",
+        "EndUpdate__Q26Hybrid5PlantFUl": "EndHybridPlantUpdate",
+        "LateUpdate__Q26Hybrid5PlantFUl": "LateUpdateHybridPlant",
+        "Draw__Q26Hybrid5PlantFUl": "DrawHybridPlant",
+        "Interact__Q26Hybrid5PlantFUl": "DispatchHybridPlantInteraction",
+        "GetIds__Q26Hybrid5PlantFPl": "GetHybridPlantInteractionIds",
+        "@348@16@__dt__Q26Hybrid5PlantFv": "fn_3_BC48",
+        "@348@16@Interact__Q26Hybrid5PlantFUl": "fn_3_BC20",
+        "@348@16@GetIds__Q26Hybrid5PlantFPl": "fn_3_BC34"
+      }
+    },
+    "Constants_00001628": {
+      "symbols": [
+        "@52",
+        "@51"
+      ],
+      "exports": {
+        "@52": "lbl_3_rodata_1628",
+        "@51": "lbl_3_rodata_1634"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    }
+  }
+}

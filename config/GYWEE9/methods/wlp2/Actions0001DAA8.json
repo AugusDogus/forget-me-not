@@ -1,0 +1,22 @@
+{
+  "source": "wlp2/methods/Actions0001DAA8.cpp",
+  "units": {
+    "Actions_0001DAA8": {
+      "symbols": [
+        "QueueRoomTelevisionDraw"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Actions_0001FC84": {
+      "symbols": [
+        "FinishRoomCharacterDialogue"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

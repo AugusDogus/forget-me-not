@@ -1,0 +1,23 @@
+{
+  "source": "wlp0/methods/Handlers00000238.cpp",
+  "units": {
+    "Handlers_00000238": {
+      "symbols": [
+        "DrawMinigameCamera"
+      ]
+    },
+    "Handlers_000037D8": {
+      "symbols": [
+        "StartTombSuccessEffects"
+      ],
+      "imports": {
+        "@19": "lbl_1_rodata_D0",
+        "unitZVector": "unitZ"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

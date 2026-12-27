@@ -1,0 +1,21 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/os/OSFont.c",
+  "units": {
+    "OSFont": {
+      "symbols": [
+        "OSGetFontEncode"
+      ],
+      "imports": {
+        "fontEncode$97": "lbl_80348BA0"
+      }
+    },
+    "OSFont_sdata_80348BA0": {
+      "symbols": [
+        "fontEncode$97"
+      ],
+      "exports": {
+        "fontEncode$97": "lbl_80348BA0"
+      }
+    }
+  }
+}

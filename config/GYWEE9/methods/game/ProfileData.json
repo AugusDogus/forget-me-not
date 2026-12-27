@@ -1,0 +1,16 @@
+{
+  "source": "game/ProfileData.cpp",
+  "units": {
+    "ProfileRows": {
+      "symbols": [
+        "profileRows",
+        "profilesByChapter"
+      ]
+    },
+    "ProfileValues": {
+      "symbols": [
+        "characterProfiles"
+      ]
+    }
+  }
+}

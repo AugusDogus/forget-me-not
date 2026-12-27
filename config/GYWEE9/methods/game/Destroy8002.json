@@ -1,0 +1,44 @@
+{
+  "source": "game/methods/Destroy8002.cpp",
+  "units": {
+    "Destroy_8002733C": {
+      "symbols": [
+        "__dt__14Class_8029BE28Fv"
+      ],
+      "imports": {
+        "__vt__14Class_80297B38": "__vt__10PackedBits",
+        "__vt__14Class_80297B2C": "__vt__10BitMask<3>",
+        "__vt__14Class_8029BE28": "lbl_8029BE28",
+        "DestroyPackedArray": "__dt__11PackedArrayFv"
+      },
+      "exports": {
+        "__dt__14Class_8029BE28Fv": "fn_8002733C"
+      }
+    },
+    "Destroy_80027CC0": {
+      "symbols": [
+        "__dt__14Class_8029BE34Fv",
+        "__dt__14Class_8029BDBCFv"
+      ],
+      "imports": {
+        "__vt__14Class_8029BE34": "lbl_8029BE34",
+        "__vt__14Class_8029BDBC": "lbl_8029BDBC"
+      },
+      "exports": {
+        "__dt__14Class_8029BE34Fv": "fn_80027CC0",
+        "__dt__14Class_8029BDBCFv": "fn_80027D1C"
+      }
+    },
+    "Destroy_8002B87C": {
+      "symbols": [
+        "__dt__14Class_8029EA6CFv"
+      ],
+      "imports": {
+        "__vt__14Class_8029EA6C": "lbl_8029EA6C"
+      },
+      "exports": {
+        "__dt__14Class_8029EA6CFv": "fn_8002B87C"
+      }
+    }
+  }
+}

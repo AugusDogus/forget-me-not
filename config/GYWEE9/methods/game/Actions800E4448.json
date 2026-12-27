@@ -1,0 +1,173 @@
+{
+  "source": "game/methods/Actions800E4448.cpp",
+  "units": {
+    "Actions_800E4448": {
+      "symbols": [
+        "FormatClippedLabelText"
+      ]
+    },
+    "Actions_800E46B4": {
+      "symbols": [
+        "FormatNamedLabelText"
+      ]
+    },
+    "Actions_800E648C": {
+      "symbols": [
+        "StartMenuArrowFade"
+      ],
+      "imports": {
+        "@128": "lbl_8034AD10",
+        "@125": "lbl_8034ACF0",
+        "@124": "lbl_8034ACDC",
+        "@126": "lbl_8034AD4C"
+      }
+    },
+    "Actions_800E6614": {
+      "symbols": [
+        "DrawQueuedIconElement"
+      ]
+    },
+    "Actions_800E6900": {
+      "symbols": [
+        "SetMoneyCounterValue"
+      ]
+    },
+    "Actions_800E6F24": {
+      "symbols": [
+        "SetNumberCounterValue"
+      ]
+    },
+    "Actions_800E6FF8": {
+      "symbols": [
+        "DrawNumberCounterIcon"
+      ]
+    },
+    "Actions_800E7B0C": {
+      "symbols": [
+        "SetClockLabelPosition"
+      ]
+    },
+    "Actions_800E8218": {
+      "symbols": [
+        "SetModelPreviewPosition"
+      ]
+    },
+    "Actions_800E89CC": {
+      "symbols": [
+        "SetPreviewCharacterExpression"
+      ]
+    },
+    "Actions_800E8AA0": {
+      "symbols": [
+        "SetPreviewPetTextureFrame"
+      ]
+    },
+    "Actions_800E8C1C": {
+      "symbols": [
+        "PlayPreviewCharacterMotion"
+      ]
+    },
+    "Actions_800EA2C0": {
+      "symbols": [
+        "DrawQueuedModelPreview"
+      ]
+    },
+    "Actions_800EA5E4": {
+      "symbols": [
+        "DrawQueuedPreviewGround"
+      ]
+    },
+    "Actions_800EABC4": {
+      "symbols": [
+        "ReleaseMenuIconCountText"
+      ]
+    },
+    "Actions_800EB404": {
+      "symbols": [
+        "StartMenuIconScale",
+        "UpdateMenuIconScale",
+        "SetMenuIconOverlayVisible",
+        "SetMenuIconSpinning"
+      ],
+      "imports": {
+        "@208": "lbl_8034AD98"
+      }
+    },
+    "Actions_800EBFD8": {
+      "symbols": [
+        "DrawQueuedMenuIconLayers"
+      ]
+    },
+    "Actions_800EC114": {
+      "symbols": [
+        "DrawQueuedMenuIconModel"
+      ]
+    },
+    "Actions_800EC4C4": {
+      "symbols": [
+        "SetMenuTabDepth"
+      ]
+    },
+    "Actions_800ED774": {
+      "symbols": [
+        "DrawNumberPickerMarkerPass"
+      ]
+    },
+    "Actions_800EDE8C": {
+      "symbols": [
+        "SetSpinnerSelection"
+      ]
+    },
+    "Actions_800EEA8C": {
+      "symbols": [
+        "SetListMenuEntries"
+      ]
+    },
+    "Actions_800EEB8C": {
+      "symbols": [
+        "SetListMenuPosition",
+        "SetListMenuOffset"
+      ]
+    },
+    "Actions_800EEF44": {
+      "symbols": [
+        "SetListMenuSelection"
+      ]
+    },
+    "Actions_800EEF68": {
+      "symbols": [
+        "OpenListMenu",
+        "CloseListMenu"
+      ]
+    },
+    "Actions_800EF530": {
+      "symbols": [
+        "DrawListMenuFrame"
+      ]
+    },
+    "Actions_800EF68C": {
+      "symbols": [
+        "DrawListMenuTextPass"
+      ]
+    },
+    "Actions_800EFB58": {
+      "symbols": [
+        "SetIconGaugeCount"
+      ]
+    },
+    "Constants_8034AD4C": {
+      "symbols": [
+        "@126"
+      ],
+      "exports": {
+        "@126": "lbl_8034AD4C"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

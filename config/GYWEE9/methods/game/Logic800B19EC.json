@@ -1,0 +1,37 @@
+{
+  "source": "game/methods/Logic800B19EC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800B19EC": {
+      "symbols": [
+        "DrainHorseRidingEnergy"
+      ],
+      "imports": {
+        "@89": "lbl_8034A964",
+        "@90": "lbl_8034A9A8",
+        "@91": "lbl_8034A980",
+        "@99": "lbl_8034A978",
+        "@93": "lbl_8034A960",
+        "@92": "lbl_8034A970",
+        "@94": "lbl_8034A984",
+        "@103": "lbl_8034A990",
+        "@95": "lbl_8034A988",
+        "@97": "lbl_8034A99C",
+        "@96": "lbl_8034A9AC"
+      }
+    },
+    "Constants_8034A9A8": {
+      "symbols": [
+        "@90",
+        "@96"
+      ],
+      "exports": {
+        "@90": "lbl_8034A9A8",
+        "@96": "lbl_8034A9AC"
+      }
+    }
+  }
+}

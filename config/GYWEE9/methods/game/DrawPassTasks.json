@@ -1,0 +1,45 @@
+{
+  "source": "game/DrawPassTasks.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "DrawPassTasks": {
+      "symbols": [
+        "__sinit_DrawPassTasks_cpp",
+        ".data",
+        ".ctors",
+        ".bss"
+      ],
+      "align": {
+        ".ctors": 4,
+        ".bss": 4
+      },
+      "exports": {
+        "__sinit_DrawPassTasks_cpp": "fn_80182374",
+        "@29": "gDrawPasses",
+        "__vt__19RestoreViewportPass": "lbl_802CA028",
+        "__vt__15TranslucentPass": "lbl_802CA05C",
+        "__vt__15RestoreCullPass": "lbl_802CA070",
+        "__vt__15DisableCullPass": "lbl_802CA084",
+        "__vt__21RestoreProjectionPass": "lbl_802CA098",
+        "__vt__14ProjectionPass": "lbl_802CA0AC"
+      },
+      "imports": {
+        "__dt__14ProjectionPassFv": "fn_801822F8",
+        "__dt__21RestoreProjectionPassFv": "fn_8018227C",
+        "__dt__15DisableCullPassFv": "fn_80182200",
+        "__dt__15RestoreCullPassFv": "fn_80182184",
+        "__dt__15TranslucentPassFv": "fn_80182108",
+        "__dt__19RestoreViewportPassFv": "fn_8018208C",
+        "Draw__19RestoreViewportPassFUl": "RestoreDrawPassViewport",
+        "Draw__15TranslucentPassFUl": "BeginTranslucentDrawPass",
+        "Draw__15RestoreCullPassFUl": "RestoreDrawPassCulling",
+        "Draw__15DisableCullPassFUl": "DisableDrawPassCulling",
+        "Draw__21RestoreProjectionPassFUl": "RestoreDrawPassProjection",
+        "Draw__14ProjectionPassFUl": "BeginPerspectiveDrawPass"
+      }
+    }
+  }
+}

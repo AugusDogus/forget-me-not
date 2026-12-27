@@ -1,0 +1,13 @@
+{
+  "source": "libs/mkdd/libs/PowerPC_EABI_Support/src/MSL_C/MSL_Common/errno.c",
+  "units": {
+    "errno_sbss_80349E18": {
+      "symbols": [
+        "errno"
+      ],
+      "exports": {
+        "errno": "lbl_80349E18"
+      }
+    }
+  }
+}

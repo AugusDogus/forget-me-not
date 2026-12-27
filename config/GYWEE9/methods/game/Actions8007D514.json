@@ -1,0 +1,76 @@
+{
+  "source": "game/methods/Actions8007D514.cpp",
+  "units": {
+    "Actions_8007D514": {
+      "symbols": [
+        "Release__18StoredResidentSlotFv",
+        "Advance__18StoredResidentSlotFv"
+      ],
+      "exports": {
+        "Release__18StoredResidentSlotFv": "fn_8007D514",
+        "Advance__18StoredResidentSlotFv": "fn_8007D56C"
+      }
+    },
+    "Actions_8007E65C": {
+      "symbols": [
+        "GetCatModelSlot"
+      ]
+    },
+    "Actions_8007E754": {
+      "symbols": [
+        "FreeAnimalModelStorage"
+      ]
+    },
+    "Actions_8007EAD8": {
+      "symbols": [
+        "ReleaseLivestockModelStorage",
+        "ReleaseBirdModelStorage"
+      ]
+    },
+    "Actions_8007EBBC": {
+      "symbols": [
+        "BeginResidentModelUpdate"
+      ]
+    },
+    "Actions_8007F8EC": {
+      "symbols": [
+        "DisableEventActor"
+      ]
+    },
+    "Actions_8007F95C": {
+      "symbols": [
+        "ResetEventActorMovement",
+        "SetEventActorPosition",
+        "SetEventActorDirection",
+        "PlaceEventActor"
+      ]
+    },
+    "Actions_8007FE0C": {
+      "symbols": [
+        "SetEventActorExpression"
+      ]
+    },
+    "Actions_8007FE5C": {
+      "symbols": [
+        "SetEventActorEyes",
+        "SetEventActorMouth"
+      ]
+    },
+    "StoredResidentSlotTable": {
+      "symbols": [
+        "__vt__18StoredResidentSlot"
+      ],
+      "exports": {
+        "__vt__18StoredResidentSlot": "lbl_802AAC4C"
+      },
+      "imports": {
+        "Release__18StoredResidentSlotFv": "fn_8007D514",
+        "Advance__18StoredResidentSlotFv": "fn_8007D56C",
+        "Update__18StoredResidentSlotFPC3VecPC3VecPC3VecPC3Vecf": "UpdateStoredResidentModelPose"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

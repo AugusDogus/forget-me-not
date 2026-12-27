@@ -1,0 +1,33 @@
+{
+  "source": "wlp1/methods/Actions000328D0.cpp",
+  "units": {
+    "Actions_000328D0": {
+      "symbols": [
+        "ReleaseAssetsMenuGraphics"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    },
+    "Actions_00035D88": {
+      "symbols": [
+        "DestroyCardMenuSlot"
+      ]
+    },
+    "Actions_00036178": {
+      "symbols": [
+        "ReleaseCardMenuGraphics"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

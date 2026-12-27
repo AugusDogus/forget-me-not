@@ -1,0 +1,85 @@
+{
+  "source": "game/StateConvert.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off",
+    "-i libs/ttyd/libs/dolsdk2004/include",
+    "-i libs/ttyd/libs/dolsdk2004/src"
+  ],
+  "units": {
+    "StateConvert": {
+      "symbols": [
+        "SkinBytes__11GplResourceCFv",
+        "GDSetVtxAttrFmtv",
+        "@155"
+      ],
+      "align": {
+        ".data": 8
+      },
+      "exports": {
+        "@155": "jumptable_802CB630"
+      }
+    },
+    "StateConvert_801A4C94": {
+      "symbols": [
+        "SetupGplArrays__FP10GplSection",
+        "SetGplDescriptor__FUl",
+        "SetupGplTev__FP13MaterialState",
+        "gplNormals",
+        "@269",
+        "@362",
+        "@363",
+        "@364",
+        "normalFormat",
+        "normalComponents"
+      ],
+      "align": {
+        ".data": 4,
+        "@363": 4,
+        "@364": 4,
+        ".sdata": 8
+      },
+      "imports": {
+        "Apply__8TevSetupFv": "ApplyTevSetup"
+      }
+    },
+    "StateConvert_801A50E8": {
+      "symbols": [
+        "BindTexture__11GplResourceFUlP12TextureEntryP14TexturePalette"
+      ],
+      "imports": {
+        "...data.0": "jumptable_802CB630"
+      },
+      "exports": {
+        "BindTexture__11GplResourceFUlP12TextureEntryP14TexturePalette": "fn_801A50E8"
+      }
+    },
+    "StateConvert_801A5394": {
+      "symbols": [
+        "Bind__11GplResourceFP14TexturePalette",
+        "Bind__11GplResourceFUlP12TextureEntry",
+        "Bind__11GplResourceFUlP14TexturePalette",
+        "SetHook__11GplResourceFUlP12MaterialHook",
+        "BindPreloaded__11GplResourceFUlP9_GXTexObjUlUl",
+        "RecordPreloadedTexture__FP9_GXTexObjUlUl11_GXTexMapID",
+        "LoadOverrideTexture__FP12TextureEntry11_GXTexMapIDUl",
+        "Init__11TextureModeFP12TextureEntry",
+        "Init__11TextureModeFP9_GXTexObj",
+        "DecodeGplDescriptor__FP14_GXVtxDescListUl",
+        "DecodeGplColor__FPCvUcPUcPUcPUcPUc",
+        "GplComponentBytes__FUc",
+        "GplColorBytes__FUc",
+        "@433"
+      ],
+      "align": {
+        ".sdata2": 8
+      },
+      "exports": {
+        "RecordPreloadedTexture__FP9_GXTexObjUlUl11_GXTexMapID": "RecordPreloadedTexture__FP9_GXTexObjUlUl11_GXTexMapID"
+      },
+      "imports": {
+        "BindTexture__11GplResourceFUlP12TextureEntryP14TexturePalette": "fn_801A50E8"
+      }
+    }
+  }
+}

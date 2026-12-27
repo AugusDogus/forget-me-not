@@ -1,0 +1,16 @@
+{
+  "source": "libs/bfbb/src/e_exp.c",
+  "units": {
+    "e_exp_8023ADC4": {
+      "symbols": [
+        "__ieee754_exp",
+        ".rodata",
+        ".sdata2"
+      ],
+      "align": {
+        ".rodata": 8,
+        ".sdata2": 8
+      }
+    }
+  }
+}

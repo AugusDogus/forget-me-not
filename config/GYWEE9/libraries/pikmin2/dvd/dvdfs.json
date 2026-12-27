@@ -1,0 +1,81 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/dvd/dvdfs.c",
+  "units": {
+    "dvdfs": {
+      "symbols": [
+        "__DVDFSInit",
+        "DVDConvertPathToEntrynum",
+        "DVDOpen",
+        "DVDClose",
+        "entryToPath",
+        "DVDGetCurrentDir",
+        "DVDChangeDir",
+        "DVDReadAsyncPrio",
+        "cbForReadAsync",
+        "DVDReadPrio",
+        "cbForReadSync"
+      ],
+      "exports": {
+        "entryToPath": "entryToPath",
+        "cbForReadAsync": "cbForReadAsync",
+        "cbForReadSync": "cbForReadSync"
+      },
+      "imports": {
+        "@117": "lbl_80348BC0",
+        "@118": "lbl_802E0A60",
+        "@139": "lbl_802E0B28",
+        "@238": "lbl_802E0B60",
+        "@262": "lbl_802E0B94",
+        "BootInfo": "BootInfo_803496D8",
+        "FstStart": "FstStart",
+        "FstStringStart": "FstStringStart",
+        "MaxEntryNum": "MaxEntryNum",
+        "OSPanic": "GameDebugReport",
+        "currentDirectory": "currentDirectory"
+      }
+    },
+    "dvdfs_data_802E0A60": {
+      "symbols": [
+        "@118",
+        "@139",
+        "@238",
+        "@262"
+      ],
+      "exports": {
+        "@118": "lbl_802E0A60",
+        "@139": "lbl_802E0B28",
+        "@238": "lbl_802E0B60",
+        "@262": "lbl_802E0B94"
+      },
+      "align": {
+        "@238": 4
+      }
+    },
+    "dvdfs_sdata_80348BC0": {
+      "symbols": [
+        "@117"
+      ],
+      "exports": {
+        "@117": "lbl_80348BC0"
+      }
+    },
+    "dvdfs_sbss_803496D8": {
+      "symbols": [
+        "BootInfo",
+        "FstStart",
+        "FstStringStart",
+        "MaxEntryNum",
+        "currentDirectory",
+        "__DVDLongFileNameFlag",
+        "__DVDThreadQueue"
+      ],
+      "exports": {
+        "BootInfo": "BootInfo_803496D8",
+        "FstStart": "FstStart",
+        "FstStringStart": "FstStringStart",
+        "MaxEntryNum": "MaxEntryNum",
+        "currentDirectory": "currentDirectory"
+      }
+    }
+  }
+}

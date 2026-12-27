@@ -1,0 +1,78 @@
+{
+  "source": "wlp2/methods/Logic00007C4C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_00007C4C": {
+      "symbols": [
+        "LateUpdate__Q26Hybrid5PlantFUl"
+      ],
+      "exports": {
+        "LateUpdate__Q26Hybrid5PlantFUl": "LateUpdateHybridPlant"
+      },
+      "imports": {
+        "@65": "lbl_3_rodata_165C",
+        "@66": "lbl_3_rodata_1658"
+      }
+    },
+    "Logic_00007EAC": {
+      "symbols": [
+        "StartRandomHybridPlantMotion"
+      ],
+      "imports": {
+        "@51": "lbl_3_rodata_1634",
+        "@148": "lbl_3_rodata_1668",
+        "@146": "lbl_3_rodata_1660"
+      }
+    },
+    "Logic_000083A0": {
+      "symbols": [
+        "StartHybridPlantTurn"
+      ],
+      "imports": {
+        "@76": "lbl_3_rodata_1670",
+        "@77": "lbl_3_rodata_1674",
+        "@66": "lbl_3_rodata_1658"
+      }
+    },
+    "Logic_00008494": {
+      "symbols": [
+        "UpdateHybridPlantTurn"
+      ],
+      "imports": {
+        "@76": "lbl_3_rodata_1670",
+        "@77": "lbl_3_rodata_1674",
+        "@92": "lbl_3_rodata_1678",
+        "@93": "lbl_3_rodata_167C"
+      }
+    },
+    "Constants_00001658": {
+      "symbols": [
+        "@66",
+        "@65",
+        "@146",
+        "@148",
+        "@76",
+        "@77",
+        "@92",
+        "@93"
+      ],
+      "exports": {
+        "@66": "lbl_3_rodata_1658",
+        "@65": "lbl_3_rodata_165C",
+        "@146": "lbl_3_rodata_1660",
+        "@148": "lbl_3_rodata_1668",
+        "@76": "lbl_3_rodata_1670",
+        "@77": "lbl_3_rodata_1674",
+        "@92": "lbl_3_rodata_1678",
+        "@93": "lbl_3_rodata_167C"
+      },
+      "align": {
+        "@148": 8
+      }
+    }
+  }
+}

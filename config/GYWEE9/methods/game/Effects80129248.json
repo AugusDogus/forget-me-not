@@ -1,0 +1,13 @@
+{
+  "source": "game/methods/Effects80129248.cpp",
+  "units": {
+    "Effects_80129248": {
+      "symbols": [
+        "CompareEventPropertyValue"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

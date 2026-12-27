@@ -1,0 +1,29 @@
+{
+  "source": "wlp1/methods/Logic000208D8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_000208D8": {
+      "symbols": [
+        "UpdateOrderMenuInput"
+      ]
+    },
+    "Logic_00020A18": {
+      "symbols": [
+        "FinishOrderMenuExit"
+      ]
+    },
+    "Logic_000214F0": {
+      "symbols": [
+        "InitializeOrderMenuBalance"
+      ]
+    },
+    "Logic_00022010": {
+      "symbols": [
+        "CalculateOrderBalanceDelta"
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/tev.c",
+  "units": {
+    "tev": {
+      "symbols": [
+        "HSD_StateRegisterTexGen"
+      ],
+      "imports": {
+        "stateNumTexGens": "lbl_80349C88"
+      }
+    },
+    "tev_2": {
+      "symbols": [
+        "HSD_StateAssignTev"
+      ],
+      "imports": {
+        "stateNumTevStages": "lbl_80349CA0"
+      }
+    },
+    "tev_3": {
+      "symbols": [
+        "HSD_SetupTevStage"
+      ]
+    },
+    "tev_4": {
+      "symbols": [
+        "HSD_SetTevRegAll"
+      ],
+      "imports": {
+        "tevreg": "lbl_802E6B00"
+      }
+    },
+    "tev_5": {
+      "symbols": [
+        "_HSD_StateInvalidateTevStage",
+        "_HSD_StateInvalidateTevRegister",
+        "_HSD_StateInvalidateTexCoordGen"
+      ],
+      "imports": {
+        "stateNumTevStages": "lbl_80349CA0",
+        "stateNumTexGens": "lbl_80349C88",
+        "tevreg": "lbl_802E6B00"
+      }
+    },
+    "tev_data_802E6B00": {
+      "symbols": [
+        "tevreg"
+      ],
+      "exports": {
+        "tevreg": "lbl_802E6B00"
+      }
+    }
+  }
+}

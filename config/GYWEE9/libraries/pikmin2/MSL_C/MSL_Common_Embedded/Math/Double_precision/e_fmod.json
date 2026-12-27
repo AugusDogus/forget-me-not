@@ -1,0 +1,26 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/MSL_C/MSL_Common_Embedded/Math/Double_precision/e_fmod.c",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-str reuse,readonly",
+    "-inline deferred"
+  ],
+  "units": {
+    "e_fmod": {
+      "symbols": [
+        "__ieee754_fmod"
+      ],
+      "imports": {
+        "Zero": "lbl_80296D60"
+      }
+    },
+    "e_fmod_rodata_80296D60": {
+      "symbols": [
+        "Zero"
+      ],
+      "exports": {
+        "Zero": "lbl_80296D60"
+      }
+    }
+  }
+}

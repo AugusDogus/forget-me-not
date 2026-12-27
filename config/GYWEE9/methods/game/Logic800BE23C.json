@@ -1,0 +1,105 @@
+{
+  "source": "game/methods/Logic800BE23C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800BE224": {
+      "symbols": [
+        "Sick__4BirdCFv",
+        "__ct__4BirdFlllll",
+        "__vt__4Bird"
+      ],
+      "exports": {
+        "__ct__4BirdFlllll": "fn_800BE23C",
+        "Sick__4BirdCFv": "fn_800BE224",
+        "__vt__4Bird": "lbl_802B6B18"
+      },
+      "imports": {
+        "__vt__12AnimalRecord": "lbl_802B4E08",
+        "__vt__10AnimalDate": "lbl_80297E90",
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__14AnimalMovement": "lbl_802C1198",
+        "@700": "lbl_8034AA60",
+        "@701": "lbl_8034AA64",
+        "@702": "lbl_8034AA68",
+        "@703": "lbl_8034AA6C",
+        "State__4BirdCFv": "fn_800C1090",
+        "Affection__4BirdCFv": "fn_800C1098"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_800BE6D4": {
+      "symbols": [
+        "UpdateBirdMinuteStats"
+      ]
+    },
+    "Logic_800BE8F4": {
+      "symbols": [
+        "UpdateBirdAtMidnight"
+      ]
+    },
+    "Logic_800BEBC0": {
+      "symbols": [
+        "FinishBirdRest"
+      ]
+    },
+    "Logic_800BF00C": {
+      "symbols": [
+        "RollBirdGradeReaction"
+      ]
+    },
+    "Logic_800BF0D0": {
+      "symbols": [
+        "TryTreatBird"
+      ]
+    },
+    "Logic_800BF294": {
+      "symbols": [
+        "ApplyBirdItemReaction"
+      ]
+    },
+    "Logic_800BF47C": {
+      "symbols": [
+        "ApplyBirdRepeatInteraction"
+      ]
+    },
+    "Logic_800BF784": {
+      "symbols": [
+        "ChooseBirdMovementTarget"
+      ]
+    },
+    "Logic_800BFB14": {
+      "symbols": [
+        "RollHatchlingTraits"
+      ]
+    },
+    "Logic_800C1090": {
+      "symbols": [
+        "State__4BirdCFv",
+        "Affection__4BirdCFv"
+      ],
+      "exports": {
+        "State__4BirdCFv": "fn_800C1090",
+        "Affection__4BirdCFv": "fn_800C1098"
+      }
+    },
+    "Constants_8034AA60": {
+      "symbols": [
+        "@700",
+        "@701",
+        "@702",
+        "@703"
+      ],
+      "exports": {
+        "@700": "lbl_8034AA60",
+        "@701": "lbl_8034AA64",
+        "@702": "lbl_8034AA68",
+        "@703": "lbl_8034AA6C"
+      }
+    }
+  }
+}

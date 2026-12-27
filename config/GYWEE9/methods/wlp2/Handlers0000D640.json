@@ -1,0 +1,19 @@
+{
+  "source": "wlp2/methods/Handlers0000D640.cpp",
+  "units": {
+    "Handlers_0000D640": {
+      "symbols": [
+        "FinishHybridRucksackFullMessage"
+      ]
+    },
+    "Handlers_0000DC9C": {
+      "symbols": [
+        "FinishHybridInspectionRejection"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

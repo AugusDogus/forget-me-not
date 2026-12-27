@@ -1,0 +1,13 @@
+{
+  "source": "game/methods/Actions80029270.c",
+  "units": {
+    "Actions_80029270": {
+      "symbols": [
+        "GetPlayerAlternateMotionColumn"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

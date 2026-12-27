@@ -1,0 +1,23 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/psinterpret.c",
+  "extra_cflags": [
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "psinterpret_retail_80223CE0": {
+      "symbols": [
+        "applyForceJObj"
+      ],
+      "imports": {
+        "@378": "lbl_8034C568",
+        "@328": "lbl_80348F90",
+        "@329": "lbl_80348F98"
+      }
+    },
+    "psinterpret_retail_80223454": {
+      "symbols": [
+        "psSetUserFunc"
+      ]
+    }
+  }
+}

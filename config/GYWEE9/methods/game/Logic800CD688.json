@@ -1,0 +1,88 @@
+{
+  "source": "game/methods/Logic800CD688.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800CD688": {
+      "symbols": [
+        "InitializeStarterCowMilk",
+        "@206",
+        "@204",
+        "@203"
+      ],
+      "imports": {
+        "...rodata.0": "lbl_80250E28",
+        "@194": "lbl_8034AAD8",
+        "@195": "lbl_8034AADC",
+        "@201": "lbl_8034AAE8",
+        "@196": "lbl_8034AAE0",
+        "@197": "lbl_8034AAE4",
+        "@198": "lbl_8034AAF0",
+        "@199": "lbl_8034AAF4"
+      },
+      "exports": {
+        "@206": "jumptable_802B8128",
+        "@204": "jumptable_802B8178",
+        "@203": "jumptable_802B81C8"
+      }
+    },
+    "CowActivity": {
+      "symbols": [
+        "heightBlock",
+        "normalBlock",
+        "colorBlock",
+        "indexBlock",
+        "cowOrigin",
+        "adultWeights80",
+        "adultWeights70",
+        "adultWeights60",
+        "adultWeights0",
+        "calfWeights80",
+        "calfWeights70",
+        "calfWeights60",
+        "calfWeights0",
+        "stressChanges",
+        "lactationRates",
+        "productionRates",
+        "qualityRates"
+      ],
+      "exports": {
+        "heightBlock": "lbl_80250E28",
+        "adultWeights80": "lbl_80250E84",
+        "adultWeights70": "lbl_80250E9C",
+        "adultWeights60": "lbl_80250EB4",
+        "adultWeights0": "lbl_80250ECC",
+        "calfWeights80": "lbl_80250EE4",
+        "calfWeights70": "lbl_80250EF0",
+        "calfWeights60": "lbl_80250EFC",
+        "calfWeights0": "lbl_80250F08",
+        "stressChanges": "lbl_80250F14",
+        "lactationRates": "lbl_80250F2C",
+        "productionRates": "lbl_80250F48",
+        "qualityRates": "lbl_80250F68"
+      }
+    },
+    "Constants_8034AAD8": {
+      "symbols": [
+        "@194",
+        "@195",
+        "@196",
+        "@197",
+        "@201",
+        "@198",
+        "@199"
+      ],
+      "exports": {
+        "@194": "lbl_8034AAD8",
+        "@195": "lbl_8034AADC",
+        "@196": "lbl_8034AAE0",
+        "@197": "lbl_8034AAE4",
+        "@201": "lbl_8034AAE8",
+        "@198": "lbl_8034AAF0",
+        "@199": "lbl_8034AAF4"
+      }
+    }
+  }
+}

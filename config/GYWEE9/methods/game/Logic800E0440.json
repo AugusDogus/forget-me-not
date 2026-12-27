@@ -1,0 +1,47 @@
+{
+  "source": "game/methods/Logic800E0440.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800E0440": {
+      "symbols": [
+        "UpdateRucksackScene"
+      ]
+    },
+    "Logic_800E0568": {
+      "symbols": [
+        "SwitchRucksackSceneMenu"
+      ],
+      "imports": {
+        "@130": "lbl_802BA9B8",
+        "__ct__12RucksackTaskFb": "fn_800F3228",
+        "__ct__13SelectionTaskFb": "fn_800F5538"
+      }
+    },
+    "Logic_800E07F0": {
+      "symbols": [
+        "__ct__11ConsoleIconFlf"
+      ],
+      "exports": {
+        "__ct__11ConsoleIconFlf": "ConstructMenuIcon"
+      },
+      "imports": {
+        "__vt__11ConsoleIcon": "lbl_802BAA60",
+        "...rodata.0": "lbl_80251308"
+      }
+    },
+    "MenuIconDefaults": {
+      "symbols": [
+        ".rodata"
+      ],
+      "exports": {
+        "heightBlock": "lbl_80251308",
+        "@69": "menuIconRotation",
+        "@134": "menuIconPosition",
+        "@135": "menuAnimationPosition"
+      }
+    }
+  }
+}

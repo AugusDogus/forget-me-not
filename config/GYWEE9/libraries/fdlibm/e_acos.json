@@ -1,0 +1,18 @@
+{
+  "source": "libs/fzero/src/e_acos.c",
+  "units": {
+    "e_acos_8023A5C0": {
+      "symbols": [
+        "__ieee754_acos",
+        ".sdata2"
+      ],
+      "imports": {
+        "__float_nan": "floatNaN",
+        "__float_huge": "floatInfinity"
+      },
+      "align": {
+        ".sdata2": 8
+      }
+    }
+  }
+}

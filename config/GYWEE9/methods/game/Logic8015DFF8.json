@@ -1,0 +1,45 @@
+{
+  "source": "game/methods/Logic8015DFF8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8015DFF8": {
+      "symbols": [
+        "__ct__13PetControllerFllbUc"
+      ],
+      "exports": {
+        "__ct__13PetControllerFllbUc": "fn_8015DFF8"
+      },
+      "imports": {
+        "__vt__11EventSource": "lbl_80297A50",
+        "__vt__11ActorEvents": "lbl_80297A3C",
+        "__ct__9ActorBaseFlll": "fn_80010904",
+        "__vt__13PetController": "lbl_802C6420",
+        "__vt__12PetMapObject": "__vt__15LinkedMapObject",
+        "@161": "lbl_8034B7B4",
+        "@162": "lbl_8034B7B0",
+        "@163": "lbl_8034B7B8",
+        "@164": "lbl_8034B7BC",
+        "@165": "lbl_8034B7C0"
+      }
+    },
+    "Constants_8034B7B0": {
+      "symbols": [
+        "@162",
+        "@161",
+        "@163",
+        "@164",
+        "@165"
+      ],
+      "exports": {
+        "@162": "lbl_8034B7B0",
+        "@161": "lbl_8034B7B4",
+        "@163": "lbl_8034B7B8",
+        "@164": "lbl_8034B7BC",
+        "@165": "lbl_8034B7C0"
+      }
+    }
+  }
+}

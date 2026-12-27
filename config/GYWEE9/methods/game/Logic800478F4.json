@@ -1,0 +1,67 @@
+{
+  "source": "game/methods/Logic800478F4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800478F4": {
+      "symbols": [
+        "ResolvePlayerDigResult"
+      ],
+      "imports": {
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@93": "lbl_8034A310"
+      }
+    },
+    "Logic_80048278": {
+      "symbols": [
+        "FinishFishingCatchFade"
+      ]
+    },
+    "Logic_800482C8": {
+      "symbols": [
+        "PresentFishingCatch"
+      ],
+      "imports": {
+        "@134": "lbl_8034A328"
+      }
+    },
+    "Logic_800484D8": {
+      "symbols": [
+        "FacePlayerTowardFishingPoint"
+      ]
+    },
+    "Logic_800485F0": {
+      "symbols": [
+        "HandleFishingSessionReply"
+      ]
+    },
+    "Logic_800487B0": {
+      "symbols": [
+        "CheckFishingSessionMotionTransition"
+      ],
+      "imports": {
+        "@93": "lbl_8034A310"
+      }
+    },
+    "Logic_800488B0": {
+      "symbols": [
+        "HandleFishingSessionInput"
+      ]
+    },
+    "Logic_80049B2C": {
+      "symbols": [
+        "HandleFishingSessionExitChoice"
+      ]
+    },
+    "Logic_80049C90": {
+      "symbols": [
+        "ReturnPlayerToFishingPosition"
+      ],
+      "imports": {
+        "@274": "lbl_8034A31C"
+      }
+    }
+  }
+}

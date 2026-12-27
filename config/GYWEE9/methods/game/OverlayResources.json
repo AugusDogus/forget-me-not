@@ -1,0 +1,70 @@
+{
+  "source": "game/OverlayResources.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "DemoState": {
+      "symbols": [
+        "demoState"
+      ],
+      "exports": {
+        "demoState": "lbl_80348FF8"
+      }
+    },
+    "GuideResources": {
+      "symbols": [
+        "operationGuide",
+        "operationGuideTextures",
+        "shortcutGuide",
+        "shortcutTextures",
+        "doorMessage",
+        "doorMessageDetail"
+      ],
+      "exports": {
+        "operationGuide": "lbl_80349110",
+        "operationGuideTextures": "lbl_80349114",
+        "shortcutGuide": "lbl_80349118",
+        "shortcutTextures": "lbl_8034911C",
+        "doorMessage": "lbl_80349120",
+        "doorMessageDetail": "lbl_80349124"
+      }
+    },
+    "GuideAgcStorage": {
+      "symbols": [
+        "@41",
+        "operationGuideAgc",
+        "@42",
+        "shortcutAgc"
+      ],
+      "exports": {
+        "@41": "lbl_802F3260",
+        "operationGuideAgc": "lbl_802F326C",
+        "@42": "lbl_802F3280",
+        "shortcutAgc": "shortcutMenuAgc"
+      }
+    },
+    "MenuCornerStorage": {
+      "symbols": [
+        "menuCorners"
+      ],
+      "align": {
+        ".bss": 4
+      },
+      "exports": {
+        "menuCorners": "lbl_802F3844"
+      }
+    },
+    "RucksackResource": {
+      "symbols": [
+        "@43",
+        "rucksackAgc"
+      ],
+      "exports": {
+        "@43": "lbl_802F3878",
+        "rucksackAgc": "rucksackMenuAgc"
+      }
+    }
+  }
+}

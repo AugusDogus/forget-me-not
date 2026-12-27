@@ -1,0 +1,103 @@
+{
+  "source": "game/methods/Actions8017E180.cpp",
+  "units": {
+    "Actions_8017E180": {
+      "symbols": [
+        "StartColorTrack"
+      ],
+      "imports": {
+        "@17": "lbl_8034BAC8",
+        "GetFrameClockMilliseconds": "GetFrameTime__Fv",
+        "@18": "lbl_8034BACC"
+      }
+    },
+    "Actions_8017E24C": {
+      "symbols": [
+        "SetColorTrackProgress",
+        "SampleColorTrack",
+        "SampleColorTrackAtProgress"
+      ]
+    },
+    "Actions_8017E4FC": {
+      "symbols": [
+        "StartScalarTrack"
+      ],
+      "imports": {
+        "@17": "lbl_8034BAE8",
+        "GetFrameClockMilliseconds": "GetFrameTime__Fv",
+        "@18": "lbl_8034BAEC"
+      }
+    },
+    "Actions_8017E5C8": {
+      "symbols": [
+        "SetScalarTrackProgress"
+      ]
+    },
+    "Actions_8017EFE0": {
+      "symbols": [
+        "StartRotationTrack"
+      ],
+      "imports": {
+        "@17": "lbl_8034BB18",
+        "GetFrameClockMilliseconds": "GetFrameTime__Fv",
+        "@18": "lbl_8034BB1C"
+      }
+    },
+    "Actions_8017F0AC": {
+      "symbols": [
+        "SetRotationTrackProgress",
+        "SampleRotationTrack"
+      ]
+    },
+    "Actions_8017F270": {
+      "symbols": [
+        "DestroyBillboard",
+        "SetBillboardBounds"
+      ]
+    },
+    "Actions_8017F618": {
+      "symbols": [
+        "BuildBillboardXYCorners",
+        "BuildBillboardYZCorners",
+        "BuildBillboardXZCorners"
+      ],
+      "imports": {
+        "@17": "lbl_8034BB30"
+      }
+    },
+    "Constants_8034BACC": {
+      "symbols": [
+        "@18"
+      ],
+      "exports": {
+        "@18": "lbl_8034BACC"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Constants_8034BAE8": {
+      "symbols": [
+        "@17",
+        "@18"
+      ],
+      "exports": {
+        "@17": "lbl_8034BAE8",
+        "@18": "lbl_8034BAEC"
+      }
+    },
+    "Constants_8034BB18": {
+      "symbols": [
+        "@17",
+        "@18"
+      ],
+      "exports": {
+        "@17": "lbl_8034BB18",
+        "@18": "lbl_8034BB1C"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

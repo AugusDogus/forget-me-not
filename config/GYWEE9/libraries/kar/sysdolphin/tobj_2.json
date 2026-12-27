@@ -1,0 +1,38 @@
+{
+  "source": "libs/kar/src/sysdolphin/tobj.c",
+  "extra_cflags": [
+    "-O4,s"
+  ],
+  "units": {
+    "tobj_4": {
+      "symbols": [
+        "HSD_TObjRemoveAll"
+      ]
+    },
+    "tobj_5": {
+      "symbols": [
+        "TObjInit",
+        "TObjRelease",
+        "TObjAmnesia",
+        "TObjInfoInit"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E64D0",
+        "TObjCurrent": "lbl_80349C44",
+        "TObjDefaultClass": "lbl_80349C40",
+        "hsdObj": "lbl_802E7A80",
+        "hsdTObj": "lbl_802E64D0"
+      }
+    },
+    "tobj_2_sbss_80349C40": {
+      "symbols": [
+        "TObjDefaultClass",
+        "TObjCurrent"
+      ],
+      "exports": {
+        "TObjDefaultClass": "lbl_80349C40",
+        "TObjCurrent": "lbl_80349C44"
+      }
+    }
+  }
+}

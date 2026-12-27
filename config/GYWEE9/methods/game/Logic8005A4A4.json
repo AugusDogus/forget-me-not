@@ -1,0 +1,32 @@
+{
+  "source": "game/methods/Logic8005A4A4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8005A4A4": {
+      "symbols": [
+        "ChooseUnscheduledResidentLocation"
+      ],
+      "imports": {
+        "__ct__21ResidentLocationTableFl": "ConstructResidentLocations",
+        "Locations__21ResidentLocationTableCFv": "GetResidentLocationList",
+        "__ct__12LocationListFRC12LocationList": "CopyResidentLocationList",
+        "__vt__12LocationList": "lbl_802A8E54",
+        "__vt__21ResidentLocationTable": "lbl_802A8E60",
+        "__vt__12LocationInfo": "lbl_802A8E9C",
+        "Get__12LocationListCFUl": "GetResidentLocationAt",
+        "__ct__12LocationInfoFl": "ConstructResidentLocationInfo",
+        "Type__12LocationInfoCFv": "GetResidentLocationType",
+        "Count__12LocationListCFv": "GetResidentLocationCount",
+        "__vt__14LocationScores": "lbl_802A8E3C",
+        "__ct__13LocationScoreFv": "ConstructResidentLocationScore",
+        "Clear__14LocationScoresFv": "ClearResidentLocationScores",
+        "__vt__18LocationCandidates": "lbl_802A8E30",
+        "Collect__18LocationCandidatesFRC12LocationListP12ResidentSaveUlb": "fn_8005A2B0",
+        "Sort__14LocationScoresFb": "SortResidentLocationScores"
+      }
+    }
+  }
+}

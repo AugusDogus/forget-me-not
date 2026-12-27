@@ -1,0 +1,18 @@
+{
+  "source": "game/methods/Actions801AD028.cpp",
+  "units": {
+    "Actions_801AD028": {
+      "symbols": [
+        "ConfigureCableLink",
+        "UpdateCableLink",
+        "BeginCableLink",
+        "EndCableLink",
+        "ConnectCableLink",
+        "TransferCableLinkData"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

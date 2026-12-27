@@ -1,0 +1,21 @@
+{
+  "source": "wlp1/methods/Leaf0008.cpp",
+  "units": {
+    "Leaf_000404E0": {
+      "symbols": [
+        "OnDreamDayChange"
+      ]
+    },
+    "Leaf_00041D88": {
+      "symbols": [
+        "BeforeCardFileResetPrompt"
+      ]
+    },
+    "Leaf_00041F28": {
+      "symbols": [
+        "GetSaveHeaderBlockOffset",
+        "GetSaveHeaderBlock"
+      ]
+    }
+  }
+}

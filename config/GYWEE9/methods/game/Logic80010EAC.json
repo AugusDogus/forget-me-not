@@ -1,0 +1,17 @@
+{
+  "source": "game/methods/Logic80010EAC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80010EAC": {
+      "symbols": [
+        "__ct__12NearbyTargetFv"
+      ],
+      "exports": {
+        "__ct__12NearbyTargetFv": "fn_80010EAC"
+      }
+    }
+  }
+}

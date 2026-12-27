@@ -1,0 +1,17 @@
+{
+  "source": "game/PlayerCommands.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "PlayerCommands": {
+      "symbols": [
+        "playerCommands"
+      ],
+      "exports": {
+        "playerCommands": "lbl_80292A78"
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "source": "game/methods/Logic800D4D44.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800D4D44": {
+      "symbols": [
+        "__ct__12AnimalActorsFv"
+      ],
+      "exports": {
+        "__ct__12AnimalActorsFv": "fn_800D4D44"
+      }
+    },
+    "Logic_800D4E44": {
+      "symbols": [
+        "AllocateAnimalActorId"
+      ]
+    },
+    "Logic_800D4EDC": {
+      "symbols": [
+        "ReleaseAnimalActorId"
+      ]
+    },
+    "Logic_800D4F44": {
+      "symbols": [
+        "GetAnimalIdForActor"
+      ]
+    },
+    "Logic_800D4F9C": {
+      "symbols": [
+        "GetActorIdForAnimal"
+      ]
+    },
+    "Logic_800D5CE4": {
+      "symbols": [
+        "FindFreeAnimalActorLink"
+      ]
+    },
+    "Logic_800D5D20": {
+      "symbols": [
+        "__sinit_Logic800D4D44_cpp",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_Logic800D4D44_cpp": "fn_800D5D20"
+      },
+      "imports": {
+        "...bss.0": "lbl_802F3328",
+        "__ct__10AnimalPoolFv": "ConstructRingBuffer",
+        "__dt__10AnimalPoolFv": "DestroyObjectPool"
+      },
+      "align": {
+        ".ctors": 4
+      }
+    },
+    "AnimalPoolStorage": {
+      "symbols": [
+        ".bss"
+      ],
+      "exports": {
+        "@103": "lbl_802F3328",
+        "birds": "birdActorPool",
+        "@104": "lbl_802F3358",
+        "livestock": "barnActorPool"
+      }
+    }
+  }
+}

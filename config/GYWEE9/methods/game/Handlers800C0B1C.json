@@ -1,0 +1,132 @@
+{
+  "source": "game/methods/Handlers800C0B1C.cpp",
+  "units": {
+    "Handlers_800C198C": {
+      "symbols": [
+        "ResumeBirdMovementAfterAction"
+      ]
+    },
+    "Handlers_800C1A68": {
+      "symbols": [
+        "CheckBirdNightRestDeadline"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAfter": "__gt__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_800C1C20": {
+      "symbols": [
+        "FinishBirdArrivalMotion"
+      ]
+    },
+    "Handlers_800C1CF4": {
+      "symbols": [
+        "UpdateStationaryBirdTexture"
+      ]
+    },
+    "Handlers_800C224C": {
+      "symbols": [
+        "UpdateCarriedBirdAction"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAtOrBefore": "__le__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_800C234C": {
+      "symbols": [
+        "CheckCarriedBirdNightRestDeadline"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAfter": "__gt__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_800C2DA8": {
+      "symbols": [
+        "FinishCarriedBirdInteraction"
+      ]
+    },
+    "Handlers_800C36C8": {
+      "symbols": [
+        "FinishRestingBirdInteraction"
+      ]
+    },
+    "Handlers_800C5DE8": {
+      "symbols": [
+        "SetPausedCowMotion"
+      ]
+    },
+    "Handlers_800C63E4": {
+      "symbols": [
+        "TryPlanPriorityCowMovement"
+      ]
+    },
+    "Handlers_800C768C": {
+      "symbols": [
+        "IsCowReadyToGrow"
+      ]
+    },
+    "Handlers_800CAAF4": {
+      "symbols": [
+        "ShouldUseCowCalvingModel"
+      ]
+    },
+    "Handlers_800CCC98": {
+      "symbols": [
+        "IsCowPregnant",
+        "HasCowRecentlyCalved"
+      ]
+    },
+    "Handlers_800CE0C4": {
+      "symbols": [
+        "PlayCowWalkInterruption"
+      ]
+    },
+    "Handlers_800CE128": {
+      "symbols": [
+        "ResumeCowWalkAfterMotion"
+      ]
+    },
+    "Handlers_800CE174": {
+      "symbols": [
+        "EnterAlternateCowIdle"
+      ]
+    },
+    "Handlers_800CE244": {
+      "symbols": [
+        "EnterCowNightRest"
+      ]
+    },
+    "Handlers_800CE364": {
+      "symbols": [
+        "EnterCowRest"
+      ]
+    },
+    "Handlers_800CE418": {
+      "symbols": [
+        "EnterCowIdle"
+      ]
+    },
+    "Handlers_800CE4E8": {
+      "symbols": [
+        "BeginCowMeal"
+      ]
+    },
+    "Handlers_800CE6D8": {
+      "symbols": [
+        "BeginCowFeedSearchFailure"
+      ]
+    },
+    "Handlers_800CE754": {
+      "symbols": [
+        "CheckCowFeedSearchMotion"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

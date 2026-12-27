@@ -1,0 +1,52 @@
+{
+  "source": "wlp0/methods/Leaf0003.cpp",
+  "units": {
+    "Leaf_000188F4": {
+      "symbols": [
+        "fn_1_188F4",
+        "fn_1_188F8"
+      ]
+    },
+    "Leaf_00018958": {
+      "symbols": [
+        "fn_1_18958"
+      ]
+    },
+    "Leaf_0001A3B0": {
+      "symbols": [
+        "fn_1_1A3B0",
+        "fn_1_1A3B4"
+      ]
+    },
+    "Leaf_0001B4A4": {
+      "symbols": [
+        "fn_1_1B4A4",
+        "fn_1_1B4A8",
+        "fn_1_1B4B0",
+        "fn_1_1B4B4",
+        "fn_1_1B4BC",
+        "fn_1_1B4C0",
+        "fn_1_1B4C8",
+        "fn_1_1B4CC",
+        "fn_1_1B4D4",
+        "fn_1_1B4D8"
+      ]
+    },
+    "Leaf_0001B6CC": {
+      "symbols": [
+        "fn_1_1B6CC",
+        "fn_1_1B6D0"
+      ]
+    },
+    "Leaf_0001B828": {
+      "symbols": [
+        "fn_1_1B828"
+      ]
+    },
+    "Leaf_0001D170": {
+      "symbols": [
+        "DrawBoardTask"
+      ]
+    }
+  }
+}

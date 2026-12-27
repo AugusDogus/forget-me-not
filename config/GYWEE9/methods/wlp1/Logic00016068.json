@@ -1,0 +1,24 @@
+{
+  "source": "wlp1/methods/Logic00016068.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00016068": {
+      "symbols": [
+        "HandleNameEntryScroll"
+      ]
+    },
+    "Logic_00016510": {
+      "symbols": [
+        "DeleteNameEntryCharacter"
+      ]
+    },
+    "Logic_000166B4": {
+      "symbols": [
+        "RequestNameEntryConfirmation"
+      ]
+    }
+  }
+}

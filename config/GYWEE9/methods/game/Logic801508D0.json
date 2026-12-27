@@ -1,0 +1,86 @@
+{
+  "source": "game/methods/Logic801508D0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_801508D0": {
+      "symbols": [
+        "FindMapSoundByRegion"
+      ]
+    },
+    "Logic_80150900": {
+      "symbols": [
+        "AddMapSoundCopy"
+      ],
+      "imports": {
+        "Append__24IntrusiveList<8MapSound>FP19ListNode<8MapSound>": "AppendMapSoundNode"
+      }
+    },
+    "Logic_80150A48": {
+      "symbols": [
+        "AllocateMapSound"
+      ],
+      "imports": {
+        "@90": "lbl_802C543C",
+        "__vt__19ListNode<8MapSound>": "lbl_802C54C0",
+        "__vt__8MapSound": "lbl_802C54B4",
+        "@91": "lbl_8034B56C",
+        "@92": "lbl_8034B570"
+      }
+    },
+    "Logic_80150B50": {
+      "symbols": [
+        "RegisterCropMapSound",
+        "mapSoundSettings"
+      ],
+      "imports": {
+        "@91": "lbl_8034B56C",
+        "@92": "lbl_8034B570",
+        "Detach__19ListNode<8MapSound>Fv": "DetachMapSoundNode",
+        "@129": "lbl_8034B578",
+        "@132": "lbl_8034B588",
+        "Append__24IntrusiveList<8MapSound>FP19ListNode<8MapSound>": "AppendMapSoundNode"
+      },
+      "exports": {
+        "mapSoundSettings": "lbl_80255718"
+      }
+    },
+    "Logic_80150E18": {
+      "symbols": [
+        "StopCropMapSound"
+      ],
+      "imports": {
+        "Detach__19ListNode<8MapSound>Fv": "DetachMapSoundNode"
+      }
+    },
+    "Logic_80150EE0": {
+      "symbols": [
+        "ScheduleMapSoundListenerUpdate"
+      ]
+    },
+    "Logic_80150F68": {
+      "symbols": [
+        "LateUpdateMapSoundListener"
+      ],
+      "imports": {
+        "@92": "lbl_8034B570",
+        "@129": "lbl_8034B578",
+        "@132": "lbl_8034B588"
+      }
+    },
+    "MapSoundListenerSource": {
+      "symbols": [
+        "@90"
+      ],
+      "exports": {
+        "@90": "lbl_802C543C"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

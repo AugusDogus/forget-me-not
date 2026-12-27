@@ -1,0 +1,78 @@
+{
+  "source": "game/methods/Logic80063740.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_80063740": {
+      "symbols": [
+        "ConstructResidentTask"
+      ],
+      "imports": {
+        "@274": "jumptable_802A8F70",
+        "__nw__FUlPv": "PlacementNew",
+        "__ct__14Class_802A9070FP8Residentb": "fn_8005FF70",
+        "__ct__14Class_802A903CFP8Residentb": "fn_80062058",
+        "__vt__14Class_802A90A8": "lbl_802A90A8",
+        "__vt__14Class_802A9020": "lbl_802A9020",
+        "__vt__14Class_802A9004": "lbl_802A9004",
+        "__ct__14Class_802A8E0CFl": "fn_801482F0",
+        "@264": "lbl_8034A49C",
+        "@276": "lbl_8034A480",
+        "@268": "lbl_8034A4A4",
+        "@267": "lbl_8034A4A0",
+        "@265": "lbl_8034A494",
+        "@266": "lbl_8034A470",
+        "__vt__14Class_802A8E0C": "lbl_802A8E0C",
+        "__vt__14Class_802A8FCC": "lbl_802A8FCC",
+        "__vt__14Class_802A8FE8": "lbl_802A8FE8",
+        "@269": "lbl_8034A4A8",
+        "@270": "lbl_8034A4B0",
+        "@271": "lbl_8034A4B8",
+        "@272": "lbl_8034A4C0",
+        "@273": "lbl_8034A4C8",
+        "__vt__14Class_802A8FB0": "lbl_802A8FB0",
+        "__vt__14Class_802A8F94": "lbl_802A8F94",
+        "__vt__14Class_802A908C": "lbl_802A908C"
+      }
+    },
+    "ResidentTaskSwitch": {
+      "symbols": [
+        "@274"
+      ],
+      "exports": {
+        "@274": "jumptable_802A8F70"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Constants_8034A49C": {
+      "symbols": [
+        "@264",
+        "@267",
+        "@268",
+        "@269",
+        "@270",
+        "@271",
+        "@272",
+        "@273"
+      ],
+      "exports": {
+        "@264": "lbl_8034A49C",
+        "@267": "lbl_8034A4A0",
+        "@268": "lbl_8034A4A4",
+        "@269": "lbl_8034A4A8",
+        "@270": "lbl_8034A4B0",
+        "@271": "lbl_8034A4B8",
+        "@272": "lbl_8034A4C0",
+        "@273": "lbl_8034A4C8"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

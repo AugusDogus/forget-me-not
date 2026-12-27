@@ -1,0 +1,158 @@
+{
+  "source": "game/methods/Leaf8007.cpp",
+  "units": {
+    "Leaf_800728E8": {
+      "symbols": [
+        "UpdateResidentIdleMode",
+        "CheckResidentIdleModeChange",
+        "CheckResidentIdleModeInterrupt",
+        "HandleResidentIdleModeEvent"
+      ]
+    },
+    "Leaf_80072964": {
+      "symbols": [
+        "IsEmptyResidentActionFinished",
+        "CheckEmptyResidentActionChange"
+      ]
+    },
+    "Leaf_80072A70": {
+      "symbols": [
+        "CheckInteractiveChildHoldChange"
+      ]
+    },
+    "Leaf_80072B20": {
+      "symbols": [
+        "IsResidentWaypointWalkBusy"
+      ]
+    },
+    "Leaf_80073270": {
+      "symbols": [
+        "InterruptResidentTemporaryMotion"
+      ]
+    },
+    "Leaf_800732CC": {
+      "symbols": [
+        "HandleResidentPriorityOverride",
+        "InterruptResidentPriorityOverride"
+      ]
+    },
+    "Leaf_80073330": {
+      "symbols": [
+        "HandleResidentReadyTransition",
+        "TestResidentReadyTransition",
+        "IsResidentTransitionReady"
+      ]
+    },
+    "Leaf_8007339C": {
+      "symbols": [
+        "HandleResidentCompletionTransition",
+        "TestResidentCompletionTransition"
+      ]
+    },
+    "Leaf_80073400": {
+      "symbols": [
+        "HandleResidentIdleAction"
+      ]
+    },
+    "Leaf_8007345C": {
+      "symbols": [
+        "HandleDefaultResidentActionEvent",
+        "IsDefaultResidentActionFinished",
+        "AdvanceDefaultResidentAction",
+        "TestDefaultResidentAction",
+        "IsDefaultResidentActionReady",
+        "IsDefaultResidentActionBusy",
+        "HandleDefaultResidentAction"
+      ]
+    },
+    "Leaf_80073548": {
+      "symbols": [
+        "InterruptDefaultResidentAction"
+      ]
+    },
+    "Leaf_80073800": {
+      "symbols": [
+        "ClearResidentTargetCandidates"
+      ]
+    },
+    "Leaf_80073830": {
+      "symbols": [
+        "ClearResidentLocationCandidates"
+      ]
+    },
+    "Leaf_8007473C": {
+      "symbols": [
+        "GetResidentConversationCount"
+      ]
+    },
+    "Leaf_800751B0": {
+      "symbols": [
+        "GetSavedProfileValue__14ResidentRecordCFv"
+      ],
+      "exports": {
+        "GetSavedProfileValue__14ResidentRecordCFv": "GetSavedProfileValue"
+      }
+    },
+    "Leaf_80078228": {
+      "symbols": [
+        "SetResidentDailySchedule",
+        "SetResidentScheduleStep"
+      ]
+    },
+    "Leaf_800782F0": {
+      "symbols": [
+        "MarkResidentIntroduced",
+        "MarkResidentGreeted",
+        "MarkResidentStatTopic",
+        "ClearResidentStatTopic"
+      ]
+    },
+    "Leaf_80078454": {
+      "symbols": [
+        "SetResidentActionSequence",
+        "SetResidentActionSequenceStep"
+      ]
+    },
+    "Leaf_80079C00": {
+      "symbols": [
+        "IsChildActionCounterActive"
+      ]
+    },
+    "Leaf_8007AFFC": {
+      "symbols": [
+        "SetChildInterestFlags",
+        "ClearChildInterestFlags"
+      ]
+    },
+    "Leaf_8007B01C": {
+      "symbols": [
+        "IsChildInterestType1Pending",
+        "IsChildInterestType6Pending",
+        "IsChildInterestType5Pending",
+        "IsChildInterestType2Pending",
+        "IsChildInterestType3Pending"
+      ]
+    },
+    "Leaf_8007B500": {
+      "symbols": [
+        "ResetResidentHeldItemSlot"
+      ]
+    },
+    "Leaf_8007C900": {
+      "symbols": [
+        "SetActorDisplayEyes",
+        "SetActorDisplayMouth"
+      ]
+    },
+    "Leaf_8007EB40": {
+      "symbols": [
+        "ReleaseCatModelStorageHook"
+      ]
+    },
+    "Leaf_8007EBB8": {
+      "symbols": [
+        "ReleaseDogModelStorageHook"
+      ]
+    }
+  }
+}

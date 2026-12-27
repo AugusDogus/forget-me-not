@@ -1,0 +1,22 @@
+{
+  "source": "game/LinkDataTables.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "LinkCharacterCodes": {
+      "symbols": [
+        "linkCharacterCodes"
+      ],
+      "exports": {
+        "linkCharacterCodes": "linkNameCharacterCodes"
+      }
+    },
+    "LinkFlagCategories": {
+      "symbols": [
+        "linkFlagCategories"
+      ],
+      "exports": {
+        "linkFlagCategories": "lbl_802965F8"
+      }
+    }
+  }
+}

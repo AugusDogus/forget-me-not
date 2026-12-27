@@ -1,0 +1,67 @@
+{
+  "source": "libs/xd/src/PowerPC_EABI_Support/MSL_C/MSL_Common/Src/printf.c",
+  "extra_cflags": [
+    "-str reuse,pool,readonly",
+    "-gccinc",
+    "-common off",
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "printf": {
+      "symbols": [
+        "__pformatter",
+        "float2str"
+      ],
+      "exports": {
+        "__pformatter": "__pformatter",
+        "float2str": "float2str"
+      },
+      "imports": {
+        "@472": "lbl_8034C6B0",
+        "@stringBase0": "@stringBase0",
+        "@wstringBase0": "@wstringBase0",
+        "double2hex": "double2hex",
+        "long2str": "long2str",
+        "longlong2str": "longlong2str",
+        "parse_format": "parse_format",
+        "round_decimal": "round_decimal"
+      }
+    },
+    "printf_2": {
+      "symbols": [
+        "double2hex"
+      ],
+      "exports": {
+        "double2hex": "double2hex"
+      },
+      "imports": {
+        "@stringBase0": "@stringBase0",
+        "long2str": "long2str"
+      }
+    },
+    "printf_rodata_80296D08": {
+      "symbols": [
+        "@stringBase0"
+      ],
+      "exports": {
+        "@stringBase0": "@stringBase0"
+      }
+    },
+    "printf_sdata_80348FD0": {
+      "symbols": [
+        "@wstringBase0"
+      ],
+      "exports": {
+        "@wstringBase0": "@wstringBase0"
+      }
+    },
+    "printf_sdata2_8034C6B0": {
+      "symbols": [
+        "@472"
+      ],
+      "exports": {
+        "@472": "lbl_8034C6B0"
+      }
+    }
+  }
+}

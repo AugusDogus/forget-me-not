@@ -1,0 +1,14 @@
+{
+  "source": "game/methods/Logic8006985C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8006985C": {
+      "symbols": [
+        "TryFinishResidentSequenceExit"
+      ]
+    }
+  }
+}

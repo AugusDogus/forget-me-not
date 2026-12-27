@@ -1,0 +1,21 @@
+{
+  "source": "libs/fzero/src/e_pow.c",
+  "units": {
+    "e_pow_8023B598": {
+      "symbols": [
+        "__ieee754_pow",
+        ".rodata",
+        ".sdata2"
+      ],
+      "imports": {
+        "__float_nan": "floatNaN",
+        "__float_huge": "floatInfinity",
+        "errno": "lbl_80349E18"
+      },
+      "align": {
+        ".rodata": 8,
+        ".sdata2": 8
+      }
+    }
+  }
+}

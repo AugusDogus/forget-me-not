@@ -1,0 +1,24 @@
+{
+  "source": "game/methods/Logic80185DE0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80185DE0": {
+      "symbols": [
+        "ActivateScriptTask"
+      ]
+    },
+    "Logic_801861B8": {
+      "symbols": [
+        "RunScriptUntilYield"
+      ]
+    },
+    "Logic_80186BD0": {
+      "symbols": [
+        "CountObjectTreePointsById"
+      ]
+    }
+  }
+}

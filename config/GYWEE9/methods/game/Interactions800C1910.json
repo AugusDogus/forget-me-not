@@ -1,0 +1,93 @@
+{
+  "source": "game/methods/Interactions800C1910.cpp",
+  "units": {
+    "Interactions_800C1910": {
+      "symbols": [
+        "PlayBirdMovementAction"
+      ]
+    },
+    "Interactions_800C19D8": {
+      "symbols": [
+        "StartBirdNightRestMotion"
+      ]
+    },
+    "Interactions_800C1AC0": {
+      "symbols": [
+        "PlayBirdRestAction"
+      ]
+    },
+    "Interactions_800C1B90": {
+      "symbols": [
+        "PlayBirdArrivalMotion"
+      ]
+    },
+    "Interactions_800C1C6C": {
+      "symbols": [
+        "StartStationaryBirdMotion"
+      ]
+    },
+    "Interactions_800C2060": {
+      "symbols": [
+        "StartBirdIdleMotion"
+      ]
+    },
+    "Interactions_800C2178": {
+      "symbols": [
+        "StartCarriedBirdMotion"
+      ]
+    },
+    "Interactions_800C22BC": {
+      "symbols": [
+        "StartCarriedBirdNightRestMotion"
+      ]
+    },
+    "Interactions_800C23A4": {
+      "symbols": [
+        "PlayCarriedBirdRestAction"
+      ]
+    },
+    "Interactions_800C2510": {
+      "symbols": [
+        "PrepareBirdItemReaction"
+      ]
+    },
+    "Interactions_800C26D0": {
+      "symbols": [
+        "PlayBirdHandFeedingMotion"
+      ]
+    },
+    "Interactions_800C8B6C": {
+      "symbols": [
+        "RollLivestockHunger"
+      ],
+      "imports": {
+        "NextRandomWord": "NextRandom__Fv"
+      }
+    },
+    "Interactions_800C9320": {
+      "symbols": [
+        "RollCowApproach"
+      ],
+      "imports": {
+        "NextRandomWord": "NextRandom__Fv"
+      }
+    },
+    "Interactions_800C959C": {
+      "symbols": [
+        "RollCowAvoidance"
+      ],
+      "imports": {
+        "NextRandomWord": "NextRandom__Fv"
+      }
+    },
+    "Interactions_800CF3C0": {
+      "symbols": [
+        "OpenNextCowStatusMessage"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

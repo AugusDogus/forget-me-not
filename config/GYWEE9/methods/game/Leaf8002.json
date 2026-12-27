@@ -1,0 +1,35 @@
+{
+  "source": "game/methods/Leaf8002.cpp",
+  "units": {
+    "Leaf_800238C4": {
+      "symbols": [
+        "SetRoomChangeTree",
+        "ClearRoomChangeTree"
+      ]
+    },
+    "Leaf_80028388": {
+      "symbols": [
+        "GetMotionSlots"
+      ]
+    },
+    "Leaf_8002B6AC": {
+      "symbols": [
+        "GetDefaultOwlMotionAction"
+      ]
+    },
+    "Leaf_8002B6F8": {
+      "symbols": [
+        "GetDefaultDarActorMotionAction"
+      ]
+    },
+    "Leaf_8002EC4C": {
+      "symbols": [
+        "GetMaxAnimalModelBytes",
+        "GetMaxPoultryModelBytes",
+        "GetCatModelBytes",
+        "GetDogModelBufferBytes",
+        "GetModelBufferOverhead"
+      ]
+    }
+  }
+}

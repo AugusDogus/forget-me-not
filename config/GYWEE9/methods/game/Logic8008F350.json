@@ -1,0 +1,108 @@
+{
+  "source": "game/methods/Logic8008F350.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8008F350": {
+      "symbols": [
+        "FinishFarmHoeAction__10ObjectFarmFP10StateEvent"
+      ],
+      "exports": {
+        "FinishFarmHoeAction__10ObjectFarmFP10StateEvent": "FinishFarmHoeAction"
+      },
+      "imports": {
+        "objectFarmTable": "farmPlotStateTable"
+      }
+    },
+    "Logic_8008F44C": {
+      "symbols": [
+        "FinishFarmSickleAction__10ObjectFarmFP10StateEvent"
+      ],
+      "exports": {
+        "FinishFarmSickleAction__10ObjectFarmFP10StateEvent": "FinishFarmSickleAction"
+      },
+      "imports": {
+        "objectFarmTable": "farmPlotStateTable"
+      }
+    },
+    "Logic_8008F548": {
+      "symbols": [
+        "HandleCommonFarmRequest"
+      ]
+    },
+    "Logic_8008F714": {
+      "symbols": [
+        "CheckCropTreeCrowding"
+      ]
+    },
+    "Logic_8008F778": {
+      "symbols": [
+        "AdvanceCropGrowthAtSeasonalRate"
+      ]
+    },
+    "Logic_8008F870": {
+      "symbols": [
+        "TryImproveCropQuality"
+      ]
+    },
+    "Logic_8008F93C": {
+      "symbols": [
+        "TryAdvanceEarlyCropState"
+      ],
+      "imports": {
+        "objectFarmTable": "farmPlotStateTable"
+      }
+    },
+    "Logic_8008FADC": {
+      "symbols": [
+        "TryAdvanceMidCropState"
+      ],
+      "imports": {
+        "objectFarmTable": "farmPlotStateTable"
+      }
+    },
+    "Logic_8008FD10": {
+      "symbols": [
+        "TryAdvanceLateCropState"
+      ],
+      "imports": {
+        "objectFarmTable": "farmPlotStateTable"
+      }
+    },
+    "Logic_8008FDC0": {
+      "symbols": [
+        "TryAdvanceYoungTreeState"
+      ],
+      "imports": {
+        "objectFarmTable": "farmPlotStateTable"
+      }
+    },
+    "Logic_8008FE70": {
+      "symbols": [
+        "UpdateEarlyCropGrowth"
+      ]
+    },
+    "Logic_800900F0": {
+      "symbols": [
+        "UpdateMidCropGrowth"
+      ]
+    },
+    "Logic_8009037C": {
+      "symbols": [
+        "UpdateCropGrowthAndSoil"
+      ]
+    },
+    "Logic_8009044C": {
+      "symbols": [
+        "UpdateTreeGrowthAndQuality"
+      ]
+    },
+    "Logic_80090E98": {
+      "symbols": [
+        "IsTreeCrowdingNeighbor"
+      ]
+    }
+  }
+}

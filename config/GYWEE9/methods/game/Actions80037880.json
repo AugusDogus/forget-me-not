@@ -1,0 +1,18 @@
+{
+  "source": "game/methods/Actions80037880.cpp",
+  "units": {
+    "Actions_80037880": {
+      "symbols": [
+        "ReleasePlayerStorageItem"
+      ]
+    },
+    "Actions_800387E8": {
+      "symbols": [
+        "HandlePlayerControlEvent"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

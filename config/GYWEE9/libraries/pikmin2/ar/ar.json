@@ -1,0 +1,72 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/ar/ar.c",
+  "units": {
+    "ar": {
+      "symbols": [
+        "ARRegisterDMACallback",
+        "ARGetDMAStatus",
+        "ARStartDMA",
+        "ARInit",
+        "ARGetBaseAddress",
+        "ARGetSize",
+        "__ARHandler",
+        "__ARChecksize"
+      ],
+      "exports": {
+        "__ARHandler": "__ARHandler",
+        "__ARChecksize": "__ARChecksize"
+      },
+      "imports": {
+        "__AR_BlockLength": "__AR_BlockLength",
+        "__AR_Callback": "__AR_Callback",
+        "__AR_ExpansionSize": "__AR_ExpansionSize",
+        "__AR_FreeBlocks": "__AR_FreeBlocks",
+        "__AR_InternalSize": "__AR_InternalSize",
+        "__AR_Size": "__AR_Size",
+        "__AR_StackPointer": "__AR_StackPointer",
+        "__AR_init_flag": "__AR_init_flag"
+      }
+    },
+    "ar_sdata_80348C28": {
+      "symbols": [
+        "__ARVersion"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E14F8"
+      }
+    },
+    "ar_sbss_80349828": {
+      "symbols": [
+        "__AR_Callback",
+        "__AR_Size",
+        "__AR_InternalSize",
+        "__AR_ExpansionSize",
+        "__AR_StackPointer",
+        "__AR_FreeBlocks",
+        "__AR_BlockLength",
+        "__AR_init_flag"
+      ],
+      "exports": {
+        "__AR_Callback": "__AR_Callback",
+        "__AR_Size": "__AR_Size",
+        "__AR_InternalSize": "__AR_InternalSize",
+        "__AR_ExpansionSize": "__AR_ExpansionSize",
+        "__AR_StackPointer": "__AR_StackPointer",
+        "__AR_FreeBlocks": "__AR_FreeBlocks",
+        "__AR_BlockLength": "__AR_BlockLength",
+        "__AR_init_flag": "__AR_init_flag"
+      }
+    },
+    "ar_data_802E14F8": {
+      "symbols": [
+        "@3"
+      ],
+      "exports": {
+        "@3": "lbl_802E14F8"
+      },
+      "align": {
+        ".data": 8
+      }
+    }
+  }
+}

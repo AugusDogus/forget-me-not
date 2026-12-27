@@ -1,0 +1,49 @@
+{
+  "source": "wlp1/methods/Logic000056E0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_000056E0": {
+      "symbols": [
+        "UpdateSeedInSelectionInput"
+      ]
+    },
+    "Logic_000057CC": {
+      "symbols": [
+        "HandleSeedInMenuInput"
+      ]
+    },
+    "Logic_00005A14": {
+      "symbols": [
+        "DrawSeedInMenuWidgets"
+      ]
+    },
+    "Logic_00005C00": {
+      "symbols": [
+        "SelectSeedInRucksackSlot"
+      ]
+    },
+    "Logic_00005D40": {
+      "symbols": [
+        "HandleSeedInQuantityInput"
+      ]
+    },
+    "Logic_00005EA0": {
+      "symbols": [
+        "ShowSeedInMenuMessage"
+      ]
+    },
+    "Logic_00005F4C": {
+      "symbols": [
+        "HandleSeedInMessageClose"
+      ]
+    },
+    "Logic_00005FBC": {
+      "symbols": [
+        "BeginSeedInQuantitySelection"
+      ]
+    }
+  }
+}

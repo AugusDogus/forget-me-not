@@ -1,0 +1,17 @@
+{
+  "source": "libs/mkdd/libs/dolphin/mtx/vec.c",
+  "units": {
+    "vec": {
+      "symbols": [
+        "PSVECAdd",
+        "PSVECSubtract"
+      ]
+    },
+    "vec_2": {
+      "symbols": [
+        "PSVECDotProduct",
+        "PSVECCrossProduct"
+      ]
+    }
+  }
+}

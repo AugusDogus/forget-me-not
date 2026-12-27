@@ -1,0 +1,37 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/TRK_MINNOW_DOLPHIN/target_options.c",
+  "extra_cflags": [
+    "-rostr",
+    "-common off",
+    "-char signed",
+    "-pool off",
+    "-sdata 0",
+    "-sdata2 0"
+  ],
+  "units": {
+    "target_options_8023562C": {
+      "symbols": [
+        "GetUseSerialIO"
+      ],
+      "imports": {
+        "bUseSerialIO": "lbl_803465A0"
+      }
+    },
+    "target_options_8023563C": {
+      "symbols": [
+        "SetUseSerialIO"
+      ],
+      "imports": {
+        "bUseSerialIO": "lbl_803465A0"
+      }
+    },
+    "target_options_bss_803465A0": {
+      "symbols": [
+        "bUseSerialIO"
+      ],
+      "exports": {
+        "bUseSerialIO": "lbl_803465A0"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "source": "libs/bfbb/src/s_atan.c",
+  "units": {
+    "s_atan_8023D3C0": {
+      "symbols": [
+        "atan",
+        ".rodata",
+        ".sdata2"
+      ],
+      "align": {
+        ".rodata": 8,
+        ".sdata2": 8
+      }
+    }
+  }
+}

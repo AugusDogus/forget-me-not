@@ -1,0 +1,22 @@
+{
+  "source": "game/WindowAssetNames.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "WindowAssetNames": {
+      "symbols": [
+        ".sdata"
+      ],
+      "exports": {
+        "windowLayoutName": "lbl_803489B8",
+        "windowTextureName": "lbl_803489BC"
+      },
+      "imports": {
+        "windowAgc": "lbl_802CA0C0",
+        "windowTpl": "lbl_802CA0CC"
+      }
+    }
+  }
+}

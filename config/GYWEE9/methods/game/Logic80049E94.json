@@ -1,0 +1,192 @@
+{
+  "source": "game/methods/Logic80049E94.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80049E94": {
+      "symbols": [
+        "FinishChildPickup"
+      ],
+      "imports": {
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@91": "lbl_8034A340"
+      }
+    },
+    "Logic_8004A04C": {
+      "symbols": [
+        "HandleHeldChildCommands"
+      ],
+      "imports": {
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@91": "lbl_8034A340",
+        "@171": "lbl_8034A344",
+        "@172": "lbl_8034A348"
+      }
+    },
+    "Logic_8004A4C4": {
+      "symbols": [
+        "FinishHeldChildXMotion"
+      ],
+      "imports": {
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@91": "lbl_8034A340"
+      }
+    },
+    "Logic_8004A5D4": {
+      "symbols": [
+        "FinishHeldChildYMotion"
+      ],
+      "imports": {
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@91": "lbl_8034A340"
+      }
+    },
+    "Logic_8004A6EC": {
+      "symbols": [
+        "FinishHeldChildStickUpMotion"
+      ],
+      "imports": {
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@91": "lbl_8034A340"
+      }
+    },
+    "Logic_8004A800": {
+      "symbols": [
+        "AdvanceHeldChildTalk"
+      ],
+      "imports": {
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@91": "lbl_8034A340"
+      }
+    },
+    "Logic_8004A8AC": {
+      "symbols": [
+        "ResumeHoldingChildAfterTalk"
+      ],
+      "imports": {
+        "@172": "lbl_8034A348"
+      }
+    },
+    "Logic_8004A9BC": {
+      "symbols": [
+        "PlaceChildBeforeRest"
+      ],
+      "imports": {
+        "@171": "lbl_8034A344",
+        "@283": "lbl_8034A34C",
+        "@284": "lbl_8034A350",
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@91": "lbl_8034A340"
+      }
+    },
+    "Logic_8004AAF4": {
+      "symbols": [
+        "ReleaseChildBeforeRest"
+      ],
+      "imports": {
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@91": "lbl_8034A340"
+      }
+    },
+    "Logic_8004ABD8": {
+      "symbols": [
+        "RequestChildReactionToSleepiness"
+      ],
+      "imports": {
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@91": "lbl_8034A340"
+      }
+    },
+    "Logic_8004ACA8": {
+      "symbols": [
+        "NotifyChildAfterSleepinessWarning"
+      ],
+      "imports": {
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@91": "lbl_8034A340"
+      }
+    },
+    "Logic_8004AD64": {
+      "symbols": [
+        "ReleaseChildForCriticalStamina"
+      ],
+      "imports": {
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@91": "lbl_8034A340"
+      }
+    },
+    "Logic_8004AE3C": {
+      "symbols": [
+        "ReleaseChildForPlayerCondition"
+      ],
+      "imports": {
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@91": "lbl_8034A340"
+      }
+    },
+    "Logic_8004B0C4": {
+      "symbols": [
+        "FinishPlayerRoomExit"
+      ],
+      "imports": {
+        "Position__9RoomGroupCFv": "fn_801543AC"
+      }
+    },
+    "Directions_8004AF68": {
+      "symbols": [
+        "__sinit_Logic80049E94_cpp",
+        ".ctors",
+        "directionNorth",
+        "directionSouth",
+        "directionWest",
+        "directionEast",
+        "__vt__11TargetEvent"
+      ],
+      "exports": {
+        "__sinit_Logic80049E94_cpp": "__sinit_Directions_8004AF68_cpp",
+        "...data.0": "directions_802A77E0"
+      },
+      "weak_exports": {
+        "__vt__11TargetEvent": "lbl_802971C8"
+      },
+      "imports": {
+        "__dt__11TargetEventFv": "fn_800063F4"
+      },
+      "pooled_data": true
+    },
+    "Directions_8004B1BC": {
+      "symbols": [
+        "__sinit_Logic80049E94_cpp",
+        ".ctors",
+        "directionNorth",
+        "directionSouth",
+        "directionWest",
+        "directionEast",
+        "__vt__9RoomGroup"
+      ],
+      "exports": {
+        "__sinit_Logic80049E94_cpp": "__sinit_Directions_8004B1BC_cpp",
+        "...data.0": "directions_802A7820"
+      },
+      "pooled_data": true
+    },
+    "Constants_8034A340": {
+      "symbols": [
+        "@91",
+        "@171",
+        "@172",
+        "@283",
+        "@284"
+      ],
+      "exports": {
+        "@91": "lbl_8034A340",
+        "@171": "lbl_8034A344",
+        "@172": "lbl_8034A348",
+        "@283": "lbl_8034A34C",
+        "@284": "lbl_8034A350"
+      }
+    }
+  }
+}

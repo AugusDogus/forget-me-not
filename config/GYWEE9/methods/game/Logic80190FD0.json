@@ -1,0 +1,61 @@
+{
+  "source": "game/methods/Logic80190FD0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80190FD0": {
+      "symbols": [
+        "__ct__15TextureRendererFv"
+      ],
+      "exports": {
+        "__ct__15TextureRendererFv": "fn_80190FD0"
+      },
+      "imports": {
+        "__vt__15TextureRenderer": "lbl_802CB08C"
+      }
+    },
+    "Logic_80191014": {
+      "symbols": [
+        "__dt__15TextureRendererFv"
+      ],
+      "exports": {
+        "__dt__15TextureRendererFv": "fn_80191014"
+      },
+      "imports": {
+        "__vt__15TextureRenderer": "lbl_802CB08C",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask"
+      }
+    },
+    "Logic_8019109C": {
+      "symbols": [
+        "InitializeTextureRenderer",
+        "@67",
+        "__vt__15TextureRenderer"
+      ],
+      "imports": {
+        "@65": "lbl_8034BC48",
+        "@69": "lbl_8034BC50",
+        "@66": "lbl_8034BC4C",
+        "Draw__15TextureRendererFUl": "RenderToTexture",
+        "__dt__15TextureRendererFv": "fn_80191014"
+      },
+      "exports": {
+        "@67": "lbl_802CB078",
+        "__vt__15TextureRenderer": "lbl_802CB08C"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "Logic_80191448": {
+      "symbols": [
+        "SetupTextureDisplayStage"
+      ],
+      "imports": {
+        "Apply__8TevSetupFv": "ApplyTevSetup"
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/psinterpret_particle.c",
+  "units": {
+    "psinterpret_particle_80223E24": {
+      "symbols": [
+        "psInterpretParticle0"
+      ],
+      "imports": {
+        "@957": "lbl_8034C5B0",
+        "@948": "lbl_8034C568",
+        "psTexBanks": "lbl_80341E20",
+        "@958": "jumptable_802E8208",
+        "getTime": "fn_80223604",
+        "@949": "lbl_8034C598",
+        "psRefBanks": "lbl_80341C20",
+        "psChangeGeneratorAppSRT": "psChangeGeneratorAppSRT",
+        "@959": "lbl_8034C5B8",
+        "@950": "lbl_8034C59C",
+        "@951": "lbl_8034C5A0",
+        "HSD_MTXSRT": "kar_particle__near_8043010c",
+        "psPointJObjs": "lbl_80342220",
+        "U8ClampAdd": "kar_particle__near_804300b4",
+        "@952": "lbl_8034C5A4",
+        "psCallbackTable": "lbl_80349D68",
+        "@953": "lbl_8034C5A8",
+        "@954": "lbl_8034C578",
+        "@955": "lbl_8034C5AC",
+        "sinf": "fn_80226FD8",
+        "cosf": "fn_80226FB4",
+        "tanf": "fn_80226F90"
+      }
+    },
+    "psinterpret_particle_data_802E8208": {
+      "symbols": [
+        "@958"
+      ],
+      "exports": {
+        "@958": "jumptable_802E8208"
+      },
+      "imports": {
+        "psInterpretParticle0": "psInterpretParticle0"
+      }
+    },
+    "psinterpret_particle_sdata2_8034C598": {
+      "symbols": [
+        "@949",
+        "@950",
+        "@951",
+        "@952",
+        "@953",
+        "@955",
+        "@957",
+        "@959"
+      ],
+      "exports": {
+        "@949": "lbl_8034C598",
+        "@950": "lbl_8034C59C",
+        "@951": "lbl_8034C5A0",
+        "@952": "lbl_8034C5A4",
+        "@953": "lbl_8034C5A8",
+        "@955": "lbl_8034C5AC",
+        "@957": "lbl_8034C5B0",
+        "@959": "lbl_8034C5B8"
+      }
+    }
+  }
+}

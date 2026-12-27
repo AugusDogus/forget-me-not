@@ -1,0 +1,53 @@
+{
+  "source": "wlp2/methods/Actions000124C8.cpp",
+  "units": {
+    "Actions_000124C8": {
+      "symbols": [
+        "UpdateRoomLivingMenu"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Actions_00013508": {
+      "symbols": [
+        "UpdateRoomFacilityOptionsMenu"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Actions_000140B0": {
+      "symbols": [
+        "UpdateRoomItemBoxMenu"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Actions_0001630C": {
+      "symbols": [
+        "UpdateRoomSupplyChoiceMenu"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Actions_00016A38": {
+      "symbols": [
+        "UpdateRoomSupplyQuantityMenu"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

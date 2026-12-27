@@ -1,0 +1,19 @@
+{
+  "source": "game/SoundMemoryHooks.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "SoundMemoryHooks": {
+      "symbols": [
+        "allocateSoundMemory",
+        "releaseSoundMemory"
+      ],
+      "exports": {
+        "allocateSoundMemory": "lbl_8034BC18",
+        "releaseSoundMemory": "lbl_8034BC1C"
+      }
+    }
+  }
+}

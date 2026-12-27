@@ -1,0 +1,38 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/os/OSMemory.c",
+  "units": {
+    "OSMemory": {
+      "symbols": [
+        "OnReset",
+        "MEMIntrruptHandler"
+      ],
+      "exports": {
+        "OnReset": "OnReset_1",
+        "MEMIntrruptHandler": "MEMIntrruptHandler"
+      }
+    },
+    "OSMemory_2": {
+      "symbols": [
+        "__OSInitMemoryProtection"
+      ],
+      "imports": {
+        "Config24MB": "Config24MB",
+        "Config48MB": "Config48MB",
+        "MEMIntrruptHandler": "MEMIntrruptHandler",
+        "RealMode": "RealMode",
+        "ResetFunctionInfo": "ResetFunctionInfo_802E0A50"
+      }
+    },
+    "OSMemory_data_802E0A50": {
+      "symbols": [
+        "ResetFunctionInfo"
+      ],
+      "exports": {
+        "ResetFunctionInfo": "ResetFunctionInfo_802E0A50"
+      },
+      "imports": {
+        "OnReset": "OnReset_1"
+      }
+    }
+  }
+}

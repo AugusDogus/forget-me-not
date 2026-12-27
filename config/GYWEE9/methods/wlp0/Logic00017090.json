@@ -1,0 +1,155 @@
+{
+  "source": "wlp0/methods/Logic00017090.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-inline noauto"
+  ],
+  "units": {
+    "Logic_00017090": {
+      "symbols": [
+        "Capture<1>__5BoardFP8Triangle"
+      ],
+      "exports": {
+        "Capture<1>__5BoardFP8Triangle": "CaptureRedBoardTriangles"
+      },
+      "imports": {
+        "Check<1,0,0>__5BoardFP4Edge": "fn_1_178B0",
+        "Check<2,0,1>__5BoardFP4Edge": "fn_1_17AB0",
+        "Check<0,1,2>__5BoardFP4Edge": "fn_1_176B0"
+      }
+    },
+    "Logic_000173A0": {
+      "symbols": [
+        "Capture<2>__5BoardFP8Triangle"
+      ],
+      "exports": {
+        "Capture<2>__5BoardFP8Triangle": "CaptureBlueBoardTriangles"
+      },
+      "imports": {
+        "Check<1,0,0>__5BoardFP4Edge": "fn_1_178B0",
+        "Check<2,0,1>__5BoardFP4Edge": "fn_1_17AB0",
+        "Check<0,1,2>__5BoardFP4Edge": "fn_1_176B0"
+      }
+    },
+    "Logic_000176B0": {
+      "symbols": [
+        "Check<0,1,2>__5BoardFP4Edge"
+      ],
+      "exports": {
+        "Check<0,1,2>__5BoardFP4Edge": "fn_1_176B0"
+      }
+    },
+    "Logic_000178B0": {
+      "symbols": [
+        "Check<1,0,0>__5BoardFP4Edge"
+      ],
+      "exports": {
+        "Check<1,0,0>__5BoardFP4Edge": "fn_1_178B0"
+      }
+    },
+    "Logic_00017AB0": {
+      "symbols": [
+        "Check<2,0,1>__5BoardFP4Edge"
+      ],
+      "exports": {
+        "Check<2,0,1>__5BoardFP4Edge": "fn_1_17AB0"
+      }
+    },
+    "Logic_00017CB0": {
+      "symbols": [
+        "Sort__5BoardFPll"
+      ],
+      "exports": {
+        "Sort__5BoardFPll": "SortBoardSpanEndpoints"
+      }
+    },
+    "Logic_00017D00": {
+      "symbols": [
+        "Initialize__12BoardHistoryFP13BoardSnapshot",
+        "@12"
+      ],
+      "exports": {
+        "Initialize__12BoardHistoryFP13BoardSnapshot": "InitializeBoardHistory",
+        "@12": "lbl_1_data_1F2C"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_00017D88": {
+      "symbols": [
+        "__ct__12IntervalListFv"
+      ],
+      "exports": {
+        "__ct__12IntervalListFv": "fn_1_17D88"
+      },
+      "imports": {
+        "__vt__24IntrusiveList<8Interval>": "lbl_1_data_A38",
+        "__vt__19ListNode<8Interval>": "lbl_1_data_A2C",
+        "InsertAfter__19ListNode<8Interval>FP19ListNode<8Interval>": "fn_1_17E40",
+        "__vt__12IntervalList": "lbl_1_data_A44"
+      }
+    },
+    "Logic_00017FE0": {
+      "symbols": [
+        "Preview__5BoardFP4Edgeb"
+      ],
+      "exports": {
+        "Preview__5BoardFP4Edgeb": "PreviewBoardLoop"
+      },
+      "imports": {
+        "Save__5BoardFv": "SaveBoardSnapshot"
+      }
+    },
+    "Logic_000181D0": {
+      "symbols": [
+        "Test__5BoardFP4Edgeb"
+      ],
+      "exports": {
+        "Test__5BoardFP4Edgeb": "TestBoardPairCompletion"
+      },
+      "imports": {
+        "Save__5BoardFv": "SaveBoardSnapshot"
+      }
+    },
+    "Logic_00018320": {
+      "symbols": [
+        "Save__5BoardFv"
+      ],
+      "exports": {
+        "Save__5BoardFv": "SaveBoardSnapshot"
+      },
+      "imports": {
+        "Push__12BoardHistoryF13BoardSnapshot": "fn_1_18560"
+      }
+    },
+    "Logic_000183BC": {
+      "symbols": [
+        "Restore__5BoardFv"
+      ],
+      "exports": {
+        "Restore__5BoardFv": "RestoreBoardSnapshot"
+      },
+      "imports": {
+        "Pop__12BoardHistoryFv": "fn_1_1851C"
+      }
+    },
+    "Logic_0001851C": {
+      "symbols": [
+        "Pop__12BoardHistoryFv"
+      ],
+      "exports": {
+        "Pop__12BoardHistoryFv": "fn_1_1851C"
+      }
+    },
+    "Logic_00018560": {
+      "symbols": [
+        "Push__12BoardHistoryF13BoardSnapshot"
+      ],
+      "exports": {
+        "Push__12BoardHistoryF13BoardSnapshot": "fn_1_18560"
+      }
+    }
+  }
+}

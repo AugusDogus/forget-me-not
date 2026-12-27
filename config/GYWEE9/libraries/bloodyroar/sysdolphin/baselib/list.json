@@ -1,0 +1,43 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/list.c",
+  "units": {
+    "list": {
+      "symbols": [
+        "HSD_SListAllocAndAppend",
+        "HSD_SListAllocAndPrepend"
+      ],
+      "imports": {
+        "@28": "lbl_80348F00",
+        "@29": "lbl_80348F08",
+        "slistAllocData": "lbl_80341928"
+      }
+    },
+    "list_bss_80341928": {
+      "symbols": [
+        "slistAllocData"
+      ],
+      "exports": {
+        "slistAllocData": "lbl_80341928"
+      }
+    },
+    "list_sdata_80348F00": {
+      "symbols": [
+        "@28",
+        "@29",
+        "@54",
+        "@61"
+      ],
+      "exports": {
+        "@28": "lbl_80348F00",
+        "@29": "lbl_80348F08",
+        "@54": "lbl_80348F10",
+        "@61": "lbl_80348F18"
+      },
+      "align": {
+        "@29": 4,
+        "@54": 4,
+        "@61": 4
+      }
+    }
+  }
+}

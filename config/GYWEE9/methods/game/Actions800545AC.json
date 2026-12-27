@@ -1,0 +1,50 @@
+{
+  "source": "game/methods/Actions800545AC.cpp",
+  "units": {
+    "Actions_800545AC": {
+      "symbols": [
+        "ClearBreedingOrder"
+      ]
+    },
+    "Actions_8005D034": {
+      "symbols": [
+        "GetResidentSave",
+        "GetActiveResidentDisplay"
+      ],
+      "imports": {
+        "FindSavedResident": "SavedResident__FPvl"
+      }
+    },
+    "Actions_8005F5C4": {
+      "symbols": [
+        "ConstructResidentLocationScore"
+      ]
+    },
+    "Actions_8005F658": {
+      "symbols": [
+        "SortNearbyLocationScores"
+      ]
+    },
+    "Actions_8005F6CC": {
+      "symbols": [
+        "SortResidentLocationScores"
+      ]
+    },
+    "Actions_8005FD68": {
+      "symbols": [
+        "UpdateResidentTask",
+        "FinishResidentTask",
+        "InterruptResidentTask",
+        "HandleResidentTaskEvent"
+      ]
+    },
+    "Actions_8005FE28": {
+      "symbols": [
+        "QueryResidentInteractionTarget"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

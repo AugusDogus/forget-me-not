@@ -1,0 +1,95 @@
+{
+  "source": "wlp1/methods/Actions00019288.cpp",
+  "units": {
+    "Actions_00019288": {
+      "symbols": [
+        "UpdateShopMenuAnimations"
+      ]
+    },
+    "Actions_0001A7B4": {
+      "symbols": [
+        "RefreshRegisterTotals"
+      ]
+    },
+    "Actions_0001BCC0": {
+      "symbols": [
+        "ActivateRegisterDateField"
+      ]
+    },
+    "Actions_0001BE78": {
+      "symbols": [
+        "RequestRegisterCropShipment",
+        "RequestRegisterDairyShipment",
+        "RequestRegisterOrderMenu"
+      ]
+    },
+    "Actions_0001C020": {
+      "symbols": [
+        "InitializeShopMenuAgcObjects",
+        "init_fn_2_1C020"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_0001C0D8": {
+      "symbols": [
+        "DestroyRegisterRecord"
+      ]
+    },
+    "Actions_0001C1D8": {
+      "symbols": [
+        "GetConsoleAgcAnimationGroup"
+      ],
+      "imports": {
+        "ConstructAgcGroup": "__ct__8AgcGroupFR12AgcAnimationUl"
+      }
+    },
+    "Actions_0001C4A4": {
+      "symbols": [
+        "LoadPriceSlotIconResources"
+      ],
+      "imports": {
+        "@82": "lbl_2_data_1D78",
+        "@83": "lbl_2_data_1D8C",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "gFilesAlias": "gFiles",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc"
+      }
+    },
+    "Actions_0001FC78": {
+      "symbols": [
+        "InitializePriceSlotIconAgc",
+        "OnAnimalOrderButton",
+        "OnItemOrderButton",
+        "OnUpgradeOrderButton",
+        "OnAnimalSaleButton",
+        "OnOrderSummaryButton",
+        "OnOrderReturnToRegister",
+        "OnOrderHelpButton",
+        "init_fn_2_1FC78"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_0001C4A4Data": {
+      "symbols": [
+        "@82",
+        "@83"
+      ],
+      "exports": {
+        "@82": "lbl_2_data_1D78",
+        "@83": "lbl_2_data_1D8C"
+      },
+      "align": {
+        ".data": 4,
+        "@83": 4
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

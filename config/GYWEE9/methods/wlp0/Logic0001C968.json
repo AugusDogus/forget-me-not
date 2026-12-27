@@ -1,0 +1,22 @@
+{
+  "source": "wlp0/methods/Logic0001C968.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0001C968": {
+      "symbols": [
+        "ChooseBestBoardMove"
+      ]
+    },
+    "BoardChoiceLowerBound": {
+      "symbols": [
+        "lbl_1_data_23AC"
+      ],
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

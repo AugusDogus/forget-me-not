@@ -1,0 +1,10 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/gx/GXFrameBuf.c",
+  "units": {
+    "GXFrameBuf_801CE588": {
+      "symbols": [
+        "GXAdjustForOverscan"
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "source": "game/methods/Adjustments80112A80.cpp",
+  "units": {
+    "Adjustments_80112A80": {
+      "symbols": [
+        "SetEventCounter"
+      ]
+    },
+    "Adjustments_801132EC": {
+      "symbols": [
+        "SetEventAnimalModelChanged"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/TRK_MINNOW_DOLPHIN/usr_put.c",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-str reuse,readonly",
+    "-inline deferred",
+    "-sdata 0",
+    "-sdata2 0"
+  ],
+  "units": {
+    "usr_put": {
+      "symbols": [
+        "usr_put_initialize",
+        "usr_puts_serial"
+      ],
+      "imports": {
+        "GetTRKConnected": "GetTRKConnected",
+        "SetTRKConnected": "SetTRKConnected"
+      }
+    }
+  }
+}

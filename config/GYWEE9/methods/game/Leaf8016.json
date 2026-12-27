@@ -1,0 +1,641 @@
+{
+  "source": "game/methods/Leaf8016.cpp",
+  "units": {
+    "Leaf_80160368": {
+      "symbols": [
+        "SetActorPathCollider"
+      ]
+    },
+    "Leaf_80160D68": {
+      "symbols": [
+        "fn_80160D68"
+      ]
+    },
+    "Leaf_80160DF8": {
+      "symbols": [
+        "fn_80160DF8"
+      ]
+    },
+    "Leaf_80160E48": {
+      "symbols": [
+        "fn_80160E48"
+      ]
+    },
+    "Leaf_80160ED8": {
+      "symbols": [
+        "fn_80160ED8"
+      ]
+    },
+    "Leaf_80160F28": {
+      "symbols": [
+        "fn_80160F28"
+      ]
+    },
+    "Leaf_80160FB8": {
+      "symbols": [
+        "fn_80160FB8"
+      ]
+    },
+    "Leaf_80161008": {
+      "symbols": [
+        "fn_80161008"
+      ]
+    },
+    "Leaf_80161098": {
+      "symbols": [
+        "fn_80161098"
+      ]
+    },
+    "Leaf_801610E8": {
+      "symbols": [
+        "fn_801610E8"
+      ]
+    },
+    "Leaf_80161178": {
+      "symbols": [
+        "fn_80161178"
+      ]
+    },
+    "Leaf_801611C8": {
+      "symbols": [
+        "fn_801611C8"
+      ]
+    },
+    "Leaf_80161258": {
+      "symbols": [
+        "fn_80161258"
+      ]
+    },
+    "Leaf_801612B4": {
+      "symbols": [
+        "fn_801612B4"
+      ]
+    },
+    "Leaf_80161344": {
+      "symbols": [
+        "fn_80161344"
+      ]
+    },
+    "Leaf_801613A0": {
+      "symbols": [
+        "fn_801613A0"
+      ]
+    },
+    "Leaf_80161430": {
+      "symbols": [
+        "fn_80161430"
+      ]
+    },
+    "Leaf_80161480": {
+      "symbols": [
+        "fn_80161480"
+      ]
+    },
+    "Leaf_80161520": {
+      "symbols": [
+        "fn_80161520"
+      ]
+    },
+    "Leaf_80161570": {
+      "symbols": [
+        "fn_80161570"
+      ]
+    },
+    "Leaf_80161610": {
+      "symbols": [
+        "fn_80161610"
+      ]
+    },
+    "Leaf_80161660": {
+      "symbols": [
+        "fn_80161660"
+      ]
+    },
+    "Leaf_801616F0": {
+      "symbols": [
+        "fn_801616F0"
+      ]
+    },
+    "Leaf_80161740": {
+      "symbols": [
+        "fn_80161740"
+      ]
+    },
+    "Leaf_80161878": {
+      "symbols": [
+        "fn_80161878"
+      ]
+    },
+    "Leaf_80161B5C": {
+      "symbols": [
+        "fn_80161B5C"
+      ]
+    },
+    "Leaf_80161F24": {
+      "symbols": [
+        "fn_80161F24"
+      ]
+    },
+    "Leaf_801620F0": {
+      "symbols": [
+        "fn_801620F0"
+      ]
+    },
+    "Leaf_8016215C": {
+      "symbols": [
+        "fn_8016215C"
+      ]
+    },
+    "Leaf_801621EC": {
+      "symbols": [
+        "fn_801621EC",
+        "fn_801621F4",
+        "fn_801621FC"
+      ]
+    },
+    "Leaf_801625B4": {
+      "symbols": [
+        "fn_801625B4"
+      ]
+    },
+    "Leaf_80162658": {
+      "symbols": [
+        "fn_80162658",
+        "fn_80162660"
+      ]
+    },
+    "Leaf_80162790": {
+      "symbols": [
+        "fn_80162790",
+        "fn_80162798"
+      ]
+    },
+    "Leaf_80162828": {
+      "symbols": [
+        "fn_80162828"
+      ]
+    },
+    "Leaf_80162910": {
+      "symbols": [
+        "fn_80162910"
+      ]
+    },
+    "Leaf_801629B8": {
+      "symbols": [
+        "fn_801629B8"
+      ]
+    },
+    "Leaf_80162A08": {
+      "symbols": [
+        "fn_80162A08"
+      ]
+    },
+    "Leaf_80162AB8": {
+      "symbols": [
+        "fn_80162AB8",
+        "fn_80162AC0",
+        "fn_80162AC8"
+      ]
+    },
+    "Leaf_80162AF8": {
+      "symbols": [
+        "fn_80162AF8",
+        "fn_80162B00",
+        "fn_80162B08"
+      ]
+    },
+    "Leaf_80162BC8": {
+      "symbols": [
+        "fn_80162BC8"
+      ]
+    },
+    "Leaf_80162C00": {
+      "symbols": [
+        "fn_80162C00"
+      ]
+    },
+    "Leaf_80162C90": {
+      "symbols": [
+        "fn_80162C90"
+      ]
+    },
+    "Leaf_80162D20": {
+      "symbols": [
+        "fn_80162D20"
+      ]
+    },
+    "Leaf_80162E40": {
+      "symbols": [
+        "fn_80162E40"
+      ]
+    },
+    "Leaf_80162EAC": {
+      "symbols": [
+        "fn_80162EAC"
+      ]
+    },
+    "Leaf_80162F9C": {
+      "symbols": [
+        "fn_80162F9C",
+        "fn_80162FA4",
+        "fn_80162FAC"
+      ]
+    },
+    "Leaf_80163044": {
+      "symbols": [
+        "fn_80163044",
+        "fn_8016304C"
+      ]
+    },
+    "Leaf_8016312C": {
+      "symbols": [
+        "fn_8016312C",
+        "fn_80163130",
+        "fn_80163138",
+        "fn_80163140"
+      ]
+    },
+    "Leaf_801633F4": {
+      "symbols": [
+        "fn_801633F4"
+      ]
+    },
+    "Leaf_801636EC": {
+      "symbols": [
+        "fn_801636EC"
+      ]
+    },
+    "Leaf_801639D8": {
+      "symbols": [
+        "fn_801639D8",
+        "fn_801639E0"
+      ]
+    },
+    "Leaf_80163A70": {
+      "symbols": [
+        "fn_80163A70"
+      ]
+    },
+    "Leaf_80163AC0": {
+      "symbols": [
+        "fn_80163AC0",
+        "IgnoreCatMotionRequest"
+      ]
+    },
+    "Leaf_80168A20": {
+      "symbols": [
+        "fn_80168A20"
+      ]
+    },
+    "Leaf_80168ABC": {
+      "symbols": [
+        "fn_80168ABC",
+        "fn_80168AC4"
+      ]
+    },
+    "Leaf_80168B50": {
+      "symbols": [
+        "fn_80168B50"
+      ]
+    },
+    "Leaf_80168BA8": {
+      "symbols": [
+        "fn_80168BA8"
+      ]
+    },
+    "Leaf_80168C34": {
+      "symbols": [
+        "fn_80168C34"
+      ]
+    },
+    "Leaf_80168C8C": {
+      "symbols": [
+        "fn_80168C8C"
+      ]
+    },
+    "Leaf_80168D18": {
+      "symbols": [
+        "fn_80168D18"
+      ]
+    },
+    "Leaf_80168D70": {
+      "symbols": [
+        "fn_80168D70"
+      ]
+    },
+    "Leaf_80168DFC": {
+      "symbols": [
+        "fn_80168DFC"
+      ]
+    },
+    "Leaf_80168E54": {
+      "symbols": [
+        "fn_80168E54"
+      ]
+    },
+    "Leaf_801691F0": {
+      "symbols": [
+        "fn_801691F0"
+      ]
+    },
+    "Leaf_80169290": {
+      "symbols": [
+        "fn_80169290"
+      ]
+    },
+    "Leaf_80169384": {
+      "symbols": [
+        "fn_80169384"
+      ]
+    },
+    "Leaf_80169410": {
+      "symbols": [
+        "fn_80169410"
+      ]
+    },
+    "Leaf_80169468": {
+      "symbols": [
+        "fn_80169468"
+      ]
+    },
+    "Leaf_801694F4": {
+      "symbols": [
+        "fn_801694F4"
+      ]
+    },
+    "Leaf_8016954C": {
+      "symbols": [
+        "fn_8016954C"
+      ]
+    },
+    "Leaf_801695D8": {
+      "symbols": [
+        "fn_801695D8"
+      ]
+    },
+    "Leaf_80169630": {
+      "symbols": [
+        "fn_80169630"
+      ]
+    },
+    "Leaf_80169770": {
+      "symbols": [
+        "fn_80169770"
+      ]
+    },
+    "Leaf_801698B8": {
+      "symbols": [
+        "fn_801698B8"
+      ]
+    },
+    "Leaf_80169A00": {
+      "symbols": [
+        "fn_80169A00"
+      ]
+    },
+    "Leaf_80169A8C": {
+      "symbols": [
+        "fn_80169A8C"
+      ]
+    },
+    "Leaf_80169AE4": {
+      "symbols": [
+        "fn_80169AE4"
+      ]
+    },
+    "Leaf_80169B70": {
+      "symbols": [
+        "fn_80169B70"
+      ]
+    },
+    "Leaf_80169BC8": {
+      "symbols": [
+        "fn_80169BC8"
+      ]
+    },
+    "Leaf_80169C54": {
+      "symbols": [
+        "fn_80169C54"
+      ]
+    },
+    "Leaf_80169CAC": {
+      "symbols": [
+        "fn_80169CAC"
+      ]
+    },
+    "Leaf_80169D38": {
+      "symbols": [
+        "fn_80169D38"
+      ]
+    },
+    "Leaf_80169D90": {
+      "symbols": [
+        "fn_80169D90"
+      ]
+    },
+    "Leaf_80169E1C": {
+      "symbols": [
+        "fn_80169E1C"
+      ]
+    },
+    "Leaf_80169E74": {
+      "symbols": [
+        "fn_80169E74"
+      ]
+    },
+    "Leaf_80169F18": {
+      "symbols": [
+        "fn_80169F18"
+      ]
+    },
+    "Leaf_80169F68": {
+      "symbols": [
+        "fn_80169F68"
+      ]
+    },
+    "Leaf_8016A00C": {
+      "symbols": [
+        "fn_8016A00C",
+        "fn_8016A014",
+        "fn_8016A01C"
+      ]
+    },
+    "Leaf_8016A0A8": {
+      "symbols": [
+        "fn_8016A0A8"
+      ]
+    },
+    "Leaf_8016A100": {
+      "symbols": [
+        "fn_8016A100"
+      ]
+    },
+    "Leaf_8016A3E4": {
+      "symbols": [
+        "fn_8016A3E4"
+      ]
+    },
+    "Leaf_8016A4B4": {
+      "symbols": [
+        "fn_8016A4B4"
+      ]
+    },
+    "Leaf_8016A57C": {
+      "symbols": [
+        "fn_8016A57C"
+      ]
+    },
+    "Leaf_8016A800": {
+      "symbols": [
+        "fn_8016A800"
+      ]
+    },
+    "Leaf_8016A95C": {
+      "symbols": [
+        "fn_8016A95C"
+      ]
+    },
+    "Leaf_8016A9B4": {
+      "symbols": [
+        "fn_8016A9B4"
+      ]
+    },
+    "Leaf_8016AA40": {
+      "symbols": [
+        "fn_8016AA40"
+      ]
+    },
+    "Leaf_8016AA98": {
+      "symbols": [
+        "fn_8016AA98"
+      ]
+    },
+    "Leaf_8016AB24": {
+      "symbols": [
+        "fn_8016AB24"
+      ]
+    },
+    "Leaf_8016AB7C": {
+      "symbols": [
+        "fn_8016AB7C"
+      ]
+    },
+    "Leaf_8016ABE4": {
+      "symbols": [
+        "fn_8016ABE4",
+        "fn_8016ABEC",
+        "fn_8016ABF4"
+      ]
+    },
+    "Leaf_8016ACB0": {
+      "symbols": [
+        "fn_8016ACB0"
+      ]
+    },
+    "Leaf_8016ACE8": {
+      "symbols": [
+        "fn_8016ACE8"
+      ]
+    },
+    "Leaf_8016AD74": {
+      "symbols": [
+        "fn_8016AD74"
+      ]
+    },
+    "Leaf_8016AE00": {
+      "symbols": [
+        "fn_8016AE00"
+      ]
+    },
+    "Leaf_8016AF18": {
+      "symbols": [
+        "fn_8016AF18"
+      ]
+    },
+    "Leaf_8016AF88": {
+      "symbols": [
+        "fn_8016AF88"
+      ]
+    },
+    "Leaf_8016B078": {
+      "symbols": [
+        "fn_8016B078",
+        "fn_8016B080",
+        "fn_8016B088"
+      ]
+    },
+    "Leaf_8016B114": {
+      "symbols": [
+        "fn_8016B114",
+        "fn_8016B11C"
+      ]
+    },
+    "Leaf_8016B3EC": {
+      "symbols": [
+        "fn_8016B3EC"
+      ]
+    },
+    "Leaf_8016B600": {
+      "symbols": [
+        "fn_8016B600"
+      ]
+    },
+    "Leaf_8016B82C": {
+      "symbols": [
+        "fn_8016B82C"
+      ]
+    },
+    "Leaf_8016B9B4": {
+      "symbols": [
+        "fn_8016B9B4"
+      ]
+    },
+    "Leaf_8016BA14": {
+      "symbols": [
+        "fn_8016BA14"
+      ]
+    },
+    "Leaf_8016BC20": {
+      "symbols": [
+        "fn_8016BC20",
+        "fn_8016BC28",
+        "fn_8016BC2C",
+        "fn_8016BC34",
+        "fn_8016BC3C"
+      ]
+    },
+    "Leaf_8016BEEC": {
+      "symbols": [
+        "fn_8016BEEC"
+      ]
+    },
+    "Leaf_8016C1F0": {
+      "symbols": [
+        "fn_8016C1F0"
+      ]
+    },
+    "Leaf_8016C4D8": {
+      "symbols": [
+        "fn_8016C4D8",
+        "fn_8016C4E0",
+        "IgnoreDogMotionEvent"
+      ]
+    },
+    "Leaf_8016F274": {
+      "symbols": [
+        "BindFarmWorkSlot",
+        "GetFarmWorkModelStorage"
+      ]
+    },
+    "Leaf_8016F840": {
+      "symbols": [
+        "BeginInteractionTaskUpdate"
+      ]
+    },
+    "Leaf_8016FA5C": {
+      "symbols": [
+        "GetInteractionTaskTargetId"
+      ]
+    }
+  }
+}

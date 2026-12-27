@@ -1,0 +1,99 @@
+{
+  "source": "shared/states/Compass.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "Compass_8039F2DC": {
+      "exports": {
+        "__sinit_Compass_cpp": "__sinit_Compass_8039F2DC_cpp"
+      },
+      "imports": {
+        "North": "lbl_2_data_E8",
+        "South": "lbl_2_data_F4",
+        "West": "lbl_2_data_100",
+        "East": "lbl_2_data_10C"
+      },
+      "symbols": [
+        "__sinit_Compass_cpp",
+        ".ctors"
+      ]
+    },
+    "Compass_803A05AC": {
+      "exports": {
+        "__sinit_Compass_cpp": "__sinit_Compass_803A05AC_cpp"
+      },
+      "imports": {
+        "North": "lbl_2_data_260",
+        "South": "lbl_2_data_26C",
+        "West": "lbl_2_data_278",
+        "East": "lbl_2_data_284"
+      },
+      "symbols": [
+        "__sinit_Compass_cpp",
+        ".ctors"
+      ]
+    },
+    "Compass_803E3C4C": {
+      "exports": {
+        "__sinit_Compass_cpp": "__sinit_Compass_803E3C4C_cpp"
+      },
+      "imports": {
+        "North": "lbl_2_data_4688",
+        "South": "lbl_2_data_4694",
+        "West": "lbl_2_data_46A0",
+        "East": "lbl_2_data_46AC"
+      },
+      "symbols": [
+        "__sinit_Compass_cpp",
+        ".ctors"
+      ]
+    },
+    "Compass_8039F2DCData": {
+      "symbols": [
+        "North",
+        "South",
+        "West",
+        "East"
+      ],
+      "exports": {
+        "North": "lbl_2_data_E8",
+        "South": "lbl_2_data_F4",
+        "West": "lbl_2_data_100",
+        "East": "lbl_2_data_10C"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Compass_803A05ACData": {
+      "symbols": [
+        "North",
+        "South",
+        "West",
+        "East"
+      ],
+      "exports": {
+        "North": "lbl_2_data_260",
+        "South": "lbl_2_data_26C",
+        "West": "lbl_2_data_278",
+        "East": "lbl_2_data_284"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "Compass_803E3C4CData": {
+      "symbols": [
+        "North",
+        "South",
+        "West",
+        "East"
+      ],
+      "exports": {
+        "North": "lbl_2_data_4688",
+        "South": "lbl_2_data_4694",
+        "West": "lbl_2_data_46A0",
+        "East": "lbl_2_data_46AC"
+      }
+    }
+  }
+}

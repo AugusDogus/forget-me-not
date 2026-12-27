@@ -1,0 +1,122 @@
+{
+  "source": "game/methods/Logic80062C34.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80062C34": {
+      "symbols": [
+        "__dt__14Class_802A9020Fv"
+      ],
+      "exports": {
+        "__dt__14Class_802A9020Fv": "fn_80062C34"
+      },
+      "imports": {
+        "__vt__14Class_802A9020": "lbl_802A9020",
+        "__vt__14Class_802A90A8": "lbl_802A90A8"
+      }
+    },
+    "Logic_80062F00": {
+      "symbols": [
+        "__dt__14Class_802A9004Fv"
+      ],
+      "exports": {
+        "__dt__14Class_802A9004Fv": "fn_80062F00"
+      },
+      "imports": {
+        "__vt__14Class_802A9004": "lbl_802A9004",
+        "__vt__14Class_802A90A8": "lbl_802A90A8"
+      }
+    },
+    "Logic_80063148": {
+      "symbols": [
+        "__dt__14Class_802A8FE8Fv"
+      ],
+      "exports": {
+        "__dt__14Class_802A8FE8Fv": "fn_80063148"
+      },
+      "imports": {
+        "__vt__14Class_802A8FE8": "lbl_802A8FE8",
+        "__vt__14Class_802A90A8": "lbl_802A90A8"
+      }
+    },
+    "Logic_800634BC": {
+      "symbols": [
+        "__dt__14Class_802A8FCCFv"
+      ],
+      "exports": {
+        "__dt__14Class_802A8FCCFv": "fn_800634BC"
+      },
+      "imports": {
+        "__vt__14Class_802A8FCC": "lbl_802A8FCC",
+        "__vt__14Class_802A90A8": "lbl_802A90A8"
+      }
+    },
+    "Logic_80063638": {
+      "symbols": [
+        "__dt__14Class_802A8FB0Fv"
+      ],
+      "exports": {
+        "__dt__14Class_802A8FB0Fv": "fn_80063638"
+      },
+      "imports": {
+        "__vt__14Class_802A8FB0": "lbl_802A8FB0",
+        "__vt__14Class_802A90A8": "lbl_802A90A8"
+      }
+    },
+    "Logic_800636BC": {
+      "symbols": [
+        "__dt__14Class_802A8F94Fv"
+      ],
+      "exports": {
+        "__dt__14Class_802A8F94Fv": "fn_800636BC"
+      },
+      "imports": {
+        "__vt__14Class_802A8F94": "lbl_802A8F94",
+        "__vt__14Class_802A90A8": "lbl_802A90A8"
+      }
+    },
+    "ResidentTaskTables": {
+      "symbols": [
+        "__vt__14Class_802A8F94",
+        "__vt__14Class_802A8FB0",
+        "__vt__14Class_802A8FCC",
+        "__vt__14Class_802A8FE8",
+        "__vt__14Class_802A9004",
+        "__vt__14Class_802A9020"
+      ],
+      "exports": {
+        "__vt__14Class_802A8F94": "lbl_802A8F94",
+        "__vt__14Class_802A8FB0": "lbl_802A8FB0",
+        "__vt__14Class_802A8FCC": "lbl_802A8FCC",
+        "__vt__14Class_802A8FE8": "lbl_802A8FE8",
+        "__vt__14Class_802A9004": "lbl_802A9004",
+        "__vt__14Class_802A9020": "lbl_802A9020"
+      },
+      "imports": {
+        "__dt__14Class_802A8F94Fv": "fn_800636BC",
+        "Update__14Class_802A90A8FUl": "UpdateResidentTask",
+        "Finish__14Class_802A90A8FUl": "FinishResidentTask",
+        "Interrupt__14Class_802A90A8FUl": "InterruptResidentTask",
+        "Event__14Class_802A90A8FPv": "HandleResidentTaskEvent",
+        "__dt__14Class_802A8FB0Fv": "fn_80063638",
+        "__dt__14Class_802A8FCCFv": "fn_800634BC",
+        "Finish__14Class_802A8FCCFUl": "CheckResidentTargetInteractionEnd",
+        "Event__14Class_802A8FCCFPv": "HandleResidentTargetInteractionEvent",
+        "__dt__14Class_802A8FE8Fv": "fn_80063148",
+        "Update__14Class_802A8FE8FUl": "UpdateResidentDetour",
+        "Finish__14Class_802A8FE8FUl": "CheckResidentDetourProgress",
+        "Event__14Class_802A8FE8FPv": "HandleResidentDetourEvent",
+        "__dt__14Class_802A9004Fv": "fn_80062F00",
+        "Update__14Class_802A9004FUl": "UpdateResidentTimedVisit",
+        "Finish__14Class_802A9004FUl": "CheckResidentTimedVisitEnd",
+        "Event__14Class_802A9004FPv": "HandleResidentTimedVisitEvent",
+        "__dt__14Class_802A9020Fv": "fn_80062C34",
+        "Update__14Class_802A9020FUl": "UpdateResidentRouteTimer",
+        "Finish__14Class_802A9020FUl": "CheckResidentRouteProgress",
+        "Event__14Class_802A9020FPv": "HandleResidentRouteEvent"
+      }
+    }
+  }
+}

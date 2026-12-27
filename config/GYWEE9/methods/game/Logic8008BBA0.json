@@ -1,0 +1,25 @@
+{
+  "source": "game/methods/Logic8008BBA0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8008BBA0": {
+      "symbols": [
+        "RelocateBarnLivestock",
+        ".rodata"
+      ],
+      "imports": {
+        "__vt__10FieldEvent": "lbl_802971C8",
+        "@112": "lbl_8034A738",
+        "@113": "lbl_8034A740",
+        "Send__10FieldEventFv": "SendActorMessage"
+      },
+      "exports": {
+        "pasturePositions": "lbl_8024F940",
+        "@80": "lbl_8024F9A0"
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "source": "wlp1/methods/Operations0003D228.cpp",
+  "units": {
+    "Operations_0003D228": {
+      "symbols": [
+        "UpdateTitleScreen"
+      ],
+      "imports": {
+        "@34": "jumptable_2_data_4044"
+      }
+    },
+    "Operations_0003FCF8": {
+      "symbols": [
+        "InitializeDreamWakeTime",
+        "init_fn_2_3FCF8"
+      ]
+    },
+    "Operations_0003D228Data": {
+      "symbols": [
+        "@34"
+      ],
+      "exports": {
+        "@34": "jumptable_2_data_4044"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

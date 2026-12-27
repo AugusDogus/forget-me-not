@@ -1,0 +1,12 @@
+{
+  "source": "libs/mkdd/libs/dolphin/os/OSMemory.c",
+  "units": {
+    "OSMemory": {
+      "symbols": [
+        "Config24MB",
+        "Config48MB",
+        "RealMode"
+      ]
+    }
+  }
+}

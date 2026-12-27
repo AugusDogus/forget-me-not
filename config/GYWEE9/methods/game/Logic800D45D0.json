@@ -1,0 +1,84 @@
+{
+  "source": "game/methods/Logic800D45D0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800D45D0": {
+      "symbols": [
+        "LoadAnimalRecords"
+      ]
+    },
+    "Logic_800D4750": {
+      "symbols": [
+        "SaveAnimalRecords"
+      ]
+    },
+    "Logic_800D48B4": {
+      "symbols": [
+        "ResetAnimalSlot",
+        "__vt__11EmptyAnimal"
+      ],
+      "imports": {
+        "__nw__FUlPv": "PlacementNew",
+        "__vt__12AnimalRecord": "lbl_802B4E08",
+        "__vt__10AnimalDate": "lbl_80297E90",
+        "Sick__11EmptyAnimalCFv": "fn_800D4D2C",
+        "State__11EmptyAnimalCFv": "fn_800D4D34",
+        "Affection__11EmptyAnimalCFv": "fn_800D4D3C"
+      },
+      "exports": {
+        "__vt__11EmptyAnimal": "lbl_802B9E78"
+      }
+    },
+    "Logic_800D497C": {
+      "symbols": [
+        "CreateBirdRecord"
+      ],
+      "imports": {
+        "__nw__FUlPv": "PlacementNew",
+        "__ct__4BirdFlllll": "fn_800BE23C"
+      }
+    },
+    "Logic_800D4A90": {
+      "symbols": [
+        "CreateSheepOrGoatRecord"
+      ],
+      "imports": {
+        "__nw__FUlPv": "PlacementNew",
+        "__ct__9CompanionFll": "fn_800B32D8"
+      }
+    },
+    "Logic_800D4B8C": {
+      "symbols": [
+        "CreateHorseRecord"
+      ],
+      "imports": {
+        "__nw__FUlPv": "PlacementNew",
+        "__ct__5HorseFl": "fn_800ADE54"
+      }
+    },
+    "Logic_800D4C54": {
+      "symbols": [
+        "CreateCowRecord"
+      ],
+      "imports": {
+        "__nw__FUlPv": "PlacementNew",
+        "__ct__9LivestockFll": "fn_800C660C"
+      }
+    },
+    "Logic_800D4D2C": {
+      "symbols": [
+        "Sick__11EmptyAnimalCFv",
+        "State__11EmptyAnimalCFv",
+        "Affection__11EmptyAnimalCFv"
+      ],
+      "exports": {
+        "Sick__11EmptyAnimalCFv": "fn_800D4D2C",
+        "State__11EmptyAnimalCFv": "fn_800D4D34",
+        "Affection__11EmptyAnimalCFv": "fn_800D4D3C"
+      }
+    }
+  }
+}

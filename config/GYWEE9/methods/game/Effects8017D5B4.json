@@ -1,0 +1,18 @@
+{
+  "source": "game/methods/Effects8017D5B4.cpp",
+  "units": {
+    "Effects_8017D5B4": {
+      "symbols": [
+        "ReleaseMotionModels"
+      ],
+      "imports": {
+        "UnlinkActorModelPlayback": "Unlink__10ActorModelFv",
+        "ReleaseActorModel": "ReleaseModel__FPP10ActorModel"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O4,s -opt nocse"
+  ]
+}

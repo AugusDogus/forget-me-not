@@ -1,0 +1,119 @@
+{
+  "source": "game/methods/Logic801AF4B0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_801AF4B0": {
+      "symbols": [
+        "__dt__19ShaderDepthReceiverFv"
+      ],
+      "exports": {
+        "__dt__19ShaderDepthReceiverFv": "fn_801AF4B0"
+      },
+      "imports": {
+        "__vt__19ShaderDepthReceiver": "lbl_802DFBA0",
+        "__dt__14ShaderReceiverFv": "fn_801AEEF4"
+      }
+    },
+    "Logic_801AF524": {
+      "symbols": [
+        "Init__19ShaderDepthReceiverFv"
+      ],
+      "exports": {
+        "Init__19ShaderDepthReceiverFv": "fn_801AF524"
+      },
+      "imports": {
+        "@31": "lbl_802DFB88",
+        "@32": "lbl_8034BE60",
+        "@33": "lbl_8034BE64"
+      }
+    },
+    "Logic_801AF5B8": {
+      "symbols": [
+        "Release__19ShaderDepthReceiverFv"
+      ],
+      "exports": {
+        "Release__19ShaderDepthReceiverFv": "fn_801AF5B8"
+      }
+    },
+    "Logic_801AF61C": {
+      "symbols": [
+        "Activate__19ShaderDepthReceiverFv"
+      ],
+      "exports": {
+        "Activate__19ShaderDepthReceiverFv": "fn_801AF61C"
+      }
+    },
+    "Logic_801AF6D8": {
+      "symbols": [
+        "ConfigureDepthReceiverMaterial"
+      ],
+      "imports": {
+        "Apply__8TevSetupFv": "ApplyTevSetup"
+      }
+    },
+    "Logic_801AFA60": {
+      "symbols": [
+        "FillDepthReceiverMask"
+      ]
+    },
+    "Logic_801AFB1C": {
+      "symbols": [
+        "ConfigureLampOverlayMaterial"
+      ]
+    },
+    "Logic_801AFD90": {
+      "symbols": [
+        "ConfigureColorModifierMaterial"
+      ]
+    },
+    "Logic_801AFF7C": {
+      "symbols": [
+        "Apply__13ColorModifierFv"
+      ],
+      "exports": {
+        "Apply__13ColorModifierFv": "fn_801AFF7C"
+      }
+    },
+    "Constants_8034BE60": {
+      "symbols": [
+        "@32",
+        "@33"
+      ],
+      "exports": {
+        "@32": "lbl_8034BE60",
+        "@33": "lbl_8034BE64"
+      }
+    },
+    "DepthReceiverAndColorData": {
+      "symbols": [
+        "@31",
+        "__vt__19ShaderDepthReceiver",
+        "__vt__13ColorModifier"
+      ],
+      "exports": {
+        "@31": "lbl_802DFB88",
+        "__vt__19ShaderDepthReceiver": "lbl_802DFBA0",
+        "__vt__13ColorModifier": "lbl_802DFBC8"
+      },
+      "imports": {
+        "__dt__19ShaderDepthReceiverFv": "fn_801AF4B0",
+        "Begin__14ShaderReceiverFv": "BeginDrawModifier",
+        "End__14ShaderReceiverFv": "EndDrawModifier",
+        "Activate__19ShaderDepthReceiverFv": "fn_801AF61C",
+        "Deactivate__19ShaderDepthReceiverFv": "DeactivateDepthReceiver",
+        "Init__19ShaderDepthReceiverFv": "fn_801AF524",
+        "Release__19ShaderDepthReceiverFv": "fn_801AF5B8",
+        "Begin__12DrawModifierFv": "BeginDrawModifier",
+        "End__12DrawModifierFv": "EndDrawModifier",
+        "Apply__13ColorModifierFv": "fn_801AFF7C",
+        "Reset__13ColorModifierFv": "ResetColorModifier"
+      },
+      "align": {
+        "__vt__13ColorModifier": 8
+      }
+    }
+  }
+}

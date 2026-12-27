@@ -1,0 +1,128 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/gx/GXInit.c",
+  "units": {
+    "GXInit": {
+      "symbols": [
+        "__GXDefaultTexRegionCallback",
+        "__GXDefaultTlutRegionCallback",
+        "__GXShutdown",
+        "GXInit",
+        "__GXInitGX"
+      ],
+      "exports": {
+        "__GXDefaultTexRegionCallback": "__GXDefaultTexRegionCallback",
+        "__GXDefaultTlutRegionCallback": "__GXDefaultTlutRegionCallback",
+        "__GXShutdown": "__GXShutdown"
+      },
+      "imports": {
+        "...bss.0": "FifoObj",
+        "...data.0": "lbl_802E1940",
+        "@142": "@289",
+        "@143": "@290",
+        "@144": "lbl_8034BF04",
+        "@145": "lbl_8034BF08",
+        "@146": "lbl_8034BF0C",
+        "@198": "lbl_8034BF10",
+        "@199": "lbl_8034BF14",
+        "@201": "lbl_8034BF18",
+        "GXResetFuncInfo": "GXResetFuncInfo",
+        "GXTexRegionAddrTable": "GXTexRegionAddrTable",
+        "calledOnce$40": "lbl_803498B8",
+        "peCount$38": "lbl_803498A8",
+        "resetFuncRegistered$73": "resetFuncRegistered$70",
+        "time$39": "lbl_803498B0"
+      }
+    },
+    "GXInit_bss_80318B20": {
+      "symbols": [
+        "FifoObj",
+        "gxData"
+      ],
+      "exports": {
+        "FifoObj": "FifoObj",
+        "gxData": "lbl_80318BA0"
+      }
+    },
+    "GXInit_sdata_80348C58": {
+      "symbols": [
+        "__GXVersion"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E1940"
+      }
+    },
+    "GXInit_sbss_80349898": {
+      "symbols": [
+        "__piReg",
+        "__cpReg",
+        "__peReg",
+        "__memReg",
+        "peCount$38",
+        "time$39",
+        "calledOnce$40",
+        "resetFuncRegistered$73"
+      ],
+      "exports": {
+        "peCount$38": "lbl_803498A8",
+        "time$39": "lbl_803498B0",
+        "calledOnce$40": "lbl_803498B8",
+        "resetFuncRegistered$73": "resetFuncRegistered$70"
+      },
+      "align": {
+        "time$39": 8
+      }
+    },
+    "GXInit_sdata2_8034BEF8": {
+      "symbols": [
+        "__GXData",
+        "@142",
+        "@143",
+        "@144",
+        "@145",
+        "@146",
+        "@198",
+        "@199",
+        "@201"
+      ],
+      "exports": {
+        "@142": "@289",
+        "@143": "@290",
+        "@144": "lbl_8034BF04",
+        "@145": "lbl_8034BF08",
+        "@146": "lbl_8034BF0C",
+        "@198": "lbl_8034BF10",
+        "@199": "lbl_8034BF14",
+        "@201": "lbl_8034BF18"
+      },
+      "imports": {
+        "...bss.0": [
+          "lbl_80318BA0",
+          -128
+        ]
+      }
+    },
+    "GXInit_data_802E1940": {
+      "symbols": [
+        "@21",
+        "DefaultTexData",
+        "GXDefaultVATList",
+        "GXDefaultProjData",
+        "GXTexRegionAddrTable",
+        "GXResetFuncInfo"
+      ],
+      "exports": {
+        "@21": "lbl_802E1940",
+        "DefaultTexData": "DefaultTexData",
+        "GXTexRegionAddrTable": "GXTexRegionAddrTable",
+        "GXResetFuncInfo": "GXResetFuncInfo"
+      },
+      "align": {
+        ".data": 32,
+        "DefaultTexData": 32
+      },
+      "imports": {
+        "__GXShutdown": "__GXShutdown"
+      }
+    }
+  }
+}

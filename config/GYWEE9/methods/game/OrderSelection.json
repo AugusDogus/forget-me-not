@@ -1,0 +1,112 @@
+{
+  "source": "game/OrderSelection.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80054824": {
+      "symbols": [
+        "__ct__14OrderSelectionFv"
+      ],
+      "exports": {
+        "__ct__14OrderSelectionFv": "fn_80054824"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__9OrderList": "lbl_802A7EA4",
+        "__vt__14OrderSelection": "lbl_802A7E6C"
+      }
+    },
+    "Logic_80054900": {
+      "symbols": [
+        "__dt__14OrderSelectionFv"
+      ],
+      "exports": {
+        "__dt__14OrderSelectionFv": "DestroyOrderSelection"
+      },
+      "imports": {
+        "__vt__14OrderSelection": "lbl_802A7E6C",
+        "__vt__9OrderList": "lbl_802A7EA4",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Logic_80054A24": {
+      "symbols": [
+        "IsOrderSelectionSlotActive"
+      ]
+    },
+    "Logic_80054BB0": {
+      "symbols": [
+        "ClearOrderSelectionSlots"
+      ]
+    },
+    "Logic_80054BDC": {
+      "symbols": [
+        "__as__14OrderSelectionFRC14OrderSelection"
+      ],
+      "exports": {
+        "__as__14OrderSelectionFRC14OrderSelection": "CopyOrderSelection"
+      }
+    },
+    "Logic_80054CDC": {
+      "symbols": [
+        "__dt__10BulkOrdersFv"
+      ],
+      "exports": {
+        "__dt__10BulkOrdersFv": "DestroyBulkOrders"
+      },
+      "imports": {
+        "__vt__10BulkOrders": "lbl_802A7E4C",
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "Release__10BulkOrdersFv": "ReleaseBulkOrderStorage"
+      }
+    },
+    "Logic_80054D70": {
+      "symbols": [
+        "AllocateBulkOrderStorage"
+      ],
+      "imports": {
+        "@214": "lbl_802A7D4C",
+        "Release__10BulkOrdersFv": "ReleaseBulkOrderStorage"
+      }
+    },
+    "Logic_80054F54": {
+      "symbols": [
+        "ResetBulkOrderCounts"
+      ]
+    },
+    "Logic_80055028": {
+      "symbols": [
+        "CountBulkOrderEntries"
+      ]
+    },
+    "OrderSelectionTables": {
+      "symbols": [
+        "__vt__10BulkOrders",
+        "__vt__14OrderSelection"
+      ],
+      "exports": {
+        "__vt__10BulkOrders": "lbl_802A7E4C",
+        "__vt__14OrderSelection": "lbl_802A7E6C"
+      },
+      "imports": {
+        "__dt__10BulkOrdersFv": "DestroyBulkOrders",
+        "Serialize__10BulkOrdersFPv": "SerializeBulkOrders",
+        "@44@4@__dt__10BulkOrdersFv": "fn_8005880C",
+        "@44@4@Serialize__10BulkOrdersFPv": "fn_800587F8",
+        "__dt__14OrderSelectionFv": "DestroyOrderSelection",
+        "Clear__14OrderSelectionFv": "ClearFarmOrderSelection",
+        "Serialize__14OrderSelectionFPv": "SerializeOrderSelection",
+        "@32@4@__dt__14OrderSelectionFv": "fn_800587A8",
+        "@32@4@Serialize__14OrderSelectionFPv": "fn_80058794",
+        "@40@60@__dt__14OrderSelectionFv": "fn_800587E4",
+        "@40@60@Clear__14OrderSelectionFv": "fn_800587D0",
+        "@40@60@Serialize__14OrderSelectionFPv": "fn_800587BC"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

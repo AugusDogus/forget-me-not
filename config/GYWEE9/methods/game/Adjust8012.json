@@ -1,0 +1,51 @@
+{
+  "source": "game/methods/Adjust8012.cpp",
+  "units": {
+    "Adjust_80129888": {
+      "symbols": [
+        "@24@Dispatch__14Entry_80129888Fv",
+        "@24@Dispatch__14Entry_80129890Fv",
+        "@48@Dispatch__14Entry_80129898Fv",
+        "@48@Dispatch__14Entry_801298A0Fv",
+        "@72@Dispatch__14Entry_801298A8Fv",
+        "@76@Dispatch__14Entry_801298B0Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_80129888Fv": "ApplyCameraTaskView",
+        "Dispatch__14Entry_80129890Fv": "DestroyCameraTask",
+        "Dispatch__14Entry_80129898Fv": "UpdateCameraTaskView",
+        "Dispatch__14Entry_801298A0Fv": "DestroyCameraTask",
+        "Dispatch__14Entry_801298A8Fv": "DestroyCameraTask",
+        "Dispatch__14Entry_801298B0Fv": "DestroyCameraTask"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_80129888Fv": "fn_80129888",
+        "@24@Dispatch__14Entry_80129890Fv": "fn_80129890",
+        "@48@Dispatch__14Entry_80129898Fv": "fn_80129898",
+        "@48@Dispatch__14Entry_801298A0Fv": "fn_801298A0",
+        "@72@Dispatch__14Entry_801298A8Fv": "fn_801298A8",
+        "@76@Dispatch__14Entry_801298B0Fv": "fn_801298B0"
+      }
+    },
+    "Adjust_8012AB18": {
+      "symbols": [
+        "@24@Dispatch__14Entry_8012AB18Fv",
+        "@48@Dispatch__14Entry_8012AB20Fv",
+        "@48@Dispatch__14Entry_8012AB28Fv",
+        "@72@Dispatch__14Entry_8012AB30Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_8012AB18Fv": "DestroySoundManager",
+        "Dispatch__14Entry_8012AB20Fv": "UpdateSoundManagerListener",
+        "Dispatch__14Entry_8012AB28Fv": "DestroySoundManager",
+        "Dispatch__14Entry_8012AB30Fv": "DestroySoundManager"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_8012AB18Fv": "fn_8012AB18",
+        "@48@Dispatch__14Entry_8012AB20Fv": "fn_8012AB20",
+        "@48@Dispatch__14Entry_8012AB28Fv": "fn_8012AB28",
+        "@72@Dispatch__14Entry_8012AB30Fv": "fn_8012AB30"
+      }
+    }
+  }
+}

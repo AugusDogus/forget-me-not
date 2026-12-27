@@ -1,0 +1,10 @@
+{
+  "source": "libs/kero/src/TRK_MINNOW_DOLPHIN/Portable/msgbuf.c",
+  "units": {
+    "msgbuf_8022F5E0": {
+      "symbols": [
+        "TRKAppendBuffer_ui32"
+      ]
+    }
+  }
+}

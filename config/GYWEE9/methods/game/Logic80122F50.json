@@ -1,0 +1,22 @@
+{
+  "source": "game/methods/Logic80122F50.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80122F50": {
+      "symbols": [
+        "MatchesResidentDialogueCondition",
+        "@519"
+      ],
+      "imports": {
+        "__ct__15DialogueProfileFl": "fn_801482F0",
+        "__vt__15DialogueProfile": "lbl_802A8E0C"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

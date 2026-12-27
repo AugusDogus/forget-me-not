@@ -1,0 +1,50 @@
+{
+  "source": "game/methods/Logic800C8688.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800C8688": {
+      "symbols": [
+        "ApplyLivestockItemReaction"
+      ]
+    },
+    "Logic_800C8984": {
+      "symbols": [
+        "ScheduleLivestockRestDeadlines"
+      ]
+    },
+    "Logic_800C8C4C": {
+      "symbols": [
+        "ApplyLivestockMeal"
+      ]
+    },
+    "Logic_800C9670": {
+      "symbols": [
+        "ApplyLivestockAnnoyancePenalty"
+      ]
+    },
+    "Logic_800CA3A0": {
+      "symbols": [
+        "UpdateCowMilkYield"
+      ],
+      "imports": {
+        "@346": "lbl_8034AAD8",
+        "@347": "lbl_8034AADC",
+        "@351": "lbl_8034AAE8",
+        "@348": "lbl_8034AAE0",
+        "@349": "lbl_8034AAE4"
+      }
+    },
+    "Logic_800CA4E4": {
+      "symbols": [
+        "GetCowLactationYield",
+        "@395"
+      ],
+      "exports": {
+        "@395": "jumptable_802B7EA8"
+      }
+    }
+  }
+}

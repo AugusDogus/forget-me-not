@@ -1,0 +1,18 @@
+{
+  "source": "game/methods/Actions800FC408.cpp",
+  "units": {
+    "Actions_800FC408": {
+      "symbols": [
+        "FormatMessageIntoBuffer"
+      ]
+    },
+    "Actions_800FCC1C": {
+      "symbols": [
+        "SetTextBufferMessage"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

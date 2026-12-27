@@ -1,0 +1,85 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/particle/psappsrt.cpp",
+  "extra_cflags": [
+    "-lang=c"
+  ],
+  "units": {
+    "psappsrt": {
+      "symbols": [
+        "psAttachParticleAppSRT"
+      ]
+    },
+    "psappsrt_2": {
+      "symbols": [
+        "psChangeParticleAppSRT"
+      ]
+    },
+    "psappsrt_3": {
+      "symbols": [
+        "psRemoveParticleAppSRT"
+      ],
+      "imports": {
+        "freeAppSRT": "lbl_80349DF4",
+        "numActivePSAppSRT": "lbl_80349D72"
+      }
+    },
+    "psappsrt_8022E0D8": {
+      "symbols": [
+        "psInitAppSRT"
+      ],
+      "imports": {
+        "HSD_Alloc": "HSD_MemAlloc",
+        "appSRTPool": "lbl_80349DF0",
+        "numActivePSAppSRT": "lbl_80349D72",
+        "numPeakPSAppSRT": "lbl_80349D6C",
+        "freeAppSRT": "lbl_80349DF4"
+      }
+    },
+    "psappsrt_8022E180": {
+      "symbols": [
+        "psAddGeneratorAppSRT"
+      ],
+      "imports": {
+        "freeAppSRT": "lbl_80349DF4",
+        "@31": "lbl_8034C698",
+        "@32": "lbl_8034C69C",
+        "numActivePSAppSRT": "lbl_80349D72",
+        "numPeakPSAppSRT": "lbl_80349D6C"
+      }
+    },
+    "psappsrt_8022E2FC": {
+      "symbols": [
+        "psChangeGeneratorAppSRT"
+      ]
+    },
+    "psappsrt_8022E408": {
+      "symbols": [
+        "psRemoveGeneratorAppSRT"
+      ],
+      "imports": {
+        "freeAppSRT": "lbl_80349DF4",
+        "numActivePSAppSRT": "lbl_80349D72"
+      }
+    },
+    "psappsrt_sbss_80349DF0": {
+      "symbols": [
+        "appSRTPool",
+        "freeAppSRT"
+      ],
+      "exports": {
+        "appSRTPool": "lbl_80349DF0",
+        "freeAppSRT": "lbl_80349DF4"
+      }
+    },
+    "psappsrt_sdata2_8034C698": {
+      "symbols": [
+        "@31",
+        "@32"
+      ],
+      "exports": {
+        "@31": "lbl_8034C698",
+        "@32": "lbl_8034C69C"
+      }
+    }
+  }
+}

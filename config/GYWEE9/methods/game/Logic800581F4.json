@@ -1,0 +1,51 @@
+{
+  "source": "game/methods/Logic800581F4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800581F4": {
+      "symbols": [
+        "CountQueuedLivestockProducts"
+      ]
+    },
+    "Logic_8005A7B4": {
+      "symbols": [
+        "ChooseResidentActorTargetLocation"
+      ],
+      "imports": {
+        "@253": "lbl_8034A3D8",
+        "@254": "lbl_8034A3EC",
+        "__vt__12NearbyScores": "lbl_802A8E24",
+        "__ct__13LocationScoreFv": "ConstructResidentLocationScore",
+        "Clear__12NearbyScoresFv": "ClearNearbyLocationScores",
+        "__vt__16NearbyCandidates": "lbl_802A8E18",
+        "Append__12NearbyScoresFRC13LocationScore": "AppendNearbyLocationScore",
+        "Sort__12NearbyScoresFb": "SortNearbyLocationScores",
+        "__ct__13TravelProfileFl": "fn_801482F0",
+        "WeatherScore__13TravelProfileCFv": "ReadSecondResidentTraitScore",
+        "__vt__13TravelProfile": "lbl_802A8E0C"
+      }
+    },
+    "Constants_8034A3D8": {
+      "symbols": [
+        "@253"
+      ],
+      "exports": {
+        "@253": "lbl_8034A3D8"
+      }
+    },
+    "Constants_8034A3EC": {
+      "symbols": [
+        "@254"
+      ],
+      "exports": {
+        "@254": "lbl_8034A3EC"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

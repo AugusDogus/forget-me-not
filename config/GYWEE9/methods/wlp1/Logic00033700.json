@@ -1,0 +1,74 @@
+{
+  "source": "wlp1/methods/Logic00033700.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00033700": {
+      "symbols": [
+        "BuildBuildingStatusRows"
+      ],
+      "imports": {
+        "__vt__Q211StatusLists8TimeBase": "lbl_2_data_31EC",
+        "__vt__Q211StatusLists4Time": "lbl_80297E90",
+        "__vt__Q211StatusLists4Node": "consoleAgcNodeVtable",
+        "@43": "lbl_2_rodata_15F8",
+        "__vt__Q211StatusLists5Frame": "__vt__8AgcFrame",
+        "__vt__Q211StatusLists7Element": "consoleStorageElementVtable",
+        "ResetAlpha__Q211StatusLists4NodeFv": "ResetAlpha__7AgcNodeFv",
+        "@786": "jumptable_2_data_3628"
+      }
+    },
+    "Logic_00033F68": {
+      "symbols": [
+        "AnimalRows<49>__11StatusListsFPQ211StatusLists4Menu"
+      ],
+      "exports": {
+        "AnimalRows<49>__11StatusListsFPQ211StatusLists4Menu": "BuildBarnStatusRows"
+      },
+      "imports": {
+        "__vt__Q211StatusLists8TimeBase": "lbl_2_data_31EC",
+        "__vt__Q211StatusLists4Time": "lbl_80297E90",
+        "__vt__Q211StatusLists4Node": "consoleAgcNodeVtable",
+        "@43": "lbl_2_rodata_15F8",
+        "__vt__Q211StatusLists7Element": "consoleStorageElementVtable",
+        "__vt__Q211StatusLists5Frame": "__vt__8AgcFrame",
+        "ResetAlpha__Q211StatusLists4NodeFv": "ResetAlpha__7AgcNodeFv"
+      }
+    },
+    "Logic_00034448": {
+      "symbols": [
+        "AnimalRows<57>__11StatusListsFPQ211StatusLists4Menu"
+      ],
+      "exports": {
+        "AnimalRows<57>__11StatusListsFPQ211StatusLists4Menu": "BuildCoopStatusRows"
+      },
+      "imports": {
+        "__vt__Q211StatusLists8TimeBase": "lbl_2_data_31EC",
+        "__vt__Q211StatusLists4Time": "lbl_80297E90",
+        "__vt__Q211StatusLists4Node": "consoleAgcNodeVtable",
+        "@43": "lbl_2_rodata_15F8",
+        "__vt__Q211StatusLists7Element": "consoleStorageElementVtable",
+        "__vt__Q211StatusLists5Frame": "__vt__8AgcFrame",
+        "ResetAlpha__Q211StatusLists4NodeFv": "ResetAlpha__7AgcNodeFv"
+      }
+    },
+    "Logic_00034DA4": {
+      "symbols": [
+        "ScrollAssetsMenuRows"
+      ]
+    },
+    "Logic_00033700Data": {
+      "symbols": [
+        "@786"
+      ],
+      "exports": {
+        "@786": "jumptable_2_data_3628"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

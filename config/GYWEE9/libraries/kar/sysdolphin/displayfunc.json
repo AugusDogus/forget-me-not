@@ -1,0 +1,24 @@
+{
+  "source": "libs/kar/src/sysdolphin/displayfunc.c",
+  "units": {
+    "displayfunc": {
+      "symbols": [
+        "mkRBillBoardMtx"
+      ],
+      "imports": {
+        "@72": "lbl_8034C378",
+        "@73": "lbl_8034C380",
+        "@74": "lbl_8034C388",
+        "kar_grcoll__near_803d1738": "PSMTXRotRad"
+      }
+    },
+    "displayfunc_sdata_80348E50": {
+      "symbols": [
+        "HSD_CurrentHeap"
+      ],
+      "exports": {
+        "HSD_CurrentHeap": "lbl_80348E50"
+      }
+    }
+  }
+}

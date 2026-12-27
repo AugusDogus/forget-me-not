@@ -1,0 +1,10 @@
+{
+  "source": "libs/kero/src/MSL/printf.c",
+  "units": {
+    "printf_802383C0": {
+      "symbols": [
+        "vprintf"
+      ]
+    }
+  }
+}

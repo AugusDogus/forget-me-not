@@ -1,0 +1,121 @@
+{
+  "source": "wlp1/methods/Adjust0005.cpp",
+  "units": {
+    "Adjust_0002987C": {
+      "symbols": [
+        "@24@Dispatch__13Entry_2_2987CFv",
+        "@24@Dispatch__13Entry_2_29884Fv",
+        "@48@Dispatch__13Entry_2_2988CFv",
+        "@72@Dispatch__13Entry_2_29894Fv",
+        "@8704@32@Dispatch__13Entry_2_2989CFv",
+        "@8704@32@Dispatch__13Entry_2_298B0Fv",
+        "@8704@32@Dispatch__13Entry_2_298C4Fv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_2_2987CFv": "DrawSeedShelf",
+        "Dispatch__13Entry_2_29884Fv": "DestroySeedShelf",
+        "Dispatch__13Entry_2_2988CFv": "DestroySeedShelf",
+        "Dispatch__13Entry_2_29894Fv": "DestroySeedShelf",
+        "Dispatch__13Entry_2_2989CFv": "HandleSeedShelfChoice",
+        "Dispatch__13Entry_2_298B0Fv": "ShowSeedShelfMessage",
+        "Dispatch__13Entry_2_298C4Fv": "DestroySeedShelf"
+      },
+      "exports": {
+        "@24@Dispatch__13Entry_2_2987CFv": "fn_2_2987C",
+        "@24@Dispatch__13Entry_2_29884Fv": "fn_2_29884",
+        "@48@Dispatch__13Entry_2_2988CFv": "fn_2_2988C",
+        "@72@Dispatch__13Entry_2_29894Fv": "fn_2_29894",
+        "@8704@32@Dispatch__13Entry_2_2989CFv": "fn_2_2989C",
+        "@8704@32@Dispatch__13Entry_2_298B0Fv": "fn_2_298B0",
+        "@8704@32@Dispatch__13Entry_2_298C4Fv": "fn_2_298C4"
+      }
+    },
+    "Adjust_0002BE00": {
+      "symbols": [
+        "@24@Dispatch__13Entry_2_2BE00Fv",
+        "@24@Dispatch__13Entry_2_2BE08Fv",
+        "@48@Dispatch__13Entry_2_2BE10Fv",
+        "@72@Dispatch__13Entry_2_2BE18Fv",
+        "@6452@32@Dispatch__13Entry_2_2BE20Fv",
+        "@6452@32@Dispatch__13Entry_2_2BE34Fv",
+        "@6452@32@Dispatch__13Entry_2_2BE48Fv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_2_2BE00Fv": "DrawToolShelf",
+        "Dispatch__13Entry_2_2BE08Fv": "DestroyToolShelf",
+        "Dispatch__13Entry_2_2BE10Fv": "DestroyToolShelf",
+        "Dispatch__13Entry_2_2BE18Fv": "DestroyToolShelf",
+        "Dispatch__13Entry_2_2BE20Fv": "HandleToolShelfChoice",
+        "Dispatch__13Entry_2_2BE34Fv": "ShowToolShelfMessage",
+        "Dispatch__13Entry_2_2BE48Fv": "DestroyToolShelf"
+      },
+      "exports": {
+        "@24@Dispatch__13Entry_2_2BE00Fv": "fn_2_2BE00",
+        "@24@Dispatch__13Entry_2_2BE08Fv": "fn_2_2BE08",
+        "@48@Dispatch__13Entry_2_2BE10Fv": "fn_2_2BE10",
+        "@72@Dispatch__13Entry_2_2BE18Fv": "fn_2_2BE18",
+        "@6452@32@Dispatch__13Entry_2_2BE20Fv": "fn_2_2BE20",
+        "@6452@32@Dispatch__13Entry_2_2BE34Fv": "fn_2_2BE34",
+        "@6452@32@Dispatch__13Entry_2_2BE48Fv": "fn_2_2BE48"
+      }
+    },
+    "Adjust_0002D504": {
+      "symbols": [
+        "@24@Dispatch__13Entry_2_2D504Fv",
+        "@24@Dispatch__13Entry_2_2D50CFv",
+        "@48@Dispatch__13Entry_2_2D514Fv",
+        "@72@Dispatch__13Entry_2_2D51CFv",
+        "@7080@32@Dispatch__13Entry_2_2D524Fv",
+        "@7080@32@Dispatch__13Entry_2_2D538Fv",
+        "@7080@32@Dispatch__13Entry_2_2D54CFv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_2_2D504Fv": "DrawStallMenu",
+        "Dispatch__13Entry_2_2D50CFv": "DestroyStallMenu",
+        "Dispatch__13Entry_2_2D514Fv": "DestroyStallMenu",
+        "Dispatch__13Entry_2_2D51CFv": "DestroyStallMenu",
+        "Dispatch__13Entry_2_2D524Fv": "HandleStallMenuChoice",
+        "Dispatch__13Entry_2_2D538Fv": "ShowStallMenuMessage",
+        "Dispatch__13Entry_2_2D54CFv": "DestroyStallMenu"
+      },
+      "exports": {
+        "@24@Dispatch__13Entry_2_2D504Fv": "fn_2_2D504",
+        "@24@Dispatch__13Entry_2_2D50CFv": "fn_2_2D50C",
+        "@48@Dispatch__13Entry_2_2D514Fv": "fn_2_2D514",
+        "@72@Dispatch__13Entry_2_2D51CFv": "fn_2_2D51C",
+        "@7080@32@Dispatch__13Entry_2_2D524Fv": "fn_2_2D524",
+        "@7080@32@Dispatch__13Entry_2_2D538Fv": "fn_2_2D538",
+        "@7080@32@Dispatch__13Entry_2_2D54CFv": "fn_2_2D54C"
+      }
+    },
+    "Adjust_0002F0B0": {
+      "symbols": [
+        "@24@Dispatch__13Entry_2_2F0B0Fv",
+        "@24@Dispatch__13Entry_2_2F0B8Fv",
+        "@48@Dispatch__13Entry_2_2F0C0Fv",
+        "@72@Dispatch__13Entry_2_2F0C8Fv",
+        "@3164@32@Dispatch__13Entry_2_2F0D0Fv",
+        "@3164@32@Dispatch__13Entry_2_2F0E4Fv",
+        "@3164@32@Dispatch__13Entry_2_2F0F8Fv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_2_2F0B0Fv": "DrawAlarmMenu",
+        "Dispatch__13Entry_2_2F0B8Fv": "DestroyAlarmMenu",
+        "Dispatch__13Entry_2_2F0C0Fv": "DestroyAlarmMenu",
+        "Dispatch__13Entry_2_2F0C8Fv": "DestroyAlarmMenu",
+        "Dispatch__13Entry_2_2F0D0Fv": "FinishAlarmMenuMessage",
+        "Dispatch__13Entry_2_2F0E4Fv": "ShowAlarmMenuMessage",
+        "Dispatch__13Entry_2_2F0F8Fv": "DestroyAlarmMenu"
+      },
+      "exports": {
+        "@24@Dispatch__13Entry_2_2F0B0Fv": "fn_2_2F0B0",
+        "@24@Dispatch__13Entry_2_2F0B8Fv": "fn_2_2F0B8",
+        "@48@Dispatch__13Entry_2_2F0C0Fv": "fn_2_2F0C0",
+        "@72@Dispatch__13Entry_2_2F0C8Fv": "fn_2_2F0C8",
+        "@3164@32@Dispatch__13Entry_2_2F0D0Fv": "fn_2_2F0D0",
+        "@3164@32@Dispatch__13Entry_2_2F0E4Fv": "fn_2_2F0E4",
+        "@3164@32@Dispatch__13Entry_2_2F0F8Fv": "fn_2_2F0F8"
+      }
+    }
+  }
+}

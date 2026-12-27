@@ -1,0 +1,48 @@
+{
+  "source": "game/methods/Logic80126730.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80126730": {
+      "symbols": [
+        "__sinit_Logic80126730_cpp",
+        ".ctors",
+        "dialogueState",
+        "dialogueTopics",
+        "dialoguePrices",
+        "@34",
+        "dialogueMenu",
+        "@35",
+        "dialogueDraw"
+      ],
+      "exports": {
+        "__sinit_Logic80126730_cpp": "fn_80126730",
+        "dialogueState": "lbl_802F3F30",
+        "dialogueTopics": "residentDialogueTopics",
+        "dialoguePrices": "lbl_802FBBE4",
+        "dialogueMenu": "lbl_802FBBFC"
+      },
+      "imports": {
+        "__ct__8ItemMenuFv": "ConstructPagedItemMenu",
+        "__dt__8ItemMenuFv": "fn_801057D0",
+        "__vt__16DialogueMenuDraw": "lbl_802C0D58",
+        "__dt__16DialogueMenuDrawFv": "fn_80126A34"
+      },
+      "align": {
+        ".ctors": 4,
+        ".bss": 8,
+        "dialoguePrices": 4
+      }
+    },
+    "Logic_80126AB0": {
+      "symbols": [
+        "__ct__15DirectoryHandleFPv"
+      ],
+      "exports": {
+        "__ct__15DirectoryHandleFPv": "fn_80126AB0"
+      }
+    }
+  }
+}

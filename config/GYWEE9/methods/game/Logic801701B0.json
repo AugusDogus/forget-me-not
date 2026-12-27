@@ -1,0 +1,26 @@
+{
+  "source": "game/methods/Logic801701B0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_801701B0": {
+      "symbols": [
+        "BeginFishingTaskUpdate"
+      ],
+      "imports": {
+        "@83": "lbl_8034B928",
+        "SetLocation__12ActorLink<2>FlP3Vec": "SetActorLocation"
+      }
+    },
+    "Constants_8034B928": {
+      "symbols": [
+        "@83"
+      ],
+      "exports": {
+        "@83": "lbl_8034B928"
+      }
+    }
+  }
+}

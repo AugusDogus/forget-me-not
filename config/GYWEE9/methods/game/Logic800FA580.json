@@ -1,0 +1,107 @@
+{
+  "source": "game/methods/Logic800FA580.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800FA580": {
+      "symbols": [
+        "DrawLampGlowNode"
+      ]
+    },
+    "Logic_800FAC60": {
+      "symbols": [
+        "DrawLampReflectionNode"
+      ]
+    },
+    "Logic_800FB218": {
+      "symbols": [
+        "ResolveSavedNameIndex"
+      ]
+    },
+    "Logic_800FBBF4": {
+      "symbols": [
+        "MeasureInlineNumberToken"
+      ]
+    },
+    "Logic_800FBE20": {
+      "symbols": [
+        "WriteMessageTerminator"
+      ]
+    },
+    "Logic_800FCB58": {
+      "symbols": [
+        "ClearTextBuffer"
+      ]
+    },
+    "Logic_800FCC78": {
+      "symbols": [
+        "ReserveTextBuffer"
+      ]
+    },
+    "Logic_800FCD6C": {
+      "symbols": [
+        "__ct__19TemporaryTextBufferFv"
+      ],
+      "exports": {
+        "__ct__19TemporaryTextBufferFv": "ConstructTemporaryTextBuffer"
+      },
+      "imports": {
+        "__vt__10TextBuffer": "lbl_802BCB8C",
+        "__vt__19TemporaryTextBuffer": "lbl_802BCB78"
+      }
+    },
+    "Logic_800FD000": {
+      "symbols": [
+        "AssignTemporaryTextMessage"
+      ]
+    },
+    "Operations_800FA5E4": {
+      "symbols": [
+        "DrawLampPointGlows"
+      ],
+      "imports": {
+        "lampOffsets": "lbl_802BC0C8"
+      }
+    },
+    "LampOffsets": {
+      "symbols": [
+        "lampOffsets"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "lampOffsets": "lbl_802BC0C8"
+      }
+    },
+    "Destroy_800FCAFC": {
+      "symbols": [
+        "__dt__10TextBufferFv"
+      ],
+      "exports": {
+        "__dt__10TextBufferFv": "DestroyTextBuffer"
+      },
+      "imports": {
+        "__vt__10TextBuffer": "lbl_802BCB8C"
+      }
+    },
+    "TextBufferTable": {
+      "symbols": [
+        "__vt__10TextBuffer"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__10TextBuffer": "lbl_802BCB8C"
+      },
+      "imports": {
+        "__dt__10TextBufferFv": "DestroyTextBuffer",
+        "Allocate__10TextBufferFUl": "AllocateTextBufferData",
+        "Release__10TextBufferFPUc": "ReleaseTextBufferData"
+      }
+    }
+  }
+}

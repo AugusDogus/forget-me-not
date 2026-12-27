@@ -1,0 +1,328 @@
+{
+  "source": "wlp1/methods/Logic0003A7F0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0003A7F0": {
+      "symbols": [
+        "HandleCardMenuMountError"
+      ]
+    },
+    "Logic_0003AA10": {
+      "symbols": [
+        "HandleCardMenuFormatError"
+      ]
+    },
+    "Logic_0003AB98": {
+      "symbols": [
+        "HandleCardMenuFileOpenError"
+      ]
+    },
+    "Logic_0003AD48": {
+      "symbols": [
+        "HandleCardMenuFileCreationError"
+      ]
+    },
+    "Logic_0003AECC": {
+      "symbols": [
+        "HandleCardMenuFileWriteError"
+      ]
+    },
+    "Logic_0003B110": {
+      "symbols": [
+        "HandleCardMenuFileStatusError"
+      ]
+    },
+    "Logic_0003B270": {
+      "symbols": [
+        "HandleCardMenuFileReadError"
+      ]
+    },
+    "Logic_0003B344": {
+      "symbols": [
+        "HandleCardMenuSlotSaveError"
+      ]
+    },
+    "Logic_0003C8E4": {
+      "symbols": [
+        "__ct__9CardMenu1Fv"
+      ],
+      "exports": {
+        "__ct__9CardMenu1Fv": "ConstructCardSaveMenu"
+      },
+      "imports": {
+        "__ct__14MenuControllerFv": "fn_800F121C",
+        "__ct__8CardMenuFv": "fn_2_35AF0",
+        "__vt__9CardMenu1": "lbl_2_data_3B78"
+      }
+    },
+    "Logic_0003C978": {
+      "symbols": [
+        "__dt__9CardMenu1Fv"
+      ],
+      "exports": {
+        "__dt__9CardMenu1Fv": "DestroyCardSaveMenu"
+      },
+      "imports": {
+        "__vt__9CardMenu1": "lbl_2_data_3B78",
+        "__dt__8CardMenuFv": "DestroyCardMenu",
+        "__dt__14MenuControllerFv": "fn_800F1260"
+      }
+    },
+    "Logic_0003CA4C": {
+      "symbols": [
+        "__ct__9CardMenu0Fv"
+      ],
+      "exports": {
+        "__ct__9CardMenu0Fv": "fn_2_3CA4C"
+      },
+      "imports": {
+        "__ct__14MenuControllerFv": "fn_800F121C",
+        "__ct__8CardMenuFv": "fn_2_35AF0",
+        "__vt__9CardMenu0": "lbl_2_data_3CF0"
+      }
+    },
+    "Logic_0003CAE0": {
+      "symbols": [
+        "__dt__9CardMenu0Fv"
+      ],
+      "exports": {
+        "__dt__9CardMenu0Fv": "DestroyCardLoadMenu"
+      },
+      "imports": {
+        "__vt__9CardMenu0": "lbl_2_data_3CF0",
+        "__dt__8CardMenuFv": "DestroyCardMenu",
+        "__dt__14MenuControllerFv": "fn_800F1260"
+      }
+    },
+    "Logic_0003CBC4": {
+      "symbols": [
+        "__ct__9CardMenu2Fv"
+      ],
+      "exports": {
+        "__ct__9CardMenu2Fv": "fn_2_3CBC4"
+      },
+      "imports": {
+        "__ct__14MenuControllerFv": "fn_800F121C",
+        "__ct__8CardMenuFv": "fn_2_35AF0",
+        "__vt__9CardMenu2": "lbl_2_data_3E68"
+      }
+    },
+    "Logic_0003CC58": {
+      "symbols": [
+        "__dt__9CardMenu2Fv"
+      ],
+      "exports": {
+        "__dt__9CardMenu2Fv": "DestroySystemCardSaveMenu"
+      },
+      "imports": {
+        "__vt__9CardMenu2": "lbl_2_data_3E68",
+        "__dt__8CardMenuFv": "DestroyCardMenu",
+        "__dt__14MenuControllerFv": "fn_800F1260"
+      }
+    },
+    "Logic_0003C8E4Vtable": {
+      "symbols": [
+        "__vt__9CardMenu1",
+        "__vt__9CardMenu0"
+      ],
+      "exports": {
+        "__vt__9CardMenu1": "lbl_2_data_3B78",
+        "__vt__9CardMenu0": "lbl_2_data_3CF0"
+      },
+      "imports": {
+        "Tick__13ScheduledTaskFUl": "SkipConsoleTaskTick",
+        "EndUpdate__13ScheduledTaskFUl": "SkipConsoleTaskEndUpdate",
+        "Unlink__13ScheduledTaskFv": "UnlinkConsoleScheduledTask",
+        "@24@__dt__9CardMenu1Fv": "fn_2_3CA20",
+        "@24@Draw__17CardMenuSlots<80>FUl": "fn_2_3C874",
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "@48@__dt__9CardMenu1Fv": "fn_2_3CA28",
+        "LateUpdate__10UpdateTaskFUl": "SkipConsoleTaskLateUpdate",
+        "Unlink__10UpdateTaskFv": "UnlinkConsoleUpdateTask",
+        "@72@__dt__9CardMenu1Fv": "fn_2_3CA30",
+        "Draw__17CardMenuSlots<80>FUl": "DrawCardMenu",
+        "Queue__17CardMenuSlots<84>Fv": "QueueCardMenuDraw",
+        "Reserved__17CardMenuSlots<88>FP16ReservedSlot<88>": "BeginCardMenuSelection",
+        "Reserved__17CardMenuSlots<92>FP16ReservedSlot<92>": "ProbeCardMenuChannels",
+        "Reserved__17CardMenuSlots<96>FP16ReservedSlot<96>": "ShowCardMenuChannels",
+        "Reserved__18CardMenuSlots<100>FP17ReservedSlot<100>": "UpdateCardMenuChannelSelection",
+        "Reserved__18CardMenuSlots<104>FP17ReservedSlot<104>": "StartCardMenuMount",
+        "Reserved__18CardMenuSlots<108>FP17ReservedSlot<108>": "PollCardMenuMount",
+        "Reserved__18CardMenuSlots<112>FP17ReservedSlot<112>": "StartCardMenuCheck",
+        "Reserved__18CardMenuSlots<116>FP17ReservedSlot<116>": "PollCardMenuCheck",
+        "Reserved__18CardMenuSlots<120>FP17ReservedSlot<120>": "PromptCardMenuFormat",
+        "Reserved__18CardMenuSlots<124>FP17ReservedSlot<124>": "StartCardMenuFormat",
+        "Reserved__18CardMenuSlots<128>FP17ReservedSlot<128>": "PollCardMenuFormat",
+        "Reserved__18CardMenuSlots<132>FP17ReservedSlot<132>": "OpenCardMenuFile",
+        "Reserved__18CardMenuSlots<136>FP17ReservedSlot<136>": "AwaitCardMenuFileOpen",
+        "Reserved__18CardMenuSlots<140>FP17ReservedSlot<140>": "CheckCardMenuFreeSpace",
+        "Reserved__18CardMenuSlots<144>FP17ReservedSlot<144>": "AwaitCardMenuSpaceDialog",
+        "Reserved__18CardMenuSlots<148>FP17ReservedSlot<148>": "PromptCardMenuFileCreation",
+        "Reserved__18CardMenuSlots<152>FP17ReservedSlot<152>": "StartCardMenuFileCreation",
+        "Reserved__18CardMenuSlots<156>FP17ReservedSlot<156>": "PollCardMenuFileCreation",
+        "Reserved__18CardMenuSlots<160>FP17ReservedSlot<160>": "WriteCardMenuFile",
+        "Reserved__18CardMenuSlots<164>FP17ReservedSlot<164>": "PollCardMenuFileWrite",
+        "Reserved__18CardMenuSlots<168>FP17ReservedSlot<168>": "SetCardMenuFileAttributes",
+        "Reserved__18CardMenuSlots<172>FP17ReservedSlot<172>": "PollCardMenuFileAttributes",
+        "Reserved__18CardMenuSlots<176>FP17ReservedSlot<176>": "SetCardMenuFileStatus",
+        "Reserved__18CardMenuSlots<180>FP17ReservedSlot<180>": "PollCardMenuFileStatus",
+        "Reserved__18CardMenuSlots<184>FP17ReservedSlot<184>": "ReadCardMenuFile",
+        "Reserved__18CardMenuSlots<188>FP17ReservedSlot<188>": "PollCardMenuFileRead",
+        "Reserved__18CardMenuSlots<192>FP17ReservedSlot<192>": "VerifyCardMenuFile",
+        "Reserved__18CardMenuSlots<196>FP17ReservedSlot<196>": "AwaitCardMenuVerification",
+        "Reserved__18CardMenuSlots<200>FP17ReservedSlot<200>": "PromptCardMenuFileReset",
+        "Reserved__18CardMenuSlots<204>FP17ReservedSlot<204>": "AwaitCardMenuFileReset",
+        "Reserved__18CardMenuSlots<208>FP17ReservedSlot<208>": "ShowCardMenuSaveSlots",
+        "Reserved__18CardMenuSlots<212>FP17ReservedSlot<212>": "UpdateCardMenuSlotSelection",
+        "Reserved__18CardMenuSlots<216>FP17ReservedSlot<216>": "PromptCardMenuSlotOverwrite",
+        "Reserved__18CardMenuSlots<220>FP17ReservedSlot<220>": "AwaitCardMenuSlotOverwrite",
+        "Reserved__18CardMenuSlots<224>FP17ReservedSlot<224>": "PrepareCardMenuSlotWrite",
+        "Reserved__18CardMenuSlots<228>FP17ReservedSlot<228>": "AdvanceCardMenuSlotWrite",
+        "Reserved__18CardMenuSlots<232>FP17ReservedSlot<232>": "WriteCardMenuSaveHeader",
+        "Reserved__18CardMenuSlots<236>FP17ReservedSlot<236>": "PollCardMenuSaveHeaderWrite",
+        "Reserved__18CardMenuSlots<240>FP17ReservedSlot<240>": "WriteCardMenuSaveSlot",
+        "Reserved__18CardMenuSlots<244>FP17ReservedSlot<244>": "PollCardMenuSaveSlotWrite",
+        "Reserved__18CardMenuSlots<248>FP17ReservedSlot<248>": "WriteCardMenuChecksumAndArtwork",
+        "Reserved__18CardMenuSlots<252>FP17ReservedSlot<252>": "PollCardMenuChecksumAndArtworkWrite",
+        "Reserved__18CardMenuSlots<256>FP17ReservedSlot<256>": "CheckCardMenuLoadSlot",
+        "Reserved__18CardMenuSlots<260>FP17ReservedSlot<260>": "AwaitCardMenuEmptySlotDialog",
+        "Reserved__18CardMenuSlots<264>FP17ReservedSlot<264>": "LoadCardMenuSaveSlot",
+        "Reserved__18CardMenuSlots<268>FP17ReservedSlot<268>": "FinishCardMenuSlotLoad",
+        "Reserved__18CardMenuSlots<272>FP17ReservedSlot<272>": "UpdateCardMenuDialog",
+        "Reserved__18CardMenuSlots<276>FP17ReservedSlot<276>": "HandleCardMenuShutdown",
+        "Reserved__18CardMenuSlots<280>FP17ReservedSlot<280>": "HandleCardMenuMountError",
+        "Reserved__18CardMenuSlots<284>FP17ReservedSlot<284>": "HandleCardMenuFormatError",
+        "Reserved__18CardMenuSlots<288>FP17ReservedSlot<288>": "HandleCardMenuFileOpenError",
+        "Reserved__18CardMenuSlots<292>FP17ReservedSlot<292>": "HandleCardMenuFileCreationError",
+        "Reserved__18CardMenuSlots<296>FP17ReservedSlot<296>": "HandleCardMenuFileWriteError",
+        "Reserved__18CardMenuSlots<300>FP17ReservedSlot<300>": "HandleCardMenuFileAttributeError",
+        "Reserved__18CardMenuSlots<304>FP17ReservedSlot<304>": "HandleCardMenuFileStatusError",
+        "Reserved__18CardMenuSlots<308>FP17ReservedSlot<308>": "HandleCardMenuFileReadError",
+        "Reserved__18CardMenuSlots<312>FP17ReservedSlot<312>": "HandleCardMenuSlotSaveError",
+        "Reserved__18CardMenuSlots<316>FP17ReservedSlot<316>": "HandleCardMenuDetach",
+        "Reserved__18CardMenuSlots<320>FP17ReservedSlot<320>": "RecordCardMenuMountResult",
+        "@12732@32@OnFinish__8CardMenuFRCl": "fn_2_3C894",
+        "@12732@32@OnStart__8CardMenuFRC11MenuRequest": "fn_2_3C8A8",
+        "@12732@32@Open__8CardMenuFllll": "fn_2_3C8BC",
+        "HandleInput__14MenuControllerFUlUl": "TickMenuDialog",
+        "Dispatch__14MenuControllerFv": "fn_800F12C0",
+        "Close__14MenuControllerFv": "CancelMenuDialog",
+        "Queue__14MenuControllerFlll": "QueueMenuDialog",
+        "@12732@32@__dt__9CardMenu1Fv": "fn_2_3CA38",
+        "Open__8CardMenuFllll": "OpenCardMenuDialog",
+        "OnFinish__8CardMenuFRCl": "HandleCardMenuReply",
+        "OnStart__8CardMenuFRC11MenuRequest": "ShowCardMenuMessage",
+        "BeginUpdate__8CardMenuFUl": "UpdateCardMenu",
+        "__dt__9CardMenu1Fv": "DestroyCardSaveMenu",
+        "@24@__dt__9CardMenu0Fv": "fn_2_3CB98",
+        "@48@__dt__9CardMenu0Fv": "fn_2_3CBA0",
+        "@72@__dt__9CardMenu0Fv": "fn_2_3CBA8",
+        "@12732@32@__dt__9CardMenu0Fv": "fn_2_3CBB0",
+        "__dt__9CardMenu0Fv": "DestroyCardLoadMenu"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_0003CBC4Vtable": {
+      "symbols": [
+        "__vt__9CardMenu2"
+      ],
+      "exports": {
+        "__vt__9CardMenu2": "lbl_2_data_3E68"
+      },
+      "imports": {
+        "Tick__13ScheduledTaskFUl": "SkipConsoleTaskTick",
+        "EndUpdate__13ScheduledTaskFUl": "SkipConsoleTaskEndUpdate",
+        "Unlink__13ScheduledTaskFv": "UnlinkConsoleScheduledTask",
+        "@24@__dt__9CardMenu2Fv": "fn_2_3CD70",
+        "@24@Draw__17CardMenuSlots<80>FUl": "fn_2_3C874",
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "@48@__dt__9CardMenu2Fv": "fn_2_3CD78",
+        "LateUpdate__10UpdateTaskFUl": "SkipConsoleTaskLateUpdate",
+        "Unlink__10UpdateTaskFv": "UnlinkConsoleUpdateTask",
+        "@72@__dt__9CardMenu2Fv": "fn_2_3CD80",
+        "Draw__17CardMenuSlots<80>FUl": "DrawCardMenu",
+        "Reserved__17CardMenuSlots<88>FP16ReservedSlot<88>": "BeginCardMenuSelection",
+        "Reserved__17CardMenuSlots<92>FP16ReservedSlot<92>": "ProbeCardMenuChannels",
+        "Reserved__17CardMenuSlots<96>FP16ReservedSlot<96>": "ShowCardMenuChannels",
+        "Reserved__18CardMenuSlots<100>FP17ReservedSlot<100>": "UpdateCardMenuChannelSelection",
+        "Reserved__18CardMenuSlots<104>FP17ReservedSlot<104>": "StartCardMenuMount",
+        "Reserved__18CardMenuSlots<108>FP17ReservedSlot<108>": "PollCardMenuMount",
+        "Reserved__18CardMenuSlots<112>FP17ReservedSlot<112>": "StartCardMenuCheck",
+        "Reserved__18CardMenuSlots<116>FP17ReservedSlot<116>": "PollCardMenuCheck",
+        "Reserved__18CardMenuSlots<120>FP17ReservedSlot<120>": "PromptCardMenuFormat",
+        "Reserved__18CardMenuSlots<124>FP17ReservedSlot<124>": "StartCardMenuFormat",
+        "Reserved__18CardMenuSlots<128>FP17ReservedSlot<128>": "PollCardMenuFormat",
+        "Reserved__18CardMenuSlots<132>FP17ReservedSlot<132>": "OpenCardMenuFile",
+        "Reserved__18CardMenuSlots<136>FP17ReservedSlot<136>": "AwaitCardMenuFileOpen",
+        "Reserved__18CardMenuSlots<140>FP17ReservedSlot<140>": "CheckCardMenuFreeSpace",
+        "Reserved__18CardMenuSlots<144>FP17ReservedSlot<144>": "AwaitCardMenuSpaceDialog",
+        "Reserved__18CardMenuSlots<148>FP17ReservedSlot<148>": "PromptCardMenuFileCreation",
+        "Reserved__18CardMenuSlots<152>FP17ReservedSlot<152>": "StartCardMenuFileCreation",
+        "Reserved__18CardMenuSlots<156>FP17ReservedSlot<156>": "PollCardMenuFileCreation",
+        "Reserved__18CardMenuSlots<160>FP17ReservedSlot<160>": "WriteCardMenuFile",
+        "Reserved__18CardMenuSlots<164>FP17ReservedSlot<164>": "PollCardMenuFileWrite",
+        "Reserved__18CardMenuSlots<168>FP17ReservedSlot<168>": "SetCardMenuFileAttributes",
+        "Reserved__18CardMenuSlots<172>FP17ReservedSlot<172>": "PollCardMenuFileAttributes",
+        "Reserved__18CardMenuSlots<176>FP17ReservedSlot<176>": "SetCardMenuFileStatus",
+        "Reserved__18CardMenuSlots<180>FP17ReservedSlot<180>": "PollCardMenuFileStatus",
+        "Reserved__18CardMenuSlots<184>FP17ReservedSlot<184>": "ReadCardMenuFile",
+        "Reserved__18CardMenuSlots<188>FP17ReservedSlot<188>": "PollCardMenuFileRead",
+        "Reserved__18CardMenuSlots<192>FP17ReservedSlot<192>": "VerifyCardMenuFile",
+        "Reserved__18CardMenuSlots<196>FP17ReservedSlot<196>": "AwaitCardMenuVerification",
+        "Reserved__18CardMenuSlots<200>FP17ReservedSlot<200>": "PromptCardMenuFileReset",
+        "Reserved__18CardMenuSlots<204>FP17ReservedSlot<204>": "AwaitCardMenuFileReset",
+        "Reserved__18CardMenuSlots<208>FP17ReservedSlot<208>": "ShowCardMenuSaveSlots",
+        "Reserved__18CardMenuSlots<212>FP17ReservedSlot<212>": "UpdateCardMenuSlotSelection",
+        "Reserved__18CardMenuSlots<216>FP17ReservedSlot<216>": "PromptCardMenuSlotOverwrite",
+        "Reserved__18CardMenuSlots<220>FP17ReservedSlot<220>": "AwaitCardMenuSlotOverwrite",
+        "Reserved__18CardMenuSlots<224>FP17ReservedSlot<224>": "PrepareCardMenuSlotWrite",
+        "Reserved__18CardMenuSlots<228>FP17ReservedSlot<228>": "AdvanceCardMenuSlotWrite",
+        "Reserved__18CardMenuSlots<232>FP17ReservedSlot<232>": "WriteCardMenuSaveHeader",
+        "Reserved__18CardMenuSlots<236>FP17ReservedSlot<236>": "PollCardMenuSaveHeaderWrite",
+        "Reserved__18CardMenuSlots<240>FP17ReservedSlot<240>": "WriteCardMenuSaveSlot",
+        "Reserved__18CardMenuSlots<244>FP17ReservedSlot<244>": "PollCardMenuSaveSlotWrite",
+        "Reserved__18CardMenuSlots<248>FP17ReservedSlot<248>": "WriteCardMenuChecksumAndArtwork",
+        "Reserved__18CardMenuSlots<252>FP17ReservedSlot<252>": "PollCardMenuChecksumAndArtworkWrite",
+        "Reserved__18CardMenuSlots<256>FP17ReservedSlot<256>": "CheckCardMenuLoadSlot",
+        "Reserved__18CardMenuSlots<260>FP17ReservedSlot<260>": "AwaitCardMenuEmptySlotDialog",
+        "Reserved__18CardMenuSlots<264>FP17ReservedSlot<264>": "LoadCardMenuSaveSlot",
+        "Reserved__18CardMenuSlots<268>FP17ReservedSlot<268>": "FinishCardMenuSlotLoad",
+        "Reserved__18CardMenuSlots<272>FP17ReservedSlot<272>": "UpdateCardMenuDialog",
+        "Reserved__18CardMenuSlots<276>FP17ReservedSlot<276>": "HandleCardMenuShutdown",
+        "Reserved__18CardMenuSlots<280>FP17ReservedSlot<280>": "HandleCardMenuMountError",
+        "Reserved__18CardMenuSlots<284>FP17ReservedSlot<284>": "HandleCardMenuFormatError",
+        "Reserved__18CardMenuSlots<288>FP17ReservedSlot<288>": "HandleCardMenuFileOpenError",
+        "Reserved__18CardMenuSlots<292>FP17ReservedSlot<292>": "HandleCardMenuFileCreationError",
+        "Reserved__18CardMenuSlots<296>FP17ReservedSlot<296>": "HandleCardMenuFileWriteError",
+        "Reserved__18CardMenuSlots<300>FP17ReservedSlot<300>": "HandleCardMenuFileAttributeError",
+        "Reserved__18CardMenuSlots<304>FP17ReservedSlot<304>": "HandleCardMenuFileStatusError",
+        "Reserved__18CardMenuSlots<308>FP17ReservedSlot<308>": "HandleCardMenuFileReadError",
+        "Reserved__18CardMenuSlots<312>FP17ReservedSlot<312>": "HandleCardMenuSlotSaveError",
+        "Reserved__18CardMenuSlots<316>FP17ReservedSlot<316>": "HandleCardMenuDetach",
+        "Reserved__18CardMenuSlots<320>FP17ReservedSlot<320>": "RecordCardMenuMountResult",
+        "@12732@32@OnFinish__8CardMenuFRCl": "fn_2_3C894",
+        "@12732@32@OnStart__8CardMenuFRC11MenuRequest": "fn_2_3C8A8",
+        "@12732@32@Open__8CardMenuFllll": "fn_2_3C8BC",
+        "HandleInput__14MenuControllerFUlUl": "TickMenuDialog",
+        "Dispatch__14MenuControllerFv": "fn_800F12C0",
+        "Close__14MenuControllerFv": "CancelMenuDialog",
+        "Queue__14MenuControllerFlll": "QueueMenuDialog",
+        "@12732@32@__dt__9CardMenu2Fv": "fn_2_3CD88",
+        "Open__8CardMenuFllll": "OpenCardMenuDialog",
+        "OnFinish__8CardMenuFRCl": "HandleCardMenuReply",
+        "OnStart__8CardMenuFRC11MenuRequest": "ShowCardMenuMessage",
+        "BeginUpdate__8CardMenuFUl": "UpdateCardMenu",
+        "Queue__9CardMenu2Fv": "QueueSystemCardSaveMenu",
+        "__dt__9CardMenu2Fv": "DestroySystemCardSaveMenu"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

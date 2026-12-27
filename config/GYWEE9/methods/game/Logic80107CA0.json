@@ -1,0 +1,181 @@
+{
+  "source": "game/methods/Logic80107CA0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-inline noauto"
+  ],
+  "units": {
+    "Logic_80107CA0": {
+      "symbols": [
+        "__ct__11OrbitCameraFv",
+        "@24",
+        "__vt__11OrbitCamera"
+      ],
+      "exports": {
+        "__ct__11OrbitCameraFv": "fn_80107CA0",
+        "@24": "lbl_802BDA68",
+        "__vt__11OrbitCamera": "lbl_802BDA78"
+      },
+      "imports": {
+        "@10": "lbl_8034AF90",
+        "__dt__11OrbitCameraFv": "DestroyOrbitCamera"
+      },
+      "align": {
+        ".data": 8,
+        "__vt__11OrbitCamera": 4
+      }
+    },
+    "Destroy_80107D20": {
+      "symbols": [
+        "__dt__11OrbitCameraFv"
+      ],
+      "imports": {
+        "__vt__11OrbitCamera": "lbl_802BDA78"
+      },
+      "exports": {
+        "__dt__11OrbitCameraFv": "DestroyOrbitCamera"
+      }
+    },
+    "Logic_80107F38": {
+      "symbols": [
+        "SetOrbitCameraDistance"
+      ],
+      "imports": {
+        "@21": "lbl_8034AF94",
+        "@22": "lbl_8034AF98",
+        "@23": "lbl_8034AF9C",
+        "@24": "lbl_802BDA68"
+      }
+    },
+    "Logic_80107FA8": {
+      "symbols": [
+        "SetOrbitCameraDistanceFromEye"
+      ],
+      "imports": {
+        "@21": "lbl_8034AF94",
+        "@22": "lbl_8034AF98",
+        "@23": "lbl_8034AF9C",
+        "@24": "lbl_802BDA68"
+      }
+    },
+    "Logic_80108134": {
+      "symbols": [
+        "MoveOrbitCameraEyeToward"
+      ],
+      "imports": {
+        "@21": "lbl_8034AF94",
+        "@53": "lbl_8034AFA0"
+      }
+    },
+    "Logic_8010823C": {
+      "symbols": [
+        "MoveOrbitCameraCenterToward"
+      ],
+      "imports": {
+        "@21": "lbl_8034AF94",
+        "@53": "lbl_8034AFA0"
+      }
+    },
+    "Logic_801084AC": {
+      "symbols": [
+        "StrafeOrbitCamera"
+      ],
+      "imports": {
+        "@85": "lbl_80251B30"
+      }
+    },
+    "Logic_80108698": {
+      "symbols": [
+        "StepOrbitCameraPitchFromEye"
+      ]
+    },
+    "Logic_801087D0": {
+      "symbols": [
+        "StepOrbitCameraYawFromEye"
+      ]
+    },
+    "Logic_80108908": {
+      "symbols": [
+        "WrapAngleRadians"
+      ],
+      "imports": {
+        "@151": "lbl_8034AFA4",
+        "@152": "lbl_8034AFA8",
+        "@153": "lbl_8034AFAC"
+      }
+    },
+    "Logic_80108940": {
+      "symbols": [
+        "ComputeOrbitAngleStep"
+      ],
+      "imports": {
+        "@21": "lbl_8034AF94",
+        "@151": "lbl_8034AFA4",
+        "@152": "lbl_8034AFA8",
+        "@153": "lbl_8034AFAC",
+        "@182": "lbl_8034AFB0"
+      }
+    },
+    "Logic_80108A70": {
+      "symbols": [
+        "RecomputeOrbitCameraEye"
+      ],
+      "imports": {
+        "@189": "lbl_80251B3C"
+      }
+    },
+    "Logic_80108B10": {
+      "symbols": [
+        "RecomputeOrbitCameraCenter"
+      ],
+      "imports": {
+        "@198": "lbl_80251B48"
+      }
+    },
+    "Logic_80108BEC": {
+      "symbols": [
+        "RecomputeCameraOrbit"
+      ],
+      "imports": {
+        "@21": "lbl_8034AF94"
+      }
+    },
+    "Constants_8034AF90": {
+      "symbols": [
+        "@10",
+        "@21",
+        "@22",
+        "@23",
+        "@53",
+        "@151",
+        "@152",
+        "@153",
+        "@182"
+      ],
+      "exports": {
+        "@10": "lbl_8034AF90",
+        "@21": "lbl_8034AF94",
+        "@22": "lbl_8034AF98",
+        "@23": "lbl_8034AF9C",
+        "@53": "lbl_8034AFA0",
+        "@151": "lbl_8034AFA4",
+        "@152": "lbl_8034AFA8",
+        "@153": "lbl_8034AFAC",
+        "@182": "lbl_8034AFB0"
+      }
+    },
+    "OrbitCameraDeltas": {
+      "symbols": [
+        "@85",
+        "@189",
+        "@198"
+      ],
+      "exports": {
+        "@85": "lbl_80251B30",
+        "@189": "lbl_80251B3C",
+        "@198": "lbl_80251B48"
+      }
+    }
+  }
+}

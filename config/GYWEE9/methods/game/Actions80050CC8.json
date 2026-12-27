@@ -1,0 +1,161 @@
+{
+  "source": "game/methods/Actions80050CC8.cpp",
+  "units": {
+    "Actions_80051B28": {
+      "symbols": [
+        "TakeRandomRefrigeratorItemForSpouse",
+        "TakeRandomRefrigeratorItemForChild"
+      ],
+      "imports": {
+        "TakeRandomBoxItem": "TakeRandom__16ObjectBoxStorageFv"
+      }
+    },
+    "Actions_800541B8": {
+      "symbols": [
+        "AddFacilityUpgradeOrder"
+      ]
+    },
+    "Actions_80054318": {
+      "symbols": [
+        "RemoveFacilityUpgradeOrder"
+      ]
+    },
+    "Actions_80054354": {
+      "symbols": [
+        "IsAnimalInBreedingOrder"
+      ]
+    },
+    "Actions_80054530": {
+      "symbols": [
+        "Clear__9OrderListFv"
+      ],
+      "exports": {
+        "Clear__9OrderListFv": "ClearFarmOrderList"
+      }
+    },
+    "Actions_80054674": {
+      "symbols": [
+        "CopyOrderDetails"
+      ]
+    },
+    "Actions_80054ECC": {
+      "symbols": [
+        "ReleaseBulkOrderStorage"
+      ]
+    },
+    "Actions_80054F90": {
+      "symbols": [
+        "GetBulkPurchaseId",
+        "GetBulkAnimalOrder"
+      ]
+    },
+    "Actions_80055000": {
+      "symbols": [
+        "GetBulkAnimalSale"
+      ]
+    },
+    "Actions_8005949C": {
+      "symbols": [
+        "DrawResidentActor"
+      ]
+    },
+    "Actions_800594FC": {
+      "symbols": [
+        "QueryResidentActorTarget",
+        "RegisterResidentLateUpdate"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterUpdateTask": "Register__11UpdateQueueFP10UpdateTaskUl"
+      }
+    },
+    "Actions_8005985C": {
+      "symbols": [
+        "ChangeResidentActivity"
+      ]
+    },
+    "Actions_8005A268": {
+      "symbols": [
+        "SwitchResidentSchedule"
+      ]
+    },
+    "Actions_8005D000": {
+      "symbols": [
+        "IsResidentInView"
+      ],
+      "imports": {
+        "GetPackedArrayValue": "Get__11PackedArrayCFUl"
+      }
+    },
+    "Actions_8005D12C": {
+      "symbols": [
+        "GetResidentModelVariant",
+        "SetResidentModelVariant",
+        "IsResidentMoodHigh",
+        "IsResidentMoodLow"
+      ],
+      "imports": {
+        "FindSavedResident": "SavedResident__FPvl"
+      }
+    },
+    "Actions_8005D694": {
+      "symbols": [
+        "IsChildPastFirstChapter"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "GetGameTimeChapter": "Chapter__8GameTimeCFv"
+      }
+    },
+    "Actions_8005DA30": {
+      "symbols": [
+        "GetPairedActionChoice",
+        "@202"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "Actions_8005DB1C": {
+      "symbols": [
+        "GetResidentDialogueSlot",
+        "@238"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "Actions_8005E5E4": {
+      "symbols": [
+        "HasResidentRouteSearchLock",
+        "TryAcquireResidentRouteSearchLock",
+        "ReleaseResidentRouteSearchLock"
+      ],
+      "imports": {
+        "roomActorsAlias": "roomActors"
+      }
+    },
+    "Actions_8005E960": {
+      "symbols": [
+        "ReserveResidentMapKey"
+      ],
+      "imports": {
+        "AddResidentMapHistoryKey": "Add__9IdHistoryFlUl",
+        "roomActorsAlias": "roomActors"
+      }
+    },
+    "Actions_8005EADC": {
+      "symbols": [
+        "AssignResidentMotionMode"
+      ]
+    },
+    "Actions_8005EFF4": {
+      "symbols": [
+        "HasResidentMotionData"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

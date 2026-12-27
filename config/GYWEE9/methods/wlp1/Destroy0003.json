@@ -1,0 +1,63 @@
+{
+  "source": "wlp1/methods/Destroy0003.cpp",
+  "units": {
+    "Destroy_0001C07C": {
+      "symbols": [
+        "__dt__12Class_2_1D04Fv"
+      ],
+      "imports": {
+        "__vt__11Class_2_344": "consoleAgcNodeVtable",
+        "__vt__12Class_2_1D04": "lbl_2_data_1D04"
+      },
+      "exports": {
+        "__dt__12Class_2_1D04Fv": "fn_2_1C07C"
+      }
+    },
+    "Destroy_0001C1F8": {
+      "symbols": [
+        "__dt__12Class_2_1D14Fv"
+      ],
+      "imports": {
+        "__vt__11Class_2_344": "consoleAgcNodeVtable",
+        "__vt__12Class_2_1D04": "lbl_2_data_1D04",
+        "__vt__12Class_2_1D14": "lbl_2_data_1D14"
+      },
+      "exports": {
+        "__dt__12Class_2_1D14Fv": "fn_2_1C1F8"
+      }
+    },
+    "Destroy_0001C2E8": {
+      "symbols": [
+        "__dt__12Class_2_1C6CFv",
+        "__dt__12Class_2_1D24Fv",
+        "__dt__12Class_2_1D38Fv"
+      ],
+      "imports": {
+        "__vt__12Class_2_1C6C": "consoleMessageFormatterVtable",
+        "__vt__11Class_2_628": "lbl_2_data_628",
+        "__vt__11Class_2_634": "lbl_2_data_634",
+        "__vt__12Class_2_1D24": "lbl_2_data_1D24",
+        "__vt__12Class_2_1D38": "lbl_2_data_1D38"
+      },
+      "exports": {
+        "__dt__12Class_2_1C6CFv": "fn_2_1C2E8",
+        "__dt__12Class_2_1D24Fv": "fn_2_1C330",
+        "__dt__12Class_2_1D38Fv": "fn_2_1C3AC"
+      }
+    },
+    "Destroy_0001C2E8Vtable": {
+      "symbols": [
+        "__vt__12Class_2_1C6C"
+      ],
+      "exports": {
+        "__vt__12Class_2_1C6C": "consoleMessageFormatterVtable"
+      },
+      "imports": {
+        "__dt__12Class_2_1C6CFv": "fn_2_1C2E8"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

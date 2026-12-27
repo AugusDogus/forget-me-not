@@ -1,0 +1,75 @@
+{
+  "source": "game/methods/Logic8002327C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_8002327C": {
+      "symbols": [
+        "Draw__12LightingTaskFUl"
+      ],
+      "exports": {
+        "Draw__12LightingTaskFUl": "fn_8002327C"
+      },
+      "imports": {
+        "@80": "lbl_8034A0A8",
+        "@76": "lbl_8034A0BC",
+        "@47": "lbl_8034A090",
+        "@77": "lbl_8034A094",
+        "@81": "lbl_8034A0A0",
+        "@78": "lbl_8034A098"
+      }
+    },
+    "Logic_800234A8": {
+      "symbols": [
+        "__dt__12LightingTaskFv"
+      ],
+      "exports": {
+        "__dt__12LightingTaskFv": "fn_800234A8"
+      },
+      "imports": {
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "Logic_80023630": {
+      "symbols": [
+        "@1160@Tick__12LightingTaskFUl",
+        "@1160@EndUpdate__12LightingTaskFUl",
+        "@1160@BeginUpdate__12LightingTaskFUl",
+        "@1184@Draw__12LightingTaskFUl",
+        "@1184@__dt__12LightingTaskFv",
+        "@1208@LateUpdate__12LightingTaskFUl",
+        "@1208@__dt__12LightingTaskFv",
+        "@1232@__dt__12LightingTaskFv",
+        "@1160@__dt__12LightingTaskFv",
+        "Tick__12LightingTaskFUl",
+        "EndUpdate__12LightingTaskFUl",
+        "__vt__12LightingTask",
+        "__vt__13WorldLighting"
+      ],
+      "imports": {
+        "BeginUpdate__12LightingTaskFUl": "BeginWorldLightingUpdate",
+        "Draw__12LightingTaskFUl": "fn_8002327C",
+        "__dt__12LightingTaskFv": "fn_800234A8",
+        "LateUpdate__12LightingTaskFUl": "UpdateWorldLighting",
+        "__dt__13WorldLightingFv": "fn_8002295C"
+      }
+    },
+    "Constants_8034A090": {
+      "symbols": [
+        "@47",
+        "@77",
+        "@78"
+      ],
+      "exports": {
+        "@47": "lbl_8034A090",
+        "@77": "lbl_8034A094",
+        "@78": "lbl_8034A098"
+      }
+    }
+  }
+}

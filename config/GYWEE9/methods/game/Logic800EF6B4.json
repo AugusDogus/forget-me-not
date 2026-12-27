@@ -1,0 +1,411 @@
+{
+  "source": "game/methods/Logic800EF6B4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800EF6B4": {
+      "symbols": [
+        "__ct__9IconGaugeFv"
+      ],
+      "exports": {
+        "__ct__9IconGaugeFv": "fn_800EF6B4"
+      },
+      "imports": {
+        "__vt__14ConsoleElement": "lbl_802BB15C",
+        "@100": "lbl_8034ACDC",
+        "__ct__11ConsoleItemFv": "ConstructDefaultConsoleItem",
+        "@101": "lbl_8034AD60",
+        "__vt__9IconGauge": "lbl_802BAB1C",
+        "__dt__11ConsoleItemFv": "DestroyConsoleItem",
+        "__ct__8GaugeBoxFlllUlUcfffff": "ConstructAgcWindow",
+        "__vt__21GaugeDraw<9IconGauge>": "lbl_802BAB54",
+        "@102": "lbl_8034AD48",
+        "Refresh__8GaugeBoxFv": "OpenAgcWindowImmediately"
+      }
+    },
+    "Logic_800EF870": {
+      "symbols": [
+        "__dt__9IconGaugeFv"
+      ],
+      "exports": {
+        "__dt__9IconGaugeFv": "fn_800EF870"
+      },
+      "imports": {
+        "__vt__9IconGauge": "lbl_802BAB1C",
+        "__vt__21GaugeDraw<9IconGauge>": "lbl_802BAB54",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "__vt__8GaugeBox": "lbl_802CA0E4",
+        "__dt__11ConsoleItemFv": "DestroyConsoleItem"
+      }
+    },
+    "Logic_800EF938": {
+      "symbols": [
+        "SetPosition__9IconGaugeFPC5Point"
+      ],
+      "exports": {
+        "SetPosition__9IconGaugeFPC5Point": "fn_800EF938"
+      },
+      "imports": {
+        "@134": "lbl_8025159C",
+        "@102": "lbl_8034AD48",
+        "@152": "lbl_8034ADA4",
+        "@155": "lbl_8034AD10"
+      }
+    },
+    "Logic_800EFAA4": {
+      "symbols": [
+        "SetDepth__9IconGaugeFf"
+      ],
+      "exports": {
+        "SetDepth__9IconGaugeFf": "fn_800EFAA4"
+      },
+      "imports": {
+        "@102": "lbl_8034AD48"
+      }
+    },
+    "Logic_800EFB78": {
+      "symbols": [
+        "RefreshIconGauge"
+      ],
+      "imports": {
+        "menuIconKeys": "consoleIconKeys"
+      }
+    },
+    "Logic_800EFC3C": {
+      "symbols": [
+        "Register__9IconGaugeFP11TaskManager"
+      ],
+      "exports": {
+        "Register__9IconGaugeFP11TaskManager": "fn_800EFC3C"
+      }
+    },
+    "Logic_800EFD24": {
+      "symbols": [
+        "CacheConsoleDateLabels"
+      ],
+      "imports": {
+        "__ct__13MenuFormatterFv": "ConstructMessageFormatter",
+        "__vt__13MenuFormatter": "lbl_802ADC6C",
+        "@228": "lbl_802BAAC8",
+        "__ct__8MenuTextFv": "ConstructTextBuffer",
+        "__dt__8MenuTextFv": "DestroyTextBuffer"
+      }
+    },
+    "Logic_800EFFBC": {
+      "symbols": [
+        "__sinit_Logic800EF6B4_cpp",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_Logic800EF6B4_cpp": "fn_800EFFBC"
+      },
+      "imports": {
+        "__vt__11DepthAlways": "lbl_802BB2D0",
+        "...bss.0": "menuLight",
+        "__dt__11DepthAlwaysFv": "fn_800F116C",
+        "depthAlways": "lbl_803492A0",
+        "__vt__11DepthLEqual": "lbl_802BB2C4",
+        "__dt__11DepthLEqualFv": "fn_800F1124",
+        "depthLEqual": "lbl_803492A4",
+        "__vt__13SetClearColor": "lbl_802BB2B8",
+        "__dt__13SetClearColorFv": "fn_800F10DC",
+        "setClearColor": "lbl_803492A8",
+        "__vt__11SetBlending": "lbl_802BB2AC",
+        "__dt__11SetBlendingFv": "fn_800F1094",
+        "setBlending": "lbl_803492B0",
+        "__vt__8BeginAgc": "lbl_802BB2A0",
+        "__dt__8BeginAgcFv": "fn_800F104C",
+        "beginAgc": "lbl_803492B4",
+        "__vt__6EndAgc": "lbl_802BB294",
+        "__dt__6EndAgcFv": "fn_800F1004",
+        "endAgc": "lbl_803492B8",
+        "__vt__12MenuLighting": "lbl_802BB288",
+        "__dt__12MenuLightingFv": "fn_800F0FBC",
+        "lighting": "lbl_803492BC",
+        "__vt__23MenuDraw<11DepthAlways>": "lbl_802BB274",
+        "__dt__23MenuDraw<11DepthAlways>Fv": "fn_800F0F20",
+        "__vt__23MenuDraw<11DepthLEqual>": "lbl_802BB260",
+        "__dt__23MenuDraw<11DepthLEqual>Fv": "fn_800F0E84",
+        "__vt__25MenuDraw<13SetClearColor>": "lbl_802BB24C",
+        "__dt__25MenuDraw<13SetClearColor>Fv": "fn_800F0DE8",
+        "__vt__23MenuDraw<11SetBlending>": "lbl_802BB238",
+        "__dt__23MenuDraw<11SetBlending>Fv": "fn_800F0D4C",
+        "__vt__19MenuDraw<8BeginAgc>": "lbl_802BB224",
+        "__dt__19MenuDraw<8BeginAgc>Fv": "fn_800F0CB0",
+        "__vt__17MenuDraw<6EndAgc>": "lbl_802BB210",
+        "__dt__17MenuDraw<6EndAgc>Fv": "fn_800F0C14",
+        "__vt__10MenuUpdate": "lbl_802BB1FC",
+        "__dt__10MenuUpdateFv": "fn_800F0B78"
+      },
+      "align": {
+        ".ctors": 4
+      }
+    },
+    "Logic_800F0B78": {
+      "symbols": [
+        "__dt__10MenuUpdateFv"
+      ],
+      "exports": {
+        "__dt__10MenuUpdateFv": "fn_800F0B78"
+      },
+      "imports": {
+        "__vt__10MenuUpdate": "lbl_802BB1FC"
+      }
+    },
+    "Logic_800F0C14": {
+      "symbols": [
+        "__dt__17MenuDraw<6EndAgc>Fv"
+      ],
+      "exports": {
+        "__dt__17MenuDraw<6EndAgc>Fv": "fn_800F0C14"
+      },
+      "imports": {
+        "__vt__17MenuDraw<6EndAgc>": "lbl_802BB210"
+      }
+    },
+    "Logic_800F0CB0": {
+      "symbols": [
+        "__dt__19MenuDraw<8BeginAgc>Fv"
+      ],
+      "exports": {
+        "__dt__19MenuDraw<8BeginAgc>Fv": "fn_800F0CB0"
+      },
+      "imports": {
+        "__vt__19MenuDraw<8BeginAgc>": "lbl_802BB224"
+      }
+    },
+    "Logic_800F0D4C": {
+      "symbols": [
+        "__dt__23MenuDraw<11SetBlending>Fv"
+      ],
+      "exports": {
+        "__dt__23MenuDraw<11SetBlending>Fv": "fn_800F0D4C"
+      },
+      "imports": {
+        "__vt__23MenuDraw<11SetBlending>": "lbl_802BB238"
+      }
+    },
+    "Logic_800F0DE8": {
+      "symbols": [
+        "__dt__25MenuDraw<13SetClearColor>Fv"
+      ],
+      "exports": {
+        "__dt__25MenuDraw<13SetClearColor>Fv": "fn_800F0DE8"
+      },
+      "imports": {
+        "__vt__25MenuDraw<13SetClearColor>": "lbl_802BB24C"
+      }
+    },
+    "Logic_800F0E84": {
+      "symbols": [
+        "__dt__23MenuDraw<11DepthLEqual>Fv"
+      ],
+      "exports": {
+        "__dt__23MenuDraw<11DepthLEqual>Fv": "fn_800F0E84"
+      },
+      "imports": {
+        "__vt__23MenuDraw<11DepthLEqual>": "lbl_802BB260"
+      }
+    },
+    "Logic_800F0F20": {
+      "symbols": [
+        "__dt__23MenuDraw<11DepthAlways>Fv"
+      ],
+      "exports": {
+        "__dt__23MenuDraw<11DepthAlways>Fv": "fn_800F0F20"
+      },
+      "imports": {
+        "__vt__23MenuDraw<11DepthAlways>": "lbl_802BB274"
+      }
+    },
+    "MenuPassStorage": {
+      "symbols": [
+        ".bss"
+      ],
+      "exports": {
+        "@266": "lbl_802F36D8",
+        "@267": "lbl_802F36E4",
+        "@268": "lbl_802F36F0",
+        "@269": "lbl_802F36FC",
+        "@270": "lbl_802F3708",
+        "@271": "lbl_802F3714",
+        "@272": "lbl_802F3720",
+        "@273": "lbl_802F372C",
+        "drawAlways": "lbl_802F3738",
+        "@274": "lbl_802F3754",
+        "drawLEqual": "lbl_802F3760",
+        "@275": "lbl_802F377C",
+        "drawClear": "lbl_802F3788",
+        "@276": "lbl_802F37A4",
+        "drawBlended": "lbl_802F37B0",
+        "@277": "lbl_802F37CC",
+        "prepareAgc": "lbl_802F37D8",
+        "@278": "lbl_802F37F4",
+        "finishAgc": "lbl_802F3800",
+        "@279": "lbl_802F381C",
+        "updateLighting": "lbl_802F3828"
+      }
+    },
+    "MenuGlobals": {
+      "symbols": [
+        "depthAlways",
+        "depthLEqual",
+        "setClearColor",
+        "setBlending",
+        "beginAgc",
+        "endAgc",
+        "lighting",
+        "menuSoundGroupCount",
+        "menuSeasonLabels",
+        "menuYearLabels"
+      ],
+      "exports": {
+        "depthAlways": "lbl_803492A0",
+        "depthLEqual": "lbl_803492A4",
+        "setClearColor": "lbl_803492A8",
+        "setBlending": "lbl_803492B0",
+        "beginAgc": "lbl_803492B4",
+        "endAgc": "lbl_803492B8",
+        "lighting": "lbl_803492BC",
+        "menuSoundGroupCount": "menuSoundGroupCount"
+      }
+    },
+    "ConsoleRotation": {
+      "symbols": [
+        "@134"
+      ],
+      "exports": {
+        "@134": "lbl_8025159C"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "Logic_800EF7F4": {
+      "symbols": [
+        "__dt__21GaugeDraw<9IconGauge>Fv"
+      ],
+      "imports": {
+        "__vt__21GaugeDraw<9IconGauge>": "lbl_802BAB54",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask"
+      },
+      "exports": {
+        "__dt__21GaugeDraw<9IconGauge>Fv": "fn_800EF7F4"
+      }
+    },
+    "Logic_800F0FBC": {
+      "symbols": [
+        "__dt__12MenuLightingFv",
+        "__dt__6EndAgcFv",
+        "__dt__8BeginAgcFv",
+        "__dt__11SetBlendingFv",
+        "__dt__13SetClearColorFv",
+        "__dt__11DepthLEqualFv",
+        "__dt__11DepthAlwaysFv"
+      ],
+      "imports": {
+        "__vt__12MenuLighting": "lbl_802BB288",
+        "__vt__6EndAgc": "lbl_802BB294",
+        "__vt__8BeginAgc": "lbl_802BB2A0",
+        "__vt__11SetBlending": "lbl_802BB2AC",
+        "__vt__13SetClearColor": "lbl_802BB2B8",
+        "__vt__11DepthLEqual": "lbl_802BB2C4",
+        "__vt__11DepthAlways": "lbl_802BB2D0"
+      },
+      "exports": {
+        "__dt__12MenuLightingFv": "fn_800F0FBC",
+        "__dt__6EndAgcFv": "fn_800F1004",
+        "__dt__8BeginAgcFv": "fn_800F104C",
+        "__dt__11SetBlendingFv": "fn_800F1094",
+        "__dt__13SetClearColorFv": "fn_800F10DC",
+        "__dt__11DepthLEqualFv": "fn_800F1124",
+        "__dt__11DepthAlwaysFv": "fn_800F116C"
+      }
+    },
+    "IconGaugeTables": {
+      "symbols": [
+        "__vt__9IconGauge",
+        "__vt__21GaugeDraw<9IconGauge>"
+      ],
+      "exports": {
+        "__vt__9IconGauge": "lbl_802BAB1C",
+        "__vt__21GaugeDraw<9IconGauge>": "lbl_802BAB54"
+      },
+      "imports": {
+        "Draw__21GaugeDraw<9IconGauge>FUl": "DrawIconGaugeFrame",
+        "FifthPass__14ConsoleElementFv": "fn_800F0760",
+        "FirstPass__14ConsoleElementFv": "fn_800F0740",
+        "FourthPass__14ConsoleElementFv": "fn_800F0758",
+        "FramePass__9IconGaugeFv": "GetIconGaugeFramePass",
+        "GetPosition__9IconGaugeFP5Point": "GetIconGaugePosition",
+        "MarkerPass__14ConsoleElementFv": "fn_800F0748",
+        "Register__9IconGaugeFP11TaskManager": "fn_800EFC3C",
+        "SetDepth__9IconGaugeFf": "fn_800EFAA4",
+        "SetPosition__9IconGaugeFPC5Point": "fn_800EF938",
+        "SetState__14ConsoleElementFl": "fn_800F073C",
+        "TextPass__14ConsoleElementFv": "fn_800F0750",
+        "__dt__21GaugeDraw<9IconGauge>Fv": "fn_800EF7F4",
+        "__dt__9IconGaugeFv": "fn_800EF870"
+      }
+    },
+    "MenuPassTables": {
+      "symbols": [
+        "__vt__10MenuUpdate",
+        "__vt__17MenuDraw<6EndAgc>",
+        "__vt__19MenuDraw<8BeginAgc>",
+        "__vt__23MenuDraw<11SetBlending>",
+        "__vt__25MenuDraw<13SetClearColor>",
+        "__vt__23MenuDraw<11DepthLEqual>",
+        "__vt__23MenuDraw<11DepthAlways>",
+        "__vt__12MenuLighting",
+        "__vt__6EndAgc",
+        "__vt__8BeginAgc",
+        "__vt__11SetBlending",
+        "__vt__13SetClearColor",
+        "__vt__11DepthLEqual",
+        "__vt__11DepthAlways"
+      ],
+      "exports": {
+        "__vt__10MenuUpdate": "lbl_802BB1FC",
+        "__vt__17MenuDraw<6EndAgc>": "lbl_802BB210",
+        "__vt__19MenuDraw<8BeginAgc>": "lbl_802BB224",
+        "__vt__23MenuDraw<11SetBlending>": "lbl_802BB238",
+        "__vt__25MenuDraw<13SetClearColor>": "lbl_802BB24C",
+        "__vt__23MenuDraw<11DepthLEqual>": "lbl_802BB260",
+        "__vt__23MenuDraw<11DepthAlways>": "lbl_802BB274",
+        "__vt__12MenuLighting": "lbl_802BB288",
+        "__vt__6EndAgc": "lbl_802BB294",
+        "__vt__8BeginAgc": "lbl_802BB2A0",
+        "__vt__11SetBlending": "lbl_802BB2AC",
+        "__vt__13SetClearColor": "lbl_802BB2B8",
+        "__vt__11DepthLEqual": "lbl_802BB2C4",
+        "__vt__11DepthAlways": "lbl_802BB2D0"
+      },
+      "imports": {
+        "Draw__17MenuDraw<6EndAgc>FUl": "EndMenuAgcPass",
+        "Draw__19MenuDraw<8BeginAgc>FUl": "BeginMenuAgcPass",
+        "Draw__23MenuDraw<11DepthAlways>FUl": "SetMenuDepthAlways",
+        "Draw__23MenuDraw<11DepthLEqual>FUl": "SetMenuDepthLessEqual",
+        "Draw__23MenuDraw<11SetBlending>FUl": "EnableMenuAlphaBlending",
+        "Draw__25MenuDraw<13SetClearColor>FUl": "ApplyMenuClearColor",
+        "LateUpdate__10MenuUpdateFUl": "PrepareMenuShadows",
+        "__dt__10MenuUpdateFv": "fn_800F0B78",
+        "__dt__11DepthAlwaysFv": "fn_800F116C",
+        "__dt__11DepthLEqualFv": "fn_800F1124",
+        "__dt__11SetBlendingFv": "fn_800F1094",
+        "__dt__12MenuLightingFv": "fn_800F0FBC",
+        "__dt__13SetClearColorFv": "fn_800F10DC",
+        "__dt__17MenuDraw<6EndAgc>Fv": "fn_800F0C14",
+        "__dt__19MenuDraw<8BeginAgc>Fv": "fn_800F0CB0",
+        "__dt__23MenuDraw<11DepthAlways>Fv": "fn_800F0F20",
+        "__dt__23MenuDraw<11DepthLEqual>Fv": "fn_800F0E84",
+        "__dt__23MenuDraw<11SetBlending>Fv": "fn_800F0D4C",
+        "__dt__25MenuDraw<13SetClearColor>Fv": "fn_800F0DE8",
+        "__dt__6EndAgcFv": "fn_800F1004",
+        "__dt__8BeginAgcFv": "fn_800F104C"
+      }
+    }
+  }
+}

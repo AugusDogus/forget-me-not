@@ -1,0 +1,120 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/mtx/mtx.c",
+  "units": {
+    "mtx_801B7F80": {
+      "symbols": [
+        "PSMTXInvXpose"
+      ]
+    },
+    "mtx_801B80C4": {
+      "symbols": [
+        "PSMTXRotTrig"
+      ],
+      "imports": {
+        "@169": "lbl_8034BE94",
+        "@168": "lbl_8034BE90"
+      }
+    },
+    "mtx_801B817C": {
+      "symbols": [
+        "__PSMTXRotAxisRadInternal"
+      ],
+      "exports": {
+        "__PSMTXRotAxisRadInternal": "__PSMTXRotAxisRadInternal"
+      },
+      "imports": {
+        "@318": "lbl_8034BE98",
+        "@319": "lbl_8034BE9C"
+      }
+    },
+    "mtx_801B82B0": {
+      "symbols": [
+        "PSMTXTrans"
+      ],
+      "imports": {
+        "@169": "lbl_8034BE94",
+        "@168": "lbl_8034BE90"
+      }
+    },
+    "mtx_801B8330": {
+      "symbols": [
+        "PSMTXScale"
+      ],
+      "imports": {
+        "@169": "lbl_8034BE94"
+      }
+    },
+    "mtx_801B83B0": {
+      "symbols": [
+        "PSMTXQuat"
+      ],
+      "imports": {
+        "@168": "lbl_8034BE90"
+      }
+    },
+    "mtx_801B8454": {
+      "symbols": [
+        "C_MTXLookAt"
+      ]
+    },
+    "mtx_801B86D8": {
+      "symbols": [
+        "C_MTXLightOrtho"
+      ],
+      "imports": {
+        "@168": "lbl_8034BE90",
+        "@379": "lbl_8034BEA0",
+        "@169": "lbl_8034BE94"
+      }
+    },
+    "mtx_801B8048": {
+      "symbols": [
+        "PSMTXRotRad"
+      ]
+    },
+    "mtx_801B8234": {
+      "symbols": [
+        "PSMTXRotAxisRad"
+      ],
+      "imports": {
+        "__PSMTXRotAxisRadInternal": "__PSMTXRotAxisRadInternal"
+      }
+    },
+    "mtx_801B85E0": {
+      "symbols": [
+        "C_MTXLightPerspective"
+      ],
+      "imports": {
+        "@318": "lbl_8034BE98",
+        "@431": "lbl_8034BEA8",
+        "@168": "lbl_8034BE90",
+        "@169": "lbl_8034BE94",
+        "@424": "lbl_8034BEA4"
+      }
+    },
+    "mtx_sdata2_8034BE90": {
+      "symbols": [
+        "@168",
+        "@169",
+        "@318",
+        "@319",
+        "@379",
+        "@424",
+        "@431"
+      ],
+      "exports": {
+        "@168": "lbl_8034BE90",
+        "@169": "lbl_8034BE94",
+        "@318": "lbl_8034BE98",
+        "@319": "lbl_8034BE9C",
+        "@379": "lbl_8034BEA0",
+        "@424": "lbl_8034BEA4",
+        "@431": "lbl_8034BEA8"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off"
+  ]
+}

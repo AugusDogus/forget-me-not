@@ -1,0 +1,21 @@
+{
+  "source": "game/methods/Logic80152FF4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80152FF4": {
+      "symbols": [
+        "LateUpdate__9WildPlantFUl",
+        "@37",
+        "@36"
+      ],
+      "exports": {
+        "LateUpdate__9WildPlantFUl": "ScheduleWildPlantDraw",
+        "@37": "lbl_802557D8",
+        "@36": "lbl_802557E4"
+      }
+    }
+  }
+}

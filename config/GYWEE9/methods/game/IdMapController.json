@@ -1,0 +1,420 @@
+{
+  "source": "game/IdMapController.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "IdMapController_80139ADC": {
+      "symbols": [
+        "GetMapPathFileIndex"
+      ],
+      "imports": {
+        "@81": "jumptable_802C1E08"
+      }
+    },
+    "IdMapController_80139D14": {
+      "symbols": [
+        "Select__15IdMapControllerCFlPC9IdHistory",
+        "ValueForKey__15IdMapControllerCFl",
+        "KeyForValue__15IdMapControllerCFl"
+      ]
+    },
+    "IdMapController_80139F30": {
+      "symbols": [
+        "GetResidentMapLocation",
+        "MapForChangePoint"
+      ],
+      "imports": {
+        "@278": "jumptable_802C21A0",
+        "@410": "jumptable_802C2280"
+      }
+    },
+    "IdMapController_8013A470": {
+      "symbols": [
+        "RoomForMap"
+      ],
+      "imports": {
+        "@471": "jumptable_802C242C"
+      }
+    },
+    "IdMapController_8013CCE0": {
+      "symbols": [
+        "Select0__15IdMapControllerCFlPC9IdHistory",
+        "ValueForKey0__15IdMapControllerCFl",
+        "KeyForValue0__15IdMapControllerCFl",
+        "Select1__15IdMapControllerCFlPC9IdHistory"
+      ],
+      "imports": {
+        "@202": "jumptable_802C1EE8"
+      }
+    },
+    "IdMapController_8013D22C": {
+      "symbols": [
+        "Select2__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013D37C": {
+      "symbols": [
+        "Select3__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013D44C": {
+      "symbols": [
+        "Select4__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013D5FC": {
+      "symbols": [
+        "Select5__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013D750": {
+      "symbols": [
+        "Select6__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013D8A0": {
+      "symbols": [
+        "Select7__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013DA08": {
+      "symbols": [
+        "Select8__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013DB20": {
+      "symbols": [
+        "Select9__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013DBF0": {
+      "symbols": [
+        "Select10__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013DD68": {
+      "symbols": [
+        "Select11__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013DE7C": {
+      "symbols": [
+        "Select12__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013DFBC": {
+      "symbols": [
+        "Select13__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013E08C": {
+      "symbols": [
+        "Select14__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013E1A0": {
+      "symbols": [
+        "Select15__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013E270": {
+      "symbols": [
+        "Select16__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013E340": {
+      "symbols": [
+        "Select17__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013E410": {
+      "symbols": [
+        "Select18__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013E52C": {
+      "symbols": [
+        "Select19__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013E5FC": {
+      "symbols": [
+        "Select20__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013E73C": {
+      "symbols": [
+        "Select21__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013E80C": {
+      "symbols": [
+        "Select22__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013E8DC": {
+      "symbols": [
+        "Select23__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013E9AC": {
+      "symbols": [
+        "Select24__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013EA7C": {
+      "symbols": [
+        "Select25__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013EB84": {
+      "symbols": [
+        "Select26__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013EC54": {
+      "symbols": [
+        "Select27__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013ED44": {
+      "symbols": [
+        "Select28__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013EE14": {
+      "symbols": [
+        "Select29__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013EEE4": {
+      "symbols": [
+        "Select30__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013EFB4": {
+      "symbols": [
+        "Select31__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013F134": {
+      "symbols": [
+        "Select32__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013F234": {
+      "symbols": [
+        "Select33__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013F334": {
+      "symbols": [
+        "Select34__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013F404": {
+      "symbols": [
+        "Select35__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013F504": {
+      "symbols": [
+        "Select36__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013F5D4": {
+      "symbols": [
+        "Select37__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013F6A4": {
+      "symbols": [
+        "Select38__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013F774": {
+      "symbols": [
+        "Select39__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013F844": {
+      "symbols": [
+        "Select40__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013F8DC": {
+      "symbols": [
+        "Select41__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013F9AC": {
+      "symbols": [
+        "Select42__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013FAAC": {
+      "symbols": [
+        "Select43__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013FB7C": {
+      "symbols": [
+        "Select44__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013FD50": {
+      "symbols": [
+        "Select45__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_8013FF1C": {
+      "symbols": [
+        "Select46__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_801400D4": {
+      "symbols": [
+        "Select47__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_801402B4": {
+      "symbols": [
+        "Select48__15IdMapControllerCFlPC9IdHistory"
+      ],
+      "imports": {
+        "@218": "jumptable_802C2104"
+      }
+    },
+    "IdMapController_80140414": {
+      "symbols": [
+        "Select49__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_80140514": {
+      "symbols": [
+        "Select50__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_801405E4": {
+      "symbols": [
+        "Select51__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_801406B4": {
+      "symbols": [
+        "Select52__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_80140784": {
+      "symbols": [
+        "Select53__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_80140854": {
+      "symbols": [
+        "Select54__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdMapController_80140924": {
+      "symbols": [
+        "Select55__15IdMapControllerCFlPC9IdHistory"
+      ]
+    },
+    "IdHistory_80063FD0": {
+      "symbols": [
+        "__dt__12IdCandidatesFv"
+      ]
+    },
+    "IdHistory_8007B5B0": {
+      "symbols": [
+        "__dt__8IdRecordFv"
+      ]
+    },
+    "IdHistory_80139DC4": {
+      "symbols": [
+        "MakeKey__15IdMapControllerCFUlUlPC9IdHistory",
+        "RandomKey__15IdMapControllerCFUlPC9IdHistory"
+      ]
+    },
+    "IdHistory_8013B12C": {
+      "symbols": [
+        "Add__9IdHistoryFlUl",
+        "Remove__9IdHistoryFUl",
+        "Contains__9IdHistoryCFlUl",
+        "Clear__9IdHistoryFv"
+      ]
+    },
+    "IdHistory_IdCandidatesTable": {
+      "symbols": [
+        "__vt__12IdCandidates"
+      ]
+    },
+    "IdHistory_IdRecordTable": {
+      "symbols": [
+        "__vt__8IdRecord"
+      ]
+    },
+    "IdMapController_8013B284": {
+      "symbols": [
+        "__ct__10RouteStartFPC15IdMapControllerRC3Vec"
+      ],
+      "exports": {
+        "__ct__10RouteStartFPC15IdMapControllerRC3Vec": "fn_8013B284"
+      },
+      "imports": {
+        "__vt__10RouteStart": "lbl_802A96C8",
+        "@1374": "lbl_8034B298"
+      }
+    },
+    "IdMapController_8013B300": {
+      "symbols": [
+        "ResetRouteStartSearch",
+        "@1382"
+      ],
+      "imports": {
+        "@1374": "lbl_8034B298"
+      },
+      "exports": {
+        "@1382": "lbl_80254E38"
+      }
+    },
+    "IdMapController_8013B3C0": {
+      "symbols": [
+        "StepRouteStartSearch"
+      ]
+    },
+    "Constants_8034B298": {
+      "symbols": [
+        "@1374"
+      ],
+      "exports": {
+        "@1374": "lbl_8034B298"
+      }
+    },
+    "IdMapController_8013B660": {
+      "symbols": [
+        "__sinit_IdMapController_cpp",
+        ".ctors",
+        ".data"
+      ],
+      "exports": {
+        "@81": "jumptable_802C1E08",
+        "@202": "jumptable_802C1EE8",
+        "@218": "jumptable_802C2104",
+        "@278": "jumptable_802C21A0",
+        "@410": "jumptable_802C2280",
+        "@471": "jumptable_802C242C",
+        "__sinit_IdMapController_cpp": "__sinit_IdMapController_cpp"
+      },
+      "align": {
+        ".data": 8
+      },
+      "pooled_data": true,
+      "weak_exports": {
+        "__vt__10RouteStart": "lbl_802A96C8"
+      },
+      "imports": {
+        "__dt__10RouteStartFv": "fn_80073B68"
+      }
+    }
+  }
+}

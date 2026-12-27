@@ -1,0 +1,60 @@
+{
+  "source": "game/methods/Logic800B7C58.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800B7C58": {
+      "symbols": [
+        "SerializeCompanionRecord"
+      ]
+    },
+    "Logic_800B7FE0": {
+      "symbols": [
+        "BeginCompanionWalk"
+      ],
+      "imports": {
+        "@166": "lbl_8034AA04",
+        "@165": "lbl_8034AA00"
+      }
+    },
+    "Logic_800B80AC": {
+      "symbols": [
+        "AdvanceCompanionWalk"
+      ]
+    },
+    "Logic_800B8D18": {
+      "symbols": [
+        "BeginCompanionChase"
+      ],
+      "imports": {
+        "@166": "lbl_8034AA04",
+        "@165": "lbl_8034AA00"
+      }
+    },
+    "Logic_800B8DD0": {
+      "symbols": [
+        "AdvanceCompanionChase"
+      ]
+    },
+    "Logic_800B8E4C": {
+      "symbols": [
+        "FinishCompanionChase"
+      ],
+      "imports": {
+        "@165": "lbl_8034AA00"
+      }
+    },
+    "Constants_8034AA00": {
+      "symbols": [
+        "@165",
+        "@166"
+      ],
+      "exports": {
+        "@165": "lbl_8034AA00",
+        "@166": "lbl_8034AA04"
+      }
+    }
+  }
+}

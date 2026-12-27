@@ -1,0 +1,26 @@
+{
+  "source": "game/DecodeQueue.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "DecodeQueue": {
+      "symbols": [
+        "__ct__11DecodeQueueFv",
+        "__dt__11DecodeQueueFv",
+        "Reset__11DecodeQueueFv",
+        "Enqueue__11DecodeQueueFP10FileBuffer",
+        "Start__11DecodeQueueFv",
+        "Notify__11DecodeQueueFP14DecodeCallbackP10FileBuffer",
+        "StartThread__11DecodeQueueFv",
+        "Run__11DecodeQueueFPv",
+        "Wake__11DecodeQueueFP7OSAlarmP9OSContext",
+        "Sleep__11DecodeQueueFx",
+        "@68",
+        "__vt__11DecodeQueue"
+      ],
+      "align": {
+        ".data": 8,
+        "__vt__11DecodeQueue": 4
+      }
+    }
+  }
+}

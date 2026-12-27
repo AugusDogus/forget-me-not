@@ -1,0 +1,88 @@
+{
+  "source": "wlp1/methods/Actions00011474.cpp",
+  "units": {
+    "Actions_00011474": {
+      "symbols": [
+        "ReleaseRefrigeratorMenuResources"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    },
+    "Actions_0001197C": {
+      "symbols": [
+        "ReleaseFoodStorageMenuResources"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    },
+    "Actions_00011EF4": {
+      "symbols": [
+        "ReleaseStoreShelfMenuResources"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    },
+    "Actions_00012954": {
+      "symbols": [
+        "ReleaseDairyShipmentMenuResources"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    },
+    "Actions_000133C0": {
+      "symbols": [
+        "ReleaseCropShipmentMenuResources"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    },
+    "Actions_0001463C": {
+      "symbols": [
+        "ReleaseNameEntryMenuResources"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    },
+    "Actions_00015A9C": {
+      "symbols": [
+        "DrawEnteredName"
+      ]
+    },
+    "Actions_000176FC": {
+      "symbols": [
+        "ReleaseShopMenuResources"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    },
+    "Actions_00017880": {
+      "symbols": [
+        "PollShopMenuResult"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

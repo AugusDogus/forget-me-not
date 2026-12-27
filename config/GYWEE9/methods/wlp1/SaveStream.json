@@ -1,0 +1,40 @@
+{
+  "source": "wlp1/SaveStream.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00041860": {
+      "symbols": [
+        "Transfer__15SaveDataManagerFPvUl"
+      ],
+      "exports": {
+        "Transfer__15SaveDataManagerFPvUl": "TransferSaveDataBytes"
+      }
+    },
+    "Logic_00041900": {
+      "symbols": [
+        "TransferInt__15SaveDataManagerFPl"
+      ],
+      "exports": {
+        "TransferInt__15SaveDataManagerFPl": "TransferSaveDataInt"
+      }
+    },
+    "Logic_00041E9C": {
+      "symbols": [
+        "GetSaveSlotIndex"
+      ]
+    },
+    "Logic_00041EA4": {
+      "symbols": [
+        "GetSaveSlotEntryIndex"
+      ]
+    },
+    "Logic_000423AC": {
+      "symbols": [
+        "NextSaveSequence"
+      ]
+    }
+  }
+}

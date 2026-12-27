@@ -1,0 +1,95 @@
+{
+  "source": "game/methods/Handlers800EB374.cpp",
+  "units": {
+    "Handlers_800EB374": {
+      "symbols": [
+        "SetMenuIconSize"
+      ],
+      "imports": {
+        "@104": "lbl_8034ACE4",
+        "@105": "lbl_8034AD90",
+        "@106": "lbl_8034ACF8",
+        "@107": "lbl_8034AD94"
+      }
+    },
+    "Handlers_800EB5F4": {
+      "symbols": [
+        "SetMenuIconPosition"
+      ]
+    },
+    "Handlers_800EC548": {
+      "symbols": [
+        "QueueMenuTabDraw"
+      ],
+      "imports": {
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Handlers_800ED130": {
+      "symbols": [
+        "SetNumberPickerDepth"
+      ]
+    },
+    "Handlers_800ED1EC": {
+      "symbols": [
+        "SetNumberPickerIcon"
+      ],
+      "imports": {
+        "SelectAgcGroup": "Select__8AgcGroupFUlUl",
+        "SelectAgcAnimationRoot": "Select__12AgcAnimationFUl"
+      }
+    },
+    "Handlers_800ED6D8": {
+      "symbols": [
+        "QueueNumberPickerDraw"
+      ],
+      "imports": {
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Handlers_800ED79C": {
+      "symbols": [
+        "DrawNumberPickerCaption"
+      ]
+    },
+    "Handlers_800EDD98": {
+      "symbols": [
+        "SetSpinnerDepth"
+      ]
+    },
+    "Handlers_800EDFEC": {
+      "symbols": [
+        "RegisterSpinnerDrawPasses",
+        "DrawSpinnerArrows"
+      ],
+      "imports": {
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Handlers_800EEBE4": {
+      "symbols": [
+        "SetListMenuDepth",
+        "SetListMenuOverlayDepths"
+      ],
+      "imports": {
+        "@106": "lbl_8034ACF8",
+        "@104": "lbl_8034ACE4",
+        "@137": "lbl_8034AD7C",
+        "@138": "lbl_8034AD78",
+        "@139": "lbl_8034ACD8"
+      }
+    },
+    "Handlers_800EF460": {
+      "symbols": [
+        "RegisterListMenuDrawPasses"
+      ],
+      "imports": {
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

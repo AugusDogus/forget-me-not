@@ -1,0 +1,54 @@
+{
+  "source": "game/Barn.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "Barn": {
+      "symbols": [
+        "SkipsStallFeed__Fl"
+      ]
+    },
+    "Barn_80088678": {
+      "symbols": [
+        "Assign__4BarnFUll",
+        "Remove__4BarnFl",
+        "Empty__4BarnCFUl",
+        "Find__4BarnCFl",
+        "Animal__4BarnCFUl",
+        "HasSpace__4BarnCFUl",
+        "Feed__4BarnCFUlUl",
+        "SetFeed__4BarnFUlUll",
+        "ClearFeed__4BarnFUlUl",
+        "HasFeed__4BarnCFUl",
+        "HasAnyFeed__4BarnCFv",
+        "Mode__4BarnCFUl",
+        "SetEnabled__4BarnFUlUc",
+        "Enabled__4BarnCFUl",
+        "Position__4BarnCFUl",
+        "Nearest__4BarnCFPC3Vec",
+        "NearestFed__4BarnCFPC3Vec",
+        "Reset__Q24Barn5StallFv",
+        ".rodata",
+        ".sdata2"
+      ],
+      "align": {
+        ".rodata": 8,
+        ".sdata2": 4
+      }
+    },
+    "Barn_80088C84": {
+      "symbols": [
+        "DoubleFeedId__4BarnFUlUl",
+        "SingleFeedId__4BarnFUlUl"
+      ]
+    },
+    "Barn_80088D4C": {
+      "symbols": [
+        "Level__9FeedStockCFv",
+        ".sdata"
+      ],
+      "align": {
+        ".sdata": 4
+      }
+    }
+  }
+}

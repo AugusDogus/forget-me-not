@@ -1,0 +1,42 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/gx/GXTev.c",
+  "units": {
+    "GXTev": {
+      "symbols": [
+        "GXSetTevOp",
+        "GXSetTevColorIn",
+        "GXSetTevAlphaIn",
+        "GXSetTevColorOp",
+        "GXSetTevAlphaOp",
+        "GXSetTevColor",
+        "GXSetTevColorS10",
+        "GXSetTevKColor",
+        "GXSetTevKColorSel",
+        "GXSetTevKAlphaSel",
+        "GXSetTevSwapMode",
+        "GXSetTevSwapModeTable",
+        "GXSetAlphaCompare",
+        "GXSetZTexture",
+        "GXSetTevOrder",
+        "GXSetNumTevStages"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E2108",
+        "c2r$119": "lbl_802E2158"
+      }
+    },
+    "GXTev_data_802E2108": {
+      "symbols": [
+        "TEVCOpTableST0",
+        "TEVCOpTableST1",
+        "TEVAOpTableST0",
+        "TEVAOpTableST1",
+        "c2r$119"
+      ],
+      "exports": {
+        "TEVCOpTableST0": "lbl_802E2108",
+        "c2r$119": "lbl_802E2158"
+      }
+    }
+  }
+}

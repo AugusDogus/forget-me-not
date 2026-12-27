@@ -1,0 +1,18 @@
+{
+  "source": "libs/mkdd/libs/dolphin/card/CARDFormat.c",
+  "units": {
+    "CARDFormat": {
+      "symbols": [
+        "FormatCallback",
+        "__CARDFormatRegionAsync",
+        "CARDFormatAsync"
+      ],
+      "exports": {
+        "FormatCallback": "FormatCallback"
+      },
+      "imports": {
+        "__CARDBlock": "lbl_803188E0"
+      }
+    }
+  }
+}

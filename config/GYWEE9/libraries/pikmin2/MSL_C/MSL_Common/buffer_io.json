@@ -1,0 +1,16 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/MSL_C/MSL_Common/buffer_io.c",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-str reuse,readonly",
+    "-inline deferred"
+  ],
+  "units": {
+    "buffer_io": {
+      "symbols": [
+        "__flush_buffer",
+        "__prep_buffer"
+      ]
+    }
+  }
+}

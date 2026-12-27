@@ -1,0 +1,17 @@
+{
+  "source": "game/methods/Effects8017CD34.cpp",
+  "units": {
+    "Effects_8017E694": {
+      "symbols": [
+        "InterpolateScalarKeys"
+      ],
+      "imports": {
+        "@19": "lbl_8034BAE8"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O4,s -fp_contract off"
+  ]
+}

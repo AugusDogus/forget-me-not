@@ -1,0 +1,47 @@
+{
+  "source": "shared/methods/Logic80384294.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_000112F8": {
+      "symbols": [
+        "TickMiniFacility"
+      ],
+      "exports": {
+        "TickMiniFacility": "TickRoomFacility"
+      },
+      "imports": {
+        "miniObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "Logic_0001141C": {
+      "symbols": [
+        "DrawMiniFacility"
+      ],
+      "exports": {
+        "DrawMiniFacility": "DrawRoomFacility"
+      },
+      "imports": {
+        "View__6CameraCFv": "GetCameraView",
+        "miniObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "Logic_0001153C": {
+      "symbols": [
+        "ResetFacilityState"
+      ],
+      "exports": {
+        "ResetFacilityState": "fn_3_1153C"
+      },
+      "imports": {
+        "lbl_1_rodata_1E80": "lbl_3_rodata_18D0",
+        "GetRoomPieceFlag": "GetRoomPieceFlagProxy",
+        "__vt__11FacilityBit": "lbl_3_data_3508",
+        "facilityInteractionConfigs": "lbl_3_rodata_175C",
+        "miniObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    }
+  }
+}

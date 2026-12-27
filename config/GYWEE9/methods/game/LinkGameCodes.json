@@ -1,0 +1,22 @@
+{
+  "source": "game/LinkGameCodes.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "LinkGameCodes": {
+      "symbols": [
+        "localGameCode",
+        "remoteGameCode"
+      ],
+      "exports": {
+        "localGameCode": "lbl_80348B68",
+        "remoteGameCode": "lbl_80348B70"
+      },
+      "align": {
+        "remoteGameCode": 4
+      }
+    }
+  }
+}

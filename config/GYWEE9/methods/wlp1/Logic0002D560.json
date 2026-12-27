@@ -1,0 +1,137 @@
+{
+  "source": "wlp1/methods/Logic0002D560.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0002D560": {
+      "symbols": [
+        "__ct__Q29AlarmMenu6ScreenFv"
+      ],
+      "exports": {
+        "__ct__Q29AlarmMenu6ScreenFv": "fn_2_2D560"
+      },
+      "imports": {
+        "__ct__Q29AlarmMenu6SharedFv": "fn_800F121C",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_2_data_D3C",
+        "__vt__13ScheduledTask": "lbl_2_data_D20",
+        "__vt__Q29AlarmMenu6Screen": "lbl_2_data_31F8",
+        "__vt__19ListNode<8DrawTask>": "lbl_2_data_628",
+        "__vt__8DrawTask": "lbl_2_data_634",
+        "__vt__22ListNode<10UpdateTask>": "lbl_2_data_D14",
+        "__vt__10UpdateTask": "lbl_2_data_D00",
+        "__vt__11TaskControl": "lbl_2_data_CF4",
+        "__vt__4Task": "lbl_2_data_CA4",
+        "__ct__Q29AlarmMenu6SpriteFP3AgcUsUsUcPv": "ConstructConsoleItem",
+        "__ct__Q29AlarmMenu7ControlFv": "fn_800EC138"
+      }
+    },
+    "Logic_0002D814": {
+      "symbols": [
+        "__dt__Q29AlarmMenu6ScreenFv"
+      ],
+      "exports": {
+        "__dt__Q29AlarmMenu6ScreenFv": "DestroyAlarmMenu"
+      },
+      "imports": {
+        "__vt__Q29AlarmMenu6Screen": "lbl_2_data_31F8",
+        "__dt__Q29AlarmMenu6SpriteFv": "DestroyConsoleItem",
+        "__vt__Q29AlarmMenu7Control": "lbl_802BAC9C",
+        "__vt__Q29AlarmMenu11ControlDraw": "lbl_2_data_648",
+        "__vt__8DrawTask": "lbl_2_data_634",
+        "__vt__19ListNode<8DrawTask>": "lbl_2_data_628",
+        "Detach__19ListNode<8DrawTask>Fv": "DetachConsoleDrawTask",
+        "__vt__26AgcElement<12AgcGroupData>": "lbl_2_data_618",
+        "__vt__7AgcNode": "consoleAgcNodeVtable",
+        "__vt__4Task": "lbl_2_data_CA4",
+        "__vt__11TaskControl": "lbl_2_data_CF4",
+        "__vt__10UpdateTask": "lbl_2_data_D00",
+        "__vt__22ListNode<10UpdateTask>": "lbl_2_data_D14",
+        "Detach__22ListNode<10UpdateTask>Fv": "DetachConsoleUpdateTask",
+        "__vt__13ScheduledTask": "lbl_2_data_D20",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_2_data_D3C",
+        "Detach__25ListNode<13ScheduledTask>Fv": "DetachConsoleScheduledTask",
+        "__dt__Q29AlarmMenu6SharedFv": "fn_800F1260"
+      }
+    },
+    "Logic_0002DE6C": {
+      "symbols": [
+        "InitializeAlarmMenuLayout"
+      ],
+      "imports": {
+        "@79": "lbl_2_rodata_1428",
+        "@315": "lbl_2_rodata_1434",
+        "@322": "lbl_2_rodata_1450",
+        "@316": "lbl_2_rodata_1438",
+        "@317": "lbl_2_rodata_143C",
+        "@318": "lbl_2_rodata_1440",
+        "@319": "lbl_2_rodata_1444",
+        "@320": "lbl_2_rodata_1448",
+        "__vt__8GameTime": "lbl_2_data_31EC"
+      }
+    },
+    "Logic_0002DE6CConstants": {
+      "symbols": [
+        "@79",
+        "@315",
+        "@316",
+        "@317",
+        "@318",
+        "@319",
+        "@320",
+        "@322"
+      ],
+      "exports": {
+        "@79": "lbl_2_rodata_1428",
+        "@315": "lbl_2_rodata_1434",
+        "@316": "lbl_2_rodata_1438",
+        "@317": "lbl_2_rodata_143C",
+        "@318": "lbl_2_rodata_1440",
+        "@319": "lbl_2_rodata_1444",
+        "@320": "lbl_2_rodata_1448",
+        "@322": "lbl_2_rodata_1450"
+      },
+      "align": {
+        ".rodata": 8,
+        "@322": 8
+      }
+    },
+    "Logic_0002D560Vtable": {
+      "symbols": [
+        "__vt__Q29AlarmMenu6Screen"
+      ],
+      "exports": {
+        "__vt__Q29AlarmMenu6Screen": "lbl_2_data_31F8"
+      },
+      "imports": {
+        "Tick__13ScheduledTaskFUl": "SkipConsoleTaskTick",
+        "EndUpdate__13ScheduledTaskFUl": "SkipConsoleTaskEndUpdate",
+        "Unlink__13ScheduledTaskFv": "UnlinkConsoleScheduledTask",
+        "@24@__dt__Q29AlarmMenu6ScreenFv": "fn_2_2F0B8",
+        "@24@Draw__Q29AlarmMenu6ScreenFUl": "fn_2_2F0B0",
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "@48@__dt__Q29AlarmMenu6ScreenFv": "fn_2_2F0C0",
+        "LateUpdate__10UpdateTaskFUl": "SkipConsoleTaskLateUpdate",
+        "Unlink__10UpdateTaskFv": "UnlinkConsoleUpdateTask",
+        "@72@__dt__Q29AlarmMenu6ScreenFv": "fn_2_2F0C8",
+        "@3164@32@FinishMessage__Q29AlarmMenu6ScreenFPCl": "fn_2_2F0D0",
+        "@3164@32@ShowMessage__Q29AlarmMenu6ScreenFPCl": "fn_2_2F0E4",
+        "Reserved1C__Q29AlarmMenu14StateInterfaceFv": "ShowMenuDialog",
+        "Reserved18__Q29AlarmMenu14StateInterfaceFv": "TickMenuDialog",
+        "Reserved14__Q29AlarmMenu14StateInterfaceFv": "fn_800F12C0",
+        "Reserved10__Q29AlarmMenu14StateInterfaceFv": "CancelMenuDialog",
+        "Reserved0C__Q29AlarmMenu14StateInterfaceFv": "QueueMenuDialog",
+        "@3164@32@__dt__Q29AlarmMenu6ScreenFv": "fn_2_2F0F8",
+        "FinishMessage__Q29AlarmMenu6ScreenFPCl": "FinishAlarmMenuMessage",
+        "ShowMessage__Q29AlarmMenu6ScreenFPCl": "ShowAlarmMenuMessage",
+        "Draw__Q29AlarmMenu6ScreenFUl": "DrawAlarmMenu",
+        "BeginUpdate__Q29AlarmMenu6ScreenFUl": "UpdateAlarmMenu",
+        "__dt__Q29AlarmMenu6ScreenFv": "DestroyAlarmMenu"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

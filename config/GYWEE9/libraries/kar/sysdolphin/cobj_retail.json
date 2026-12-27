@@ -1,0 +1,99 @@
+{
+  "source": "libs/kar/src/sysdolphin/cobj.c",
+  "extra_cflags": [
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "cobj_retail_8020A450": {
+      "symbols": [
+        "HSD_CObjGetInterestWObj"
+      ],
+      "imports": {
+        "@200": "lbl_80348DC8",
+        "@201": "lbl_80348DD0"
+      }
+    },
+    "cobj_retail_8020A490": {
+      "symbols": [
+        "HSD_CObjGetEyePositionWObj"
+      ],
+      "imports": {
+        "@200": "lbl_80348DC8",
+        "@201": "lbl_80348DD0"
+      }
+    },
+    "cobj_retail_8020A4D0": {
+      "symbols": [
+        "HSD_CObjGetInterest"
+      ],
+      "imports": {
+        "@200": "lbl_80348DC8",
+        "@201": "lbl_80348DD0"
+      }
+    },
+    "cobj_retail_8020A53C": {
+      "symbols": [
+        "HSD_CObjSetInterest"
+      ],
+      "imports": {
+        "@200": "lbl_80348DC8",
+        "@201": "lbl_80348DD0"
+      }
+    },
+    "cobj_retail_8020A5A8": {
+      "symbols": [
+        "HSD_CObjGetEyePosition"
+      ],
+      "imports": {
+        "@200": "lbl_80348DC8",
+        "@201": "lbl_80348DD0"
+      }
+    },
+    "cobj_retail_8020A614": {
+      "symbols": [
+        "HSD_CObjSetEyePosition"
+      ],
+      "imports": {
+        "@200": "lbl_80348DC8",
+        "@201": "lbl_80348DD0"
+      }
+    },
+    "cobj_retail_8020B4A4": {
+      "symbols": [
+        "HSD_CObjAlloc"
+      ],
+      "imports": {
+        "CObjDefaultClass": "lbl_80349CD0",
+        "hsdCObj": "lbl_802E6E60",
+        "@200": "lbl_80348DC8",
+        "@201": "lbl_80348DD0"
+      }
+    },
+    "cobj_retail_8020B7A0": {
+      "symbols": [
+        "CObjRelease"
+      ],
+      "imports": {
+        "@200": "lbl_80348DC8",
+        "@201": "lbl_80348DD0",
+        "hsdCObj": "lbl_802E6E60"
+      }
+    },
+    "cobj_retail_data_802E6E60": {
+      "symbols": [
+        "hsdCObj",
+        "lbl_dead_805300XX_ref_width",
+        "lbl_dead_805300XX_ref_height"
+      ],
+      "exports": {
+        "hsdCObj": "lbl_802E6E60"
+      },
+      "imports": {
+        "CObjInfoInit": "CObjInfoInit"
+      },
+      "align": {
+        "lbl_dead_805300XX_ref_height": 4
+      }
+    }
+  }
+}

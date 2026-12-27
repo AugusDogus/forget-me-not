@@ -1,0 +1,64 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/baselib/texpdag.cpp",
+  "extra_cflags": [
+    "-lang=c"
+  ],
+  "units": {
+    "texpdag_8021E940": {
+      "symbols": [
+        "assign_reg"
+      ],
+      "exports": {
+        "assign_reg": "assign_reg"
+      },
+      "imports": {
+        "@195": "lbl_8034CF98",
+        "@196": "lbl_8034CF9C"
+      }
+    },
+    "texpdag_8021ED28": {
+      "symbols": [
+        "CalcDistance"
+      ],
+      "exports": {
+        "CalcDistance": "CalcDistance"
+      }
+    },
+    "texpdag_8021F610": {
+      "symbols": [
+        "HSD_TExpSchedule"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E8088",
+        "order_dag": "order_dag"
+      }
+    },
+    "texpdag_data_802E8088": {
+      "symbols": [
+        "@569",
+        "@570",
+        "@571",
+        "c_in$615",
+        "a_in$616",
+        "args$617"
+      ],
+      "exports": {
+        "@569": "lbl_802E8088"
+      },
+      "align": {
+        "@570": 4,
+        "c_in$615": 4
+      }
+    },
+    "texpdag_sbss2_8034CF98": {
+      "symbols": [
+        "@195",
+        "@196"
+      ],
+      "exports": {
+        "@195": "lbl_8034CF98",
+        "@196": "lbl_8034CF9C"
+      }
+    }
+  }
+}

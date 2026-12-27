@@ -1,0 +1,126 @@
+{
+  "source": "libs/kar/src/sysdolphin/class.c",
+  "units": {
+    "class": {
+      "symbols": [
+        "hsdInitClassInfo"
+      ],
+      "imports": {
+        "@13": "lbl_80348F40",
+        "@14": "lbl_802E7BB4",
+        "@15": "lbl_802E7BEC"
+      }
+    },
+    "class_2": {
+      "symbols": [
+        "hsdFreeMemPiece",
+        "_hsdClassAlloc"
+      ]
+    },
+    "class_3": {
+      "symbols": [
+        "_hsdClassDestroy",
+        "_hsdClassAmnesia",
+        "_hsdClassInfoInit",
+        "hsdNew",
+        "hsdSearchClassInfo"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E7B78",
+        "ClassInfoHash": "lbl_80349D58",
+        "ClassMemoryEntries": "lbl_80349D50",
+        "ClassMemoryEntryCount": "lbl_80349D54",
+        "_hsdClassInit": "_hsdClassInit",
+        "_hsdClassRelease": "_hsdClassRelease",
+        "hsdClass": "lbl_802E7B78"
+      }
+    },
+    "class_8021AF84": {
+      "symbols": [
+        "GetMemoryEntry"
+      ],
+      "imports": {
+        "@82": "lbl_802E7C80",
+        "@13": "lbl_80348F40",
+        "ClassMemoryEntryCount": "lbl_80349D54",
+        "ClassMemoryEntries": "lbl_80349D50"
+      }
+    },
+    "class_8021B1D0": {
+      "symbols": [
+        "hsdAllocMemPiece"
+      ],
+      "imports": {
+        "ClassMemoryEntryCount": "lbl_80349D54"
+      }
+    },
+    "class_8021B440": {
+      "symbols": [
+        "_hsdClassInit"
+      ]
+    },
+    "class_8021B448": {
+      "symbols": [
+        "_hsdClassRelease"
+      ]
+    },
+    "class_data_802E7B78": {
+      "symbols": [
+        "hsdClass",
+        "@14",
+        "@15",
+        "unused1",
+        "unused2",
+        "unused3",
+        "unused4",
+        "@82",
+        "@148",
+        "@149",
+        "@194",
+        "unused5",
+        "@317",
+        "@318"
+      ],
+      "exports": {
+        "hsdClass": "lbl_802E7B78",
+        "@14": "lbl_802E7BB4",
+        "@15": "lbl_802E7BEC",
+        "@82": "lbl_802E7C80"
+      },
+      "imports": {
+        "_hsdClassInfoInit": "_hsdClassInfoInit"
+      },
+      "align": {
+        "unused1": 4,
+        "unused2": 4,
+        "unused3": 4,
+        "unused4": 4,
+        "@82": 4,
+        "@148": 4,
+        "@194": 4,
+        "unused5": 4,
+        "@317": 4
+      }
+    },
+    "class_sdata_80348F40": {
+      "symbols": [
+        "@13"
+      ],
+      "exports": {
+        "@13": "lbl_80348F40"
+      }
+    },
+    "class_sbss_80349D50": {
+      "symbols": [
+        "ClassMemoryEntries",
+        "ClassMemoryEntryCount",
+        "ClassInfoHash"
+      ],
+      "exports": {
+        "ClassMemoryEntries": "lbl_80349D50",
+        "ClassMemoryEntryCount": "lbl_80349D54",
+        "ClassInfoHash": "lbl_80349D58"
+      }
+    }
+  }
+}

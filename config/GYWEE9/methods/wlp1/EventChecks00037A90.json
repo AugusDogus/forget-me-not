@@ -1,0 +1,19 @@
+{
+  "source": "wlp1/methods/EventChecks00037A90.cpp",
+  "units": {
+    "EventChecks_00037A90": {
+      "symbols": [
+        "AwaitCardMenuFileOpen"
+      ]
+    },
+    "EventChecks_00037D0C": {
+      "symbols": [
+        "AwaitCardMenuSpaceDialog"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "source": "game/methods/Actions80136260.cpp",
+  "units": {
+    "Actions_80136260": {
+      "symbols": [
+        "CheckScheduledFarmOrderEvents"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "source": "libs/doshin/src/charPipeline/skinning/SKNMath.c",
+  "units": {
+    "SKNMath": {
+      "symbols": [
+        "SKN1Vecs16Norms16",
+        "SKN2Vecs16Norms16NoTouch",
+        "SKNAccVecs16Norms16Iu16"
+      ]
+    }
+  }
+}

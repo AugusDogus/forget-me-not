@@ -1,0 +1,129 @@
+{
+  "source": "game/SoundBankLists.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "SoundBankNames": {
+      "symbols": [
+        "endingName",
+        "event01Name",
+        "event02Name",
+        "event03Name",
+        "event04Name",
+        "event05Name",
+        "event06Name",
+        "event07Name",
+        "event08Name",
+        "mini01Name",
+        "mini02Name",
+        "nameEntryName",
+        "record2Name",
+        "record4Name",
+        "subName",
+        "titleName"
+      ],
+      "exports": {
+        "endingName": "lbl_803483A8",
+        "event01Name": "lbl_803483B0",
+        "event02Name": "lbl_803483B8",
+        "event03Name": "lbl_803483C0",
+        "event04Name": "lbl_803483C8",
+        "event05Name": "lbl_803483D0",
+        "event06Name": "lbl_803483D8",
+        "event07Name": "lbl_803483E0",
+        "event08Name": "lbl_803483E8",
+        "mini01Name": "lbl_803483F0",
+        "mini02Name": "lbl_803483F8",
+        "nameEntryName": "lbl_80348400",
+        "record2Name": "lbl_80348408",
+        "record4Name": "lbl_80348410",
+        "subName": "lbl_80348418",
+        "titleName": "lbl_8034841C"
+      },
+      "align": {
+        "event01Name": 4,
+        "mini02Name": 4,
+        "nameEntryName": 4,
+        "record2Name": 4
+      }
+    },
+    "SoundBankSongs": {
+      "symbols": [
+        "bokujyo01Songs",
+        "bokujyo02Songs",
+        "endingSongs",
+        "event01Songs",
+        "event02Songs",
+        "event03Songs",
+        "event04Songs",
+        "event05Songs",
+        "event06Songs",
+        "event07Songs",
+        "event08Songs",
+        "kankyou01Songs",
+        "kankyou02Songs",
+        "kankyou03Songs",
+        "kankyou04Songs",
+        "kankyou05Songs",
+        "mini01Songs",
+        "mini02Songs",
+        "nameEntrySongs",
+        "record01Songs",
+        "record03Songs",
+        "record05Songs",
+        "record06Songs",
+        "record07Songs",
+        "record08Songs",
+        "record09Songs",
+        "record10Songs",
+        "record2Songs",
+        "record4Songs",
+        "subSongs",
+        "titleSongs"
+      ],
+      "exports": {
+        "bokujyo01Songs": "lbl_8034B078",
+        "bokujyo02Songs": "lbl_8034B07C",
+        "endingSongs": "lbl_8034B080",
+        "event01Songs": "lbl_8034B084",
+        "event02Songs": "lbl_8034B088",
+        "event03Songs": "lbl_8034B08C",
+        "event04Songs": "lbl_8034B090",
+        "event05Songs": "lbl_8034B094",
+        "event06Songs": "lbl_8034B098",
+        "event07Songs": "lbl_8034B09C",
+        "event08Songs": "lbl_8034B0A0",
+        "kankyou01Songs": "lbl_8034B0A4",
+        "kankyou02Songs": "lbl_8034B0A8",
+        "kankyou03Songs": "lbl_8034B0AC",
+        "kankyou04Songs": "lbl_8034B0B0",
+        "kankyou05Songs": "lbl_8034B0B4",
+        "mini01Songs": "lbl_8034B0B8",
+        "mini02Songs": "lbl_8034B0BC",
+        "nameEntrySongs": "lbl_8034B0C0",
+        "record01Songs": "lbl_8034B0C4",
+        "record03Songs": "lbl_8034B0C8",
+        "record05Songs": "lbl_8034B0CC",
+        "record06Songs": "lbl_8034B0D0",
+        "record07Songs": "lbl_8034B0D4",
+        "record08Songs": "lbl_8034B0D8",
+        "record09Songs": "lbl_8034B0DC",
+        "record10Songs": "lbl_8034B0E0",
+        "record2Songs": "lbl_8034B0E4",
+        "record4Songs": "lbl_8034B0E8",
+        "subSongs": "lbl_8034B0EC",
+        "titleSongs": "lbl_8034B0F0"
+      }
+    },
+    "SoundVolumeStreams": {
+      "symbols": [
+        "group2Streams"
+      ],
+      "exports": {
+        "group2Streams": "lbl_8034B108"
+      }
+    }
+  }
+}

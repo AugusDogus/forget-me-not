@@ -1,0 +1,65 @@
+{
+  "source": "game/MapCollisionData.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "MapCollisionData": {
+      "symbols": [
+        "Reset__12MapListenersFv",
+        "Load__12MapListenersFPv",
+        "__vt__12MapListeners",
+        "@60",
+        "__vt__16MapCollisionSlot"
+      ],
+      "align": {
+        ".data": 4,
+        "__vt__16MapCollisionSlot": 4
+      },
+      "exports": {
+        "@60": "lbl_80299DEC"
+      }
+    },
+    "MapCollisionData_80021EF8": {
+      "symbols": [
+        "Reset__16MapCollisionSlotFv",
+        "Load__16MapCollisionSlotFPv",
+        "Release__16MapCollisionSlotFv",
+        "Ready__16MapCollisionSlotCFv",
+        "Reset__15MapEntryArchiveFv",
+        "Load__15MapEntryArchiveFPv",
+        "Release__15MapEntryArchiveFv",
+        "Ready__15MapEntryArchiveCFv",
+        "Reset__20RoomCollisionArchiveFv",
+        "Load__20RoomCollisionArchiveFPv",
+        "Release__20RoomCollisionArchiveFv",
+        "Ready__20RoomCollisionArchiveCFv",
+        "Reset__21FieldCollisionArchiveFv",
+        "Load__21FieldCollisionArchiveFPv",
+        "Release__21FieldCollisionArchiveFv",
+        "Ready__21FieldCollisionArchiveCFv",
+        "Reset__15MapSoundArchiveFv",
+        "Load__15MapSoundArchiveFPv",
+        "Release__15MapSoundArchiveFv",
+        "Ready__15MapSoundArchiveCFv",
+        "__vt__15MapEntryArchive",
+        "__vt__20RoomCollisionArchive",
+        "__vt__21FieldCollisionArchive",
+        "__vt__15MapSoundArchive",
+        "@231",
+        "__vt__13MapSoundTable",
+        "@232"
+      ],
+      "align": {
+        ".data": 4,
+        ".sdata2": 4
+      },
+      "imports": {
+        "@60": "lbl_80299DEC"
+      }
+    },
+    "MapCollisionData_800227D4": {
+      "symbols": [
+        "__dt__13MapSoundTableFv"
+      ]
+    }
+  }
+}

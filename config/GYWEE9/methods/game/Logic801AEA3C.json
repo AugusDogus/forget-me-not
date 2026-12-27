@@ -1,0 +1,54 @@
+{
+  "source": "game/methods/Logic801AEA3C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_801AEA3C": {
+      "symbols": [
+        "ConfigureSolidShadowStage"
+      ],
+      "imports": {
+        "@17": "lbl_8034BE58",
+        "Apply__8TevSetupFv": "ApplyTevSetup"
+      }
+    },
+    "Logic_801AEB84": {
+      "symbols": [
+        "ConfigureTexturedShadowStage"
+      ],
+      "imports": {
+        "@17": "lbl_8034BE58",
+        "Apply__8TevSetupFv": "ApplyTevSetup"
+      }
+    },
+    "Logic_801AED0C": {
+      "symbols": [
+        "ConfigureLampTextureStage"
+      ],
+      "imports": {
+        "@37": "lbl_8034BE5C",
+        "Apply__8TevSetupFv": "ApplyTevSetup"
+      }
+    },
+    "Logic_801AF170": {
+      "symbols": [
+        "ConfigureShadowReceiverMaterial"
+      ],
+      "imports": {
+        "Apply__8TevSetupFv": "ApplyTevSetup"
+      }
+    },
+    "Constants_8034BE58": {
+      "symbols": [
+        "@17",
+        "@37"
+      ],
+      "exports": {
+        "@17": "lbl_8034BE58",
+        "@37": "lbl_8034BE5C"
+      }
+    }
+  }
+}

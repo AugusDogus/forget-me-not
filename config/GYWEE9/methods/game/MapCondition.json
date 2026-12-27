@@ -1,0 +1,17 @@
+{
+  "source": "game/MapCondition.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "MapCondition": {
+      "symbols": [
+        "MapCondition__FUl",
+        "__sinit_MapCondition_cpp",
+        ".ctors",
+        ".data"
+      ],
+      "exports": {
+        "__sinit_MapCondition_cpp": "__sinit_MapCondition_cpp"
+      }
+    }
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "source": "game/methods/Destroy8006.cpp",
+  "units": {
+    "Destroy_80064018": {
+      "symbols": [
+        "__dt__14Class_802A9064Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802A9064": "lbl_802A9064"
+      },
+      "exports": {
+        "__dt__14Class_802A9064Fv": "fn_80064018"
+      }
+    },
+    "Destroy_80065028": {
+      "symbols": [
+        "__dt__14ResidentActionFv"
+      ],
+      "imports": {
+        "__vt__14ResidentAction": "lbl_802A9AC4"
+      },
+      "exports": {
+        "__dt__14ResidentActionFv": "fn_80065028"
+      }
+    },
+    "Destroy_8006542C": {
+      "symbols": [
+        "__dt__14Class_802A9A8CFv"
+      ],
+      "imports": {
+        "__vt__14ResidentAction": "lbl_802A9AC4",
+        "__vt__14Class_802A9A8C": "lbl_802A9A8C"
+      },
+      "exports": {
+        "__dt__14Class_802A9A8CFv": "fn_8006542C"
+      }
+    },
+    "Destroy_80065948": {
+      "symbols": [
+        "__dt__14Class_802A9A54Fv",
+        "__dt__14Class_802A9A1CFv",
+        "__dt__14Class_802A99E4Fv"
+      ],
+      "imports": {
+        "__vt__14ResidentAction": "lbl_802A9AC4",
+        "__vt__14Class_802A9A54": "lbl_802A9A54",
+        "__vt__14Class_802A9A1C": "lbl_802A9A1C",
+        "__vt__14Class_802A99E4": "lbl_802A99E4"
+      },
+      "exports": {
+        "__dt__14Class_802A9A54Fv": "fn_80065948",
+        "__dt__14Class_802A9A1CFv": "fn_800659A4",
+        "__dt__14Class_802A99E4Fv": "fn_80065A00"
+      }
+    },
+    "Destroy_80065AE0": {
+      "symbols": [
+        "__dt__14Class_802A99ACFv"
+      ],
+      "imports": {
+        "__vt__14ResidentAction": "lbl_802A9AC4",
+        "__vt__14Class_802A99AC": "lbl_802A99AC"
+      },
+      "exports": {
+        "__dt__14Class_802A99ACFv": "fn_80065AE0"
+      }
+    },
+    "Destroy_80065BA4": {
+      "symbols": [
+        "__dt__14Class_802A9974Fv"
+      ],
+      "imports": {
+        "__vt__14ResidentAction": "lbl_802A9AC4",
+        "__vt__14Class_802A9974": "lbl_802A9974"
+      },
+      "exports": {
+        "__dt__14Class_802A9974Fv": "fn_80065BA4"
+      }
+    },
+    "Destroy_800688C8": {
+      "symbols": [
+        "__dt__14Class_802A9788Fv"
+      ],
+      "imports": {
+        "__vt__14ResidentAction": "lbl_802A9AC4",
+        "__vt__14Class_802A9788": "lbl_802A9788"
+      },
+      "exports": {
+        "__dt__14Class_802A9788Fv": "fn_800688C8"
+      }
+    },
+    "Destroy_800696AC": {
+      "symbols": [
+        "__dt__14Class_802A9730Fv",
+        "__dt__14Class_802A973CFv"
+      ],
+      "imports": {
+        "__vt__14Class_80297B38": "__vt__10PackedBits",
+        "__vt__14Class_80297B2C": "__vt__10BitMask<3>",
+        "__vt__14Class_802A9730": "lbl_802A9730",
+        "__vt__14Class_802A973C": "lbl_802A973C",
+        "DestroyPackedArray": "__dt__11PackedArrayFv"
+      },
+      "exports": {
+        "__dt__14Class_802A9730Fv": "fn_800696AC",
+        "__dt__14Class_802A973CFv": "fn_8006972C"
+      }
+    },
+    "Destroy_8006DF5C": {
+      "symbols": [
+        "__dt__14Class_802A9528Fv"
+      ],
+      "imports": {
+        "__vt__14ResidentAction": "lbl_802A9AC4",
+        "__vt__14Class_802A9528": "lbl_802A9528"
+      },
+      "exports": {
+        "__dt__14Class_802A9528Fv": "fn_8006DF5C"
+      }
+    },
+    "Destroy_8006E048": {
+      "symbols": [
+        "__dt__14Class_802A94F0Fv"
+      ],
+      "imports": {
+        "__vt__14ResidentAction": "lbl_802A9AC4",
+        "__vt__14Class_802A94F0": "lbl_802A94F0"
+      },
+      "exports": {
+        "__dt__14Class_802A94F0Fv": "fn_8006E048"
+      }
+    },
+    "Destroy_8006ED10": {
+      "symbols": [
+        "__dt__14Class_802A9448Fv"
+      ],
+      "imports": {
+        "__vt__14ResidentAction": "lbl_802A9AC4",
+        "__vt__14Class_802A9448": "lbl_802A9448"
+      },
+      "exports": {
+        "__dt__14Class_802A9448Fv": "fn_8006ED10"
+      }
+    },
+    "Destroy_8006F5DC": {
+      "symbols": [
+        "__dt__14Class_802A93D8Fv"
+      ],
+      "imports": {
+        "__vt__14ResidentAction": "lbl_802A9AC4",
+        "__vt__14Class_802A93D8": "lbl_802A93D8"
+      },
+      "exports": {
+        "__dt__14Class_802A93D8Fv": "fn_8006F5DC"
+      }
+    },
+    "Destroy_8006FA10": {
+      "symbols": [
+        "__dt__14Class_802A9368Fv"
+      ],
+      "imports": {
+        "__vt__14ResidentAction": "lbl_802A9AC4",
+        "__vt__14Class_802A9368": "lbl_802A9368"
+      },
+      "exports": {
+        "__dt__14Class_802A9368Fv": "fn_8006FA10"
+      }
+    },
+    "Destroy_8006FB0C": {
+      "symbols": [
+        "__dt__14Class_802A9330Fv"
+      ],
+      "imports": {
+        "__vt__14ResidentAction": "lbl_802A9AC4",
+        "__vt__14Class_802A9330": "lbl_802A9330"
+      },
+      "exports": {
+        "__dt__14Class_802A9330Fv": "fn_8006FB0C"
+      }
+    },
+    "ResidentAction28And29Tables": {
+      "symbols": [
+        "__vt__14Class_802A9330",
+        "__vt__14Class_802A9368"
+      ],
+      "exports": {
+        "__vt__14Class_802A9330": "lbl_802A9330",
+        "__vt__14Class_802A9368": "lbl_802A9368"
+      },
+      "imports": {
+        "__dt__14Class_802A9330Fv": "fn_8006FB0C",
+        "Finished__14ResidentActionFv": "IsDefaultResidentActionFinished",
+        "Handle__14Class_802A9330FUl": "UpdateResidentRoomPartnerSearch",
+        "Change__14ResidentActionFUl": "ChangeDefaultResidentAction",
+        "Interrupt__14Class_802A9330FUl": "TryStartResidentRoomPartnerInteraction",
+        "Advance__14ResidentActionFb": "AdvanceDefaultResidentAction",
+        "Update__14ResidentActionFv": "DefaultResidentActionUpdate",
+        "Event__14Class_802A9330FPv": "HandleResidentRoomPartnerSearchEvent",
+        "Test__14ResidentActionFv": "TestDefaultResidentAction",
+        "Ready__14ResidentActionFv": "IsDefaultResidentActionReady",
+        "Busy__14ResidentActionFv": "IsDefaultResidentActionBusy",
+        "Query__14Class_802A9330FPv": "QueryResidentRoomPartnerSearchTarget",
+        "__dt__14Class_802A9368Fv": "fn_8006FA10",
+        "Handle__14ResidentActionFUl": "HandleDefaultResidentAction",
+        "Change__14Class_802A9368FUl": "TryFinishChildPutDown",
+        "Interrupt__14ResidentActionFUl": "InterruptDefaultResidentAction",
+        "Event__14Class_802A9368FPv": "HandleChildPutDownEvent",
+        "Query__14Class_802A9368FPv": "QueryChildPutDownTarget"
+      }
+    },
+    "ResidentAction26Table": {
+      "symbols": [
+        "__vt__14Class_802A93D8"
+      ],
+      "exports": {
+        "__vt__14Class_802A93D8": "lbl_802A93D8"
+      },
+      "imports": {
+        "__dt__14Class_802A93D8Fv": "fn_8006F5DC",
+        "Finished__14ResidentActionFv": "IsDefaultResidentActionFinished",
+        "Handle__14ResidentActionFUl": "HandleDefaultResidentAction",
+        "Change__14Class_802A93D8FUl": "TryFinishChildPickup",
+        "Interrupt__14ResidentActionFUl": "InterruptDefaultResidentAction",
+        "Advance__14ResidentActionFb": "AdvanceDefaultResidentAction",
+        "Update__14ResidentActionFv": "DefaultResidentActionUpdate",
+        "Event__14Class_802A93D8FPv": "HandleChildPickupEvent",
+        "Test__14ResidentActionFv": "TestDefaultResidentAction",
+        "Ready__14ResidentActionFv": "IsDefaultResidentActionReady",
+        "Busy__14ResidentActionFv": "IsDefaultResidentActionBusy",
+        "Query__14Class_802A93D8FPv": "QueryChildPickupTarget"
+      }
+    },
+    "ResidentAction24Table": {
+      "symbols": [
+        "__vt__14Class_802A9448"
+      ],
+      "exports": {
+        "__vt__14Class_802A9448": "lbl_802A9448"
+      },
+      "imports": {
+        "__dt__14Class_802A9448Fv": "fn_8006ED10",
+        "Finished__14ResidentActionFv": "IsDefaultResidentActionFinished",
+        "Handle__14ResidentActionFUl": "HandleDefaultResidentAction",
+        "Change__14Class_802A9448FUl": "TryFinishInteractiveChildPutDown",
+        "Interrupt__14ResidentActionFUl": "InterruptDefaultResidentAction",
+        "Advance__14ResidentActionFb": "AdvanceDefaultResidentAction",
+        "Update__14ResidentActionFv": "DefaultResidentActionUpdate",
+        "Event__14Class_802A9448FPv": "HandleInteractiveChildPutDownEvent",
+        "Test__14ResidentActionFv": "TestDefaultResidentAction",
+        "Ready__14ResidentActionFv": "IsDefaultResidentActionReady",
+        "Busy__14ResidentActionFv": "IsDefaultResidentActionBusy",
+        "Query__14Class_802A9448FPv": "QueryInteractiveChildPutDownTarget"
+      }
+    },
+    "ResidentAction20And21Tables": {
+      "symbols": [
+        "__vt__14Class_802A94F0",
+        "__vt__14Class_802A9528"
+      ],
+      "exports": {
+        "__vt__14Class_802A94F0": "lbl_802A94F0",
+        "__vt__14Class_802A9528": "lbl_802A9528"
+      },
+      "imports": {
+        "__dt__14Class_802A94F0Fv": "fn_8006E048",
+        "Finished__14ResidentActionFv": "IsDefaultResidentActionFinished",
+        "Handle__14ResidentActionFUl": "HandleDefaultResidentAction",
+        "Change__14Class_802A94F0FUl": "TryFinishInteractiveChildPickup",
+        "Interrupt__14ResidentActionFUl": "InterruptDefaultResidentAction",
+        "Advance__14ResidentActionFb": "AdvanceDefaultResidentAction",
+        "Update__14ResidentActionFv": "DefaultResidentActionUpdate",
+        "Event__14Class_802A94F0FPv": "HandleInteractiveChildPickupEvent",
+        "Test__14ResidentActionFv": "TestDefaultResidentAction",
+        "Ready__14ResidentActionFv": "IsDefaultResidentActionReady",
+        "Busy__14ResidentActionFv": "IsDefaultResidentActionBusy",
+        "Query__14Class_802A94F0FPv": "QueryInteractiveChildPickupTarget",
+        "__dt__14Class_802A9528Fv": "fn_8006DF5C",
+        "Change__14Class_802A9528FUl": "TryRestoreChildMotionAfterWait",
+        "Event__14ResidentActionFPv": "HandleDefaultResidentActionEvent",
+        "Query__14Class_802A9528FPv": "QueryChildWaitExitTarget"
+      }
+    },
+    "ResidentAction12Table": {
+      "symbols": [
+        "__vt__14Class_802A9788"
+      ],
+      "exports": {
+        "__vt__14Class_802A9788": "lbl_802A9788"
+      },
+      "imports": {
+        "__dt__14Class_802A9788Fv": "fn_800688C8",
+        "Finished__14ResidentActionFv": "IsDefaultResidentActionFinished",
+        "Handle__14Class_802A9788FUl": "UpdateResidentSequenceMotionTimers",
+        "Change__14Class_802A9788FUl": "TryChangeResidentSequenceMotion",
+        "Interrupt__14ResidentActionFUl": "InterruptDefaultResidentAction",
+        "Advance__14Class_802A9788Fb": "AdvanceResidentSequenceMotion",
+        "Update__14ResidentActionFv": "DefaultResidentActionUpdate",
+        "Event__14Class_802A9788FPv": "HandleResidentSequenceMotionEvent",
+        "Test__14ResidentActionFv": "TestDefaultResidentAction",
+        "Ready__14ResidentActionFv": "IsDefaultResidentActionReady",
+        "Busy__14ResidentActionFv": "IsDefaultResidentActionBusy",
+        "Query__14Class_802A9788FPv": "QueryResidentSequenceMotionTarget"
+      }
+    },
+    "ResidentActionBaseTables": {
+      "symbols": [
+        "__vt__14Class_802A9974",
+        "__vt__14Class_802A99AC",
+        "__vt__14Class_802A99E4",
+        "__vt__14Class_802A9A1C",
+        "__vt__14Class_802A9A54",
+        "__vt__14Class_802A9A8C",
+        "__vt__14ResidentAction"
+      ],
+      "exports": {
+        "__vt__14Class_802A9974": "lbl_802A9974",
+        "__vt__14Class_802A99AC": "lbl_802A99AC",
+        "__vt__14Class_802A99E4": "lbl_802A99E4",
+        "__vt__14Class_802A9A1C": "lbl_802A9A1C",
+        "__vt__14Class_802A9A54": "lbl_802A9A54",
+        "__vt__14Class_802A9A8C": "lbl_802A9A8C",
+        "__vt__14ResidentAction": "lbl_802A9AC4"
+      },
+      "imports": {
+        "__dt__14Class_802A9974Fv": "fn_80065BA4",
+        "Finished__14ResidentActionFv": "IsDefaultResidentActionFinished",
+        "Handle__14ResidentActionFUl": "HandleDefaultResidentAction",
+        "Change__14Class_802A9974FUl": "AdvanceResidentTargetInteraction",
+        "Interrupt__14Class_802A9974FUl": "TryStartResidentTargetInteraction",
+        "Advance__14ResidentActionFb": "AdvanceDefaultResidentAction",
+        "Update__14ResidentActionFv": "DefaultResidentActionUpdate",
+        "Event__14ResidentActionFPv": "HandleDefaultResidentActionEvent",
+        "Test__14ResidentActionFv": "TestDefaultResidentAction",
+        "Ready__14ResidentActionFv": "IsDefaultResidentActionReady",
+        "Busy__14ResidentActionFv": "IsDefaultResidentActionBusy",
+        "Query__14Class_802A9974FPv": "QueryResidentInteractionCheckTarget",
+        "__dt__14Class_802A99ACFv": "fn_80065AE0",
+        "Handle__14Class_802A99ACFUl": "HandleResidentTemporaryMotionOverride",
+        "Change__14Class_802A99ACFUl": "RestoreResidentMotionAfterOverride",
+        "Interrupt__14Class_802A99ACFUl": "InterruptResidentTemporaryMotion",
+        "Query__14Class_802A99ACFPv": "QueryResidentTemporaryMotionTarget",
+        "__dt__14Class_802A99E4Fv": "fn_80065A00",
+        "Handle__14Class_802A99E4FUl": "HandleResidentPriorityOverride",
+        "Change__14Class_802A99E4FUl": "FinishResidentActionOverride",
+        "Interrupt__14Class_802A99E4FUl": "InterruptResidentPriorityOverride",
+        "Query__14Class_802A99E4FPv": "QueryResidentPriorityOverrideTarget",
+        "__dt__14Class_802A9A1CFv": "fn_800659A4",
+        "Handle__14Class_802A9A1CFUl": "HandleResidentReadyTransition",
+        "Change__14ResidentActionFUl": "ChangeDefaultResidentAction",
+        "Interrupt__14ResidentActionFUl": "InterruptDefaultResidentAction",
+        "Test__14Class_802A9A1CFv": "TestResidentReadyTransition",
+        "Ready__14Class_802A9A1CFv": "IsResidentTransitionReady",
+        "Query__14Class_802A9A1CFPv": "QueryResidentReadyTransitionTarget",
+        "__dt__14Class_802A9A54Fv": "fn_80065948",
+        "Handle__14Class_802A9A54FUl": "HandleResidentCompletionTransition",
+        "Test__14Class_802A9A54Fv": "TestResidentCompletionTransition",
+        "Query__14Class_802A9A54FPv": "QueryResidentCompletionTransitionTarget",
+        "__dt__14Class_802A9A8CFv": "fn_8006542C",
+        "Handle__14Class_802A9A8CFUl": "HandleResidentIdleAction",
+        "Advance__14Class_802A9A8CFb": "AdvanceFallbackResidentAction",
+        "Event__14Class_802A9A8CFPv": "HandleFallbackResidentActionEvent",
+        "Query__14Class_802A9A8CFPv": "QueryResidentIdleActionTarget",
+        "__dt__14ResidentActionFv": "fn_80065028"
+      }
+    }
+  }
+}

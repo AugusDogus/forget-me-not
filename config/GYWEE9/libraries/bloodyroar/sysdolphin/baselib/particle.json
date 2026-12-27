@@ -1,0 +1,131 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/particle.c",
+  "units": {
+    "particle": {
+      "symbols": [
+        "psInit"
+      ],
+      "imports": {
+        "...bss.0": "lbl_80341C20",
+        "psCallbackTable": "lbl_80349D68",
+        "psInitParticleList": "_psLinkInit",
+        "psParticleCount": "lbl_80349D76",
+        "psParticlePeak": "lbl_80349D70"
+      }
+    },
+    "particle_2": {
+      "symbols": [
+        "psSetTargetJObj",
+        "psClearPointJObj"
+      ],
+      "imports": {
+        "@618": "lbl_802E81D0",
+        "@619": "lbl_802E81DC",
+        "psPointJObjs": "lbl_80342220"
+      }
+    },
+    "particle_802224E4": {
+      "symbols": [
+        "psInitDataBankLocate"
+      ]
+    },
+    "particle_80222820": {
+      "symbols": [
+        "psInitDataBank"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E8170",
+        "...bss.0": "lbl_80341C20",
+        "OSPanic": "GameDebugReport"
+      }
+    },
+    "particle_80222AE0": {
+      "symbols": [
+        "psGenerateParticle0"
+      ],
+      "imports": {
+        "psGetNewIDNum": "kar_psinterpret__near_80430270",
+        "@494": "lbl_8034C558",
+        "@495": "lbl_8034C55C"
+      }
+    },
+    "particle_80222F10": {
+      "symbols": [
+        "psKillAllParticles"
+      ],
+      "imports": {
+        "psGetParticleList": "_psListGetFirst",
+        "psRemoveParticle": "_psListDelete"
+      }
+    },
+    "particle_data_802E8170": {
+      "symbols": [
+        "@206",
+        "@207",
+        "@208",
+        "@618",
+        "@619"
+      ],
+      "exports": {
+        "@206": "lbl_802E8170",
+        "@618": "lbl_802E81D0",
+        "@619": "lbl_802E81DC"
+      },
+      "align": {
+        "@207": 4,
+        "@208": 4,
+        "@618": 4,
+        "@619": 4
+      }
+    },
+    "particle_bss_80341C20": {
+      "symbols": [
+        "psRefBanks",
+        "psTexGroupCounts",
+        "psTexBanks",
+        "psFormBanks",
+        "psCmdCounts",
+        "psCmdBanks",
+        "psPointJObjs"
+      ],
+      "exports": {
+        "psRefBanks": "lbl_80341C20",
+        "psTexBanks": "lbl_80341E20",
+        "psFormBanks": "lbl_80341F20",
+        "psCmdCounts": "lbl_80342020",
+        "psCmdBanks": "lbl_80342120",
+        "psPointJObjs": "lbl_80342220"
+      }
+    },
+    "particle_sbss_80349D68": {
+      "symbols": [
+        "psCallbackTable",
+        "psAppSRTPeak",
+        "psGeneratorPeak",
+        "psParticlePeak",
+        "psAppSRTCount",
+        "psGeneratorCount",
+        "psParticleCount"
+      ],
+      "exports": {
+        "psCallbackTable": "lbl_80349D68",
+        "psAppSRTPeak": "lbl_80349D6C",
+        "psGeneratorPeak": "lbl_80349D6E",
+        "psParticlePeak": "lbl_80349D70",
+        "psAppSRTCount": "lbl_80349D72",
+        "psGeneratorCount": "lbl_80349D74",
+        "psParticleCount": "lbl_80349D76"
+      }
+    },
+    "particle_sdata2_8034C558": {
+      "symbols": [
+        "@494",
+        "@495"
+      ],
+      "exports": {
+        "@494": "lbl_8034C558",
+        "@495": "lbl_8034C55C"
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "source": "game/methods/Logic801A8DB8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_801A8DB8": {
+      "symbols": [
+        "StartLinkProtocol"
+      ]
+    },
+    "Logic_801A8E34": {
+      "symbols": [
+        "StepLinkProtocol"
+      ]
+    },
+    "Logic_801A8ED4": {
+      "symbols": [
+        "DrawLinkProtocolStage"
+      ]
+    },
+    "Logic_801A8F5C": {
+      "symbols": [
+        "UpdateLinkConnectStage"
+      ]
+    },
+    "Logic_801A9028": {
+      "symbols": [
+        "EnterLinkHeaderExchange"
+      ]
+    },
+    "Logic_801A9064": {
+      "symbols": [
+        "UpdateLinkHeaderExchange"
+      ]
+    },
+    "Logic_801A90DC": {
+      "symbols": [
+        "EnterLinkReplyCheck"
+      ]
+    },
+    "Logic_801A9164": {
+      "symbols": [
+        "UpdateLinkReplyCheck"
+      ]
+    },
+    "Logic_801A928C": {
+      "symbols": [
+        "EnterLinkDecisionStage"
+      ]
+    },
+    "Logic_801A92E8": {
+      "symbols": [
+        "UpdateLinkDecisionStage"
+      ]
+    },
+    "Logic_801A9440": {
+      "symbols": [
+        "UpdateLinkDataExchange"
+      ]
+    }
+  }
+}

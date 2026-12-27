@@ -1,0 +1,99 @@
+{
+  "source": "wlp0/methods/Actions0002047C.cpp",
+  "units": {
+    "Actions_0002047C": {
+      "symbols": [
+        "DeleteRoomEntries"
+      ]
+    },
+    "Actions_0002068C": {
+      "symbols": [
+        "DrawMinigameRoomParticles"
+      ],
+      "imports": {
+        "gCameraAlias": "gCamera"
+      }
+    },
+    "Actions_0002321C": {
+      "symbols": [
+        "RewindFacilityAnimation"
+      ]
+    },
+    "Actions_0002464C": {
+      "symbols": [
+        "DrawMiniLivingMenu"
+      ]
+    },
+    "Actions_00025734": {
+      "symbols": [
+        "DrawMiniFacilityOptionsMenu"
+      ]
+    },
+    "Actions_00025BF8": {
+      "symbols": [
+        "PromptMiniScheduleEvent"
+      ]
+    },
+    "Actions_00026298": {
+      "symbols": [
+        "DrawMiniItemBoxMenu"
+      ]
+    },
+    "Actions_00026AF4": {
+      "symbols": [
+        "ShowMiniRecordPlayPrompt"
+      ]
+    },
+    "Actions_00026C58": {
+      "symbols": [
+        "ShowMiniRecordStopPrompt"
+      ]
+    },
+    "Actions_00026DBC": {
+      "symbols": [
+        "ShowMiniRecordRemovalPrompt"
+      ]
+    },
+    "Actions_000274E8": {
+      "symbols": [
+        "ShowMiniIncubationMessage"
+      ]
+    },
+    "Actions_00027690": {
+      "symbols": [
+        "BeginMiniFacilityQuarterTurn"
+      ],
+      "imports": {
+        "@95": "lbl_1_rodata_1E80",
+        "@93": "lbl_1_rodata_1ED4",
+        "@94": "lbl_1_rodata_1ED8"
+      }
+    },
+    "Actions_00027770": {
+      "symbols": [
+        "BeginMiniFacilityReturnTurn"
+      ],
+      "imports": {
+        "@95": "lbl_1_rodata_1E80",
+        "@94": "lbl_1_rodata_1ED8",
+        "@93": "lbl_1_rodata_1ED4"
+      }
+    },
+    "FacilityTurnAngles": {
+      "symbols": [
+        "@93",
+        "@94"
+      ],
+      "exports": {
+        "@93": "lbl_1_rodata_1ED4",
+        "@94": "lbl_1_rodata_1ED8"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

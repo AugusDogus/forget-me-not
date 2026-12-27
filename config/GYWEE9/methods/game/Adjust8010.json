@@ -1,0 +1,80 @@
+{
+  "source": "game/methods/Adjust8010.cpp",
+  "units": {
+    "Adjust_80101AAC": {
+      "symbols": [
+        "@24@Dispatch__14Entry_80101AACFv",
+        "@24@Dispatch__14Entry_80101AB4Fv",
+        "@48@Dispatch__14Entry_80101ABCFv",
+        "@48@Dispatch__14Entry_80101AC4Fv",
+        "@72@Dispatch__14Entry_80101ACCFv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_80101AACFv": "DrawMapWater",
+        "Dispatch__14Entry_80101AB4Fv": "DestroyMapWater",
+        "Dispatch__14Entry_80101ABCFv": "UpdateMapWaterEffects",
+        "Dispatch__14Entry_80101AC4Fv": "DestroyMapWater",
+        "Dispatch__14Entry_80101ACCFv": "DestroyMapWater"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_80101AACFv": "fn_80101AAC",
+        "@24@Dispatch__14Entry_80101AB4Fv": "fn_80101AB4",
+        "@48@Dispatch__14Entry_80101ABCFv": "fn_80101ABC",
+        "@48@Dispatch__14Entry_80101AC4Fv": "fn_80101AC4",
+        "@72@Dispatch__14Entry_80101ACCFv": "fn_80101ACC"
+      }
+    },
+    "Adjust_80104B38": {
+      "symbols": [
+        "@24@Dispatch__14Entry_80104B38Fv",
+        "@24@Dispatch__14Entry_80104B40Fv",
+        "@48@Dispatch__14Entry_80104B48Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_80104B38Fv": "DrawDialogueWindow",
+        "Dispatch__14Entry_80104B40Fv": "DestroyDialogTask",
+        "Dispatch__14Entry_80104B48Fv": "DestroyDialogTask"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_80104B38Fv": "fn_80104B38",
+        "@24@Dispatch__14Entry_80104B40Fv": "fn_80104B40",
+        "@48@Dispatch__14Entry_80104B48Fv": "fn_80104B48"
+      }
+    },
+    "Adjust_8010B764": {
+      "symbols": [
+        "@1244@Dispatch__14Entry_8010B764Fv",
+        "@1268@Dispatch__14Entry_8010B76CFv",
+        "@1268@Dispatch__14Entry_8010B774Fv",
+        "@1292@Dispatch__14Entry_8010B77CFv",
+        "@1316@Dispatch__14Entry_8010B784Fv",
+        "@1244@Dispatch__14Entry_8010B78CFv",
+        "@24@Dispatch__14Entry_8010B794Fv",
+        "@48@Dispatch__14Entry_8010B79CFv",
+        "@72@Dispatch__14Entry_8010B7A4Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_8010B764Fv": "UpdateEventScene",
+        "Dispatch__14Entry_8010B76CFv": "DrawEventSceneModels",
+        "Dispatch__14Entry_8010B774Fv": "DestroyEventScene",
+        "Dispatch__14Entry_8010B77CFv": "DestroyEventScene",
+        "Dispatch__14Entry_8010B784Fv": "DestroyEventScene",
+        "Dispatch__14Entry_8010B78CFv": "DestroyEventScene",
+        "Dispatch__14Entry_8010B794Fv": "DestroyEventManager",
+        "Dispatch__14Entry_8010B79CFv": "DestroyEventManager",
+        "Dispatch__14Entry_8010B7A4Fv": "DestroyEventManager"
+      },
+      "exports": {
+        "@1244@Dispatch__14Entry_8010B764Fv": "fn_8010B764",
+        "@1268@Dispatch__14Entry_8010B76CFv": "fn_8010B76C",
+        "@1268@Dispatch__14Entry_8010B774Fv": "fn_8010B774",
+        "@1292@Dispatch__14Entry_8010B77CFv": "fn_8010B77C",
+        "@1316@Dispatch__14Entry_8010B784Fv": "fn_8010B784",
+        "@1244@Dispatch__14Entry_8010B78CFv": "fn_8010B78C",
+        "@24@Dispatch__14Entry_8010B794Fv": "fn_8010B794",
+        "@48@Dispatch__14Entry_8010B79CFv": "fn_8010B79C",
+        "@72@Dispatch__14Entry_8010B7A4Fv": "fn_8010B7A4"
+      }
+    }
+  }
+}

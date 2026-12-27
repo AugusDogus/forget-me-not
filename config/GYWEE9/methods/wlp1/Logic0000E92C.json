@@ -1,0 +1,111 @@
+{
+  "source": "wlp1/methods/Logic0000E92C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0000E6DC": {
+      "symbols": [
+        "PositionStorageIcons"
+      ],
+      "imports": {
+        "@452": "lbl_2_rodata_7DC",
+        "@39": "lbl_2_rodata_7A4",
+        "@455": "lbl_2_rodata_7C0",
+        "@40": "lbl_2_rodata_7A8",
+        "@38": "lbl_2_rodata_7AC",
+        "@453": "lbl_2_rodata_7A0"
+      }
+    },
+    "Logic_0000E92C": {
+      "symbols": [
+        "UpdateStoragePages"
+      ]
+    },
+    "Logic_0000EA3C": {
+      "symbols": [
+        "UpdateStorageHandIcon"
+      ],
+      "imports": {
+        "@38": "lbl_2_rodata_7AC",
+        "@39": "lbl_2_rodata_7A4",
+        "@40": "lbl_2_rodata_7A8"
+      }
+    },
+    "Logic_0000EBB8": {
+      "symbols": [
+        "UpdateStoragePageNumbers"
+      ]
+    },
+    "Logic_0000EC40": {
+      "symbols": [
+        "HighlightStorageSelection"
+      ]
+    },
+    "Logic_0000ED28": {
+      "symbols": [
+        "SelectStorageButton"
+      ]
+    },
+    "Logic_0000EE08": {
+      "symbols": [
+        "UpdateStorageCaption"
+      ],
+      "imports": {
+        "__ct__11StorageTextFv": "ConstructTemporaryTextBuffer",
+        "__dt__11StorageTextFv": "DestroyTemporaryTextBuffer"
+      }
+    },
+    "Logic_0000F060": {
+      "symbols": [
+        "LocateStorageSelection"
+      ]
+    },
+    "Logic_0000F16C": {
+      "symbols": [
+        "LocateStorageDestination"
+      ]
+    },
+    "Logic_0000F5A8": {
+      "symbols": [
+        "ExchangeStorageHandWithBag"
+      ]
+    },
+    "Logic_0000F754": {
+      "symbols": [
+        "ExchangeStorageHandWithBox"
+      ]
+    },
+    "Logic_0000F92C": {
+      "symbols": [
+        "ReverseStorageSelection"
+      ]
+    },
+    "Logic_0000FAAC": {
+      "symbols": [
+        "IsStorageGroupCompatible"
+      ]
+    },
+    "Logic_0000FB68": {
+      "symbols": [
+        "CompareStorageItems"
+      ]
+    },
+    "Logic_0000FD4C": {
+      "symbols": [
+        "ChooseStorageQuantity"
+      ]
+    },
+    "Logic_0000FFC0": {
+      "symbols": [
+        "BeginStorageSelection"
+      ]
+    },
+    "Logic_00010150": {
+      "symbols": [
+        "CompleteStorageSelection"
+      ]
+    }
+  }
+}

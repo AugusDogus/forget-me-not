@@ -1,0 +1,43 @@
+{
+  "source": "wlp0/states/SceneDrink.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "SceneDrink": {
+      "exports": {
+        "__sinit_SceneDrink_cpp": "__sinit_SceneDrink_cpp",
+        "drinkCamera": "lbl_1_data_B10",
+        "drinkCameraSide": "lbl_1_data_B54",
+        "drinkSource": "lbl_1_data_B98",
+        "SceneDrinkNorth": "lbl_1_data_AE0",
+        "SceneDrinkSouth": "lbl_1_data_AEC",
+        "SceneDrinkWest": "lbl_1_data_AF8",
+        "SceneDrinkEast": "lbl_1_data_B04",
+        "sceneDrinkTable": "lbl_1_data_C98"
+      },
+      "imports": {
+        "InitializeDrinkRound__10SceneDrinkFv": "InitializeDrinkRound",
+        "UpdateDrinkIntro__10SceneDrinkFP10StateEvent": "UpdateDrinkIntro",
+        "PauseDrinkRound__10SceneDrinkFv": "PauseDrinkRound",
+        "HandleDrinkPauseInput__10SceneDrinkFP10StateEvent": "HandleDrinkPauseInput",
+        "ResumeDrinkRound__10SceneDrinkFv": "ResumeDrinkRound",
+        "UpdateDrinkRound__10SceneDrinkFP10StateEvent": "UpdateDrinkRound",
+        "StartDrinkRound__10SceneDrinkFv": "StartDrinkRound",
+        "BeginDrinkResultsDelay__10SceneDrinkFv": "BeginDrinkResultsDelay",
+        "PollDrinkResultsDelay__10SceneDrinkFP10StateEvent": "PollDrinkResultsDelay",
+        "BeginDrinkResults__10SceneDrinkFv": "BeginDrinkResults",
+        "UpdateDrinkResults__10SceneDrinkFP10StateEvent": "UpdateDrinkResults",
+        "RecordDrinkWin__10SceneDrinkFv": "RecordDrinkWin",
+        "ExitAfterDrinkWin__10SceneDrinkFP10StateEvent": "ExitAfterDrinkWin",
+        "RecordDrinkLoss__10SceneDrinkFv": "RecordDrinkLoss",
+        "ExitAfterDrinkLoss__10SceneDrinkFP10StateEvent": "ExitAfterDrinkLoss",
+        "StartDrinkSceneFadeIn__10SceneDrinkFv": "StartDrinkSceneFadeIn",
+        "PollDrinkSceneFadeIn__10SceneDrinkFP10StateEvent": "PollDrinkSceneFadeIn",
+        "StartDrinkSceneFadeOut__10SceneDrinkFv": "StartDrinkSceneFadeOut",
+        "FinishDrinkSceneExit__10SceneDrinkFP10StateEvent": "FinishDrinkSceneExit"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

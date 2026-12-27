@@ -1,0 +1,81 @@
+{
+  "source": "game/Inventory.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "MoneyDestructor": {
+      "symbols": [
+        "__dt__5MoneyFv"
+      ],
+      "exports": {
+        "__dt__5MoneyFv": "DestroyMoneyRecord"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "RucksackDestructor": {
+      "symbols": [
+        "__dt__8RucksackFv"
+      ],
+      "exports": {
+        "__dt__8RucksackFv": "DestroyInventory"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "RucksackConstructor": {
+      "symbols": [
+        "__ct__8RucksackFv"
+      ],
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "InventoryTables": {
+      "symbols": [
+        "__vt__8Rucksack",
+        "__vt__5Money"
+      ],
+      "imports": {
+        "__dt__5MoneyFv": "DestroyMoneyRecord",
+        "__dt__8RucksackFv": "DestroyInventory",
+        "Serialize__5MoneyFPv": "SerializeMoneyAmount",
+        "Serialize__8RucksackFPv": "SerializeRucksack"
+      }
+    },
+    "InventorySave": {
+      "symbols": [
+        "Serialize__5MoneyFPv",
+        "Serialize__8RucksackFPv"
+      ],
+      "exports": {
+        "Serialize__5MoneyFPv": "SerializeMoneyAmount",
+        "Serialize__8RucksackFPv": "SerializeRucksack"
+      }
+    },
+    "InventoryThunks": {
+      "symbols": [
+        "@20@4@Serialize__5MoneyFPv",
+        "@20@4@__dt__5MoneyFv",
+        "@5160@4@Serialize__8RucksackFPv",
+        "@5160@4@__dt__8RucksackFv"
+      ],
+      "exports": {
+        "@20@4@Serialize__5MoneyFPv": "@20@4@Serialize__5MoneyFPv",
+        "@20@4@__dt__5MoneyFv": "@20@4@__dt__5MoneyFv",
+        "@5160@4@Serialize__8RucksackFPv": "@5160@4@Serialize__8RucksackFPv",
+        "@5160@4@__dt__8RucksackFv": "@5160@4@__dt__8RucksackFv"
+      },
+      "imports": {
+        "__dt__5MoneyFv": "DestroyMoneyRecord",
+        "__dt__8RucksackFv": "DestroyInventory",
+        "Serialize__5MoneyFPv": "SerializeMoneyAmount",
+        "Serialize__8RucksackFPv": "SerializeRucksack"
+      }
+    }
+  }
+}

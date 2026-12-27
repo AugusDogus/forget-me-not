@@ -1,0 +1,84 @@
+{
+  "source": "game/methods/Logic8007E248.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8007E248": {
+      "symbols": [
+        "FindSelectedResidentModel"
+      ]
+    },
+    "Logic_8007E354": {
+      "symbols": [
+        "FindResidentModelByVariant"
+      ]
+    },
+    "Logic_8007E3A0": {
+      "symbols": [
+        "SelectResidentModelVariant"
+      ]
+    },
+    "Logic_8007E4FC": {
+      "symbols": [
+        "ReleaseResidentModelVariants"
+      ]
+    },
+    "Logic_8007E55C": {
+      "symbols": [
+        "GetSelectedResidentVariant"
+      ]
+    },
+    "Logic_8007E610": {
+      "symbols": [
+        "FindDogModelSlot"
+      ]
+    },
+    "Logic_8007E688": {
+      "symbols": [
+        "AllocateAnimalModelStorage"
+      ],
+      "imports": {
+        "@192": "lbl_802AABE0"
+      }
+    },
+    "Logic_8007EB44": {
+      "symbols": [
+        "GetDogModelStorage"
+      ]
+    },
+    "Logic_8007EC4C": {
+      "symbols": [
+        "UpdateCharacters<18CharacterSlot<428>>__FP18CharacterSlot<428>l"
+      ],
+      "exports": {
+        "UpdateCharacters<18CharacterSlot<428>>__FP18CharacterSlot<428>l": "UpdateCatModelSlots"
+      }
+    },
+    "Logic_8007ECE4": {
+      "symbols": [
+        "UpdateCharacters<18CharacterSlot<408>>__FP18CharacterSlot<408>l"
+      ],
+      "exports": {
+        "UpdateCharacters<18CharacterSlot<408>>__FP18CharacterSlot<408>l": "UpdateAnimalModelSlots"
+      }
+    },
+    "Logic_8007ED7C": {
+      "symbols": [
+        "UpdateCharacters<18CharacterSlot<380>>__FP18CharacterSlot<380>l"
+      ],
+      "exports": {
+        "UpdateCharacters<18CharacterSlot<380>>__FP18CharacterSlot<380>l": "UpdateResidentModelSlots"
+      }
+    },
+    "CharacterDataName": {
+      "symbols": [
+        "@192"
+      ],
+      "exports": {
+        "@192": "lbl_802AABE0"
+      }
+    }
+  }
+}

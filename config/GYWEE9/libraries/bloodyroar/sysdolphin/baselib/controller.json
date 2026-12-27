@@ -1,0 +1,76 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/controller.c",
+  "units": {
+    "controller": {
+      "symbols": [
+        "HSD_PadRenewRawStatus"
+      ],
+      "imports": {
+        "padDirBits": "lbl_80296A98"
+      }
+    },
+    "controller_2": {
+      "symbols": [
+        "HSD_PadRenewMasterStatus",
+        "HSD_PadRenewCopyStatus"
+      ],
+      "imports": {
+        "HSD_PadMasterStatus": "lbl_80341464",
+        "padDirBits": "lbl_80296A98",
+        "HSD_PadClamp": "HSD_PadClamp",
+        "HSD_PadADConvert": "HSD_PadADConvert",
+        "@148": "lbl_8034C3B0",
+        "@307": "lbl_8034C3E8",
+        "@143": "lbl_8034C390",
+        "...bss.0": "HSD_PadLibData"
+      }
+    },
+    "controller_3": {
+      "symbols": [
+        "HSD_PadInit"
+      ],
+      "imports": {
+        "libDefault$505": "lbl_802E7734",
+        "...bss.0": "HSD_PadLibData",
+        "statusDefault$504": "lbl_802E76F0"
+      }
+    },
+    "controller_rodata_80296A98": {
+      "symbols": [
+        "padDirBits"
+      ],
+      "exports": {
+        "padDirBits": "lbl_80296A98"
+      }
+    },
+    "controller_data_802E76F0": {
+      "symbols": [
+        "statusDefault$504",
+        "libDefault$505"
+      ],
+      "exports": {
+        "statusDefault$504": "lbl_802E76F0",
+        "libDefault$505": "lbl_802E7734"
+      }
+    },
+    "controller_bss_80341430": {
+      "symbols": [
+        "HSD_PadLibData",
+        "HSD_PadMasterStatus",
+        "HSD_PadCopyStatus"
+      ],
+      "exports": {
+        "HSD_PadMasterStatus": "lbl_80341464",
+        "HSD_PadCopyStatus": "padCopyStatus"
+      }
+    },
+    "controller_sdata2_8034C3E8": {
+      "symbols": [
+        "@307"
+      ],
+      "exports": {
+        "@307": "lbl_8034C3E8"
+      }
+    }
+  }
+}

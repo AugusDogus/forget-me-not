@@ -1,0 +1,10 @@
+{
+  "source": "game/methods/Leaf801B.cpp",
+  "units": {
+    "Leaf_801B0924": {
+      "symbols": [
+        "ApplyTileEdgeShader"
+      ]
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "source": "wlp1/methods/Logic0003E1E0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0003E1E0": {
+      "symbols": [
+        "__ct__Q211ConsoleLogo6ScreenFv"
+      ],
+      "exports": {
+        "__ct__Q211ConsoleLogo6ScreenFv": "fn_2_3E1E0"
+      },
+      "imports": {
+        "__vt__25ListNode<13ScheduledTask>": "lbl_2_data_D3C",
+        "__vt__13ScheduledTask": "lbl_2_data_D20",
+        "__vt__19ListNode<8DrawTask>": "lbl_2_data_628",
+        "__vt__8DrawTask": "lbl_2_data_634",
+        "__vt__22ListNode<10UpdateTask>": "lbl_2_data_D14",
+        "__vt__10UpdateTask": "lbl_2_data_D00",
+        "__vt__11TaskControl": "lbl_2_data_CF4",
+        "__vt__4Task": "lbl_2_data_CA4",
+        "__vt__Q211ConsoleLogo6Screen": "lbl_2_data_4134",
+        "__ct__Q211ConsoleLogo6SpriteFP3AgcUsUsUsPv": "ConstructConsoleItem"
+      }
+    },
+    "Logic_0003E388": {
+      "symbols": [
+        "__dt__Q211ConsoleLogo6ScreenFv"
+      ],
+      "exports": {
+        "__dt__Q211ConsoleLogo6ScreenFv": "DestroyLogoScreen"
+      },
+      "imports": {
+        "__vt__Q211ConsoleLogo6Screen": "lbl_2_data_4134",
+        "__dt__Q211ConsoleLogo6SpriteFv": "DestroyConsoleItem",
+        "__vt__4Task": "lbl_2_data_CA4",
+        "__vt__11TaskControl": "lbl_2_data_CF4",
+        "__vt__10UpdateTask": "lbl_2_data_D00",
+        "__vt__22ListNode<10UpdateTask>": "lbl_2_data_D14",
+        "Detach__22ListNode<10UpdateTask>Fv": "DetachConsoleUpdateTask",
+        "__vt__8DrawTask": "lbl_2_data_634",
+        "__vt__19ListNode<8DrawTask>": "lbl_2_data_628",
+        "Detach__19ListNode<8DrawTask>Fv": "DetachConsoleDrawTask",
+        "__vt__13ScheduledTask": "lbl_2_data_D20",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_2_data_D3C",
+        "Detach__25ListNode<13ScheduledTask>Fv": "DetachConsoleScheduledTask"
+      }
+    },
+    "Logic_0003E4E0": {
+      "symbols": [
+        "LoadLogoScreenAssets"
+      ],
+      "imports": {
+        "@157": "lbl_2_data_40F0",
+        "@158": "lbl_2_data_40FC",
+        "@159": "lbl_2_data_410C"
+      }
+    },
+    "Logic_0003E788": {
+      "symbols": [
+        "LoadLogoSprite"
+      ],
+      "imports": {
+        "@165": "lbl_2_rodata_1778"
+      }
+    },
+    "Logic_0003E904": {
+      "symbols": [
+        "UpdateLogoDisplayTimer"
+      ]
+    },
+    "Logic_0003EA14": {
+      "symbols": [
+        "AdvanceLogoSequence"
+      ],
+      "imports": {
+        "@165": "lbl_2_rodata_1778"
+      }
+    },
+    "Logic_0003E4E0Data": {
+      "symbols": [
+        "@157",
+        "@158",
+        "@159"
+      ],
+      "exports": {
+        "@157": "lbl_2_data_40F0",
+        "@158": "lbl_2_data_40FC",
+        "@159": "lbl_2_data_410C"
+      },
+      "align": {
+        ".data": 4,
+        "@158": 4
+      }
+    },
+    "Logic_0003E788Constants": {
+      "symbols": [
+        "@165"
+      ],
+      "exports": {
+        "@165": "lbl_2_rodata_1778"
+      },
+      "align": {
+        ".rodata": 8
+      }
+    },
+    "Logic_0003E1E0Vtable": {
+      "symbols": [
+        "__vt__Q211ConsoleLogo6Screen"
+      ],
+      "exports": {
+        "__vt__Q211ConsoleLogo6Screen": "lbl_2_data_4134"
+      },
+      "imports": {
+        "Tick__13ScheduledTaskFUl": "SkipConsoleTaskTick",
+        "EndUpdate__13ScheduledTaskFUl": "SkipConsoleTaskEndUpdate",
+        "Unlink__13ScheduledTaskFv": "UnlinkConsoleScheduledTask",
+        "@24@__dt__Q211ConsoleLogo6ScreenFv": "fn_2_3EC10",
+        "@24@Draw__Q211ConsoleLogo6ScreenFUl": "fn_2_3EC08",
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "@48@__dt__Q211ConsoleLogo6ScreenFv": "fn_2_3EC18",
+        "LateUpdate__10UpdateTaskFUl": "SkipConsoleTaskLateUpdate",
+        "Unlink__10UpdateTaskFv": "UnlinkConsoleUpdateTask",
+        "@72@__dt__Q211ConsoleLogo6ScreenFv": "fn_2_3EC20",
+        "Draw__Q211ConsoleLogo6ScreenFUl": "DrawLogoScreenTask",
+        "BeginUpdate__Q211ConsoleLogo6ScreenFUl": "UpdateLogoScreen",
+        "__dt__Q211ConsoleLogo6ScreenFv": "DestroyLogoScreen"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

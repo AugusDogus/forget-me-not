@@ -1,0 +1,194 @@
+{
+  "source": "game/methods/Logic80100170.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80100170": {
+      "symbols": [
+        "__ct__8MapWaterFv"
+      ],
+      "exports": {
+        "__ct__8MapWaterFv": "fn_80100170"
+      },
+      "imports": {
+        "__vt__8MapWater": "lbl_802BCF34",
+        "waterPresets": "lbl_802BCE28"
+      }
+    },
+    "Logic_80100344": {
+      "symbols": [
+        "__dt__8MapWaterFv"
+      ],
+      "exports": {
+        "__dt__8MapWaterFv": "DestroyMapWater"
+      },
+      "imports": {
+        "__vt__8MapWater": "lbl_802BCF34",
+        "Unload__8MapWaterFv": "fn_80100FA8",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "Logic_80100484": {
+      "symbols": [
+        "DrawMapWaterObject"
+      ],
+      "imports": {
+        "@532": "jumptable_802BCF08",
+        "@529": "lbl_8034AEC0",
+        "@530": "lbl_8034AEBC",
+        "__vt__11WaterShader": "lbl_80299338",
+        "@487": "lbl_8034AEB8",
+        "__vt__9WaterTint": "lbl_802DFC20",
+        "SetColor__9WaterTintF8_GXColor": "SetWaterTintColor"
+      }
+    },
+    "Logic_8010088C": {
+      "symbols": [
+        "DrawTree__8MapWaterFP14ObjectTreeDatab"
+      ],
+      "exports": {
+        "DrawTree__8MapWaterFP14ObjectTreeDatab": "DrawMapWaterTree"
+      }
+    },
+    "Logic_80100CD4": {
+      "symbols": [
+        "Load__8MapWaterFP14ObjectTreeDataP11GplResource"
+      ],
+      "exports": {
+        "Load__8MapWaterFP14ObjectTreeDataP11GplResource": "LoadMapWater"
+      },
+      "imports": {
+        "@356": "lbl_802BCF24",
+        "CreateEffects__8MapWaterFv": "fn_80101028"
+      }
+    },
+    "Logic_80100FA8": {
+      "symbols": [
+        "Unload__8MapWaterFv"
+      ],
+      "exports": {
+        "Unload__8MapWaterFv": "fn_80100FA8"
+      },
+      "imports": {
+        "ReleaseEffects__8MapWaterFv": "fn_801015F0"
+      }
+    },
+    "Logic_80101028": {
+      "symbols": [
+        "CreateEffects__8MapWaterFv"
+      ],
+      "exports": {
+        "CreateEffects__8MapWaterFv": "fn_80101028"
+      },
+      "imports": {
+        "@356": "lbl_802BCF24",
+        "__ct__12WaterSurfaceFv": "fn_801AD4D4",
+        "SetTextures__12WaterSurfaceFP9_GXTexObjP9_GXTexObjP9_GXTexObj": "SetWaterSurfaceTextures",
+        "__vt__11WaterShader": "lbl_80299338",
+        "__vt__11FoamSurface": "lbl_802DFAD0",
+        "SetTexture__11FoamSurfaceFP9_GXTexObj": "fn_801AE1F4",
+        "__ct__9WaveLayerFP12WaterSurface": "fn_801AE508",
+        "@530": "lbl_8034AEBC",
+        "SetVelocity__9WaveLayerFlPC3Vec": "SetWaveLayerVelocity",
+        "SetScale__9WaveLayerFlf": "SetWaveLayerScale",
+        "SetMode__9WaveLayerFl": "SetWaveLayerMode",
+        "__ct__9FoamLayerFP11FoamSurface": "fn_801AE860",
+        "SetPhase__9FoamLayerFl": "SetFoamLayerPhase",
+        "waterPresets": "lbl_802BCE28"
+      }
+    },
+    "Logic_801015F0": {
+      "symbols": [
+        "ReleaseEffects__8MapWaterFv"
+      ],
+      "exports": {
+        "ReleaseEffects__8MapWaterFv": "fn_801015F0"
+      }
+    },
+    "Logic_801017B4": {
+      "symbols": [
+        "LateUpdate__8MapWaterFUl"
+      ],
+      "exports": {
+        "LateUpdate__8MapWaterFUl": "UpdateMapWaterEffects"
+      },
+      "imports": {
+        "CreateEffects__8MapWaterFv": "fn_80101028",
+        "Update__12WaterSurfaceFP3Vec": "UpdateWaterSurfaceProjection",
+        "Update__11FoamSurfaceFv": "UpdateFoamSurface",
+        "SetColor__12WaterSurfaceF8_GXColor": "SetWaterSurfaceColor"
+      }
+    },
+    "MapWaterData": {
+      "symbols": [
+        "waterPresets",
+        "@532",
+        "@356",
+        "__vt__8MapWater"
+      ],
+      "align": {
+        ".data": 8,
+        "__vt__8MapWater": 4
+      },
+      "exports": {
+        "waterPresets": "lbl_802BCE28",
+        "@532": "jumptable_802BCF08",
+        "@356": "lbl_802BCF24",
+        "__vt__8MapWater": "lbl_802BCF34"
+      },
+      "imports": {
+        "__dt__8MapWaterFv": "DestroyMapWater",
+        "BeginUpdate__8MapWaterFUl": "QueueMapWaterUpdate",
+        "@24@__dt__8MapWaterFv": "fn_80101AB4",
+        "@24@Draw__8MapWaterFUl": "fn_80101AAC",
+        "@48@__dt__8MapWaterFv": "fn_80101AC4",
+        "@48@LateUpdate__8MapWaterFUl": "fn_80101ABC",
+        "@72@__dt__8MapWaterFv": "fn_80101ACC",
+        "LateUpdate__8MapWaterFUl": "UpdateMapWaterEffects",
+        "Draw__8MapWaterFUl": "DrawMapWater"
+      }
+    },
+    "MapWaterGlobals": {
+      "symbols": [
+        "mapWaterObjects",
+        "mapWaterObjectCount",
+        "mapWaterSurface",
+        "mapWaterKind1Waves",
+        "mapWaterKind2Waves",
+        "mapWaterDefaultWaves",
+        "mapWaterVerticalWaves",
+        "mapFoamSurface",
+        "mapFoamLayers",
+        "mapWaterColor",
+        "lbl_8034931C",
+        "lbl_80349320",
+        "lbl_80349324",
+        "lbl_80349328"
+      ],
+      "align": {
+        "lbl_80349320": 4
+      }
+    },
+    "Constants_8034AEB8": {
+      "symbols": [
+        "@487",
+        "@530",
+        "@529"
+      ],
+      "exports": {
+        "@487": "lbl_8034AEB8",
+        "@530": "lbl_8034AEBC",
+        "@529": "lbl_8034AEC0"
+      }
+    },
+    "WaterPresetStorage": {
+      "symbols": [
+        ".bss"
+      ]
+    }
+  }
+}

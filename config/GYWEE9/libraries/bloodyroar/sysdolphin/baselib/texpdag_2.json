@@ -1,0 +1,18 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/texpdag.c",
+  "extra_cflags": [
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "texpdag_4": {
+      "symbols": [
+        "texpSimplifyStage",
+        "HSD_TExpSimplify"
+      ],
+      "imports": {
+        "SimplifyByMerge": "SimplifyByMerge",
+        "SimplifyThis": "SimplifyThis"
+      }
+    }
+  }
+}

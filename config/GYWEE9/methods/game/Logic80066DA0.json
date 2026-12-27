@@ -1,0 +1,28 @@
+{
+  "source": "game/methods/Logic80066DA0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80066DA0": {
+      "symbols": [
+        "TryFinishResidentTargetAction"
+      ],
+      "imports": {
+        "__ct__14Class_802A8E0CFl": "fn_801482F0",
+        "__vt__14Class_802A8E0C": "lbl_802A8E0C",
+        "@112": "lbl_8034A4D8",
+        "@114": "lbl_8034A4E0"
+      }
+    },
+    "Constants_8034A4E0": {
+      "symbols": [
+        "@114"
+      ],
+      "exports": {
+        "@114": "lbl_8034A4E0"
+      }
+    }
+  }
+}

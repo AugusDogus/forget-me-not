@@ -1,0 +1,18 @@
+{
+  "source": "game/methods/Operations8009172C.cpp",
+  "units": {
+    "Operations_8009172C": {
+      "symbols": [
+        "ReleaseCropField"
+      ],
+      "imports": {
+        "ReleaseCropModels": "Release__10CropModelsFv",
+        "ShutdownRareEffectManager": "Shutdown__17RareEffectManagerFv"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

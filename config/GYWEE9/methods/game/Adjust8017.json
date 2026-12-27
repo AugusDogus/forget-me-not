@@ -1,0 +1,106 @@
+{
+  "source": "game/methods/Adjust8017.cpp",
+  "units": {
+    "Adjust_80170BE8": {
+      "symbols": [
+        "@24@Dispatch__14Entry_80170BE8Fv",
+        "@804@16@Dispatch__14Entry_80170BF0Fv",
+        "@804@16@Dispatch__14Entry_80170C04Fv",
+        "@804@16@Dispatch__14Entry_80170C18Fv",
+        "@48@Dispatch__14Entry_80170C2CFv",
+        "@112@Dispatch__14Entry_80170C34Fv",
+        "@112@Dispatch__14Entry_80170C3CFv",
+        "@112@Dispatch__14Entry_80170C44Fv",
+        "@136@Dispatch__14Entry_80170C4CFv",
+        "@136@Dispatch__14Entry_80170C54Fv",
+        "@160@Dispatch__14Entry_80170C5CFv",
+        "@160@Dispatch__14Entry_80170C64Fv",
+        "@184@Dispatch__14Entry_80170C6CFv",
+        "@112@Dispatch__14Entry_80170C74Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_80170BE8Fv": "DestroyFishingTask",
+        "Dispatch__14Entry_80170BF0Fv": "DispatchFishingBobberCommand",
+        "Dispatch__14Entry_80170C04Fv": "GetFishingTaskTargetId",
+        "Dispatch__14Entry_80170C18Fv": "DestroyFishingTask",
+        "Dispatch__14Entry_80170C2CFv": "DestroyFishingTask",
+        "Dispatch__14Entry_80170C34Fv": "TickFishingTask",
+        "Dispatch__14Entry_80170C3CFv": "EndFishingTaskUpdate",
+        "Dispatch__14Entry_80170C44Fv": "BeginFishingTaskUpdate",
+        "Dispatch__14Entry_80170C4CFv": "DrawFishingTask",
+        "Dispatch__14Entry_80170C54Fv": "DestroyFishingTask",
+        "Dispatch__14Entry_80170C5CFv": "QueueFishingTaskDraw",
+        "Dispatch__14Entry_80170C64Fv": "DestroyFishingTask",
+        "Dispatch__14Entry_80170C6CFv": "DestroyFishingTask",
+        "Dispatch__14Entry_80170C74Fv": "DestroyFishingTask"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_80170BE8Fv": "fn_80170BE8",
+        "@804@16@Dispatch__14Entry_80170BF0Fv": "fn_80170BF0",
+        "@804@16@Dispatch__14Entry_80170C04Fv": "fn_80170C04",
+        "@804@16@Dispatch__14Entry_80170C18Fv": "fn_80170C18",
+        "@48@Dispatch__14Entry_80170C2CFv": "fn_80170C2C",
+        "@112@Dispatch__14Entry_80170C34Fv": "fn_80170C34",
+        "@112@Dispatch__14Entry_80170C3CFv": "fn_80170C3C",
+        "@112@Dispatch__14Entry_80170C44Fv": "fn_80170C44",
+        "@136@Dispatch__14Entry_80170C4CFv": "fn_80170C4C",
+        "@136@Dispatch__14Entry_80170C54Fv": "fn_80170C54",
+        "@160@Dispatch__14Entry_80170C5CFv": "fn_80170C5C",
+        "@160@Dispatch__14Entry_80170C64Fv": "fn_80170C64",
+        "@184@Dispatch__14Entry_80170C6CFv": "fn_80170C6C",
+        "@112@Dispatch__14Entry_80170C74Fv": "fn_80170C74"
+      }
+    },
+    "Adjust_80173AE4": {
+      "symbols": [
+        "@24@Dispatch__14Entry_80173AE4Fv",
+        "@48@Dispatch__14Entry_80173AECFv",
+        "@72@Dispatch__14Entry_80173AF4Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_80173AE4Fv": "DestroyFishingManager",
+        "Dispatch__14Entry_80173AECFv": "DestroyFishingManager",
+        "Dispatch__14Entry_80173AF4Fv": "DestroyFishingManager"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_80173AE4Fv": "fn_80173AE4",
+        "@48@Dispatch__14Entry_80173AECFv": "fn_80173AEC",
+        "@72@Dispatch__14Entry_80173AF4Fv": "fn_80173AF4"
+      }
+    },
+    "Adjust_80174D4C": {
+      "symbols": [
+        "@24@Dispatch__14Entry_80174D4CFv",
+        "@48@Dispatch__14Entry_80174D54Fv",
+        "@72@Dispatch__14Entry_80174D5CFv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_80174D4CFv": "DestroyFishingSession",
+        "Dispatch__14Entry_80174D54Fv": "DestroyFishingSession",
+        "Dispatch__14Entry_80174D5CFv": "DestroyFishingSession"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_80174D4CFv": "fn_80174D4C",
+        "@48@Dispatch__14Entry_80174D54Fv": "fn_80174D54",
+        "@72@Dispatch__14Entry_80174D5CFv": "fn_80174D5C"
+      }
+    },
+    "Adjust_80176978": {
+      "symbols": [
+        "@24@Dispatch__14Entry_80176978Fv",
+        "@48@Dispatch__14Entry_80176980Fv",
+        "@72@Dispatch__14Entry_80176988Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_80176978Fv": "DestroyTaskQueueBalancer",
+        "Dispatch__14Entry_80176980Fv": "DestroyTaskQueueBalancer",
+        "Dispatch__14Entry_80176988Fv": "DestroyTaskQueueBalancer"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_80176978Fv": "fn_80176978",
+        "@48@Dispatch__14Entry_80176980Fv": "fn_80176980",
+        "@72@Dispatch__14Entry_80176988Fv": "fn_80176988"
+      }
+    }
+  }
+}

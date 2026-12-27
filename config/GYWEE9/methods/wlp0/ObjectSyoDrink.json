@@ -1,0 +1,39 @@
+{
+  "source": "wlp0/states/ObjectSyoDrink.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "ObjectSyoDrink": {
+      "exports": {
+        "__sinit_ObjectSyoDrink_cpp": "__sinit_ObjectSyoDrink_cpp",
+        "drinkPlayerSource": "lbl_1_data_15A0",
+        "objectSyoDrinkTable0": "lbl_1_data_14E0",
+        "objectSyoDrinkTable1": "lbl_1_data_15E4"
+      },
+      "imports": {
+        "StartDrinkPlayerIdle__14ObjectSyoDrinkFv": "StartDrinkPlayerIdle",
+        "UpdateDrinkPlayerIdle__14ObjectSyoDrinkFP10StateEvent": "UpdateDrinkPlayerIdle",
+        "PauseDrinkPlayer__14ObjectSyoDrinkFv": "PauseDrinkPlayer",
+        "fn_1_EE5C__14ObjectSyoDrinkFP10StateEvent": "fn_1_EE5C",
+        "ResumeDrinkPlayer__14ObjectSyoDrinkFv": "ResumeDrinkPlayer",
+        "fn_1_EE7C__14ObjectSyoDrinkFP10StateEvent": "fn_1_EE7C",
+        "StartDrinkPlayerTilt__14ObjectSyoDrinkFv": "StartDrinkPlayerTilt",
+        "UpdateDrinkPlayerTilt__14ObjectSyoDrinkFP10StateEvent": "UpdateDrinkPlayerTilt",
+        "StartDrinkPlayerHold__14ObjectSyoDrinkFv": "StartDrinkPlayerHold",
+        "UpdateDrinkPlayerHold__14ObjectSyoDrinkFP10StateEvent": "UpdateDrinkPlayerHold",
+        "StartDrinkPlayerReturnToIdle__14ObjectSyoDrinkFv": "StartDrinkPlayerReturnToIdle",
+        "UpdateDrinkPlayerReturnToIdle__14ObjectSyoDrinkFP10StateEvent": "UpdateDrinkPlayerReturnToIdle",
+        "StartDrinkPlayerFinalTilt__14ObjectSyoDrinkFv": "StartDrinkPlayerFinalTilt",
+        "UpdateDrinkPlayerFinalTilt__14ObjectSyoDrinkFP10StateEvent": "UpdateDrinkPlayerFinalTilt",
+        "StartDrinkPlayerReturnToHold__14ObjectSyoDrinkFv": "StartDrinkPlayerReturnToHold",
+        "UpdateDrinkPlayerReturnToHold__14ObjectSyoDrinkFP10StateEvent": "UpdateDrinkPlayerReturnToHold",
+        "StartDrinkGuideStandingMotion__14ObjectSyoDrinkFv": "StartDrinkGuideStandingMotion",
+        "UpdateDrinkGuideStandingMotion__14ObjectSyoDrinkFP10StateEvent": "UpdateDrinkGuideStandingMotion",
+        "StartDrinkGuideWalk__14ObjectSyoDrinkFv": "StartDrinkGuideWalk",
+        "UpdateDrinkGuideWalk__14ObjectSyoDrinkFP10StateEvent": "UpdateDrinkGuideWalk"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

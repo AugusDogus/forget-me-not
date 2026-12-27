@@ -1,0 +1,156 @@
+{
+  "source": "wlp1/methods/Actions00008194.cpp",
+  "units": {
+    "Actions_00008194": {
+      "symbols": [
+        "RejectCropOutHeldItemSelection",
+        "CancelCropOutSelection"
+      ]
+    },
+    "Actions_0000826C": {
+      "symbols": [
+        "InitializeCropOutMenuAgc",
+        "init_fn_2_826C"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_00008490": {
+      "symbols": [
+        "ConstructDefaultRucksackLabel"
+      ]
+    },
+    "Actions_000085A8": {
+      "symbols": [
+        "LoadCookingMenuResources"
+      ],
+      "imports": {
+        "@43": "lbl_2_data_874",
+        "@44": "lbl_2_data_884",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "gFilesAlias": "gFiles",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc"
+      }
+    },
+    "Actions_00009274": {
+      "symbols": [
+        "UpdateCookingMenuWidgets",
+        "BeginCookingSelection"
+      ]
+    },
+    "Actions_00009E94": {
+      "symbols": [
+        "CancelCookingCategorySelection"
+      ]
+    },
+    "Actions_0000A014": {
+      "symbols": [
+        "AdvanceCookingStep",
+        "RewindCookingStep",
+        "ResetCookingStep"
+      ]
+    },
+    "Actions_0000A46C": {
+      "symbols": [
+        "InitializeCookingMenuAgc",
+        "init_fn_2_A46C"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_0000A6EC": {
+      "symbols": [
+        "LoadBreedingMenuResources"
+      ],
+      "imports": {
+        "@95": "lbl_2_data_9D8",
+        "@96": "lbl_2_data_9E4",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "gFilesAlias": "gFiles",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc"
+      }
+    },
+    "Actions_0000B34C": {
+      "symbols": [
+        "UpdateBreedingWidgets",
+        "BeginBreedingSelection"
+      ]
+    },
+    "Actions_0000C458": {
+      "symbols": [
+        "InitializeBreedingMenuAgc",
+        "init_fn_2_C458"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_0000D380": {
+      "symbols": [
+        "PollStorageWindowResult"
+      ]
+    },
+    "Actions_0000D5BC": {
+      "symbols": [
+        "CloseStorageWindow"
+      ]
+    },
+    "Actions_0000DB30": {
+      "symbols": [
+        "UpdateStorageAnimations"
+      ]
+    },
+    "Actions_0000E854": {
+      "symbols": [
+        "GetStorageBagCapacity",
+        "GetStorageBagPageCount"
+      ],
+      "imports": {
+        "GetRucksackPageCapacity": "Size__8RucksackCFUl"
+      }
+    },
+    "Actions_0000EFD8": {
+      "symbols": [
+        "IsStorageHandSelected",
+        "IsStorageBagSelected",
+        "IsStorageBoxSelected",
+        "IsStorageTabSelected"
+      ]
+    },
+    "Actions_000085A8Data": {
+      "symbols": [
+        "@43",
+        "@44"
+      ],
+      "exports": {
+        "@43": "lbl_2_data_874",
+        "@44": "lbl_2_data_884"
+      },
+      "align": {
+        ".data": 4,
+        "@44": 4
+      }
+    },
+    "Actions_0000A6ECData": {
+      "symbols": [
+        "@95",
+        "@96"
+      ],
+      "exports": {
+        "@95": "lbl_2_data_9D8",
+        "@96": "lbl_2_data_9E4"
+      },
+      "align": {
+        ".data": 4,
+        "@96": 4
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

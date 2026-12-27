@@ -1,0 +1,16 @@
+{
+  "source": "wlp1/methods/Destroy0006.cpp",
+  "units": {
+    "Destroy_00030BE4": {
+      "symbols": [
+        "__dt__10MenuAnchorFv"
+      ],
+      "imports": {
+        "__vt__10MenuAnchor": "lbl_2_data_3410"
+      },
+      "exports": {
+        "__dt__10MenuAnchorFv": "fn_2_30BE4"
+      }
+    }
+  }
+}

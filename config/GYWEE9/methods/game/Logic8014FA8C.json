@@ -1,0 +1,70 @@
+{
+  "source": "game/methods/Logic8014FA8C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_8014FA8C": {
+      "symbols": [
+        "SetMapSoundRoom"
+      ],
+      "imports": {
+        "@37": "lbl_8034B570",
+        "@36": "lbl_8034B578",
+        "@39": "lbl_8034B588"
+      }
+    },
+    "Logic_8014FBE0": {
+      "symbols": [
+        "FadeMapSoundsToRoom"
+      ],
+      "imports": {
+        "@37": "lbl_8034B570",
+        "@76": "lbl_8034B56C",
+        "@36": "lbl_8034B578",
+        "@39": "lbl_8034B588"
+      }
+    },
+    "Logic_8014FDC4": {
+      "symbols": [
+        "SetMapSoundListenerRoom"
+      ]
+    },
+    "Logic_8014FE20": {
+      "symbols": [
+        "FadeMapSoundVolume"
+      ],
+      "imports": {
+        "@36": "lbl_8034B578",
+        "@39": "lbl_8034B588",
+        "@37": "lbl_8034B570",
+        "@100": "lbl_8034B590"
+      }
+    },
+    "Logic_801506D4": {
+      "symbols": [
+        "AttachMapSound"
+      ],
+      "imports": {
+        "@36": "lbl_8034B578",
+        "@39": "lbl_8034B588",
+        "@37": "lbl_8034B570"
+      }
+    },
+    "Logic_80150808": {
+      "symbols": [
+        "DetachMapSound"
+      ]
+    },
+    "Constants_8034B590": {
+      "symbols": [
+        "@100"
+      ],
+      "exports": {
+        "@100": "lbl_8034B590"
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "source": "game/methods/Logic8007E7B0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8007E7B0": {
+      "symbols": [
+        "AllocateExtraCatModels"
+      ],
+      "imports": {
+        "@140": "lbl_802AABE0",
+        "__vt__17CharacterResource": "lbl_802AAC88",
+        "__vt__17CharacterDrawTask": "lbl_802C6278",
+        "__ct__15CharacterMotionFv": "ConstructMotionSequence",
+        "@83": "lbl_8034A598",
+        "@84": "lbl_8034A59C",
+        "__ct__13CharacterLinkFv": "ConstructTaskQueueItem",
+        "__vt__16SmallAnimalModel": "lbl_802AAC60"
+      }
+    },
+    "Logic_8007E96C": {
+      "symbols": [
+        "FreeExtraCatModels"
+      ],
+      "imports": {
+        "__vt__16SmallAnimalModel": "lbl_802AAC60",
+        "__vt__17CharacterResource": "lbl_802AAC88",
+        "__dt__13CharacterLinkFv": "fn_80176654",
+        "__dt__15CharacterMotionFv": "DestroyMotionSequence",
+        "__vt__17CharacterDrawTask": "lbl_802C6278",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask"
+      }
+    },
+    "Logic_8007EE2C": {
+      "symbols": [
+        "__dt__16LargeAnimalModelFv"
+      ],
+      "exports": {
+        "__dt__16LargeAnimalModelFv": "fn_8007EE2C"
+      },
+      "imports": {
+        "__vt__16LargeAnimalModel": "lbl_802AAC74",
+        "__vt__17CharacterResource": "lbl_802AAC88",
+        "__dt__13CharacterLinkFv": "fn_80176654",
+        "__dt__15CharacterMotionFv": "DestroyMotionSequence",
+        "__vt__17CharacterDrawTask": "lbl_802C6278",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask"
+      }
+    },
+    "Logic_8007EEF0": {
+      "symbols": [
+        "__ct__16LargeAnimalModelFv"
+      ],
+      "exports": {
+        "__ct__16LargeAnimalModelFv": "fn_8007EEF0"
+      },
+      "imports": {
+        "__vt__17CharacterResource": "lbl_802AAC88",
+        "__vt__17CharacterDrawTask": "lbl_802C6278",
+        "__ct__15CharacterMotionFv": "ConstructMotionSequence",
+        "@83": "lbl_8034A598",
+        "@84": "lbl_8034A59C",
+        "__ct__13CharacterLinkFv": "ConstructTaskQueueItem",
+        "__vt__16LargeAnimalModel": "lbl_802AAC74"
+      }
+    },
+    "Logic_8007F018": {
+      "symbols": [
+        "__dt__17CharacterResourceFv"
+      ],
+      "exports": {
+        "__dt__17CharacterResourceFv": "fn_8007F018"
+      },
+      "imports": {
+        "__vt__17CharacterResource": "lbl_802AAC88",
+        "__dt__13CharacterLinkFv": "fn_80176654",
+        "__dt__15CharacterMotionFv": "DestroyMotionSequence",
+        "__vt__17CharacterDrawTask": "lbl_802C6278",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask"
+      }
+    }
+  }
+}

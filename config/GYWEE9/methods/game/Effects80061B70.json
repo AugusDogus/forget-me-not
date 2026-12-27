@@ -1,0 +1,35 @@
+{
+  "source": "game/methods/Effects80061B70.cpp",
+  "units": {
+    "Effects_80061B70": {
+      "symbols": [
+        "GetSepiliaFriendshipModifier"
+      ],
+      "imports": {
+        "@13": "lbl_8034A480",
+        "@9": "lbl_8034A488",
+        "@11": "lbl_8034A490",
+        "@10": "lbl_8034A48C",
+        "FindSavedResident": "SavedResident__FPvl"
+      }
+    },
+    "Constants_8034A480": {
+      "symbols": [
+        "@13",
+        "@9",
+        "@10",
+        "@11"
+      ],
+      "exports": {
+        "@13": "lbl_8034A480",
+        "@9": "lbl_8034A488",
+        "@10": "lbl_8034A48C",
+        "@11": "lbl_8034A490"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O4,s -fp_contract off"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "source": "wlp2/methods/States0000208C.cpp",
+  "units": {
+    "States_0000208C": {
+      "symbols": [
+        "UpdateDigTile",
+        "DispatchDigTileInteraction",
+        "EnterDigTileState"
+      ],
+      "imports": {
+        "digGroundStatesTable": "lbl_3_data_A90"
+      }
+    },
+    "States_00002760": {
+      "symbols": [
+        "HandleDigTileEvent"
+      ],
+      "imports": {
+        "digGroundStatesTable": "lbl_3_data_A90"
+      }
+    },
+    "States_00007B54": {
+      "symbols": [
+        "TickHybridPlant",
+        "BeginHybridPlantUpdate",
+        "EndHybridPlantUpdate"
+      ],
+      "imports": {
+        "roomStates803F907CTable": "lbl_3_data_3BA8",
+        "gTasksAlias": "gTasks",
+        "RegisterUpdateTask": "Register__11UpdateQueueFP10UpdateTaskUl"
+      }
+    },
+    "States_00007E70": {
+      "symbols": [
+        "EnterHybridPlantState"
+      ],
+      "imports": {
+        "roomStates803F907CTable": "lbl_3_data_3BA8"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "source": "game/methods/Logic80113DBC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80113DBC": {
+      "symbols": [
+        "SelectResidentTimeGreeting"
+      ]
+    },
+    "Logic_801177F4": {
+      "symbols": [
+        "RunResidentDialogueLineAction"
+      ]
+    },
+    "Logic_801178C4": {
+      "symbols": [
+        "RunFirstDialogueReplyAction"
+      ]
+    },
+    "Logic_80117988": {
+      "symbols": [
+        "RunSecondDialogueReplyAction"
+      ]
+    },
+    "Logic_80117A4C": {
+      "symbols": [
+        "RunThirdDialogueReplyAction"
+      ]
+    },
+    "Logic_80117B10": {
+      "symbols": [
+        "SelectResidentTopicLine",
+        ".sdata"
+      ],
+      "imports": {
+        "@157": "lbl_80253950"
+      },
+      "align": {
+        ".sdata": 4
+      }
+    }
+  }
+}

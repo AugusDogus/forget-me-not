@@ -1,0 +1,290 @@
+{
+  "source": "game/methods/Logic800F5538.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-inline noauto"
+  ],
+  "units": {
+    "MapMenuPoints": {
+      "symbols": [
+        "@509",
+        "@512",
+        "@515",
+        "@518"
+      ],
+      "exports": {
+        "@509": "lbl_8034CEA0",
+        "@512": "lbl_8034CEA8",
+        "@515": "lbl_8034CEB0",
+        "@518": "lbl_8034CEB8"
+      }
+    },
+    "Logic_800F5538": {
+      "symbols": [
+        "__ct__7MapMenuFv"
+      ],
+      "exports": {
+        "__ct__7MapMenuFv": "fn_800F5538"
+      },
+      "imports": {
+        "__ct__14MenuControllerFv": "fn_800F121C",
+        "__vt__7MapMenu": "lbl_802BBEB0",
+        "__ct__11ConsoleItemFP3AgcUsUsUcP8AgcFrame": "ConstructConsoleItem",
+        "__ct__10NamedLabelFv": "ConstructNamedLabel",
+        "@127": "lbl_8034AE28"
+      }
+    },
+    "Logic_800F57E4": {
+      "symbols": [
+        "__dt__7MapMenuFv"
+      ],
+      "exports": {
+        "__dt__7MapMenuFv": "DestroyMapMenu"
+      },
+      "imports": {
+        "__vt__7MapMenu": "lbl_802BBEB0",
+        "__dt__11ConsoleItemFv": "DestroyConsoleItem",
+        "__vt__10NamedLabel": "lbl_802BB018",
+        "__dt__8MenuTextFv": "DestroyTextBuffer",
+        "__vt__12ClippedLabel": "lbl_802BB05C",
+        "__vt__13LabelDrawTask": "lbl_802BB0A0",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "__vt__10LabelFrame": "lbl_802CA0E4",
+        "__dt__5LabelFv": "DestroyMenuLabel",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "__dt__14MenuControllerFv": "fn_800F1260"
+      }
+    },
+    "Logic_800F5B00": {
+      "symbols": [
+        "InitializeMapMenuElements"
+      ],
+      "imports": {
+        "@83": "lbl_80251618",
+        "@281": "lbl_8034AE34",
+        "@282": "lbl_8034AE38",
+        "SelectFrame_800F7120__FP8AgcFrameUl": "SelectFrame_800F7120__FP12AgcFrameSlotUl",
+        "@236": "lbl_8034AE48",
+        "@283": "lbl_8034AE3C",
+        "@284": "lbl_8034AE40"
+      }
+    },
+    "Logic_800F5F54": {
+      "symbols": [
+        "BuildMapLocationMarkers"
+      ],
+      "imports": {
+        "SelectFrame_800F7120__FP8AgcFrameUl": "SelectFrame_800F7120__FP12AgcFrameSlotUl",
+        "@236": "lbl_8034AE48"
+      }
+    },
+    "Logic_800F6348": {
+      "symbols": [
+        "HandleMapMenuControls"
+      ]
+    },
+    "Logic_800F6498": {
+      "symbols": [
+        "ScheduleMapMenuElements"
+      ]
+    },
+    "Logic_800F65F4": {
+      "symbols": [
+        "PositionMapCharacterIcons"
+      ],
+      "imports": {
+        "...bss.0": "lbl_802F3898",
+        "@509": "lbl_8034CEA0",
+        "@512": "lbl_8034CEA8",
+        "@515": "lbl_8034CEB0",
+        "@518": "lbl_8034CEB8"
+      }
+    },
+    "Logic_800F68C0": {
+      "symbols": [
+        "MoveMapCursorFromStick"
+      ],
+      "imports": {
+        "@236": "lbl_8034AE48",
+        "@394": "lbl_8034AE5C",
+        "@395": "lbl_8034AE60"
+      }
+    },
+    "Logic_800F6A14": {
+      "symbols": [
+        "UpdateMapMarkerHover"
+      ],
+      "imports": {
+        "@394": "lbl_8034AE5C"
+      }
+    },
+    "Logic_800F6B98": {
+      "symbols": [
+        "SnapMapCursorToNearestMarker"
+      ]
+    },
+    "Logic_800F6CF0": {
+      "symbols": [
+        "CycleMapLocationMarker"
+      ]
+    },
+    "Logic_800F6DC0": {
+      "symbols": [
+        "UpdateMapCursorLabel"
+      ],
+      "imports": {
+        "__ct__13MenuFormatterFv": "ConstructMessageFormatter",
+        "__ct__13TemporaryTextFv": "ConstructTemporaryTextBuffer",
+        "__ct__13TemporaryTextFUl": "ConstructSizedTemporaryTextBuffer",
+        "__dt__13TemporaryTextFv": "DestroyTemporaryTextBuffer",
+        "__vt__13MenuFormatter": "lbl_802ADC6C"
+      }
+    },
+    "Logic_800F6EF8": {
+      "symbols": [
+        "OnRequest__7MapMenuFPC11MenuRequest"
+      ],
+      "exports": {
+        "OnRequest__7MapMenuFPC11MenuRequest": "HandleMapMenuRequest"
+      },
+      "imports": {
+        "__ct__13TemporaryTextFv": "ConstructTemporaryTextBuffer",
+        "@395": "lbl_8034AE60",
+        "__dt__13TemporaryTextFv": "DestroyTemporaryTextBuffer"
+      }
+    },
+    "Logic_800F6FA8": {
+      "symbols": [
+        "SetUpMapMarkerProjection"
+      ],
+      "imports": {
+        "...rodata.0": "lbl_802515C8",
+        "...bss.0": "lbl_802F3898",
+        "@553": "lbl_8034AE64",
+        "@554": "lbl_8034AE68",
+        "@555": "lbl_8034AE6C",
+        "@556": "lbl_8034AE70",
+        "@557": "lbl_8034AE74",
+        "@558": "lbl_8034AE78",
+        "@395": "lbl_8034AE60",
+        "@559": "lbl_8034AE7C",
+        "@560": "lbl_8034AE80"
+      }
+    },
+    "MapMenuStorage": {
+      "symbols": [
+        ".bss"
+      ],
+      "exports": {
+        "@502": "lbl_802F3898"
+      }
+    },
+    "MapMenuTable": {
+      "symbols": [
+        "__vt__7MapMenu"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__7MapMenu": "lbl_802BBEB0"
+      },
+      "imports": {
+        "__dt__7MapMenuFv": "DestroyMapMenu",
+        "BeginUpdate__7MapMenuFUl": "BeginMapMenuUpdate",
+        "@24@__dt__7MapMenuFv": "fn_800F71B4",
+        "@24@Draw__7MapMenuFUl": "fn_800F71AC",
+        "@48@__dt__7MapMenuFv": "fn_800F71BC",
+        "@72@__dt__7MapMenuFv": "fn_800F71C4",
+        "Draw__7MapMenuFUl": "DrawMapMenuHook",
+        "OnRequest__7MapMenuFPC11MenuRequest": "HandleMapMenuRequest",
+        "OnClose__7MapMenuFPCl": "OnMapMenuDialogClose",
+        "@3388@32@__dt__7MapMenuFv": "fn_800F71F4",
+        "Request__14MenuControllerFlll": "QueueMenuDialog",
+        "Close__14MenuControllerFv": "CancelMenuDialog",
+        "Update__14MenuControllerFv": "fn_800F12C0",
+        "HandleInput__14MenuControllerFUlUl": "TickMenuDialog",
+        "Show__14MenuControllerFllll": "ShowMenuDialog",
+        "@3388@32@OnRequest__7MapMenuFPC11MenuRequest": "fn_800F71E0",
+        "@3388@32@OnClose__7MapMenuFPCl": "fn_800F71CC"
+      }
+    },
+    "Constants_8034AE28": {
+      "symbols": [
+        "@127"
+      ],
+      "exports": {
+        "@127": "lbl_8034AE28"
+      }
+    },
+    "Constants_8034AE34": {
+      "symbols": [
+        "@281",
+        "@282",
+        "@283",
+        "@284"
+      ],
+      "exports": {
+        "@281": "lbl_8034AE34",
+        "@282": "lbl_8034AE38",
+        "@283": "lbl_8034AE3C",
+        "@284": "lbl_8034AE40"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Constants_8034AE48": {
+      "symbols": [
+        "@236"
+      ],
+      "exports": {
+        "@236": "lbl_8034AE48"
+      }
+    },
+    "Constants_8034AE5C": {
+      "symbols": [
+        "@394",
+        "@395",
+        "@553",
+        "@554",
+        "@555",
+        "@556",
+        "@557",
+        "@558",
+        "@559",
+        "@560"
+      ],
+      "exports": {
+        "@394": "lbl_8034AE5C",
+        "@395": "lbl_8034AE60",
+        "@553": "lbl_8034AE64",
+        "@554": "lbl_8034AE68",
+        "@555": "lbl_8034AE6C",
+        "@556": "lbl_8034AE70",
+        "@557": "lbl_8034AE74",
+        "@558": "lbl_8034AE78",
+        "@559": "lbl_8034AE7C",
+        "@560": "lbl_8034AE80"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "MapMenuDefaults": {
+      "symbols": [
+        ".rodata"
+      ],
+      "exports": {
+        "heightBlock": "lbl_802515C8",
+        "@83": "lbl_80251618",
+        "indoorMapMarkerPositions": "indoorMapMarkerPositions",
+        "@549": "mapMenuEye",
+        "@550": "mapMenuUp",
+        "@551": "mapMenuCenter"
+      }
+    }
+  }
+}

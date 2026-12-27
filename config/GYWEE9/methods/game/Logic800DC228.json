@@ -1,0 +1,57 @@
+{
+  "source": "game/methods/Logic800DC228.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800DC228": {
+      "symbols": [
+        "DrawRainParticle"
+      ],
+      "imports": {
+        "@114": "lbl_8034AC74",
+        "@115": "lbl_8034AC64",
+        "@116": "lbl_8034AC78",
+        "@117": "lbl_8034AC5C"
+      }
+    },
+    "Logic_800DC3EC": {
+      "symbols": [
+        "Create__8RainTaskFUcf",
+        "Release__8RainTaskFP19ListNode<8Particle>"
+      ],
+      "imports": {
+        "@154": "lbl_802BA2E0",
+        "@155": "lbl_8034AC60",
+        "@159": "lbl_8034AC68",
+        "Append__24IntrusiveList<8Particle>FP19ListNode<8Particle>": "AppendWeatherParticleNode",
+        "Detach__19ListNode<8Particle>Fv": "DetachWeatherParticleNode"
+      }
+    },
+    "RainAllocationMessage": {
+      "symbols": [
+        "@154"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "@154": "lbl_802BA2E0"
+      }
+    },
+    "RainColorConstants": {
+      "symbols": [
+        "@114",
+        "@116"
+      ],
+      "align": {
+        ".sdata2": 4
+      },
+      "exports": {
+        "@114": "lbl_8034AC74",
+        "@116": "lbl_8034AC78"
+      }
+    }
+  }
+}

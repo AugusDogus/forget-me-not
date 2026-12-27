@@ -1,0 +1,40 @@
+{
+  "source": "game/methods/Operations80012A2C.cpp",
+  "units": {
+    "Operations_80012A2C": {
+      "symbols": [
+        "ConstructInitializationScene"
+      ]
+    },
+    "Operations_80012DA8": {
+      "symbols": [
+        "ConstructShutdownScene"
+      ]
+    },
+    "Operations_80013038": {
+      "symbols": [
+        "ConstructChapterTransitionScene"
+      ]
+    },
+    "Operations_8001599C": {
+      "symbols": [
+        "ScheduleWeatherChangeTimes"
+      ],
+      "imports": {
+        "firstChangeHoursMin": "lbl_803469E8",
+        "firstChangeHoursMax": "lbl_803469EC",
+        "secondChangeHoursMin": "lbl_803469F0",
+        "secondChangeHoursMax": "lbl_803469F4"
+      }
+    },
+    "Operations_8001B8AC": {
+      "symbols": [
+        "DestroyWindParticleArray"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

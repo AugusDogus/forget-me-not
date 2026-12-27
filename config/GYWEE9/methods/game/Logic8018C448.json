@@ -1,0 +1,92 @@
+{
+  "source": "game/methods/Logic8018C448.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "PathNodePosition": {
+      "symbols": [
+        "@192"
+      ],
+      "exports": {
+        "@192": "lbl_8026AB78"
+      }
+    },
+    "PathLinkScoreDefault": {
+      "symbols": [
+        "@202"
+      ],
+      "exports": {
+        "@202": "lbl_8034CF88"
+      }
+    },
+    "Logic_8018C448": {
+      "symbols": [
+        "AbortMonoStream"
+      ]
+    },
+    "Logic_8018CD6C": {
+      "symbols": [
+        "FindNextSoundEffectVoice"
+      ]
+    },
+    "Logic_8018CDB0": {
+      "symbols": [
+        "FindEffectVoiceById"
+      ]
+    },
+    "Logic_8018CF00": {
+      "symbols": [
+        "FindNextSongSequence"
+      ]
+    },
+    "Logic_8018CF50": {
+      "symbols": [
+        "FindSequenceVoiceById"
+      ]
+    },
+    "Logic_8018D16C": {
+      "symbols": [
+        "FindNextStreamGroupByName"
+      ]
+    },
+    "Logic_8018D200": {
+      "symbols": [
+        "FindStreamGroupById"
+      ]
+    },
+    "Logic_8018D328": {
+      "symbols": [
+        "StopAllSoundEffects"
+      ]
+    },
+    "Logic_8018D3B8": {
+      "symbols": [
+        "StopAllSongSequences"
+      ]
+    },
+    "Logic_8018ED68": {
+      "symbols": [
+        "BuildRouteSearchEntry"
+      ],
+      "imports": {
+        "__vt__13PathScoreList": "lbl_802CAFC0",
+        "@192": "lbl_8026AB78",
+        "@202": "lbl_8034CF88",
+        "@241": "lbl_8034BC40"
+      }
+    },
+    "PathScoreTable": {
+      "symbols": [
+        "__vt__13PathScoreList"
+      ],
+      "exports": {
+        "__vt__13PathScoreList": "lbl_802CAFC0"
+      },
+      "imports": {
+        "__dt__13PathScoreListFv": "fn_8018F1B4"
+      }
+    }
+  }
+}

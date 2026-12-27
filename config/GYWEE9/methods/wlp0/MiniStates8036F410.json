@@ -1,0 +1,25 @@
+{
+  "source": "wlp0/states/MiniStates8036F410.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "MiniStates8036F410": {
+      "exports": {
+        "__sinit_MiniStates8036F410_cpp": "__sinit_MiniStates8036F410_cpp",
+        "miniStates8036F410Table": "lbl_1_data_1300"
+      },
+      "imports": {
+        "StartBoardPlayerDefaultMotion__18MiniStates8036F410Fv": "StartBoardPlayerDefaultMotion",
+        "UpdateBoardPlayerDefaultAnimation__18MiniStates8036F410FP10StateEvent": "UpdateBoardPlayerDefaultAnimation",
+        "SaveBoardPlayerStateForPause__18MiniStates8036F410Fv": "SaveBoardPlayerStateForPause",
+        "fn_1_E3E4__18MiniStates8036F410FP10StateEvent": "fn_1_E3E4",
+        "fn_1_E3EC__18MiniStates8036F410Fv": "fn_1_E3EC",
+        "fn_1_E3F0__18MiniStates8036F410FP10StateEvent": "fn_1_E3F0",
+        "StartBoardPlayerDialogueMotion__18MiniStates8036F410Fv": "StartBoardPlayerDialogueMotion",
+        "UpdateBoardPlayerDialogueAnimation__18MiniStates8036F410FP10StateEvent": "UpdateBoardPlayerDialogueAnimation"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

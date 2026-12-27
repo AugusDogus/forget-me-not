@@ -1,0 +1,25 @@
+{
+  "source": "libs/kero/src/MSL/mem_funcs.c",
+  "units": {
+    "mem_funcs_80237F78": {
+      "symbols": [
+        "__copy_longs_rev_unaligned"
+      ]
+    },
+    "mem_funcs_80238028": {
+      "symbols": [
+        "__copy_longs_unaligned"
+      ]
+    },
+    "mem_funcs_802380EC": {
+      "symbols": [
+        "__copy_longs_rev_aligned"
+      ]
+    },
+    "mem_funcs_80238198": {
+      "symbols": [
+        "__copy_longs_aligned"
+      ]
+    }
+  }
+}

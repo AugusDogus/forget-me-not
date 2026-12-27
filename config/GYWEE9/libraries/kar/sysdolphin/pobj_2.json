@@ -1,0 +1,34 @@
+{
+  "source": "libs/kar/src/sysdolphin/pobj.c",
+  "units": {
+    "pobj_2": {
+      "symbols": [
+        "PObjSetupMtx"
+      ],
+      "imports": {
+        "HSD_PerfCurrentStat": "lbl_802E79F0",
+        "PObjMtxMark": "lbl_803413F0",
+        "SetupEnvelopeModelMtx": "SetupEnvelopeModelMtx",
+        "SetupSharedVtxModelMtx": "SetupSharedVtxModelMtx",
+        "_HSD_TObjGetCurrentByType": "HSD_TObjGetCurrentByType",
+        "kar_grcoll__803d1670": "PSMTXInvXpose"
+      }
+    },
+    "pobj_2_8020E1E4": {
+      "symbols": [
+        "PObjAmnesia"
+      ],
+      "imports": {
+        "PObjCurrentInfo": "lbl_80349CD8",
+        "hsdPObj": "lbl_802E6F98",
+        "HSD_GetNextArena": "HSD_GetNextArena",
+        "PObjVertexBuffer": "lbl_80349CDC",
+        "PObjVertexBufferSize": "lbl_80349CE4",
+        "PObjNormalBuffer": "lbl_80349CE0",
+        "PObjNormalBufferSize": "lbl_80349CE8",
+        "PObjPrevVtxDescListArray": "lbl_80349CEC",
+        "PObjPrevVtxDesc": "lbl_80349CF0"
+      }
+    }
+  }
+}

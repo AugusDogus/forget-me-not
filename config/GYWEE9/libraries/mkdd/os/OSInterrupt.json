@@ -1,0 +1,10 @@
+{
+  "source": "libs/mkdd/libs/dolphin/os/OSInterrupt.c",
+  "units": {
+    "OSInterrupt": {
+      "symbols": [
+        "SetInterruptMask"
+      ]
+    }
+  }
+}

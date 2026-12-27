@@ -1,0 +1,24 @@
+{
+  "source": "game/methods/Actions801266FC.cpp",
+  "units": {
+    "Actions_801266FC": {
+      "symbols": [
+        "GetEventResidentAffinity"
+      ],
+      "imports": {
+        "FindSavedResident": "SavedResident__FPvl"
+      }
+    },
+    "Actions_80128124": {
+      "symbols": [
+        "MatchesEventResidentSchedule"
+      ],
+      "imports": {
+        "FindSavedResident": "SavedResident__FPvl"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "source": "game/DisplayBuffers.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "DisplayBuffers": {
+      "symbols": [
+        "PlaceDisplayObject__FPP11GplInstanceP11GplResourceUsPv",
+        "PlaceDisplayObjectWithTextures__FPP11GplInstanceP11GplResourceUsUlPv"
+      ],
+      "imports": {
+        "objectName": "lbl_802CB4D8"
+      }
+    },
+    "DisplayBuffers_801A6754": {
+      "symbols": [
+        "End__12DisplayArenaCFv",
+        "AllocateDisplayScratch__FUl",
+        "FreeDisplayScratch__FPv",
+        "bufferFile"
+      ],
+      "align": {
+        ".data": 8
+      }
+    }
+  }
+}

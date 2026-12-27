@@ -1,0 +1,13 @@
+{
+  "source": "game/methods/Actions8019A610.cpp",
+  "units": {
+    "Actions_8019B99C": {
+      "symbols": [
+        "QueueScreenSyncWork"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

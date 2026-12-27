@@ -1,0 +1,189 @@
+{
+  "source": "wlp1/methods/Actions00001B94.cpp",
+  "units": {
+    "Actions_00001B94": {
+      "symbols": [
+        "ConstructDigsiteScene"
+      ],
+      "imports": {
+        "@24": "lbl_2_data_1C8",
+        "gTasksAlias": "gTasks",
+        "RegisterScheduledTask": "Register__11TaskManagerFP4TaskUl"
+      }
+    },
+    "Actions_0000205C": {
+      "symbols": [
+        "ConstructNameEntryScene"
+      ],
+      "imports": {
+        "@42": "lbl_2_data_228",
+        "gTasksAlias": "gTasks",
+        "RegisterScheduledTask": "Register__11TaskManagerFP4TaskUl"
+      }
+    },
+    "Actions_00002C54": {
+      "symbols": [
+        "LoadDigsiteMenuResources"
+      ],
+      "imports": {
+        "@49": "lbl_2_data_314",
+        "@50": "lbl_2_data_324",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "gFilesAlias": "gFiles",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc"
+      }
+    },
+    "Actions_00003980": {
+      "symbols": [
+        "UpdateDigsiteMenuWidgets"
+      ]
+    },
+    "Actions_00003F30": {
+      "symbols": [
+        "CancelDigsiteSelection"
+      ]
+    },
+    "Actions_0000402C": {
+      "symbols": [
+        "InitializeDigsiteMenuAgc",
+        "init_fn_2_402C"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_00004188": {
+      "symbols": [
+        "UnlinkConsoleUpdateTask"
+      ]
+    },
+    "Actions_000041B0": {
+      "symbols": [
+        "UnlinkConsoleDrawTask",
+        "UnlinkConsoleScheduledTask"
+      ]
+    },
+    "Actions_00004550": {
+      "symbols": [
+        "LoadSeedInMenuResources",
+        "ReleaseSeedInMenuResources"
+      ],
+      "imports": {
+        "@86": "lbl_2_data_4E0",
+        "@87": "lbl_2_data_4F0",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "gFilesAlias": "gFiles",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    },
+    "Actions_00005644": {
+      "symbols": [
+        "UpdateSeedInMenuWidgets"
+      ]
+    },
+    "Actions_00006310": {
+      "symbols": [
+        "RejectSeedInHeldItemSelection",
+        "CancelSeedInSelection"
+      ]
+    },
+    "Actions_0000651C": {
+      "symbols": [
+        "InitializeSeedInMenuAgc",
+        "init_fn_2_651C"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_000069BC": {
+      "symbols": [
+        "LoadCropOutMenuResources"
+      ],
+      "imports": {
+        "@124": "lbl_2_data_6C8",
+        "@125": "lbl_2_data_6D8",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "gFilesAlias": "gFiles",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc"
+      }
+    },
+    "Actions_000079F8": {
+      "symbols": [
+        "UpdateCropOutMenuWidgets"
+      ]
+    },
+    "Actions_00001B94Data": {
+      "symbols": [
+        "@24"
+      ],
+      "exports": {
+        "@24": "lbl_2_data_1C8"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Actions_0000205CData": {
+      "symbols": [
+        "@42"
+      ],
+      "exports": {
+        "@42": "lbl_2_data_228"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Actions_00002C54Data": {
+      "symbols": [
+        "@49",
+        "@50"
+      ],
+      "exports": {
+        "@49": "lbl_2_data_314",
+        "@50": "lbl_2_data_324"
+      },
+      "align": {
+        ".data": 4,
+        "@50": 4
+      }
+    },
+    "Actions_00004550Data": {
+      "symbols": [
+        "@86",
+        "@87"
+      ],
+      "exports": {
+        "@86": "lbl_2_data_4E0",
+        "@87": "lbl_2_data_4F0"
+      },
+      "align": {
+        ".data": 4,
+        "@87": 4
+      }
+    },
+    "Actions_000069BCData": {
+      "symbols": [
+        "@124",
+        "@125"
+      ],
+      "exports": {
+        "@124": "lbl_2_data_6C8",
+        "@125": "lbl_2_data_6D8"
+      },
+      "align": {
+        ".data": 4,
+        "@125": 4
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

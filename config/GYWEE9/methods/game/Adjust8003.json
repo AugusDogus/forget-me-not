@@ -1,0 +1,55 @@
+{
+  "source": "game/methods/Adjust8003.cpp",
+  "units": {
+    "Adjust_80032EE8": {
+      "symbols": [
+        "@24@Dispatch__14Entry_80032EE8Fv",
+        "@5560@16@Dispatch__14Entry_80032EF0Fv",
+        "@5560@16@Dispatch__14Entry_80032F04Fv",
+        "@5560@16@Dispatch__14Entry_80032F18Fv",
+        "@48@Dispatch__14Entry_80032F2CFv",
+        "@112@Dispatch__14Entry_80032F34Fv",
+        "@112@Dispatch__14Entry_80032F3CFv",
+        "@112@Dispatch__14Entry_80032F44Fv",
+        "@136@Dispatch__14Entry_80032F4CFv",
+        "@136@Dispatch__14Entry_80032F54Fv",
+        "@160@Dispatch__14Entry_80032F5CFv",
+        "@160@Dispatch__14Entry_80032F64Fv",
+        "@184@Dispatch__14Entry_80032F6CFv",
+        "@112@Dispatch__14Entry_80032F74Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_80032EE8Fv": "DestroyPlayerActor",
+        "Dispatch__14Entry_80032EF0Fv": "ReceivePlayerActorMessage",
+        "Dispatch__14Entry_80032F04Fv": "GetPlayerActorTarget",
+        "Dispatch__14Entry_80032F18Fv": "DestroyPlayerActor",
+        "Dispatch__14Entry_80032F2CFv": "DestroyPlayerActor",
+        "Dispatch__14Entry_80032F34Fv": "TickPlayerActor",
+        "Dispatch__14Entry_80032F3CFv": "EndPlayerActorUpdate",
+        "Dispatch__14Entry_80032F44Fv": "BeginPlayerActorUpdate",
+        "Dispatch__14Entry_80032F4CFv": "DrawPlayerActor",
+        "Dispatch__14Entry_80032F54Fv": "DestroyPlayerActor",
+        "Dispatch__14Entry_80032F5CFv": "LateUpdatePlayerActor",
+        "Dispatch__14Entry_80032F64Fv": "DestroyPlayerActor",
+        "Dispatch__14Entry_80032F6CFv": "DestroyPlayerActor",
+        "Dispatch__14Entry_80032F74Fv": "DestroyPlayerActor"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_80032EE8Fv": "fn_80032EE8",
+        "@5560@16@Dispatch__14Entry_80032EF0Fv": "fn_80032EF0",
+        "@5560@16@Dispatch__14Entry_80032F04Fv": "fn_80032F04",
+        "@5560@16@Dispatch__14Entry_80032F18Fv": "fn_80032F18",
+        "@48@Dispatch__14Entry_80032F2CFv": "fn_80032F2C",
+        "@112@Dispatch__14Entry_80032F34Fv": "fn_80032F34",
+        "@112@Dispatch__14Entry_80032F3CFv": "fn_80032F3C",
+        "@112@Dispatch__14Entry_80032F44Fv": "fn_80032F44",
+        "@136@Dispatch__14Entry_80032F4CFv": "fn_80032F4C",
+        "@136@Dispatch__14Entry_80032F54Fv": "fn_80032F54",
+        "@160@Dispatch__14Entry_80032F5CFv": "fn_80032F5C",
+        "@160@Dispatch__14Entry_80032F64Fv": "fn_80032F64",
+        "@184@Dispatch__14Entry_80032F6CFv": "fn_80032F6C",
+        "@112@Dispatch__14Entry_80032F74Fv": "fn_80032F74"
+      }
+    }
+  }
+}

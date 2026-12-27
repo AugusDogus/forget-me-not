@@ -1,0 +1,132 @@
+{
+  "source": "game/methods/Logic8000CCA4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "ResetFadeDefaults": {
+      "symbols": [
+        "@37",
+        "@38"
+      ],
+      "exports": {
+        "@37": "lbl_8034CC28",
+        "@38": "lbl_8034CC2C"
+      }
+    },
+    "Logic_8000CCA4": {
+      "symbols": [
+        "PollResetButton",
+        "resetHandlers",
+        "resetSource"
+      ],
+      "imports": {
+        "@72": "lbl_80349E70",
+        "@37": "lbl_8034CC28",
+        "@38": "lbl_8034CC2C",
+        "resetFade": "lbl_80348FF0",
+        "resetPhase": "lbl_80348FE8"
+      },
+      "exports": {
+        "resetHandlers": "lbl_80297C38",
+        "resetSource": "lbl_80297C44"
+      }
+    },
+    "Logic_8000CE50": {
+      "symbols": [
+        "StartResetAfterRelease"
+      ],
+      "imports": {
+        "resetBlocked": "lbl_80348FEC",
+        "resetToMenu": "lbl_80348FED",
+        "resetFade": "lbl_80348FF0",
+        "@119": "lbl_80349E74",
+        "@142": "lbl_80349E78",
+        "resetPhase": "lbl_80348FE8"
+      }
+    },
+    "Logic_8000CF1C": {
+      "symbols": [
+        "FinishSystemReset"
+      ],
+      "imports": {
+        "resetBlocked": "lbl_80348FEC",
+        "padStatus": "padCopyStatus",
+        "resetFade": "lbl_80348FF0",
+        "resetToMenu": "lbl_80348FED"
+      }
+    },
+    "Logic_8000D010": {
+      "symbols": [
+        "InitializeReset__Fv"
+      ],
+      "imports": {
+        "resetPhase": "lbl_80348FE8",
+        "resetBlocked": "lbl_80348FEC",
+        "resetToMenu": "lbl_80348FED"
+      }
+    },
+    "Logic_8000D024": {
+      "symbols": [
+        "DispatchReset__Fb"
+      ],
+      "imports": {
+        "resetHandlers": "lbl_80297C38",
+        "resetPhase": "lbl_80348FE8"
+      }
+    },
+    "Logic_8000D05C": {
+      "symbols": [
+        "RequestResetToMenu"
+      ],
+      "imports": {
+        "resetPhase": "lbl_80348FE8",
+        "resetSource": "lbl_80297C44",
+        "resetToMenu": "lbl_80348FED",
+        "@72": "lbl_80349E70",
+        "@37": "lbl_8034CC28",
+        "@38": "lbl_8034CC2C",
+        "resetFade": "lbl_80348FF0"
+      }
+    },
+    "Logic_8000D22C": {
+      "symbols": [
+        "IsSystemResetReady"
+      ],
+      "imports": {
+        "resetPhase": "lbl_80348FE8",
+        "resetBlocked": "lbl_80348FEC"
+      }
+    },
+    "ResetGlobals": {
+      "symbols": [
+        "resetPhase",
+        "resetBlocked",
+        "resetToMenu",
+        "resetFade"
+      ],
+      "align": {
+        "resetFade": 4
+      },
+      "exports": {
+        "resetPhase": "lbl_80348FE8",
+        "resetBlocked": "lbl_80348FEC",
+        "resetToMenu": "lbl_80348FED",
+        "resetFade": "lbl_80348FF0"
+      }
+    },
+    "Constants_80349E70": {
+      "symbols": [
+        "@72",
+        "@119",
+        "@142"
+      ],
+      "exports": {
+        "@72": "lbl_80349E70",
+        "@119": "lbl_80349E74",
+        "@142": "lbl_80349E78"
+      }
+    }
+  }
+}

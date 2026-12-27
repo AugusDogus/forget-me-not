@@ -1,0 +1,50 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/synthvoice.c",
+  "units": {
+    "synthvoice": {
+      "symbols": [
+        "vidInit",
+        "vidRemoveVoiceReferences",
+        "vidMakeRoot",
+        "vidMakeNew",
+        "vidGetInternalId",
+        "voiceSetPriority",
+        "voiceAllocate",
+        "voiceFree",
+        "synthInitAllocationAids",
+        "voiceBlock",
+        "voiceUnblock",
+        "voiceKill",
+        "voiceKillSound",
+        "synthKillAllVoices",
+        "synthKillVoicesByMacroReferences",
+        "voiceIsLastStarted",
+        "voiceSetLastStarted",
+        "voiceResetLastStarted",
+        "voiceInitLastStarted",
+        "vidList",
+        "voicePrioSortVoices",
+        "voicePrioSortVoicesRoot",
+        "voicePrioSortRootList",
+        "voiceList",
+        "synth_last_fxstarted",
+        "synth_last_started",
+        "vidFree",
+        "vidRoot",
+        "vidCurrentId",
+        "voicePrioSortRootListRoot",
+        "voiceMusicRunning",
+        "voiceFxRunning",
+        "voiceListInsert",
+        "voiceListRoot"
+      ],
+      "imports": {
+        "synthIdleWaitActive": "lbl_80349960",
+        "synthVoice": "lbl_80349958"
+      },
+      "exports": {
+        "vidList": "lbl_803344A8"
+      }
+    }
+  }
+}

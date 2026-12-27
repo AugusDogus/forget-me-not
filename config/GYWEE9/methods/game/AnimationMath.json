@@ -1,0 +1,33 @@
+{
+  "source": "game/AnimationMath.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "AnimationMath": {
+      "symbols": [
+        "MixLinear__FPCfPCfPff",
+        "MixBezier__FPCfPCfPCfPCfPff",
+        "MixHermite__FPCfPCfPCfPCfPCfPf",
+        "HermiteWeights__FPff",
+        "EaseTime__Ffff",
+        "MixRotation__FPC10QuaternionPC10QuaternionP10Quaternionf",
+        "MixRotationCurve__FPC10QuaternionPC10QuaternionPC10QuaternionPC10QuaternionP10Quaternionf",
+        "@30",
+        "@54",
+        "@71"
+      ],
+      "imports": {
+        "@12": "lbl_8034BD68",
+        "@70": "lbl_8034BD78"
+      },
+      "align": {
+        ".sdata2": 8
+      },
+      "exports": {
+        "@30": "lbl_8034BD88"
+      }
+    }
+  }
+}

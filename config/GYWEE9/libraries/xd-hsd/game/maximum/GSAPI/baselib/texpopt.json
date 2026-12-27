@@ -1,0 +1,45 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/baselib/texpopt.cpp",
+  "extra_cflags": [
+    "-lang=c",
+    "-inline deferred"
+  ],
+  "units": {
+    "texpopt_8021FE10": {
+      "symbols": [
+        "SimplifyThis"
+      ],
+      "exports": {
+        "SimplifyThis": "SimplifyThis"
+      },
+      "imports": {
+        "TE_ARG_ZERO": "lbl_80348F80",
+        "@2148": "jumptable_802E8100"
+      }
+    },
+    "texpopt_80220650": {
+      "symbols": [
+        "SimplifyByMerge"
+      ],
+      "exports": {
+        "SimplifyByMerge": "SimplifyByMerge"
+      }
+    },
+    "texpopt_8022215C": {
+      "symbols": [
+        "HSD_TExpSimplify2"
+      ]
+    },
+    "texpopt_data_802E8100": {
+      "symbols": [
+        "@2148"
+      ],
+      "exports": {
+        "@2148": "jumptable_802E8100"
+      },
+      "imports": {
+        "SimplifyThis": "SimplifyThis"
+      }
+    }
+  }
+}

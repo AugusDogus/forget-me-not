@@ -1,0 +1,163 @@
+{
+  "source": "game/methods/Adjust8015.cpp",
+  "units": {
+    "Adjust_80151358": {
+      "symbols": [
+        "@24@Dispatch__14Entry_80151358Fv",
+        "@48@Dispatch__14Entry_80151360Fv",
+        "@48@Dispatch__14Entry_80151368Fv",
+        "@72@Dispatch__14Entry_80151370Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_80151358Fv": "DestroyMapSoundListener",
+        "Dispatch__14Entry_80151360Fv": "LateUpdateMapSoundListener",
+        "Dispatch__14Entry_80151368Fv": "DestroyMapSoundListener",
+        "Dispatch__14Entry_80151370Fv": "DestroyMapSoundListener"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_80151358Fv": "fn_80151358",
+        "@48@Dispatch__14Entry_80151360Fv": "fn_80151360",
+        "@48@Dispatch__14Entry_80151368Fv": "fn_80151368",
+        "@72@Dispatch__14Entry_80151370Fv": "fn_80151370"
+      }
+    },
+    "Adjust_80153FF8": {
+      "symbols": [
+        "@24@Dispatch__14Entry_80153FF8Fv",
+        "@228@16@Dispatch__14Entry_80154000Fv",
+        "@228@16@Dispatch__14Entry_80154014Fv",
+        "@228@16@Dispatch__14Entry_80154028Fv",
+        "@48@Dispatch__14Entry_8015403CFv",
+        "@112@Dispatch__14Entry_80154044Fv",
+        "@112@Dispatch__14Entry_8015404CFv",
+        "@136@Dispatch__14Entry_80154054Fv",
+        "@136@Dispatch__14Entry_8015405CFv",
+        "@160@Dispatch__14Entry_80154064Fv",
+        "@160@Dispatch__14Entry_8015406CFv",
+        "@184@Dispatch__14Entry_80154074Fv",
+        "@112@Dispatch__14Entry_8015407CFv",
+        "@188@Dispatch__14Entry_80154084Fv",
+        "@44@Dispatch__14Entry_8015408CFv",
+        "@68@Dispatch__14Entry_80154094Fv",
+        "@92@Dispatch__14Entry_8015409CFv",
+        "@116@Dispatch__14Entry_801540A4Fv",
+        "@44@Dispatch__14Entry_801540ACFv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_80153FF8Fv": "DestroyWildPlant",
+        "Dispatch__14Entry_80154000Fv": "HandleWildPlantMessage",
+        "Dispatch__14Entry_80154014Fv": "DescribeWildPlantInteraction",
+        "Dispatch__14Entry_80154028Fv": "DestroyWildPlant",
+        "Dispatch__14Entry_8015403CFv": "DestroyWildPlant",
+        "Dispatch__14Entry_80154044Fv": "FinishWildPlantDialogue",
+        "Dispatch__14Entry_8015404CFv": "BeginWildPlantUpdate",
+        "Dispatch__14Entry_80154054Fv": "DrawWildPlant",
+        "Dispatch__14Entry_8015405CFv": "DestroyWildPlant",
+        "Dispatch__14Entry_80154064Fv": "ScheduleWildPlantDraw",
+        "Dispatch__14Entry_8015406CFv": "DestroyWildPlant",
+        "Dispatch__14Entry_80154074Fv": "DestroyWildPlant",
+        "Dispatch__14Entry_8015407CFv": "DestroyWildPlant",
+        "Dispatch__14Entry_80154084Fv": "DestroyWildPlant",
+        "Dispatch__14Entry_8015408CFv": "RefreshSeasonalWildPlants",
+        "Dispatch__14Entry_80154094Fv": "DestroyWildPlantManager",
+        "Dispatch__14Entry_8015409CFv": "DestroyWildPlantManager",
+        "Dispatch__14Entry_801540A4Fv": "DestroyWildPlantManager",
+        "Dispatch__14Entry_801540ACFv": "DestroyWildPlantManager"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_80153FF8Fv": "fn_80153FF8",
+        "@228@16@Dispatch__14Entry_80154000Fv": "fn_80154000",
+        "@228@16@Dispatch__14Entry_80154014Fv": "fn_80154014",
+        "@228@16@Dispatch__14Entry_80154028Fv": "fn_80154028",
+        "@48@Dispatch__14Entry_8015403CFv": "fn_8015403C",
+        "@112@Dispatch__14Entry_80154044Fv": "fn_80154044",
+        "@112@Dispatch__14Entry_8015404CFv": "fn_8015404C",
+        "@136@Dispatch__14Entry_80154054Fv": "fn_80154054",
+        "@136@Dispatch__14Entry_8015405CFv": "fn_8015405C",
+        "@160@Dispatch__14Entry_80154064Fv": "fn_80154064",
+        "@160@Dispatch__14Entry_8015406CFv": "fn_8015406C",
+        "@184@Dispatch__14Entry_80154074Fv": "fn_80154074",
+        "@112@Dispatch__14Entry_8015407CFv": "fn_8015407C",
+        "@188@Dispatch__14Entry_80154084Fv": "fn_80154084",
+        "@44@Dispatch__14Entry_8015408CFv": "fn_8015408C",
+        "@68@Dispatch__14Entry_80154094Fv": "fn_80154094",
+        "@92@Dispatch__14Entry_8015409CFv": "fn_8015409C",
+        "@116@Dispatch__14Entry_801540A4Fv": "fn_801540A4",
+        "@44@Dispatch__14Entry_801540ACFv": "fn_801540AC"
+      }
+    },
+    "Adjust_80154FB4": {
+      "symbols": [
+        "@24@Dispatch__14Entry_80154FB4Fv",
+        "@24@Dispatch__14Entry_80154FBCFv",
+        "@48@Dispatch__14Entry_80154FC4Fv",
+        "@72@Dispatch__14Entry_80154FCCFv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_80154FB4Fv": "SkipFileUpdaterDraw",
+        "Dispatch__14Entry_80154FBCFv": "DestroyFileUpdater",
+        "Dispatch__14Entry_80154FC4Fv": "DestroyFileUpdater",
+        "Dispatch__14Entry_80154FCCFv": "DestroyFileUpdater"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_80154FB4Fv": "fn_80154FB4",
+        "@24@Dispatch__14Entry_80154FBCFv": "fn_80154FBC",
+        "@48@Dispatch__14Entry_80154FC4Fv": "fn_80154FC4",
+        "@72@Dispatch__14Entry_80154FCCFv": "fn_80154FCC"
+      }
+    },
+    "Adjust_8015C7D4": {
+      "symbols": [
+        "@24@Dispatch__14Entry_8015C7D4Fv",
+        "@48@Dispatch__14Entry_8015C7DCFv",
+        "@72@Dispatch__14Entry_8015C7E4Fv",
+        "@24@Dispatch__14Entry_8015C7ECFv",
+        "@668@16@Dispatch__14Entry_8015C7F4Fv",
+        "@48@Dispatch__14Entry_8015C808Fv",
+        "@112@Dispatch__14Entry_8015C810Fv",
+        "@112@Dispatch__14Entry_8015C818Fv",
+        "@112@Dispatch__14Entry_8015C820Fv",
+        "@136@Dispatch__14Entry_8015C828Fv",
+        "@136@Dispatch__14Entry_8015C830Fv",
+        "@160@Dispatch__14Entry_8015C838Fv",
+        "@160@Dispatch__14Entry_8015C840Fv",
+        "@184@Dispatch__14Entry_8015C848Fv",
+        "@112@Dispatch__14Entry_8015C850Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_8015C7D4Fv": "DestroyWildlifeTask",
+        "Dispatch__14Entry_8015C7DCFv": "DestroyWildlifeTask",
+        "Dispatch__14Entry_8015C7E4Fv": "DestroyWildlifeTask",
+        "Dispatch__14Entry_8015C7ECFv": "DestroyWildlifeActor",
+        "Dispatch__14Entry_8015C7F4Fv": "DestroyWildlifeActor",
+        "Dispatch__14Entry_8015C808Fv": "DestroyWildlifeActor",
+        "Dispatch__14Entry_8015C810Fv": "SkipWildlifeActorTick",
+        "Dispatch__14Entry_8015C818Fv": "SkipWildlifeActorEndUpdate",
+        "Dispatch__14Entry_8015C820Fv": "BeginWildlifeActorUpdate",
+        "Dispatch__14Entry_8015C828Fv": "DrawWildlifeActor",
+        "Dispatch__14Entry_8015C830Fv": "DestroyWildlifeActor",
+        "Dispatch__14Entry_8015C838Fv": "PrepareWildlifeActorDraw",
+        "Dispatch__14Entry_8015C840Fv": "DestroyWildlifeActor",
+        "Dispatch__14Entry_8015C848Fv": "DestroyWildlifeActor",
+        "Dispatch__14Entry_8015C850Fv": "DestroyWildlifeActor"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_8015C7D4Fv": "fn_8015C7D4",
+        "@48@Dispatch__14Entry_8015C7DCFv": "fn_8015C7DC",
+        "@72@Dispatch__14Entry_8015C7E4Fv": "fn_8015C7E4",
+        "@24@Dispatch__14Entry_8015C7ECFv": "fn_8015C7EC",
+        "@668@16@Dispatch__14Entry_8015C7F4Fv": "fn_8015C7F4",
+        "@48@Dispatch__14Entry_8015C808Fv": "fn_8015C808",
+        "@112@Dispatch__14Entry_8015C810Fv": "fn_8015C810",
+        "@112@Dispatch__14Entry_8015C818Fv": "fn_8015C818",
+        "@112@Dispatch__14Entry_8015C820Fv": "fn_8015C820",
+        "@136@Dispatch__14Entry_8015C828Fv": "fn_8015C828",
+        "@136@Dispatch__14Entry_8015C830Fv": "fn_8015C830",
+        "@160@Dispatch__14Entry_8015C838Fv": "fn_8015C838",
+        "@160@Dispatch__14Entry_8015C840Fv": "fn_8015C840",
+        "@184@Dispatch__14Entry_8015C848Fv": "fn_8015C848",
+        "@112@Dispatch__14Entry_8015C850Fv": "fn_8015C850"
+      }
+    }
+  }
+}

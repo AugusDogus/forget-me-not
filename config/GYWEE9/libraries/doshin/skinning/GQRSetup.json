@@ -1,0 +1,25 @@
+{
+  "source": "libs/doshin/src/charPipeline/skinning/GQRSetup.c",
+  "units": {
+    "GQRSetup": {
+      "symbols": [
+        "__MTGQR6",
+        "__MTGQR7",
+        "GQRSetup6",
+        "GQRSetup7",
+        "@15",
+        "@21",
+        "@14",
+        "@20"
+      ],
+      "exports": {
+        "__MTGQR6": "__MTGQR6",
+        "__MTGQR7": "__MTGQR7"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-lang c++",
+    "-Cpp_exceptions on"
+  ]
+}

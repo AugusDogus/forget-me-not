@@ -1,0 +1,58 @@
+{
+  "source": "game/methods/Actions801A6A14.cpp",
+  "units": {
+    "Actions_801A6A14": {
+      "symbols": [
+        "ApplyMotionBlend"
+      ],
+      "imports": {
+        "@51": "lbl_8034BDC8",
+        "CopyPlaybackState": "CopyTo__8PlaybackCFP8Playback",
+        "UnlinkPlaybackChain": "Unlink__8PlaybackFv",
+        "LinkPlaybackBlend": "Link__8PlaybackFP8Playbackf",
+        "GetActorModelPlayback": "Player__10ActorModelCFv"
+      }
+    },
+    "Actions_801AA348": {
+      "symbols": [
+        "GetLinkPeerId"
+      ]
+    },
+    "Actions_801AA38C": {
+      "symbols": [
+        "GetLinkPoints"
+      ]
+    },
+    "Actions_801AA624": {
+      "symbols": [
+        "UpdateGbaLinkWorker",
+        "@81",
+        "@80"
+      ]
+    },
+    "Actions_801AA9B0": {
+      "symbols": [
+        "IsGbaLinkIdle"
+      ]
+    },
+    "Actions_801AA9D0": {
+      "symbols": [
+        "ResumeGbaLinkThread",
+        "@94",
+        "@93"
+      ]
+    },
+    "Constants_8034BDC8": {
+      "symbols": [
+        "@51"
+      ],
+      "exports": {
+        "@51": "lbl_8034BDC8"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-Cpp_exceptions on"
+  ]
+}

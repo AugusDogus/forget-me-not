@@ -1,0 +1,55 @@
+{
+  "source": "game/methods/Handlers801A01F8.cpp",
+  "units": {
+    "Handlers_801A6878": {
+      "symbols": [
+        "StartMotionBlend"
+      ],
+      "imports": {
+        "@54": "lbl_8034BDC8",
+        "HasPlaybackClip": "HasClip__8PlaybackCFv",
+        "CopyPlaybackState": "CopyTo__8PlaybackCFP8Playback",
+        "GetAnimationBankClip": "Clip__13AnimationBankFUlUs",
+        "SetPlaybackClip": "SetClip__8PlaybackFP13AnimationClipf",
+        "GetActorModelPlayback": "Player__10ActorModelCFv"
+      }
+    },
+    "Handlers_801A8F10": {
+      "symbols": [
+        "EnterLinkConnectStage"
+      ]
+    },
+    "Handlers_801A955C": {
+      "symbols": [
+        "EnterLinkFinishedStage"
+      ]
+    },
+    "Handlers_801A9CEC": {
+      "symbols": [
+        "PackOutgoingLinkData"
+      ]
+    },
+    "Handlers_801AD2A0": {
+      "symbols": [
+        "IsCableLinkCompatible"
+      ]
+    },
+    "Handlers_801AD338": {
+      "symbols": [
+        "HasCableLinkPeerAccepted"
+      ]
+    },
+    "Handlers_801AF124": {
+      "symbols": [
+        "RestoreShadowReceiver"
+      ],
+      "imports": {
+        "SetDisplayMaterialCallback": "SetMaterialCallback__FPFP13MaterialState_v"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "source": "game/methods/Logic801356F0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_801356F0": {
+      "symbols": [
+        "FulfillBreedingOrder",
+        "@106"
+      ],
+      "exports": {
+        "@106": "jumptable_802C18A0"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_8013588C": {
+      "symbols": [
+        "FulfillDeferredBreedingOrder",
+        "@161"
+      ],
+      "exports": {
+        "@161": "jumptable_802C18F0"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

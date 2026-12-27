@@ -1,0 +1,152 @@
+{
+  "source": "game/methods/Logic800589D0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800589D0": {
+      "symbols": [
+        "__ct__13ResidentActorFll"
+      ],
+      "exports": {
+        "__ct__13ResidentActorFll": "fn_800589D0"
+      },
+      "imports": {
+        "__vt__11EventSource": "lbl_80297A50",
+        "__vt__11ActorEvents": "lbl_80297A3C",
+        "__ct__9ActorBaseFlll": "fn_80010904",
+        "__vt__13ResidentActor": "lbl_802A8EC0",
+        "__vt__17ResidentMapObject": "__vt__15LinkedMapObject",
+        "__ct__9ActorModeFll": "MakeResidentStateMotion",
+        "@142": "lbl_8034A3D8",
+        "__vt__10BitMask<1>": "__vt__10BitMask<3>",
+        "__vt__10ActorFlags": "lbl_802A8F64",
+        "__vc__10ActorFlagsFUl": "__vc__12PriorityMaskFUl",
+        "@143": "lbl_8034A3E0",
+        "@144": "lbl_8034A3E8"
+      }
+    },
+    "Logic_80058DC0": {
+      "symbols": [
+        "__dt__13ResidentActorFv"
+      ],
+      "exports": {
+        "__dt__13ResidentActorFv": "fn_80058DC0"
+      },
+      "imports": {
+        "__vt__13ResidentActor": "lbl_802A8EC0",
+        "__vt__10ActorFlags": "lbl_802A8F64",
+        "__vt__10BitMask<1>": "__vt__10BitMask<3>",
+        "__vt__17ResidentMapObject": "__vt__15LinkedMapObject",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "__dt__9ActorBaseFv": "DestroyPositionedActor",
+        "__vt__11ActorEvents": "lbl_80297A3C",
+        "__vt__11EventSource": "lbl_80297A50"
+      }
+    },
+    "ResidentActorFlags": {
+      "symbols": [
+        "__dt__10ActorFlagsFv"
+      ],
+      "exports": {
+        "__dt__10ActorFlagsFv": "fn_8005F25C"
+      },
+      "imports": {
+        "__vt__10ActorFlags": "lbl_802A8F64",
+        "__vt__10BitMask<1>": "__vt__10BitMask<3>"
+      }
+    },
+    "ResidentActorThunks": {
+      "symbols": [
+        "@24@__dt__13ResidentActorFv",
+        "@1240@16@Handle__13ResidentActorFPv",
+        "@1240@16@Query__13ResidentActorFPv",
+        "@1240@16@__dt__13ResidentActorFv",
+        "@48@__dt__13ResidentActorFv",
+        "@112@Tick__13ResidentActorFUl",
+        "@112@EndUpdate__13ResidentActorFUl",
+        "@112@BeginUpdate__13ResidentActorFUl",
+        "@136@Draw__13ResidentActorFUl",
+        "@136@__dt__13ResidentActorFv",
+        "@160@LateUpdate__13ResidentActorFUl",
+        "@160@__dt__13ResidentActorFv",
+        "@184@__dt__13ResidentActorFv",
+        "@112@__dt__13ResidentActorFv"
+      ],
+      "exports": {
+        "@24@__dt__13ResidentActorFv": "fn_8005FB74",
+        "@1240@16@Handle__13ResidentActorFPv": "fn_8005FB7C",
+        "@1240@16@Query__13ResidentActorFPv": "fn_8005FB90",
+        "@1240@16@__dt__13ResidentActorFv": "fn_8005FBA4",
+        "@48@__dt__13ResidentActorFv": "fn_8005FBB8",
+        "@112@Tick__13ResidentActorFUl": "fn_8005FBC0",
+        "@112@EndUpdate__13ResidentActorFUl": "fn_8005FBC8",
+        "@112@BeginUpdate__13ResidentActorFUl": "fn_8005FBD0",
+        "@136@Draw__13ResidentActorFUl": "fn_8005FBD8",
+        "@136@__dt__13ResidentActorFv": "fn_8005FBE0",
+        "@160@LateUpdate__13ResidentActorFUl": "fn_8005FBE8",
+        "@160@__dt__13ResidentActorFv": "fn_8005FBF0",
+        "@184@__dt__13ResidentActorFv": "fn_8005FBF8",
+        "@112@__dt__13ResidentActorFv": "fn_8005FC00"
+      },
+      "imports": {
+        "__dt__13ResidentActorFv": "fn_80058DC0",
+        "Tick__13ResidentActorFUl": "TickResidentActor",
+        "BeginUpdate__13ResidentActorFUl": "BeginResidentActorUpdate",
+        "EndUpdate__13ResidentActorFUl": "EndResidentActorUpdate",
+        "LateUpdate__13ResidentActorFUl": "fn_800590F8",
+        "Draw__13ResidentActorFUl": "DrawResidentActor",
+        "Handle__13ResidentActorFPv": "HandleResidentActorEvent",
+        "Query__13ResidentActorFPv": "QueryResidentActorTarget"
+      }
+    },
+    "ResidentActorTables": {
+      "symbols": [
+        "__vt__13ResidentActor",
+        "__vt__10ActorFlags"
+      ],
+      "exports": {
+        "__vt__13ResidentActor": "lbl_802A8EC0",
+        "__vt__10ActorFlags": "lbl_802A8F64"
+      },
+      "imports": {
+        "__dt__13ResidentActorFv": "fn_80058DC0",
+        "Tick__13ResidentActorFUl": "TickResidentActor",
+        "BeginUpdate__13ResidentActorFUl": "BeginResidentActorUpdate",
+        "EndUpdate__13ResidentActorFUl": "EndResidentActorUpdate",
+        "LateUpdate__13ResidentActorFUl": "fn_800590F8",
+        "Draw__13ResidentActorFUl": "DrawResidentActor",
+        "Handle__13ResidentActorFPv": "HandleResidentActorEvent",
+        "Query__13ResidentActorFPv": "QueryResidentActorTarget",
+        "@24@__dt__13ResidentActorFv": "fn_8005FB74",
+        "@1240@16@Handle__13ResidentActorFPv": "fn_8005FB7C",
+        "@1240@16@Query__13ResidentActorFPv": "fn_8005FB90",
+        "@1240@16@__dt__13ResidentActorFv": "fn_8005FBA4",
+        "@48@__dt__13ResidentActorFv": "fn_8005FBB8",
+        "@112@Tick__13ResidentActorFUl": "fn_8005FBC0",
+        "@112@EndUpdate__13ResidentActorFUl": "fn_8005FBC8",
+        "@112@BeginUpdate__13ResidentActorFUl": "fn_8005FBD0",
+        "@136@Draw__13ResidentActorFUl": "fn_8005FBD8",
+        "@136@__dt__13ResidentActorFv": "fn_8005FBE0",
+        "@160@LateUpdate__13ResidentActorFUl": "fn_8005FBE8",
+        "@160@__dt__13ResidentActorFv": "fn_8005FBF0",
+        "@184@__dt__13ResidentActorFv": "fn_8005FBF8",
+        "@112@__dt__13ResidentActorFv": "fn_8005FC00",
+        "__dt__10ActorFlagsFv": "fn_8005F25C"
+      }
+    },
+    "Constants_8034A3E0": {
+      "symbols": [
+        "@143",
+        "@144"
+      ],
+      "exports": {
+        "@143": "lbl_8034A3E0",
+        "@144": "lbl_8034A3E8"
+      }
+    }
+  }
+}

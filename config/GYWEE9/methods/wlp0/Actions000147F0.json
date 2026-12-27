@@ -1,0 +1,40 @@
+{
+  "source": "wlp0/methods/Actions000147F0.cpp",
+  "units": {
+    "Actions_000147F0": {
+      "symbols": [
+        "GetBoardCursorTop",
+        "GetBoardCursorBottom"
+      ],
+      "imports": {
+        "@7": "lbl_1_rodata_5D0",
+        "@12": "lbl_1_rodata_5F0"
+      }
+    },
+    "Actions_00014EE8": {
+      "symbols": [
+        "ResetBoardGame"
+      ]
+    },
+    "Actions_00015144": {
+      "symbols": [
+        "FindBoardLoop"
+      ]
+    },
+    "Actions_000160DC": {
+      "symbols": [
+        "CheckOpponentEnclosureAtFace"
+      ]
+    },
+    "Actions_00016CA0": {
+      "symbols": [
+        "IsBoardEdgeAtFixedQ",
+        "IsBoardEdgeAtFixedR",
+        "IsBoardEdgeAtFixedS"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "source": "game/EventCommands.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "EventCommands": {
+      "symbols": [
+        "ReadEventArgs",
+        "DispatchEventCommand",
+        ".rodata",
+        "north",
+        "south",
+        "west",
+        "east",
+        "eventTable",
+        "firstPoint",
+        "secondPoint",
+        "@1059",
+        "@1080",
+        "@1079",
+        "@1078",
+        "@1077",
+        "@1074",
+        "@1073",
+        ".bss",
+        ".sdata",
+        "@95",
+        "@1053",
+        "@1054",
+        "@1056",
+        "@1057",
+        "@1058",
+        "@1060",
+        "@1061",
+        "@1062",
+        "@1063",
+        "@1064",
+        "@1065",
+        "@1066",
+        "@1067",
+        "@1068",
+        "@1069",
+        "@1070",
+        "@1071",
+        "@1076"
+      ],
+      "exports": {
+        "eventConstants": "lbl_80251B98",
+        "north": "lbl_802BDED0",
+        "eventTable": "lbl_802BDF00",
+        "firstPoint": "lbl_802BFEA4",
+        "secondPoint": "lbl_802BFEC4",
+        "@97": "lbl_802F3AA0",
+        "itemMenu": "lbl_802F3AAC",
+        "quantityMenu": "lbl_802F3D70",
+        "@93": "lbl_80347960",
+        "@95": "lbl_8034AFD8",
+        "@1059": "lbl_802BFEE4",
+        "@1053": "lbl_8034AFE0",
+        "@1054": "lbl_8034AFE4",
+        "@1056": "lbl_8034AFE8",
+        "@1057": "lbl_8034AFEC",
+        "@1058": "lbl_8034AFF0",
+        "@1060": "lbl_8034AFF4",
+        "@1061": "lbl_8034AFF8",
+        "@1062": "lbl_8034AFFC",
+        "@1063": "lbl_8034B000",
+        "@1064": "lbl_8034B004",
+        "@1065": "lbl_8034B008",
+        "@1066": "lbl_8034B00C",
+        "@1067": "lbl_8034B010",
+        "@1068": "lbl_8034B014",
+        "@1069": "lbl_8034B018",
+        "@1070": "lbl_8034B01C",
+        "@1071": "lbl_8034B020",
+        "@1076": "lbl_8034B028"
+      },
+      "imports": {
+        "IntArg": "GetEventIntArgument",
+        "PushInt": "PushEventInt",
+        "EventSave": "EventSaveGame",
+        "__ct__11EventActionFlllUlUl": "fn_8004579C",
+        "Send__11EventActionFv": "SendActorMessage",
+        "__dt__11EventActionFv": "fn_800063F4",
+        "PushUnsigned": "PushEventUnsigned",
+        "PushAmount": "PushEventAmount",
+        "PushFloat": "PushEventFloat",
+        "FloatArg": "GetEventFloatArgument",
+        "PushBool": "PushEventBool",
+        "EventActor": "GetOrCreateEventActor",
+        "ActorPosition": "GetEventActorPosition",
+        "PerFrame": "GetEventStepPerFrame",
+        "@1055": "lbl_8034AFD0",
+        "PushItem": "PushEventItemId",
+        "__vc__9ActorMaskFUl": "__vc__12PriorityMaskFUl",
+        "__as__8ActorBitFb": "AssignEventActorMaskBit",
+        "__dt__8ActorBitFv": "__dt__11PriorityBitFv",
+        "ActorDirection": "GetEventActorDirection",
+        "__ct__9EventTaskFv": "fn_801AC3A8",
+        "eventReply": "lbl_80349330",
+        "menuItemCount": "lbl_80349338",
+        "headingDegrees": "lbl_8034933C",
+        "eventTask": "lbl_80349340"
+      },
+      "align": {
+        ".rodata": 8,
+        ".bss": 8,
+        ".sdata2": 8,
+        "@1080": 4,
+        "@1076": 8
+      }
+    },
+    "EventCommandsInit": {
+      "symbols": [
+        "__sinit_EventCommands_cpp",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_EventCommands_cpp": "fn_80112D40"
+      },
+      "imports": {
+        "...data.0": "lbl_802BDED0",
+        "...bss.0": "lbl_802F3AA0",
+        "__ct__8ItemMenuFv": "ConstructPagedItemMenu",
+        "__dt__8ItemMenuFv": "fn_801057D0",
+        "__vt__12ItemMenuDraw": "lbl_802C041C",
+        "__dt__12ItemMenuDrawFv": "fn_801139A4",
+        "__ct__12QuantityMenuFv": "fn_80106504",
+        "__dt__12QuantityMenuFv": "fn_801065C8",
+        "__vt__16QuantityMenuDraw": "lbl_802C0408",
+        "__dt__16QuantityMenuDrawFv": "fn_80113928"
+      }
+    },
+    "EventGlobals": {
+      "symbols": [
+        "eventReply",
+        "pendingMinutes",
+        "menuItemCount",
+        "headingDegrees",
+        "eventTask"
+      ],
+      "exports": {
+        "eventReply": "lbl_80349330",
+        "pendingMinutes": "pendingEventMinutes",
+        "menuItemCount": "lbl_80349338",
+        "headingDegrees": "lbl_8034933C",
+        "eventTask": "lbl_80349340"
+      }
+    },
+    "Constants_8034AFD0": {
+      "symbols": [
+        "@1055"
+      ],
+      "exports": {
+        "@1055": "lbl_8034AFD0"
+      }
+    },
+    "Destroy_80113928": {
+      "symbols": [
+        "__vt__8ActorBit",
+        "__vt__11EventAction",
+        "__dt__16QuantityMenuDrawFv",
+        "__dt__12ItemMenuDrawFv",
+        "__vt__16QuantityMenuDraw",
+        "__vt__12ItemMenuDraw",
+        "__vt__8DrawTask",
+        "__vt__19ListNode<8DrawTask>"
+      ],
+      "imports": {
+        "Draw__16QuantityMenuDrawFUl": "DrawEventQuantityMenu",
+        "Draw__12ItemMenuDrawFUl": "DrawEventItemMenu",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "__dt__8ActorBitFv": "__dt__11PriorityBitFv",
+        "__dt__11EventActionFv": "fn_800063F4"
+      },
+      "exports": {
+        "__dt__16QuantityMenuDrawFv": "fn_80113928",
+        "__dt__12ItemMenuDrawFv": "fn_801139A4",
+        "__vt__16QuantityMenuDraw": "lbl_802C0408",
+        "__vt__12ItemMenuDraw": "lbl_802C041C"
+      },
+      "pooled_data": true,
+      "weak_exports": {
+        "__vt__8ActorBit": "__vt__11PriorityBit",
+        "__vt__11EventAction": "lbl_802971C8"
+      }
+    }
+  }
+}

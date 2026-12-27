@@ -1,0 +1,21 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/baselib/jobj.cpp",
+  "extra_cflags": [
+    "-lang=c",
+    "-inline deferred"
+  ],
+  "units": {
+    "jobj_2_8020E3A0": {
+      "symbols": [
+        "HSD_JObjSetMtxDirty"
+      ],
+      "exports": {
+        "HSD_JObjSetMtxDirty": "fn_8020E3A0"
+      },
+      "imports": {
+        "@1515": "lbl_80348E08",
+        "@1516": "lbl_80348E10"
+      }
+    }
+  }
+}

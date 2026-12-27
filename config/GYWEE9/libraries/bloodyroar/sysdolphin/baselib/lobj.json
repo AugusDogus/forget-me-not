@@ -1,0 +1,13 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/lobj.c",
+  "units": {
+    "lobj": {
+      "symbols": [
+        "HSD_LObjGetActiveByID"
+      ],
+      "imports": {
+        "lobjActive": "lbl_80341398"
+      }
+    }
+  }
+}

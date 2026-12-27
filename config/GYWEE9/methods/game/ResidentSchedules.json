@@ -1,0 +1,42 @@
+{
+  "source": "game/ResidentSchedules.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "ResidentSchedules": {
+      "symbols": [
+        ".rodata",
+        ".data",
+        ".sdata"
+      ],
+      "exports": {
+        "residentSchedules": "lbl_80294018"
+      }
+    },
+    "ResidentScheduleKeys": {
+      "symbols": [
+        "spouseSleepVariants",
+        "defaultChildSchedules",
+        "shipmentMask",
+        "animalOrderMask",
+        "suppliesMask",
+        "animalSaleMask",
+        "upgradeMask"
+      ],
+      "exports": {
+        "spouseSleepVariants": "lbl_8034A458",
+        "defaultChildSchedules": "lbl_8034A460",
+        "shipmentMask": "lbl_8034A464",
+        "animalOrderMask": "lbl_8034A465",
+        "suppliesMask": "lbl_8034A466",
+        "animalSaleMask": "lbl_8034A467",
+        "upgradeMask": "lbl_8034A468"
+      },
+      "align": {
+        "defaultChildSchedules": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "source": "game/Ledger.cpp",
+  "compiler": "GC/1.3",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80055164": {
+      "symbols": [
+        "__ct__14DailyStatementFv",
+        "__dt__14DailyStatementFv",
+        "Update__14DailyStatementFv",
+        "Clear__14DailyStatementFv",
+        "__as__14DailyStatementFRC14DailyStatement",
+        "__ct__15PeriodStatementFv",
+        "__dt__15PeriodStatementFv",
+        "__ct__6LedgerFv",
+        "__dt__6LedgerFv",
+        "SetDate__6LedgerFUlUlUl",
+        "RecordDay__6LedgerFPC11ReportStockPC9OrderList",
+        "ClearDays__6LedgerFv",
+        "ReadDay__6LedgerCFP14DailyStatementUl",
+        "ReadSeason__6LedgerFP15PeriodStatementUlUl",
+        "ReadToDate__6LedgerFP15PeriodStatement",
+        "MergeDay__6LedgerFUl",
+        "SumStock__6LedgerFP11ReportStockUs",
+        "CollectOrders__6LedgerFP10BulkOrdersUsUs",
+        "SumSeasons__6LedgerCFP13SeasonBalanceUs",
+        "IncomeToDate__6LedgerCFv"
+      ],
+      "exports": {
+        "__ct__14DailyStatementFv": "ConstructDailyStatement",
+        "__dt__14DailyStatementFv": "DestroyDailyStatement",
+        "Update__14DailyStatementFv": "UpdateDailyStatementTotals",
+        "Clear__14DailyStatementFv": "ClearDailyStatement",
+        "__as__14DailyStatementFRC14DailyStatement": "CopyDailyStatement",
+        "__ct__15PeriodStatementFv": "fn_80055778",
+        "__dt__15PeriodStatementFv": "fn_80055914",
+        "__ct__6LedgerFv": "fn_80055B74",
+        "__dt__6LedgerFv": "fn_80055C88",
+        "SetDate__6LedgerFUlUlUl": "SetLedgerDate",
+        "RecordDay__6LedgerFPC11ReportStockPC9OrderList": "RecordLedgerDay",
+        "ClearDays__6LedgerFv": "ClearLedgerDays",
+        "ReadDay__6LedgerCFP14DailyStatementUl": "ReadLedgerDay",
+        "ReadSeason__6LedgerFP15PeriodStatementUlUl": "ReadLedgerSeason",
+        "ReadToDate__6LedgerFP15PeriodStatement": "ReadLedgerToDate",
+        "MergeDay__6LedgerFUl": "fn_8005621C",
+        "SumStock__6LedgerFP11ReportStockUs": "fn_8005649C",
+        "CollectOrders__6LedgerFP10BulkOrdersUsUs": "fn_8005659C",
+        "SumSeasons__6LedgerCFP13SeasonBalanceUs": "fn_80056958",
+        "IncomeToDate__6LedgerCFv": "GetLedgerIncomeToDate"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__14DailyStatement": "lbl_802A7E28",
+        "__vt__11ReportStock": "lbl_802A8134",
+        "__vt__11PackedStock": "lbl_802A8160",
+        "__vt__16ReportQuantities": "lbl_802A8154",
+        "__vt__9OrderList": "lbl_802A7EA4",
+        "__vc__16ReportQuantitiesFUl": "__vc__10QuantitiesFUl",
+        "__vt__15PeriodStatement": "lbl_802A7E08",
+        "__vt__10BulkOrders": "lbl_802A7E4C",
+        "__vt__6Ledger": "lbl_802A7DE8",
+        "__ct__11ReportStockFv": "fn_800528AC",
+        "__dt__11ReportStockFv": "DestroySavedStock",
+        "__ct__9OrderListFv": "fn_80053FB8",
+        "__dt__9OrderListFv": "DestroyOrderList",
+        "__ct__13SeasonBalanceFv": "fn_800582C0",
+        "__dt__13SeasonBalanceFv": "fn_8005823C",
+        "__vt__13SeasonBalance": "lbl_802BC050",
+        "@693": "lbl_802A7D4C"
+      }
+    },
+    "Logic_8005823C": {
+      "symbols": [
+        "__dt__13SeasonBalanceFv",
+        "__ct__13SeasonBalanceFv"
+      ],
+      "exports": {
+        "__dt__13SeasonBalanceFv": "fn_8005823C",
+        "__ct__13SeasonBalanceFv": "fn_800582C0"
+      },
+      "imports": {
+        "__vt__13SeasonBalance": "lbl_802BC050",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Logic_80058820": {
+      "symbols": [
+        "@796@4@Serialize__14DailyStatementFPv",
+        "@796@4@__dt__14DailyStatementFv",
+        "@776@4@Serialize__15PeriodStatementFPv",
+        "@776@4@__dt__15PeriodStatementFv",
+        "@64540@4@Serialize__6LedgerFPv",
+        "@64540@4@__dt__6LedgerFv"
+      ],
+      "exports": {
+        "@796@4@Serialize__14DailyStatementFPv": "fn_80058820",
+        "@796@4@__dt__14DailyStatementFv": "fn_80058834",
+        "@776@4@Serialize__15PeriodStatementFPv": "fn_80058848",
+        "@776@4@__dt__15PeriodStatementFv": "fn_8005885C",
+        "@64540@4@Serialize__6LedgerFPv": "fn_80058870",
+        "@64540@4@__dt__6LedgerFv": "fn_80058888"
+      },
+      "imports": {
+        "Serialize__14DailyStatementFPv": "fn_800F8B44",
+        "__dt__14DailyStatementFv": "DestroyDailyStatement",
+        "Serialize__15PeriodStatementFPv": "fn_800F8C14",
+        "__dt__15PeriodStatementFv": "fn_80055914",
+        "Serialize__6LedgerFPv": "fn_800F8D50",
+        "__dt__6LedgerFv": "fn_80055C88"
+      }
+    },
+    "Logic_800F8B44": {
+      "symbols": [
+        "Serialize__14DailyStatementFPv",
+        "Serialize__15PeriodStatementFPv",
+        "Serialize__13SeasonBalanceFPv",
+        "Serialize__6LedgerFPv"
+      ],
+      "exports": {
+        "Serialize__14DailyStatementFPv": "fn_800F8B44",
+        "Serialize__15PeriodStatementFPv": "fn_800F8C14",
+        "Serialize__13SeasonBalanceFPv": "fn_800F8CC8",
+        "Serialize__6LedgerFPv": "fn_800F8D50"
+      }
+    },
+    "Logic_800F95BC": {
+      "symbols": [
+        "@20@4@Serialize__13SeasonBalanceFPv",
+        "@20@4@__dt__13SeasonBalanceFv"
+      ],
+      "exports": {
+        "@20@4@Serialize__13SeasonBalanceFPv": "fn_800F95BC",
+        "@20@4@__dt__13SeasonBalanceFv": "fn_800F95D0"
+      },
+      "imports": {
+        "Serialize__13SeasonBalanceFPv": "fn_800F8CC8",
+        "__dt__13SeasonBalanceFv": "fn_8005823C"
+      }
+    },
+    "ObjectBoxStoragePath": {
+      "symbols": [
+        "@693"
+      ],
+      "exports": {
+        "@693": "lbl_802A7D4C"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "LedgerTables": {
+      "symbols": [
+        "__vt__6Ledger",
+        "__vt__15PeriodStatement",
+        "__vt__14DailyStatement"
+      ],
+      "exports": {
+        "__vt__6Ledger": "lbl_802A7DE8",
+        "__vt__15PeriodStatement": "lbl_802A7E08",
+        "__vt__14DailyStatement": "lbl_802A7E28"
+      },
+      "imports": {
+        "__dt__6LedgerFv": "fn_80055C88",
+        "Serialize__6LedgerFPv": "fn_800F8D50",
+        "@64540@4@__dt__6LedgerFv": "fn_80058888",
+        "@64540@4@Serialize__6LedgerFPv": "fn_80058870",
+        "__dt__15PeriodStatementFv": "fn_80055914",
+        "Serialize__15PeriodStatementFPv": "fn_800F8C14",
+        "@776@4@__dt__15PeriodStatementFv": "fn_8005885C",
+        "@776@4@Serialize__15PeriodStatementFPv": "fn_80058848",
+        "__dt__14DailyStatementFv": "DestroyDailyStatement",
+        "Clear__14DailyStatementFv": "ClearDailyStatement",
+        "Serialize__14DailyStatementFPv": "fn_800F8B44",
+        "@796@4@__dt__14DailyStatementFv": "fn_80058834",
+        "@796@4@Serialize__14DailyStatementFPv": "fn_80058820"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "SeasonBalanceTable": {
+      "symbols": [
+        "__vt__13SeasonBalance"
+      ],
+      "exports": {
+        "__vt__13SeasonBalance": "lbl_802BC050"
+      },
+      "imports": {
+        "__dt__13SeasonBalanceFv": "fn_8005823C",
+        "Serialize__13SeasonBalanceFPv": "fn_800F8CC8",
+        "@20@4@__dt__13SeasonBalanceFv": "fn_800F95D0",
+        "@20@4@Serialize__13SeasonBalanceFPv": "fn_800F95BC"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "LedgerStockFills": {
+      "symbols": [
+        "lbl_80346BB8",
+        "lbl_80346BBC"
+      ],
+      "align": {
+        ".sdata": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "source": "game/methods/Logic80103048.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "MessageWindowPoints": {
+      "symbols": [
+        "@134",
+        "@138"
+      ],
+      "exports": {
+        "@134": "lbl_8034CEC8",
+        "@138": "lbl_8034CED0"
+      }
+    },
+    "Logic_80103048": {
+      "symbols": [
+        "DrawMessagePlayback"
+      ],
+      "imports": {
+        "@191": "lbl_8034AEDC",
+        "@192": "lbl_8034AEF0",
+        "__ct__12MenuRendererFlffffUlUl": "fn_80184F4C",
+        "@193": "lbl_8034AEF4",
+        "@194": "lbl_8034AEC8",
+        "@195": "lbl_8034AEF8",
+        "@134": "lbl_8034CEC8",
+        "@196": "lbl_8034AEFC",
+        "@197": "lbl_8034AF00",
+        "@138": "lbl_8034CED0",
+        "__vt__12MenuRenderer": "lbl_802CA288",
+        "__vt__16MenuRendererBase": "lbl_80297A6C"
+      }
+    },
+    "Constants_8034AEF0": {
+      "symbols": [
+        "@192",
+        "@193",
+        "@195",
+        "@196",
+        "@197"
+      ],
+      "exports": {
+        "@192": "lbl_8034AEF0",
+        "@193": "lbl_8034AEF4",
+        "@195": "lbl_8034AEF8",
+        "@196": "lbl_8034AEFC",
+        "@197": "lbl_8034AF00"
+      }
+    }
+  }
+}

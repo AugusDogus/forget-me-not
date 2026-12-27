@@ -1,0 +1,49 @@
+{
+  "source": "game/methods/Logic80168450.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80168450": {
+      "symbols": [
+        "ShowDogAffinityReaction"
+      ],
+      "imports": {
+        "@43": "lbl_8034B87C"
+      }
+    },
+    "Logic_8016A3EC": {
+      "symbols": [
+        "BeginDogSoundSequence"
+      ]
+    },
+    "Logic_8016A4BC": {
+      "symbols": [
+        "ContinueDogSoundSequence"
+      ]
+    },
+    "Logic_8016AB84": {
+      "symbols": [
+        "PrepareDogPickup"
+      ],
+      "imports": {
+        "@105": "lbl_8034B8E8"
+      }
+    },
+    "Logic_8016ABFC": {
+      "symbols": [
+        "StartDogPickupMotion"
+      ]
+    },
+    "Logic_8016B124": {
+      "symbols": [
+        "FinishDogReactionAndNotify"
+      ],
+      "imports": {
+        "__vt__11MotionEvent": "lbl_802971C8",
+        "@152": "lbl_8034B8C4"
+      }
+    }
+  }
+}

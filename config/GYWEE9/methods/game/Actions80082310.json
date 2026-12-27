@@ -1,0 +1,148 @@
+{
+  "source": "game/methods/Actions80082310.cpp",
+  "units": {
+    "Actions_80082310": {
+      "symbols": [
+        "QueueEventActorClipUpdate"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterUpdateTask": "Register__11UpdateQueueFP10UpdateTaskUl"
+      }
+    },
+    "Actions_8008616C": {
+      "symbols": [
+        "QueueScreenProjection"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterUpdateTask": "Register__11UpdateQueueFP10UpdateTaskUl",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Actions_80086334": {
+      "symbols": [
+        "OffsetScreenProjectionBounds"
+      ]
+    },
+    "Actions_80086954": {
+      "symbols": [
+        "BeginFocusCameraUpdate",
+        "ApplyFocusCameraView"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterUpdateTask": "Register__11UpdateQueueFP10UpdateTaskUl",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl",
+        "gCameraAlias": "gCamera"
+      }
+    },
+    "Actions_80086A2C": {
+      "symbols": [
+        "AdjustFishingCameraYaw"
+      ],
+      "imports": {
+        "@46": "lbl_8034A670",
+        "@47": "lbl_8034A674"
+      }
+    },
+    "Actions_80087154": {
+      "symbols": [
+        "BeginPanCameraUpdate",
+        "ApplyPanCameraView"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterUpdateTask": "Register__11UpdateQueueFP10UpdateTaskUl",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl",
+        "gCameraAlias": "gCamera"
+      }
+    },
+    "Actions_800876A4": {
+      "symbols": [
+        "BeginRoomCameraUpdate",
+        "ApplyRoomCameraView"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterUpdateTask": "Register__11UpdateQueueFP10UpdateTaskUl",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl",
+        "gCameraAlias": "gCamera"
+      }
+    },
+    "Actions_80087FE8": {
+      "symbols": [
+        "HasLivestockGuideTimedOut"
+      ]
+    },
+    "Actions_80088EB0": {
+      "symbols": [
+        "StartEggIncubation",
+        "ResetEggIncubation"
+      ]
+    },
+    "Actions_80089498": {
+      "symbols": [
+        "OpenWaterSourceDialogue"
+      ]
+    },
+    "Actions_8008B890": {
+      "symbols": [
+        "OpenLivestockTransferPrompt"
+      ]
+    },
+    "Actions_8008BAE4": {
+      "symbols": [
+        "PlayLivestockTransferSound"
+      ],
+      "imports": {
+        "GetFrameClockMilliseconds": "GetFrameTime__Fv"
+      }
+    },
+    "Actions_8008CCB4": {
+      "symbols": [
+        "CheckDoorAccess"
+      ],
+      "imports": {
+        "ConstructMapChangePoint": "__ct__14MapChangePointFl",
+        "CheckMapChangeAccess": "Check__14MapChangePointCFlPlPl"
+      }
+    },
+    "Actions_8008DCE0": {
+      "symbols": [
+        "Refresh__17BroadcastScheduleFv"
+      ],
+      "exports": {
+        "Refresh__17BroadcastScheduleFv": "RefreshBroadcastSchedule"
+      }
+    },
+    "Actions_8008EE20": {
+      "symbols": [
+        "GetCropActorSave"
+      ]
+    },
+    "Actions_8008F0BC": {
+      "symbols": [
+        "FinishFarmSoilTreatment"
+      ]
+    },
+    "Actions_8008F6E8": {
+      "symbols": [
+        "BeginFarmAction"
+      ]
+    },
+    "Constants_8034A670": {
+      "symbols": [
+        "@46",
+        "@47"
+      ],
+      "exports": {
+        "@46": "lbl_8034A670",
+        "@47": "lbl_8034A674"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

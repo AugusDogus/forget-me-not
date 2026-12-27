@@ -1,0 +1,93 @@
+{
+  "source": "wlp1/methods/Logic0003ED8C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0003ED8C": {
+      "symbols": [
+        "ProbeMemoryCardChannel"
+      ]
+    },
+    "Logic_0003EE28": {
+      "symbols": [
+        "DetectMemoryCardChanges"
+      ],
+      "imports": {
+        "cardRemoved": "lbl_2_rodata_1790",
+        "cardInserted": "lbl_2_rodata_1792"
+      }
+    },
+    "Logic_0003F078": {
+      "symbols": [
+        "MountMemoryCardAsync"
+      ]
+    },
+    "Logic_0003F0E4": {
+      "symbols": [
+        "CheckMemoryCardAsync"
+      ]
+    },
+    "Logic_0003F19C": {
+      "symbols": [
+        "OpenMemoryCardFile"
+      ]
+    },
+    "Logic_0003F218": {
+      "symbols": [
+        "CloseMemoryCardFile"
+      ]
+    },
+    "Logic_0003F298": {
+      "symbols": [
+        "CreateMemoryCardFileAsync"
+      ]
+    },
+    "Logic_0003F300": {
+      "symbols": [
+        "MarkCreatedCardFileOpen"
+      ]
+    },
+    "Logic_0003F320": {
+      "symbols": [
+        "WriteMemoryCardFileAsync"
+      ]
+    },
+    "Logic_0003F394": {
+      "symbols": [
+        "ReadMemoryCardFileAsync"
+      ]
+    },
+    "Logic_0003F408": {
+      "symbols": [
+        "SetMemoryCardFileAttributesAsync"
+      ]
+    },
+    "Logic_0003F470": {
+      "symbols": [
+        "SetMemoryCardFileStatusAsync"
+      ]
+    },
+    "Logic_0003F4CC": {
+      "symbols": [
+        "HasMemoryCardFileBanner"
+      ]
+    },
+    "Logic_0003F59C": {
+      "symbols": [
+        "IsMemoryCardSpaceInsufficient"
+      ]
+    },
+    "Logic_0003F5EC": {
+      "symbols": [
+        "PollMemoryCardOperation"
+      ]
+    },
+    "Logic_0003F670": {
+      "symbols": [
+        "UnmountMemoryCard"
+      ]
+    }
+  }
+}

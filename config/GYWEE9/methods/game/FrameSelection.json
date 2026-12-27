@@ -1,0 +1,23 @@
+{
+  "source": "game/FrameSelection.cpp",
+  "units": {
+    "FrameSelection_800F5088": {
+      "symbols": [
+        "SelectFrame_800F5088__FP12AgcFrameSlotUl",
+        "frameKeys_802BBBE8"
+      ],
+      "align": {
+        ".data": 8
+      }
+    },
+    "FrameSelection_800F7120": {
+      "symbols": [
+        "SelectFrame_800F7120__FP12AgcFrameSlotUl",
+        "frameKeys_802BBD98"
+      ],
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

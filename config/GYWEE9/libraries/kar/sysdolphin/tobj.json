@@ -1,0 +1,37 @@
+{
+  "source": "libs/kar/src/sysdolphin/tobj.c",
+  "units": {
+    "tobj": {
+      "symbols": [
+        "TObjLoad"
+      ],
+      "imports": {
+        "_HSD_NeedCacheInvalidate": "HSD_NeedCacheInvalidate"
+      }
+    },
+    "tobj_2": {
+      "symbols": [
+        "HSD_TlutLoadDesc",
+        "HSD_TObjTevLoadDesc",
+        "_HSD_TObjGetCurrentByType"
+      ],
+      "exports": {
+        "_HSD_TObjGetCurrentByType": "HSD_TObjGetCurrentByType"
+      },
+      "imports": {
+        "TObjCurrent": "lbl_80349C44"
+      }
+    },
+    "tobj_3": {
+      "symbols": [
+        "HSD_TObjSetupTextureCoordGen",
+        "HSD_TObjSetupVolatileTev"
+      ],
+      "imports": {
+        "func$487": "lbl_802E661C",
+        "lbl_80501FDC": "lbl_802E663C",
+        "lbl_80502050": "lbl_802E66B0"
+      }
+    }
+  }
+}

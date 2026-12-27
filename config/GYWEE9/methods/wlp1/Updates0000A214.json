@@ -1,0 +1,19 @@
+{
+  "source": "wlp1/methods/Updates0000A214.cpp",
+  "units": {
+    "Updates_0000A214": {
+      "symbols": [
+        "SelectCookingIngredient"
+      ]
+    },
+    "Updates_0000EAE4": {
+      "symbols": [
+        "UpdateStorageArrowVisibility"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

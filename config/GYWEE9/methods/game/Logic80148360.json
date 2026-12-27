@@ -1,0 +1,54 @@
+{
+  "source": "game/methods/Logic80148360.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80148360": {
+      "symbols": [
+        "ReadFirstResidentTraitScore"
+      ]
+    },
+    "Logic_8014838C": {
+      "symbols": [
+        "ReadSecondResidentTraitScore"
+      ]
+    },
+    "Logic_801483B8": {
+      "symbols": [
+        "ReadThirdResidentTraitScore"
+      ]
+    },
+    "Logic_80148434": {
+      "symbols": [
+        "GetResidentActivityScore"
+      ]
+    },
+    "Logic_801493F0": {
+      "symbols": [
+        "SetWindSpeedLevel"
+      ]
+    },
+    "Logic_80149820": {
+      "symbols": [
+        "SetWindDirection"
+      ]
+    },
+    "Logic_8014B108": {
+      "symbols": [
+        "MatchesAdultChickenLocation"
+      ]
+    },
+    "Logic_8014B138": {
+      "symbols": [
+        "MatchesGoatLocation"
+      ]
+    },
+    "Logic_8014C2B4": {
+      "symbols": [
+        "DrawTerrainPart"
+      ]
+    }
+  }
+}

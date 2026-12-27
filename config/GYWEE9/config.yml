@@ -1,0 +1,49 @@
+object_base: orig/GYWEE9
+object: sys/main.dol
+hash: 1ccfd9dfb5c250c2f45c70c74cc45e5d88d22374
+symbols: config/GYWEE9/symbols.txt
+splits: config/GYWEE9/splits.txt
+mw_comment_version: 10
+# Retail keeps these symbols even when no other object references them directly.
+force_active:
+- CARDCancel
+- HSD_TexMap2Index
+- axisSouthWest
+- TRKOpenFile
+- TRKPositionFile
+- PrintText
+# TPL offsets become pointers only when TexturePalette::Unpack runs.
+- dvdErrorCoverOpenI4
+- dvdErrorInsertDiscI4
+- dvdErrorRetryI4
+- dvdErrorFatalI4
+- dvdErrorBusyI4
+
+# psSetupTev tests the flags 0x80100480, 0x80100400 and 0x80100080.
+# These operands happen to lie in the address range of the main executable.
+block_relocations:
+- source: .text:0x8022DA08
+- source: .text:0x8022DA10
+- source: .text:0x8022DA88
+- source: .text:0x8022DA98
+
+# The last packed visit in visits08_00 encodes 1025, 1320 and location 123.
+- source: .data:0x802CC68C
+
+# Gift records contain a trait mask and four lists of tagged 16-bit entries.
+- source: .data:0x802DD7F0
+  end: .data:0x802DE804
+
+modules:
+- object: files/wlp0.rel
+  hash: cf82697ee0d50ce11602b2b531e844f3d68c7318
+  symbols: config/GYWEE9/wlp0/symbols.txt
+  splits: config/GYWEE9/wlp0/splits.txt
+- object: files/wlp1.rel
+  hash: 509f77d903c89472be5590d45ddf65ddb2e93055
+  symbols: config/GYWEE9/wlp1/symbols.txt
+  splits: config/GYWEE9/wlp1/splits.txt
+- object: files/wlp2.rel
+  hash: a160e6651fd50af8471a487b9a187044f683427c
+  symbols: config/GYWEE9/wlp2/symbols.txt
+  splits: config/GYWEE9/wlp2/splits.txt

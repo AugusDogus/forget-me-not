@@ -1,0 +1,13 @@
+{
+  "source": "libs/mkdd/libs/dolphin/dvd/dvd.c",
+  "units": {
+    "dvd_801BADEC": {
+      "symbols": [
+        "defaultOptionalCommandChecker"
+      ],
+      "exports": {
+        "defaultOptionalCommandChecker": "defaultOptionalCommandChecker"
+      }
+    }
+  }
+}

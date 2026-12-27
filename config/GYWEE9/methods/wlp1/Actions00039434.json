@@ -1,0 +1,43 @@
+{
+  "source": "wlp1/methods/Actions00039434.cpp",
+  "units": {
+    "Actions_00039434": {
+      "symbols": [
+        "UpdateCardTransferProgress"
+      ]
+    },
+    "Actions_0003C764": {
+      "symbols": [
+        "ConstructCardMenuChannel"
+      ]
+    },
+    "Actions_0003ECA4": {
+      "symbols": [
+        "__dt__Q211MemoryCards7ManagerFv"
+      ],
+      "exports": {
+        "__dt__Q211MemoryCards7ManagerFv": "fn_2_3ECA4"
+      },
+      "imports": {
+        "__vt__Q211MemoryCards7Manager": "lbl_2_data_4188"
+      }
+    },
+    "Actions_0003ECA4Vtable": {
+      "symbols": [
+        "__vt__Q211MemoryCards7Manager"
+      ],
+      "exports": {
+        "__vt__Q211MemoryCards7Manager": "lbl_2_data_4188"
+      },
+      "imports": {
+        "__dt__Q211MemoryCards7ManagerFv": "fn_2_3ECA4"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

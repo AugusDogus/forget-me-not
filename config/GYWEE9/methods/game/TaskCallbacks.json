@@ -1,0 +1,62 @@
+{
+  "source": "game/TaskCallbacks.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "TaskCallbacks": {
+      "symbols": [
+        "__dt__9TaskLinksFv",
+        "__dt__10UpdateTaskFv",
+        "__dt__8DrawTaskFv",
+        "__dt__13ScheduledTaskFv",
+        "Unlink__10UpdateTaskFv",
+        "Unlink__8DrawTaskFv",
+        "Unlink__13ScheduledTaskFv",
+        "LateUpdate__10UpdateTaskFUl",
+        "Draw__8DrawTaskFUl",
+        "EndUpdate__13ScheduledTaskFUl",
+        "Tick__13ScheduledTaskFUl",
+        "__dt__22ListNode<10UpdateTask>Fv",
+        "__dt__19ListNode<8DrawTask>Fv",
+        "__dt__25ListNode<13ScheduledTask>Fv"
+      ],
+      "imports": {
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      },
+      "exports": {
+        "Unlink__10UpdateTaskFv": "Unlink__10UpdateTaskFv",
+        "Unlink__8DrawTaskFv": "Unlink__8DrawTaskFv",
+        "Unlink__13ScheduledTaskFv": "Unlink__13ScheduledTaskFv"
+      }
+    },
+    "TaskCallbacks_8000A018": {
+      "symbols": [
+        "@24@__dt__9TaskLinksFv",
+        "@48@__dt__9TaskLinksFv"
+      ]
+    },
+    "TaskCallbacksTables": {
+      "symbols": [
+        "__vt__9TaskLinks",
+        "__vt__10UpdateTask",
+        "__vt__22ListNode<10UpdateTask>",
+        "__vt__8DrawTask",
+        "__vt__19ListNode<8DrawTask>",
+        "__vt__13ScheduledTask",
+        "__vt__25ListNode<13ScheduledTask>"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__10UpdateTask": "__vt__10UpdateTask",
+        "__vt__8DrawTask": "__vt__8DrawTask",
+        "__vt__13ScheduledTask": "__vt__13ScheduledTask"
+      }
+    }
+  }
+}

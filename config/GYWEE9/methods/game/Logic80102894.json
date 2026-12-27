@@ -1,0 +1,209 @@
+{
+  "source": "game/methods/Logic80102894.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-inline noauto"
+  ],
+  "units": {
+    "ChoiceWindowSize": {
+      "symbols": [
+        "@328"
+      ],
+      "exports": {
+        "@328": "lbl_8034CEC0"
+      }
+    },
+    "ChoiceWindowPlacement": {
+      "symbols": [
+        "@348",
+        "@336",
+        "@332"
+      ],
+      "exports": {
+        "@348": "lbl_8034CED8",
+        "@336": "lbl_8034CEE0",
+        "@332": "lbl_8034CEE8"
+      }
+    },
+    "Logic_80102894": {
+      "symbols": [
+        "StartMessagePlayback"
+      ],
+      "imports": {
+        "__vt__11LineVisitor": "lbl_802BD2A0",
+        "__ct__7MessageFv": "ConstructMessageReader"
+      }
+    },
+    "Logic_801029E8": {
+      "symbols": [
+        "SetMessagePlaybackState"
+      ]
+    },
+    "Logic_80102C68": {
+      "symbols": [
+        "UpdateMessageLineScroll"
+      ],
+      "imports": {
+        "@246": "lbl_8034AED8",
+        "@247": "lbl_8034AEEC",
+        "__ct__7MessageFv": "ConstructMessageReader",
+        "__vt__11LineVisitor": "lbl_802BD2A0",
+        "@248": "lbl_8034AEC8"
+      }
+    },
+    "Logic_80102EA0": {
+      "symbols": [
+        "WaitForMessageAdvance"
+      ]
+    },
+    "Logic_80103550": {
+      "symbols": [
+        "AdvanceMessagePage"
+      ],
+      "imports": {
+        "__ct__7MessageFv": "ConstructMessageReader",
+        "__vt__11PageVisitor": "lbl_802BD1D8",
+        "__vt__11LineVisitor": "lbl_802BD2A0"
+      }
+    },
+    "Logic_8010379C": {
+      "symbols": [
+        "FinishMessagePlayback"
+      ]
+    },
+    "Logic_801038E4": {
+      "symbols": [
+        "BeginMessageAdvanceWait"
+      ]
+    },
+    "Logic_80103CB8": {
+      "symbols": [
+        "PauseMessagePlayback"
+      ]
+    },
+    "Logic_80103DD4": {
+      "symbols": [
+        "OpenInlineMessageChoices"
+      ],
+      "imports": {
+        "@248": "lbl_8034AEC8",
+        "@348": "lbl_8034CED8",
+        "@414": "lbl_8034AF04",
+        "@328": "lbl_8034CEC0",
+        "@415": "lbl_8034AF08",
+        "@336": "lbl_8034CEE0",
+        "@332": "lbl_8034CEE8"
+      }
+    },
+    "Logic_801044C0": {
+      "symbols": [
+        "StartMessageSpeakerAnimation"
+      ]
+    },
+    "Logic_801045D4": {
+      "symbols": [
+        "StopMessageSpeakerAnimation"
+      ]
+    },
+    "Destroy_80102838": {
+      "symbols": [
+        "__dt__11LineVisitorFv"
+      ],
+      "exports": {
+        "__dt__11LineVisitorFv": "fn_80102838"
+      },
+      "imports": {
+        "__vt__11LineVisitor": "lbl_802BD2A0"
+      }
+    },
+    "Destroy_801034F4": {
+      "symbols": [
+        "__dt__11PageVisitorFv"
+      ],
+      "exports": {
+        "__dt__11PageVisitorFv": "fn_801034F4"
+      },
+      "imports": {
+        "__vt__11PageVisitor": "lbl_802BD1D8"
+      }
+    },
+    "Actions_801047A0": {
+      "symbols": [
+        "Unhandled__11PageVisitorFPCUc",
+        "On01__11PageVisitorFPCUc",
+        "On00__11LineVisitorFPCUc",
+        "On01__11LineVisitorFPCUc"
+      ],
+      "exports": {
+        "Unhandled__11PageVisitorFPCUc": "fn_801047A0",
+        "On01__11PageVisitorFPCUc": "fn_801047AC",
+        "On00__11LineVisitorFPCUc": "fn_801047D4",
+        "On01__11LineVisitorFPCUc": "fn_801047E0"
+      }
+    },
+    "Actions_80104840": {
+      "symbols": [
+        "OnWide__11LineVisitorFPCUc"
+      ],
+      "exports": {
+        "OnWide__11LineVisitorFPCUc": "fn_80104840"
+      }
+    },
+    "Handlers_80104814": {
+      "symbols": [
+        "On02__11LineVisitorFPCUc"
+      ],
+      "exports": {
+        "On02__11LineVisitorFPCUc": "fn_80104814"
+      }
+    },
+    "DialogVisitorTables": {
+      "symbols": [
+        "__vt__11PageVisitor",
+        "__vt__11LineVisitor"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__11PageVisitor": "lbl_802BD1D8",
+        "__vt__11LineVisitor": "lbl_802BD2A0"
+      },
+      "imports": {
+        "__dt__11PageVisitorFv": "fn_801034F4",
+        "Unhandled__11PageVisitorFPCUc": "fn_801047A0",
+        "On01__11PageVisitorFPCUc": "fn_801047AC",
+        "__dt__11LineVisitorFv": "fn_80102838",
+        "On00__11LineVisitorFPCUc": "fn_801047D4",
+        "On01__11LineVisitorFPCUc": "fn_801047E0",
+        "On02__11LineVisitorFPCUc": "fn_80104814",
+        "OnWide__11LineVisitorFPCUc": "fn_80104840"
+      }
+    },
+    "Constants_8034AEEC": {
+      "symbols": [
+        "@247"
+      ],
+      "exports": {
+        "@247": "lbl_8034AEEC"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Constants_8034AF04": {
+      "symbols": [
+        "@414",
+        "@415"
+      ],
+      "exports": {
+        "@414": "lbl_8034AF04",
+        "@415": "lbl_8034AF08"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

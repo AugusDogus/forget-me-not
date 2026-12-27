@@ -1,0 +1,121 @@
+{
+  "source": "game/MapObjectList.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "MapWorldConstructor": {
+      "symbols": [
+        "__ct__8MapWorldFv"
+      ],
+      "imports": {
+        "@71": "lbl_80299708"
+      }
+    },
+    "MapObjectList": {
+      "symbols": [
+        "Collision__8MapWorldFUll",
+        "LoadField__8MapWorldFv",
+        "triggerStart",
+        "triggerEnd",
+        "@56",
+        "mapObjects",
+        "@57",
+        "linkedMapObjects",
+        "@58",
+        "extraMapObjects"
+      ],
+      "align": {
+        ".bss": 4
+      },
+      "imports": {
+        "@94": "lbl_8029971C",
+        "@95": "lbl_80299730"
+      }
+    },
+    "MapWorldPaths": {
+      "symbols": [
+        "worldNorth",
+        "worldSouth",
+        "worldWest",
+        "worldEast",
+        "roomSurfaces",
+        "@71",
+        "@94",
+        "@95",
+        "__vt__11MapContacts",
+        "__vt__25ListNode<13MapObjectBase>",
+        "__vt__30IntrusiveList<13MapObjectBase>"
+      ],
+      "pooled_data": true,
+      "align": {
+        "@94": 4,
+        "@95": 4
+      },
+      "exports": {
+        "worldNorth": "worldDirections",
+        "@71": "lbl_80299708",
+        "@94": "lbl_8029971C",
+        "@95": "lbl_80299730"
+      }
+    },
+    "MapObjectList_8001CC5C": {
+      "symbols": [
+        "GroundForRoom__8MapWorldFl"
+      ]
+    },
+    "MapObjectList_8001D384": {
+      "symbols": [
+        "ClearObjects__8MapWorldFv",
+        "Attach__8MapWorldFP9MapObject",
+        "Detach__8MapWorldFP9MapObject"
+      ]
+    },
+    "MapObjectList_8001DD80": {
+      "symbols": [
+        "ClearLinked__8MapWorldFv",
+        "Attach__8MapWorldFP15LinkedMapObject",
+        "Detach__8MapWorldFP15LinkedMapObject",
+        "ClearExtra__8MapWorldFv",
+        "AppendExtra__8MapWorldFP25ListNode<13MapObjectBase>"
+      ]
+    },
+    "MapObjectList_8001E170": {
+      "symbols": [
+        "ResolveFieldMovement",
+        "Resolve__8MapWorldFP3VeclPC3VecPC3VecP13MapObjectBaseUlfUl"
+      ],
+      "imports": {
+        "...bss.0": "triggerStart",
+        "@263": "lbl_8034A034",
+        "@264": "lbl_8034A008",
+        "Constrain__14CollisionLayerFP3VecPC3VecPC3Vecbf": "fn_8002009C"
+      }
+    },
+    "MapObjectList_8001F9E4": {
+      "symbols": [
+        "Detach__25ListNode<13MapObjectBase>Fv"
+      ]
+    },
+    "MapObjectList_8001FA44": {
+      "symbols": [
+        "ClearLinks__30IntrusiveList<13MapObjectBase>Fv",
+        "InsertAfter__25ListNode<13MapObjectBase>FP25ListNode<13MapObjectBase>",
+        "__sinit_MapObjectList_cpp",
+        "__dt__30IntrusiveList<13MapObjectBase>Fv",
+        "__dt__25ListNode<13MapObjectBase>Fv",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_MapObjectList_cpp": "__sinit_MapObjectList_cpp"
+      },
+      "imports": {
+        "...bss.0": "triggerStart",
+        "...data.0": "worldDirections"
+      }
+    },
+    "MapContactsConstructor": {
+      "symbols": [
+        "__ct__11MapContactsFv"
+      ]
+    }
+  }
+}

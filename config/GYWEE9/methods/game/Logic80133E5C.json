@@ -1,0 +1,20 @@
+{
+  "source": "game/methods/Logic80133E5C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80133E5C": {
+      "symbols": [
+        "__ct__12OrderManagerFv"
+      ],
+      "exports": {
+        "__ct__12OrderManagerFv": "fn_80133E5C"
+      },
+      "imports": {
+        "__vt__12OrderManager": "lbl_802C1940"
+      }
+    }
+  }
+}

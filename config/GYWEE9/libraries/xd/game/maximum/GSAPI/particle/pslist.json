@@ -1,0 +1,60 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/particle/pslist.cpp",
+  "extra_cflags": [
+    "-lang=c"
+  ],
+  "units": {
+    "pslist": {
+      "symbols": [
+        "particleSort"
+      ],
+      "imports": {
+        "...bss.0": "lbl_80342320"
+      }
+    },
+    "pslist_8022E4C0": {
+      "symbols": [
+        "_psLinkInit"
+      ],
+      "imports": {
+        "...bss.0": "lbl_80342320",
+        "HSD_Alloc": "HSD_MemAlloc",
+        "particlePool": "lbl_80349DF8",
+        "freeParticle": "lbl_80349DFC"
+      }
+    },
+    "pslist_8022E5E8": {
+      "symbols": [
+        "_psListNew"
+      ],
+      "imports": {
+        "freeParticle": "lbl_80349DFC",
+        "numActiveParticles": "lbl_80349D76",
+        "numPeakParticles": "lbl_80349D70",
+        "activeParticle": "lbl_80342320",
+        "sortDirty": "lbl_80342360"
+      }
+    },
+    "pslist_bss_80342320": {
+      "symbols": [
+        "activeParticle",
+        "sortDirty",
+        "activeParticleXLU"
+      ],
+      "exports": {
+        "activeParticle": "lbl_80342320",
+        "sortDirty": "lbl_80342360"
+      }
+    },
+    "pslist_sbss_80349DF8": {
+      "symbols": [
+        "particlePool",
+        "freeParticle"
+      ],
+      "exports": {
+        "particlePool": "lbl_80349DF8",
+        "freeParticle": "lbl_80349DFC"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/exi/EXIUart.c",
+  "units": {
+    "EXIUart": {
+      "symbols": [
+        "ProbeBarnacle",
+        "__OSEnableBarnacle",
+        "InitializeUART",
+        "WriteUARTN"
+      ],
+      "exports": {
+        "ProbeBarnacle": "ProbeBarnacle"
+      },
+      "imports": {
+        "BarnacleEnabled": "BarnacleEnabled",
+        "Chan": "Chan",
+        "Dev": "lbl_80349ADC",
+        "Enabled": "Enabled"
+      }
+    },
+    "EXIUart_sbss_80349AD8": {
+      "symbols": [
+        "Chan",
+        "Dev",
+        "Enabled",
+        "BarnacleEnabled"
+      ],
+      "exports": {
+        "Chan": "Chan",
+        "Dev": "lbl_80349ADC",
+        "Enabled": "Enabled",
+        "BarnacleEnabled": "BarnacleEnabled"
+      }
+    }
+  }
+}

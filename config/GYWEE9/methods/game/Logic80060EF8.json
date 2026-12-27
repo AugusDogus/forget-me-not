@@ -1,0 +1,72 @@
+{
+  "source": "game/methods/Logic80060EF8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80060EF8": {
+      "symbols": [
+        "SelectDailyResidentSchedule"
+      ],
+      "imports": {
+        "...rodata.0": "lbl_8024F0C0",
+        "__ct__14ResidentTraitsFl": "fn_801482F0",
+        "Scheduled__14ResidentTraitsCFRC8WakeTime": "IsResidentScheduledDay",
+        "Day__8WakeTimeCFv": "Day__8GameTimeCFv",
+        "Season__8WakeTimeCFv": "Season__8GameTimeCFv",
+        "YearInChapter__8WakeTimeCFv": "YearInChapter__8GameTimeCFv",
+        "Chapter__8WakeTimeCFv": "Chapter__8GameTimeCFv",
+        "__vt__8WakeTime": "__vt__8GameTime",
+        "Set__8WakeTimeFUlUlUlUlUlUlUl": "Set__8GameTimeFUlUlUlUlUlUlUl",
+        "__vt__14ResidentTraits": "lbl_802A8E0C",
+        "__ct__12ScheduleListFl": "ConstructResidentScheduleList",
+        "__vt__15ScheduleFilters": "lbl_802A9064",
+        "Reset__15ScheduleFiltersFv": "ResetResidentScheduleFilters",
+        "Append__15ScheduleFiltersFRCUl": "AppendResidentScheduleFilter",
+        "WakeChance__14ResidentTraitsCFv": "ReadThirdResidentTraitScore",
+        "Activity__14ResidentTraitsCFv": "GetResidentActivityScore",
+        "Get__12ScheduleListCFUl": "GetResidentScheduleDay",
+        "__ct__16ResidentScheduleFRC16ResidentSchedule": "CopyResidentScheduleDay",
+        "__vt__16ResidentSchedule": "lbl_802A8E90",
+        "AllowsChapter__16ResidentScheduleCFUl": "MatchesResidentScheduleChapter",
+        "HasFlag__16ResidentScheduleCFl": "HasResidentScheduleFlag",
+        "Count__12ScheduleListCFv": "GetResidentScheduleCount",
+        "__vt__12ScheduleList": "lbl_802A8E84"
+      }
+    },
+    "ResidentScheduleFilters": {
+      "symbols": [
+        "heightBlock",
+        "normalBlock",
+        "colorBlock",
+        "indexBlock",
+        "defaultBed",
+        "earlyBed",
+        "laterBed",
+        "childStyle",
+        "spouseBed",
+        "deliveries",
+        "childSchedules",
+        "requirements"
+      ],
+      "exports": {
+        "heightBlock": "lbl_8024F0C0"
+      },
+      "align": {
+        "spouseBed": 4
+      }
+    },
+    "ScheduleFiltersVtable": {
+      "symbols": [
+        "__vt__15ScheduleFilters"
+      ],
+      "exports": {
+        "__vt__15ScheduleFilters": "lbl_802A9064"
+      },
+      "imports": {
+        "__dt__15ScheduleFiltersFv": "fn_80064018"
+      }
+    }
+  }
+}

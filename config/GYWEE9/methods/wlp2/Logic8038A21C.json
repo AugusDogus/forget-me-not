@@ -1,0 +1,105 @@
+{
+  "source": "shared/methods/Logic8038A21C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00017280": {
+      "symbols": [
+        "SendFacilityEvent"
+      ],
+      "exports": {
+        "SendFacilityEvent": "SendRoomFacilityEvent"
+      },
+      "imports": {
+        "@33": "lbl_3_rodata_18D0",
+        "__vt__13FacilityEvent": "lbl_3_data_44E8"
+      }
+    },
+    "Logic_00017324": {
+      "symbols": [
+        "SendFacilityInteractionComplete"
+      ],
+      "exports": {
+        "SendFacilityInteractionComplete": "fn_3_17324"
+      },
+      "imports": {
+        "__vt__13FacilityEvent": "lbl_3_data_44E8",
+        "@33": "lbl_3_rodata_18D0"
+      }
+    },
+    "Logic_000173C0": {
+      "symbols": [
+        "SendFacilityItemReply"
+      ],
+      "exports": {
+        "SendFacilityItemReply": "fn_3_173C0"
+      },
+      "imports": {
+        "__vt__13FacilityEvent": "lbl_3_data_44E8",
+        "@33": "lbl_3_rodata_18D0"
+      }
+    },
+    "Logic_00017A9C": {
+      "symbols": [
+        "SelectMiniRecordForPlayback"
+      ],
+      "exports": {
+        "SelectMiniRecordForPlayback": "SelectRoomRecordForPlayback"
+      },
+      "imports": {
+        "lbl_1_rodata_1E80": "lbl_3_rodata_18D0",
+        "GetRoomPieceFlag": "GetRoomPieceFlagProxy",
+        "__vt__12FacilityFlag": "lbl_3_data_3508",
+        "facilityInteractionConfigs": "lbl_3_rodata_175C",
+        "miniObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "Logic_00017BDC": {
+      "symbols": [
+        "ReturnMiniPreviousRecord"
+      ],
+      "exports": {
+        "ReturnMiniPreviousRecord": "ReturnRoomPreviousRecord"
+      },
+      "imports": {
+        "__vt__13FacilityEvent": "lbl_3_data_44E8",
+        "@33": "lbl_3_rodata_18D0",
+        "lbl_1_rodata_1E80": "lbl_3_rodata_18D0",
+        "GetRoomPieceFlag": "GetRoomPieceFlagProxy",
+        "__vt__12FacilityFlag": "lbl_3_data_3508",
+        "facilityInteractionConfigs": "lbl_3_rodata_175C",
+        "miniObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "Logic_00017E04": {
+      "symbols": [
+        "CollectMiniLivestockProduct"
+      ],
+      "exports": {
+        "CollectMiniLivestockProduct": "CollectRoomLivestockProduct"
+      },
+      "imports": {
+        "__vt__13FacilityEvent": "lbl_3_data_44E8",
+        "@33": "lbl_3_rodata_18D0",
+        "miniObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "Logic_000186B4": {
+      "symbols": [
+        "ResetMiniFacilityOnCompletion"
+      ],
+      "exports": {
+        "ResetMiniFacilityOnCompletion": "ResetRoomFacilityOnCompletion"
+      },
+      "imports": {
+        "lbl_1_rodata_1E80": "lbl_3_rodata_18D0",
+        "GetRoomPieceFlag": "GetRoomPieceFlagProxy",
+        "__vt__12FacilityFlag": "lbl_3_data_3508",
+        "facilityInteractionConfigs": "lbl_3_rodata_175C",
+        "miniObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    }
+  }
+}

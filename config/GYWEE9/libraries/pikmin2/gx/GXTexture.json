@@ -1,0 +1,108 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/gx/GXTexture.c",
+  "units": {
+    "GXTexture": {
+      "symbols": [
+        "GXGetTexBufferSize",
+        "__GetImageTileCount",
+        "GXInitTexObj",
+        "GXInitTexObjCI",
+        "GXInitTexObjLOD"
+      ],
+      "imports": {
+        "@105": "jumptable_802E1EE4",
+        "@146": "jumptable_802E1FD8",
+        "@177": "lbl_8034BF70",
+        "@179": "lbl_8034BF78",
+        "@181": "jumptable_802E20CC",
+        "@205": "lbl_8034BF80",
+        "@206": "lbl_8034BF84",
+        "@207": "lbl_8034BF88",
+        "@208": "lbl_8034BF8C",
+        "@209": "lbl_8034BF90",
+        "@210": "lbl_8034BF94"
+      }
+    },
+    "GXTexture_2": {
+      "symbols": [
+        "GXGetTexObjMipMap"
+      ]
+    },
+    "GXTexture_3": {
+      "symbols": [
+        "GXLoadTexObjPreLoaded",
+        "GXLoadTexObj",
+        "GXInitTlutObj",
+        "GXLoadTlut",
+        "GXInitTexCacheRegion"
+      ]
+    },
+    "GXTexture_4": {
+      "symbols": [
+        "GXInitTlutRegion",
+        "GXInvalidateTexAll",
+        "GXSetTexRegionCallback",
+        "GXSetTlutRegionCallback"
+      ]
+    },
+    "GXTexture_5": {
+      "symbols": [
+        "__SetSURegs",
+        "__GXSetSUTexRegs",
+        "__GXSetTmemConfig"
+      ]
+    },
+    "GXTexture_data_802E1EE4": {
+      "symbols": [
+        "@105",
+        "@146",
+        "@181"
+      ],
+      "exports": {
+        "@105": "jumptable_802E1EE4",
+        "@146": "jumptable_802E1FD8",
+        "@181": "jumptable_802E20CC"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "GXTexture_sdata_80348C70": {
+      "symbols": [
+        "GXTexMode0Ids",
+        "GXTexMode1Ids",
+        "GXTexImage0Ids",
+        "GXTexImage1Ids",
+        "GXTexImage2Ids",
+        "GXTexImage3Ids",
+        "GXTexTlutIds",
+        "GX2HWFiltConv"
+      ]
+    },
+    "GXTexture_sdata2_8034BF70": {
+      "symbols": [
+        "@177",
+        "@179",
+        "@205",
+        "@206",
+        "@207",
+        "@208",
+        "@209",
+        "@210"
+      ],
+      "exports": {
+        "@177": "lbl_8034BF70",
+        "@179": "lbl_8034BF78",
+        "@205": "lbl_8034BF80",
+        "@206": "lbl_8034BF84",
+        "@207": "lbl_8034BF88",
+        "@208": "lbl_8034BF8C",
+        "@209": "lbl_8034BF90",
+        "@210": "lbl_8034BF94"
+      },
+      "align": {
+        "@179": 8
+      }
+    }
+  }
+}

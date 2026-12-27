@@ -1,0 +1,43 @@
+{
+  "source": "wlp0/states/MiniStates8037E2B8.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "MiniStates8037E2B8": {
+      "exports": {
+        "__sinit_MiniStates8037E2B8_cpp": "__sinit_MiniStates8037E2B8_cpp",
+        "miniStates8037E2B8Table": "lbl_1_data_2274"
+      },
+      "imports": {
+        "fn_1_1A3B0__18MiniStates8037E2B8Fv": "fn_1_1A3B0",
+        "fn_1_1A3B4__18MiniStates8037E2B8FP10StateEvent": "fn_1_1A3B4",
+        "BeginOpponentBoardMoveSearch__18MiniStates8037E2B8Fv": "BeginOpponentBoardMoveSearch",
+        "UpdateOpponentBoardMoveSearch__18MiniStates8037E2B8FP10StateEvent": "UpdateOpponentBoardMoveSearch",
+        "BeginOpponentBoardPairSearch__18MiniStates8037E2B8Fv": "BeginOpponentBoardPairSearch",
+        "UpdateOpponentBoardPairSearch__18MiniStates8037E2B8FP10StateEvent": "UpdateOpponentBoardPairSearch",
+        "BeginOwnBoardMoveSearch__18MiniStates8037E2B8Fv": "BeginOwnBoardMoveSearch",
+        "UpdateOwnBoardMoveSearch__18MiniStates8037E2B8FP10StateEvent": "UpdateOwnBoardMoveSearch",
+        "BeginOwnBoardPairSearch__18MiniStates8037E2B8Fv": "BeginOwnBoardPairSearch",
+        "UpdateOwnBoardPairSearch__18MiniStates8037E2B8FP10StateEvent": "UpdateOwnBoardPairSearch",
+        "fn_1_1B4A4__18MiniStates8037E2B8Fv": "fn_1_1B4A4",
+        "fn_1_1B4A8__18MiniStates8037E2B8FP10StateEvent": "fn_1_1B4A8",
+        "fn_1_1B4B0__18MiniStates8037E2B8Fv": "fn_1_1B4B0",
+        "fn_1_1B4B4__18MiniStates8037E2B8FP10StateEvent": "fn_1_1B4B4",
+        "fn_1_1B4BC__18MiniStates8037E2B8Fv": "fn_1_1B4BC",
+        "fn_1_1B4C0__18MiniStates8037E2B8FP10StateEvent": "fn_1_1B4C0",
+        "BeginOpponentBoardEdgeScan__18MiniStates8037E2B8Fv": "BeginOpponentBoardEdgeScan",
+        "ScanOpponentBoardEdges__18MiniStates8037E2B8FP10StateEvent": "ScanOpponentBoardEdges",
+        "fn_1_1B6CC__18MiniStates8037E2B8Fv": "fn_1_1B6CC",
+        "fn_1_1B6D0__18MiniStates8037E2B8FP10StateEvent": "fn_1_1B6D0",
+        "fn_1_1B4C8__18MiniStates8037E2B8Fv": "fn_1_1B4C8",
+        "fn_1_1B4CC__18MiniStates8037E2B8FP10StateEvent": "fn_1_1B4CC",
+        "fn_1_1B4D4__18MiniStates8037E2B8Fv": "fn_1_1B4D4",
+        "fn_1_1B4D8__18MiniStates8037E2B8FP10StateEvent": "fn_1_1B4D8",
+        "AdvanceBoardSearchPhase__18MiniStates8037E2B8Fv": "AdvanceBoardSearchPhase",
+        "fn_1_1B828__18MiniStates8037E2B8FP10StateEvent": "fn_1_1B828"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

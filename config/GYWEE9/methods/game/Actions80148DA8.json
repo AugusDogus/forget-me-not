@@ -1,0 +1,121 @@
+{
+  "source": "game/methods/Actions80148DA8.cpp",
+  "units": {
+    "Actions_80148DA8": {
+      "symbols": [
+        "GetTargetActionSetIndex"
+      ]
+    },
+    "Actions_80148F40": {
+      "symbols": [
+        "GetMotionRoutePointCount",
+        "GetMotionRoutePoints"
+      ]
+    },
+    "Actions_80149178": {
+      "symbols": [
+        "SetSpeed__Q24Wind7ManagerFi",
+        "SetDirection__Q24Wind7ManagerFi"
+      ]
+    },
+    "Actions_8014A280": {
+      "symbols": [
+        "BeginWindTaskUpdate"
+      ]
+    },
+    "Actions_8014B0D8": {
+      "symbols": [
+        "MatchesDucklingLocation",
+        "MatchesDuckLocation",
+        "MatchesChickLocation"
+      ]
+    },
+    "Actions_8014B128": {
+      "symbols": [
+        "MatchesHorseLocation"
+      ]
+    },
+    "Actions_8014B15C": {
+      "symbols": [
+        "MatchesSheepLocation"
+      ]
+    },
+    "Actions_8014B540": {
+      "symbols": [
+        "ConstructAnimalDistance"
+      ],
+      "imports": {
+        "@81": "lbl_8034B550"
+      }
+    },
+    "Actions_8014B810": {
+      "symbols": [
+        "SortAnimalDistances"
+      ]
+    },
+    "Actions_8014BB08": {
+      "symbols": [
+        "SetAnimationEventTrack"
+      ],
+      "imports": {
+        "@81": "lbl_8034B558"
+      }
+    },
+    "Actions_8014BC24": {
+      "symbols": [
+        "SetAnimationEventTime"
+      ]
+    },
+    "Actions_8014BFF8": {
+      "symbols": [
+        "PlayGroundStepVariant"
+      ],
+      "imports": {
+        "gMapWorldAlias": "gMapWorld",
+        "GetMapGroundFlags": "GroundFlags__8MapWorldFPC3Vec"
+      }
+    },
+    "Actions_8014C274": {
+      "symbols": [
+        "ScheduleTerrainPartDraw"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Actions_8014D25C": {
+      "symbols": [
+        "ResetMapSound"
+      ],
+      "imports": {
+        "@81": "lbl_8034B56C",
+        "@170": "lbl_8034B570"
+      }
+    },
+    "Actions_8014FDA8": {
+      "symbols": [
+        "SetMapSoundListenerPosition"
+      ]
+    },
+    "Constants_8034B550": {
+      "symbols": [
+        "@81"
+      ],
+      "exports": {
+        "@81": "lbl_8034B550"
+      }
+    },
+    "Constants_8034B558": {
+      "symbols": [
+        "@81"
+      ],
+      "exports": {
+        "@81": "lbl_8034B558"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

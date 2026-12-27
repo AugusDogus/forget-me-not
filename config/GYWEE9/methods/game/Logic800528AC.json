@@ -1,0 +1,70 @@
+{
+  "source": "game/methods/Logic800528AC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800528AC": {
+      "symbols": [
+        "__ct__10SavedStockFv"
+      ],
+      "exports": {
+        "__ct__10SavedStockFv": "fn_800528AC"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__10SavedStock": "lbl_802A8134",
+        "__vt__11PackedStock": "lbl_802A8160",
+        "__vt__16StoredQuantities": "lbl_802A8154"
+      }
+    },
+    "Logic_80052A3C": {
+      "symbols": [
+        "__dt__10SavedStockFv"
+      ],
+      "exports": {
+        "__dt__10SavedStockFv": "DestroySavedStock"
+      },
+      "imports": {
+        "__vt__10SavedStock": "lbl_802A8134",
+        "__vt__16StoredQuantities": "lbl_802A8154",
+        "__vt__11PackedStock": "lbl_802A8160",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Logic_80052B00": {
+      "symbols": [
+        "CountShipmentStockItems"
+      ]
+    },
+    "Logic_80052D88": {
+      "symbols": [
+        "AddShipmentStock"
+      ]
+    },
+    "StockStorageTables": {
+      "symbols": [
+        "__vt__10SavedStock",
+        "__vt__16StoredQuantities",
+        "__vt__11PackedStock"
+      ],
+      "exports": {
+        "__vt__10SavedStock": "lbl_802A8134",
+        "__vt__16StoredQuantities": "lbl_802A8154",
+        "__vt__11PackedStock": "lbl_802A8160"
+      },
+      "imports": {
+        "__dt__10SavedStockFv": "DestroySavedStock",
+        "Serialize__10SavedStockFPv": "SerializeShipmentStock",
+        "@696@4@__dt__10SavedStockFv": "fn_80058500",
+        "@696@4@Serialize__10SavedStockFPv": "fn_800584EC",
+        "__dt__16StoredQuantitiesFv": "fn_8005296C",
+        "__dt__11PackedStockFv": "fn_800529DC"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

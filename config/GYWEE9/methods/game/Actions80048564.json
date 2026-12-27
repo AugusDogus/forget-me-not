@@ -1,0 +1,24 @@
+{
+  "source": "game/methods/Actions80048564.cpp",
+  "units": {
+    "Actions_80048564": {
+      "symbols": [
+        "OpenFishingSessionPrompt"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_80049AA0": {
+      "symbols": [
+        "PromptFishingSessionExit"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

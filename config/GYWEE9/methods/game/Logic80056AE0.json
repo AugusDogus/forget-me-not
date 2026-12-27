@@ -1,0 +1,93 @@
+{
+  "source": "game/methods/Logic80056AE0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80056AE0": {
+      "symbols": [
+        "ClearDailyLedgerAtSeasonStart"
+      ]
+    },
+    "Logic_80057BE8": {
+      "symbols": [
+        "__ct__13CollectionBoxFv"
+      ],
+      "exports": {
+        "__ct__13CollectionBoxFv": "fn_80057BE8"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__12BoxInterface": "lbl_802A8400",
+        "__vt__7ItemBox": "lbl_802A837C",
+        "__vt__13CollectionBox": "lbl_802A7D64",
+        "@93": "lbl_802A7D4C"
+      }
+    },
+    "Logic_80057D90": {
+      "symbols": [
+        "__dt__13CollectionBoxFv"
+      ],
+      "exports": {
+        "__dt__13CollectionBoxFv": "DestroyCollectionBox"
+      },
+      "imports": {
+        "__vt__13CollectionBox": "lbl_802A7D64",
+        "__vt__7ItemBox": "lbl_802A837C",
+        "__vt__12BoxInterface": "lbl_802A8400",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Logic_80057EF8": {
+      "symbols": [
+        "ChangeCollectionBoxItem"
+      ]
+    },
+    "Logic_80058068": {
+      "symbols": [
+        "WasSpecialItemCollected"
+      ]
+    },
+    "CollectionBoxTable": {
+      "symbols": [
+        "__vt__13CollectionBox"
+      ],
+      "exports": {
+        "__vt__13CollectionBox": "lbl_802A7D64"
+      },
+      "imports": {
+        "__dt__13CollectionBoxFv": "DestroyCollectionBox",
+        "Clear__7ItemBoxFv": "Clear__16ObjectBoxStorageFv",
+        "Empty__7ItemBoxCFv": "Empty__16ObjectBoxStorageCFv",
+        "HasSpace__7ItemBoxCFv": "HasSpace__16ObjectBoxStorageCFv",
+        "CanChange__7ItemBoxCFll": "CanChange__16ObjectBoxStorageCFll",
+        "HasItem__7ItemBoxCFl": "HasItem__16ObjectBoxStorageCFl",
+        "Count__7ItemBoxCFv": "Count__16ObjectBoxStorageCFv",
+        "Quantity__7ItemBoxCFl": "Quantity__16ObjectBoxStorageCFl",
+        "FindSlot__7ItemBoxCFl": "FindSlot__16ObjectBoxStorageCFl",
+        "OccupiedSlot__7ItemBoxCFl": "OccupiedSlot__16ObjectBoxStorageCFl",
+        "Change__13CollectionBoxFlll": "ChangeCollectionBoxItem",
+        "Read__7ItemBoxCFPlPlUl": "Read__16ObjectBoxStorageCFPlPlUl",
+        "Swap__7ItemBoxFUlUl": "Swap__16ObjectBoxStorageFUlUl",
+        "Limit__7ItemBoxCFv": "Limit__16ObjectBoxStorageCFv",
+        "Capacity__7ItemBoxCFv": "Capacity__16ObjectBoxStorageCFv",
+        "Serialize__13CollectionBoxFPv": "SerializeCollectionBox",
+        "@24@4@__dt__13CollectionBoxFv": "fn_800588B4",
+        "@24@4@Serialize__13CollectionBoxFPv": "fn_800588A0",
+        "@32@8@__dt__13CollectionBoxFv": "fn_80058968",
+        "@32@8@CanChange__7ItemBoxCFll": "fn_80058954",
+        "@32@8@HasItem__7ItemBoxCFl": "fn_80058940",
+        "@32@8@Quantity__7ItemBoxCFl": "fn_8005892C",
+        "@32@8@FindSlot__7ItemBoxCFl": "fn_80058918",
+        "@32@8@Change__13CollectionBoxFlll": "fn_80058904",
+        "@32@8@Read__7ItemBoxCFPlPlUl": "fn_800588F0",
+        "@32@8@Swap__7ItemBoxFUlUl": "fn_800588DC",
+        "@32@8@Serialize__13CollectionBoxFPv": "fn_800588C8"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

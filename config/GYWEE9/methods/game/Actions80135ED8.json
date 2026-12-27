@@ -1,0 +1,18 @@
+{
+  "source": "game/methods/Actions80135ED8.cpp",
+  "units": {
+    "Actions_80135ED8": {
+      "symbols": [
+        "HasOrderNoticeFlag"
+      ]
+    },
+    "Actions_80139CBC": {
+      "symbols": [
+        "SetRouteMap"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

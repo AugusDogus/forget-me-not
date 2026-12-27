@@ -1,0 +1,42 @@
+{
+  "source": "wlp2/methods/Logic0000CFD0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0000CFD0": {
+      "symbols": [
+        "CollectHybridCrossingResult"
+      ]
+    },
+    "Logic_0000D76C": {
+      "symbols": [
+        "PrepareHybridCropInspection"
+      ],
+      "imports": {
+        "@110": "lbl_3_rodata_1698"
+      }
+    },
+    "Logic_0000DF44": {
+      "symbols": [
+        "IsHybridCrossingItem"
+      ]
+    },
+    "Logic_0000DF90": {
+      "symbols": [
+        "IsHybridCropItem"
+      ]
+    },
+    "Logic_0000EF84": {
+      "symbols": [
+        "MatchesHybridSpecies28"
+      ]
+    },
+    "Logic_0000F00C": {
+      "symbols": [
+        "MatchesHybridSpecies29"
+      ]
+    }
+  }
+}

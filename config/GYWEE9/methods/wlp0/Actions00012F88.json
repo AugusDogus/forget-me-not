@@ -1,0 +1,37 @@
+{
+  "source": "wlp0/methods/Actions00012F88.cpp",
+  "units": {
+    "Actions_00012F88": {
+      "symbols": [
+        "ConstructBoardCell"
+      ]
+    },
+    "Actions_00014808": {
+      "symbols": [
+        "ClearBoardTriangleVisitFlags",
+        "ClearBoardTriangleOwners",
+        "ClearBoardTriangleDisplayFlags",
+        "ClearBoardEdgeStates",
+        "ClearBoardEdgeDisplayFlags",
+        "ClearBoardEdgeChangeFlags",
+        "ClearBoardEdgeSearchResults",
+        "ClearAllBoardEdgeMarks"
+      ]
+    },
+    "Actions_000149F8": {
+      "symbols": [
+        "ClearBoardEdgeCaptureScores",
+        "ClearBoardEdgeConversionScores",
+        "ClearBoardMoveScores",
+        "ClearBoardMovePairScores",
+        "ClearBoardEdgePathLengths",
+        "ClearBoardCountermoveScores",
+        "ClearBoardCountermovePairScores",
+        "ClearBoardWeightedMoveScores"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

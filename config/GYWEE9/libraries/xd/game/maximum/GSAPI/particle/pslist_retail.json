@@ -1,0 +1,36 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/particle/pslist.cpp",
+  "extra_cflags": [
+    "-lang=c",
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "pslist_retail_8022E750": {
+      "symbols": [
+        "_psListGetFirst"
+      ],
+      "imports": {
+        "@76": "lbl_802E85B0",
+        "@87": "lbl_802E85F4",
+        "activeParticle": "lbl_80342320"
+      }
+    },
+    "pslist_retail_data_802E85B0": {
+      "symbols": [
+        "@76",
+        "@77",
+        "@78",
+        "@87"
+      ],
+      "exports": {
+        "@76": "lbl_802E85B0",
+        "@87": "lbl_802E85F4"
+      },
+      "align": {
+        "@77": 4,
+        "@78": 4,
+        "@87": 4
+      }
+    }
+  }
+}

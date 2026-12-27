@@ -1,0 +1,13 @@
+{
+  "source": "game/methods/Actions8002EAA0.cpp",
+  "units": {
+    "Actions_8002EAA0": {
+      "symbols": [
+        "GetLivestockPreviewScale"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

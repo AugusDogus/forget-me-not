@@ -1,0 +1,167 @@
+{
+  "source": "game/methods/Actions800102DC.cpp",
+  "units": {
+    "Actions_800102DC": {
+      "symbols": [
+        "IsGameTimeUnset"
+      ]
+    },
+    "Actions_800105BC": {
+      "symbols": [
+        "CopyCurrentGameTime"
+      ]
+    },
+    "Actions_80010798": {
+      "symbols": [
+        "GetActorTypeList",
+        "SetActorPosition",
+        "SetActorLocation",
+        "GetActorAreaList"
+      ],
+      "imports": {
+        "DetachActorFromArea": "Detach_ItemGroup59"
+      }
+    },
+    "Actions_800113EC": {
+      "symbols": [
+        "AppendActorToAreaList",
+        "AppendActorToTypeList",
+        "InsertActorAfter"
+      ],
+      "imports": {
+        "InsertActorAreaLinkAfter": "InsertAfter__23ListNode<11ItemGroup59>FP23ListNode<11ItemGroup59>",
+        "InsertActorTypeLinkAfter": "InsertAfter__23ListNode<11ItemGroup14>FP23ListNode<11ItemGroup14>",
+        "InsertActorIdLinkAfter": "InsertAfter__20ListNode<9ItemGroup>FP20ListNode<9ItemGroup>"
+      }
+    },
+    "Actions_80011680": {
+      "symbols": [
+        "SendActorMessage"
+      ]
+    },
+    "Actions_80011BC8": {
+      "symbols": [
+        "HandleTimerActorMessage"
+      ],
+      "imports": {
+        "ReadFrameCount": "GetFrameCount__Fv"
+      }
+    },
+    "Actions_80011FDC": {
+      "symbols": [
+        "GetItemModelSize",
+        "PlaceItemModel"
+      ],
+      "imports": {
+        "GetGplInstanceSize": "DisplayObjectSize__FUl",
+        "PlaceGplInstanceWithTextures": "PlaceDisplayObjectWithTextures__FPP11GplInstanceP11GplResourceUsUlPv"
+      }
+    },
+    "Actions_80012110": {
+      "symbols": [
+        "GetAnimalItemReaction"
+      ]
+    },
+    "Actions_8001216C": {
+      "symbols": [
+        "GetToolSkillGainPercent"
+      ]
+    },
+    "Actions_800123D0": {
+      "symbols": [
+        "IsMilkItem"
+      ]
+    },
+    "Actions_80012490": {
+      "symbols": [
+        "GetUpgradedToolId",
+        "GetBaseToolId",
+        "@161",
+        "@195"
+      ],
+      "exports": {
+        "@161": "jumptable_80297FF0",
+        "@195": "jumptable_80298068"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Actions_800158B4": {
+      "symbols": [
+        "SetWeatherImmediately"
+      ]
+    },
+    "Actions_80015A94": {
+      "symbols": [
+        "GetRegionalWeatherForecast",
+        "MarkWeatherForecastViewed"
+      ]
+    },
+    "Actions_80015C48": {
+      "symbols": [
+        "GetFirstForecastState",
+        "GetSecondForecastState",
+        "@244",
+        "@267"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "@244": "jumptable_802985E0",
+        "@267": "jumptable_80298628"
+      }
+    },
+    "Actions_80018288": {
+      "symbols": [
+        "BindMapObjectPalette"
+      ],
+      "imports": {
+        "BindGplTexturePalette": "Bind__11GplResourceFP14TexturePalette"
+      }
+    },
+    "Actions_80018C5C": {
+      "symbols": [
+        "DrawMapObstaclePass"
+      ]
+    },
+    "Actions_8001910C": {
+      "symbols": [
+        "DrawMapBillboardPass",
+        "LoadWorldMapCharacterVariants",
+        "ReleaseWorldMapCharacterVariants"
+      ]
+    },
+    "Actions_8001A45C": {
+      "symbols": [
+        "AppendInteractableActor"
+      ]
+    },
+    "Actions_8001B1F4": {
+      "symbols": [
+        "BeginMapParticleUpdate"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterUpdateTask": "Register__11UpdateQueueFP10UpdateTaskUl"
+      }
+    },
+    "Actions_8001B76C": {
+      "symbols": [
+        "DrawMapParticles"
+      ],
+      "imports": {
+        "gCameraAlias": "gCamera"
+      }
+    },
+    "Actions_8001B920": {
+      "symbols": [
+        "ConstructWindParticle"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

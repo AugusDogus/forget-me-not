@@ -1,0 +1,22 @@
+{
+  "source": "wlp1/methods/Leaf0003.cpp",
+  "units": {
+    "Leaf_000190E4": {
+      "symbols": [
+        "BeginShopMenuInput"
+      ]
+    },
+    "Leaf_0001BFC4": {
+      "symbols": [
+        "IgnoreRegisterButton",
+        "IgnoreRegisterScroll",
+        "IgnoreRegisterFocus"
+      ]
+    },
+    "Leaf_0001C13C": {
+      "symbols": [
+        "ConstructRegisterRecord"
+      ]
+    }
+  }
+}

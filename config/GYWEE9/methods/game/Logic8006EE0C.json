@@ -1,0 +1,34 @@
+{
+  "source": "game/methods/Logic8006EE0C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8006EE0C": {
+      "symbols": [
+        "ChooseChildInteractionDialogue",
+        ".rodata"
+      ],
+      "imports": {
+        "__ct__14Class_802A8E0CFl": "fn_801482F0",
+        "Value__14Class_802A8E0CCFv": "GetResidentActivityScore",
+        "__vt__14Class_802A8E0C": "lbl_802A8E0C",
+        "Metric__14Class_802A8E0CCFv": "ReadThirdResidentTraitScore"
+      },
+      "exports": {
+        "...rodata.0": "lbl_8024F278",
+        "emptyTarget": "emptyResidentActionTarget",
+        "emptyAction": "emptyResidentRoomAction",
+        "emptyEntry": "emptyResidentActionEntry",
+        "emptyEvent": "emptyResidentActionEvent",
+        "speedFactors": "lbl_8024F320",
+        "startOffset": "lbl_8024F32C",
+        "endOffset": "lbl_8024F338",
+        "greetingMessages": "lbl_8024F344",
+        "actionMessages": "lbl_8024F35C",
+        "responseMessages": "lbl_8024F3BC"
+      }
+    }
+  }
+}

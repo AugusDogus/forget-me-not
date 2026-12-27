@@ -1,0 +1,691 @@
+{
+  "source": "game/methods/Logic801057D0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off",
+    "-inline noauto"
+  ],
+  "units": {
+    "MenuNavigationPoints": {
+      "symbols": [
+        "@476",
+        "@479",
+        "@482",
+        "@576",
+        "@579"
+      ],
+      "exports": {
+        "@476": "lbl_8034CF10",
+        "@479": "lbl_8034CF18",
+        "@482": "lbl_8034CF20",
+        "@576": "lbl_8034CF28",
+        "@579": "lbl_8034CF30"
+      }
+    },
+    "Logic_80104F80": {
+      "symbols": [
+        "__ct__10ChoiceMenuFv"
+      ],
+      "exports": {
+        "__ct__10ChoiceMenuFv": "ConstructChoiceMenu"
+      },
+      "imports": {
+        "__vt__10ChoiceMenu": "lbl_802BD524",
+        "@674": "lbl_8034CF08",
+        "__ct__8MenuLineFv": "ConstructTextBuffer",
+        "@396": "lbl_8034AF14",
+        "__ct__10MenuMarkerFlf": "ConstructMenuIcon",
+        "@309": "lbl_8034AF18",
+        "@310": "lbl_8034AF10",
+        "__ct__9MenuFrameFlllllfffff": "ConstructAgcWindow",
+        "__vt__9MenuPanel": "lbl_802BD504",
+        "__vt__17StandardMenuPanel": "lbl_802BD4F4",
+        "__vt__18AlternateMenuPanel": "lbl_802BD514"
+      }
+    },
+    "Logic_801050C8": {
+      "symbols": [
+        "ResetChoiceMenu"
+      ],
+      "imports": {
+        "@309": "lbl_8034AF18"
+      }
+    },
+    "Logic_80105110": {
+      "symbols": [
+        "TryOpenChoiceMenu"
+      ],
+      "imports": {
+        "__ct__7MessageFv": "ConstructMessageReader",
+        "__vt__12ChoiceLayout": "lbl_802BD8F8"
+      }
+    },
+    "Destroy_801052D0": {
+      "symbols": [
+        "__dt__12ChoiceLayoutFv"
+      ],
+      "imports": {
+        "__vt__12ChoiceLayout": "lbl_802BD8F8"
+      },
+      "exports": {
+        "__dt__12ChoiceLayoutFv": "fn_801052D0"
+      }
+    },
+    "Logic_8010532C": {
+      "symbols": [
+        "PositionChoiceMenuAboveAnchor"
+      ],
+      "imports": {
+        "@509": "lbl_8034AF1C"
+      }
+    },
+    "Logic_80105488": {
+      "symbols": [
+        "HandleChoiceMenuInput"
+      ]
+    },
+    "Logic_801055D4": {
+      "symbols": [
+        "DrawActiveChoiceMenu"
+      ],
+      "imports": {
+        "@511": "lbl_8034AF30",
+        "@512": "lbl_8034AF34",
+        "@796": "lbl_8034AF38",
+        "@508": "lbl_8034AF28",
+        "@509": "lbl_8034AF1C",
+        "@510": "lbl_8034AF2C",
+        "__ct__10DialogTextFlffffUlUl": "fn_80184F4C",
+        "__vt__10DialogText": "lbl_802CA288",
+        "__vt__12TextRenderer": "lbl_80297A6C"
+      }
+    },
+    "Logic_801057D0": {
+      "symbols": [
+        "__dt__9PagedMenuFv"
+      ],
+      "exports": {
+        "__dt__9PagedMenuFv": "fn_801057D0"
+      },
+      "imports": {
+        "__vt__9PagedMenu": "lbl_802BD7F8",
+        "__vt__9MenuLines": "lbl_802BD804"
+      }
+    },
+    "Destroy_801059A4": {
+      "symbols": [
+        "__dt__9IdleStateFv"
+      ],
+      "imports": {
+        "__vt__9MenuState": "lbl_802BD7DC",
+        "__vt__9IdleState": "lbl_802BD7C0"
+      },
+      "exports": {
+        "__dt__9IdleStateFv": "fn_801059A4"
+      }
+    },
+    "Logic_80105A00": {
+      "symbols": [
+        "OpenIdlePagedItemMenu"
+      ],
+      "imports": {
+        "@514": "lbl_8034AF48",
+        "@655": "lbl_8034AF4C",
+        "__ct__13MenuFormatterFv": "ConstructMessageFormatter",
+        "__ct__8MenuTextFUl": "ConstructSizedTemporaryTextBuffer",
+        "__dt__8MenuTextFv": "DestroyTemporaryTextBuffer",
+        "__vt__13MenuFormatter": "lbl_802ADC6C"
+      }
+    },
+    "Destroy_80105C70": {
+      "symbols": [
+        "__dt__12OpeningStateFv"
+      ],
+      "imports": {
+        "__vt__9MenuState": "lbl_802BD7DC",
+        "__vt__12OpeningState": "lbl_802BD798"
+      },
+      "exports": {
+        "__dt__12OpeningStateFv": "fn_80105C70"
+      }
+    },
+    "Logic_80105D4C": {
+      "symbols": [
+        "__dt__11ActiveStateFv"
+      ],
+      "exports": {
+        "__dt__11ActiveStateFv": "fn_80105D4C"
+      },
+      "imports": {
+        "__vt__11ActiveState": "lbl_802BD77C",
+        "__vt__10MenuMarker": "lbl_802BAA60",
+        "__vt__9MenuState": "lbl_802BD7DC"
+      }
+    },
+    "Logic_80105F38": {
+      "symbols": [
+        "HandlePagedItemMenuInput"
+      ]
+    },
+    "Logic_80106130": {
+      "symbols": [
+        "DrawActivePagedItemMenu"
+      ],
+      "imports": {
+        "@508": "lbl_8034AF28",
+        "__vt__10DialogText": "lbl_802CA288",
+        "__vt__12TextRenderer": "lbl_80297A6C",
+        "@342": "lbl_8034AF54",
+        "@516": "lbl_8034AF20",
+        "@509": "lbl_8034AF1C",
+        "@510": "lbl_8034AF2C",
+        "__ct__10DialogTextFlffffUlUl": "fn_80184F4C",
+        "@512": "lbl_8034AF34",
+        "@511": "lbl_8034AF30",
+        "@476": "lbl_8034CF10",
+        "@513": "lbl_8034AF58",
+        "@479": "lbl_8034CF18",
+        "@514": "lbl_8034AF48",
+        "@482": "lbl_8034CF20"
+      }
+    },
+    "Logic_8010640C": {
+      "symbols": [
+        "__dt__12ClosingStateFv"
+      ],
+      "exports": {
+        "__dt__12ClosingStateFv": "fn_8010640C"
+      },
+      "imports": {
+        "__vt__12ClosingState": "lbl_802BD760",
+        "__vt__9MenuState": "lbl_802BD7DC"
+      }
+    },
+    "Logic_80106504": {
+      "symbols": [
+        "__ct__12QuantityMenuFv"
+      ],
+      "exports": {
+        "__ct__12QuantityMenuFv": "fn_80106504"
+      },
+      "imports": {
+        "@309": "lbl_8034AF18",
+        "__vt__12QuantityMenu": "lbl_802BD754",
+        "@310": "lbl_8034AF10",
+        "__ct__9MenuFrameFlllllfffff": "ConstructAgcWindow",
+        "__vt__9MenuPanel": "lbl_802BD504",
+        "__vt__17StandardMenuPanel": "lbl_802BD4F4"
+      }
+    },
+    "Logic_801065C8": {
+      "symbols": [
+        "__dt__12QuantityMenuFv"
+      ],
+      "exports": {
+        "__dt__12QuantityMenuFv": "fn_801065C8"
+      },
+      "imports": {
+        "__vt__12QuantityMenu": "lbl_802BD754",
+        "__vt__17StandardMenuPanel": "lbl_802BD4F4",
+        "__vt__9MenuPanel": "lbl_802BD504",
+        "__vt__9MenuFrame": "lbl_802CA0E4"
+      }
+    },
+    "Logic_8010682C": {
+      "symbols": [
+        "HandleQuantityMenuInput"
+      ]
+    },
+    "Logic_80106A28": {
+      "symbols": [
+        "DrawActiveQuantityMenu"
+      ],
+      "imports": {
+        "@590": "lbl_8034AF74",
+        "@591": "lbl_8034AF78",
+        "@245": "lbl_8034AF6C",
+        "@309": "lbl_8034AF18",
+        "__ct__10DialogTextFlffffUlUl": "fn_80184F4C",
+        "__ct__15NumberFormatterFlUc": "ConstructNumberFormatter",
+        "__vt__15NumberFormatter": "lbl_80297A8C",
+        "__vt__10DialogText": "lbl_802CA288",
+        "__vt__12TextRenderer": "lbl_80297A6C",
+        "@592": "lbl_8034AF7C",
+        "@512": "lbl_8034AF34",
+        "@576": "lbl_8034CF28",
+        "@593": "lbl_8034AF80",
+        "@579": "lbl_8034CF30"
+      }
+    },
+    "Logic_80106C6C": {
+      "symbols": [
+        "__ct__10MoneyPanelFv"
+      ],
+      "exports": {
+        "__ct__10MoneyPanelFv": "fn_80106C6C"
+      },
+      "imports": {
+        "@309": "lbl_8034AF18",
+        "@341": "lbl_8034AF84",
+        "@342": "lbl_8034AF54",
+        "@310": "lbl_8034AF10",
+        "__ct__9MenuFrameFlllllfffff": "ConstructAgcWindow",
+        "__vt__9MenuPanel": "lbl_802BD504",
+        "__vt__17StandardMenuPanel": "lbl_802BD4F4",
+        "__vt__10MoneyPanel": "lbl_802BD6C0"
+      }
+    },
+    "Logic_80106D08": {
+      "symbols": [
+        "DrawMoneyPanel"
+      ],
+      "imports": {
+        "__ct__13MenuFormatterFv": "ConstructMessageFormatter",
+        "@625": "lbl_8034AF88",
+        "@626": "lbl_8034AF8C",
+        "@509": "lbl_8034AF1C",
+        "@309": "lbl_8034AF18",
+        "__ct__10DialogTextFlffffUlUl": "fn_80184F4C",
+        "__vt__10DialogText": "lbl_802CA288",
+        "__vt__12TextRenderer": "lbl_80297A6C",
+        "__vt__13MenuFormatter": "lbl_802ADC6C"
+      }
+    },
+    "Logic_80106DE8": {
+      "symbols": [
+        "SetPagedItemMenuStyle"
+      ],
+      "imports": {
+        "__nw__FUlPv": "PlacementNew",
+        "@309": "lbl_8034AF18",
+        "@310": "lbl_8034AF10",
+        "__ct__9MenuFrameFlllllfffff": "ConstructAgcWindow",
+        "__vt__9MenuPanel": "lbl_802BD504",
+        "__vt__18AlternateMenuPanel": "lbl_802BD514"
+      }
+    },
+    "Logic_80106EA8": {
+      "symbols": [
+        "ChangePagedItemMenuState"
+      ],
+      "imports": {
+        "__nw__FUlPv": "PlacementNew",
+        "__vt__9MenuState": "lbl_802BD7DC",
+        "__vt__12OpeningState": "lbl_802BD798",
+        "__vt__11ActiveState": "lbl_802BD77C",
+        "@396": "lbl_8034AF14",
+        "__ct__10MenuMarkerFlf": "ConstructMenuIcon",
+        "__vt__12ClosingState": "lbl_802BD760"
+      }
+    },
+    "Logic_80107008": {
+      "symbols": [
+        "ConstructStandardItemMenuPanel"
+      ],
+      "imports": {
+        "__nw__FUlPv": "PlacementNew",
+        "@309": "lbl_8034AF18",
+        "@310": "lbl_8034AF10",
+        "__ct__9MenuFrameFlllllfffff": "ConstructAgcWindow",
+        "__vt__9MenuPanel": "lbl_802BD504",
+        "__vt__17StandardMenuPanel": "lbl_802BD4F4"
+      }
+    },
+    "Logic_801070E8": {
+      "symbols": [
+        "ConstructQuantityMenuState"
+      ],
+      "imports": {
+        "__nw__FUlPv": "PlacementNew",
+        "__vt__13QuantityState": "lbl_802BD73C",
+        "__vt__15QuantityOpening": "lbl_802BD70C",
+        "__vt__17QuantitySelection": "lbl_802BD6F4",
+        "@245": "lbl_8034AF6C",
+        "__ct__10MenuMarkerFlf": "ConstructMenuIcon",
+        "__vt__15QuantityClosing": "lbl_802BD6D0",
+        "__vt__12QuantityIdle": "lbl_802BD724"
+      }
+    },
+    "Logic_8010723C": {
+      "symbols": [
+        "ChangeQuantityMenuState"
+      ],
+      "imports": {
+        "__nw__FUlPv": "PlacementNew",
+        "__vt__13QuantityState": "lbl_802BD73C",
+        "__vt__15QuantityOpening": "lbl_802BD70C",
+        "__vt__17QuantitySelection": "lbl_802BD6F4",
+        "@245": "lbl_8034AF6C",
+        "__ct__10MenuMarkerFlf": "ConstructMenuIcon",
+        "__vt__15QuantityClosing": "lbl_802BD6D0",
+        "__vt__12QuantityIdle": "lbl_802BD724"
+      }
+    },
+    "Destroy_8010755C": {
+      "symbols": [
+        "__dt__10MoneyPanelFv"
+      ],
+      "imports": {
+        "__vt__9MenuFrame": "lbl_802CA0E4",
+        "__vt__9MenuPanel": "lbl_802BD504",
+        "__vt__17StandardMenuPanel": "lbl_802BD4F4",
+        "__vt__10MoneyPanel": "lbl_802BD6C0"
+      },
+      "exports": {
+        "__dt__10MoneyPanelFv": "fn_8010755C"
+      }
+    },
+    "Destroy_801075D8": {
+      "symbols": [
+        "__dt__15QuantityClosingFv"
+      ],
+      "imports": {
+        "__vt__13QuantityState": "lbl_802BD73C",
+        "__vt__15QuantityClosing": "lbl_802BD6D0"
+      },
+      "exports": {
+        "__dt__15QuantityClosingFv": "fn_801075D8"
+      }
+    },
+    "Logic_80107634": {
+      "symbols": [
+        "__dt__17QuantitySelectionFv"
+      ],
+      "exports": {
+        "__dt__17QuantitySelectionFv": "fn_80107634"
+      },
+      "imports": {
+        "__vt__17QuantitySelection": "lbl_802BD6F4",
+        "__vt__10MenuMarker": "lbl_802BAA60",
+        "__vt__13QuantityState": "lbl_802BD73C"
+      }
+    },
+    "Destroy_8010779C": {
+      "symbols": [
+        "__dt__15QuantityOpeningFv",
+        "__dt__12QuantityIdleFv"
+      ],
+      "imports": {
+        "__vt__13QuantityState": "lbl_802BD73C",
+        "__vt__15QuantityOpening": "lbl_802BD70C",
+        "__vt__12QuantityIdle": "lbl_802BD724"
+      },
+      "exports": {
+        "__dt__15QuantityOpeningFv": "fn_8010779C",
+        "__dt__12QuantityIdleFv": "fn_801077F8"
+      }
+    },
+    "Destroy_8010785C": {
+      "symbols": [
+        "__dt__9MenuLinesFv"
+      ],
+      "imports": {
+        "__vt__9MenuLines": "lbl_802BD804"
+      },
+      "exports": {
+        "__dt__9MenuLinesFv": "fn_8010785C"
+      }
+    },
+    "Logic_801078B8": {
+      "symbols": [
+        "GetItemMenuLine"
+      ]
+    },
+    "Logic_801078F8": {
+      "symbols": [
+        "AppendItemMenuLine"
+      ],
+      "imports": {
+        "@851": "lbl_802BDA3C",
+        "__nw__10ArrayBlockFUlPCcl": "AllocateArrayBlock",
+        "__vt__10ArrayBlock": "lbl_802A9B70",
+        "__vt__13MenuTextBlock": "lbl_802BDA4C",
+        "__ct__8MenuLineFv": "ConstructTextBuffer",
+        "__dt__8MenuLineFv": "DestroyTextBuffer",
+        "__as__8MenuLineFRC8MenuLine": "CopyTextBuffer"
+      }
+    },
+    "Logic_80107A9C": {
+      "symbols": [
+        "ClearItemMenuLines"
+      ]
+    },
+    "Logic_80107B00": {
+      "symbols": [
+        "__dt__13MenuTextBlockFv"
+      ],
+      "exports": {
+        "__dt__13MenuTextBlockFv": "fn_80107B00"
+      },
+      "imports": {
+        "__vt__13MenuTextBlock": "lbl_802BDA4C",
+        "__dt__8MenuLineFv": "DestroyTextBuffer",
+        "__vt__10ArrayBlock": "lbl_802A9B70",
+        "__dl__10ArrayBlockFPv": "FreeArrayBlock"
+      }
+    },
+    "States80107BA8": {
+      "symbols": [
+        "__sinit_Logic801057D0_cpp",
+        ".ctors",
+        "@798",
+        "@799",
+        "@800",
+        "@801",
+        "@802",
+        "@803",
+        "@804",
+        "@805",
+        "states80107BA8Table",
+        "__vt__10MoneyPanel",
+        "__vt__15QuantityClosing",
+        "__vt__15NumberFormatter",
+        "__vt__17QuantitySelection",
+        "__vt__15QuantityOpening",
+        "__vt__12QuantityIdle",
+        "__vt__13QuantityState",
+        "__vt__12QuantityMenu",
+        "__vt__12ClosingState",
+        "__vt__11ActiveState",
+        "__vt__12OpeningState",
+        "__vt__13MenuFormatter",
+        "__vt__9IdleState",
+        "__vt__9MenuState",
+        "__vt__9PagedMenu",
+        "__vt__9MenuLines",
+        "__vt__12TextRenderer",
+        "__vt__7Message",
+        "__vt__12ChoiceLayout",
+        "__vt__26AgcElement<12AgcGroupData>",
+        "__vt__7AgcNode",
+        "__vt__25AgcElement<11AgcRootData>",
+        "__vt__12AgcAnimation",
+        "__vt__18AlternateMenuPanel",
+        "__vt__17StandardMenuPanel",
+        "__vt__9MenuPanel",
+        "__vt__10ChoiceMenu",
+        "@851",
+        "__vt__13MenuTextBlock",
+        "__vt__10ArrayBlock"
+      ],
+      "exports": {
+        "__sinit_Logic801057D0_cpp": "__sinit_States80107BA8_cpp",
+        "states80107BA8Table": "choiceMenuStateHandlers",
+        "...data.0": "lbl_802BD600",
+        "__vt__10MoneyPanel": "lbl_802BD6C0",
+        "__vt__15QuantityClosing": "lbl_802BD6D0",
+        "__vt__17QuantitySelection": "lbl_802BD6F4",
+        "__vt__15QuantityOpening": "lbl_802BD70C",
+        "__vt__12QuantityIdle": "lbl_802BD724",
+        "__vt__13QuantityState": "lbl_802BD73C",
+        "__vt__12QuantityMenu": "lbl_802BD754",
+        "__vt__12ClosingState": "lbl_802BD760",
+        "__vt__11ActiveState": "lbl_802BD77C",
+        "__vt__12OpeningState": "lbl_802BD798",
+        "__vt__9IdleState": "lbl_802BD7C0",
+        "__vt__9MenuState": "lbl_802BD7DC",
+        "__vt__9PagedMenu": "lbl_802BD7F8",
+        "__vt__9MenuLines": "lbl_802BD804",
+        "__vt__12ChoiceLayout": "lbl_802BD8F8",
+        "@851": "lbl_802BDA3C",
+        "__vt__13MenuTextBlock": "lbl_802BDA4C"
+      },
+      "imports": {
+        "SkipIdleChoiceMenuUpdate__14States80107BA8Fv": "SkipIdleChoiceMenuUpdate",
+        "SkipIdleChoiceMenuDraw__14States80107BA8Fv": "SkipIdleChoiceMenuDraw",
+        "UpdateChoiceMenuOpening__14States80107BA8Fv": "UpdateChoiceMenuOpening",
+        "DrawOpeningChoiceMenu__14States80107BA8Fv": "DrawOpeningChoiceMenu",
+        "HandleChoiceMenuInput__14States80107BA8Fv": "HandleChoiceMenuInput",
+        "DrawActiveChoiceMenu__14States80107BA8Fv": "DrawActiveChoiceMenu",
+        "UpdateChoiceMenuClosing__14States80107BA8Fv": "UpdateChoiceMenuClosing",
+        "DrawClosingChoiceMenu__14States80107BA8Fv": "DrawClosingChoiceMenu",
+        "Draw__9MenuFrameFP3Agc": "fn_801827AC",
+        "__dt__10MoneyPanelFv": "fn_8010755C",
+        "Open__13QuantityStateFlllScff": "RejectQuantityMenuOpen",
+        "Draw__15QuantityClosingFv": "DrawClosingQuantityMenu",
+        "Update__15QuantityClosingFv": "UpdateQuantityMenuClosing",
+        "__dt__15QuantityClosingFv": "fn_801075D8",
+        "__dt__15NumberFormatterFv": "fn_8000CBA4",
+        "Draw__17QuantitySelectionFv": "DrawActiveQuantityMenu",
+        "Update__17QuantitySelectionFv": "HandleQuantityMenuInput",
+        "__dt__17QuantitySelectionFv": "fn_80107634",
+        "Draw__15QuantityOpeningFv": "DrawOpeningQuantityMenu",
+        "Update__15QuantityOpeningFv": "UpdateQuantityMenuOpening",
+        "__dt__15QuantityOpeningFv": "fn_8010779C",
+        "Draw__13QuantityStateFv": "SkipQuantityMenuDraw",
+        "Update__13QuantityStateFv": "SkipQuantityMenuUpdate",
+        "Open__12QuantityIdleFlllScff": "OpenIdleQuantityMenu",
+        "__dt__12QuantityIdleFv": "fn_801077F8",
+        "__dt__12QuantityMenuFv": "fn_801065C8",
+        "IsIdle__9MenuStateCFv": "ReportPagedItemMenuNotIdle",
+        "Open__9MenuStateFlPCUllUclff": "RejectPagedItemMenuOpen",
+        "Draw__12ClosingStateFv": "DrawClosingPagedItemMenu",
+        "Update__12ClosingStateFv": "UpdatePagedItemMenuClosing",
+        "__dt__12ClosingStateFv": "fn_8010640C",
+        "Draw__11ActiveStateFv": "DrawActivePagedItemMenu",
+        "Update__11ActiveStateFv": "HandlePagedItemMenuInput",
+        "__dt__11ActiveStateFv": "fn_80105D4C",
+        "Draw__12OpeningStateFv": "DrawOpeningPagedItemMenu",
+        "Update__12OpeningStateFv": "UpdatePagedItemMenuOpening",
+        "__dt__12OpeningStateFv": "fn_80105C70",
+        "Draw__9MenuStateFv": "SkipPagedItemMenuDraw",
+        "Update__9MenuStateFv": "SkipPagedItemMenuUpdate",
+        "IsIdle__9IdleStateCFv": "ReportPagedItemMenuIdle",
+        "Open__9IdleStateFlPCUllUclff": "OpenIdlePagedItemMenu",
+        "__dt__9IdleStateFv": "fn_801059A4",
+        "__dt__9PagedMenuFv": "fn_801057D0",
+        "__dt__9MenuLinesFv": "fn_8010785C",
+        "__dt__13MenuFormatterFv": "fn_8008E348",
+        "OnWide__12ChoiceLayoutFPCUc": "MeasureWideChoiceGlyph",
+        "On02__12ChoiceLayoutFPCUc": "MeasureChoiceToken02",
+        "On01__12ChoiceLayoutFPCUc": "FinishChoiceLayoutRow",
+        "On00__12ChoiceLayoutFPCUc": "FinishChoiceLayout",
+        "Unhandled__12ChoiceLayoutFPCUc": "CountChoiceTokenBytes",
+        "__dt__12ChoiceLayoutFv": "fn_801052D0",
+        "NewLine__12TextRendererFv": "HandleDefaultTextNewLine",
+        "__dt__12TextRendererFv": "fn_8000CC48",
+        "__dt__18AlternateMenuPanelFv": "fn_80104D0C",
+        "__dt__17StandardMenuPanelFv": "fn_80104F10",
+        "__dt__9MenuPanelFv": "fn_80104CB0",
+        "__dt__10ChoiceMenuFv": "fn_80104B50",
+        "__dt__13MenuTextBlockFv": "fn_80107B00",
+        "__dt__10ArrayBlockFv": "DestroyArrayBlock"
+      },
+      "align": {
+        ".data": 8,
+        "__vt__13MenuTextBlock": 4
+      },
+      "weak_exports": {
+        "__vt__15NumberFormatter": "lbl_80297A8C",
+        "__vt__13MenuFormatter": "lbl_802ADC6C",
+        "__vt__12TextRenderer": "lbl_80297A6C",
+        "__vt__18AlternateMenuPanel": "lbl_802BD514",
+        "__vt__17StandardMenuPanel": "lbl_802BD4F4",
+        "__vt__9MenuPanel": "lbl_802BD504",
+        "__vt__10ChoiceMenu": "lbl_802BD524",
+        "__vt__10ArrayBlock": "lbl_802A9B70"
+      },
+      "pooled_data": true
+    },
+    "Constants_8034AF10": {
+      "symbols": [
+        "@310",
+        "@396",
+        "@309",
+        "@509",
+        "@516",
+        "@508",
+        "@510",
+        "@511",
+        "@512"
+      ],
+      "exports": {
+        "@310": "lbl_8034AF10",
+        "@396": "lbl_8034AF14",
+        "@309": "lbl_8034AF18",
+        "@509": "lbl_8034AF1C",
+        "@516": "lbl_8034AF20",
+        "@508": "lbl_8034AF28",
+        "@510": "lbl_8034AF2C",
+        "@511": "lbl_8034AF30",
+        "@512": "lbl_8034AF34"
+      }
+    },
+    "Constants_8034AF38": {
+      "symbols": [
+        "@796"
+      ],
+      "exports": {
+        "@796": "lbl_8034AF38"
+      }
+    },
+    "Constants_8034AF54": {
+      "symbols": [
+        "@342",
+        "@513"
+      ],
+      "exports": {
+        "@342": "lbl_8034AF54",
+        "@513": "lbl_8034AF58"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Constants_8034AF6C": {
+      "symbols": [
+        "@245"
+      ],
+      "exports": {
+        "@245": "lbl_8034AF6C"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Constants_8034AF74": {
+      "symbols": [
+        "@590",
+        "@591",
+        "@592",
+        "@593",
+        "@341",
+        "@625",
+        "@626"
+      ],
+      "exports": {
+        "@590": "lbl_8034AF74",
+        "@591": "lbl_8034AF78",
+        "@592": "lbl_8034AF7C",
+        "@593": "lbl_8034AF80",
+        "@341": "lbl_8034AF84",
+        "@625": "lbl_8034AF88",
+        "@626": "lbl_8034AF8C"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

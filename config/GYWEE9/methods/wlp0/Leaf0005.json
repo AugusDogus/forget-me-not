@@ -1,0 +1,84 @@
+{
+  "source": "wlp0/methods/Leaf0005.cpp",
+  "units": {
+    "Leaf_00028428": {
+      "symbols": [
+        "fn_1_28428"
+      ]
+    },
+    "Leaf_00028554": {
+      "symbols": [
+        "fn_1_28554"
+      ]
+    },
+    "Leaf_000286E4": {
+      "symbols": [
+        "fn_1_286E4",
+        "fn_1_286EC",
+        "fn_1_286F4"
+      ]
+    },
+    "Leaf_00028850": {
+      "symbols": [
+        "fn_1_28850",
+        "fn_1_28858"
+      ]
+    },
+    "Leaf_00028B78": {
+      "symbols": [
+        "fn_1_28B78"
+      ]
+    },
+    "Leaf_00028DAC": {
+      "symbols": [
+        "fn_1_28DAC"
+      ]
+    },
+    "Leaf_00028EFC": {
+      "symbols": [
+        "fn_1_28EFC",
+        "fn_1_28F04",
+        "fn_1_28F0C",
+        "fn_1_28F10",
+        "fn_1_28F18"
+      ]
+    },
+    "Leaf_000290C8": {
+      "symbols": [
+        "fn_1_290C8"
+      ]
+    },
+    "Leaf_000291C8": {
+      "symbols": [
+        "fn_1_291C8"
+      ]
+    },
+    "Leaf_0002926C": {
+      "symbols": [
+        "fn_1_2926C",
+        "fn_1_29274"
+      ]
+    },
+    "Leaf_0002A5F0": {
+      "symbols": [
+        "IgnoreMiniFacilityInteraction"
+      ]
+    },
+    "Leaf_0002AB9C": {
+      "symbols": [
+        "fn_1_2AB9C"
+      ]
+    },
+    "Leaf_0002AC40": {
+      "symbols": [
+        "fn_1_2AC40"
+      ]
+    },
+    "Leaf_0002ACAC": {
+      "symbols": [
+        "fn_1_2ACAC",
+        "fn_1_2ACB4"
+      ]
+    }
+  }
+}

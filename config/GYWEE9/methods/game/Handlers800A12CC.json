@@ -1,0 +1,140 @@
+{
+  "source": "game/methods/Handlers800A12CC.cpp",
+  "units": {
+    "Handlers_800A12CC": {
+      "symbols": [
+        "SetFoliageCropStage"
+      ]
+    },
+    "Handlers_800A16D0": {
+      "symbols": [
+        "SetFoliageCropPose"
+      ],
+      "imports": {
+        "GetActorModelPose": "Pose__10ActorModelFv",
+        "@37": "lbl_8034A80C",
+        "SetAnimationPoseScale": "SetScale__13AnimationPoseFfff",
+        "@38": "lbl_8034A7F8",
+        "SetAnimationPoseEuler": "SetEuler__13AnimationPoseFfff",
+        "SetAnimationPoseTranslation": "SetTranslation__13AnimationPoseFfff"
+      }
+    },
+    "Handlers_800A1A0C": {
+      "symbols": [
+        "SetRootCropStage"
+      ]
+    },
+    "Handlers_800A1B58": {
+      "symbols": [
+        "SetRootCropPose"
+      ],
+      "imports": {
+        "GetActorModelPose": "Pose__10ActorModelFv",
+        "@37": "lbl_8034A80C",
+        "SetAnimationPoseScale": "SetScale__13AnimationPoseFfff",
+        "@38": "lbl_8034A7F8",
+        "SetAnimationPoseEuler": "SetEuler__13AnimationPoseFfff",
+        "SetAnimationPoseTranslation": "SetTranslation__13AnimationPoseFfff"
+      }
+    },
+    "Handlers_800A59F8": {
+      "symbols": [
+        "GetGrassVariant"
+      ]
+    },
+    "Handlers_800A5A24": {
+      "symbols": [
+        "SetGrassVariant"
+      ]
+    },
+    "Handlers_800A5C88": {
+      "symbols": [
+        "SerializeAnimalRecord"
+      ]
+    },
+    "Handlers_800A8114": {
+      "symbols": [
+        "StartHorseCommandMotion"
+      ]
+    },
+    "Handlers_800A8170": {
+      "symbols": [
+        "FinishHorseCommandMotion"
+      ]
+    },
+    "Handlers_800A81BC": {
+      "symbols": [
+        "BeginHorseIllnessRest"
+      ]
+    },
+    "Handlers_800A8240": {
+      "symbols": [
+        "CheckHorseIllnessRestTimer"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAfter": "__gt__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_800A82D0": {
+      "symbols": [
+        "EnterHorseIdle"
+      ]
+    },
+    "Handlers_800A8394": {
+      "symbols": [
+        "BeginHorseStaminaRest"
+      ]
+    },
+    "Handlers_800A8438": {
+      "symbols": [
+        "BeginHorseAutoFeeding"
+      ]
+    },
+    "Handlers_800A88D0": {
+      "symbols": [
+        "FinishHorseArrivalAction"
+      ]
+    },
+    "Handlers_800A8974": {
+      "symbols": [
+        "AdvanceHorseFeedFallback"
+      ]
+    },
+    "Handlers_800A8A04": {
+      "symbols": [
+        "FinishHorseFeedFallbackReaction"
+      ]
+    },
+    "Handlers_800A8C14": {
+      "symbols": [
+        "FinishHorseTalkReaction"
+      ]
+    },
+    "Handlers_800A8CF0": {
+      "symbols": [
+        "FinishHorsePetReaction",
+        "PrepareHorseForWashing"
+      ]
+    },
+    "Handlers_800A8D90": {
+      "symbols": [
+        "StartHorseWashMotion"
+      ]
+    },
+    "Handlers_800A8DE0": {
+      "symbols": [
+        "AdvanceHorseWashing"
+      ]
+    },
+    "Handlers_800A8EB4": {
+      "symbols": [
+        "FinishHorseWashing"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/displayfunc.c",
+  "units": {
+    "displayfunc": {
+      "symbols": [
+        "mkVBillBoardMtx",
+        "mkHBillBoardMtx",
+        "mkBillBoardMtx"
+      ],
+      "imports": {
+        "@239": "lbl_8034C378",
+        "@240": "lbl_8034C380",
+        "@241": "lbl_8034C388",
+        "billboardAxis": "lbl_802E76B8",
+        "billboardAxisH": "lbl_802E76AC",
+        "billboardAxisV": "lbl_802E76A0"
+      }
+    },
+    "displayfunc_2": {
+      "symbols": [
+        "_HSD_mkEnvelopeModelNodeMtx",
+        "HSD_JObjDispSub",
+        "zlist_sort",
+        "_HSD_ZListSort",
+        "_HSD_ZListDisp",
+        "_HSD_ZListClear"
+      ],
+      "imports": {
+        "@350": "lbl_802E76C4",
+        "@393": "lbl_80348E44",
+        "@394": "lbl_80348E4C",
+        "zlistAllocData": "lbl_80341400",
+        "zlistBottom": "lbl_80348E38",
+        "zlistSortEnabled": "lbl_80349D14",
+        "zlistTexEdgeBottom": "lbl_80348E3C",
+        "zlistTexEdgeCount": "lbl_80349D20",
+        "zlistTexEdgeTop": "lbl_80349D1C",
+        "zlistTop": "lbl_80349D18",
+        "zlistXluBottom": "lbl_80348E40",
+        "zlistXluCount": "lbl_80349D28",
+        "zlistXluTop": "lbl_80349D24"
+      }
+    },
+    "displayfunc_802126D4": {
+      "symbols": [
+        "HSD_JObjSetSPtclCallback"
+      ],
+      "imports": {
+        "jobjSPtclCallback": "lbl_80349D10"
+      }
+    },
+    "displayfunc_data_802E76A0": {
+      "symbols": [
+        "billboardAxisV",
+        "billboardAxisH",
+        "billboardAxis",
+        "@350",
+        "@351"
+      ],
+      "exports": {
+        "billboardAxisV": "lbl_802E76A0",
+        "billboardAxisH": "lbl_802E76AC",
+        "billboardAxis": "lbl_802E76B8",
+        "@350": "lbl_802E76C4",
+        "@351": "lbl_802E76D4"
+      },
+      "align": {
+        ".data": 16,
+        "@351": 4
+      }
+    },
+    "displayfunc_bss_80341400": {
+      "symbols": [
+        "zlistAllocData"
+      ],
+      "exports": {
+        "zlistAllocData": "lbl_80341400"
+      }
+    },
+    "displayfunc_sdata_80348E38": {
+      "symbols": [
+        "zlistBottom",
+        "zlistTexEdgeBottom",
+        "zlistXluBottom",
+        "@393",
+        "@394"
+      ],
+      "exports": {
+        "zlistBottom": "lbl_80348E38",
+        "zlistTexEdgeBottom": "lbl_80348E3C",
+        "zlistXluBottom": "lbl_80348E40",
+        "@393": "lbl_80348E44",
+        "@394": "lbl_80348E4C"
+      },
+      "imports": {
+        "zlistTop": "lbl_80349D18",
+        "zlistTexEdgeTop": "lbl_80349D1C",
+        "zlistXluTop": "lbl_80349D24"
+      },
+      "align": {
+        "@394": 4
+      }
+    },
+    "displayfunc_sbss_80349D10": {
+      "symbols": [
+        "jobjSPtclCallback",
+        "zlistSortEnabled",
+        "zlistTop",
+        "zlistTexEdgeTop",
+        "zlistTexEdgeCount",
+        "zlistXluTop",
+        "zlistXluCount"
+      ],
+      "exports": {
+        "jobjSPtclCallback": "lbl_80349D10",
+        "zlistSortEnabled": "lbl_80349D14",
+        "zlistTop": "lbl_80349D18",
+        "zlistTexEdgeTop": "lbl_80349D1C",
+        "zlistTexEdgeCount": "lbl_80349D20",
+        "zlistXluTop": "lbl_80349D24",
+        "zlistXluCount": "lbl_80349D28"
+      }
+    },
+    "displayfunc_sdata2_8034C378": {
+      "symbols": [
+        "@239",
+        "@240",
+        "@241"
+      ],
+      "exports": {
+        "@239": "lbl_8034C378",
+        "@240": "lbl_8034C380",
+        "@241": "lbl_8034C388"
+      },
+      "align": {
+        "@240": 8
+      }
+    }
+  }
+}

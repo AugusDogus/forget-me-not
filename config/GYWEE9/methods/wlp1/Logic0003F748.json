@@ -1,0 +1,91 @@
+{
+  "source": "wlp1/methods/Logic0003F748.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0003F748": {
+      "symbols": [
+        "__ct__Q212ConsoleDream5SleepFv"
+      ],
+      "exports": {
+        "__ct__Q212ConsoleDream5SleepFv": "fn_2_3F748"
+      },
+      "imports": {
+        "@153": "lbl_2_data_419C",
+        "__ct__Q212ConsoleDream14SleepResourcesFv": "fn_80007114"
+      }
+    },
+    "Logic_0003F8DC": {
+      "symbols": [
+        "__dt__Q212ConsoleDream5SleepFv"
+      ],
+      "exports": {
+        "__dt__Q212ConsoleDream5SleepFv": "fn_2_3F8DC"
+      },
+      "imports": {
+        "__dt__Q212ConsoleDream14SleepResourcesFv": "fn_800071E8"
+      }
+    },
+    "Logic_0003FBB4": {
+      "symbols": [
+        "AdvanceDreamClockFrame"
+      ],
+      "imports": {
+        "__ct__Q212ConsoleDream9DayChangeFv": "ConstructConsoleDayChange",
+        "Apply__Q212ConsoleDream9DayChangeFv": "ApplyConsoleDayChange"
+      }
+    },
+    "Logic_0003FD44": {
+      "symbols": [
+        "__ct__Q212ConsoleDream5SceneFll"
+      ],
+      "exports": {
+        "__ct__Q212ConsoleDream5SceneFll": "fn_2_3FD44"
+      },
+      "imports": {
+        "__ct__Q212ConsoleDream9SceneBaseFl": "ConstructSceneState",
+        "__vt__Q212ConsoleDream5Scene": "lbl_2_data_41C0",
+        "__ct__Q212ConsoleDream5SleepFv": "fn_2_3F748"
+      }
+    },
+    "Logic_0003FF88": {
+      "symbols": [
+        "StartDreamMovie"
+      ],
+      "imports": {
+        "@71": "lbl_2_data_41A8",
+        "__ct__Q212ConsoleMovie5DreamFv": "fn_2_41484"
+      }
+    },
+    "Logic_00040330": {
+      "symbols": [
+        "AwaitDreamCardMenu"
+      ],
+      "imports": {
+        "@71": "lbl_2_data_41A8",
+        "__ct__Q212ConsoleMovie5DreamFv": "fn_2_41484"
+      }
+    },
+    "Logic_000404E4": {
+      "symbols": [
+        "ApplyDreamDayChangeOnce"
+      ]
+    },
+    "Logic_0003F748Data": {
+      "symbols": [
+        "@153",
+        "@71"
+      ],
+      "exports": {
+        "@153": "lbl_2_data_419C",
+        "@71": "lbl_2_data_41A8"
+      },
+      "align": {
+        ".data": 4,
+        "@71": 4
+      }
+    }
+  }
+}

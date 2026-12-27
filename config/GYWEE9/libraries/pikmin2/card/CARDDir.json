@@ -1,0 +1,20 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/card/CARDDir.c",
+  "units": {
+    "CARDDir": {
+      "symbols": [
+        "__CARDGetDirBlock",
+        "WriteCallback",
+        "EraseCallback",
+        "__CARDUpdateDir"
+      ],
+      "exports": {
+        "WriteCallback": "WriteCallback_801C7334",
+        "EraseCallback": "EraseCallback_801C7404"
+      },
+      "imports": {
+        "__CARDBlock": "lbl_803188E0"
+      }
+    }
+  }
+}

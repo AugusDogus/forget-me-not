@@ -1,0 +1,278 @@
+{
+  "source": "game/methods/Logic800E1DB8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_800E1DB8": {
+      "symbols": [
+        "__dt__11ConsoleItemFv"
+      ],
+      "exports": {
+        "__dt__11ConsoleItemFv": "DestroyConsoleItem"
+      },
+      "imports": {
+        "__vt__11ConsoleItem": "lbl_802BB108",
+        "__vt__7Overlay": "lbl_802BB190",
+        "__vt__11ConsoleIcon": "lbl_802BAA60",
+        "__vt__12ItemDrawTask": "lbl_802BB148",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask"
+      }
+    },
+    "Logic_800E20E4": {
+      "symbols": [
+        "ApplyConsoleItemPosition"
+      ]
+    },
+    "Logic_800E2488": {
+      "symbols": [
+        "SetConsoleItemFirstOverlay"
+      ],
+      "imports": {
+        "@264": "lbl_802BAAC8",
+        "@265": "lbl_8034ACFC",
+        "__ct__11ConsoleIconFlf": "ConstructMenuIcon",
+        "__vt__14ConsoleElement": "lbl_802BB15C",
+        "__vt__7Overlay": "lbl_802BB190",
+        "__vt__11ConsoleIcon": "lbl_802BAA60"
+      }
+    },
+    "Logic_800E2650": {
+      "symbols": [
+        "SetConsoleItemSecondOverlay"
+      ],
+      "imports": {
+        "@264": "lbl_802BAAC8",
+        "@320": "lbl_8034AD00",
+        "__ct__11ConsoleIconFlf": "ConstructMenuIcon",
+        "__vt__14ConsoleElement": "lbl_802BB15C",
+        "__vt__7Overlay": "lbl_802BB190",
+        "__vt__11ConsoleIcon": "lbl_802BAA60"
+      }
+    },
+    "Logic_800E2818": {
+      "symbols": [
+        "SetConsoleItemMovement"
+      ]
+    },
+    "Logic_800E2B10": {
+      "symbols": [
+        "SetConsoleItemSpinZ"
+      ],
+      "imports": {
+        "@350": "lbl_8034AD10",
+        "@348": "lbl_8034AD2C",
+        "@347": "lbl_8034AD28",
+        "@343": "lbl_80251484"
+      }
+    },
+    "Logic_800E2BB4": {
+      "symbols": [
+        "SetConsoleItemSpinY"
+      ],
+      "imports": {
+        "@350": "lbl_8034AD10",
+        "@348": "lbl_8034AD2C",
+        "@347": "lbl_8034AD28",
+        "@357": "lbl_80251490"
+      }
+    },
+    "Logic_800E2CE0": {
+      "symbols": [
+        "UpdateConsoleItemPosition"
+      ],
+      "imports": {
+        "@384": "lbl_8034AD34",
+        "@385": "lbl_8034AD38"
+      }
+    },
+    "Constants_8034AD28": {
+      "symbols": [
+        "@347",
+        "@348"
+      ],
+      "exports": {
+        "@347": "lbl_8034AD28",
+        "@348": "lbl_8034AD2C"
+      }
+    },
+    "Constants_8034AD34": {
+      "symbols": [
+        "@384",
+        "@385"
+      ],
+      "exports": {
+        "@384": "lbl_8034AD34",
+        "@385": "lbl_8034AD38"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Logic_800E1940": {
+      "symbols": [
+        "SetState__7OverlayFl"
+      ],
+      "exports": {
+        "SetState__7OverlayFl": "fn_800E1940"
+      },
+      "imports": {
+        "Show__11ConsoleIconFb": "SetConsoleIconVisible"
+      }
+    },
+    "Logic_800F0330": {
+      "symbols": [
+        "SetPosition__7OverlayFPC5Point",
+        "SetDepth__7OverlayFf"
+      ],
+      "exports": {
+        "SetPosition__7OverlayFPC5Point": "fn_800F0330",
+        "SetDepth__7OverlayFf": "fn_800F0350"
+      },
+      "imports": {
+        "SetPosition__11ConsoleIconFPC5Point": "SetConsoleIconPosition",
+        "SetDepth__11ConsoleIconFf": "SetConsoleIconDepth"
+      }
+    },
+    "Logic_800F0B58": {
+      "symbols": [
+        "GetPosition__7OverlayFP5Point"
+      ],
+      "exports": {
+        "GetPosition__7OverlayFP5Point": "fn_800F0B58"
+      },
+      "imports": {
+        "GetPosition__11ConsoleIconFP5Point": "GetConsoleIconPosition"
+      }
+    },
+    "Logic_800F11B4": {
+      "symbols": [
+        "@156@SetState__7OverlayFl",
+        "@156@SetDepth__7OverlayFf",
+        "@156@GetPosition__7OverlayFP5Point",
+        "@156@SetPosition__7OverlayFPC5Point"
+      ],
+      "imports": {
+        "SetState__7OverlayFl": "fn_800E1940",
+        "SetDepth__7OverlayFf": "fn_800F0350",
+        "GetPosition__7OverlayFP5Point": "fn_800F0B58",
+        "SetPosition__7OverlayFPC5Point": "fn_800F0330"
+      },
+      "exports": {
+        "@156@SetState__7OverlayFl": "fn_800F11B4",
+        "@156@SetDepth__7OverlayFf": "fn_800F11BC",
+        "@156@GetPosition__7OverlayFP5Point": "fn_800F11C4",
+        "@156@SetPosition__7OverlayFPC5Point": "fn_800F11CC"
+      }
+    },
+    "Logic_800E1D3C": {
+      "symbols": [
+        "__dt__12ItemDrawTaskFv"
+      ],
+      "imports": {
+        "__vt__12ItemDrawTask": "lbl_802BB148",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask"
+      },
+      "exports": {
+        "__dt__12ItemDrawTaskFv": "fn_800E1D3C"
+      }
+    },
+    "Logic_800F073C": {
+      "symbols": [
+        "SetState__14ConsoleElementFl",
+        "FirstPass__14ConsoleElementFv",
+        "MarkerPass__14ConsoleElementFv",
+        "TextPass__14ConsoleElementFv",
+        "FourthPass__14ConsoleElementFv",
+        "FifthPass__14ConsoleElementFv"
+      ],
+      "exports": {
+        "SetState__14ConsoleElementFl": "fn_800F073C",
+        "FirstPass__14ConsoleElementFv": "fn_800F0740",
+        "MarkerPass__14ConsoleElementFv": "fn_800F0748",
+        "TextPass__14ConsoleElementFv": "fn_800F0750",
+        "FourthPass__14ConsoleElementFv": "fn_800F0758",
+        "FifthPass__14ConsoleElementFv": "fn_800F0760"
+      }
+    },
+    "Logic_800F0790": {
+      "symbols": [
+        "FramePass__14ConsoleElementFv"
+      ],
+      "exports": {
+        "FramePass__14ConsoleElementFv": "fn_800F0790"
+      }
+    },
+    "Logic_800F0B50": {
+      "symbols": [
+        "Register__14ConsoleElementFP11TaskManager"
+      ],
+      "exports": {
+        "Register__14ConsoleElementFP11TaskManager": "fn_800F0B50"
+      }
+    },
+    "ConsoleCommonSourceFile": {
+      "symbols": [
+        "@264"
+      ],
+      "exports": {
+        "@264": "lbl_802BAAC8"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "ConsoleItemTables": {
+      "symbols": [
+        "__vt__11ConsoleItem",
+        "__vt__12ItemDrawTask",
+        "__vt__14ConsoleElement",
+        "__vt__7Overlay"
+      ],
+      "exports": {
+        "__vt__11ConsoleItem": "lbl_802BB108",
+        "__vt__12ItemDrawTask": "lbl_802BB148",
+        "__vt__14ConsoleElement": "lbl_802BB15C",
+        "__vt__7Overlay": "lbl_802BB190"
+      },
+      "imports": {
+        "@156@GetPosition__7OverlayFP5Point": "fn_800F11C4",
+        "@156@SetDepth__7OverlayFf": "fn_800F11BC",
+        "@156@SetPosition__7OverlayFPC5Point": "fn_800F11CC",
+        "@156@SetState__7OverlayFl": "fn_800F11B4",
+        "Draw__11ConsoleIconFv": "fn_800E0D1C",
+        "Draw__12ItemDrawTaskFUl": "DrawQueuedConsoleItem",
+        "FifthPass__14ConsoleElementFv": "fn_800F0760",
+        "FirstPass__14ConsoleElementFv": "fn_800F0740",
+        "FourthPass__14ConsoleElementFv": "fn_800F0758",
+        "FramePass__14ConsoleElementFv": "fn_800F0790",
+        "GetOffset__11ConsoleIconFP5Point": "fn_800E0B3C",
+        "GetPosition__11ConsoleItemFP5Point": "GetConsoleItemPosition",
+        "GetPosition__7OverlayFP5Point": "fn_800F0B58",
+        "GetTarget__11ConsoleItemFP5Point": "GetConsoleItemTarget",
+        "GroupIndex__11ConsoleIconFv": "GetConsoleIconGroupIndex",
+        "MarkerPass__11ConsoleItemFv": "GetConsoleItemMarkerPass",
+        "MarkerPass__14ConsoleElementFv": "fn_800F0748",
+        "Register__11ConsoleItemFP11TaskManager": "QueueConsoleItemDraw",
+        "Register__14ConsoleElementFP11TaskManager": "fn_800F0B50",
+        "RootIndex__11ConsoleIconFv": "GetConsoleIconRootIndex",
+        "Select__11ConsoleIconFl": "SelectConsoleIcon",
+        "SetDepth__11ConsoleItemFf": "SetConsoleItemDepth",
+        "SetDepth__7OverlayFf": "fn_800F0350",
+        "SetPosition__11ConsoleItemFPC5Point": "SetConsoleItemPosition",
+        "SetPosition__7OverlayFPC5Point": "fn_800F0330",
+        "SetScale__11ConsoleIconFf": "SetUniformConsoleIconScale",
+        "SetScale__11ConsoleIconFff": "fn_800E0C2C",
+        "SetState__14ConsoleElementFl": "fn_800F073C",
+        "SetState__7OverlayFl": "fn_800E1940",
+        "SetTarget__11ConsoleItemFPC5Point": "SetConsoleItemTarget",
+        "Show__11ConsoleIconFb": "SetConsoleIconVisible",
+        "TextPass__14ConsoleElementFv": "fn_800F0750",
+        "__dt__11ConsoleItemFv": "DestroyConsoleItem",
+        "__dt__12ItemDrawTaskFv": "fn_800E1D3C"
+      }
+    }
+  }
+}

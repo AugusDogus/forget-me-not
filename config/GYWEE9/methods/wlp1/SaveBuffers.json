@@ -1,0 +1,75 @@
+{
+  "source": "wlp1/SaveBuffers.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_000417B8": {
+      "symbols": [
+        "__dt__15SaveDataManagerFv"
+      ],
+      "exports": {
+        "__dt__15SaveDataManagerFv": "DestroySaveDataManager"
+      },
+      "imports": {
+        "__vt__15SaveDataManager": "lbl_2_data_4528",
+        "__vt__10SaveStream": "lbl_2_data_4560"
+      }
+    },
+    "Logic_00041A10": {
+      "symbols": [
+        "Peek__15SaveDataManagerFPvUl"
+      ],
+      "exports": {
+        "Peek__15SaveDataManagerFPvUl": "PeekSaveDataBytes"
+      }
+    },
+    "Logic_00041A8C": {
+      "symbols": [
+        "GetSaveSlotWriteOffset"
+      ]
+    },
+    "Logic_00041AE8": {
+      "symbols": [
+        "GetSaveSlotWriteBuffer"
+      ]
+    },
+    "Logic_00041CE8": {
+      "symbols": [
+        "ReadSaveFileHeader"
+      ]
+    },
+    "Logic_00041ECC": {
+      "symbols": [
+        "GetSaveSlotBuffer"
+      ]
+    },
+    "Logic_000417B8Vtable": {
+      "symbols": [
+        "__vt__15SaveDataManager",
+        "__vt__10SaveStream"
+      ],
+      "exports": {
+        "__vt__15SaveDataManager": "lbl_2_data_4528",
+        "__vt__10SaveStream": "lbl_2_data_4560"
+      },
+      "imports": {
+        "@156@8@Peek__15SaveDataManagerFPvUl": "fn_2_42CA4",
+        "@156@8@TransferBits__15SaveDataManagerFP11PackedArray": "fn_2_42CE0",
+        "@156@8@TransferInt__15SaveDataManagerFPl": "fn_2_42CCC",
+        "@156@8@Transfer__15SaveDataManagerFPvUl": "fn_2_42CB8",
+        "@156@8@__dt__15SaveDataManagerFv": "fn_2_42CF4",
+        "Peek__15SaveDataManagerFPvUl": "PeekSaveDataBytes",
+        "TransferBits__15SaveDataManagerFP11PackedArray": "TransferSaveDataBits",
+        "TransferInt__15SaveDataManagerFPl": "TransferSaveDataInt",
+        "Transfer__15SaveDataManagerFPvUl": "TransferSaveDataBytes",
+        "__dt__15SaveDataManagerFv": "DestroySaveDataManager",
+        "__dt__10SaveStreamFv": "fn_2_42D08"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "source": "game/methods/Handlers800E144C.cpp",
+  "units": {
+    "Handlers_800E144C": {
+      "symbols": [
+        "MuteMapAudioForMenu"
+      ],
+      "imports": {
+        "@7": "lbl_8034ACDC"
+      }
+    },
+    "Handlers_800E22F8": {
+      "symbols": [
+        "SetConsoleItemAlphaOffset"
+      ],
+      "imports": {
+        "@33": "lbl_8034ACF0",
+        "@7": "lbl_8034ACDC",
+        "@35": "lbl_8034AD10",
+        "SetAgcNodeAlphaOffset": "SetAlphaOffset__7AgcNodeFs"
+      }
+    },
+    "Handlers_800E34E4": {
+      "symbols": [
+        "QueueConsoleItemDraw"
+      ],
+      "imports": {
+        "@7": "lbl_8034ACDC",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Handlers_800E39C0": {
+      "symbols": [
+        "QueueMenuLabelDraw",
+        "DrawQueuedMenuLabel"
+      ],
+      "imports": {
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Handlers_800E4410": {
+      "symbols": [
+        "SetClippedLabelItem"
+      ]
+    },
+    "Handlers_800E44A0": {
+      "symbols": [
+        "QueueClippedLabelDraw",
+        "QueueMenuTooltipDraw"
+      ],
+      "imports": {
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl",
+        "@7": "lbl_8034ACDC"
+      }
+    },
+    "Handlers_800E4C74": {
+      "symbols": [
+        "QueueMenuSeasonLabelDraw"
+      ],
+      "imports": {
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Handlers_800E5204": {
+      "symbols": [
+        "QueueMenuDayLabelDraw"
+      ],
+      "imports": {
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Handlers_800E5C78": {
+      "symbols": [
+        "SetMenuPageLabelDepth",
+        "PositionMenuPageLabels"
+      ]
+    },
+    "Handlers_800E5F5C": {
+      "symbols": [
+        "QueueMenuPageLabels"
+      ]
+    },
+    "Handlers_800E6358": {
+      "symbols": [
+        "SetIconElementDepth"
+      ]
+    },
+    "Handlers_800E65B8": {
+      "symbols": [
+        "QueueIconElementDraw"
+      ],
+      "imports": {
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Handlers_800E698C": {
+      "symbols": [
+        "SetMoneyCounterDepth"
+      ],
+      "imports": {
+        "@168": "lbl_8034ACE4"
+      }
+    },
+    "Handlers_800E69FC": {
+      "symbols": [
+        "QueueMoneyCounterDraw",
+        "DrawMoneyCounterIcon"
+      ],
+      "imports": {
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Handlers_800E6FA0": {
+      "symbols": [
+        "SetNumberCounterDepth"
+      ],
+      "imports": {
+        "@168": "lbl_8034ACE4"
+      }
+    },
+    "Handlers_800E7024": {
+      "symbols": [
+        "QueueNumberCounterDraw"
+      ],
+      "imports": {
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Handlers_800E7BB0": {
+      "symbols": [
+        "SetClockLabelDepth",
+        "QueueClockLabelDraw",
+        "DrawClockLabels"
+      ],
+      "imports": {
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Handlers_800E9FA4": {
+      "symbols": [
+        "UpdateModelPreviewActors"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

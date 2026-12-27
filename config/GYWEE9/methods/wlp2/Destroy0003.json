@@ -1,0 +1,78 @@
+{
+  "source": "wlp2/methods/Destroy0003.cpp",
+  "units": {
+    "Destroy_00018CC0": {
+      "symbols": [
+        "__dt__11RoomAgcRootFv"
+      ],
+      "imports": {
+        "__vt__7AgcNode": "lbl_3_data_73BC",
+        "__vt__11RoomAgcRoot": "lbl_3_data_73AC"
+      },
+      "exports": {
+        "__dt__11RoomAgcRootFv": "fn_3_18CC0"
+      }
+    },
+    "Destroy_0001CD50": {
+      "symbols": [
+        "__dt__7AgcNodeFv"
+      ],
+      "imports": {
+        "__vt__7AgcNode": "lbl_3_data_73BC"
+      },
+      "exports": {
+        "__dt__7AgcNodeFv": "fn_3_1CD50"
+      }
+    },
+    "Destroy_0001D8E8": {
+      "symbols": [
+        "__dt__16RoomAgcFrameBaseFv"
+      ],
+      "imports": {
+        "__vt__7AgcNode": "lbl_3_data_73BC",
+        "__vt__16RoomAgcFrameBase": "lbl_3_data_7520"
+      },
+      "exports": {
+        "__dt__16RoomAgcFrameBaseFv": "fn_3_1D8E8"
+      }
+    },
+    "Destroy_0001E3F4": {
+      "symbols": [
+        "__dt__12RoomDrawTaskFv"
+      ],
+      "imports": {
+        "__vt__19ListNode<8DrawTask>": "lbl_3_data_978",
+        "__vt__8DrawTask": "lbl_3_data_984",
+        "__vt__12RoomDrawTask": "lbl_3_data_75B4",
+        "Detach__19ListNode<8DrawTask>Fv": "DetachRoomDrawTask"
+      },
+      "exports": {
+        "__dt__12RoomDrawTaskFv": "fn_3_1E3F4"
+      }
+    },
+    "Vtables_000073AC": {
+      "symbols": [
+        "__vt__11RoomAgcRoot"
+      ],
+      "exports": {
+        "__vt__11RoomAgcRoot": "lbl_3_data_73AC"
+      },
+      "imports": {
+        "__dt__11RoomAgcRootFv": "fn_3_18CC0"
+      }
+    },
+    "Vtables_000075B4": {
+      "symbols": [
+        "__vt__12RoomDrawTask"
+      ],
+      "exports": {
+        "__vt__12RoomDrawTask": "lbl_3_data_75B4"
+      },
+      "imports": {
+        "__dt__12RoomDrawTaskFv": "fn_3_1E3F4",
+        "Unlink__8DrawTaskFv": "fn_3_1A18",
+        "Draw__12RoomDrawTaskFUl": "DrawMenuTab"
+      }
+    }
+  }
+}

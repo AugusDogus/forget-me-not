@@ -1,0 +1,68 @@
+{
+  "source": "libs/mkdd/libs/dolphin/os/OSCache.c",
+  "units": {
+    "OSCache": {
+      "symbols": [
+        "DCEnable",
+        "DCInvalidateRange",
+        "DCFlushRange",
+        "DCStoreRange",
+        "DCFlushRangeNoSync",
+        "DCStoreRangeNoSync",
+        "DCZeroRange",
+        "ICInvalidateRange",
+        "ICFlashInvalidate",
+        "ICEnable",
+        "__LCEnable",
+        "LCEnable",
+        "LCDisable",
+        "LCLoadBlocks",
+        "LCStoreBlocks",
+        "LCLoadData",
+        "LCStoreData",
+        "LCQueueWait",
+        "L2GlobalInvalidate",
+        "DMAErrorHandler",
+        "__OSCacheInit"
+      ],
+      "imports": {
+        "...data.0": "@69",
+        "@45": "@69"
+      }
+    },
+    "OSCache_data_802E02A8": {
+      "symbols": [
+        "@45",
+        "@67",
+        "@68",
+        "@69",
+        "@70",
+        "@71",
+        "@72",
+        "@73",
+        "@74",
+        "@75",
+        "@87",
+        "@88",
+        "@89",
+        "@90"
+      ],
+      "exports": {
+        "@45": "@69",
+        "@69": "lbl_802E0308"
+      },
+      "align": {
+        "@67": 4,
+        "@69": 4,
+        "@72": 4,
+        "@73": 4,
+        "@74": 4,
+        "@75": 4,
+        "@87": 4,
+        "@88": 4,
+        "@89": 4,
+        "@90": 4
+      }
+    }
+  }
+}

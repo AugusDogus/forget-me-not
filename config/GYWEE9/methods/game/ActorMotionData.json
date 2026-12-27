@@ -1,0 +1,114 @@
+{
+  "source": "game/ActorMotionData.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "PetSpawns": {
+      "symbols": [
+        "savedPetSpawns",
+        "temporaryPetSpawns"
+      ],
+      "exports": {
+        "savedPetSpawns": "savedPetSpawnPoints",
+        "temporaryPetSpawns": "lbl_802562B8"
+      }
+    },
+    "PetMotions": {
+      "symbols": [
+        "petChoices",
+        "petWeights41",
+        "petWeights42",
+        "petWeights43",
+        "petMotions"
+      ],
+      "exports": {
+        "petChoices": "lbl_80256368",
+        "petWeights41": "lbl_80256404",
+        "petWeights42": "lbl_80256438",
+        "petWeights43": "lbl_8025646C",
+        "petMotions": "lbl_802564A0"
+      }
+    },
+    "MotionLocations": {
+      "symbols": [
+        "motionLocations"
+      ],
+      "exports": {
+        "motionLocations": "dogMotionLocations"
+      }
+    },
+    "WeightedMotions": {
+      "symbols": [
+        "residentChoices",
+        "residentWeightsA",
+        "residentWeightsB",
+        "residentMotions",
+        "fallbackChoices",
+        "fallbackWeightsA",
+        "fallbackWeightsB",
+        "fallbackMotions",
+        "badWeatherChoices",
+        "badWeatherWeightsA",
+        "badWeatherWeightsB",
+        "badWeatherMotions",
+        "targetFlagsChoices",
+        "targetFlagsWeightsA",
+        "targetFlagsWeightsB",
+        "targetFlagsMotions",
+        "fairWeatherChoices",
+        "fairWeatherWeightsA",
+        "fairWeatherWeightsB",
+        "fairWeatherMotions",
+        "unscheduledChoices",
+        "unscheduledWeightsA",
+        "unscheduledWeightsB",
+        "unscheduledMotions"
+      ],
+      "exports": {
+        "residentChoices": "lbl_80256568",
+        "residentWeightsA": "lbl_802565B0",
+        "residentWeightsB": "lbl_802565C8",
+        "residentMotions": "lbl_802565E0",
+        "fallbackChoices": "lbl_802565F0",
+        "fallbackWeightsA": "lbl_8025662C",
+        "fallbackWeightsB": "lbl_80256640",
+        "fallbackMotions": "lbl_80256654",
+        "badWeatherChoices": "lbl_80256664",
+        "badWeatherWeightsA": "lbl_802566E8",
+        "badWeatherWeightsB": "lbl_8025672C",
+        "badWeatherMotions": "lbl_80256770",
+        "targetFlagsChoices": "lbl_80256780",
+        "targetFlagsWeightsA": "lbl_802567B0",
+        "targetFlagsWeightsB": "lbl_802567C0",
+        "targetFlagsMotions": "lbl_802567D0",
+        "fairWeatherChoices": "lbl_802567E0",
+        "fairWeatherWeightsA": "lbl_80256858",
+        "fairWeatherWeightsB": "lbl_80256894",
+        "fairWeatherMotions": "lbl_802568D0",
+        "unscheduledChoices": "lbl_802568E0",
+        "unscheduledWeightsA": "lbl_80256970",
+        "unscheduledWeightsB": "lbl_802569C4",
+        "unscheduledMotions": "lbl_80256A18"
+      },
+      "align": {
+        "badWeatherWeightsB": 4,
+        "badWeatherMotions": 4
+      }
+    },
+    "InteractionEventTypes": {
+      "symbols": [
+        "interactionEventTypes"
+      ],
+      "exports": {
+        "interactionEventTypes": "lbl_80256A40"
+      }
+    },
+    "MotionRoutes": {
+      "symbols": [
+        "motionRoutes"
+      ],
+      "exports": {
+        "motionRoutes": "lbl_802965D0"
+      }
+    }
+  }
+}

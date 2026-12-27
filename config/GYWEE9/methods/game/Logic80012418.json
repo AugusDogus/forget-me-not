@@ -1,0 +1,66 @@
+{
+  "source": "game/methods/Logic80012418.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "SceneFadeColor": {
+      "symbols": [
+        "@90"
+      ],
+      "exports": {
+        "@90": "lbl_8034CC48"
+      }
+    },
+    "Logic_80012418": {
+      "symbols": [
+        "GetMilkQualityIndex",
+        "@74"
+      ],
+      "exports": {
+        "@74": "jumptable_80297FB0"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_80012800": {
+      "symbols": [
+        "__ct__10SceneStateFl",
+        "@75"
+      ],
+      "exports": {
+        "__ct__10SceneStateFl": "ConstructSceneState",
+        "@75": "lbl_8029810C"
+      },
+      "imports": {
+        "__vt__10SceneState": "lbl_80298124",
+        "Idle__10SceneStateFv": "IdleSceneState"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_800128BC": {
+      "symbols": [
+        "UpdateSceneClockAndWeather"
+      ],
+      "imports": {
+        "@119": "lbl_80349F0C",
+        "@91": "lbl_80349F08",
+        "@90": "lbl_8034CC48"
+      }
+    },
+    "Constants_80349F08": {
+      "symbols": [
+        "@91",
+        "@119"
+      ],
+      "exports": {
+        "@91": "lbl_80349F08",
+        "@119": "lbl_80349F0C"
+      }
+    }
+  }
+}

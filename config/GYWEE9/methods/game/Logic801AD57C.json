@@ -1,0 +1,116 @@
+{
+  "source": "game/methods/Logic801AD57C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "NormalMapDefaults": {
+      "symbols": [
+        ".rodata"
+      ],
+      "exports": {
+        "heightBlock": "lbl_80296610",
+        "normalBlock": "lbl_80296624"
+      }
+    },
+    "Logic_801AD57C": {
+      "symbols": [
+        "SetWaterSurfaceTextures"
+      ]
+    },
+    "Logic_801AD70C": {
+      "symbols": [
+        "UpdateWaterSurfaceProjection"
+      ],
+      "imports": {
+        "@88": "lbl_8034BDF0",
+        "...rodata.0": "lbl_80296610",
+        "@89": "lbl_8034BDF4",
+        "@90": "lbl_8034BDF8",
+        "@91": "lbl_8034BDFC",
+        "@92": "lbl_8034BE00",
+        "@93": "lbl_8034BE04"
+      }
+    },
+    "Logic_801AD8B0": {
+      "symbols": [
+        "ApplyWaterSurfaceShader"
+      ]
+    },
+    "Logic_801AD998": {
+      "symbols": [
+        "GetTextureWidthExponent"
+      ]
+    },
+    "Logic_801AD9B8": {
+      "symbols": [
+        "ConfigureWaterSurfaceMaterial"
+      ],
+      "imports": {
+        "Apply__8TevSetupFv": "ApplyTevSetup"
+      }
+    },
+    "Logic_801ADE34": {
+      "symbols": [
+        "GenerateWaterNormalMap"
+      ],
+      "imports": {
+        "heightBlock": "lbl_80296610",
+        "normalBlock": "lbl_80296624",
+        "@145": "lbl_8034BE10",
+        "@140": "lbl_8034BE08",
+        "@90": "lbl_8034BDF8",
+        "@88": "lbl_8034BDF0",
+        "@141": "lbl_8034BE18",
+        "@142": "lbl_8034BE1C"
+      }
+    },
+    "IndirectMatrix": {
+      "symbols": [
+        "lbl_80349578"
+      ]
+    },
+    "IndirectImageSizes": {
+      "symbols": [
+        "waterDisplacementTextureSize",
+        "waterBaseTextureSize",
+        "lbl_80349598",
+        "lbl_803495A0"
+      ]
+    },
+    "Constants_8034BDF0": {
+      "symbols": [
+        "@88",
+        "@89",
+        "@90",
+        "@91",
+        "@92",
+        "@93",
+        "@140"
+      ],
+      "exports": {
+        "@88": "lbl_8034BDF0",
+        "@89": "lbl_8034BDF4",
+        "@90": "lbl_8034BDF8",
+        "@91": "lbl_8034BDFC",
+        "@92": "lbl_8034BE00",
+        "@93": "lbl_8034BE04",
+        "@140": "lbl_8034BE08"
+      }
+    },
+    "Constants_8034BE10": {
+      "symbols": [
+        "@145",
+        "@141",
+        "@142"
+      ],
+      "exports": {
+        "@145": "lbl_8034BE10",
+        "@141": "lbl_8034BE18",
+        "@142": "lbl_8034BE1C"
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/baselib/tev.cpp",
+  "extra_cflags": [
+    "-lang=c"
+  ],
+  "units": {
+    "tev_80207DFC": {
+      "symbols": [
+        "HSD_DisableChannelLighting"
+      ],
+      "imports": {
+        "prev_ch": "lbl_802E6B30"
+      }
+    },
+    "tev_data_802E6B30": {
+      "symbols": [
+        "prev_ch"
+      ],
+      "exports": {
+        "prev_ch": "lbl_802E6B30"
+      }
+    },
+    "tev_data_802E6C30": {
+      "symbols": [
+        "invalid_prev_ch"
+      ],
+      "exports": {
+        "invalid_prev_ch": "lbl_802E6C30"
+      }
+    },
+    "tev_sbss_80349C88": {
+      "symbols": [
+        "num_tex_gens",
+        "prev_num_chans",
+        "prev_mat_invalid",
+        "prev_amb_invalid",
+        "current_tev"
+      ],
+      "exports": {
+        "num_tex_gens": "lbl_80349C88",
+        "prev_num_chans": "lbl_80349C8C",
+        "prev_mat_invalid": "lbl_80349C90",
+        "prev_amb_invalid": "lbl_80349C98",
+        "current_tev": "lbl_80349CA0"
+      }
+    }
+  }
+}

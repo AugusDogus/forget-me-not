@@ -1,0 +1,36 @@
+{
+  "source": "shared/methods/Logic8038B720.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00018784": {
+      "symbols": [
+        "OpenMiniFacilityTreeMenu"
+      ],
+      "exports": {
+        "OpenMiniFacilityTreeMenu": "OpenRoomFacilityTreeMenu"
+      },
+      "imports": {
+        "facilityMenuTree": "lbl_3_rodata_1964",
+        "@23": "lbl_3_data_7328",
+        "__ct__12FacilityMenuFv": "ConstructChoiceMenu",
+        "@24": "lbl_3_rodata_18D0",
+        "lbl_1_rodata_1F70": "lbl_3_rodata_19C0"
+      }
+    },
+    "Logic_000188DC": {
+      "symbols": [
+        "HandleMiniFacilityTreeChoice"
+      ],
+      "exports": {
+        "HandleMiniFacilityTreeChoice": "HandleRoomFacilityTreeChoice"
+      },
+      "imports": {
+        "facilityMenuTree": "lbl_3_rodata_1964",
+        "miniObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    }
+  }
+}

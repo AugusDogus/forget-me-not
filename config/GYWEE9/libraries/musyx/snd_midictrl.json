@@ -1,0 +1,63 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/snd_midictrl.c",
+  "units": {
+    "snd_midictrl": {
+      "symbols": [
+        "inpSetGlobalMIDIDirtyFlag",
+        "inpSetMidiCtrl",
+        "inpSetMidiCtrl14",
+        "inpResetMidiCtrl",
+        "inpGetMidiCtrl",
+        "inpGetChannelDefaults",
+        "inpResetChannelDefaults",
+        "inpAddCtrl",
+        "inpFXCopyCtrl",
+        "inpSetMidiLastNote",
+        "inpGetMidiLastNote",
+        "_GetInputValue",
+        "inpGetVolume",
+        "inpGetPanning",
+        "inpGetSurPanning",
+        "inpGetPitchBend",
+        "inpGetDoppler",
+        "inpGetModulation",
+        "inpGetPedal",
+        "inpGetPreAuxA",
+        "inpGetReverb",
+        "inpGetPreAuxB",
+        "inpGetPostAuxB",
+        "inpGetTremolo",
+        "inpGetAuxA",
+        "inpGetAuxB",
+        "inpInit",
+        "inpTranslateExCtrl",
+        "inpGetExCtrl",
+        "inpSetExCtrl",
+        "inpGlobalMIDIDirtyFlags",
+        "midi_ctrl",
+        "inpChannelDefaults",
+        "fx_ctrl",
+        "inpFXChannelDefaults",
+        "midi_lastNote",
+        "fx_lastNote",
+        "inpColdMIDIDefaults",
+        "inpWarmMIDIDefaults",
+        ".data"
+      ],
+      "imports": {
+        "synthVoice": "lbl_80349958"
+      },
+      "exports": {
+        "@783": "jumptable_802E3528",
+        "@809": "jumptable_802E354C",
+        "@859": "jumptable_802E3570",
+        "_GetInputValue": "_GetInputValue",
+        "inpChannelDefaults": "lbl_8033BDE8",
+        "inpFXChannelDefaults": "lbl_8033DFE8"
+      },
+      "align": {
+        "inpWarmMIDIDefaults": 4
+      }
+    }
+  }
+}

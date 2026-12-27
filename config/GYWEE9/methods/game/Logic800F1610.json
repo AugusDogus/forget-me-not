@@ -1,0 +1,170 @@
+{
+  "source": "game/methods/Logic800F1610.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-inline noauto"
+  ],
+  "units": {
+    "Logic_800F1610": {
+      "symbols": [
+        "__ct__12RucksackMenuFv"
+      ],
+      "exports": {
+        "__ct__12RucksackMenuFv": "fn_800F1610"
+      },
+      "imports": {
+        "__ct__10MenuDialogFv": "fn_800F121C",
+        "__vt__12RucksackMenu": "lbl_802BBACC",
+        "__ct__8ItemIconFv": "ConstructDefaultMenuIconPanel",
+        "__dt__8ItemIconFv": "fn_800EA820",
+        "@122": "lbl_8034ADC8",
+        "__ct__8ItemIconFf": "ConstructMenuIconPanel",
+        "__ct__8IconBaseFlllll": "ConstructConsoleItem",
+        "__ct__10DetailIconFv": "ConstructNamedLabel",
+        "__ct__7TabIconFllllll": "fn_800E5FC0",
+        "__ct__9PageLabelFl": "fn_800E5884",
+        "__ct__13AnimatedLabelFlf": "fn_800E663C",
+        "__ct__9MenuPanelFll": "fn_800E7204",
+        "__ct__12CounterLabelFl": "fn_800E48A4",
+        "__ct__10SplitLabelFll": "fn_800E4D1C",
+        "__ct__10MenuCursorFf": "ConstructModelPreview"
+      }
+    },
+    "Logic_800F18B8": {
+      "symbols": [
+        "__dt__12RucksackMenuFv"
+      ],
+      "exports": {
+        "__dt__12RucksackMenuFv": "fn_800F18B8"
+      },
+      "imports": {
+        "__vt__12RucksackMenu": "lbl_802BBACC",
+        "__dt__10MenuCursorFv": "fn_800E80A4",
+        "__dt__10SplitLabelFv": "fn_800E4F28",
+        "__dt__12CounterLabelFv": "fn_800E4A6C",
+        "__dt__9MenuPanelFv": "fn_800E76FC",
+        "__vt__13AnimatedLabel": "lbl_802BAE90",
+        "__vt__27LabelDrawTask<10MenuSprite>": "lbl_802BAEC8",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "__vt__30LabelDrawTask<13AnimatedLabel>": "lbl_802BAEDC",
+        "__vt__12MenuRenderer": "lbl_802CA288",
+        "__vt__16MenuRendererBase": "lbl_80297A6C",
+        "__vt__10MenuSprite": "lbl_802BAA60",
+        "__dt__9PageLabelFv": "fn_800E5B18",
+        "__dt__7TabIconFv": "fn_800E616C",
+        "__vt__10DetailIcon": "lbl_802BB018",
+        "__dt__8MenuTextFv": "DestroyTextBuffer",
+        "__vt__8TextIcon": "lbl_802BB05C",
+        "__vt__24LabelDrawTask<8TextIcon>": "lbl_802BB0A0",
+        "__vt__7MenuBox": "lbl_802CA0E4",
+        "__dt__5LabelFv": "DestroyMenuLabel",
+        "__dt__8IconBaseFv": "DestroyConsoleItem",
+        "__dt__8ItemIconFv": "fn_800EA820",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "__dt__10MenuDialogFv": "fn_800F1260"
+      }
+    },
+    "Logic_800F20B8": {
+      "symbols": [
+        "Finish__12RucksackMenuFv"
+      ],
+      "exports": {
+        "Finish__12RucksackMenuFv": "fn_800F20B8"
+      },
+      "imports": {
+        "KillAllParticles": "psKillAllParticles",
+        "KillAllParticleGenerators": "psKillAllGenerators"
+      }
+    },
+    "Logic_800F2160": {
+      "symbols": [
+        "UpdateTabs__12RucksackMenuFUlUl"
+      ],
+      "exports": {
+        "UpdateTabs__12RucksackMenuFUlUl": "fn_800F2160"
+      }
+    },
+    "Logic_800F2210": {
+      "symbols": [
+        "RefreshPage__12RucksackMenuFv"
+      ],
+      "exports": {
+        "RefreshPage__12RucksackMenuFv": "fn_800F2210"
+      },
+      "imports": {
+        "SetItem__8ItemIconFl": "SetMenuIconItem",
+        "SetQuantity__8ItemIconFl": "SetMenuIconQuantity"
+      }
+    },
+    "Adjust_800F31AC": {
+      "symbols": [
+        "@24@Draw__12RucksackMenuFUl",
+        "@24@__dt__12RucksackMenuFv",
+        "@48@__dt__12RucksackMenuFv",
+        "@72@__dt__12RucksackMenuFv",
+        "@21684@32@Close__12RucksackMenuFPl",
+        "@21684@32@Open__12RucksackMenuFP13DialogRequest",
+        "@21684@32@Show__12RucksackMenuFllll",
+        "@21684@32@__dt__12RucksackMenuFv",
+        "__vt__12RucksackMenu"
+      ],
+      "exports": {
+        "@24@Draw__12RucksackMenuFUl": "fn_800F31AC",
+        "@24@__dt__12RucksackMenuFv": "fn_800F31B4",
+        "@48@__dt__12RucksackMenuFv": "fn_800F31BC",
+        "@72@__dt__12RucksackMenuFv": "fn_800F31C4",
+        "@21684@32@Close__12RucksackMenuFPl": "fn_800F31CC",
+        "@21684@32@Open__12RucksackMenuFP13DialogRequest": "fn_800F31E0",
+        "@21684@32@Show__12RucksackMenuFllll": "fn_800F31F4",
+        "@21684@32@__dt__12RucksackMenuFv": "fn_800F3208",
+        "__vt__12RucksackMenu": "lbl_802BBACC"
+      },
+      "imports": {
+        "__dt__12RucksackMenuFv": "fn_800F18B8",
+        "BeginUpdate__12RucksackMenuFUl": "BeginRucksackMenuUpdate",
+        "Draw__12RucksackMenuFUl": "DrawRucksackMenuHook",
+        "TryPlayRucksackFatigueWarning__12RucksackMenuFv": "TryPlayRucksackFatigueWarning",
+        "GetRucksackStaminaMotion__12RucksackMenuFv": "GetRucksackStaminaMotion",
+        "PlayRucksackStaminaMotion__12RucksackMenuFv": "PlayRucksackStaminaMotion",
+        "GetRucksackPageCount__12RucksackMenuFv": "GetRucksackPageCount",
+        "UpdateRucksackPageArrows__12RucksackMenuFv": "UpdateRucksackPageArrows",
+        "UpdateRucksackPageNumber__12RucksackMenuFv": "UpdateRucksackPageNumber",
+        "SelectRucksackSlot__12RucksackMenuFv": "SelectRucksackSlot",
+        "UpdateRucksackSelectionLabel__12RucksackMenuFv": "UpdateRucksackSelectionLabel",
+        "ExchangeRucksackItems__12RucksackMenuFv": "ExchangeRucksackItems",
+        "StartRucksackFadeIn__12RucksackMenuFv": "StartRucksackFadeIn",
+        "WaitForRucksackFadeIn__12RucksackMenuFv": "WaitForRucksackFadeIn",
+        "StartRucksackFadeOut__12RucksackMenuFv": "StartRucksackFadeOut",
+        "MarkRucksackClosing__12RucksackMenuFv": "MarkRucksackClosing",
+        "ShowRucksackSlotHelp__12RucksackMenuFv": "ShowRucksackSlotHelp",
+        "SelectPreviousRucksackPage__12RucksackMenuFv": "SelectPreviousRucksackPage",
+        "SelectNextRucksackPage__12RucksackMenuFv": "SelectNextRucksackPage",
+        "SetRucksackSlotFocus__12RucksackMenuFv": "SetRucksackSlotFocus",
+        "FinishRucksackMessageRequest__12RucksackMenuFv": "FinishRucksackMessageRequest",
+        "FinishRucksackMessageClear__12RucksackMenuFv": "FinishRucksackMessageClear",
+        "RefreshPage__12RucksackMenuFv": "fn_800F2210",
+        "RefreshEquipped__12RucksackMenuFv": "RefreshRucksackEquippedPreview",
+        "Finish__12RucksackMenuFv": "fn_800F20B8",
+        "UpdateTabs__12RucksackMenuFUlUl": "fn_800F2160",
+        "OnClose__12RucksackMenuFv": "OnRucksackMenuClose",
+        "Open__12RucksackMenuFP13DialogRequest": "HandleRucksackMessageRequest",
+        "Close__12RucksackMenuFPl": "ClearRucksackMessageRequest",
+        "Show__12RucksackMenuFllll": "ShowRucksackMessage",
+        "Request__10MenuDialogFlll": "QueueMenuDialog",
+        "Cancel__10MenuDialogFv": "CancelMenuDialog",
+        "Start__10MenuDialogFv": "fn_800F12C0",
+        "Tick__10MenuDialogFUlUl": "TickMenuDialog"
+      }
+    },
+    "Constants_8034ADC8": {
+      "symbols": [
+        "@122"
+      ],
+      "exports": {
+        "@122": "lbl_8034ADC8"
+      }
+    }
+  }
+}

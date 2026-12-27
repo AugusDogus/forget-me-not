@@ -1,0 +1,20 @@
+{
+  "source": "game/methods/Logic800BD540.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800BD540": {
+      "symbols": [
+        "BeginUpdate__11SmallAnimalFUl"
+      ],
+      "exports": {
+        "BeginUpdate__11SmallAnimalFUl": "fn_800BD540"
+      },
+      "imports": {
+        "Move__13AnimalLink<2>FP3Vec": "SetActorPosition"
+      }
+    }
+  }
+}

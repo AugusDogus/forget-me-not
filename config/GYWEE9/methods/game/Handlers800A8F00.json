@@ -1,0 +1,100 @@
+{
+  "source": "game/methods/Handlers800A8F00.cpp",
+  "units": {
+    "Handlers_800A8F00": {
+      "symbols": [
+        "PrepareHorseForBrushing"
+      ]
+    },
+    "Handlers_800A8FA0": {
+      "symbols": [
+        "FinishHorseBrushing"
+      ]
+    },
+    "Handlers_800A910C": {
+      "symbols": [
+        "PrepareHorseForHandFeeding"
+      ]
+    },
+    "Handlers_800A9164": {
+      "symbols": [
+        "BeginHorseHandFeeding"
+      ]
+    },
+    "Handlers_800A9788": {
+      "symbols": [
+        "FinishHorseAnnoyanceReaction"
+      ]
+    },
+    "Handlers_800A99F0": {
+      "symbols": [
+        "StartHorseGuideTurnDelay"
+      ]
+    },
+    "Handlers_800A9A98": {
+      "symbols": [
+        "StartHorseGuideTurn"
+      ]
+    },
+    "Handlers_800A9CD0": {
+      "symbols": [
+        "StartHorseDoorCrossing"
+      ],
+      "imports": {
+        "@76": "lbl_8034A90C",
+        "ScaleVectorComponents": "PSVECScale"
+      }
+    },
+    "Handlers_800AD144": {
+      "symbols": [
+        "StartHorseReverse"
+      ]
+    },
+    "Handlers_800AD2E4": {
+      "symbols": [
+        "StartMountedHorseTurn"
+      ],
+      "imports": {
+        "@98": "lbl_8034A928"
+      }
+    },
+    "Handlers_800AD820": {
+      "symbols": [
+        "CheckMountedLanding"
+      ]
+    },
+    "Handlers_800AD880": {
+      "symbols": [
+        "StartHorseBraking"
+      ],
+      "imports": {
+        "roomActorsAlias": "roomActors"
+      }
+    },
+    "Handlers_800AD9CC": {
+      "symbols": [
+        "FinishMountedHorseReaction"
+      ]
+    },
+    "Handlers_800ADA18": {
+      "symbols": [
+        "HoldHorseForBlockedDismount"
+      ]
+    },
+    "Handlers_800ADB58": {
+      "symbols": [
+        "FinishMountedHorsePetting"
+      ]
+    },
+    "Handlers_800AFD20": {
+      "symbols": [
+        "GetHorseTalkLongDelay",
+        "GetHorseTalkShortDelay"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

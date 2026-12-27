@@ -1,0 +1,13 @@
+{
+  "source": "game/methods/Logic801336F8.cpp",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_801336F8": {
+      "symbols": [
+        "TryQueueHorseDelivery"
+      ]
+    }
+  }
+}

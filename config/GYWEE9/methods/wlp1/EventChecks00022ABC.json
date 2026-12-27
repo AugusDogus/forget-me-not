@@ -1,0 +1,23 @@
+{
+  "source": "wlp1/methods/EventChecks00022ABC.cpp",
+  "units": {
+    "EventChecks_00022ABC": {
+      "symbols": [
+        "CountUnownedOrderTools"
+      ],
+      "imports": {
+        "GetFarmToolId": "FarmToolId__FUs",
+        "HasToolOrUpgrade": "HasTool__Fl"
+      }
+    },
+    "EventChecks_00023C44": {
+      "symbols": [
+        "PrepareAnimalPurchaseOrder"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

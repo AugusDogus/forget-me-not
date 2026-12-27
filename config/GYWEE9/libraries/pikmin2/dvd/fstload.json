@@ -1,0 +1,78 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/dvd/fstload.c",
+  "units": {
+    "fstload": {
+      "symbols": [
+        "cb",
+        "__fstLoad"
+      ],
+      "imports": {
+        "...data.0": "@36",
+        "@25": "@35",
+        "@30": "@40",
+        "@31": "@41",
+        "bb2": "bb2",
+        "bb2Buf": "bb2Buf",
+        "block": "block$16",
+        "idTmp": "idTmp",
+        "status": "status"
+      }
+    },
+    "fstload_data_802E1018": {
+      "symbols": [
+        "@26",
+        "@27",
+        "@28",
+        "@29",
+        "@32"
+      ],
+      "exports": {
+        "@26": "@36"
+      },
+      "align": {
+        "@27": 4,
+        "@28": 4
+      }
+    },
+    "fstload_bss_803186D8": {
+      "symbols": [
+        "bb2Buf",
+        "block"
+      ],
+      "exports": {
+        "bb2Buf": "bb2Buf",
+        "block": "block$16"
+      },
+      "align": {
+        "block": 4
+      }
+    },
+    "fstload_sdata_80348BE0": {
+      "symbols": [
+        "@25",
+        "@30",
+        "@31"
+      ],
+      "exports": {
+        "@25": "@35",
+        "@30": "@40",
+        "@31": "@41"
+      },
+      "align": {
+        "@30": 4
+      }
+    },
+    "fstload_sbss_80349748": {
+      "symbols": [
+        "status",
+        "bb2",
+        "idTmp"
+      ],
+      "exports": {
+        "status": "status",
+        "bb2": "bb2",
+        "idTmp": "idTmp"
+      }
+    }
+  }
+}

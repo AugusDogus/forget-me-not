@@ -1,0 +1,25 @@
+{
+  "source": "wlp0/methods/Adjust0003.cpp",
+  "units": {
+    "Adjust_0001D6E0": {
+      "symbols": [
+        "@24@Dispatch__13Entry_1_1D6E0Fv",
+        "@24@Dispatch__13Entry_1_1D6E8Fv",
+        "@48@Dispatch__13Entry_1_1D6F0Fv",
+        "@72@Dispatch__13Entry_1_1D6F8Fv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_1_1D6E0Fv": "DrawBoardTask",
+        "Dispatch__13Entry_1_1D6E8Fv": "DestroyBoardTask",
+        "Dispatch__13Entry_1_1D6F0Fv": "DestroyBoardTask",
+        "Dispatch__13Entry_1_1D6F8Fv": "DestroyBoardTask"
+      },
+      "exports": {
+        "@24@Dispatch__13Entry_1_1D6E0Fv": "fn_1_1D6E0",
+        "@24@Dispatch__13Entry_1_1D6E8Fv": "fn_1_1D6E8",
+        "@48@Dispatch__13Entry_1_1D6F0Fv": "fn_1_1D6F0",
+        "@72@Dispatch__13Entry_1_1D6F8Fv": "fn_1_1D6F8"
+      }
+    }
+  }
+}

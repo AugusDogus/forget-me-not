@@ -1,0 +1,55 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/gba/GBA.c",
+  "units": {
+    "GBA": {
+      "symbols": [
+        "ShortCommandProc"
+      ],
+      "exports": {
+        "ShortCommandProc": "ShortCommandProc"
+      }
+    },
+    "GBA_2": {
+      "symbols": [
+        "GBAGetStatus",
+        "GBAReset"
+      ],
+      "imports": {
+        "ShortCommandProc": "ShortCommandProc"
+      }
+    },
+    "GBA_801FBBA8": {
+      "symbols": [
+        "OnReset"
+      ],
+      "exports": {
+        "OnReset": "OnReset_801FBBA8"
+      }
+    },
+    "GBA_data_802E6338": {
+      "symbols": [
+        "ResetFunctionInfo"
+      ],
+      "exports": {
+        "ResetFunctionInfo": "lbl_802E6338"
+      },
+      "imports": {
+        "OnReset": "OnReset_801FBBA8"
+      }
+    },
+    "GBA_bss_80340D20": {
+      "symbols": [
+        "SecParams",
+        "__GBA"
+      ],
+      "exports": {
+        "SecParams": "lbl_80340D20"
+      }
+    },
+    "GBA_sbss_80349B08": {
+      "symbols": [
+        "__GBAReset"
+      ]
+    }
+  }
+}

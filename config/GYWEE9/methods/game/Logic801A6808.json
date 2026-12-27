@@ -1,0 +1,27 @@
+{
+  "source": "game/methods/Logic801A6808.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_801A6808": {
+      "symbols": [
+        "__dt__11MotionBlendFv",
+        "__vt__11MotionBlend"
+      ],
+      "exports": {
+        "__dt__11MotionBlendFv": "DestroyMotionBlend",
+        "__vt__11MotionBlend": "lbl_802CB770"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "Logic_801A76F8": {
+      "symbols": [
+        "RestoreTevStageSwaps"
+      ]
+    }
+  }
+}

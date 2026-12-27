@@ -1,0 +1,78 @@
+{
+  "source": "libs/mkdd/libs/dolphin/ar/arq.c",
+  "units": {
+    "arq": {
+      "symbols": [
+        "__ARQServiceQueueLo"
+      ],
+      "imports": {
+        "__ARQCallbackLo": "__ARQCallbackLo",
+        "__ARQChunkSize": "__ARQChunkSize",
+        "__ARQRequestPendingLo": "__ARQRequestPendingLo",
+        "__ARQRequestQueueLo": "__ARQRequestQueueLo"
+      }
+    },
+    "arq_2": {
+      "symbols": [
+        "__ARQInterruptServiceRoutine",
+        "ARQInit",
+        "ARQPostRequest",
+        "ARQGetChunkSize"
+      ],
+      "imports": {
+        "__ARQCallbackHi": "__ARQCallbackHi",
+        "__ARQCallbackLo": "__ARQCallbackLo",
+        "__ARQChunkSize": "__ARQChunkSize",
+        "__ARQRequestPendingHi": "__ARQRequestPendingHi",
+        "__ARQRequestPendingLo": "__ARQRequestPendingLo",
+        "__ARQRequestQueueHi": "__ARQRequestQueueHi",
+        "__ARQRequestQueueLo": "__ARQRequestQueueLo",
+        "__ARQRequestTailHi": "__ARQRequestTailHi",
+        "__ARQRequestTailLo": "__ARQRequestTailLo",
+        "__ARQ_init_flag": "__ARQ_init_flag"
+      }
+    },
+    "arq_data_802E1540": {
+      "symbols": [
+        "@3"
+      ],
+      "exports": {
+        "@3": "lbl_802E1540"
+      }
+    },
+    "arq_sdata_80348C30": {
+      "symbols": [
+        "__ARQVersion"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E1540"
+      }
+    },
+    "arq_sbss_80349848": {
+      "symbols": [
+        "__ARQRequestQueueHi",
+        "__ARQRequestTailHi",
+        "__ARQRequestQueueLo",
+        "__ARQRequestTailLo",
+        "__ARQRequestPendingHi",
+        "__ARQRequestPendingLo",
+        "__ARQCallbackHi",
+        "__ARQCallbackLo",
+        "__ARQChunkSize",
+        "__ARQ_init_flag"
+      ],
+      "exports": {
+        "__ARQRequestQueueHi": "__ARQRequestQueueHi",
+        "__ARQRequestTailHi": "__ARQRequestTailHi",
+        "__ARQRequestQueueLo": "__ARQRequestQueueLo",
+        "__ARQRequestTailLo": "__ARQRequestTailLo",
+        "__ARQRequestPendingHi": "__ARQRequestPendingHi",
+        "__ARQRequestPendingLo": "__ARQRequestPendingLo",
+        "__ARQCallbackHi": "__ARQCallbackHi",
+        "__ARQCallbackLo": "__ARQCallbackLo",
+        "__ARQChunkSize": "__ARQChunkSize",
+        "__ARQ_init_flag": "__ARQ_init_flag"
+      }
+    }
+  }
+}

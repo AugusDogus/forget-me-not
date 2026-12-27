@@ -1,0 +1,31 @@
+{
+  "source": "game/methods/Logic80032C78.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80032C78": {
+      "symbols": [
+        "GetResidentLookAtPoint"
+      ],
+      "imports": {
+        "@28": "lbl_8034A1D0",
+        "@29": "lbl_8034A1D4",
+        "@30": "lbl_8034A1D8"
+      }
+    },
+    "Constants_8034A1D0": {
+      "symbols": [
+        "@28",
+        "@29",
+        "@30"
+      ],
+      "exports": {
+        "@28": "lbl_8034A1D0",
+        "@29": "lbl_8034A1D4",
+        "@30": "lbl_8034A1D8"
+      }
+    }
+  }
+}

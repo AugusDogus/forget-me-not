@@ -1,0 +1,71 @@
+{
+  "source": "wlp2/methods/Logic00009CDC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-inline noauto"
+  ],
+  "units": {
+    "Logic_00009CDC": {
+      "symbols": [
+        "FormatHybridGrowingSeasons"
+      ],
+      "imports": {
+        "GetCropSeedId": "SeedId__8CropItemCFv",
+        "__ct__17RoomMessageFormatFv": "ConstructMessageFormatter",
+        "__ct__17RoomMessageBufferFPCUc": "ConstructTextBufferFromMessage",
+        "Data__17RoomMessageBufferCFv": "GetTextBufferData",
+        "Size__17RoomMessageFormatFPCUc": "MeasureFormattedMessageBytes",
+        "Reserve__17RoomMessageBufferFUl": "ReserveTextBuffer",
+        "Write__17RoomMessageFormatFPUcPCUc": "FormatMessageIntoBuffer",
+        "__dt__17RoomMessageBufferFv": "DestroyTextBuffer",
+        "__vt__17RoomMessageFormat": "lbl_3_data_4308"
+      }
+    },
+    "Logic_0000A008": {
+      "symbols": [
+        "FormatHybridCrossingResult"
+      ],
+      "imports": {
+        "__ct__17RoomMessageBufferFv": "ConstructTextBuffer",
+        "__ct__17RoomMessageFormatFv": "ConstructMessageFormatter",
+        "Data__17RoomMessageBufferCFv": "GetTextBufferData",
+        "__ct__19RoomMessageTemplateFPCUc": "ConstructTemporaryTextBufferFromMessage",
+        "Size__17RoomMessageFormatFPCUc": "MeasureFormattedMessageBytes",
+        "Reserve__17RoomMessageBufferFUl": "ReserveTextBuffer",
+        "Write__17RoomMessageFormatFPUcPCUc": "FormatMessageIntoBuffer",
+        "__dt__19RoomMessageTemplateFv": "DestroyTemporaryTextBuffer",
+        "__vt__17RoomMessageFormat": "lbl_3_data_4308",
+        "__dt__17RoomMessageBufferFv": "DestroyTextBuffer"
+      }
+    },
+    "Logic_0000A338": {
+      "symbols": [
+        "FormatHybridCropInspection"
+      ],
+      "imports": {
+        "__ct__17RoomMessageBufferFv": "ConstructTextBuffer",
+        "__ct__17RoomMessageFormatFv": "ConstructMessageFormatter",
+        "Data__17RoomMessageBufferCFv": "GetTextBufferData",
+        "__ct__19RoomMessageTemplateFPCUc": "ConstructTemporaryTextBufferFromMessage",
+        "Size__17RoomMessageFormatFPCUc": "MeasureFormattedMessageBytes",
+        "Reserve__17RoomMessageBufferFUl": "ReserveTextBuffer",
+        "Write__17RoomMessageFormatFPUcPCUc": "FormatMessageIntoBuffer",
+        "__dt__19RoomMessageTemplateFv": "DestroyTemporaryTextBuffer",
+        "__vt__17RoomMessageFormat": "lbl_3_data_4308",
+        "__dt__17RoomMessageBufferFv": "DestroyTextBuffer"
+      }
+    },
+    "Vtables_00004308": {
+      "symbols": [
+        "__vt__17RoomMessageFormat"
+      ],
+      "exports": {
+        "__vt__17RoomMessageFormat": "lbl_3_data_4308"
+      },
+      "imports": {
+        "__dt__17RoomMessageFormatFv": "fn_3_BCC0"
+      }
+    }
+  }
+}

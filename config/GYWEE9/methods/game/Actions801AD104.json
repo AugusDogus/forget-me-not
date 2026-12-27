@@ -1,0 +1,84 @@
+{
+  "source": "game/methods/Actions801AD104.cpp",
+  "units": {
+    "Actions_801AD104": {
+      "symbols": [
+        "SendCableLinkResponse",
+        "CancelCableLinkTransfer"
+      ]
+    },
+    "Actions_801AD1F0": {
+      "symbols": [
+        "GetCableLinkResponse"
+      ]
+    },
+    "Actions_801AD6F4": {
+      "symbols": [
+        "DeactivateWaterSurface"
+      ]
+    },
+    "Actions_801AD88C": {
+      "symbols": [
+        "SetWaterSurfaceColor"
+      ]
+    },
+    "Actions_801AD954": {
+      "symbols": [
+        "ResetWaterSurfaceShader"
+      ],
+      "imports": {
+        "EnableDisplayTextures": "EnableTextures__Fb",
+        "SetDisplayMaterialCallback": "SetMaterialCallback__FPFP13MaterialState_v"
+      }
+    },
+    "Actions_801AE2A4": {
+      "symbols": [
+        "ResetFoamSurfaceShader"
+      ],
+      "imports": {
+        "SetDisplayMaterialCallback": "SetMaterialCallback__FPFP13MaterialState_v"
+      }
+    },
+    "Actions_801AEE58": {
+      "symbols": [
+        "RestoreShadowMaterialState"
+      ],
+      "imports": {
+        "SetDisplayMaterialCallback": "SetMaterialCallback__FPFP13MaterialState_v",
+        "EnableDisplayTextures": "EnableTextures__Fb"
+      }
+    },
+    "Actions_801AF058": {
+      "symbols": [
+        "SetShadowReceiverMatrix"
+      ]
+    },
+    "Actions_801AF6AC": {
+      "symbols": [
+        "DeactivateDepthReceiver"
+      ],
+      "imports": {
+        "SetDisplayMaterialCallback": "SetMaterialCallback__FPFP13MaterialState_v"
+      }
+    },
+    "Actions_801AFD6C": {
+      "symbols": [
+        "ResetLampOverlayShader"
+      ],
+      "imports": {
+        "SetDisplayMaterialCallback": "SetMaterialCallback__FPFP13MaterialState_v"
+      }
+    },
+    "Actions_801AFFD4": {
+      "symbols": [
+        "ResetColorModifier"
+      ],
+      "imports": {
+        "SetDisplayMaterialCallback": "SetMaterialCallback__FPFP13MaterialState_v"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

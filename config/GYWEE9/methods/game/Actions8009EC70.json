@@ -1,0 +1,13 @@
+{
+  "source": "game/methods/Actions8009EC70.c",
+  "units": {
+    "Actions_8009EC70": {
+      "symbols": [
+        "GetCropFertilizerLevel"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

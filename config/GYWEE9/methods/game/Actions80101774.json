@@ -1,0 +1,178 @@
+{
+  "source": "game/methods/Actions80101774.cpp",
+  "units": {
+    "Actions_80101774": {
+      "symbols": [
+        "QueueMapWaterUpdate"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterUpdateTask": "Register__11UpdateQueueFP10UpdateTaskUl"
+      }
+    },
+    "Actions_80101A18": {
+      "symbols": [
+        "DrawMapWater"
+      ]
+    },
+    "Actions_801023DC": {
+      "symbols": [
+        "BeginDialogueWindowOpening",
+        "DrawInitialDialoguePanel",
+        "UpdateDialogueWindowOpening",
+        "DrawOpeningDialoguePanel"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Actions_801025E8": {
+      "symbols": [
+        "UpdateDialogueWindowClosing",
+        "DrawClosingDialoguePanel"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Actions_80103748": {
+      "symbols": [
+        "ResetMessageRevealTimer",
+        "DeferMessagePlaybackToken"
+      ],
+      "imports": {
+        "GetFrameClockMilliseconds": "GetFrameTime__Fv"
+      }
+    },
+    "Actions_80103B50": {
+      "symbols": [
+        "DelayMessageReveal"
+      ],
+      "imports": {
+        "GetFrameClockMilliseconds": "GetFrameTime__Fv",
+        "GetMessageTokenArgument": "Argument__7MessageCFPCUcl",
+        "GetNextMessageToken": "Next__7MessageCFPCUc"
+      }
+    },
+    "Actions_80105464": {
+      "symbols": [
+        "DrawOpeningChoiceMenu"
+      ]
+    },
+    "Actions_80105738": {
+      "symbols": [
+        "DrawClosingChoiceMenu"
+      ]
+    },
+    "Actions_80105988": {
+      "symbols": [
+        "SetPagedItemMenuBounds"
+      ],
+      "imports": {
+        "@127": "lbl_8034AF48",
+        "@128": "lbl_8034AF4C"
+      }
+    },
+    "Actions_80105CCC": {
+      "symbols": [
+        "UpdatePagedItemMenuOpening",
+        "DrawOpeningPagedItemMenu"
+      ]
+    },
+    "Actions_80106484": {
+      "symbols": [
+        "UpdatePagedItemMenuClosing",
+        "DrawClosingPagedItemMenu"
+      ]
+    },
+    "Actions_801067A8": {
+      "symbols": [
+        "UpdateQuantityMenuOpening",
+        "DrawOpeningQuantityMenu"
+      ]
+    },
+    "Actions_80106C44": {
+      "symbols": [
+        "DrawClosingQuantityMenu"
+      ]
+    },
+    "Actions_801073C0": {
+      "symbols": [
+        "CountChoiceTokenBytes"
+      ],
+      "imports": {
+        "GetMessageTokenLength": "Length__7MessageCFPCUc"
+      }
+    },
+    "Actions_8010742C": {
+      "symbols": [
+        "FinishChoiceLayoutRow"
+      ],
+      "imports": {
+        "GetMessageTokenLength": "Length__7MessageCFPCUc"
+      }
+    },
+    "Actions_801074EC": {
+      "symbols": [
+        "MeasureWideChoiceGlyph"
+      ],
+      "imports": {
+        "GetMessageTokenLength": "Length__7MessageCFPCUc"
+      }
+    },
+    "Actions_80107E44": {
+      "symbols": [
+        "BindOrbitCameraTarget"
+      ]
+    },
+    "Actions_8010806C": {
+      "symbols": [
+        "SetOrbitCameraAngles"
+      ]
+    },
+    "Actions_80108E88": {
+      "symbols": [
+        "ActivateEventScript",
+        "ResetEventScene"
+      ],
+      "imports": {
+        "ClearPackedArray": "Clear__11PackedArrayFv"
+      }
+    },
+    "Actions_80109E00": {
+      "symbols": [
+        "AdvanceEventMinutes"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "AddGameTimeMinutes": "AddMinutes__8GameTimeFUl"
+      }
+    },
+    "Actions_8010A678": {
+      "symbols": [
+        "GetEventDialogueScript",
+        "LoadCurrentChapterEvents"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "GetGameTimeChapter": "Chapter__8GameTimeCFv",
+        "GetResourceFileAddress": "Address__17ResourceDirectoryFl"
+      }
+    },
+    "Constants_8034AF48": {
+      "symbols": [
+        "@127",
+        "@128"
+      ],
+      "exports": {
+        "@127": "lbl_8034AF48",
+        "@128": "lbl_8034AF4C"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

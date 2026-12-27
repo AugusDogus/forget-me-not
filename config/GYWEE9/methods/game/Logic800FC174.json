@@ -1,0 +1,265 @@
+{
+  "source": "game/methods/Logic800FC174.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800FC174": {
+      "symbols": [
+        "On2A__13TextFormatterFPCUc"
+      ],
+      "exports": {
+        "On2A__13TextFormatterFPCUc": "fn_800FC174"
+      }
+    },
+    "Logic_800FC30C": {
+      "symbols": [
+        "On37__13TextFormatterFPCUc"
+      ],
+      "exports": {
+        "On37__13TextFormatterFPCUc": "fn_800FC30C"
+      }
+    },
+    "Logic_800FC438": {
+      "symbols": [
+        "WriteFormattedMessage"
+      ],
+      "imports": {
+        "__vt__13TextFormatter": "lbl_802BCBA0"
+      }
+    },
+    "Logic_800FC528": {
+      "symbols": [
+        "ResolveActorMessageIndex"
+      ],
+      "imports": {
+        "@230": "jumptable_802BC5FC"
+      }
+    },
+    "Logic_800FC6DC": {
+      "symbols": [
+        "FormatPaddedMessageNumber"
+      ],
+      "imports": {
+        "@265": "lbl_8034AEB0",
+        "@263": "lbl_8034AEA8",
+        "@261": "lbl_8034AEA0"
+      }
+    },
+    "Logic_800FC874": {
+      "symbols": [
+        "WriteNumericFieldDigits"
+      ]
+    },
+    "Logic_800FD11C": {
+      "symbols": [
+        "AccumulateMessageDigitBytes"
+      ]
+    },
+    "Logic_800FD248": {
+      "symbols": [
+        "CountMessageBytes"
+      ],
+      "imports": {
+        "__ct__7MessageFv": "ConstructMessageReader",
+        "__vt__11ByteCounter": "lbl_802BCAB0"
+      }
+    },
+    "Logic_800FD320": {
+      "symbols": [
+        "Unhandled__10TextCopierFPCUc"
+      ],
+      "exports": {
+        "Unhandled__10TextCopierFPCUc": "fn_800FD320"
+      }
+    },
+    "Logic_800FD3D4": {
+      "symbols": [
+        "CopyMessageTokens"
+      ],
+      "imports": {
+        "__ct__7MessageFv": "ConstructMessageReader",
+        "__vt__10TextCopier": "lbl_802BC9E8"
+      }
+    },
+    "Logic_800FD4C0": {
+      "symbols": [
+        "CountMessageGlyphs"
+      ],
+      "imports": {
+        "__ct__7MessageFv": "ConstructMessageReader",
+        "__vt__12GlyphCounter": "lbl_802BC920"
+      }
+    },
+    "Logic_800FD598": {
+      "symbols": [
+        "CountMessageLines"
+      ],
+      "imports": {
+        "__ct__7MessageFv": "ConstructMessageReader",
+        "__vt__11LineCounter": "lbl_802BC858"
+      }
+    },
+    "Logic_800FD670": {
+      "symbols": [
+        "WriteMessageDecimalDigits"
+      ]
+    },
+    "Destroy_800FC4CC": {
+      "symbols": [
+        "__dt__13TextFormatterFv"
+      ],
+      "exports": {
+        "__dt__13TextFormatterFv": "fn_800FC4CC"
+      },
+      "imports": {
+        "__vt__13TextFormatter": "lbl_802BCBA0"
+      }
+    },
+    "Destroy_800FD2C4": {
+      "symbols": [
+        "__dt__11ByteCounterFv"
+      ],
+      "exports": {
+        "__dt__11ByteCounterFv": "fn_800FD2C4"
+      },
+      "imports": {
+        "__vt__11ByteCounter": "lbl_802BCAB0"
+      }
+    },
+    "Destroy_800FD464": {
+      "symbols": [
+        "__dt__10TextCopierFv"
+      ],
+      "exports": {
+        "__dt__10TextCopierFv": "fn_800FD464"
+      },
+      "imports": {
+        "__vt__10TextCopier": "lbl_802BC9E8"
+      }
+    },
+    "Destroy_800FD53C": {
+      "symbols": [
+        "__dt__12GlyphCounterFv"
+      ],
+      "exports": {
+        "__dt__12GlyphCounterFv": "fn_800FD53C"
+      },
+      "imports": {
+        "__vt__12GlyphCounter": "lbl_802BC920"
+      }
+    },
+    "Destroy_800FD614": {
+      "symbols": [
+        "__dt__11LineCounterFv"
+      ],
+      "exports": {
+        "__dt__11LineCounterFv": "fn_800FD614"
+      },
+      "imports": {
+        "__vt__11LineCounter": "lbl_802BC858"
+      }
+    },
+    "Actions_800FF83C": {
+      "symbols": [
+        "On00__11LineCounterFPCUc",
+        "On01__11LineCounterFPCUc",
+        "On02__12GlyphCounterFPCUc",
+        "OnWide__12GlyphCounterFPCUc",
+        "Unhandled__11ByteCounterFPCUc"
+      ],
+      "exports": {
+        "On00__11LineCounterFPCUc": "fn_800FF83C",
+        "On01__11LineCounterFPCUc": "fn_800FF850",
+        "On02__12GlyphCounterFPCUc": "fn_800FF864",
+        "OnWide__12GlyphCounterFPCUc": "fn_800FF878",
+        "Unhandled__11ByteCounterFPCUc": "fn_800FF88C"
+      }
+    },
+    "MessageActorSwitch": {
+      "symbols": [
+        "@230"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "@230": "jumptable_802BC5FC"
+      }
+    },
+    "MessageVisitorTables": {
+      "symbols": [
+        "__vt__11LineCounter",
+        "__vt__12GlyphCounter",
+        "__vt__10TextCopier",
+        "__vt__11ByteCounter"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__11LineCounter": "lbl_802BC858",
+        "__vt__12GlyphCounter": "lbl_802BC920",
+        "__vt__10TextCopier": "lbl_802BC9E8",
+        "__vt__11ByteCounter": "lbl_802BCAB0"
+      },
+      "imports": {
+        "__dt__11LineCounterFv": "fn_800FD614",
+        "On00__11LineCounterFPCUc": "fn_800FF83C",
+        "On01__11LineCounterFPCUc": "fn_800FF850",
+        "__dt__12GlyphCounterFv": "fn_800FD53C",
+        "On02__12GlyphCounterFPCUc": "fn_800FF864",
+        "OnWide__12GlyphCounterFPCUc": "fn_800FF878",
+        "__dt__10TextCopierFv": "fn_800FD464",
+        "Unhandled__10TextCopierFPCUc": "fn_800FD320",
+        "__dt__11ByteCounterFv": "fn_800FD2C4",
+        "Unhandled__11ByteCounterFPCUc": "fn_800FF88C"
+      }
+    },
+    "TextFormatterTable": {
+      "symbols": [
+        "__vt__13TextFormatter"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__13TextFormatter": "lbl_802BCBA0"
+      },
+      "imports": {
+        "__dt__13TextFormatterFv": "fn_800FC4CC",
+        "Unhandled__13TextFormatterFPCUc": "WriteLiteralMessageToken",
+        "On00__13TextFormatterFPCUc": "WriteMessageTerminator",
+        "On26__13TextFormatterFPCUc": "WriteFarmCropNameToken",
+        "On25__13TextFormatterFPCUc": "WriteItemNameToken",
+        "On21__13TextFormatterFPCUc": "WriteLivestockNameToken",
+        "On24__13TextFormatterFPCUc": "WriteSavedNameToken24",
+        "On20__13TextFormatterFPCUc": "WritePersonNameToken",
+        "On23__13TextFormatterFPCUc": "WriteDogNameToken",
+        "On22__13TextFormatterFPCUc": "WriteCatNameToken",
+        "On27__13TextFormatterFPCUc": "WriteLineMessageToken",
+        "On28__13TextFormatterFPCUc": "WriteStringMessageToken",
+        "On29__13TextFormatterFPCUc": "WriteStringArgumentToken",
+        "On2A__13TextFormatterFPCUc": "fn_800FC174",
+        "On2B__13TextFormatterFPCUc": "WriteStructureMessageToken",
+        "On2C__13TextFormatterFPCUc": "WritePhraseMessageToken",
+        "On2D__13TextFormatterFPCUc": "WriteAlternatePlayerNameToken",
+        "On37__13TextFormatterFPCUc": "fn_800FC30C",
+        "On38__13TextFormatterFPCUc": "WriteActorPhraseToken"
+      }
+    },
+    "Constants_8034AEA0": {
+      "symbols": [
+        "@261",
+        "@263",
+        "@265"
+      ],
+      "exports": {
+        "@261": "lbl_8034AEA0",
+        "@263": "lbl_8034AEA8",
+        "@265": "lbl_8034AEB0"
+      }
+    }
+  }
+}

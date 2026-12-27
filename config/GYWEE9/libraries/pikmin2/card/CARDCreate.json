@@ -1,0 +1,17 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/card/CARDCreate.c",
+  "units": {
+    "CARDCreate": {
+      "symbols": [
+        "CreateCallbackFat",
+        "CARDCreateAsync"
+      ],
+      "exports": {
+        "CreateCallbackFat": "CreateCallbackFat"
+      },
+      "imports": {
+        "__CARDBlock": "lbl_803188E0"
+      }
+    }
+  }
+}

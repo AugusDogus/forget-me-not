@@ -1,0 +1,31 @@
+{
+  "source": "game/AnimalCare.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800885BC": {
+      "symbols": [
+        "__ct__8FeedBarnFv"
+      ],
+      "exports": {
+        "__ct__8FeedBarnFv": "fn_800885BC"
+      },
+      "imports": {
+        "__vt__10SaveRecord": "saveRecordVTable",
+        "__vt__8FeedBarn": "lbl_802ABF58"
+      }
+    },
+    "Logic_80088D90": {
+      "symbols": [
+        "ConsumeCoopFeed"
+      ]
+    },
+    "Logic_80088F58": {
+      "symbols": [
+        "GetEggIncubationMinutesRemaining"
+      ]
+    }
+  }
+}

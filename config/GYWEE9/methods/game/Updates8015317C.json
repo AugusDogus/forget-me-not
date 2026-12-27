@@ -1,0 +1,23 @@
+{
+  "source": "game/methods/Updates8015317C.cpp",
+  "units": {
+    "Updates_8015317C": {
+      "symbols": [
+        "DescribeWildPlantInteraction"
+      ]
+    },
+    "Updates_8015DE0C": {
+      "symbols": [
+        "DescribeCatInteraction"
+      ],
+      "imports": {
+        "gMapWorldAlias": "gMapWorld",
+        "IsPointInFarm": "InFarm__8MapWorldFlPC3Vec"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

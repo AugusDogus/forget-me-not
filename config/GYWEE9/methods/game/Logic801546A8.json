@@ -1,0 +1,208 @@
+{
+  "source": "game/methods/Logic801546A8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "CommonUpdateState": {
+      "symbols": [
+        ".bss"
+      ],
+      "exports": {
+        "@58": "lbl_802FC640",
+        "commonUpdate": "lbl_802FC64C"
+      }
+    },
+    "Logic_801546A8": {
+      "symbols": [
+        "Finish__16CommonFileUpdateFv"
+      ],
+      "exports": {
+        "Finish__16CommonFileUpdateFv": "fn_801546A8"
+      },
+      "imports": {
+        "@149": "lbl_802C5AC4",
+        "__ct__11WindowStateFv": "ConstructWindowAtlas",
+        "__ct__7UiStateFv": "fn_80101C34"
+      }
+    },
+    "Logic_801548A4": {
+      "symbols": [
+        "__ct__11FileUpdaterFv"
+      ],
+      "exports": {
+        "__ct__11FileUpdaterFv": "__ct__12Task801548A4Fv"
+      },
+      "imports": {
+        "__vt__11FileUpdater": "lbl_802C5AD4"
+      }
+    },
+    "Logic_801549E4": {
+      "symbols": [
+        "__dt__11FileUpdaterFv"
+      ],
+      "exports": {
+        "__dt__11FileUpdaterFv": "DestroyFileUpdater"
+      },
+      "imports": {
+        "__vt__11FileUpdater": "lbl_802C5AD4",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "Logic_80154B38": {
+      "symbols": [
+        "Start__11FileUpdaterFv",
+        "fileUpdates"
+      ],
+      "exports": {
+        "Start__11FileUpdaterFv": "StartFileUpdater",
+        "fileUpdates": "lbl_80348868"
+      },
+      "imports": {
+        "commonUpdate": "lbl_802FC64C",
+        "extraUpdate": "lbl_80349458"
+      }
+    },
+    "Logic_80154BD0": {
+      "symbols": [
+        "BeginUpdate__11FileUpdaterFUl"
+      ],
+      "exports": {
+        "BeginUpdate__11FileUpdaterFUl": "fn_80154BD0"
+      },
+      "imports": {
+        "fileUpdates": "lbl_80348868"
+      }
+    },
+    "Logic_80154C78": {
+      "symbols": [
+        "Finish__11FileUpdaterFv"
+      ],
+      "exports": {
+        "Finish__11FileUpdaterFv": "FinishFileUpdater"
+      },
+      "imports": {
+        "fileUpdates": "lbl_80348868"
+      }
+    },
+    "Logic_80154D10": {
+      "symbols": [
+        "__sinit_Logic801546A8_cpp",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_Logic801546A8_cpp": "fn_80154D10"
+      },
+      "imports": {
+        "commonUpdate": "lbl_802FC64C",
+        "__vt__10FileUpdate": "lbl_802C5C14",
+        "__vt__16CommonFileUpdate": "lbl_802C5C00",
+        "@58": "lbl_802FC640",
+        "__dt__16CommonFileUpdateFv": "fn_80154E60",
+        "__vt__15ExtraFileUpdate": "lbl_802C5BEC",
+        "extraUpdate": "lbl_80349458"
+      },
+      "align": {
+        ".ctors": 4
+      }
+    },
+    "Logic_80154E60": {
+      "symbols": [
+        "__dt__16CommonFileUpdateFv"
+      ],
+      "exports": {
+        "__dt__16CommonFileUpdateFv": "fn_80154E60"
+      },
+      "imports": {
+        "__vt__16CommonFileUpdate": "lbl_802C5C00"
+      }
+    },
+    "Logic_80154604": {
+      "symbols": [
+        "Begin__16CommonFileUpdateFv",
+        "@96",
+        "@97",
+        "@98",
+        "@149"
+      ],
+      "exports": {
+        "Begin__16CommonFileUpdateFv": "fn_80154604",
+        "@96": "lbl_802C5A88",
+        "@149": "lbl_802C5AC4"
+      },
+      "imports": {
+        "QueueCompressedFileRead": "ReadCompressed__9LoadQueueFPCcP10FileBuffer"
+      },
+      "align": {
+        ".data": 4,
+        "@97": 4,
+        "@149": 4
+      }
+    },
+    "FileUpdaterTable": {
+      "symbols": [
+        "__vt__11FileUpdater",
+        "__vt__4Task",
+        "__vt__11TaskControl",
+        "__vt__10UpdateTask",
+        "__vt__22ListNode<10UpdateTask>",
+        "__vt__8DrawTask",
+        "__vt__19ListNode<8DrawTask>",
+        "__vt__13ScheduledTask",
+        "__vt__25ListNode<13ScheduledTask>"
+      ],
+      "exports": {
+        "__vt__11FileUpdater": "lbl_802C5AD4"
+      },
+      "imports": {
+        "__dt__11FileUpdaterFv": "DestroyFileUpdater",
+        "BeginUpdate__11FileUpdaterFUl": "fn_80154BD0",
+        "@24@__dt__11FileUpdaterFv": "fn_80154FBC",
+        "@24@Draw__11FileUpdaterFUl": "fn_80154FB4",
+        "@48@__dt__11FileUpdaterFv": "fn_80154FC4",
+        "@72@__dt__11FileUpdaterFv": "fn_80154FCC",
+        "Draw__11FileUpdaterFUl": "SkipFileUpdaterDraw"
+      },
+      "align": {
+        ".data": 4
+      },
+      "pooled_data": true
+    },
+    "FileUpdateTables": {
+      "symbols": [
+        "__vt__15ExtraFileUpdate",
+        "__vt__16CommonFileUpdate",
+        "__vt__10FileUpdate"
+      ],
+      "exports": {
+        "__vt__15ExtraFileUpdate": "lbl_802C5BEC",
+        "__vt__16CommonFileUpdate": "lbl_802C5C00",
+        "__vt__10FileUpdate": "lbl_802C5C14"
+      },
+      "imports": {
+        "Begin__15ExtraFileUpdateFv": "BeginExtraFileUpdate",
+        "Complete__10FileUpdateFv": "SkipFileUpdateCompletion",
+        "Finish__15ExtraFileUpdateFv": "FinishExtraFileUpdate",
+        "Begin__16CommonFileUpdateFv": "fn_80154604",
+        "Complete__16CommonFileUpdateFv": "SkipCommonFileUpdateCompletion",
+        "Finish__16CommonFileUpdateFv": "fn_801546A8",
+        "Begin__10FileUpdateFv": "SkipFileUpdateBegin",
+        "Finish__10FileUpdateFv": "SkipFileUpdateFinish"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "ExtraFileUpdate": {
+      "symbols": [
+        "extraUpdate"
+      ],
+      "exports": {
+        "extraUpdate": "lbl_80349458"
+      }
+    }
+  }
+}

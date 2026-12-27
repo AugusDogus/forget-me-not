@@ -1,0 +1,62 @@
+{
+  "source": "wlp2/methods/Logic0000D0F8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0000D0F8": {
+      "symbols": [
+        "RequestHybridCropNaming"
+      ],
+      "imports": {
+        "@55": "lbl_3_rodata_16BC",
+        "@56": "lbl_3_rodata_16C8",
+        "GetCropSpecies": "Species__8CropItemCFv",
+        "@171": "jumptable_3_data_43D8"
+      }
+    },
+    "Logic_0000DCE8": {
+      "symbols": [
+        "StartHybridInspectionItemReturn"
+      ]
+    },
+    "Logic_0000DFE4": {
+      "symbols": [
+        "ValidateAndCrossHybridItems"
+      ]
+    },
+    "Logic_0000E0CC": {
+      "symbols": [
+        "ResolveHybridParentTraits"
+      ],
+      "imports": {
+        "GetCropSpecies": "Species__8CropItemCFv"
+      }
+    },
+    "Data_000043D8": {
+      "symbols": [
+        "@171"
+      ],
+      "exports": {
+        "@171": "jumptable_3_data_43D8"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Constants_000016BC": {
+      "symbols": [
+        "@55",
+        "@56"
+      ],
+      "exports": {
+        "@55": "lbl_3_rodata_16BC",
+        "@56": "lbl_3_rodata_16C8"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    }
+  }
+}

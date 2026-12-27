@@ -1,0 +1,41 @@
+{
+  "source": "libs/kar/src/sysdolphin/id.c",
+  "units": {
+    "id": {
+      "symbols": [
+        "HSD_IDInsertToTable",
+        "HSD_IDRemoveByIDFromTable",
+        "HSD_IDGetDataFromTable"
+      ],
+      "imports": {
+        "HSD_IDDefaultTable": "lbl_80341794",
+        "IDAssertEntry": "lbl_80348EB8",
+        "IDSourceFile": "lbl_80348EB0",
+        "hsdIDAllocData": "lbl_80341768"
+      }
+    },
+    "id_bss_80341768": {
+      "symbols": [
+        "hsdIDAllocData",
+        "HSD_IDDefaultTable"
+      ],
+      "exports": {
+        "hsdIDAllocData": "lbl_80341768",
+        "HSD_IDDefaultTable": "lbl_80341794"
+      }
+    },
+    "id_sdata_80348EB0": {
+      "symbols": [
+        "IDSourceFile",
+        "IDAssertEntry"
+      ],
+      "exports": {
+        "IDSourceFile": "lbl_80348EB0",
+        "IDAssertEntry": "lbl_80348EB8"
+      },
+      "align": {
+        "IDAssertEntry": 4
+      }
+    }
+  }
+}

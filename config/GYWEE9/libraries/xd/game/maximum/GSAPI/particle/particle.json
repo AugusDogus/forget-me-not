@@ -1,0 +1,29 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/particle/particle.cpp",
+  "extra_cflags": [
+    "-lang=c"
+  ],
+  "units": {
+    "particle": {
+      "symbols": [
+        "psGenerateParticleID0",
+        "psGenerateParticle"
+      ],
+      "imports": {
+        "...bss.0": "lbl_80341C20",
+        "@268": "lbl_8034C558",
+        "psGenerateParticle0": "psGenerateParticle0"
+      }
+    },
+    "particle_2": {
+      "symbols": [
+        "psSetPointJObj"
+      ],
+      "imports": {
+        "@361": "lbl_802E81D0",
+        "@362": "lbl_802E81DC",
+        "psPointJObj": "lbl_80342220"
+      }
+    }
+  }
+}

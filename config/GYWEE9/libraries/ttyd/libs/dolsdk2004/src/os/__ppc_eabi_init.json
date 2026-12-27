@@ -1,0 +1,15 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/os/__ppc_eabi_init.c",
+  "units": {
+    "__ppc_eabi_init_80003400": {
+      "symbols": [
+        "__init_hardware"
+      ]
+    },
+    "__ppc_eabi_init_80003424": {
+      "symbols": [
+        "__flush_cache"
+      ]
+    }
+  }
+}

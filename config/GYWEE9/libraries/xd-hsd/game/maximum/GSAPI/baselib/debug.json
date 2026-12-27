@@ -1,0 +1,13 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/baselib/debug.cpp",
+  "units": {
+    "debug_bss_80341958": {
+      "symbols": [
+        "hsd_saved_context"
+      ],
+      "exports": {
+        "hsd_saved_context": "lbl_80341958"
+      }
+    }
+  }
+}

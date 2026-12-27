@@ -1,0 +1,49 @@
+{
+  "source": "game/methods/Logic8018F5C8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8018F5C8": {
+      "symbols": [
+        "Append__14PathBlocks<Ul>FRCUl"
+      ],
+      "exports": {
+        "Append__14PathBlocks<Ul>FRCUl": "AppendPathNodeOffset"
+      },
+      "imports": {
+        "@154": "lbl_802CAFF0",
+        "__nw__10ArrayBlockFUlPCcl": "AllocateArrayBlock",
+        "__vt__10ArrayBlock": "lbl_802A9B70",
+        "__vt__13PathBlock<Ul>": "lbl_802A9B7C"
+      }
+    },
+    "Logic_8018F718": {
+      "symbols": [
+        "Append__24PathBlocks<10PathRecord>FRC10PathRecord"
+      ],
+      "exports": {
+        "Append__24PathBlocks<10PathRecord>FRC10PathRecord": "AppendPathRecord"
+      },
+      "imports": {
+        "@154": "lbl_802CAFF0",
+        "__nw__10ArrayBlockFUlPCcl": "AllocateArrayBlock",
+        "__vt__10ArrayBlock": "lbl_802A9B70",
+        "__vt__23PathBlock<10PathRecord>": "lbl_802A9B64",
+        "__ct__10PathRecordFv": "ConstructPathRecord"
+      }
+    },
+    "PathArraySource": {
+      "symbols": [
+        "@154"
+      ],
+      "exports": {
+        "@154": "lbl_802CAFF0"
+      },
+      "align": {
+        ".data": 8
+      }
+    }
+  }
+}

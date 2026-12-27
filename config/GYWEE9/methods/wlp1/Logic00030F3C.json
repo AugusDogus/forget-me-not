@@ -1,0 +1,225 @@
+{
+  "source": "wlp1/methods/Logic00030F3C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00030F3C": {
+      "symbols": [
+        "__dt__9DiaryPageFv"
+      ],
+      "exports": {
+        "__dt__9DiaryPageFv": "DestroyDiaryPage"
+      },
+      "imports": {
+        "__vt__9DiaryPage": "lbl_2_data_3494",
+        "Release__9DiaryPageFv": "ReleaseDiaryPage",
+        "__dt__11DiarySpriteFv": "DestroyConsoleItem",
+        "__vt__4Task": "lbl_2_data_CA4",
+        "__vt__11TaskControl": "lbl_2_data_CF4",
+        "__vt__10UpdateTask": "lbl_2_data_D00",
+        "__vt__22ListNode<10UpdateTask>": "lbl_2_data_D14",
+        "Detach__22ListNode<10UpdateTask>Fv": "DetachConsoleUpdateTask",
+        "__vt__8DrawTask": "lbl_2_data_634",
+        "__vt__19ListNode<8DrawTask>": "lbl_2_data_628",
+        "Detach__19ListNode<8DrawTask>Fv": "DetachConsoleDrawTask",
+        "__vt__13ScheduledTask": "lbl_2_data_D20",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_2_data_D3C",
+        "Detach__25ListNode<13ScheduledTask>Fv": "DetachConsoleScheduledTask"
+      }
+    },
+    "Logic_000311B4": {
+      "symbols": [
+        "BeginUpdate__9DiaryPageFUl"
+      ],
+      "exports": {
+        "BeginUpdate__9DiaryPageFUl": "fn_2_311B4"
+      },
+      "imports": {
+        "Update__9DiaryPageFl": "fn_2_3194C"
+      }
+    },
+    "Logic_000312AC": {
+      "symbols": [
+        "Initialize__9DiaryPageFv"
+      ],
+      "exports": {
+        "Initialize__9DiaryPageFv": "InitializeDiaryPage"
+      },
+      "imports": {
+        "@128": "lbl_2_rodata_1594",
+        "@130": "lbl_2_rodata_159C",
+        "Load__9DiaryPageFv": "fn_2_31350",
+        "SetupCamera__9DiaryPageFv": "fn_2_315B8"
+      }
+    },
+    "Logic_00031350": {
+      "symbols": [
+        "Load__9DiaryPageFv"
+      ],
+      "exports": {
+        "Load__9DiaryPageFv": "fn_2_31350"
+      },
+      "imports": {
+        "Release__9DiaryPageFv": "ReleaseDiaryPage",
+        "@135": "lbl_2_data_3474",
+        "@136": "lbl_2_data_3484",
+        "@137": "lbl_2_rodata_15A0",
+        "SetDate__9DiaryPageFll": "fn_2_31790"
+      }
+    },
+    "Logic_00031470": {
+      "symbols": [
+        "Render__9DiaryPageFv"
+      ],
+      "exports": {
+        "Render__9DiaryPageFv": "RenderDiaryPage"
+      },
+      "imports": {
+        "@137": "lbl_2_rodata_15A0",
+        "@145": "lbl_2_rodata_15A4"
+      }
+    },
+    "Logic_000315B8": {
+      "symbols": [
+        "SetupCamera__9DiaryPageFv"
+      ],
+      "exports": {
+        "SetupCamera__9DiaryPageFv": "fn_2_315B8"
+      },
+      "imports": {
+        "@149": "lbl_2_rodata_15A8",
+        "@156": "lbl_2_rodata_15B8",
+        "@155": "lbl_2_rodata_15B4",
+        "@154": "lbl_2_rodata_15C0",
+        "@157": "lbl_2_rodata_15C4",
+        "@158": "lbl_2_rodata_15C8",
+        "@162": "lbl_2_rodata_15D8",
+        "@159": "lbl_2_rodata_15CC",
+        "@160": "lbl_2_rodata_15D0"
+      }
+    },
+    "Logic_00031790": {
+      "symbols": [
+        "SetDate__9DiaryPageFll"
+      ],
+      "exports": {
+        "SetDate__9DiaryPageFll": "fn_2_31790"
+      }
+    },
+    "Logic_0003194C": {
+      "symbols": [
+        "Update__9DiaryPageFl"
+      ],
+      "exports": {
+        "Update__9DiaryPageFl": "fn_2_3194C"
+      },
+      "imports": {
+        "@184": "lbl_2_rodata_15EC",
+        "@183": "lbl_2_rodata_15E8",
+        "@239": "lbl_2_rodata_15F0"
+      }
+    },
+    "Logic_00031350Data": {
+      "symbols": [
+        "@135",
+        "@136"
+      ],
+      "exports": {
+        "@135": "lbl_2_data_3474",
+        "@136": "lbl_2_data_3484"
+      },
+      "align": {
+        ".data": 4,
+        "@136": 4
+      }
+    },
+    "Logic_000312ACConstants": {
+      "symbols": [
+        "@128",
+        "@130",
+        "@137",
+        "@145",
+        "@149",
+        "@155"
+      ],
+      "exports": {
+        "@128": "lbl_2_rodata_1594",
+        "@130": "lbl_2_rodata_159C",
+        "@137": "lbl_2_rodata_15A0",
+        "@145": "lbl_2_rodata_15A4",
+        "@149": "lbl_2_rodata_15A8",
+        "@155": "lbl_2_rodata_15B4"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "Logic_000315B8Constants": {
+      "symbols": [
+        "@156",
+        "@154",
+        "@157",
+        "@158",
+        "@159",
+        "@160",
+        "@162"
+      ],
+      "exports": {
+        "@156": "lbl_2_rodata_15B8",
+        "@154": "lbl_2_rodata_15C0",
+        "@157": "lbl_2_rodata_15C4",
+        "@158": "lbl_2_rodata_15C8",
+        "@159": "lbl_2_rodata_15CC",
+        "@160": "lbl_2_rodata_15D0",
+        "@162": "lbl_2_rodata_15D8"
+      },
+      "align": {
+        ".rodata": 8,
+        "@162": 8
+      }
+    },
+    "Logic_0003194CConstants": {
+      "symbols": [
+        "@183",
+        "@184",
+        "@239"
+      ],
+      "exports": {
+        "@183": "lbl_2_rodata_15E8",
+        "@184": "lbl_2_rodata_15EC",
+        "@239": "lbl_2_rodata_15F0"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "Logic_00030F3CVtable": {
+      "symbols": [
+        "__vt__9DiaryPage"
+      ],
+      "exports": {
+        "__vt__9DiaryPage": "lbl_2_data_3494"
+      },
+      "imports": {
+        "Tick__13ScheduledTaskFUl": "SkipConsoleTaskTick",
+        "EndUpdate__13ScheduledTaskFUl": "SkipConsoleTaskEndUpdate",
+        "Unlink__13ScheduledTaskFv": "UnlinkConsoleScheduledTask",
+        "@24@__dt__9DiaryPageFv": "fn_2_31A98",
+        "@24@Draw__9DiaryPageFUl": "fn_2_31A90",
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "@48@__dt__9DiaryPageFv": "fn_2_31AA0",
+        "LateUpdate__10UpdateTaskFUl": "SkipConsoleTaskLateUpdate",
+        "Unlink__10UpdateTaskFv": "UnlinkConsoleUpdateTask",
+        "@72@__dt__9DiaryPageFv": "fn_2_31AA8",
+        "Draw__9DiaryPageFUl": "DrawDiaryPage",
+        "BeginUpdate__9DiaryPageFUl": "fn_2_311B4",
+        "__dt__9DiaryPageFv": "DestroyDiaryPage"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

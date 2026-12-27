@@ -1,0 +1,54 @@
+{
+  "source": "game/methods/Destroy8012.cpp",
+  "units": {
+    "Destroy_80126988": {
+      "symbols": [
+        "__dt__14Class_802C0D4CFv",
+        "__vt__14Class_802C0D4C"
+      ],
+      "exports": {
+        "__dt__14Class_802C0D4CFv": "fn_80126988",
+        "__vt__14Class_802C0D4C": "lbl_802C0D4C"
+      }
+    },
+    "Destroy_80126A34": {
+      "symbols": [
+        "__dt__16DialogueMenuDrawFv",
+        "__vt__16DialogueMenuDraw"
+      ],
+      "imports": {
+        "Draw__16DialogueMenuDrawFUl": "DrawDialogueItemMenu",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask"
+      },
+      "exports": {
+        "__dt__16DialogueMenuDrawFv": "fn_80126A34",
+        "__vt__16DialogueMenuDraw": "lbl_802C0D58"
+      }
+    },
+    "Destroy_8012BB7C": {
+      "symbols": [
+        "__dt__14Class_802C1100Fv",
+        "__dt__14Class_802C1114Fv",
+        "__dt__14Class_802C1128Fv",
+        "__dt__14Class_802C113CFv",
+        "__dt__14Class_802C1150Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802979B8": "__vt__19ListNode<8DrawTask>",
+        "__vt__14Class_802979A4": "__vt__8DrawTask",
+        "__vt__14Class_802C1100": "lbl_802C1100",
+        "__vt__14Class_802C1114": "lbl_802C1114",
+        "__vt__14Class_802C1128": "lbl_802C1128",
+        "__vt__14Class_802C113C": "lbl_802C113C",
+        "__vt__14Class_802C1150": "lbl_802C1150"
+      },
+      "exports": {
+        "__dt__14Class_802C1100Fv": "fn_8012BB7C",
+        "__dt__14Class_802C1114Fv": "fn_8012BBF8",
+        "__dt__14Class_802C1128Fv": "fn_8012BC74",
+        "__dt__14Class_802C113CFv": "fn_8012BCF0",
+        "__dt__14Class_802C1150Fv": "fn_8012BD6C"
+      }
+    }
+  }
+}

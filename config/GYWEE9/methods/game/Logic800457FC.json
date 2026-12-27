@@ -1,0 +1,223 @@
+{
+  "source": "game/methods/Logic800457FC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_800457FC": {
+      "symbols": [
+        "BeginPlayerExitApproach"
+      ],
+      "imports": {
+        "@84": "lbl_8034A2B8",
+        "@85": "lbl_8034A2BC",
+        "@86": "lbl_8034A2C0",
+        "@87": "lbl_8034A2C4"
+      }
+    },
+    "Logic_8004590C": {
+      "symbols": [
+        "UpdatePlayerExitApproach"
+      ]
+    },
+    "Logic_800459D0": {
+      "symbols": [
+        "FinishPlayerExitApproach"
+      ],
+      "imports": {
+        "@115": "lbl_8034A2C8"
+      }
+    },
+    "Logic_80045AA0": {
+      "symbols": [
+        "SignalPlayerDoorOpening"
+      ],
+      "imports": {
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@86": "lbl_8034A2C0"
+      }
+    },
+    "Logic_80045BB0": {
+      "symbols": [
+        "SignalPlayerOpenPassage"
+      ],
+      "imports": {
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@86": "lbl_8034A2C0"
+      }
+    },
+    "Logic_80045C60": {
+      "symbols": [
+        "PutDownCarriedActorAtExit"
+      ],
+      "imports": {
+        "@115": "lbl_8034A2C8",
+        "@162": "lbl_8024ED08",
+        "@186": "lbl_8034A2CC",
+        "@187": "lbl_8034A2D0",
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@86": "lbl_8034A2C0"
+      }
+    },
+    "Logic_80046000": {
+      "symbols": [
+        "SignalPlayerPassageArrival"
+      ],
+      "imports": {
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@86": "lbl_8034A2C0",
+        "@115": "lbl_8034A2C8"
+      }
+    },
+    "Logic_80046150": {
+      "symbols": [
+        "MovePlayerThroughPassage"
+      ]
+    },
+    "Logic_800462F8": {
+      "symbols": [
+        "ResolveWelcomushPrompt"
+      ],
+      "imports": {
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@86": "lbl_8034A2C0"
+      }
+    },
+    "Logic_800463E0": {
+      "symbols": [
+        "PickUpWelcomush"
+      ],
+      "imports": {
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@86": "lbl_8034A2C0"
+      }
+    },
+    "Logic_80046744": {
+      "symbols": [
+        "BeginOuterBarnGateApproach"
+      ],
+      "imports": {
+        "@291": "lbl_8034A2F8",
+        "@286": "lbl_8034A2E4",
+        "@287": "lbl_8034A2E8",
+        "@288": "lbl_8034A2EC",
+        "@289": "lbl_8034A2F0",
+        "@87": "lbl_8034A2C4"
+      }
+    },
+    "Logic_80046870": {
+      "symbols": [
+        "UpdatePlayerBarnGateWalk"
+      ]
+    },
+    "Logic_80046938": {
+      "symbols": [
+        "SignalBarnGateArrival"
+      ],
+      "imports": {
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@86": "lbl_8034A2C0"
+      }
+    },
+    "Logic_80046A40": {
+      "symbols": [
+        "WalkThroughBarnGateInward"
+      ],
+      "imports": {
+        "@291": "lbl_8034A2F8",
+        "@351": "lbl_8034A304",
+        "@87": "lbl_8034A2C4"
+      }
+    },
+    "Logic_80046B3C": {
+      "symbols": [
+        "BeginInnerBarnGateApproach"
+      ],
+      "imports": {
+        "@291": "lbl_8034A2F8",
+        "@351": "lbl_8034A304",
+        "@373": "lbl_8034A308",
+        "@87": "lbl_8034A2C4"
+      }
+    },
+    "Logic_80046C5C": {
+      "symbols": [
+        "WalkThroughBarnGateOutward"
+      ],
+      "imports": {
+        "@291": "lbl_8034A2F8",
+        "@286": "lbl_8034A2E4",
+        "@287": "lbl_8034A2E8",
+        "@87": "lbl_8034A2C4"
+      }
+    },
+    "PlayerDropPose": {
+      "symbols": [
+        "@162"
+      ],
+      "exports": {
+        "@162": "lbl_8024ED08"
+      }
+    },
+    "Constants_8034A2B8": {
+      "symbols": [
+        "@84",
+        "@85",
+        "@86",
+        "@87",
+        "@115",
+        "@186",
+        "@187"
+      ],
+      "exports": {
+        "@84": "lbl_8034A2B8",
+        "@85": "lbl_8034A2BC",
+        "@86": "lbl_8034A2C0",
+        "@87": "lbl_8034A2C4",
+        "@115": "lbl_8034A2C8",
+        "@186": "lbl_8034A2CC",
+        "@187": "lbl_8034A2D0"
+      }
+    },
+    "Constants_8034A2E4": {
+      "symbols": [
+        "@286",
+        "@287",
+        "@288",
+        "@289"
+      ],
+      "exports": {
+        "@286": "lbl_8034A2E4",
+        "@287": "lbl_8034A2E8",
+        "@288": "lbl_8034A2EC",
+        "@289": "lbl_8034A2F0"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Constants_8034A2F8": {
+      "symbols": [
+        "@291"
+      ],
+      "exports": {
+        "@291": "lbl_8034A2F8"
+      }
+    },
+    "Constants_8034A304": {
+      "symbols": [
+        "@351",
+        "@373"
+      ],
+      "exports": {
+        "@351": "lbl_8034A304",
+        "@373": "lbl_8034A308"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

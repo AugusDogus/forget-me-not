@@ -1,0 +1,74 @@
+{
+  "source": "wlp1/methods/Leaf0002.cpp",
+  "units": {
+    "Leaf_00010D70": {
+      "symbols": [
+        "IgnoreStorageTabSwitch",
+        "IgnoreStorageTabChange",
+        "IgnoreStorageNextCommand",
+        "IgnoreStoragePreviousCommand",
+        "GetDefaultStorageLabel",
+        "AllowStorageItemSelection",
+        "GetDefaultStorageDescription",
+        "SetMode__10MenuWidgetFl",
+        "IgnoreStorageButton",
+        "IgnoreStorageFocus"
+      ],
+      "exports": {
+        "SetMode__10MenuWidgetFl": "fn_2_10D98"
+      }
+    },
+    "Leaf_000115A4": {
+      "symbols": [
+        "IgnoreRefrigeratorInitialization"
+      ]
+    },
+    "Leaf_00011AAC": {
+      "symbols": [
+        "InitializeFoodStockPage"
+      ]
+    },
+    "Leaf_0001503C": {
+      "symbols": [
+        "OnNameEntryMenuDraw"
+      ]
+    },
+    "Leaf_00016860": {
+      "symbols": [
+        "IgnoreNameEntryButton",
+        "IgnoreNameEntryFocus"
+      ]
+    },
+    "Leaf_00016998": {
+      "symbols": [
+        "IgnoreConsoleTextNewLine"
+      ]
+    },
+    "Leaf_00017878": {
+      "symbols": [
+        "OnShopMenuDraw"
+      ]
+    },
+    "Leaf_00010D70Vtable": {
+      "symbols": [
+        "__vt__10MenuWidget"
+      ],
+      "exports": {
+        "__vt__10MenuWidget": "lbl_2_data_33DC"
+      },
+      "imports": {
+        "GetPass5__10MenuWidgetFv": "fn_2_30CA8",
+        "GetPass4__10MenuWidgetFv": "fn_2_30CA0",
+        "GetPass3__10MenuWidgetFv": "fn_2_30C98",
+        "GetPass2__10MenuWidgetFv": "fn_2_30C90",
+        "GetPass1__10MenuWidgetFv": "fn_2_30C88",
+        "GetPass0__10MenuWidgetFv": "fn_2_30C80",
+        "Update__10MenuWidgetFP11TaskManager": "fn_2_30C78",
+        "SetMode__10MenuWidgetFl": "fn_2_10D98"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

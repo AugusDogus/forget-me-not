@@ -1,0 +1,37 @@
+{
+  "source": "libs/kar/src/sysdolphin/object.c",
+  "units": {
+    "object": {
+      "symbols": [
+        "ObjInfoInit"
+      ],
+      "imports": {
+        "HSD_ObjClassName": "lbl_80348F20",
+        "hsdClass": "lbl_802E7B78",
+        "hsdObj": "lbl_802E7A80",
+        "hsdObj_library_string": "lbl_802E7ABC"
+      }
+    },
+    "object_data_802E7A80": {
+      "symbols": [
+        "hsdObj",
+        "hsdObj_library_string"
+      ],
+      "exports": {
+        "hsdObj": "lbl_802E7A80",
+        "hsdObj_library_string": "lbl_802E7ABC"
+      },
+      "imports": {
+        "ObjInfoInit": "ObjInfoInit"
+      }
+    },
+    "object_sdata_80348F20": {
+      "symbols": [
+        "HSD_ObjClassName"
+      ],
+      "exports": {
+        "HSD_ObjClassName": "lbl_80348F20"
+      }
+    }
+  }
+}

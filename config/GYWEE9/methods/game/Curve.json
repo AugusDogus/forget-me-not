@@ -1,0 +1,21 @@
+{
+  "source": "game/Curve.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "Curve": {
+      "symbols": [
+        "SampleCurve__FPC10CurvePointUlf",
+        "@29"
+      ],
+      "align": {
+        ".sdata2": 4
+      },
+      "exports": {
+        "@29": "lbl_8034B1E0"
+      }
+    }
+  }
+}

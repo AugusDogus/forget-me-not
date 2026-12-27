@@ -1,0 +1,19 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/Chorus/chorus_fx.c",
+  "units": {
+    "chorus_fx": {
+      "symbols": [
+        "do_src1",
+        "do_src2",
+        "sndAuxCallbackChorus",
+        "rsmpTab12khz",
+        "i2fMagic"
+      ],
+      "exports": {
+        "do_src1": "do_src1",
+        "do_src2": "do_src2",
+        "i2fMagic": "lbl_8034C218"
+      }
+    }
+  }
+}

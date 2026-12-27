@@ -1,0 +1,53 @@
+{
+  "source": "game/AnimalChase.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "AnimalMotionPoints": {
+      "symbols": [
+        "@29",
+        "@30",
+        "@31"
+      ],
+      "exports": {
+        "@29": "lbl_8034CF48",
+        "@30": "lbl_8034CF50",
+        "@31": "lbl_8034CF58"
+      }
+    },
+    "Logic_8012CBA4": {
+      "symbols": [
+        "ChooseAnimalChaseTarget"
+      ],
+      "imports": {
+        "@100": "lbl_8034B194",
+        "@29": "lbl_8034CF48",
+        "@30": "lbl_8034CF50",
+        "@31": "lbl_8034CF58",
+        "@101": "lbl_8034B198",
+        "@102": "lbl_8034B148",
+        "@103": "lbl_8034B19C",
+        "@107": "lbl_8034B170",
+        "@104": "lbl_8034B168",
+        "@109": "lbl_8034B178"
+      }
+    },
+    "Constants_8034B194": {
+      "symbols": [
+        "@100",
+        "@101",
+        "@103"
+      ],
+      "exports": {
+        "@100": "lbl_8034B194",
+        "@101": "lbl_8034B198",
+        "@103": "lbl_8034B19C"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "source": "wlp1/methods/Logic00025C90.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00025C90": {
+      "symbols": [
+        "ShowAnimalOrderCategories"
+      ],
+      "imports": {
+        "Assign__9OrderTextFPCUc": "AssignTextBufferMessage",
+        "@17": "lbl_2_rodata_1308",
+        "@18": "lbl_2_rodata_1328"
+      }
+    },
+    "Logic_00025DC8": {
+      "symbols": [
+        "ShowCattlePurchaseOptions"
+      ],
+      "imports": {
+        "__ct__11OrderFormatFv": "ConstructMessageFormatter",
+        "Size__11OrderFormatFPCUc": "MeasureFormattedMessageBytes",
+        "Reserve__9OrderTextFUl": "ReserveTextBuffer",
+        "Data__9OrderTextCFv": "GetTextBufferData",
+        "Write__11OrderFormatFPUcPCUc": "FormatMessageIntoBuffer",
+        "__vt__11OrderFormat": "consoleMessageFormatterVtable",
+        "@17": "lbl_2_rodata_1308",
+        "@18": "lbl_2_rodata_1328"
+      }
+    }
+  }
+}

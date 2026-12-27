@@ -1,0 +1,13 @@
+{
+  "source": "game/methods/Actions8018E434.cpp",
+  "units": {
+    "Actions_8018E434": {
+      "symbols": [
+        "ClearRouteSearchQueues"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

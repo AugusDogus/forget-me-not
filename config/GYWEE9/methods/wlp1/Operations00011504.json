@@ -1,0 +1,71 @@
+{
+  "source": "wlp1/methods/Operations00011504.cpp",
+  "units": {
+    "Operations_00011504": {
+      "symbols": [
+        "CanStoreInRefrigerator"
+      ],
+      "imports": {
+        "itemTableBytes": "itemTable"
+      }
+    },
+    "Operations_00011A0C": {
+      "symbols": [
+        "CanStoreInFoodStock"
+      ],
+      "imports": {
+        "itemTableBytes": "itemTable"
+      }
+    },
+    "Operations_00012C90": {
+      "symbols": [
+        "DairyPageAcceptsItem"
+      ],
+      "imports": {
+        "itemTableBytes": "itemTable"
+      }
+    },
+    "Operations_00014F7C": {
+      "symbols": [
+        "UpdateNameEntryMenu"
+      ],
+      "imports": {
+        "@52": "jumptable_2_data_1B08"
+      }
+    },
+    "Operations_000177B8": {
+      "symbols": [
+        "UpdateShopMenu"
+      ],
+      "imports": {
+        "@71": "jumptable_2_data_1C28"
+      }
+    },
+    "Operations_00014F7CData": {
+      "symbols": [
+        "@52"
+      ],
+      "exports": {
+        "@52": "jumptable_2_data_1B08"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Operations_000177B8Data": {
+      "symbols": [
+        "@71"
+      ],
+      "exports": {
+        "@71": "jumptable_2_data_1C28"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

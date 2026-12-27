@@ -1,0 +1,29 @@
+{
+  "source": "game/methods/Logic80067D14.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80067D14": {
+      "symbols": [
+        "DispatchResidentActionSequenceStep"
+      ],
+      "imports": {
+        "__ct__14Class_802A9B18Fl": "ConstructResidentMotionSchedule",
+        "Empty__14Class_802A9B18CFv": "IsResidentMotionScheduleEmpty",
+        "At__14Class_802A9B18CFUl": "GetResidentMotionRule",
+        "At__14Class_802A9B30CFUl": "GetResidentMotionCommand",
+        "__ct__14Class_802C4620FRC14Class_802C4620": "CopyMotionCommand",
+        "__dt__14Class_802C4620Fv": "fn_8014757C",
+        "__vt__14Class_802A9B30": "lbl_802A9B30",
+        "Destination__14Class_802C4620CFv": "GetMotionCommandDestination",
+        "__ct__14Class_802A9810FRC14Class_802A9810": "ConstructMotionTargetCopy",
+        "__vt__14Class_802A9810": "lbl_802A9810",
+        "Location__14Class_802A9810CFv": "GetMotionTargetLocation",
+        "Action__14Class_802C4620CFUl": "GetMotionCommandActionId",
+        "__vt__14Class_802A9B18": "lbl_802A9B18"
+      }
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "source": "wlp1/methods/Destroy0002.cpp",
+  "units": {
+    "Destroy_00010F8C": {
+      "symbols": [
+        "__dt__11Class_2_D00Fv",
+        "__dt__11Class_2_D20Fv",
+        "__dt__11Class_2_C90Fv",
+        "__dt__11Class_2_CF4Fv",
+        "__dt__11Class_2_D14Fv",
+        "__dt__11Class_2_D3CFv"
+      ],
+      "imports": {
+        "__vt__11Class_2_D00": "lbl_2_data_D00",
+        "__vt__11Class_2_D14": "lbl_2_data_D14",
+        "__vt__11Class_2_D20": "lbl_2_data_D20",
+        "__vt__11Class_2_D3C": "lbl_2_data_D3C",
+        "__vt__11Class_2_C90": "lbl_2_data_C90",
+        "__vt__11Class_2_634": "lbl_2_data_634",
+        "__vt__11Class_2_628": "lbl_2_data_628",
+        "__vt__11Class_2_CF4": "lbl_2_data_CF4"
+      },
+      "exports": {
+        "__dt__11Class_2_D00Fv": "fn_2_10F8C",
+        "__dt__11Class_2_D20Fv": "fn_2_10FF8",
+        "__dt__11Class_2_C90Fv": "fn_2_11064",
+        "__dt__11Class_2_CF4Fv": "fn_2_110E0",
+        "__dt__11Class_2_D14Fv": "fn_2_11128",
+        "__dt__11Class_2_D3CFv": "fn_2_11184"
+      }
+    },
+    "Destroy_00014238": {
+      "symbols": [
+        "__dt__12Class_2_1BC8Fv"
+      ],
+      "imports": {
+        "__vt__12Class_2_1BC8": "lbl_2_data_1BC8",
+        "__vt__11Class_2_634": "lbl_2_data_634",
+        "__vt__11Class_2_628": "lbl_2_data_628"
+      },
+      "exports": {
+        "__dt__12Class_2_1BC8Fv": "fn_2_14238"
+      }
+    },
+    "Destroy_00016950": {
+      "symbols": [
+        "__dt__12Class_2_1BA8Fv"
+      ],
+      "imports": {
+        "__vt__12Class_2_1BA8": "lbl_2_data_1BA8"
+      },
+      "exports": {
+        "__dt__12Class_2_1BA8Fv": "fn_2_16950"
+      }
+    },
+    "Destroy_00010F8CVtable": {
+      "symbols": [
+        "__vt__11Class_2_CF4"
+      ],
+      "exports": {
+        "__vt__11Class_2_CF4": "lbl_2_data_CF4"
+      },
+      "imports": {
+        "__dt__11Class_2_CF4Fv": "fn_2_110E0"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Destroy_00010F8CVtable_0D14": {
+      "symbols": [
+        "__vt__11Class_2_D14"
+      ],
+      "exports": {
+        "__vt__11Class_2_D14": "lbl_2_data_D14"
+      },
+      "imports": {
+        "__dt__11Class_2_D14Fv": "fn_2_11128"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Destroy_00010F8CVtable_0D3C": {
+      "symbols": [
+        "__vt__11Class_2_D3C"
+      ],
+      "exports": {
+        "__vt__11Class_2_D3C": "lbl_2_data_D3C"
+      },
+      "imports": {
+        "__dt__11Class_2_D3CFv": "fn_2_11184"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Destroy_00010F8CVtable_0C90": {
+      "symbols": [
+        "__vt__11Class_2_C90"
+      ],
+      "exports": {
+        "__vt__11Class_2_C90": "lbl_2_data_C90"
+      },
+      "imports": {
+        "__dt__11Class_2_C90Fv": "fn_2_11064",
+        "Unlink__11Class_2_634Fv": "UnlinkConsoleDrawTask",
+        "Draw__11Class_2_C90FUl": "DrawClippedLabelWindow"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Destroy_00010F8CVtable_0D00": {
+      "symbols": [
+        "__vt__11Class_2_D00"
+      ],
+      "exports": {
+        "__vt__11Class_2_D00": "lbl_2_data_D00"
+      },
+      "imports": {
+        "__dt__11Class_2_D00Fv": "fn_2_10F8C",
+        "Unlink__11Class_2_D00Fv": "UnlinkConsoleUpdateTask",
+        "LateUpdate__11Class_2_D00FUl": "SkipConsoleTaskLateUpdate"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Destroy_00010F8CVtable_0D20": {
+      "symbols": [
+        "__vt__11Class_2_D20"
+      ],
+      "exports": {
+        "__vt__11Class_2_D20": "lbl_2_data_D20"
+      },
+      "imports": {
+        "__dt__11Class_2_D20Fv": "fn_2_10FF8",
+        "Unlink__11Class_2_D20Fv": "UnlinkConsoleScheduledTask",
+        "EndUpdate__11Class_2_D20FUl": "SkipConsoleTaskEndUpdate",
+        "Tick__11Class_2_D20FUl": "SkipConsoleTaskTick"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Destroy_00014238Vtable": {
+      "symbols": [
+        "__vt__12Class_2_1BC8"
+      ],
+      "exports": {
+        "__vt__12Class_2_1BC8": "lbl_2_data_1BC8"
+      },
+      "imports": {
+        "__dt__12Class_2_1BC8Fv": "fn_2_14238",
+        "Unlink__11Class_2_634Fv": "UnlinkConsoleDrawTask",
+        "Draw__12Class_2_1BC8FUl": "DrawNameEntryText"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Destroy_00016950Vtable": {
+      "symbols": [
+        "__vt__12Class_2_1BA8"
+      ],
+      "exports": {
+        "__vt__12Class_2_1BA8": "lbl_2_data_1BA8"
+      },
+      "imports": {
+        "NewLine__12Class_2_1BA8Fv": "IgnoreConsoleTextNewLine",
+        "__dt__12Class_2_1BA8Fv": "fn_2_16950"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

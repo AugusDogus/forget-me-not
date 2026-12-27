@@ -1,0 +1,36 @@
+{
+  "source": "game/methods/Logic800F2650.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800F2650": {
+      "symbols": [
+        "RefreshRucksackEquippedPreview"
+      ],
+      "imports": {
+        "@29": "lbl_8034ADE0",
+        "@30": "lbl_8034ADE4",
+        "@31": "lbl_8034ADE8"
+      }
+    },
+    "Logic_800F620C": {
+      "symbols": [
+        "DispatchMapMenuInput"
+      ]
+    },
+    "Constants_8034ADE0": {
+      "symbols": [
+        "@29",
+        "@30",
+        "@31"
+      ],
+      "exports": {
+        "@29": "lbl_8034ADE0",
+        "@30": "lbl_8034ADE4",
+        "@31": "lbl_8034ADE8"
+      }
+    }
+  }
+}

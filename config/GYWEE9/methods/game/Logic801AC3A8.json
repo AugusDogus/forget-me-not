@@ -1,0 +1,58 @@
+{
+  "source": "game/methods/Logic801AC3A8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_801AC3A8": {
+      "symbols": [
+        "__ct__11LinkManagerFv"
+      ],
+      "exports": {
+        "__ct__11LinkManagerFv": "fn_801AC3A8"
+      },
+      "imports": {
+        "__vt__11LinkManager": "lbl_802DF7E8",
+        "@69": "lbl_802DF7D8",
+        "__vt__10LinkSource": "lbl_802DFA40",
+        "__ct__10LinkPacketFP10LinkSource": "ConstructLinkPacket",
+        "__ct__12LinkProtocolFv": "fn_801A8D30",
+        "__vt__9CableLink": "lbl_802DF93C",
+        "__vt__8GameLink": "lbl_802DF838"
+      }
+    },
+    "Logic_801AC608": {
+      "symbols": [
+        "__dt__11LinkManagerFv"
+      ],
+      "exports": {
+        "__dt__11LinkManagerFv": "DestroyLinkManager"
+      },
+      "imports": {
+        "__vt__11LinkManager": "lbl_802DF7E8",
+        "__dt__10LinkPacketFv": "DestroyLinkPacket",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "LinkManagerData": {
+      "symbols": [
+        "@69",
+        "__vt__11LinkManager"
+      ],
+      "exports": {
+        "@69": "lbl_802DF7D8",
+        "__vt__11LinkManager": "lbl_802DF7E8"
+      },
+      "imports": {
+        "__dt__11LinkManagerFv": "DestroyLinkManager",
+        "BeginUpdate__11LinkManagerFUl": "BeginLinkManagerUpdate",
+        "@24@__dt__11LinkManagerFv": "fn_801AD3E4",
+        "@48@__dt__11LinkManagerFv": "fn_801AD3EC",
+        "@72@__dt__11LinkManagerFv": "fn_801AD3F4"
+      }
+    }
+  }
+}

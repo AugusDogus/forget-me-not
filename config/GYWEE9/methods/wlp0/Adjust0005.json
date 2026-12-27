@@ -1,0 +1,67 @@
+{
+  "source": "wlp0/methods/Adjust0005.cpp",
+  "units": {
+    "Adjust_0002EC5C": {
+      "symbols": [
+        "@24@Dispatch__13Entry_1_2EC5CFv",
+        "@132@16@Dispatch__13Entry_1_2EC64Fv",
+        "@48@Dispatch__13Entry_1_2EC78Fv",
+        "@112@Dispatch__13Entry_1_2EC80Fv",
+        "@24@Dispatch__13Entry_1_2EC88Fv",
+        "@268@16@Dispatch__13Entry_1_2EC90Fv",
+        "@268@16@Dispatch__13Entry_1_2ECA4Fv",
+        "@268@16@Dispatch__13Entry_1_2ECB8Fv",
+        "@48@Dispatch__13Entry_1_2ECCCFv",
+        "@112@Dispatch__13Entry_1_2ECD4Fv",
+        "@132@Dispatch__13Entry_1_2ECDCFv",
+        "@132@Dispatch__13Entry_1_2ECE4Fv",
+        "@132@Dispatch__13Entry_1_2ECECFv",
+        "@156@Dispatch__13Entry_1_2ECF4Fv",
+        "@156@Dispatch__13Entry_1_2ECFCFv",
+        "@180@Dispatch__13Entry_1_2ED04Fv",
+        "@204@Dispatch__13Entry_1_2ED0CFv",
+        "@132@Dispatch__13Entry_1_2ED14Fv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_1_2EC5CFv": "DestroyMiniFacilityBase",
+        "Dispatch__13Entry_1_2EC64Fv": "DestroyMiniFacilityBase",
+        "Dispatch__13Entry_1_2EC78Fv": "DestroyMiniFacilityBase",
+        "Dispatch__13Entry_1_2EC80Fv": "DestroyMiniFacilityBase",
+        "Dispatch__13Entry_1_2EC88Fv": "DestroyMiniFacility",
+        "Dispatch__13Entry_1_2EC90Fv": "HandleMiniFacilityEvent",
+        "Dispatch__13Entry_1_2ECA4Fv": "DescribeMiniFacilityPrompt",
+        "Dispatch__13Entry_1_2ECB8Fv": "DestroyMiniFacility",
+        "Dispatch__13Entry_1_2ECCCFv": "DestroyMiniFacility",
+        "Dispatch__13Entry_1_2ECD4Fv": "DestroyMiniFacility",
+        "Dispatch__13Entry_1_2ECDCFv": "TickMiniFacility",
+        "Dispatch__13Entry_1_2ECE4Fv": "EndMiniFacilityUpdate",
+        "Dispatch__13Entry_1_2ECECFv": "BeginMiniFacilityUpdate",
+        "Dispatch__13Entry_1_2ECF4Fv": "DrawMiniFacility",
+        "Dispatch__13Entry_1_2ECFCFv": "DestroyMiniFacility",
+        "Dispatch__13Entry_1_2ED04Fv": "DestroyMiniFacility",
+        "Dispatch__13Entry_1_2ED0CFv": "DestroyMiniFacility",
+        "Dispatch__13Entry_1_2ED14Fv": "DestroyMiniFacility"
+      },
+      "exports": {
+        "@24@Dispatch__13Entry_1_2EC5CFv": "fn_1_2EC5C",
+        "@132@16@Dispatch__13Entry_1_2EC64Fv": "fn_1_2EC64",
+        "@48@Dispatch__13Entry_1_2EC78Fv": "fn_1_2EC78",
+        "@112@Dispatch__13Entry_1_2EC80Fv": "fn_1_2EC80",
+        "@24@Dispatch__13Entry_1_2EC88Fv": "fn_1_2EC88",
+        "@268@16@Dispatch__13Entry_1_2EC90Fv": "fn_1_2EC90",
+        "@268@16@Dispatch__13Entry_1_2ECA4Fv": "fn_1_2ECA4",
+        "@268@16@Dispatch__13Entry_1_2ECB8Fv": "fn_1_2ECB8",
+        "@48@Dispatch__13Entry_1_2ECCCFv": "fn_1_2ECCC",
+        "@112@Dispatch__13Entry_1_2ECD4Fv": "fn_1_2ECD4",
+        "@132@Dispatch__13Entry_1_2ECDCFv": "fn_1_2ECDC",
+        "@132@Dispatch__13Entry_1_2ECE4Fv": "fn_1_2ECE4",
+        "@132@Dispatch__13Entry_1_2ECECFv": "fn_1_2ECEC",
+        "@156@Dispatch__13Entry_1_2ECF4Fv": "fn_1_2ECF4",
+        "@156@Dispatch__13Entry_1_2ECFCFv": "fn_1_2ECFC",
+        "@180@Dispatch__13Entry_1_2ED04Fv": "fn_1_2ED04",
+        "@204@Dispatch__13Entry_1_2ED0CFv": "fn_1_2ED0C",
+        "@132@Dispatch__13Entry_1_2ED14Fv": "fn_1_2ED14"
+      }
+    }
+  }
+}

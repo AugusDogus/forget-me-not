@@ -1,0 +1,84 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/card/CARDBios.c",
+  "units": {
+    "CARDBios": {
+      "symbols": [
+        "__CARDSyncCallback",
+        "__CARDExtHandler",
+        "__CARDExiHandler",
+        "__CARDTxHandler",
+        "__CARDUnlockedHandler",
+        "__CARDEnableInterrupt",
+        "__CARDReadStatus",
+        "__CARDClearStatus",
+        "TimeoutHandler",
+        "Retry",
+        "UnlockedCallback",
+        "__CARDStart",
+        "__CARDReadSegment",
+        "__CARDWritePage",
+        "__CARDEraseSector",
+        "CARDInit",
+        "__CARDGetFontEncode",
+        "__CARDSetDiskID",
+        "__CARDGetControlBlock",
+        "__CARDPutControlBlock",
+        "CARDGetResultCode",
+        "CARDFreeBlocks",
+        "__CARDSync",
+        "OnReset"
+      ],
+      "exports": {
+        "Retry": "Retry",
+        "OnReset": "OnReset_801C5A7C"
+      },
+      "imports": {
+        "...bss.0": "lbl_803188E0",
+        "ResetFunctionInfo": "lbl_802E1790",
+        "__CARDBlock": "lbl_803188E0",
+        "__CARDEncode": "__CARDEncode"
+      }
+    },
+    "CARDBios_data_802E1748": {
+      "symbols": [
+        "@5",
+        "ResetFunctionInfo"
+      ],
+      "exports": {
+        "@5": "lbl_802E1748",
+        "ResetFunctionInfo": "lbl_802E1790"
+      },
+      "imports": {
+        "OnReset": "OnReset_801C5A7C"
+      },
+      "align": {
+        "ResetFunctionInfo": 4
+      }
+    },
+    "CARDBios_bss_803188E0": {
+      "symbols": [
+        "__CARDBlock",
+        "__CARDDiskNone"
+      ],
+      "exports": {
+        "__CARDBlock": "lbl_803188E0"
+      }
+    },
+    "CARDBios_sdata_80348C40": {
+      "symbols": [
+        "__CARDVersion"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E1748"
+      }
+    },
+    "CARDBios_sbss_80349890": {
+      "symbols": [
+        "__CARDEncode"
+      ],
+      "exports": {
+        "__CARDEncode": "__CARDEncode"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source": "libs/kero/src/TRK_MINNOW_DOLPHIN/Portable/serpoll.c",
+  "units": {
+    "serpoll_8022FB9C": {
+      "symbols": [
+        "TRKTerminateSerialHandler"
+      ]
+    },
+    "serpoll_8022FCB0": {
+      "symbols": [
+        "TRKTestForPacket"
+      ],
+      "imports": {
+        "gTRKFramingState": "lbl_80343DC4"
+      }
+    },
+    "serpoll_bss_80343DC0": {
+      "symbols": [
+        "gTRKInputPendingPtr",
+        "gTRKFramingState"
+      ],
+      "exports": {
+        "gTRKFramingState": "lbl_80343DC4"
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/os/OSStopwatch.c",
+  "units": {
+    "OSStopwatch_801B679C": {
+      "symbols": [
+        "OSInitStopwatch"
+      ]
+    },
+    "OSStopwatch_801B67C8": {
+      "symbols": [
+        "OSStartStopwatch"
+      ]
+    },
+    "OSStopwatch_801B6804": {
+      "symbols": [
+        "OSStopStopwatch"
+      ]
+    },
+    "OSStopwatch_801B68D0": {
+      "symbols": [
+        "OSCheckStopwatch"
+      ]
+    },
+    "OSStopwatch_801B6940": {
+      "symbols": [
+        "OSResetStopwatch"
+      ]
+    }
+  }
+}

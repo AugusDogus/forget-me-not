@@ -1,0 +1,47 @@
+{
+  "source": "libs/mkdd/libs/dolphin/os/OSLink.c",
+  "units": {
+    "OSLink": {
+      "symbols": [
+        "OSNotifyLink",
+        "OSNotifyUnlink",
+        "OSSetStringTable",
+        "Relocate"
+      ],
+      "exports": {
+        "OSNotifyLink": "OSNotifyLink",
+        "OSNotifyUnlink": "OSNotifyUnlink",
+        "Relocate": "Relocate"
+      },
+      "imports": {
+        "@62": "lbl_802E0A00"
+      }
+    },
+    "OSLink_2": {
+      "symbols": [
+        "Undo",
+        "OSUnlink",
+        "__OSModuleInit"
+      ],
+      "exports": {
+        "Undo": "Undo"
+      },
+      "imports": {
+        "@167": "lbl_802E0A28"
+      }
+    },
+    "OSLink_data_802E0A00": {
+      "symbols": [
+        "@62",
+        "@167"
+      ],
+      "exports": {
+        "@62": "lbl_802E0A00",
+        "@167": "lbl_802E0A28"
+      },
+      "align": {
+        "@167": 4
+      }
+    }
+  }
+}

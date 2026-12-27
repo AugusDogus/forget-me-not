@@ -1,0 +1,65 @@
+{
+  "source": "game/methods/Leaf8006.cpp",
+  "units": {
+    "Leaf_80064090": {
+      "symbols": [
+        "ResetResidentScheduleFilters"
+      ]
+    },
+    "Leaf_8006D870": {
+      "symbols": [
+        "QueryChildTurnToPlayerTarget"
+      ]
+    },
+    "Leaf_8006DC0C": {
+      "symbols": [
+        "QueryChildWaitForPlayerTarget"
+      ]
+    },
+    "Leaf_8006E034": {
+      "symbols": [
+        "QueryChildWaitExitTarget"
+      ]
+    },
+    "Leaf_8006E110": {
+      "symbols": [
+        "QueryInteractiveChildPickupTarget"
+      ]
+    },
+    "Leaf_8006E308": {
+      "symbols": [
+        "QueryInteractiveChildHoldTarget"
+      ]
+    },
+    "Leaf_8006EAC8": {
+      "symbols": [
+        "QueryHeldChildReactionTarget"
+      ]
+    },
+    "Leaf_8006EDD4": {
+      "symbols": [
+        "QueryInteractiveChildPutDownTarget"
+      ]
+    },
+    "Leaf_8006F4E4": {
+      "symbols": [
+        "CheckChildInteractionDialogueInterrupt"
+      ]
+    },
+    "Leaf_8006F6A4": {
+      "symbols": [
+        "QueryChildPickupTarget"
+      ]
+    },
+    "Leaf_8006F7EC": {
+      "symbols": [
+        "QueryChildCarryTarget"
+      ]
+    },
+    "Leaf_8006FAD4": {
+      "symbols": [
+        "QueryChildPutDownTarget"
+      ]
+    }
+  }
+}

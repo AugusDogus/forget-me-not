@@ -1,0 +1,53 @@
+{
+  "source": "game/methods/Logic80124604.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80124604": {
+      "symbols": [
+        "SelectChildMessage",
+        ".sdata"
+      ],
+      "align": {
+        ".sdata": 4
+      }
+    },
+    "Logic_80124824": {
+      "symbols": [
+        "SelectFirstChildReply"
+      ]
+    },
+    "Logic_801248D8": {
+      "symbols": [
+        "SelectSecondChildReply"
+      ]
+    },
+    "Logic_8012498C": {
+      "symbols": [
+        "SelectThirdChildReply"
+      ]
+    },
+    "Logic_80124CC0": {
+      "symbols": [
+        "RunChildDialogueLineAction"
+      ]
+    },
+    "Logic_80124D90": {
+      "symbols": [
+        "RunFirstChildReplyAction"
+      ]
+    },
+    "Logic_80124E54": {
+      "symbols": [
+        "RunSecondChildReplyAction"
+      ]
+    },
+    "Logic_80124F2C": {
+      "symbols": [
+        "RunThirdChildReplyAction"
+      ]
+    }
+  }
+}

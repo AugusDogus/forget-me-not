@@ -1,0 +1,177 @@
+{
+  "source": "game/methods/Logic800C5360.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800C5360": {
+      "symbols": [
+        "__ct__11LargeAnimalFP9Livestock"
+      ],
+      "exports": {
+        "__ct__11LargeAnimalFP9Livestock": "fn_800C5360"
+      },
+      "imports": {
+        "__vt__19AnimalEventListener": "lbl_80297A50",
+        "__vt__14AnimalIdentity": "lbl_80297A3C",
+        "__ct__14AnimalLocationFlll": "fn_80010904",
+        "__vt__23ListNode<11AnimalActor>": "lbl_802ABF00",
+        "__vt__11AnimalActor": "lbl_802ABF0C",
+        "@137": "lbl_8034AA90",
+        "@138": "lbl_8034AA98",
+        "__vt__11LargeAnimal": "lbl_802B7D70",
+        "__vt__10AnimalBody": "__vt__15LinkedMapObject",
+        "__ct__11AnimalRouteFv": "ConstructWaypointPath",
+        "Move__13AnimalLink<2>FlP3Vec": "SetActorLocation"
+      }
+    },
+    "Logic_800C5684": {
+      "symbols": [
+        "__dt__11LargeAnimalFv"
+      ],
+      "exports": {
+        "__dt__11LargeAnimalFv": "DestroyLargeAnimal"
+      },
+      "imports": {
+        "__vt__11LargeAnimal": "lbl_802B7D70",
+        "__dt__11AnimalRouteFv": "fn_8012D564",
+        "__vt__10AnimalBody": "__vt__15LinkedMapObject",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "__dt__11AnimalActorFv": "fn_800883B0",
+        "__vt__14AnimalIdentity": "lbl_80297A3C",
+        "__vt__19AnimalEventListener": "lbl_80297A50"
+      }
+    },
+    "Logic_800C5BE4": {
+      "symbols": [
+        "Tick__11LargeAnimalFUl"
+      ],
+      "exports": {
+        "Tick__11LargeAnimalFUl": "TickLargeAnimalState"
+      }
+    },
+    "Logic_800C5CE0": {
+      "symbols": [
+        "LateUpdate__11LargeAnimalFUl"
+      ],
+      "exports": {
+        "LateUpdate__11LargeAnimalFUl": "QueueLargeAnimalDraw"
+      },
+      "imports": {
+        "@243": "lbl_8034AA9C",
+        "largeAnimalBoundsMin": "lbl_80250E10",
+        "largeAnimalBoundsMax": "lbl_80250E1C"
+      }
+    },
+    "Logic_800C5E60": {
+      "symbols": [
+        "ResumeLargeAnimalWalkMotion"
+      ],
+      "imports": {
+        "@252": "lbl_8034AAA4",
+        "@251": "lbl_8034AAA0"
+      }
+    },
+    "Logic_800C5F00": {
+      "symbols": [
+        "DispatchLargeAnimalEvent"
+      ],
+      "imports": {
+        "@251": "lbl_8034AAA0"
+      }
+    },
+    "Logic_800C6034": {
+      "symbols": [
+        "SetLargeAnimalState",
+        "@307",
+        "__vt__11LargeAnimal"
+      ],
+      "exports": {
+        "@307": "jumptable_802B7CD0",
+        "__vt__11LargeAnimal": "lbl_802B7D70"
+      },
+      "imports": {
+        "__dt__11LargeAnimalFv": "DestroyLargeAnimal",
+        "@24@__dt__11LargeAnimalFv": "fn_800C652C",
+        "@48@__dt__11LargeAnimalFv": "fn_800C6570",
+        "@112@__dt__11LargeAnimalFv": "fn_800C6578",
+        "CheckPosition__11LargeAnimalFlP3Vec": "CheckLargeAnimalPosition",
+        "@136@__dt__11LargeAnimalFv": "fn_800C65B8",
+        "@136@BeginUpdate__11LargeAnimalFUl": "fn_800C6590",
+        "@136@EndUpdate__11LargeAnimalFUl": "fn_800C6588",
+        "@136@Tick__11LargeAnimalFUl": "fn_800C6580",
+        "@160@__dt__11LargeAnimalFv": "fn_800C65A0",
+        "@160@Draw__11LargeAnimalFUl": "fn_800C6598",
+        "@184@__dt__11LargeAnimalFv": "fn_800C65B0",
+        "@184@LateUpdate__11LargeAnimalFUl": "fn_800C65A8",
+        "BeginUpdate__11LargeAnimalFUl": "BeginLargeAnimalUpdate",
+        "Tick__11LargeAnimalFUl": "TickLargeAnimalState",
+        "EndUpdate__11LargeAnimalFUl": "EndLargeAnimalUpdate",
+        "LateUpdate__11LargeAnimalFUl": "QueueLargeAnimalDraw",
+        "Draw__11LargeAnimalFUl": "DrawLargeAnimal",
+        "Dispatch__11LargeAnimalFP10StateEvent": "DispatchLargeAnimalEvent",
+        "Check__11LargeAnimalFP10StateEvent": "GetLargeAnimalInteraction",
+        "@484@16@__dt__11LargeAnimalFv": "fn_800C655C",
+        "@484@16@Dispatch__11LargeAnimalFP10StateEvent": "fn_800C6534",
+        "@484@16@Check__11LargeAnimalFP10StateEvent": "fn_800C6548"
+      }
+    },
+    "Logic_800C60C0": {
+      "symbols": [
+        "DispatchLargeAnimalCommand"
+      ],
+      "imports": {
+        "largeAnimalTransitions": "lbl_80250D98"
+      }
+    },
+    "Logic_800C61D0": {
+      "symbols": [
+        "PlayLargeAnimalAction"
+      ],
+      "imports": {
+        "@345": "lbl_8034AAA8",
+        "@346": "lbl_8034AAAC"
+      }
+    },
+    "Logic_800C62A4": {
+      "symbols": [
+        "GetLargeAnimalInteraction"
+      ]
+    },
+    "LargeAnimalStates": {
+      "symbols": [
+        "largeAnimalTransitions",
+        "largeAnimalBoundsMin",
+        "largeAnimalBoundsMax"
+      ],
+      "exports": {
+        "largeAnimalTransitions": "lbl_80250D98",
+        "largeAnimalBoundsMin": "lbl_80250E10",
+        "largeAnimalBoundsMax": "lbl_80250E1C"
+      }
+    },
+    "Constants_8034AA90": {
+      "symbols": [
+        "@137",
+        "@138",
+        "@243",
+        "@251",
+        "@252",
+        "@345",
+        "@346"
+      ],
+      "exports": {
+        "@137": "lbl_8034AA90",
+        "@138": "lbl_8034AA98",
+        "@243": "lbl_8034AA9C",
+        "@251": "lbl_8034AAA0",
+        "@252": "lbl_8034AAA4",
+        "@345": "lbl_8034AAA8",
+        "@346": "lbl_8034AAAC"
+      }
+    }
+  }
+}

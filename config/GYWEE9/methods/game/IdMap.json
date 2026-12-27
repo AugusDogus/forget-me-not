@@ -1,0 +1,356 @@
+{
+  "source": "game/IdMap.cpp",
+  "units": {
+    "IdMap_8013B4F0": {
+      "symbols": [
+        "Matches__7ByValueCFPC6IdPair",
+        "Read__7ByValueCFPC6IdPair",
+        "Matches__5ByKeyCFPC6IdPair",
+        "Read__5ByKeyCFPC6IdPair",
+        "FindId<1>__FUlPC6IdPairPC10IdQuery<1>",
+        "FindId<0>__FUlPC6IdPairPC10IdQuery<0>"
+      ]
+    },
+    "IdMap_8013D18C": {
+      "symbols": [
+        "ValueForKey1__15IdMapControllerCFl",
+        "KeyForValue1__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013D2DC": {
+      "symbols": [
+        "ValueForKey2__15IdMapControllerCFl",
+        "KeyForValue2__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013D3BC": {
+      "symbols": [
+        "ValueForKey3__15IdMapControllerCFl",
+        "KeyForValue3__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013D56C": {
+      "symbols": [
+        "ValueForKey4__15IdMapControllerCFl",
+        "KeyForValue4__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013D6C0": {
+      "symbols": [
+        "ValueForKey5__15IdMapControllerCFl",
+        "KeyForValue5__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013D800": {
+      "symbols": [
+        "ValueForKey6__15IdMapControllerCFl",
+        "KeyForValue6__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013D968": {
+      "symbols": [
+        "ValueForKey7__15IdMapControllerCFl",
+        "KeyForValue7__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013DA80": {
+      "symbols": [
+        "ValueForKey8__15IdMapControllerCFl",
+        "KeyForValue8__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013DB60": {
+      "symbols": [
+        "ValueForKey9__15IdMapControllerCFl",
+        "KeyForValue9__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013DCC8": {
+      "symbols": [
+        "ValueForKey10__15IdMapControllerCFl",
+        "KeyForValue10__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013DDDC": {
+      "symbols": [
+        "ValueForKey11__15IdMapControllerCFl",
+        "KeyForValue11__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013DF1C": {
+      "symbols": [
+        "ValueForKey12__15IdMapControllerCFl",
+        "KeyForValue12__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013DFFC": {
+      "symbols": [
+        "ValueForKey13__15IdMapControllerCFl",
+        "KeyForValue13__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013E110": {
+      "symbols": [
+        "ValueForKey14__15IdMapControllerCFl",
+        "KeyForValue14__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013E1E0": {
+      "symbols": [
+        "ValueForKey15__15IdMapControllerCFl",
+        "KeyForValue15__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013E2B0": {
+      "symbols": [
+        "ValueForKey16__15IdMapControllerCFl",
+        "KeyForValue16__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013E380": {
+      "symbols": [
+        "ValueForKey17__15IdMapControllerCFl",
+        "KeyForValue17__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013E48C": {
+      "symbols": [
+        "ValueForKey18__15IdMapControllerCFl",
+        "KeyForValue18__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013E56C": {
+      "symbols": [
+        "ValueForKey19__15IdMapControllerCFl",
+        "KeyForValue19__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013E69C": {
+      "symbols": [
+        "ValueForKey20__15IdMapControllerCFl",
+        "KeyForValue20__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013E77C": {
+      "symbols": [
+        "ValueForKey21__15IdMapControllerCFl",
+        "KeyForValue21__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013E84C": {
+      "symbols": [
+        "ValueForKey22__15IdMapControllerCFl",
+        "KeyForValue22__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013E91C": {
+      "symbols": [
+        "ValueForKey23__15IdMapControllerCFl",
+        "KeyForValue23__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013E9EC": {
+      "symbols": [
+        "ValueForKey24__15IdMapControllerCFl",
+        "KeyForValue24__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013EAE4": {
+      "symbols": [
+        "ValueForKey25__15IdMapControllerCFl",
+        "KeyForValue25__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013EBC4": {
+      "symbols": [
+        "ValueForKey26__15IdMapControllerCFl",
+        "KeyForValue26__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013ECB4": {
+      "symbols": [
+        "ValueForKey27__15IdMapControllerCFl",
+        "KeyForValue27__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013ED84": {
+      "symbols": [
+        "ValueForKey28__15IdMapControllerCFl",
+        "KeyForValue28__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013EE54": {
+      "symbols": [
+        "ValueForKey29__15IdMapControllerCFl",
+        "KeyForValue29__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013EF24": {
+      "symbols": [
+        "ValueForKey30__15IdMapControllerCFl",
+        "KeyForValue30__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013F094": {
+      "symbols": [
+        "ValueForKey31__15IdMapControllerCFl",
+        "KeyForValue31__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013F194": {
+      "symbols": [
+        "ValueForKey32__15IdMapControllerCFl",
+        "KeyForValue32__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013F294": {
+      "symbols": [
+        "ValueForKey33__15IdMapControllerCFl",
+        "KeyForValue33__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013F374": {
+      "symbols": [
+        "ValueForKey34__15IdMapControllerCFl",
+        "KeyForValue34__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013F464": {
+      "symbols": [
+        "ValueForKey35__15IdMapControllerCFl",
+        "KeyForValue35__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013F544": {
+      "symbols": [
+        "ValueForKey36__15IdMapControllerCFl",
+        "KeyForValue36__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013F614": {
+      "symbols": [
+        "ValueForKey37__15IdMapControllerCFl",
+        "KeyForValue37__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013F6E4": {
+      "symbols": [
+        "ValueForKey38__15IdMapControllerCFl",
+        "KeyForValue38__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013F7B4": {
+      "symbols": [
+        "ValueForKey39__15IdMapControllerCFl",
+        "KeyForValue39__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013F84C": {
+      "symbols": [
+        "ValueForKey40__15IdMapControllerCFl",
+        "KeyForValue40__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013F91C": {
+      "symbols": [
+        "ValueForKey41__15IdMapControllerCFl",
+        "KeyForValue41__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013FA0C": {
+      "symbols": [
+        "ValueForKey42__15IdMapControllerCFl",
+        "KeyForValue42__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013FAEC": {
+      "symbols": [
+        "ValueForKey43__15IdMapControllerCFl",
+        "KeyForValue43__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013FCB0": {
+      "symbols": [
+        "ValueForKey44__15IdMapControllerCFl",
+        "KeyForValue44__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_8013FE7C": {
+      "symbols": [
+        "ValueForKey45__15IdMapControllerCFl",
+        "KeyForValue45__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_80140034": {
+      "symbols": [
+        "ValueForKey46__15IdMapControllerCFl",
+        "KeyForValue46__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_80140214": {
+      "symbols": [
+        "ValueForKey47__15IdMapControllerCFl",
+        "KeyForValue47__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_80140374": {
+      "symbols": [
+        "ValueForKey48__15IdMapControllerCFl",
+        "KeyForValue48__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_80140484": {
+      "symbols": [
+        "ValueForKey49__15IdMapControllerCFl",
+        "KeyForValue49__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_80140554": {
+      "symbols": [
+        "ValueForKey50__15IdMapControllerCFl",
+        "KeyForValue50__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_80140624": {
+      "symbols": [
+        "ValueForKey51__15IdMapControllerCFl",
+        "KeyForValue51__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_801406F4": {
+      "symbols": [
+        "ValueForKey52__15IdMapControllerCFl",
+        "KeyForValue52__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_801407C4": {
+      "symbols": [
+        "ValueForKey53__15IdMapControllerCFl",
+        "KeyForValue53__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_80140894": {
+      "symbols": [
+        "ValueForKey54__15IdMapControllerCFl",
+        "KeyForValue54__15IdMapControllerCFl"
+      ]
+    },
+    "IdMap_80140964": {
+      "symbols": [
+        "ValueForKey55__15IdMapControllerCFl",
+        "KeyForValue55__15IdMapControllerCFl"
+      ]
+    },
+    "IdMapTables": {
+      "symbols": [
+        "__vt__7ByValue",
+        "__vt__10IdQuery<1>",
+        "__vt__5ByKey",
+        "__vt__10IdQuery<0>"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-inline noauto"
+  ]
+}

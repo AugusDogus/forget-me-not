@@ -1,0 +1,16 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/baselib/mobj.cpp",
+  "extra_cflags": [
+    "-lang=c"
+  ],
+  "units": {
+    "mobj_802083E4": {
+      "symbols": [
+        "HSD_MObjSetCurrent"
+      ],
+      "imports": {
+        "current_mobj": "lbl_80349CAC"
+      }
+    }
+  }
+}

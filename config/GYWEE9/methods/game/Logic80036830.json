@@ -1,0 +1,145 @@
+{
+  "source": "game/methods/Logic80036830.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80036830": {
+      "symbols": [
+        "BeginPlayerForcedDrop"
+      ]
+    },
+    "Logic_80036C70": {
+      "symbols": [
+        "BeginPlayerMilkCollection"
+      ]
+    },
+    "Logic_80037010": {
+      "symbols": [
+        "BeginLivestockGuideContact"
+      ],
+      "imports": {
+        "@86": "lbl_8034A210"
+      }
+    },
+    "Logic_80037820": {
+      "symbols": [
+        "BeginPlayerItemToss"
+      ]
+    },
+    "Logic_80037AA0": {
+      "symbols": [
+        "ReleasePlayerCropShipment"
+      ]
+    },
+    "Logic_80037B30": {
+      "symbols": [
+        "ReleasePlayerProductShipment"
+      ]
+    },
+    "Logic_800384B4": {
+      "symbols": [
+        "ResumeClockAndIdlePlayerOnReply"
+      ]
+    },
+    "Logic_80038558": {
+      "symbols": [
+        "ResumeClockAndAdvancePlayerOnReply"
+      ]
+    },
+    "Logic_80045A3C": {
+      "symbols": [
+        "BeginPlayerDoorOpening"
+      ]
+    },
+    "Logic_80045B68": {
+      "symbols": [
+        "BeginPlayerOpenPassage"
+      ]
+    },
+    "Logic_80045E18": {
+      "symbols": [
+        "BeginPlayerDoorKnock"
+      ]
+    },
+    "Logic_80045F6C": {
+      "symbols": [
+        "BeginBlockedPassageCheck"
+      ]
+    },
+    "Logic_800460E4": {
+      "symbols": [
+        "BeginPlayerPassageWalk"
+      ],
+      "imports": {
+        "@252": "lbl_8034A2D4",
+        "@253": "lbl_8034A2D8",
+        "@254": "lbl_8034A2C4"
+      }
+    },
+    "Logic_8004620C": {
+      "symbols": [
+        "BeginBlockedExitIdle"
+      ]
+    },
+    "Logic_80046284": {
+      "symbols": [
+        "OpenWelcomushPrompt"
+      ]
+    },
+    "Logic_800469F4": {
+      "symbols": [
+        "WaitForBarnGateSwing"
+      ]
+    },
+    "Logic_80049E14": {
+      "symbols": [
+        "StartChildPickup"
+      ]
+    },
+    "Logic_80049F50": {
+      "symbols": [
+        "EnterHeldChildIdle"
+      ]
+    },
+    "Logic_8004A47C": {
+      "symbols": [
+        "StartHeldChildXMotion"
+      ]
+    },
+    "Logic_8004A594": {
+      "symbols": [
+        "StartHeldChildYMotion"
+      ]
+    },
+    "Logic_8004A6A4": {
+      "symbols": [
+        "StartHeldChildStickUpMotion"
+      ]
+    },
+    "Logic_8004A7BC": {
+      "symbols": [
+        "StartHeldChildTalk"
+      ]
+    },
+    "Logic_8004A960": {
+      "symbols": [
+        "StartChildPutDown"
+      ]
+    },
+    "Constants_8034A2D4": {
+      "symbols": [
+        "@252",
+        "@253"
+      ],
+      "exports": {
+        "@252": "lbl_8034A2D4",
+        "@253": "lbl_8034A2D8"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

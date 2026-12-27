@@ -1,0 +1,123 @@
+{
+  "source": "game/methods/Actions8016084C.cpp",
+  "units": {
+    "Actions_8016084C": {
+      "symbols": [
+        "CanCatCheckNearbyActors"
+      ]
+    },
+    "Actions_8016255C": {
+      "symbols": [
+        "CheckCatFoodAvailability"
+      ]
+    },
+    "Actions_80162668": {
+      "symbols": [
+        "TickCatFeedingDelay"
+      ]
+    },
+    "Actions_801629C0": {
+      "symbols": [
+        "CheckCatCarryLimit"
+      ]
+    },
+    "Actions_80162AD0": {
+      "symbols": [
+        "PrepareCatPickup"
+      ]
+    },
+    "Actions_80162E48": {
+      "symbols": [
+        "FinishCatPutDown"
+      ]
+    },
+    "Actions_801633BC": {
+      "symbols": [
+        "CheckCatLanding"
+      ]
+    },
+    "Actions_8016647C": {
+      "symbols": [
+        "HasSavedDog"
+      ]
+    },
+    "Actions_801664D0": {
+      "symbols": [
+        "LoadSavedDogResources",
+        "ReleaseSavedDogResources"
+      ]
+    },
+    "Actions_80167754": {
+      "symbols": [
+        "DrawDogActor"
+      ]
+    },
+    "Actions_80167A80": {
+      "symbols": [
+        "DoesDogMotionBlockReactions"
+      ]
+    },
+    "Actions_80168050": {
+      "symbols": [
+        "BeginHiddenDogMotion"
+      ]
+    },
+    "Actions_8016853C": {
+      "symbols": [
+        "CanInteractWithDog"
+      ]
+    },
+    "Actions_80169198": {
+      "symbols": [
+        "CheckDogFoodAvailability"
+      ]
+    },
+    "Actions_8016ACB8": {
+      "symbols": [
+        "BeginCarriedDogState"
+      ]
+    },
+    "Actions_8016B37C": {
+      "symbols": [
+        "AdvanceDogRunToRestArea"
+      ]
+    },
+    "Actions_8016B594": {
+      "symbols": [
+        "AdvanceDogWalkToRestSpot"
+      ]
+    },
+    "Actions_8016B7A4": {
+      "symbols": [
+        "AdvanceDogWalkFromRestSpot"
+      ]
+    },
+    "Actions_8016BEB4": {
+      "symbols": [
+        "FinishDogJumpOnLanding"
+      ]
+    },
+    "Actions_8016C8C0": {
+      "symbols": [
+        "IsBadWeatherForDog"
+      ],
+      "imports": {
+        "gWeatherAlias": "gWeather",
+        "GetWeatherState": "State__7WeatherCFv"
+      }
+    },
+    "Actions_8016F220": {
+      "symbols": [
+        "PrepareFarmWorkSlot"
+      ]
+    },
+    "Actions_8016F350": {
+      "symbols": [
+        "ReleaseFarmWorkVertexBuffer"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

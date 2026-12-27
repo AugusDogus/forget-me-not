@@ -1,0 +1,27 @@
+{
+  "source": "game/ItemData.cpp",
+  "units": {
+    "CropValues": {
+      "symbols": [
+        "cropValues",
+        "cropValuesAlt"
+      ]
+    },
+    "ItemData": {
+      "symbols": [
+        "itemTable"
+      ],
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "CropData": {
+      "symbols": [
+        "cropTable"
+      ],
+      "align": {
+        ".rodata": 4
+      }
+    }
+  }
+}

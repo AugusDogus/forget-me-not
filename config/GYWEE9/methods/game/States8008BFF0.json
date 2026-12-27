@@ -1,0 +1,156 @@
+{
+  "source": "game/states/States8008BFF0.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "States8008BFF0": {
+      "symbols": [
+        "__sinit_States8008BFF0_cpp",
+        ".ctors",
+        ".data"
+      ],
+      "pooled_data": true,
+      "move_before": {
+        "__vt__12FieldActor80": "__vt__20ListNode<9ItemGroup>"
+      },
+      "exports": {
+        "__sinit_States8008BFF0_cpp": "__sinit_States8008BFF0_cpp",
+        "states8008BFF0Table": "lbl_802AD1A0",
+        "...data.0": "lbl_802ACFC0",
+        "__vt__12FieldActor80": "lbl_802AD38C"
+      },
+      "imports": {
+        "fn_8008B874__14States8008BFF0Fv": "fn_8008B874",
+        "fn_8008B878__14States8008BFF0FP10StateEvent": "fn_8008B878",
+        "fn_8008B880__14States8008BFF0FP10StateEvent": "fn_8008B880",
+        "fn_8008B888__14States8008BFF0FP10StateEvent": "fn_8008B888",
+        "BeginLivestockTransferCheck__14States8008BFF0FP10StateEvent": "BeginLivestockTransferCheck",
+        "HandleLivestockCheckSignal__14States8008BFF0FP10StateEvent": "HandleLivestockCheckSignal",
+        "OpenLivestockTransferPrompt__14States8008BFF0Fv": "OpenLivestockTransferPrompt",
+        "fn_8008B91C__14States8008BFF0FP10StateEvent": "fn_8008B91C",
+        "ResolveLivestockTransferPrompt__14States8008BFF0FP10StateEvent": "ResolveLivestockTransferPrompt",
+        "fn_8008B9B8__14States8008BFF0FP10StateEvent": "fn_8008B9B8",
+        "RejectLivestockTransferEvent__14States8008BFF0FP10StateEvent": "RejectLivestockTransferEvent",
+        "StartLivestockTransferFadeOut__14States8008BFF0Fv": "StartLivestockTransferFadeOut",
+        "fn_8008BA6C__14States8008BFF0FP10StateEvent": "fn_8008BA6C",
+        "PollLivestockTransferFadeOut__14States8008BFF0FP10StateEvent": "PollLivestockTransferFadeOut",
+        "fn_8008BADC__14States8008BFF0FP10StateEvent": "fn_8008BADC",
+        "PlayLivestockTransferSound__14States8008BFF0Fv": "PlayLivestockTransferSound",
+        "fn_8008BB28__14States8008BFF0FP10StateEvent": "fn_8008BB28",
+        "PollLivestockSoundDelay__14States8008BFF0FP10StateEvent": "PollLivestockSoundDelay",
+        "fn_8008BB98__14States8008BFF0FP10StateEvent": "fn_8008BB98",
+        "RelocateBarnLivestock__14States8008BFF0Fv": "RelocateBarnLivestock",
+        "fn_8008BDD4__14States8008BFF0FP10StateEvent": "fn_8008BDD4",
+        "PollLivestockTransferFadeIn__14States8008BFF0FP10StateEvent": "PollLivestockTransferFadeIn",
+        "fn_8008BE44__14States8008BFF0FP10StateEvent": "fn_8008BE44",
+        "fn_8008BE4C__14States8008BFF0Fv": "fn_8008BE4C",
+        "fn_8008BE50__14States8008BFF0FP10StateEvent": "fn_8008BE50",
+        "fn_8008BE58__14States8008BFF0FP10StateEvent": "fn_8008BE58",
+        "FinishLivestockTransfer__14States8008BFF0FP10StateEvent": "FinishLivestockTransfer",
+        "__dt__12FieldActor80Fv": "fn_8001517C",
+        "Tick__12FieldActor80FUl": "TickLivestockTransfer",
+        "BeginUpdate__12FieldActor80FUl": "BeginLivestockTransferUpdate",
+        "EndUpdate__12FieldActor80FUl": "EndLivestockTransferUpdate",
+        "Receive__12FieldActor80FP11ItemMessage": "ReceiveLivestockTransferMessage",
+        "GetTarget__12FieldActor80FP8TargetId": "GetLivestockTransferTarget",
+        "__dt__10FieldEventFv": "fn_800063F4",
+        "__dt__20ListNode<9ItemGroup>Fv": "fn_800096B8",
+        "__dt__9ItemGroupFv": "DestroyActorIdLink",
+        "@24@16@__dt__9ItemGroupFv": "fn_8000A098",
+        "Receive__11EventTargetFP11ItemMessage": "ReceiveDefaultActorMessage",
+        "GetTarget__7ActorIdFP8TargetId": "GetDefaultActorTarget",
+        "__dt__23ListNode<11ItemGroup14>Fv": "fn_80009714",
+        "__dt__11ItemGroup14Fv": "DestroyActorTypeLink",
+        "@24@16@__dt__11ItemGroup14Fv": "fn_8000A084",
+        "__dt__23ListNode<11ItemGroup59>Fv": "fn_80009770",
+        "__dt__11ItemGroup59Fv": "DestroyActorAreaLink",
+        "@64@16@__dt__11ItemGroup59Fv": "fn_8000A070",
+        "__dt__11LinkedActorFv": "DestroyLinkedActor",
+        "@24@__dt__11LinkedActorFv": "fn_8000A04C",
+        "@48@__dt__11LinkedActorFv": "fn_8000A068",
+        "@112@16@__dt__11LinkedActorFv": "fn_8000A054",
+        "__dt__15PositionedActorFv": "DestroyPositionedActor",
+        "@24@__dt__15PositionedActorFv": "fn_8000A028",
+        "@48@__dt__15PositionedActorFv": "fn_8000A044",
+        "@112@16@__dt__15PositionedActorFv": "fn_8000A030",
+        "__dt__29ListNode<17InteractableActor>Fv": "fn_80015334",
+        "__dt__17InteractableActorFv": "fn_80014D28",
+        "__dt__11EventTargetFv": "fn_8000A798",
+        "__dt__7ActorIdFv": "fn_8000A504"
+      },
+      "align": {
+        ".data": 8
+      },
+      "weak_exports": {
+        "__vt__10FieldEvent": "lbl_802971C8",
+        "__vt__20ListNode<9ItemGroup>": "lbl_8029784C",
+        "__vt__9ItemGroup": "lbl_80297858",
+        "__vt__23ListNode<11ItemGroup14>": "lbl_80297878",
+        "__vt__11ItemGroup14": "lbl_80297884",
+        "__vt__23ListNode<11ItemGroup59>": "lbl_802978A4",
+        "__vt__11ItemGroup59": "lbl_802978B0",
+        "__vt__11LinkedActor": "lbl_802978D0",
+        "__vt__15PositionedActor": "lbl_80297908",
+        "__vt__29ListNode<17InteractableActor>": "lbl_802982A4",
+        "__vt__17InteractableActor": "lbl_802982B0",
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C"
+      }
+    },
+    "Logic_8008BE60": {
+      "symbols": [
+        "FinishLivestockTransfer__14States8008BFF0FP10StateEvent"
+      ],
+      "exports": {
+        "FinishLivestockTransfer__14States8008BFF0FP10StateEvent": "FinishLivestockTransfer"
+      },
+      "imports": {
+        "__vt__10FieldEvent": "lbl_802971C8",
+        "@215": "lbl_8034A738",
+        "Send__10FieldEventFv": "SendActorMessage",
+        "states8008BFF0Table": "lbl_802AD1A0"
+      }
+    },
+    "Logic_8001517C": {
+      "symbols": [
+        "__dt__12FieldActor80Fv"
+      ],
+      "exports": {
+        "__dt__12FieldActor80Fv": "fn_8001517C"
+      },
+      "imports": {
+        "__vt__12FieldActor80": "lbl_802AD38C",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "__dt__17InteractableActorFv": "fn_80014D28",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50"
+      }
+    },
+    "Logic_8008C530": {
+      "symbols": [
+        "@24@__dt__12FieldActor80Fv",
+        "@216@16@Receive__12FieldActor80FP11ItemMessage",
+        "@216@16@GetTarget__12FieldActor80FP8TargetId",
+        "@216@16@__dt__12FieldActor80Fv",
+        "@48@__dt__12FieldActor80Fv",
+        "@112@__dt__12FieldActor80Fv",
+        "@132@Tick__12FieldActor80FUl",
+        "@132@EndUpdate__12FieldActor80FUl",
+        "@132@BeginUpdate__12FieldActor80FUl",
+        "@156@__dt__12FieldActor80Fv",
+        "@180@__dt__12FieldActor80Fv",
+        "@204@__dt__12FieldActor80Fv",
+        "@132@__dt__12FieldActor80Fv"
+      ],
+      "imports": {
+        "__dt__12FieldActor80Fv": "fn_8001517C",
+        "BeginUpdate__12FieldActor80FUl": "BeginLivestockTransferUpdate",
+        "Tick__12FieldActor80FUl": "TickLivestockTransfer",
+        "EndUpdate__12FieldActor80FUl": "EndLivestockTransferUpdate",
+        "Receive__12FieldActor80FP11ItemMessage": "ReceiveLivestockTransferMessage",
+        "GetTarget__12FieldActor80FP8TargetId": "GetLivestockTransferTarget"
+      }
+    }
+  }
+}

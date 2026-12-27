@@ -1,0 +1,30 @@
+{
+  "source": "wlp1/methods/Logic00043F9C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00043F9C": {
+      "symbols": [
+        "HandleMovieAudioDma"
+      ],
+      "imports": {
+        "movieAudioMode": "lbl_2_bss_FF0",
+        "movieDmaIndex": "lbl_2_bss_FE0",
+        "movieDmaBuffers": "lbl_2_bss_AE0",
+        "movieLastDma": "lbl_2_bss_FE8",
+        "movieDmaSource": "lbl_2_bss_FEC",
+        "previousDmaCallback": "lbl_2_bss_FE4"
+      }
+    },
+    "Logic_00044168": {
+      "symbols": [
+        "MixMovieAudio"
+      ],
+      "imports": {
+        "movieVolumeTable": "lbl_2_data_4580"
+      }
+    }
+  }
+}

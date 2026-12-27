@@ -1,0 +1,68 @@
+{
+  "source": "shared/methods/Logic80384B10.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00023B70": {
+      "symbols": [
+        "FillFacilityMenuOptions"
+      ]
+    },
+    "Logic_00023D88": {
+      "symbols": [
+        "OpenMiniFacilityDialogue"
+      ],
+      "imports": {
+        "__vt__11FacilityBit": "lbl_1_data_DC0",
+        "miniObjectFacilityTable": "lbl_1_data_63F0"
+      }
+    },
+    "Logic_00023F80": {
+      "symbols": [
+        "FinishMiniFacilityDialogue"
+      ],
+      "imports": {
+        "__vt__11FacilityBit": "lbl_1_data_DC0",
+        "miniObjectFacilityTable": "lbl_1_data_63F0"
+      }
+    },
+    "Logic_00024698": {
+      "symbols": [
+        "FinishMiniFacilityDialogue"
+      ],
+      "exports": {
+        "FinishMiniFacilityDialogue": "FinishMiniFacilityMenu"
+      },
+      "imports": {
+        "__vt__11FacilityBit": "lbl_1_data_DC0",
+        "miniObjectFacilityTable": "lbl_1_data_63F0"
+      }
+    },
+    "Logic_00026F20": {
+      "symbols": [
+        "FinishMiniFacilityDialogue"
+      ],
+      "exports": {
+        "FinishMiniFacilityDialogue": "FinishMiniRecordInteraction"
+      },
+      "imports": {
+        "__vt__11FacilityBit": "lbl_1_data_DC0",
+        "miniObjectFacilityTable": "lbl_1_data_63F0"
+      }
+    },
+    "Logic_000275C4": {
+      "symbols": [
+        "FinishMiniFacilityDialogue"
+      ],
+      "exports": {
+        "FinishMiniFacilityDialogue": "FinishMiniIncubationInteraction"
+      },
+      "imports": {
+        "__vt__11FacilityBit": "lbl_1_data_DC0",
+        "miniObjectFacilityTable": "lbl_1_data_63F0"
+      }
+    }
+  }
+}

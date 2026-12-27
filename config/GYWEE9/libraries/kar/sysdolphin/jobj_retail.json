@@ -1,0 +1,29 @@
+{
+  "source": "libs/kar/src/sysdolphin/jobj.c",
+  "extra_cflags": [
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "jobj_retail_8020FB38": {
+      "symbols": [
+        "HSD_JObjAlloc"
+      ],
+      "imports": {
+        "JObjDefaultClass": "lbl_80349CF8",
+        "hsdJObj": "lbl_802E72D8",
+        "@247": "lbl_80348E18",
+        "@55": "lbl_80348E10"
+      }
+    },
+    "jobj_retail_80211098": {
+      "symbols": [
+        "JObjReleaseChild"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E72D8",
+        "@247": "lbl_80348E18",
+        "@2666": "lbl_80348E24"
+      }
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "source": "game/methods/Logic80112850.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80112850": {
+      "symbols": [
+        "MarkEventCompleted"
+      ]
+    },
+    "Logic_801128D0": {
+      "symbols": [
+        "SetGreetingAndLinkFlag"
+      ]
+    },
+    "Logic_80112920": {
+      "symbols": [
+        "ClearGreetingAndLinkFlag"
+      ]
+    },
+    "Logic_801129E0": {
+      "symbols": [
+        "SetActiveEventFlag"
+      ]
+    },
+    "Logic_80112A30": {
+      "symbols": [
+        "ClearActiveEventFlag"
+      ]
+    },
+    "Logic_80112AB4": {
+      "symbols": [
+        "PushAnimalSex"
+      ]
+    },
+    "Logic_80112AE0": {
+      "symbols": [
+        "PushAnimalType"
+      ]
+    },
+    "Logic_80112B0C": {
+      "symbols": [
+        "PushAffectionPoints"
+      ]
+    },
+    "Logic_80112B3C": {
+      "symbols": [
+        "PushActorRoom"
+      ]
+    },
+    "Logic_80112B68": {
+      "symbols": [
+        "PushActorId"
+      ]
+    },
+    "Logic_80112B94": {
+      "symbols": [
+        "PushEventItemId"
+      ]
+    },
+    "Logic_80112BCC": {
+      "symbols": [
+        "PushEventBool"
+      ]
+    },
+    "Logic_80112BFC": {
+      "symbols": [
+        "GetEventFloatArgument"
+      ]
+    },
+    "Logic_80112C6C": {
+      "symbols": [
+        "PushEventAmount"
+      ]
+    },
+    "Logic_80112CA8": {
+      "symbols": [
+        "PushEventTriggerType"
+      ]
+    },
+    "Logic_80112CDC": {
+      "symbols": [
+        "PushEventUnsigned"
+      ]
+    },
+    "Logic_80112D08": {
+      "symbols": [
+        "PushEventInt"
+      ]
+    },
+    "Logic_80112D34": {
+      "symbols": [
+        "GetEventIntArgument"
+      ]
+    },
+    "Logic_8011300C": {
+      "symbols": [
+        "EventSin"
+      ]
+    },
+    "Logic_80113030": {
+      "symbols": [
+        "EventCos"
+      ]
+    },
+    "Logic_80113054": {
+      "symbols": [
+        "EventAtan2"
+      ]
+    },
+    "Logic_8011333C": {
+      "symbols": [
+        "SetEventRoomObjectFlag"
+      ]
+    },
+    "Logic_801134A8": {
+      "symbols": [
+        "IsEventMasterVolumeFading"
+      ]
+    },
+    "Logic_80113788": {
+      "symbols": [
+        "CObjFabs"
+      ]
+    },
+    "Logic_801137FC": {
+      "symbols": [
+        "ResumeEventMessage"
+      ]
+    }
+  }
+}

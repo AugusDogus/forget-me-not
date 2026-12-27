@@ -1,0 +1,140 @@
+{
+  "source": "game/SaveGameDestructors.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8000E324": {
+      "symbols": [
+        "__dt__8SaveGameFv"
+      ],
+      "exports": {
+        "__dt__8SaveGameFv": "DestroySaveGame"
+      },
+      "imports": {
+        "__vt__8SaveGame": "lbl_80297C50",
+        "__dt__9SavedFlagFv": "fn_8000DBBC",
+        "__dt__18ScheduleControllerFv": "fn_80144EC0",
+        "__vt__9Timestamp": "lbl_80297E90",
+        "__vt__10AnimalData": "lbl_802B9E68",
+        "__vt__10SaveRecord": "saveRecordVTable",
+        "__dt__18MapItemDataManagerFv": "fn_800064C0",
+        "__vt__21RecordPlayerSelection": "lbl_802C4194",
+        "__dt__17BroadcastScheduleFv": "DestroyBroadcastSchedule",
+        "__vt__13CalendarState": "lbl_80297EA0",
+        "__dt__8CropSaveFv": "fn_8000F194",
+        "__dt__11GrassRecordFv": "fn_800A5994",
+        "__dt__15DogMotionRecordFv": "DestroyDogMotionRecord",
+        "__dt__7PetSaveFv": "DestroyPetSave",
+        "__dt__12ReportRecordFv": "fn_800D69E4",
+        "__dt__10CropLedgerFv": "DestroyCropLedger",
+        "__dt__9AffectionFv": "fn_80151EF0",
+        "__vt__10ChildStats": "lbl_802AAAA8",
+        "__vt__10ChildFlags": "lbl_80297CC0",
+        "__dt__14ResidentRecordFv": "fn_80073F90",
+        "__vt__12EggIncubator": "lbl_802ABF68",
+        "__vt__8CoopFeed": "lbl_802ABF78",
+        "__vt__8FeedBarn": "lbl_802ABF58",
+        "__dt__10EventFlagsFv": "fn_8010BBE8",
+        "__vt__10SavedNames": "lbl_802BCE04",
+        "__vt__12PlayerStatus": "lbl_802A7AC8",
+        "__dt__12PendingOrderFv": "DestroyPendingOrder",
+        "__dt__13OrderScheduleFv": "DestroyOrderSchedule",
+        "__dt__12AnimalOrdersFv": "DestroyAnimalOrders",
+        "__dt__12UpgradeOrderFv": "DestroyUpgradeOrder",
+        "__dt__11SavedDishesFv": "DestroySavedDishes",
+        "__vt__12ProductQueue": "lbl_802BBFF0",
+        "__vt__14LivestockQueue": "lbl_802971B8",
+        "__dt__13CollectionBoxFv": "DestroyCollectionBox",
+        "__dt__11SupplyStockFv": "DestroySupplyStock",
+        "__dt__10DigFindBoxFv": "DestroyDigFindBox",
+        "__dt__14DailyStatementFv": "DestroyDailyStatement",
+        "__dt__14OrderSelectionFv": "DestroyOrderSelection",
+        "__dt__11CropStorageFv": "DestroyCropStorage",
+        "__dt__14ProductStorageFv": "DestroyProductStorage",
+        "__dt__6LedgerFv": "fn_80055C88",
+        "__vt__10SavedTools": "lbl_802BC010",
+        "__dt__12ShelfStorageFv": "DestroyShelfStorage",
+        "__dt__12FoodStockBoxFv": "DestroyFoodStockBox",
+        "__dt__19RefrigeratorStorageFv": "DestroyRefrigeratorStorage",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__10RecordBits": "__vt__10BitMask<3>"
+      }
+    },
+    "PlayerStatusTable": {
+      "symbols": [
+        "__vt__12PlayerStatus"
+      ],
+      "exports": {
+        "__vt__12PlayerStatus": "lbl_802A7AC8"
+      },
+      "imports": {
+        "__dt__12PlayerStatusFv": "fn_8000EED4",
+        "Transfer__12PlayerStatusFPv": "TransferPlayerStatus"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_8000EED4": {
+      "symbols": [
+        "__dt__12PlayerStatusFv"
+      ],
+      "exports": {
+        "__dt__12PlayerStatusFv": "fn_8000EED4"
+      },
+      "imports": {
+        "__vt__12PlayerStatus": "lbl_802A7AC8",
+        "__vt__10SaveRecord": "saveRecordVTable",
+        "__vt__9Timestamp": "lbl_80297E90"
+      }
+    },
+    "Logic_8000F2F0": {
+      "symbols": [
+        "__dt__10ChildStatsFv"
+      ],
+      "exports": {
+        "__dt__10ChildStatsFv": "fn_8000F2F0"
+      },
+      "imports": {
+        "__vt__10ChildStats": "lbl_802AAAA8",
+        "__vt__10ChildFlags": "lbl_80297CC0",
+        "__vt__10SaveRecord": "saveRecordVTable",
+        "__vt__10RecordBits": "__vt__10BitMask<3>"
+      }
+    },
+    "Logic_8000F49C": {
+      "symbols": [
+        "__dt__10SavedToolsFv"
+      ],
+      "exports": {
+        "__dt__10SavedToolsFv": "DestroySavedFlags"
+      },
+      "imports": {
+        "__vt__10SavedTools": "lbl_802BC010",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "SaveGameTable": {
+      "symbols": [
+        "__vt__8SaveGame"
+      ],
+      "exports": {
+        "__vt__8SaveGame": "lbl_80297C50"
+      },
+      "imports": {
+        "__dt__8SaveGameFv": "DestroySaveGame",
+        "@24@__dt__8SaveGameFv": "fn_8000F728",
+        "@48@__dt__8SaveGameFv": "fn_8000F730",
+        "@72@__dt__8SaveGameFv": "fn_8000F738",
+        "@76@__dt__8SaveGameFv": "fn_8000F748",
+        "@76@Transfer__8SaveGameFPv": "fn_8000F740",
+        "Transfer__8SaveGameFPv": "TransferSaveGameFields"
+      }
+    }
+  }
+}

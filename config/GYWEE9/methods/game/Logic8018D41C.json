@@ -1,0 +1,19 @@
+{
+  "source": "game/methods/Logic8018D41C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8018D41C": {
+      "symbols": [
+        "StopAllStreamGroups"
+      ]
+    },
+    "Logic_8018E124": {
+      "symbols": [
+        "FindRouteKeyOffset"
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "source": "wlp1/methods/Logic0001FD94.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0001FD94": {
+      "symbols": [
+        "__ct__15InventoryScreenFv"
+      ],
+      "exports": {
+        "__ct__15InventoryScreenFv": "fn_2_1FD94"
+      },
+      "imports": {
+        "__ct__10MenuDialogFv": "fn_800F121C",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_2_data_D3C",
+        "__vt__13ScheduledTask": "lbl_2_data_D20",
+        "__vt__8DrawTask": "lbl_2_data_634",
+        "__vt__4Task": "lbl_2_data_CA4",
+        "__vt__15InventoryScreen": "lbl_2_data_2324",
+        "__vt__22ListNode<10UpdateTask>": "lbl_2_data_D14",
+        "__vt__19ListNode<8DrawTask>": "lbl_2_data_628",
+        "__vt__10UpdateTask": "lbl_2_data_D00",
+        "__vt__11TaskControl": "lbl_2_data_CF4",
+        "__ct__9MenuGaugeFv": "fn_80054824",
+        "__vt__15MenuBalanceBase": "lbl_2_data_23A8",
+        "__vt__11MenuBalance": "__vt__5Money",
+        "__ct__11IconPictureFP3AgclllPv": "ConstructConsoleItem",
+        "__ct__13ItemPriceSlotFv": "fn_2_1C96C",
+        "__ct__14NamedPriceSlotFv": "fn_2_1D36C",
+        "__ct__14ModelPriceSlotFv": "fn_2_1DDA4",
+        "__dt__14ModelPriceSlotFv": "fn_2_1DF80",
+        "__ct__16ProductPriceSlotFv": "fn_2_1E830",
+        "__ct__18AlternatePriceSlotFv": "fn_2_1F230",
+        "__ct__9MenuLabelFv": "ConstructNamedLabel",
+        "@153": "lbl_2_rodata_12EC",
+        "__ct__11IconCounterFlf": "fn_800E663C",
+        "__ct__9MenuPanelFv": "fn_800EE184",
+        "__ct__10MenuCursorFv": "fn_800EC68C",
+        "__ct__8MenuTextFv": "ConstructTextBuffer",
+        "__dt__8MenuTextFv": "DestroyTextBuffer"
+      }
+    },
+    "Logic_0001FD94Constants": {
+      "symbols": [
+        "@153"
+      ],
+      "exports": {
+        "@153": "lbl_2_rodata_12EC"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    }
+  }
+}

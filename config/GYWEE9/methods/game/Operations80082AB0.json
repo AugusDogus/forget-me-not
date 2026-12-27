@@ -1,0 +1,129 @@
+{
+  "source": "game/methods/Operations80082AB0.cpp",
+  "units": {
+    "Operations_80082AB0": {
+      "symbols": [
+        "LoadOperationGuideGraphics"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "@7": "lbl_802AB7E0",
+        "@8": "lbl_802AB7EC",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc"
+      }
+    },
+    "Operations_80082B10": {
+      "symbols": [
+        "InitializeOperationGuideAgc",
+        "init_fn_80082B10"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv",
+        "DestroyAgc": "__dt__3AgcFv"
+      }
+    },
+    "Operations_80084088": {
+      "symbols": [
+        "LoadShortcutGraphics"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "@17": "lbl_802AB8B8",
+        "@18": "lbl_802AB8C8",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc"
+      }
+    },
+    "Operations_800854F8": {
+      "symbols": [
+        "InitializeShortcutAgc",
+        "init_fn_800854F8"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv",
+        "DestroyAgc": "__dt__3AgcFv"
+      }
+    },
+    "Operations_8008580C": {
+      "symbols": [
+        "StartFieldCameraYawTransition"
+      ],
+      "imports": {
+        "@54": "lbl_8034A638",
+        "@55": "lbl_8034A63C",
+        "@56": "lbl_8034A640"
+      }
+    },
+    "Operations_80085FA8": {
+      "symbols": [
+        "ApplyFieldCameraPreset"
+      ]
+    },
+    "Operations_80087834": {
+      "symbols": [
+        "ApplyRoomPresetToFieldCamera"
+      ]
+    },
+    "Operations_80088AF8": {
+      "symbols": [
+        "GetBarnStallPlacement",
+        "GetBarnStallFacing"
+      ],
+      "imports": {
+        "lbl_80251154": "axisEast",
+        "lbl_80251160": "axisWest"
+      }
+    },
+    "Operations_8008EE4C": {
+      "symbols": [
+        "GetCropActorState"
+      ]
+    },
+    "GuideResourceNames": {
+      "symbols": [
+        "@7",
+        "@8"
+      ],
+      "exports": {
+        "@7": "lbl_802AB7E0",
+        "@8": "lbl_802AB7EC"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "ShortcutResourceNames": {
+      "symbols": [
+        "@17",
+        "@18"
+      ],
+      "exports": {
+        "@17": "lbl_802AB8B8",
+        "@18": "lbl_802AB8C8"
+      },
+      "align": {
+        ".data": 4,
+        "@18": 4
+      }
+    },
+    "Constants_8034A638": {
+      "symbols": [
+        "@54",
+        "@55",
+        "@56"
+      ],
+      "exports": {
+        "@54": "lbl_8034A638",
+        "@55": "lbl_8034A63C",
+        "@56": "lbl_8034A640"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

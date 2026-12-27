@@ -1,0 +1,15 @@
+{
+  "source": "libs/bloodyroar/src/dolphin/gx/GXFifo.c",
+  "compiler": "GC/1.2.5n",
+  "units": {
+    "GXFifo": {
+      "symbols": [
+        "GXSaveCPUFifo",
+        "__GXSaveCPUFifoAux"
+      ],
+      "imports": {
+        "CPGPLinked": "CPGPLinked"
+      }
+    }
+  }
+}

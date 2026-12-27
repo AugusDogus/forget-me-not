@@ -1,0 +1,29 @@
+{
+  "source": "game/Clz.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-opt noprop",
+    "-Cpp_exceptions on"
+  ],
+  "units": {
+    "Clz": {
+      "symbols": [
+        "ClzSize__FPCv",
+        "IsClz__FPC9ClzHeaderUc",
+        "DecodeClz__FPvPCv",
+        "DecodeBlock__FPUcPCUcUl",
+        "@8",
+        "@38",
+        "@9",
+        "@39"
+      ],
+      "align": {
+        "extab": 4,
+        "extabindex": 4
+      },
+      "exports": {
+        "DecodeBlock__FPUcPCUcUl": "DecodeBlock__FPUcPCUcUl"
+      }
+    }
+  }
+}

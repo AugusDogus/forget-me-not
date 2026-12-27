@@ -1,0 +1,18 @@
+{
+  "source": "wlp0/methods/Updates00002BE0.cpp",
+  "units": {
+    "Updates_00002BE0": {
+      "symbols": [
+        "PollTombMusicReady"
+      ]
+    },
+    "Updates_000048E0": {
+      "symbols": [
+        "PollBoardMusicReady"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

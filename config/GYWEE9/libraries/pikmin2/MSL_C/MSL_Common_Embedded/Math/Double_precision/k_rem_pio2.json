@@ -1,0 +1,59 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/MSL_C/MSL_Common_Embedded/Math/Double_precision/k_rem_pio2.c",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-str reuse,readonly",
+    "-inline deferred"
+  ],
+  "units": {
+    "k_rem_pio2": {
+      "symbols": [
+        "__kernel_rem_pio2"
+      ],
+      "imports": {
+        "@390": "lbl_8034CAE0",
+        "@391": "lbl_8034CAE8",
+        "@392": "lbl_8034CAF0",
+        "@393": "lbl_8034CAF8",
+        "@394": "lbl_8034CB00",
+        "@395": "lbl_8034CB08",
+        "@396": "lbl_8034CB10",
+        "@399": "lbl_8034CB18",
+        "PIo2": "lbl_80296F38",
+        "init_jk": "lbl_80296F28"
+      }
+    },
+    "k_rem_pio2_rodata_80296F28": {
+      "symbols": [
+        "init_jk",
+        "PIo2"
+      ],
+      "exports": {
+        "init_jk": "lbl_80296F28",
+        "PIo2": "lbl_80296F38"
+      }
+    },
+    "k_rem_pio2_sdata2_8034CAE0": {
+      "symbols": [
+        "@390",
+        "@391",
+        "@392",
+        "@393",
+        "@394",
+        "@395",
+        "@396",
+        "@399"
+      ],
+      "exports": {
+        "@390": "lbl_8034CAE0",
+        "@391": "lbl_8034CAE8",
+        "@392": "lbl_8034CAF0",
+        "@393": "lbl_8034CAF8",
+        "@394": "lbl_8034CB00",
+        "@395": "lbl_8034CB08",
+        "@396": "lbl_8034CB10",
+        "@399": "lbl_8034CB18"
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "source": "wlp1/methods/Operations0000D258.cpp",
+  "units": {
+    "Operations_0000D258": {
+      "symbols": [
+        "UpdateStorageWindow"
+      ],
+      "imports": {
+        "@34": "jumptable_2_data_B08"
+      }
+    },
+    "Operations_0000D258Data": {
+      "symbols": [
+        "@34"
+      ],
+      "exports": {
+        "@34": "jumptable_2_data_B08"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

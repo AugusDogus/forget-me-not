@@ -1,0 +1,20 @@
+{
+  "source": "game/MapMenuData.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "MapMenuData": {
+      "symbols": [
+        ".sdata"
+      ],
+      "exports": {
+        "mapCursorMinimum": "mapCursorMinimum",
+        "mapCursorMaximum": "mapCursorMaximum",
+        "mapAnimationFile": "lbl_803477D8",
+        "mapTextureFile": "lbl_803477E0"
+      }
+    }
+  }
+}

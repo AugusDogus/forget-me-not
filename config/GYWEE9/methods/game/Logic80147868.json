@@ -1,0 +1,41 @@
+{
+  "source": "game/methods/Logic80147868.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80147868": {
+      "symbols": [
+        "ReadMoveCommandDestination"
+      ],
+      "imports": {
+        "__ct__12MotionTargetFlb": "InitMotionLocationTarget",
+        "__ct__12MotionTargetF3Vecb": "InitMotionPositionTarget",
+        "__ct__12MotionTargetFv": "InitEmptyMotionTarget"
+      }
+    },
+    "Logic_80147990": {
+      "symbols": [
+        "ReadMoveCommandActionGroup"
+      ],
+      "imports": {
+        "__ct__12MotionActionFv": "InitEmptyMotionActionGroup",
+        "__ct__12MotionActionFlPv": "fn_80147DA4",
+        "__ct__12MotionActionFRC12MotionAction": "CopyMotionActionGroup",
+        "__vt__12MotionAction": "lbl_802A977C"
+      }
+    },
+    "Logic_80147AB8": {
+      "symbols": [
+        "ReadTargetCommandDestination"
+      ],
+      "imports": {
+        "__ct__12MotionTargetFlb": "InitMotionLocationTarget",
+        "__ct__12MotionTargetFv": "InitEmptyMotionTarget",
+        "__ct__12MotionTargetFRC12MotionTarget": "ConstructMotionTargetCopy",
+        "__vt__12MotionTarget": "lbl_802A9810"
+      }
+    }
+  }
+}

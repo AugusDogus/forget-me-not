@@ -1,0 +1,208 @@
+{
+  "source": "game/methods/Destroy801A.cpp",
+  "units": {
+    "Destroy_801A8D70": {
+      "symbols": [
+        "__dt__12LinkProtocolFv"
+      ],
+      "exports": {
+        "__dt__12LinkProtocolFv": "fn_801A8D70"
+      },
+      "imports": {
+        "__vt__12LinkProtocol": "lbl_802DF628"
+      }
+    },
+    "Destroy_801AD3FC": {
+      "symbols": [
+        "__dt__10LinkSourceFv"
+      ],
+      "exports": {
+        "__dt__10LinkSourceFv": "fn_801AD3FC"
+      },
+      "imports": {
+        "__vt__10LinkSource": "lbl_802DFA40"
+      }
+    },
+    "Destroy_801AD50C": {
+      "symbols": [
+        "__dt__14Class_802DFAB4Fv"
+      ],
+      "imports": {
+        "__vt__12DrawModifier": "lbl_80299338",
+        "__vt__14Class_802DFAB4": "lbl_802DFAB4"
+      },
+      "exports": {
+        "__dt__14Class_802DFAB4Fv": "fn_801AD50C"
+      }
+    },
+    "Destroy_801AE650": {
+      "symbols": [
+        "__dt__14Class_802DFAF0Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802DFB10": "lbl_802DFB10",
+        "__vt__14Class_802DFAF0": "lbl_802DFAF0"
+      },
+      "exports": {
+        "__dt__14Class_802DFAF0Fv": "fn_801AE650"
+      }
+    },
+    "Destroy_801AE814": {
+      "symbols": [
+        "__dt__14Class_802DFB10Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802DFB10": "lbl_802DFB10"
+      },
+      "exports": {
+        "__dt__14Class_802DFB10Fv": "fn_801AE814"
+      }
+    },
+    "Destroy_801AE880": {
+      "symbols": [
+        "__dt__14Class_802DFB30Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802DFB10": "lbl_802DFB10",
+        "__vt__14Class_802DFB30": "lbl_802DFB30"
+      },
+      "exports": {
+        "__dt__14Class_802DFB30Fv": "fn_801AE880"
+      }
+    },
+    "LinkProtocolTable": {
+      "symbols": [
+        "__vt__12LinkProtocol"
+      ],
+      "exports": {
+        "__vt__12LinkProtocol": "lbl_802DF628"
+      },
+      "imports": {
+        "Start__12LinkProtocolFUlUlUlPUcPUclPUcl": "StartLinkProtocol",
+        "Step__12LinkProtocolFv": "StepLinkProtocol",
+        "Draw__12LinkProtocolFv": "DrawLinkProtocolStage",
+        "Done__12LinkProtocolCFv": "IsLinkProtocolDone",
+        "Result__12LinkProtocolCFv": "GetLinkProtocolResult",
+        "PeerResponse__12LinkProtocolCFv": "GetLinkPeerResponse",
+        "__dt__12LinkProtocolFv": "fn_801A8D70",
+        "EnterConnect__12LinkProtocolFv": "EnterLinkConnectStage",
+        "UpdateConnect__12LinkProtocolFl": "UpdateLinkConnectStage",
+        "SetupConnect__12LinkProtocolFv": "SetupLinkConnectStage",
+        "PollConnect__12LinkProtocolFv": "PollLinkConnectStage",
+        "DrawConnect__12LinkProtocolFv": "DrawLinkConnectStage",
+        "EnterExchangeHeader__12LinkProtocolFv": "EnterLinkHeaderExchange",
+        "UpdateExchangeHeader__12LinkProtocolFl": "UpdateLinkHeaderExchange",
+        "SetupExchangeHeader__12LinkProtocolFv": "SetupLinkHeaderExchange",
+        "PollExchangeHeader__12LinkProtocolFv": "PollLinkHeaderExchange",
+        "DrawExchangeHeader__12LinkProtocolFv": "DrawLinkHeaderExchange",
+        "EnterCheckReply__12LinkProtocolFv": "EnterLinkReplyCheck",
+        "UpdateCheckReply__12LinkProtocolFl": "UpdateLinkReplyCheck",
+        "SetupCheckReply__12LinkProtocolFv": "SetupLinkReplyCheck",
+        "PollCheckReply__12LinkProtocolFv": "PollLinkReplyCheck",
+        "DrawCheckReply__12LinkProtocolFv": "DrawLinkReplyCheck",
+        "EnterConfirm__12LinkProtocolFv": "EnterLinkConfirmation",
+        "UpdateConfirm__12LinkProtocolFl": "UpdateLinkConfirmation",
+        "SetupConfirm__12LinkProtocolFv": "SetupLinkConfirmation",
+        "PollConfirm__12LinkProtocolFv": "PollLinkConfirmation",
+        "DrawConfirm__12LinkProtocolFv": "DrawLinkConfirmation",
+        "EnterSendDecision__12LinkProtocolFv": "EnterLinkDecisionStage",
+        "UpdateSendDecision__12LinkProtocolFl": "UpdateLinkDecisionStage",
+        "SetupSendDecision__12LinkProtocolFv": "SetupLinkDecisionStage",
+        "PollSendDecision__12LinkProtocolFv": "PollLinkDecisionStage",
+        "DrawSendDecision__12LinkProtocolFv": "DrawLinkDecisionStage",
+        "EnterExchangeData__12LinkProtocolFv": "EnterLinkDataExchange",
+        "UpdateExchangeData__12LinkProtocolFl": "UpdateLinkDataExchange",
+        "SetupExchangeData__12LinkProtocolFv": "SetupLinkDataExchange",
+        "PollExchangeData__12LinkProtocolFv": "PollLinkDataExchange",
+        "DrawExchangeData__12LinkProtocolFv": "DrawLinkDataExchange",
+        "EnterFinished__12LinkProtocolFv": "EnterLinkFinishedStage",
+        "UpdateFinished__12LinkProtocolFl": "UpdateLinkFinishedStage",
+        "SetupFinished__12LinkProtocolFv": "SetupLinkFinishedStage",
+        "PollFinished__12LinkProtocolFv": "PollLinkFinishedStage",
+        "DrawFinished__12LinkProtocolFv": "DrawLinkFinishedStage",
+        "EnterError__12LinkProtocolFv": "EnterLinkErrorStage",
+        "UpdateError__12LinkProtocolFl": "UpdateLinkErrorStage",
+        "SetupError__12LinkProtocolFv": "SetupLinkErrorStage",
+        "PollError__12LinkProtocolFv": "PollLinkErrorStage",
+        "DrawError__12LinkProtocolFv": "DrawLinkErrorStage"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "LinkSourceTable": {
+      "symbols": [
+        "__vt__10LinkSource"
+      ],
+      "exports": {
+        "__vt__10LinkSource": "lbl_802DFA40"
+      },
+      "imports": {
+        "__dt__10LinkSourceFv": "fn_801AD3FC",
+        "Id__10LinkSourceFv": "GetLocalLinkId",
+        "PeerId__10LinkSourceFv": "GetLinkPeerId",
+        "Name__10LinkSourceFv": "GetLocalLinkFarmName",
+        "Farm__10LinkSourceFv": "GetLocalLinkPlayerName",
+        "Pet__10LinkSourceFv": "GetLocalLinkChildName",
+        "Flags__10LinkSourceFv": "GetLocalLinkFlags",
+        "SetId__10LinkSourceFUl": "SetLinkPeerId",
+        "SetName__10LinkSourceFPCUc": "SetLinkPeerName",
+        "SetFarm__10LinkSourceFPCUc": "SetLinkPeerFarmName",
+        "SetPet__10LinkSourceFPCUc": "SetLinkPeerPetName",
+        "PeerName__10LinkSourceFv": "GetLinkPeerName",
+        "PeerFarm__10LinkSourceFv": "GetLinkPeerFarmName",
+        "PeerPet__10LinkSourceFv": "GetLinkPeerPetName",
+        "SetFlag__10LinkSourceFUlb": "SetReceivedLinkFlag",
+        "Points__10LinkSourceFv": "GetLinkPoints",
+        "SetPoints__10LinkSourceFUl": "SetLinkPoints"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "RenderObjectTable": {
+      "symbols": [
+        "__vt__14Class_802DFAB4"
+      ],
+      "exports": {
+        "__vt__14Class_802DFAB4": "lbl_802DFAB4"
+      },
+      "imports": {
+        "__dt__14Class_802DFAB4Fv": "fn_801AD50C",
+        "Begin__12DrawModifierFv": "BeginDrawModifier",
+        "End__12DrawModifierFv": "EndDrawModifier",
+        "Apply__14Class_802DFAB4Fv": "ApplyWaterSurfaceShader",
+        "Reset__14Class_802DFAB4Fv": "ResetWaterSurfaceShader"
+      }
+    },
+    "ShaderEffectTables": {
+      "symbols": [
+        "__vt__14Class_802DFAF0",
+        "__vt__14Class_802DFB10",
+        "__vt__14Class_802DFB30"
+      ],
+      "exports": {
+        "__vt__14Class_802DFAF0": "lbl_802DFAF0",
+        "__vt__14Class_802DFB10": "lbl_802DFB10",
+        "__vt__14Class_802DFB30": "lbl_802DFB30"
+      },
+      "imports": {
+        "__dt__14Class_802DFAF0Fv": "fn_801AE650",
+        "Update__14Class_802DFAF0Fv": "fn_801AE6E8",
+        "Begin__14Class_802DFB10Fv": "BeginShaderEffect",
+        "End__14Class_802DFB10Fv": "EndShaderEffect",
+        "Apply__14Class_802DFAF0Fv": "ApplyWaveLayer",
+        "Reset__14Class_802DFB10Fv": "ResetBaseShaderEffect",
+        "__dt__14Class_802DFB10Fv": "fn_801AE814",
+        "Update__14Class_802DFB10Fv": "DefaultShaderEffectUpdate",
+        "Apply__14Class_802DFB10Fv": "ApplyBaseShaderEffect",
+        "__dt__14Class_802DFB30Fv": "fn_801AE880",
+        "Update__14Class_802DFB30Fv": "fn_801AE8E4",
+        "Apply__14Class_802DFB30Fv": "fn_801AEA00"
+      },
+      "align": {
+        ".data": 8
+      }
+    }
+  }
+}

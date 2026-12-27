@@ -1,0 +1,171 @@
+{
+  "source": "game/methods/Actions800C0918.cpp",
+  "units": {
+    "Actions_800C1B50": {
+      "symbols": [
+        "DispatchRestingBirdCommand"
+      ]
+    },
+    "Actions_800C20EC": {
+      "symbols": [
+        "UpdateIdleBirdTexture",
+        "DispatchIdleBirdCommand"
+      ]
+    },
+    "Actions_800C2200": {
+      "symbols": [
+        "UpdateCarriedBirdTexture"
+      ]
+    },
+    "Actions_800C2434": {
+      "symbols": [
+        "DispatchRestingCarriedBirdCommand"
+      ]
+    },
+    "Actions_800C24E8": {
+      "symbols": [
+        "FinishBirdTreatment"
+      ]
+    },
+    "Actions_800C2590": {
+      "symbols": [
+        "PlayBirdItemReaction"
+      ]
+    },
+    "Actions_800C26A0": {
+      "symbols": [
+        "StartBirdHandFeeding"
+      ]
+    },
+    "Actions_800C2D60": {
+      "symbols": [
+        "PlayCarriedBirdInteraction"
+      ]
+    },
+    "Actions_800C3274": {
+      "symbols": [
+        "UpdateBirdLaunch",
+        "CheckBirdLanding"
+      ]
+    },
+    "Actions_800C3680": {
+      "symbols": [
+        "PlayRestingBirdInteraction"
+      ]
+    },
+    "Actions_800C5DC0": {
+      "symbols": [
+        "DrawLargeAnimal"
+      ]
+    },
+    "Actions_800C64A4": {
+      "symbols": [
+        "CheckLargeAnimalPosition"
+      ],
+      "imports": {
+        "MoveMapObject": "Move__13MapObjectBaseFP3VecPC3VecPC3Vec"
+      }
+    },
+    "Actions_800C77DC": {
+      "symbols": [
+        "AdvanceCowGrowthStage"
+      ]
+    },
+    "Actions_800C7D38": {
+      "symbols": [
+        "FinishCowNightRest"
+      ]
+    },
+    "Actions_800C7EF8": {
+      "symbols": [
+        "RecordCowMilking"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "AddGameTimeHours": "AddHours__8GameTimeFUl"
+      }
+    },
+    "Actions_800C9618": {
+      "symbols": [
+        "GetCowActorAffinity",
+        "@99"
+      ],
+      "exports": {
+        "@99": "jumptable_802B7E88"
+      }
+    },
+    "Actions_800C9874": {
+      "symbols": [
+        "PlanCowMovement"
+      ]
+    },
+    "Actions_800CAAD4": {
+      "symbols": [
+        "IsCowCleanlinessLow"
+      ]
+    },
+    "Actions_800CB610": {
+      "symbols": [
+        "GetCowBrushDelayLimit"
+      ]
+    },
+    "Actions_800CC29C": {
+      "symbols": [
+        "IsCowStaminaLow"
+      ]
+    },
+    "Actions_800CCC58": {
+      "symbols": [
+        "ClearCowPregnancy"
+      ]
+    },
+    "Actions_800CE2B4": {
+      "symbols": [
+        "UpdateRestingCowIllness"
+      ]
+    },
+    "Actions_800CE3D8": {
+      "symbols": [
+        "TickCowRest"
+      ]
+    },
+    "Actions_800CE79C": {
+      "symbols": [
+        "PlayCowMissingFeedReaction"
+      ]
+    },
+    "Actions_800CE9DC": {
+      "symbols": [
+        "CheckGuidedCowExitArrival"
+      ]
+    },
+    "Actions_800CF380": {
+      "symbols": [
+        "ResumeCowAfterMedicine"
+      ]
+    },
+    "Actions_800CF540": {
+      "symbols": [
+        "PlayCowTalkReaction"
+      ]
+    },
+    "Actions_800CF5E4": {
+      "symbols": [
+        "ResumeRestingCowAfterTalk"
+      ]
+    },
+    "Actions_800CF61C": {
+      "symbols": [
+        "BeginCowPettingReaction"
+      ]
+    },
+    "Actions_800CF7BC": {
+      "symbols": [
+        "BeginCowBrushReaction"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

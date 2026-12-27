@@ -1,0 +1,19 @@
+{
+  "source": "game/methods/Operations800D00C0.cpp",
+  "units": {
+    "Operations_800D00C0": {
+      "symbols": [
+        "BeginGuidedCowMovement"
+      ]
+    },
+    "Operations_800D4DD0": {
+      "symbols": [
+        "DestroyAnimalActors"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

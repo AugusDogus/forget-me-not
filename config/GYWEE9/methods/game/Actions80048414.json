@@ -1,0 +1,21 @@
+{
+  "source": "game/methods/Actions80048414.cpp",
+  "units": {
+    "Actions_80048414": {
+      "symbols": [
+        "FinishFishingCatchMessage"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_8004C220": {
+      "symbols": [
+        "CalculateDreamFrames"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

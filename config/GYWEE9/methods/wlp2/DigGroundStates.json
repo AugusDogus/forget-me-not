@@ -1,0 +1,20 @@
+{
+  "source": "wlp2/states/DigGroundStates.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "DigGroundStates": {
+      "exports": {
+        "__sinit_DigGroundStates_cpp": "__sinit_DigGroundStates_cpp",
+        "digGroundStatesTable": "lbl_3_data_A90"
+      },
+      "imports": {
+        "SetUndugTileModel__15DigGroundStatesFv": "SetUndugTileModel",
+        "fn_3_275C__15DigGroundStatesFP10StateEvent": "fn_3_275C",
+        "HandleDigTileEvent__15DigGroundStatesFP10StateEvent": "HandleDigTileEvent",
+        "SetDugTileModel__15DigGroundStatesFv": "SetDugTileModel",
+        "fn_3_2800__15DigGroundStatesFP10StateEvent": "fn_3_2800",
+        "ForwardDugTileEvent__15DigGroundStatesFP10StateEvent": "ForwardDugTileEvent"
+      }
+    }
+  }
+}

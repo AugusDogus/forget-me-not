@@ -1,0 +1,71 @@
+{
+  "source": "game/methods/Destroy8009.cpp",
+  "units": {
+    "Destroy_800928EC": {
+      "symbols": [
+        "__dt__14Class_802ADE00Fv",
+        "__dt__14Class_802ADDF4Fv",
+        "__dt__14Class_802ADDE8Fv",
+        "__dt__14Class_802ADDDCFv"
+      ],
+      "imports": {
+        "__vt__14Class_802ADDE8": "lbl_802ADDE8",
+        "__vt__14Class_802ADDF4": "lbl_802ADDF4",
+        "__vt__14Class_802ADE00": "lbl_802ADE00",
+        "__vt__14Class_80297B38": "__vt__10PackedBits",
+        "__vt__14Class_80297B2C": "__vt__10BitMask<3>",
+        "__vt__14Class_80297CD8": "lbl_80297CD8",
+        "__vt__14Class_802ADDDC": "lbl_802ADDDC",
+        "DestroyPackedArray": "__dt__11PackedArrayFv"
+      },
+      "exports": {
+        "__dt__14Class_802ADE00Fv": "fn_800928EC",
+        "__dt__14Class_802ADDF4Fv": "fn_8009296C",
+        "__dt__14Class_802ADDE8Fv": "fn_800929DC",
+        "__dt__14Class_802ADDDCFv": "fn_80092A3C"
+      }
+    },
+    "Destroy_800940B8": {
+      "symbols": [
+        "__dt__14Class_802ADE2CFv"
+      ],
+      "imports": {
+        "__vt__14Class_80297B38": "__vt__10PackedBits",
+        "__vt__14Class_80297B2C": "__vt__10BitMask<3>",
+        "__vt__14Class_802ADE2C": "lbl_802ADE2C",
+        "DestroyPackedArray": "__dt__11PackedArrayFv"
+      },
+      "exports": {
+        "__dt__14Class_802ADE2CFv": "fn_800940B8"
+      }
+    },
+    "Destroy_800941C0": {
+      "symbols": [
+        "__dt__14Class_802ADD34Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802ADD34": "lbl_802ADD34",
+        "__vt__14Class_80297B2C": "__vt__10BitMask<3>",
+        "__vt__14Class_80297B38": "__vt__10PackedBits",
+        "DestroyPackedArray": "__dt__11PackedArrayFv"
+      },
+      "exports": {
+        "__dt__14Class_802ADD34Fv": "fn_800941C0"
+      }
+    },
+    "Destroy_8009447C": {
+      "symbols": [
+        "__dt__14Class_802ADD58Fv"
+      ],
+      "imports": {
+        "__vt__14Class_80297B38": "__vt__10PackedBits",
+        "__vt__14Class_80297B2C": "__vt__10BitMask<3>",
+        "__vt__14Class_802ADD58": "lbl_802ADD58",
+        "DestroyPackedArray": "__dt__11PackedArrayFv"
+      },
+      "exports": {
+        "__dt__14Class_802ADD58Fv": "fn_8009447C"
+      }
+    }
+  }
+}

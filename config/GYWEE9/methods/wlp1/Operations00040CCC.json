@@ -1,0 +1,53 @@
+{
+  "source": "wlp1/methods/Operations00040CCC.cpp",
+  "units": {
+    "Operations_00040CCC": {
+      "symbols": [
+        "DispatchConsoleMovieState"
+      ],
+      "imports": {
+        "@18": "jumptable_2_data_4200"
+      }
+    },
+    "Operations_00041D90": {
+      "symbols": [
+        "IsSaveSlotOccupied"
+      ]
+    },
+    "Operations_00042D50": {
+      "symbols": [
+        "InitializeMoviePlayer"
+      ]
+    },
+    "Operations_000437FC": {
+      "symbols": [
+        "StartMoviePlayback"
+      ]
+    },
+    "Operations_00043E5C": {
+      "symbols": [
+        "GetMovieVideoInfo"
+      ]
+    },
+    "Operations_00044CC8": {
+      "symbols": [
+        "CreateMovieReadThread"
+      ]
+    },
+    "Operations_00040CCCData": {
+      "symbols": [
+        "@18"
+      ],
+      "exports": {
+        "@18": "jumptable_2_data_4200"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

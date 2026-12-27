@@ -1,0 +1,20 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/card/CARDRdwr.c",
+  "units": {
+    "CARDRdwr": {
+      "symbols": [
+        "BlockReadCallback",
+        "__CARDRead",
+        "BlockWriteCallback",
+        "__CARDWrite"
+      ],
+      "exports": {
+        "BlockReadCallback": "BlockReadCallback",
+        "BlockWriteCallback": "BlockWriteCallback"
+      },
+      "imports": {
+        "__CARDBlock": "lbl_803188E0"
+      }
+    }
+  }
+}

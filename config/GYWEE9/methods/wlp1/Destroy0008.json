@@ -1,0 +1,16 @@
+{
+  "source": "wlp1/methods/Destroy0008.cpp",
+  "units": {
+    "Destroy_00042D08": {
+      "symbols": [
+        "__dt__12Class_2_4560Fv"
+      ],
+      "imports": {
+        "__vt__12Class_2_4560": "lbl_2_data_4560"
+      },
+      "exports": {
+        "__dt__12Class_2_4560Fv": "fn_2_42D08"
+      }
+    }
+  }
+}

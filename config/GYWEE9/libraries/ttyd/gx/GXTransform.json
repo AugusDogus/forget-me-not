@@ -1,0 +1,53 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/gx/GXTransform.c",
+  "units": {
+    "GXTransform_801D2620": {
+      "symbols": [
+        "GXGetProjectionv"
+      ],
+      "imports": {
+        "@28": "lbl_8034C014",
+        "@27": "lbl_8034C010"
+      }
+    },
+    "GXTransform_801D27F0": {
+      "symbols": [
+        "__GXSetViewport"
+      ],
+      "imports": {
+        "@29": "lbl_8034C018",
+        "@226": "lbl_8034C01C"
+      }
+    },
+    "GXTransform_801D2880": {
+      "symbols": [
+        "GXSetViewportJitter"
+      ],
+      "imports": {
+        "@29": "lbl_8034C018"
+      }
+    },
+    "GXTransform_801D2920": {
+      "symbols": [
+        "GXGetViewportv"
+      ]
+    },
+    "GXTransform_sdata2_8034C010": {
+      "symbols": [
+        "@27",
+        "@28",
+        "@29",
+        "@226"
+      ],
+      "exports": {
+        "@27": "lbl_8034C010",
+        "@28": "lbl_8034C014",
+        "@29": "lbl_8034C018",
+        "@226": "lbl_8034C01C"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-fp_contract off"
+  ]
+}

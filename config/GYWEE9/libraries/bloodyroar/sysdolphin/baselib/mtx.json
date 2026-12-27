@@ -1,0 +1,50 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/mtx.c",
+  "units": {
+    "mtx": {
+      "symbols": [
+        "HSD_MtxSRTQuat"
+      ],
+      "imports": {
+        "@217": "lbl_8034C480"
+      }
+    },
+    "mtx_bss_803416B8": {
+      "symbols": [
+        "vecAllocData",
+        "mtxAllocData"
+      ],
+      "exports": {
+        "vecAllocData": "lbl_803416B8",
+        "mtxAllocData": "lbl_803416E4"
+      }
+    },
+    "mtx_sdata_80348E58": {
+      "symbols": [
+        "@236",
+        "@237",
+        "@250"
+      ],
+      "exports": {
+        "@236": "lbl_80348E58",
+        "@237": "lbl_80348E60",
+        "@250": "lbl_80348E64"
+      },
+      "align": {
+        "@237": 4
+      }
+    },
+    "mtx_sdata2_8034C470": {
+      "symbols": [
+        "@198",
+        "@199",
+        "@217"
+      ],
+      "exports": {
+        "@198": "lbl_8034C470",
+        "@199": "lbl_8034C478",
+        "@217": "lbl_8034C480"
+      }
+    }
+  }
+}

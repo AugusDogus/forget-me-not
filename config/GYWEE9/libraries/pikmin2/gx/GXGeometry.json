@@ -1,0 +1,18 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/gx/GXGeometry.c",
+  "units": {
+    "GXGeometry": {
+      "symbols": [
+        "__GXSetDirtyState",
+        "GXBegin",
+        "__GXSendFlushPrim",
+        "GXSetLineWidth",
+        "GXSetPointSize",
+        "GXEnableTexOffsets",
+        "GXSetCullMode",
+        "GXSetCoPlanar",
+        "__GXSetGenMode"
+      ]
+    }
+  }
+}

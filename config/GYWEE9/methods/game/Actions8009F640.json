@@ -1,0 +1,29 @@
+{
+  "source": "game/methods/Actions8009F640.cpp",
+  "units": {
+    "Actions_8009F640": {
+      "symbols": [
+        "IsCropCrowded"
+      ],
+      "imports": {
+        "GetPackedArrayValue": "Get__11PackedArrayCFUl"
+      }
+    },
+    "Actions_8009F7D4": {
+      "symbols": [
+        "HasUnsuitableCropConditions"
+      ],
+      "imports": {
+        "GetPackedArrayValue": "Get__11PackedArrayCFUl"
+      }
+    },
+    "Actions_8009FFE8": {
+      "symbols": [
+        "SetTreeFruitStage"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "source": "game/methods/Logic800879AC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800879AC": {
+      "symbols": [
+        "HandleAnimalPlacementEvent"
+      ]
+    },
+    "Logic_80087AE4": {
+      "symbols": [
+        "SetLivestockGuideRequest"
+      ]
+    },
+    "Logic_80087D88": {
+      "symbols": [
+        "FindLivestockGuideExit"
+      ],
+      "imports": {
+        "@115": "lbl_8034A6D8",
+        "@83": "lbl_8034A6B4",
+        "@116": "lbl_8034A6DC",
+        "@117": "lbl_8034A6E0",
+        "@118": "lbl_8034A6E4"
+      }
+    },
+    "Logic_80087F4C": {
+      "symbols": [
+        "TurnLivestockGuide"
+      ],
+      "imports": {
+        "@130": "lbl_8034A6E8"
+      }
+    },
+    "Logic_80088010": {
+      "symbols": [
+        "PlayAnimalSoundInCurrentRoom"
+      ]
+    },
+    "Constants_8034A6D8": {
+      "symbols": [
+        "@115",
+        "@116",
+        "@117",
+        "@118",
+        "@130"
+      ],
+      "exports": {
+        "@115": "lbl_8034A6D8",
+        "@116": "lbl_8034A6DC",
+        "@117": "lbl_8034A6E0",
+        "@118": "lbl_8034A6E4",
+        "@130": "lbl_8034A6E8"
+      }
+    }
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "source": "game/methods/Logic800525C4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800525C4": {
+      "symbols": [
+        "__ct__12ShelfStorageFv"
+      ],
+      "exports": {
+        "__ct__12ShelfStorageFv": "fn_800525C4"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__12BoxInterface": "lbl_802A8400",
+        "__vt__7ItemBox": "lbl_802A837C",
+        "__vt__12ShelfStorage": "lbl_802A816C",
+        "@72": "lbl_802A7D4C"
+      }
+    },
+    "Logic_80052744": {
+      "symbols": [
+        "__dt__12ShelfStorageFv"
+      ],
+      "exports": {
+        "__dt__12ShelfStorageFv": "DestroyShelfStorage"
+      },
+      "imports": {
+        "__vt__12ShelfStorage": "lbl_802A816C",
+        "__vt__7ItemBox": "lbl_802A837C",
+        "__vt__12BoxInterface": "lbl_802A8400",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Logic_80052E54": {
+      "symbols": [
+        "__dt__10ProductBoxFv"
+      ],
+      "exports": {
+        "__dt__10ProductBoxFv": "DestroyProductBox"
+      },
+      "imports": {
+        "__vt__10ProductBox": "lbl_802A80A4",
+        "__vt__7ItemBox": "lbl_802A837C",
+        "__vt__12BoxInterface": "lbl_802A8400",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Logic_80052FBC": {
+      "symbols": [
+        "__dt__7CropBoxFv"
+      ],
+      "exports": {
+        "__dt__7CropBoxFv": "DestroyCropBox"
+      },
+      "imports": {
+        "__vt__7CropBox": "lbl_802A8020",
+        "__vt__7ItemBox": "lbl_802A837C",
+        "__vt__12BoxInterface": "lbl_802A8400",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Logic_80053124": {
+      "symbols": [
+        "__dt__8BoxOwnerFv"
+      ],
+      "exports": {
+        "__dt__8BoxOwnerFv": "DestroyBoxOwner"
+      },
+      "imports": {
+        "__vt__8BoxOwner": "lbl_802A7FB8",
+        "__vt__12BoxInterface": "lbl_802A8400",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Logic_80053234": {
+      "symbols": [
+        "HasShippableBoxItems"
+      ]
+    },
+    "Logic_80053320": {
+      "symbols": [
+        "TransferBoxItemsToStock"
+      ]
+    },
+    "Logic_800534A4": {
+      "symbols": [
+        "__ct__14ProductStorageFv"
+      ],
+      "exports": {
+        "__ct__14ProductStorageFv": "fn_800534A4"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__12BoxInterface": "lbl_802A8400",
+        "__vt__8BoxOwner": "lbl_802A7FB8",
+        "__vt__14ProductStorage": "lbl_802A7F50",
+        "@72": "lbl_802A7D4C",
+        "__vt__7ItemBox": "lbl_802A837C",
+        "__vt__10ProductBox": "lbl_802A80A4"
+      }
+    },
+    "Logic_80053720": {
+      "symbols": [
+        "__dt__14ProductStorageFv"
+      ],
+      "exports": {
+        "__dt__14ProductStorageFv": "DestroyProductStorage"
+      },
+      "imports": {
+        "__vt__14ProductStorage": "lbl_802A7F50",
+        "__vt__8BoxOwner": "lbl_802A7FB8",
+        "__vt__12BoxInterface": "lbl_802A8400",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Logic_800538B0": {
+      "symbols": [
+        "__ct__11CropStorageFv"
+      ],
+      "exports": {
+        "__ct__11CropStorageFv": "fn_800538B0"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__12BoxInterface": "lbl_802A8400",
+        "__vt__8BoxOwner": "lbl_802A7FB8",
+        "__vt__11CropStorage": "lbl_802A7EE8",
+        "@72": "lbl_802A7D4C",
+        "__vt__7ItemBox": "lbl_802A837C",
+        "__vt__7CropBox": "lbl_802A8020"
+      }
+    },
+    "Logic_80053B2C": {
+      "symbols": [
+        "__dt__11CropStorageFv"
+      ],
+      "exports": {
+        "__dt__11CropStorageFv": "DestroyCropStorage"
+      },
+      "imports": {
+        "__vt__11CropStorage": "lbl_802A7EE8",
+        "__vt__8BoxOwner": "lbl_802A7FB8",
+        "__vt__12BoxInterface": "lbl_802A8400",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "ShippingBoxTables": {
+      "symbols": [
+        "__vt__11CropStorage",
+        "__vt__14ProductStorage",
+        "__vt__8BoxOwner",
+        "__vt__7CropBox",
+        "__vt__10ProductBox"
+      ],
+      "exports": {
+        "__vt__11CropStorage": "lbl_802A7EE8",
+        "__vt__14ProductStorage": "lbl_802A7F50",
+        "__vt__8BoxOwner": "lbl_802A7FB8",
+        "__vt__7CropBox": "lbl_802A8020",
+        "__vt__10ProductBox": "lbl_802A80A4"
+      },
+      "imports": {
+        "__dt__11CropStorageFv": "DestroyCropStorage",
+        "CanChange__8BoxOwnerCFll": "CanChangeOwnedBoxItem",
+        "HasItem__8BoxOwnerCFl": "HasOwnedBoxItem",
+        "Quantity__8BoxOwnerCFl": "GetOwnedBoxItemQuantity",
+        "FindSlot__8BoxOwnerCFl": "FindOwnedBoxSlot",
+        "Change__8BoxOwnerFlll": "ChangeOwnedBoxItem",
+        "Read__8BoxOwnerCFPlPlUl": "ReadOwnedBoxSlot",
+        "Swap__8BoxOwnerFUlUl": "SwapOwnedBoxSlots",
+        "Serialize__8BoxOwnerFPv": "SerializeOwnedItemBox",
+        "@12@4@__dt__11CropStorageFv": "fn_8005867C",
+        "@12@4@Serialize__8BoxOwnerFPv": "fn_80058668",
+        "@20@8@__dt__11CropStorageFv": "fn_80058730",
+        "@20@8@CanChange__8BoxOwnerCFll": "fn_8005871C",
+        "@20@8@HasItem__8BoxOwnerCFl": "fn_80058708",
+        "@20@8@Quantity__8BoxOwnerCFl": "fn_800586F4",
+        "@20@8@FindSlot__8BoxOwnerCFl": "fn_800586E0",
+        "@20@8@Change__8BoxOwnerFlll": "fn_800586CC",
+        "@20@8@Read__8BoxOwnerCFPlPlUl": "fn_800586B8",
+        "@20@8@Swap__8BoxOwnerFUlUl": "fn_800586A4",
+        "@20@8@Serialize__8BoxOwnerFPv": "fn_80058690",
+        "__dt__14ProductStorageFv": "DestroyProductStorage",
+        "@12@4@__dt__14ProductStorageFv": "fn_80058640",
+        "@20@8@__dt__14ProductStorageFv": "fn_80058654",
+        "__dt__8BoxOwnerFv": "DestroyBoxOwner",
+        "@12@4@__dt__8BoxOwnerFv": "fn_80058618",
+        "@20@8@__dt__8BoxOwnerFv": "fn_8005862C",
+        "__dt__7CropBoxFv": "DestroyCropBox",
+        "Clear__7ItemBoxFv": "Clear__16ObjectBoxStorageFv",
+        "Empty__7ItemBoxCFv": "Empty__16ObjectBoxStorageCFv",
+        "HasSpace__7ItemBoxCFv": "HasSpace__16ObjectBoxStorageCFv",
+        "CanChange__7ItemBoxCFll": "CanChange__16ObjectBoxStorageCFll",
+        "HasItem__7ItemBoxCFl": "HasItem__16ObjectBoxStorageCFl",
+        "Count__7ItemBoxCFv": "Count__16ObjectBoxStorageCFv",
+        "Quantity__7ItemBoxCFl": "Quantity__16ObjectBoxStorageCFl",
+        "FindSlot__7ItemBoxCFl": "FindSlot__16ObjectBoxStorageCFl",
+        "OccupiedSlot__7ItemBoxCFl": "OccupiedSlot__16ObjectBoxStorageCFl",
+        "Change__7ItemBoxFlll": "Change__16ObjectBoxStorageFlll",
+        "Read__7ItemBoxCFPlPlUl": "Read__16ObjectBoxStorageCFPlPlUl",
+        "Swap__7ItemBoxFUlUl": "Swap__16ObjectBoxStorageFUlUl",
+        "Limit__7ItemBoxCFv": "Limit__16ObjectBoxStorageCFv",
+        "Capacity__7ItemBoxCFv": "Capacity__16ObjectBoxStorageCFv",
+        "Serialize__7ItemBoxFPv": "Transfer__16ObjectBoxStorageFP9BoxStream",
+        "@20@4@__dt__7CropBoxFv": "fn_80058550",
+        "@20@4@Serialize__7ItemBoxFPv": "fn_8005853C",
+        "@28@8@__dt__7CropBoxFv": "fn_80058604",
+        "@28@8@CanChange__7ItemBoxCFll": "fn_800585F0",
+        "@28@8@HasItem__7ItemBoxCFl": "fn_800585DC",
+        "@28@8@Quantity__7ItemBoxCFl": "fn_800585C8",
+        "@28@8@FindSlot__7ItemBoxCFl": "fn_800585B4",
+        "@28@8@Change__7ItemBoxFlll": "fn_800585A0",
+        "@28@8@Read__7ItemBoxCFPlPlUl": "fn_8005858C",
+        "@28@8@Swap__7ItemBoxFUlUl": "fn_80058578",
+        "@28@8@Serialize__7ItemBoxFPv": "fn_80058564",
+        "__dt__10ProductBoxFv": "DestroyProductBox",
+        "@20@4@__dt__10ProductBoxFv": "fn_80058514",
+        "@28@8@__dt__10ProductBoxFv": "fn_80058528"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "LargeStorageTable": {
+      "symbols": [
+        "__vt__12ShelfStorage"
+      ],
+      "exports": {
+        "__vt__12ShelfStorage": "lbl_802A816C"
+      },
+      "imports": {
+        "__dt__12ShelfStorageFv": "DestroyShelfStorage",
+        "Clear__7ItemBoxFv": "Clear__16ObjectBoxStorageFv",
+        "Empty__7ItemBoxCFv": "Empty__16ObjectBoxStorageCFv",
+        "HasSpace__7ItemBoxCFv": "HasSpace__16ObjectBoxStorageCFv",
+        "CanChange__7ItemBoxCFll": "CanChange__16ObjectBoxStorageCFll",
+        "HasItem__7ItemBoxCFl": "HasItem__16ObjectBoxStorageCFl",
+        "Count__7ItemBoxCFv": "Count__16ObjectBoxStorageCFv",
+        "Quantity__7ItemBoxCFl": "Quantity__16ObjectBoxStorageCFl",
+        "FindSlot__7ItemBoxCFl": "FindSlot__16ObjectBoxStorageCFl",
+        "OccupiedSlot__7ItemBoxCFl": "OccupiedSlot__16ObjectBoxStorageCFl",
+        "Change__7ItemBoxFlll": "Change__16ObjectBoxStorageFlll",
+        "Read__7ItemBoxCFPlPlUl": "Read__16ObjectBoxStorageCFPlPlUl",
+        "Swap__7ItemBoxFUlUl": "Swap__16ObjectBoxStorageFUlUl",
+        "Limit__7ItemBoxCFv": "Limit__16ObjectBoxStorageCFv",
+        "Capacity__7ItemBoxCFv": "Capacity__16ObjectBoxStorageCFv",
+        "Serialize__7ItemBoxFPv": "Transfer__16ObjectBoxStorageFP9BoxStream",
+        "@20@4@__dt__12ShelfStorageFv": "fn_800584C4",
+        "@20@4@Serialize__7ItemBoxFPv": "fn_8005853C",
+        "@28@8@__dt__12ShelfStorageFv": "fn_800584D8",
+        "@28@8@CanChange__7ItemBoxCFll": "fn_800585F0",
+        "@28@8@HasItem__7ItemBoxCFl": "fn_800585DC",
+        "@28@8@Quantity__7ItemBoxCFl": "fn_800585C8",
+        "@28@8@FindSlot__7ItemBoxCFl": "fn_800585B4",
+        "@28@8@Change__7ItemBoxFlll": "fn_800585A0",
+        "@28@8@Read__7ItemBoxCFPlPlUl": "fn_8005858C",
+        "@28@8@Swap__7ItemBoxFUlUl": "fn_80058578",
+        "@28@8@Serialize__7ItemBoxFPv": "fn_80058564"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

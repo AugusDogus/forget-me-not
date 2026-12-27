@@ -1,0 +1,18 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/gba/GBAXfer.c",
+  "units": {
+    "GBAXfer": {
+      "symbols": [
+        "__GBAHandler",
+        "__GBASyncCallback",
+        "__GBASync",
+        "TypeAndStatusCallback",
+        "__GBATransfer"
+      ],
+      "exports": {
+        "__GBAHandler": "__GBAHandler",
+        "TypeAndStatusCallback": "TypeAndStatusCallback"
+      }
+    }
+  }
+}

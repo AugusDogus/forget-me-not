@@ -1,0 +1,88 @@
+{
+  "source": "game/methods/Logic80094288.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80094288": {
+      "symbols": [
+        "__dt__9PlotActorFv"
+      ],
+      "exports": {
+        "__dt__9PlotActorFv": "DestroyPlotActor"
+      },
+      "imports": {
+        "__vt__9PlotActor": "lbl_802ADDA4",
+        "__dt__11LinkedActorFv": "DestroyLinkedActor",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50"
+      }
+    },
+    "Logic_80094344": {
+      "symbols": [
+        "__ct__9PlotActorFv"
+      ],
+      "exports": {
+        "__ct__9PlotActorFv": "fn_80094344"
+      },
+      "imports": {
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__ct__11LinkedActorFlll": "fn_800110D4",
+        "__vt__9PlotActor": "lbl_802ADDA4"
+      }
+    },
+    "Logic_80094400": {
+      "symbols": [
+        "__ct__11CropRowMaskFv"
+      ],
+      "exports": {
+        "__ct__11CropRowMaskFv": "fn_80094400"
+      },
+      "imports": {
+        "__vt__10BitMask<5>": "__vt__10BitMask<3>",
+        "__vt__11CropRowMask": "lbl_802ADD34"
+      }
+    },
+    "Logic_800944FC": {
+      "symbols": [
+        "__dt__8CropPoolFv"
+      ],
+      "exports": {
+        "__dt__8CropPoolFv": "fn_800944FC"
+      },
+      "imports": {
+        "__vt__8CropPool": "lbl_802ADD40",
+        "__vt__8CropRing": "lbl_80297218"
+      }
+    },
+    "CropRowMaskTable": {
+      "symbols": [
+        "__vt__11CropRowMask"
+      ],
+      "exports": {
+        "__vt__11CropRowMask": "lbl_802ADD34"
+      },
+      "imports": {
+        "__dt__11CropRowMaskFv": "fn_800941C0"
+      }
+    },
+    "PlotActorTable": {
+      "symbols": [
+        "__vt__9PlotActor"
+      ],
+      "exports": {
+        "__vt__9PlotActor": "lbl_802ADDA4"
+      },
+      "imports": {
+        "__dt__9PlotActorFv": "DestroyPlotActor",
+        "@24@__dt__9PlotActorFv": "fn_80093E98",
+        "@48@__dt__9PlotActorFv": "fn_80093EB4",
+        "@112@16@__dt__9PlotActorFv": "fn_80093EA0",
+        "Receive__11EventTargetFP11ItemMessage": "ReceiveDefaultActorMessage",
+        "GetTarget__7ActorIdFP8TargetId": "GetDefaultActorTarget"
+      }
+    }
+  }
+}

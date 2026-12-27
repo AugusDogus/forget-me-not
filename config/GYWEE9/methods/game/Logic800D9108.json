@@ -1,0 +1,68 @@
+{
+  "source": "game/methods/Logic800D9108.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800D90C8": {
+      "symbols": [
+        "Reset__8SunFlareFv",
+        "Set__8SunFlareFPC3Vecf",
+        "Draw__8SunFlareFUl",
+        "Reset__8SunGlareFv",
+        "Set__8SunGlareFf",
+        "Draw__8SunGlareFUl",
+        "flareOffsets"
+      ],
+      "imports": {
+        "@111": "lbl_8034ABC0",
+        "@144": "lbl_8034ABB0",
+        "@145": "lbl_8034ABDC",
+        "@146": "lbl_8034ABD8",
+        "@148": "lbl_8034ABA8",
+        "@151": "lbl_8034AB90"
+      }
+    },
+    "Logic_800D9D80": {
+      "symbols": [
+        "Reset__8MoonGlowFv",
+        "Set__8MoonGlowFPC3Vecf",
+        "Draw__8MoonGlowFUl"
+      ],
+      "imports": {
+        "@111": "lbl_8034ABC0",
+        "@144": "lbl_8034ABB0",
+        "@223": "lbl_8034ABEC",
+        "@224": "lbl_8034ABF0",
+        "moonGlowRadius": "lbl_8034ABD4"
+      }
+    },
+    "FlareDistance": {
+      "symbols": [
+        "@145"
+      ],
+      "align": {
+        ".sdata2": 4
+      },
+      "exports": {
+        "@145": "lbl_8034ABDC"
+      }
+    },
+    "MoonGlowConstants": {
+      "symbols": [
+        "moonRadius",
+        "@223",
+        "@224"
+      ],
+      "align": {
+        ".sdata2": 4
+      },
+      "exports": {
+        "moonRadius": "lbl_8034ABE8",
+        "@223": "lbl_8034ABEC",
+        "@224": "lbl_8034ABF0"
+      }
+    }
+  }
+}

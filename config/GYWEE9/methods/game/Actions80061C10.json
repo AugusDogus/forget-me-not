@@ -1,0 +1,39 @@
+{
+  "source": "game/methods/Actions80061C10.cpp",
+  "units": {
+    "Actions_80061C10": {
+      "symbols": [
+        "GetSharedPartnerAffectionBonus"
+      ]
+    },
+    "Actions_8006B4C0": {
+      "symbols": [
+        "ApplyResidentMovementMotion",
+        "ApplyResidentStoppedMotion"
+      ]
+    },
+    "Actions_8006D59C": {
+      "symbols": [
+        "UpdateChildTurnToPlayer"
+      ]
+    },
+    "Actions_8006EDE8": {
+      "symbols": [
+        "HandleInteractiveChildPutDownEvent"
+      ]
+    },
+    "Actions_8006F6B8": {
+      "symbols": [
+        "HandleChildPickupEvent"
+      ]
+    },
+    "Actions_8006FAE8": {
+      "symbols": [
+        "HandleChildPutDownEvent"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/os/OSArena.c",
+  "units": {
+    "OSArena": {
+      "symbols": [
+        "OSGetArenaHi",
+        "OSGetArenaLo",
+        "OSSetArenaHi",
+        "OSSetArenaLo"
+      ],
+      "imports": {
+        "__OSArenaHi": "__OSArenaHi",
+        "__OSArenaLo": "__OSArenaLo"
+      }
+    },
+    "OSArena_sdata_80348B90": {
+      "symbols": [
+        "__OSArenaLo"
+      ],
+      "exports": {
+        "__OSArenaLo": "__OSArenaLo"
+      }
+    },
+    "OSArena_sbss_80349618": {
+      "symbols": [
+        "__OSArenaHi"
+      ],
+      "exports": {
+        "__OSArenaHi": "__OSArenaHi"
+      }
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "source": "game/methods/Logic800F237C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800F237C": {
+      "symbols": [
+        "Select__12RucksackMenuFl"
+      ],
+      "exports": {
+        "Select__12RucksackMenuFl": "SelectRucksackSlot"
+      },
+      "imports": {
+        "@63": "lbl_8034ADDC"
+      }
+    },
+    "Logic_800F24D4": {
+      "symbols": [
+        "UpdateSelection__12RucksackMenuFv"
+      ],
+      "exports": {
+        "UpdateSelection__12RucksackMenuFv": "UpdateRucksackSelectionLabel"
+      },
+      "imports": {
+        "__ct__9HoverTextFv": "ConstructTemporaryTextBuffer",
+        "__dt__9HoverTextFv": "DestroyTemporaryTextBuffer"
+      }
+    },
+    "Logic_800F26E8": {
+      "symbols": [
+        "Exchange__12RucksackMenuFv"
+      ],
+      "exports": {
+        "Exchange__12RucksackMenuFv": "ExchangeRucksackItems"
+      }
+    },
+    "Logic_800F2C50": {
+      "symbols": [
+        "PreviousPage__12RucksackMenuFv"
+      ],
+      "exports": {
+        "PreviousPage__12RucksackMenuFv": "SelectPreviousRucksackPage"
+      }
+    },
+    "Logic_800F2D04": {
+      "symbols": [
+        "NextPage__12RucksackMenuFv"
+      ],
+      "exports": {
+        "NextPage__12RucksackMenuFv": "SelectNextRucksackPage"
+      }
+    },
+    "Logic_800F3228": {
+      "symbols": [
+        "__ct__14RucksackWindowFv"
+      ],
+      "exports": {
+        "__ct__14RucksackWindowFv": "fn_800F3228"
+      },
+      "imports": {
+        "__ct__11SlotMessageFv": "fn_800F121C",
+        "__ct__12RucksackMenuFv": "fn_800F1610",
+        "__vt__14RucksackWindow": "lbl_802BBC74",
+        "__ct__13RucksackPanelFlllll": "ConstructConsoleItem",
+        "__ct__11RucksackTabFv": "fn_800EC138",
+        "__dt__11RucksackTabFv": "fn_800F07AC",
+        "__vt__6TabSet": "lbl_802BBD8C"
+      }
+    },
+    "Logic_800F33C8": {
+      "symbols": [
+        "__dt__14RucksackWindowFv"
+      ],
+      "exports": {
+        "__dt__14RucksackWindowFv": "fn_800F33C8"
+      },
+      "imports": {
+        "__vt__14RucksackWindow": "lbl_802BBC74",
+        "__vt__6TabSet": "lbl_802BBD8C",
+        "__dt__11RucksackTabFv": "fn_800F07AC",
+        "__dt__13RucksackPanelFv": "DestroyConsoleItem",
+        "__dt__12RucksackMenuFv": "fn_800F18B8",
+        "__dt__11SlotMessageFv": "fn_800F1260"
+      }
+    },
+    "Destroy_800F5040": {
+      "symbols": [
+        "__dt__6TabSetFv"
+      ],
+      "exports": {
+        "__dt__6TabSetFv": "fn_800F5040"
+      },
+      "imports": {
+        "__vt__6TabSet": "lbl_802BBD8C"
+      }
+    },
+    "Adjust_800F5114": {
+      "symbols": [
+        "@24@__dt__14RucksackWindowFv",
+        "@48@__dt__14RucksackWindowFv",
+        "@72@__dt__14RucksackWindowFv",
+        "@23304@32@ClearRequest__12RucksackMenuFP14MessageRequest",
+        "@23304@32@Notify__12RucksackMenuFP14MessageRequest",
+        "@23304@32@Show__12RucksackMenuFllll",
+        "@23304@32@__dt__14RucksackWindowFv",
+        "__vt__14RucksackWindow",
+        "__vt__6TabSet"
+      ],
+      "exports": {
+        "@24@__dt__14RucksackWindowFv": "fn_800F5114",
+        "@48@__dt__14RucksackWindowFv": "fn_800F511C",
+        "@72@__dt__14RucksackWindowFv": "fn_800F5124",
+        "@23304@32@ClearRequest__12RucksackMenuFP14MessageRequest": "fn_800F512C",
+        "@23304@32@Notify__12RucksackMenuFP14MessageRequest": "fn_800F5140",
+        "@23304@32@Show__12RucksackMenuFllll": "fn_800F5154",
+        "@23304@32@__dt__14RucksackWindowFv": "fn_800F5168",
+        "__vt__14RucksackWindow": "lbl_802BBC74",
+        "__vt__6TabSet": "lbl_802BBD8C"
+      },
+      "imports": {
+        "BeginUpdate__12RucksackMenuFUl": "BeginRucksackMenuUpdate",
+        "Draw__12RucksackMenuFUl": "DrawRucksackMenuHook",
+        "__dt__14RucksackWindowFv": "fn_800F33C8",
+        "@24@Draw__12RucksackMenuFUl": "fn_800F31AC",
+        "Slot54__12RucksackMenuFv": "TryPlayRucksackFatigueWarning",
+        "Slot58__12RucksackMenuFv": "GetRucksackStaminaMotion",
+        "Slot5C__12RucksackMenuFv": "PlayRucksackStaminaMotion",
+        "Pages__12RucksackMenuFv": "GetRucksackPageCount",
+        "UpdateItems__12RucksackMenuFv": "fn_800F2210",
+        "UpdatePage__12RucksackMenuFv": "UpdateRucksackPageArrows",
+        "Slot6C__12RucksackMenuFv": "UpdateRucksackPageNumber",
+        "Select__12RucksackMenuFl": "SelectRucksackSlot",
+        "UpdateSelection__12RucksackMenuFv": "UpdateRucksackSelectionLabel",
+        "UpdatePreview__12RucksackMenuFv": "RefreshRucksackEquippedPreview",
+        "Exchange__12RucksackMenuFv": "ExchangeRucksackItems",
+        "Slot80__12RucksackMenuFv": "StartRucksackFadeIn",
+        "Slot84__12RucksackMenuFv": "WaitForRucksackFadeIn",
+        "Slot88__12RucksackMenuFv": "StartRucksackFadeOut",
+        "Slot8C__12RucksackMenuFv": "fn_800F20B8",
+        "Slot90__12RucksackMenuFv": "MarkRucksackClosing",
+        "Slot94__12RucksackMenuFv": "fn_800F2160",
+        "SelectTab__14RucksackWindowFv": "SelectRucksackWindowTab",
+        "ScrollTabs__14RucksackWindowFl": "ScrollRucksackWindowTabs",
+        "SelectItem__14RucksackWindowFv": "SelectRucksackWindowItem",
+        "SelectHeldItem__14RucksackWindowFv": "SelectRucksackWindowHeldItem",
+        "CancelSelection__14RucksackWindowFv": "CancelRucksackWindowSelection",
+        "SlotAC__12RucksackMenuFv": "ShowRucksackSlotHelp",
+        "PreviousPage__12RucksackMenuFv": "SelectPreviousRucksackPage",
+        "NextPage__12RucksackMenuFv": "SelectNextRucksackPage",
+        "Focus__12RucksackMenuFP10SlotWidgetb": "SetRucksackSlotFocus",
+        "SlotBC__12RucksackMenuFv": "OnRucksackMenuClose",
+        "BuildSlots__14RucksackWindowFv": "BuildRucksackWindowSlots",
+        "UpdateWidgets__14RucksackWindowFv": "UpdateRucksackWindowWidgets",
+        "HandleInput__14RucksackWindowFUlUl": "HandleRucksackWindowInput",
+        "DrawWidgets__14RucksackWindowFv": "QueueRucksackWindowWidgets",
+        "BeginSelection__14RucksackWindowFv": "BeginRucksackSelection",
+        "UpdateSelectionInput__14RucksackWindowFv": "UpdateRucksackSelectionInput",
+        "UpdateFocus__14RucksackWindowFv": "UpdateRucksackSelectionOverlay",
+        "Notify__12RucksackMenuFP14MessageRequest": "HandleRucksackMessageRequest",
+        "ClearRequest__12RucksackMenuFP14MessageRequest": "ClearRucksackMessageRequest",
+        "Show__12RucksackMenuFllll": "ShowRucksackMessage",
+        "FinishRequest__12RucksackMenuFP14MessageRequestl": "FinishRucksackMessageRequest",
+        "FinishClear__12RucksackMenuFP14MessageRequest": "FinishRucksackMessageClear",
+        "Open__11SlotMessageFlll": "QueueMenuDialog",
+        "Close__11SlotMessageFv": "CancelMenuDialog",
+        "Begin__11SlotMessageFv": "fn_800F12C0",
+        "End__11SlotMessageFv": "TickMenuDialog",
+        "__dt__6TabSetFv": "fn_800F5040"
+      }
+    },
+    "Constants_8034ADDC": {
+      "symbols": [
+        "@63"
+      ],
+      "exports": {
+        "@63": "lbl_8034ADDC"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

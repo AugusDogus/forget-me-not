@@ -1,0 +1,80 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/mtx/quat.c",
+  "units": {
+    "quat_801B8C94": {
+      "symbols": [
+        "PSQUATDotProduct"
+      ]
+    },
+    "quat_801B8CB4": {
+      "symbols": [
+        "C_QUATMtx"
+      ],
+      "imports": {
+        "@398": "lbl_80296750",
+        "@249": "lbl_8034BED0",
+        "@252": "lbl_8034BEE8",
+        "@250": "lbl_8034BED8",
+        "@251": "lbl_8034BEE0",
+        "@258": "lbl_8034BEEC"
+      }
+    },
+    "quat_801B8F0C": {
+      "symbols": [
+        "C_QUATSlerp"
+      ],
+      "imports": {
+        "@249": "lbl_8034BED0",
+        "@252": "lbl_8034BEE8",
+        "@467": "lbl_8034BEF0"
+      }
+    },
+    "quat_801B90A4": {
+      "symbols": [
+        "C_QUATSquad"
+      ],
+      "imports": {
+        "@252": "lbl_8034BEE8",
+        "@546": "lbl_8034BEF4",
+        "@249": "lbl_8034BED0",
+        "@467": "lbl_8034BEF0"
+      }
+    },
+    "quat_rodata_80296750": {
+      "symbols": [
+        "@398"
+      ],
+      "exports": {
+        "@398": "lbl_80296750"
+      }
+    },
+    "quat_sdata2_8034BED0": {
+      "symbols": [
+        "@249",
+        "@250",
+        "@251",
+        "@252",
+        "@258",
+        "@467",
+        "@546"
+      ],
+      "exports": {
+        "@249": "lbl_8034BED0",
+        "@250": "lbl_8034BED8",
+        "@251": "lbl_8034BEE0",
+        "@252": "lbl_8034BEE8",
+        "@258": "lbl_8034BEEC",
+        "@467": "lbl_8034BEF0",
+        "@546": "lbl_8034BEF4"
+      },
+      "align": {
+        "@250": 8
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off",
+    "-use_lmw_stmw off"
+  ]
+}

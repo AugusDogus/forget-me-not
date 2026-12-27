@@ -1,0 +1,57 @@
+{
+  "source": "libs/bloodyroar/src/dolphin/mtx/mtx44.c",
+  "units": {
+    "mtx44": {
+      "symbols": [
+        "C_MTXFrustum"
+      ],
+      "imports": {
+        "@11": "lbl_8034BEB0",
+        "@12": "lbl_8034BEB4",
+        "@13": "lbl_8034BEB8",
+        "@14": "lbl_8034BEBC"
+      }
+    },
+    "mtx44_2": {
+      "symbols": [
+        "C_MTXOrtho"
+      ],
+      "imports": {
+        "@11": "lbl_8034BEB0",
+        "@12": "lbl_8034BEB4",
+        "@13": "lbl_8034BEB8",
+        "@14": "lbl_8034BEBC"
+      }
+    },
+    "mtx44_801B8930": {
+      "symbols": [
+        "C_MTXPerspective"
+      ],
+      "imports": {
+        "@21": "lbl_8034BEC0",
+        "@22": "lbl_8034BEC4",
+        "@11": "lbl_8034BEB0",
+        "@13": "lbl_8034BEB8",
+        "@14": "lbl_8034BEBC"
+      }
+    },
+    "mtx44_sdata2_8034BEB0": {
+      "symbols": [
+        "@11",
+        "@12",
+        "@13",
+        "@14",
+        "@21",
+        "@22"
+      ],
+      "exports": {
+        "@11": "lbl_8034BEB0",
+        "@12": "lbl_8034BEB4",
+        "@13": "lbl_8034BEB8",
+        "@14": "lbl_8034BEBC",
+        "@21": "lbl_8034BEC0",
+        "@22": "lbl_8034BEC4"
+      }
+    }
+  }
+}

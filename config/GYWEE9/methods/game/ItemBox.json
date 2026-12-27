@@ -1,0 +1,195 @@
+{
+  "source": "game/ItemBox.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8005129C": {
+      "symbols": [
+        "__dt__12BoxInterfaceFv"
+      ],
+      "exports": {
+        "__dt__12BoxInterfaceFv": "DestroyBoxInterface"
+      },
+      "imports": {
+        "__vt__12BoxInterface": "lbl_802A8400",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Logic_80051320": {
+      "symbols": [
+        "__dt__7ItemBoxFv"
+      ],
+      "exports": {
+        "__dt__7ItemBoxFv": "DestroyItemBox"
+      },
+      "imports": {
+        "__vt__7ItemBox": "lbl_802A837C",
+        "__vt__12BoxInterface": "lbl_802A8400",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Logic_80051840": {
+      "symbols": [
+        "__ct__19RefrigeratorStorageFv"
+      ],
+      "exports": {
+        "__ct__19RefrigeratorStorageFv": "fn_80051840"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__12BoxInterface": "lbl_802A8400",
+        "__vt__7ItemBox": "lbl_802A837C",
+        "__vt__19RefrigeratorStorage": "lbl_802A82F8",
+        "@91": "lbl_802A7D4C"
+      }
+    },
+    "Logic_800519C0": {
+      "symbols": [
+        "__dt__19RefrigeratorStorageFv"
+      ],
+      "exports": {
+        "__dt__19RefrigeratorStorageFv": "DestroyRefrigeratorStorage"
+      },
+      "imports": {
+        "__vt__19RefrigeratorStorage": "lbl_802A82F8",
+        "__vt__7ItemBox": "lbl_802A837C",
+        "__vt__12BoxInterface": "lbl_802A8400",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Logic_80051C04": {
+      "symbols": [
+        "__ct__12FoodStockBoxFv"
+      ],
+      "exports": {
+        "__ct__12FoodStockBoxFv": "fn_80051C04"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__12BoxInterface": "lbl_802A8400",
+        "__vt__7ItemBox": "lbl_802A837C",
+        "__vt__12FoodStockBox": "lbl_802A8274",
+        "@91": "lbl_802A7D4C"
+      }
+    },
+    "Logic_80051D84": {
+      "symbols": [
+        "__dt__12FoodStockBoxFv"
+      ],
+      "exports": {
+        "__dt__12FoodStockBoxFv": "DestroyFoodStockBox"
+      },
+      "imports": {
+        "__vt__12FoodStockBox": "lbl_802A8274",
+        "__vt__7ItemBox": "lbl_802A837C",
+        "__vt__12BoxInterface": "lbl_802A8400",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Logic_80051EEC": {
+      "symbols": [
+        "__ct__10DigFindBoxFv"
+      ],
+      "exports": {
+        "__ct__10DigFindBoxFv": "fn_80051EEC"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__12BoxInterface": "lbl_802A8400",
+        "__vt__7ItemBox": "lbl_802A837C",
+        "__vt__10DigFindBox": "lbl_802A81F0",
+        "@91": "lbl_802A7D4C"
+      }
+    },
+    "Logic_8005206C": {
+      "symbols": [
+        "__dt__10DigFindBoxFv"
+      ],
+      "exports": {
+        "__dt__10DigFindBoxFv": "DestroyDigFindBox"
+      },
+      "imports": {
+        "__vt__10DigFindBox": "lbl_802A81F0",
+        "__vt__7ItemBox": "lbl_802A837C",
+        "__vt__12BoxInterface": "lbl_802A8400",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Logic_800521D4": {
+      "symbols": [
+        "HasDigTablet"
+      ]
+    },
+    "Logic_8005224C": {
+      "symbols": [
+        "CountDigFinds"
+      ]
+    },
+    "Logic_80052288": {
+      "symbols": [
+        "GetLastDigFind"
+      ]
+    },
+    "ItemStorageTables": {
+      "symbols": [
+        "__vt__10DigFindBox",
+        "__vt__12FoodStockBox",
+        "__vt__19RefrigeratorStorage",
+        "__vt__7ItemBox",
+        "__vt__12BoxInterface"
+      ],
+      "exports": {
+        "__vt__10DigFindBox": "lbl_802A81F0",
+        "__vt__12FoodStockBox": "lbl_802A8274",
+        "__vt__19RefrigeratorStorage": "lbl_802A82F8",
+        "__vt__7ItemBox": "lbl_802A837C",
+        "__vt__12BoxInterface": "lbl_802A8400"
+      },
+      "imports": {
+        "__dt__10DigFindBoxFv": "DestroyDigFindBox",
+        "Clear__7ItemBoxFv": "Clear__16ObjectBoxStorageFv",
+        "Empty__7ItemBoxCFv": "Empty__16ObjectBoxStorageCFv",
+        "HasSpace__7ItemBoxCFv": "HasSpace__16ObjectBoxStorageCFv",
+        "CanChange__7ItemBoxCFll": "CanChange__16ObjectBoxStorageCFll",
+        "HasItem__7ItemBoxCFl": "HasItem__16ObjectBoxStorageCFl",
+        "Count__7ItemBoxCFv": "Count__16ObjectBoxStorageCFv",
+        "Quantity__7ItemBoxCFl": "Quantity__16ObjectBoxStorageCFl",
+        "FindSlot__7ItemBoxCFl": "FindSlot__16ObjectBoxStorageCFl",
+        "OccupiedSlot__7ItemBoxCFl": "OccupiedSlot__16ObjectBoxStorageCFl",
+        "Change__7ItemBoxFlll": "Change__16ObjectBoxStorageFlll",
+        "Read__7ItemBoxCFPlPlUl": "Read__16ObjectBoxStorageCFPlPlUl",
+        "Swap__7ItemBoxFUlUl": "Swap__16ObjectBoxStorageFUlUl",
+        "Limit__7ItemBoxCFv": "Limit__16ObjectBoxStorageCFv",
+        "Capacity__7ItemBoxCFv": "Capacity__16ObjectBoxStorageCFv",
+        "Serialize__7ItemBoxFPv": "Transfer__16ObjectBoxStorageFP9BoxStream",
+        "@20@4@__dt__10DigFindBoxFv": "fn_8005849C",
+        "@20@4@Serialize__7ItemBoxFPv": "fn_8005853C",
+        "@28@8@__dt__10DigFindBoxFv": "fn_800584B0",
+        "@28@8@CanChange__7ItemBoxCFll": "fn_800585F0",
+        "@28@8@HasItem__7ItemBoxCFl": "fn_800585DC",
+        "@28@8@Quantity__7ItemBoxCFl": "fn_800585C8",
+        "@28@8@FindSlot__7ItemBoxCFl": "fn_800585B4",
+        "@28@8@Change__7ItemBoxFlll": "fn_800585A0",
+        "@28@8@Read__7ItemBoxCFPlPlUl": "fn_8005858C",
+        "@28@8@Swap__7ItemBoxFUlUl": "fn_80058578",
+        "@28@8@Serialize__7ItemBoxFPv": "fn_80058564",
+        "__dt__12FoodStockBoxFv": "DestroyFoodStockBox",
+        "@20@4@__dt__12FoodStockBoxFv": "fn_80058474",
+        "@28@8@__dt__12FoodStockBoxFv": "fn_80058488",
+        "__dt__19RefrigeratorStorageFv": "DestroyRefrigeratorStorage",
+        "@20@4@__dt__19RefrigeratorStorageFv": "fn_8005844C",
+        "@28@8@__dt__19RefrigeratorStorageFv": "fn_80058460",
+        "__dt__7ItemBoxFv": "DestroyItemBox",
+        "@20@4@__dt__7ItemBoxFv": "fn_80058424",
+        "@28@8@__dt__7ItemBoxFv": "fn_80058438",
+        "__dt__12BoxInterfaceFv": "DestroyBoxInterface",
+        "@8@4@__dt__12BoxInterfaceFv": "fn_80058410"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

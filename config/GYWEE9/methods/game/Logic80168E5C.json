@@ -1,0 +1,81 @@
+{
+  "source": "game/methods/Logic80168E5C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80168E5C": {
+      "symbols": [
+        "BeginDogFoodApproach"
+      ],
+      "imports": {
+        "@71": "lbl_8034B8B8"
+      }
+    },
+    "Logic_80169004": {
+      "symbols": [
+        "AdvanceDogFoodApproach"
+      ],
+      "imports": {
+        "@246": "lbl_8034B8BC"
+      }
+    },
+    "Logic_8016A108": {
+      "symbols": [
+        "BeginDogRetreat"
+      ],
+      "imports": {
+        "@291": "lbl_8034B8D8",
+        "@71": "lbl_8034B8B8"
+      }
+    },
+    "Logic_8016AE08": {
+      "symbols": [
+        "PlaceDogAtRequestedPosition"
+      ]
+    },
+    "Logic_8016AF90": {
+      "symbols": [
+        "FaceDogTowardPlayer"
+      ]
+    },
+    "Logic_8016B1FC": {
+      "symbols": [
+        "StartDogRunToRestArea"
+      ],
+      "imports": {
+        "@104": "lbl_8034B8E0",
+        "@71": "lbl_8034B8B8"
+      }
+    },
+    "Logic_8016B3F4": {
+      "symbols": [
+        "StartDogWalkToRestSpot"
+      ],
+      "imports": {
+        "@71": "lbl_8034B8B8"
+      }
+    },
+    "Constants_8034B8B8": {
+      "symbols": [
+        "@71",
+        "@246"
+      ],
+      "exports": {
+        "@71": "lbl_8034B8B8",
+        "@246": "lbl_8034B8BC"
+      }
+    },
+    "Constants_8034B8D8": {
+      "symbols": [
+        "@291",
+        "@104"
+      ],
+      "exports": {
+        "@291": "lbl_8034B8D8",
+        "@104": "lbl_8034B8E0"
+      }
+    }
+  }
+}

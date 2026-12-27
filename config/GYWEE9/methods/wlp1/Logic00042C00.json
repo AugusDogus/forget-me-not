@@ -1,0 +1,24 @@
+{
+  "source": "wlp1/methods/Logic00042C00.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00042C00": {
+      "symbols": [
+        "RestoreSaveSlotClock"
+      ]
+    },
+    "Logic_00042C64": {
+      "symbols": [
+        "TransferSavedReportTotal"
+      ]
+    },
+    "Logic_000444F8": {
+      "symbols": [
+        "CompleteMovieDvdRead"
+      ]
+    }
+  }
+}

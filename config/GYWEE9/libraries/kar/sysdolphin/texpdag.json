@@ -1,0 +1,12 @@
+{
+  "source": "libs/kar/src/sysdolphin/texpdag.c",
+  "compiler": "GC/1.2.5",
+  "units": {
+    "texpdag": {
+      "symbols": [
+        "HSD_TExpGetType",
+        "HSD_TExpRef"
+      ]
+    }
+  }
+}

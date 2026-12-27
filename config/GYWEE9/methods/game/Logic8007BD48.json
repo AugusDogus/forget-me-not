@@ -1,0 +1,67 @@
+{
+  "source": "game/methods/Logic8007BD48.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8007BD48": {
+      "symbols": [
+        "DrawActorDisplay"
+      ]
+    },
+    "Logic_8007BDB0": {
+      "symbols": [
+        "PlayActorStateMotion"
+      ]
+    },
+    "Logic_8007BF2C": {
+      "symbols": [
+        "PlayActorStateMotionAtSpeed"
+      ]
+    },
+    "Logic_8007C1D8": {
+      "symbols": [
+        "PlayLivestockStateMotionAtSpeed"
+      ]
+    },
+    "Logic_8007C238": {
+      "symbols": [
+        "PlayBirdStateMotionAtSpeed"
+      ]
+    },
+    "Logic_8007C324": {
+      "symbols": [
+        "PlayResidentVisualMotion"
+      ]
+    },
+    "Logic_8007C3BC": {
+      "symbols": [
+        "PlayBaseResidentStateMotionAtSpeed"
+      ]
+    },
+    "Logic_8007C6D0": {
+      "symbols": [
+        "PlayActor37DefaultMotionAtSpeed"
+      ]
+    },
+    "Logic_8007C778": {
+      "symbols": [
+        "PlayIndexedActorMotion"
+      ]
+    },
+    "Logic_8007C7E8": {
+      "symbols": [
+        "PlayIndexedActorMotionAtSpeed"
+      ]
+    },
+    "Logic_8007C97C": {
+      "symbols": [
+        "AimActorDisplayAtTarget"
+      ],
+      "imports": {
+        "LookAt__10ActorModelFPC3VecPC3VecUlff": "fn_8019F280"
+      }
+    }
+  }
+}

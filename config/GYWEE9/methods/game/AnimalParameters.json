@@ -1,0 +1,55 @@
+{
+  "source": "game/AnimalParameters.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "DogArchives": {
+      "symbols": [
+        "dogArchives"
+      ],
+      "exports": {
+        "dogArchives": "lbl_8034A108"
+      }
+    },
+    "CompanionStatLimit": {
+      "symbols": [
+        "companionStat128Maximum"
+      ],
+      "exports": {
+        "companionStat128Maximum": "lbl_8034A9D0"
+      }
+    },
+    "CompanionDefaults": {
+      "symbols": [
+        "companionSearchLimit",
+        "companionStat140Default",
+        "companionStat14CDefault"
+      ],
+      "exports": {
+        "companionSearchLimit": "lbl_8034A9F0",
+        "companionStat140Default": "lbl_8034A9F4",
+        "companionStat14CDefault": "lbl_8034A9F8"
+      }
+    },
+    "BirdSearchRadii": {
+      "symbols": [
+        "birdParentRadius",
+        "birdItemSearchRadius"
+      ],
+      "exports": {
+        "birdParentRadius": "lbl_8034AA58",
+        "birdItemSearchRadius": "lbl_8034AA5C"
+      }
+    },
+    "CalfGrowthDelay": {
+      "symbols": [
+        "calfGrowthDelayMaximum"
+      ],
+      "exports": {
+        "calfGrowthDelayMaximum": "lbl_8034AAF8"
+      }
+    }
+  }
+}

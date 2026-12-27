@@ -1,0 +1,75 @@
+{
+  "source": "wlp1/methods/Handlers00000324.cpp",
+  "units": {
+    "Handlers_00000324": {
+      "symbols": [
+        "PollFoodStockRoomScene"
+      ],
+      "imports": {
+        "RequestSceneReturn": "Return__15SceneControllerFv"
+      }
+    },
+    "Handlers_0000126C": {
+      "symbols": [
+        "PollLivingRoomScene"
+      ],
+      "imports": {
+        "RequestSceneReturn": "Return__15SceneControllerFv"
+      }
+    },
+    "Handlers_00001F44": {
+      "symbols": [
+        "PollDiaryScene"
+      ],
+      "imports": {
+        "SetGameFrameCallback": "SetFrameCallback__FPFv_v",
+        "gClockAlias": "gClock",
+        "RequestSceneReturn": "Return__15SceneControllerFv"
+      }
+    },
+    "Handlers_000021A4": {
+      "symbols": [
+        "PollNameEntryScene"
+      ],
+      "imports": {
+        "RequestSceneReturn": "Return__15SceneControllerFv"
+      }
+    },
+    "Handlers_00002540": {
+      "symbols": [
+        "PollSystemScene"
+      ],
+      "imports": {
+        "RequestSceneChange": "Request__15SceneControllerFib",
+        "RequestSceneReturn": "Return__15SceneControllerFv"
+      }
+    },
+    "Handlers_000039B8": {
+      "symbols": [
+        "BeginDigsiteSelection"
+      ]
+    },
+    "Handlers_00005684": {
+      "symbols": [
+        "BeginSeedInSelection"
+      ]
+    },
+    "Handlers_00005DF0": {
+      "symbols": [
+        "ConfirmSeedInQuantity"
+      ],
+      "imports": {
+        "ChangeRucksackItemAtPosition": "ChangeAt__8RucksackFlllll"
+      }
+    },
+    "Handlers_00007A38": {
+      "symbols": [
+        "BeginCropOutSelection"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

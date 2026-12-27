@@ -1,0 +1,16 @@
+{
+  "source": "libs/kar/src/metrotrk/traps.c",
+  "units": {
+    "traps": {
+      "symbols": [
+        "TRKAccessFile",
+        "TRKOpenFile",
+        "TRKCloseFile",
+        "TRKPositionFile"
+      ],
+      "align": {
+        ".text": 16
+      }
+    }
+  }
+}

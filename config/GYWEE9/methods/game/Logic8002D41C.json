@@ -1,0 +1,38 @@
+{
+  "source": "game/methods/Logic8002D41C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8002D41C": {
+      "symbols": [
+        "CreateCharacterModel"
+      ],
+      "imports": {
+        "...bss.0": "lbl_802EB4C8"
+      }
+    },
+    "Logic_8002D980": {
+      "symbols": [
+        "CreateAlternateCharacterModel",
+        "@205"
+      ],
+      "imports": {
+        "extraModels": "lbl_802ECE3C",
+        "characters": "characterModelData"
+      },
+      "exports": {
+        "@205": "jumptable_8029F6E0"
+      }
+    },
+    "Logic_8002E078": {
+      "symbols": [
+        "CreatePoultryModel"
+      ],
+      "imports": {
+        "firstGroup": "lbl_802EC910"
+      }
+    }
+  }
+}

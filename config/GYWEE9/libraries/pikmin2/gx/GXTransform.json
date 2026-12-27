@@ -1,0 +1,36 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/gx/GXTransform.c",
+  "units": {
+    "GXTransform": {
+      "symbols": [
+        "GXSetProjection",
+        "GXSetProjectionv"
+      ],
+      "imports": {
+        "@59": "lbl_8034C010"
+      }
+    },
+    "GXTransform_2": {
+      "symbols": [
+        "GXLoadPosMtxImm",
+        "GXLoadNrmMtxImm",
+        "GXSetCurrentMtx",
+        "GXLoadTexMtxImm"
+      ]
+    },
+    "GXTransform_3": {
+      "symbols": [
+        "GXSetViewport"
+      ]
+    },
+    "GXTransform_4": {
+      "symbols": [
+        "GXSetScissor",
+        "GXGetScissor",
+        "GXSetScissorBoxOffset",
+        "GXSetClipMode",
+        "__GXSetMatrixIndex"
+      ]
+    }
+  }
+}

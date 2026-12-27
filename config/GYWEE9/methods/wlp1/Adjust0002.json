@@ -1,0 +1,321 @@
+{
+  "source": "wlp1/methods/Adjust0002.cpp",
+  "units": {
+    "Adjust_00010DF4": {
+      "symbols": [
+        "@24@Dispatch__13Entry_2_10DF4Fv",
+        "@48@Dispatch__13Entry_2_10DFCFv",
+        "@72@Dispatch__13Entry_2_10E04Fv",
+        "@24@Dispatch__13Entry_2_10E0CFv",
+        "@24@Dispatch__13Entry_2_10E14Fv",
+        "@48@Dispatch__13Entry_2_10E1CFv",
+        "@72@Dispatch__13Entry_2_10E24Fv",
+        "@19956@32@Dispatch__13Entry_2_10E2CFv",
+        "@19956@32@Dispatch__13Entry_2_10E40Fv",
+        "@19956@32@Dispatch__13Entry_2_10E54Fv",
+        "@19956@32@Dispatch__13Entry_2_10E68Fv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_2_10DF4Fv": "DestroyModuleTask",
+        "Dispatch__13Entry_2_10DFCFv": "DestroyModuleTask",
+        "Dispatch__13Entry_2_10E04Fv": "DestroyModuleTask",
+        "Dispatch__13Entry_2_10E0CFv": "SkipStorageWindowDraw",
+        "Dispatch__13Entry_2_10E14Fv": "DestroyStorageScreen",
+        "Dispatch__13Entry_2_10E1CFv": "DestroyStorageScreen",
+        "Dispatch__13Entry_2_10E24Fv": "DestroyStorageScreen",
+        "Dispatch__13Entry_2_10E2CFv": "HideStorageRequest",
+        "Dispatch__13Entry_2_10E40Fv": "ShowStorageRequest",
+        "Dispatch__13Entry_2_10E54Fv": "OpenStorageDialogue",
+        "Dispatch__13Entry_2_10E68Fv": "DestroyStorageScreen"
+      },
+      "exports": {
+        "@24@Dispatch__13Entry_2_10DF4Fv": "fn_2_10DF4",
+        "@48@Dispatch__13Entry_2_10DFCFv": "fn_2_10DFC",
+        "@72@Dispatch__13Entry_2_10E04Fv": "fn_2_10E04",
+        "@24@Dispatch__13Entry_2_10E0CFv": "fn_2_10E0C",
+        "@24@Dispatch__13Entry_2_10E14Fv": "fn_2_10E14",
+        "@48@Dispatch__13Entry_2_10E1CFv": "fn_2_10E1C",
+        "@72@Dispatch__13Entry_2_10E24Fv": "fn_2_10E24",
+        "@19956@32@Dispatch__13Entry_2_10E2CFv": "fn_2_10E2C",
+        "@19956@32@Dispatch__13Entry_2_10E40Fv": "fn_2_10E40",
+        "@19956@32@Dispatch__13Entry_2_10E54Fv": "fn_2_10E54",
+        "@19956@32@Dispatch__13Entry_2_10E68Fv": "fn_2_10E68"
+      }
+    },
+    "Adjust_000115E4": {
+      "symbols": [
+        "@68@19932@Dispatch__13Entry_2_115E4Fv",
+        "@92@19908@Dispatch__13Entry_2_115F8Fv",
+        "@116@19884@Dispatch__13Entry_2_1160CFv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_2_115E4Fv": "DestroyRefrigeratorPage",
+        "Dispatch__13Entry_2_115F8Fv": "DestroyRefrigeratorPage",
+        "Dispatch__13Entry_2_1160CFv": "DestroyRefrigeratorPage"
+      },
+      "exports": {
+        "@68@19932@Dispatch__13Entry_2_115E4Fv": "fn_2_115E4",
+        "@92@19908@Dispatch__13Entry_2_115F8Fv": "fn_2_115F8",
+        "@116@19884@Dispatch__13Entry_2_1160CFv": "fn_2_1160C"
+      }
+    },
+    "Adjust_0001165C": {
+      "symbols": [
+        "@8@32@Dispatch__13Entry_2_1165CFv",
+        "@44@19956@Dispatch__13Entry_2_11670Fv",
+        "@44@19956@Dispatch__13Entry_2_11684Fv",
+        "@44@19956@Dispatch__13Entry_2_11698Fv",
+        "@44@19956@Dispatch__13Entry_2_116ACFv",
+        "@44@19956@Dispatch__13Entry_2_116C0Fv",
+        "@44@19956@Dispatch__13Entry_2_116D4Fv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_2_1165CFv": "DestroyRefrigeratorPage",
+        "Dispatch__13Entry_2_11670Fv": "GetRefrigeratorPageCount",
+        "Dispatch__13Entry_2_11684Fv": "GetRefrigeratorCapacity",
+        "Dispatch__13Entry_2_11698Fv": "CanStoreInRefrigerator",
+        "Dispatch__13Entry_2_116ACFv": "RegisterRefrigeratorControls",
+        "Dispatch__13Entry_2_116C0Fv": "IgnoreRefrigeratorInitialization",
+        "Dispatch__13Entry_2_116D4Fv": "DestroyRefrigeratorPage"
+      },
+      "exports": {
+        "@8@32@Dispatch__13Entry_2_1165CFv": "fn_2_1165C",
+        "@44@19956@Dispatch__13Entry_2_11670Fv": "fn_2_11670",
+        "@44@19956@Dispatch__13Entry_2_11684Fv": "fn_2_11684",
+        "@44@19956@Dispatch__13Entry_2_11698Fv": "fn_2_11698",
+        "@44@19956@Dispatch__13Entry_2_116ACFv": "fn_2_116AC",
+        "@44@19956@Dispatch__13Entry_2_116C0Fv": "fn_2_116C0",
+        "@44@19956@Dispatch__13Entry_2_116D4Fv": "fn_2_116D4"
+      }
+    },
+    "Adjust_00011AEC": {
+      "symbols": [
+        "@68@19932@Dispatch__13Entry_2_11AECFv",
+        "@92@19908@Dispatch__13Entry_2_11B00Fv",
+        "@116@19884@Dispatch__13Entry_2_11B14Fv",
+        "@8@32@Dispatch__13Entry_2_11B28Fv",
+        "@44@19956@Dispatch__13Entry_2_11B3CFv",
+        "@44@19956@Dispatch__13Entry_2_11B50Fv",
+        "@44@19956@Dispatch__13Entry_2_11B64Fv",
+        "@44@19956@Dispatch__13Entry_2_11B78Fv",
+        "@44@19956@Dispatch__13Entry_2_11B8CFv",
+        "@44@19956@Dispatch__13Entry_2_11BA0Fv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_2_11AECFv": "DestroyFoodStockPage",
+        "Dispatch__13Entry_2_11B00Fv": "DestroyFoodStockPage",
+        "Dispatch__13Entry_2_11B14Fv": "DestroyFoodStockPage",
+        "Dispatch__13Entry_2_11B28Fv": "DestroyFoodStockPage",
+        "Dispatch__13Entry_2_11B3CFv": "GetFoodStockPageCount",
+        "Dispatch__13Entry_2_11B50Fv": "GetFoodStockCapacity",
+        "Dispatch__13Entry_2_11B64Fv": "CanStoreInFoodStock",
+        "Dispatch__13Entry_2_11B78Fv": "RegisterFoodStockControls",
+        "Dispatch__13Entry_2_11B8CFv": "InitializeFoodStockPage",
+        "Dispatch__13Entry_2_11BA0Fv": "DestroyFoodStockPage"
+      },
+      "exports": {
+        "@68@19932@Dispatch__13Entry_2_11AECFv": "fn_2_11AEC",
+        "@92@19908@Dispatch__13Entry_2_11B00Fv": "fn_2_11B00",
+        "@116@19884@Dispatch__13Entry_2_11B14Fv": "fn_2_11B14",
+        "@8@32@Dispatch__13Entry_2_11B28Fv": "fn_2_11B28",
+        "@44@19956@Dispatch__13Entry_2_11B3CFv": "fn_2_11B3C",
+        "@44@19956@Dispatch__13Entry_2_11B50Fv": "fn_2_11B50",
+        "@44@19956@Dispatch__13Entry_2_11B64Fv": "fn_2_11B64",
+        "@44@19956@Dispatch__13Entry_2_11B78Fv": "fn_2_11B78",
+        "@44@19956@Dispatch__13Entry_2_11B8CFv": "fn_2_11B8C",
+        "@44@19956@Dispatch__13Entry_2_11BA0Fv": "fn_2_11BA0"
+      }
+    },
+    "Adjust_000124EC": {
+      "symbols": [
+        "@348@19932@Dispatch__13Entry_2_124ECFv",
+        "@372@19908@Dispatch__13Entry_2_12500Fv",
+        "@396@19884@Dispatch__13Entry_2_12514Fv",
+        "@288@32@Dispatch__13Entry_2_12528Fv",
+        "@324@19956@Dispatch__13Entry_2_1253CFv",
+        "@324@19956@Dispatch__13Entry_2_12550Fv",
+        "@324@19956@Dispatch__13Entry_2_12564Fv",
+        "@324@19956@Dispatch__13Entry_2_12578Fv",
+        "@324@19956@Dispatch__13Entry_2_1258CFv",
+        "@324@19956@Dispatch__13Entry_2_125A0Fv",
+        "@324@19956@Dispatch__13Entry_2_125B4Fv",
+        "@324@19956@Dispatch__13Entry_2_125C8Fv",
+        "@324@19956@Dispatch__13Entry_2_125DCFv",
+        "@324@19956@Dispatch__13Entry_2_125F0Fv",
+        "@324@19956@Dispatch__13Entry_2_12604Fv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_2_124ECFv": "DestroyShelfPage",
+        "Dispatch__13Entry_2_12500Fv": "DestroyShelfPage",
+        "Dispatch__13Entry_2_12514Fv": "DestroyShelfPage",
+        "Dispatch__13Entry_2_12528Fv": "DestroyShelfPage",
+        "Dispatch__13Entry_2_1253CFv": "GetStoreShelfPageCount",
+        "Dispatch__13Entry_2_12550Fv": "GetStoreShelfCapacity",
+        "Dispatch__13Entry_2_12564Fv": "ShelfPageAcceptsItem",
+        "Dispatch__13Entry_2_12578Fv": "GetShelfPageDescriptionId",
+        "Dispatch__13Entry_2_1258CFv": "GetShelfPageLabelId",
+        "Dispatch__13Entry_2_125A0Fv": "ChangeShelfPageTab",
+        "Dispatch__13Entry_2_125B4Fv": "SelectShelfPageTab",
+        "Dispatch__13Entry_2_125C8Fv": "SelectShelfPageItem",
+        "Dispatch__13Entry_2_125DCFv": "RegisterShelfPageWidgets",
+        "Dispatch__13Entry_2_125F0Fv": "InitializeShelfPage",
+        "Dispatch__13Entry_2_12604Fv": "DestroyShelfPage"
+      },
+      "exports": {
+        "@348@19932@Dispatch__13Entry_2_124ECFv": "fn_2_124EC",
+        "@372@19908@Dispatch__13Entry_2_12500Fv": "fn_2_12500",
+        "@396@19884@Dispatch__13Entry_2_12514Fv": "fn_2_12514",
+        "@288@32@Dispatch__13Entry_2_12528Fv": "fn_2_12528",
+        "@324@19956@Dispatch__13Entry_2_1253CFv": "fn_2_1253C",
+        "@324@19956@Dispatch__13Entry_2_12550Fv": "fn_2_12550",
+        "@324@19956@Dispatch__13Entry_2_12564Fv": "fn_2_12564",
+        "@324@19956@Dispatch__13Entry_2_12578Fv": "fn_2_12578",
+        "@324@19956@Dispatch__13Entry_2_1258CFv": "fn_2_1258C",
+        "@324@19956@Dispatch__13Entry_2_125A0Fv": "fn_2_125A0",
+        "@324@19956@Dispatch__13Entry_2_125B4Fv": "fn_2_125B4",
+        "@324@19956@Dispatch__13Entry_2_125C8Fv": "fn_2_125C8",
+        "@324@19956@Dispatch__13Entry_2_125DCFv": "fn_2_125DC",
+        "@324@19956@Dispatch__13Entry_2_125F0Fv": "fn_2_125F0",
+        "@324@19956@Dispatch__13Entry_2_12604Fv": "fn_2_12604"
+      }
+    },
+    "Adjust_00012EE4": {
+      "symbols": [
+        "@748@19932@Dispatch__13Entry_2_12EE4Fv",
+        "@772@19908@Dispatch__13Entry_2_12EF8Fv",
+        "@796@19884@Dispatch__13Entry_2_12F0CFv",
+        "@688@32@Dispatch__13Entry_2_12F20Fv",
+        "@724@19956@Dispatch__13Entry_2_12F34Fv",
+        "@724@19956@Dispatch__13Entry_2_12F48Fv",
+        "@724@19956@Dispatch__13Entry_2_12F5CFv",
+        "@724@19956@Dispatch__13Entry_2_12F70Fv",
+        "@724@19956@Dispatch__13Entry_2_12F84Fv",
+        "@724@19956@Dispatch__13Entry_2_12F98Fv",
+        "@724@19956@Dispatch__13Entry_2_12FACFv",
+        "@724@19956@Dispatch__13Entry_2_12FC0Fv",
+        "@724@19956@Dispatch__13Entry_2_12FD4Fv",
+        "@724@19956@Dispatch__13Entry_2_12FE8Fv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_2_12EE4Fv": "DestroyDairyPage",
+        "Dispatch__13Entry_2_12EF8Fv": "DestroyDairyPage",
+        "Dispatch__13Entry_2_12F0CFv": "DestroyDairyPage",
+        "Dispatch__13Entry_2_12F20Fv": "DestroyDairyPage",
+        "Dispatch__13Entry_2_12F34Fv": "GetDairyShipmentPageCount",
+        "Dispatch__13Entry_2_12F48Fv": "GetDairyShipmentCapacity",
+        "Dispatch__13Entry_2_12F5CFv": "DairyPageAcceptsItem",
+        "Dispatch__13Entry_2_12F70Fv": "GetDairyPageDescriptionId",
+        "Dispatch__13Entry_2_12F84Fv": "GetDairyPageLabelId",
+        "Dispatch__13Entry_2_12F98Fv": "OnDairyPageZButton",
+        "Dispatch__13Entry_2_12FACFv": "RequestDairyPageTransition",
+        "Dispatch__13Entry_2_12FC0Fv": "RegisterDairyPageWidgets",
+        "Dispatch__13Entry_2_12FD4Fv": "InitializeDairyPage",
+        "Dispatch__13Entry_2_12FE8Fv": "DestroyDairyPage"
+      },
+      "exports": {
+        "@748@19932@Dispatch__13Entry_2_12EE4Fv": "fn_2_12EE4",
+        "@772@19908@Dispatch__13Entry_2_12EF8Fv": "fn_2_12EF8",
+        "@796@19884@Dispatch__13Entry_2_12F0CFv": "fn_2_12F0C",
+        "@688@32@Dispatch__13Entry_2_12F20Fv": "fn_2_12F20",
+        "@724@19956@Dispatch__13Entry_2_12F34Fv": "fn_2_12F34",
+        "@724@19956@Dispatch__13Entry_2_12F48Fv": "fn_2_12F48",
+        "@724@19956@Dispatch__13Entry_2_12F5CFv": "fn_2_12F5C",
+        "@724@19956@Dispatch__13Entry_2_12F70Fv": "fn_2_12F70",
+        "@724@19956@Dispatch__13Entry_2_12F84Fv": "fn_2_12F84",
+        "@724@19956@Dispatch__13Entry_2_12F98Fv": "fn_2_12F98",
+        "@724@19956@Dispatch__13Entry_2_12FACFv": "fn_2_12FAC",
+        "@724@19956@Dispatch__13Entry_2_12FC0Fv": "fn_2_12FC0",
+        "@724@19956@Dispatch__13Entry_2_12FD4Fv": "fn_2_12FD4",
+        "@724@19956@Dispatch__13Entry_2_12FE8Fv": "fn_2_12FE8"
+      }
+    },
+    "Adjust_00013CAC": {
+      "symbols": [
+        "@1028@19932@Dispatch__13Entry_2_13CACFv",
+        "@1052@19908@Dispatch__13Entry_2_13CC0Fv",
+        "@1076@19884@Dispatch__13Entry_2_13CD4Fv",
+        "@968@32@Dispatch__13Entry_2_13CE8Fv",
+        "@1004@19956@Dispatch__13Entry_2_13CFCFv",
+        "@1004@19956@Dispatch__13Entry_2_13D10Fv",
+        "@1004@19956@Dispatch__13Entry_2_13D24Fv",
+        "@1004@19956@Dispatch__13Entry_2_13D38Fv",
+        "@1004@19956@Dispatch__13Entry_2_13D4CFv",
+        "@1004@19956@Dispatch__13Entry_2_13D60Fv",
+        "@1004@19956@Dispatch__13Entry_2_13D74Fv",
+        "@1004@19956@Dispatch__13Entry_2_13D88Fv",
+        "@1004@19956@Dispatch__13Entry_2_13D9CFv",
+        "@1004@19956@Dispatch__13Entry_2_13DB0Fv",
+        "@1004@19956@Dispatch__13Entry_2_13DC4Fv",
+        "@1004@19956@Dispatch__13Entry_2_13DD8Fv",
+        "@1004@19956@Dispatch__13Entry_2_13DECFv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_2_13CACFv": "DestroyCropPage",
+        "Dispatch__13Entry_2_13CC0Fv": "DestroyCropPage",
+        "Dispatch__13Entry_2_13CD4Fv": "DestroyCropPage",
+        "Dispatch__13Entry_2_13CE8Fv": "DestroyCropPage",
+        "Dispatch__13Entry_2_13CFCFv": "GetCropShipmentPageCount",
+        "Dispatch__13Entry_2_13D10Fv": "GetCropShipmentCapacity",
+        "Dispatch__13Entry_2_13D24Fv": "CropPageAcceptsItem",
+        "Dispatch__13Entry_2_13D38Fv": "GetCropPageDescriptionId",
+        "Dispatch__13Entry_2_13D4CFv": "GetCropPageLabelId",
+        "Dispatch__13Entry_2_13D60Fv": "OnCropPageZButton",
+        "Dispatch__13Entry_2_13D74Fv": "RequestCropPageTransition",
+        "Dispatch__13Entry_2_13D88Fv": "ChangeCropPageTab",
+        "Dispatch__13Entry_2_13D9CFv": "SelectCropPageTab",
+        "Dispatch__13Entry_2_13DB0Fv": "SelectCropPageItem",
+        "Dispatch__13Entry_2_13DC4Fv": "RegisterCropPageWidgets",
+        "Dispatch__13Entry_2_13DD8Fv": "InitializeCropPage",
+        "Dispatch__13Entry_2_13DECFv": "DestroyCropPage"
+      },
+      "exports": {
+        "@1028@19932@Dispatch__13Entry_2_13CACFv": "fn_2_13CAC",
+        "@1052@19908@Dispatch__13Entry_2_13CC0Fv": "fn_2_13CC0",
+        "@1076@19884@Dispatch__13Entry_2_13CD4Fv": "fn_2_13CD4",
+        "@968@32@Dispatch__13Entry_2_13CE8Fv": "fn_2_13CE8",
+        "@1004@19956@Dispatch__13Entry_2_13CFCFv": "fn_2_13CFC",
+        "@1004@19956@Dispatch__13Entry_2_13D10Fv": "fn_2_13D10",
+        "@1004@19956@Dispatch__13Entry_2_13D24Fv": "fn_2_13D24",
+        "@1004@19956@Dispatch__13Entry_2_13D38Fv": "fn_2_13D38",
+        "@1004@19956@Dispatch__13Entry_2_13D4CFv": "fn_2_13D4C",
+        "@1004@19956@Dispatch__13Entry_2_13D60Fv": "fn_2_13D60",
+        "@1004@19956@Dispatch__13Entry_2_13D74Fv": "fn_2_13D74",
+        "@1004@19956@Dispatch__13Entry_2_13D88Fv": "fn_2_13D88",
+        "@1004@19956@Dispatch__13Entry_2_13D9CFv": "fn_2_13D9C",
+        "@1004@19956@Dispatch__13Entry_2_13DB0Fv": "fn_2_13DB0",
+        "@1004@19956@Dispatch__13Entry_2_13DC4Fv": "fn_2_13DC4",
+        "@1004@19956@Dispatch__13Entry_2_13DD8Fv": "fn_2_13DD8",
+        "@1004@19956@Dispatch__13Entry_2_13DECFv": "fn_2_13DEC"
+      }
+    },
+    "Adjust_000168F4": {
+      "symbols": [
+        "@24@Dispatch__13Entry_2_168F4Fv",
+        "@24@Dispatch__13Entry_2_168FCFv",
+        "@48@Dispatch__13Entry_2_16904Fv",
+        "@72@Dispatch__13Entry_2_1690CFv",
+        "@4464@32@Dispatch__13Entry_2_16914Fv",
+        "@4464@32@Dispatch__13Entry_2_16928Fv",
+        "@4464@32@Dispatch__13Entry_2_1693CFv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_2_168F4Fv": "OnNameEntryMenuDraw",
+        "Dispatch__13Entry_2_168FCFv": "DestroyNameEntryMenu",
+        "Dispatch__13Entry_2_16904Fv": "DestroyNameEntryMenu",
+        "Dispatch__13Entry_2_1690CFv": "DestroyNameEntryMenu",
+        "Dispatch__13Entry_2_16914Fv": "FinishNameEntryPrompt",
+        "Dispatch__13Entry_2_16928Fv": "StartNameEntryPrompt",
+        "Dispatch__13Entry_2_1693CFv": "DestroyNameEntryMenu"
+      },
+      "exports": {
+        "@24@Dispatch__13Entry_2_168F4Fv": "fn_2_168F4",
+        "@24@Dispatch__13Entry_2_168FCFv": "fn_2_168FC",
+        "@48@Dispatch__13Entry_2_16904Fv": "fn_2_16904",
+        "@72@Dispatch__13Entry_2_1690CFv": "fn_2_1690C",
+        "@4464@32@Dispatch__13Entry_2_16914Fv": "fn_2_16914",
+        "@4464@32@Dispatch__13Entry_2_16928Fv": "fn_2_16928",
+        "@4464@32@Dispatch__13Entry_2_1693CFv": "fn_2_1693C"
+      }
+    }
+  }
+}

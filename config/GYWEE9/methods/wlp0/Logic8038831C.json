@@ -1,0 +1,22 @@
+{
+  "source": "shared/methods/Logic8038831C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0002737C": {
+      "symbols": [
+        "WithdrawMiniFodder"
+      ],
+      "imports": {
+        "miniObjectFacilityTable": "lbl_1_data_63F0"
+      }
+    },
+    "Logic_00027458": {
+      "symbols": [
+        "StoreMiniFodder"
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "source": "game/methods/Actions8017E0F8.cpp",
+  "units": {
+    "Actions_8017E0F8": {
+      "symbols": [
+        "FindIndexTrackKeys"
+      ]
+    },
+    "Actions_8017EF94": {
+      "symbols": [
+        "SampleLightColorAtProgress"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "source": "wlp2/methods/Logic0000F5D0.cpp",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0000F5D0": {
+      "symbols": [
+        "IsHybridCrossingDaytime"
+      ],
+      "imports": {
+        "__vt__8GameTime": "lbl_3_data_4694",
+        "AddGameTimeHours": "AddHours__8GameTimeFUl"
+      }
+    },
+    "Vtables_00004694": {
+      "symbols": [
+        "__vt__8GameTime"
+      ],
+      "exports": {
+        "__vt__8GameTime": "lbl_3_data_4694"
+      },
+      "imports": {
+        "__dt__8GameTimeFv": "fn_3_FA78"
+      }
+    }
+  }
+}

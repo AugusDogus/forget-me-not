@@ -1,0 +1,38 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_ldexp.c",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-str reuse,readonly",
+    "-inline deferred"
+  ],
+  "units": {
+    "s_ldexp": {
+      "symbols": [
+        "ldexp"
+      ],
+      "imports": {
+        "@105": "lbl_8034CBD8",
+        "@106": "lbl_8034CBE0",
+        "@107": "lbl_8034CBE8",
+        "@108": "lbl_8034CBF0",
+        "@109": "lbl_8034CBF8"
+      }
+    },
+    "s_ldexp_sdata2_8034CBD8": {
+      "symbols": [
+        "@105",
+        "@106",
+        "@107",
+        "@108",
+        "@109"
+      ],
+      "exports": {
+        "@105": "lbl_8034CBD8",
+        "@106": "lbl_8034CBE0",
+        "@107": "lbl_8034CBE8",
+        "@108": "lbl_8034CBF0",
+        "@109": "lbl_8034CBF8"
+      }
+    }
+  }
+}

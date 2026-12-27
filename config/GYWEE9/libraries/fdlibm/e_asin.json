@@ -1,0 +1,18 @@
+{
+  "source": "libs/bfbb/src/e_asin.c",
+  "units": {
+    "e_asin_8023A8D0": {
+      "symbols": [
+        "__ieee754_asin",
+        ".sdata2"
+      ],
+      "imports": {
+        "__float_nan": "floatNaN",
+        "__float_huge": "floatInfinity"
+      },
+      "align": {
+        ".sdata2": 8
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "source": "game/methods/Logic8002D128.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8002D128": {
+      "symbols": [
+        "LoadChapterCharacterModel",
+        "heightBlock",
+        "normalBlock",
+        "colorBlock",
+        "indexBlock",
+        "characterOrigin",
+        "characterInfo",
+        "childDefault",
+        "childSpouse4",
+        "childSpouse3",
+        "characterOverrides",
+        "animalInfo",
+        "animalPaths",
+        "goatPaths",
+        "dogPaths",
+        "characterPaths",
+        "catTextures",
+        "characterChapter",
+        "animalPair",
+        "animalTrio",
+        "animalGroup",
+        "poultryModelParameters",
+        "lbl_8024A8BC"
+      ],
+      "align": {
+        "animalPair": 4
+      },
+      "exports": {
+        "heightBlock": "lbl_80249A10",
+        "characterOverrides": "lbl_8024A2AC",
+        "animalInfo": "lbl_8024A534",
+        "goatPaths": "lbl_8024A5E4",
+        "dogPaths": "lbl_8024A5F4",
+        "characterPaths": "lbl_8024A604",
+        "catTextures": "lbl_8024A6BC"
+      }
+    },
+    "Logic_8002E47C": {
+      "symbols": [
+        "GetCharacterModelScale"
+      ],
+      "imports": {
+        "...rodata.0": "lbl_80249A10"
+      }
+    },
+    "Logic_8002E608": {
+      "symbols": [
+        "GetPoultryModelScale"
+      ]
+    },
+    "Logic_8002E634": {
+      "symbols": [
+        "GetCharacterModelHeight"
+      ],
+      "imports": {
+        "...rodata.0": "lbl_80249A10"
+      }
+    },
+    "Logic_8002E7F0": {
+      "symbols": [
+        "GetCharacterEyeHeight"
+      ],
+      "imports": {
+        "...rodata.0": "lbl_80249A10"
+      }
+    },
+    "Logic_8002E948": {
+      "symbols": [
+        "GetCharacterPreviewScale"
+      ],
+      "imports": {
+        "...rodata.0": "lbl_80249A10"
+      }
+    },
+    "Logic_8002EB04": {
+      "symbols": [
+        "GetCharacterLookAtJoint"
+      ],
+      "imports": {
+        "...rodata.0": "lbl_80249A10"
+      }
+    },
+    "Logic_8002EC24": {
+      "symbols": [
+        "GetCharacterLookAtAngle",
+        "@271",
+        "@272"
+      ],
+      "exports": {
+        "@271": "lbl_8034A148",
+        "@272": "lbl_8034A14C"
+      }
+    }
+  }
+}

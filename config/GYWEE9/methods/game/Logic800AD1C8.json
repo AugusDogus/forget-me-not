@@ -1,0 +1,107 @@
+{
+  "source": "game/methods/Logic800AD1C8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800AD1C8": {
+      "symbols": [
+        "UpdateHorseReverse"
+      ],
+      "imports": {
+        "@48": "lbl_8034A94C",
+        "@49": "lbl_8034A928"
+      }
+    },
+    "Logic_800AD250": {
+      "symbols": [
+        "CheckHorseReverseStop"
+      ]
+    },
+    "Logic_800AD388": {
+      "symbols": [
+        "UpdateMountedHorseTurn"
+      ],
+      "imports": {
+        "@72": "lbl_8034A950"
+      }
+    },
+    "Logic_800AD454": {
+      "symbols": [
+        "ResolveMountedHorseTurn"
+      ]
+    },
+    "Logic_800AD560": {
+      "symbols": [
+        "EnterMountedIdle"
+      ]
+    },
+    "Logic_800AD63C": {
+      "symbols": [
+        "CheckMountedIdleInput"
+      ],
+      "imports": {
+        "@128": "lbl_8034A920"
+      }
+    },
+    "Logic_800AD6C0": {
+      "symbols": [
+        "StartMountedJump"
+      ],
+      "imports": {
+        "@140": "lbl_8034A954",
+        "@141": "lbl_8034A93C",
+        "@142": "lbl_8034A958"
+      }
+    },
+    "Logic_800AD790": {
+      "symbols": [
+        "UpdateMountedJump"
+      ]
+    },
+    "Logic_800ADBA4": {
+      "symbols": [
+        "PauseRidingForScene"
+      ]
+    },
+    "Logic_800ADC5C": {
+      "symbols": [
+        "ResumeRidingAfterScene"
+      ],
+      "imports": {
+        "@128": "lbl_8034A920"
+      }
+    },
+    "Logic_800ADCD4": {
+      "symbols": [
+        "PauseRidingForEvent"
+      ]
+    },
+    "Logic_800ADD8C": {
+      "symbols": [
+        "ResumeRidingAfterEvent"
+      ],
+      "imports": {
+        "@128": "lbl_8034A920"
+      }
+    },
+    "Constants_8034A94C": {
+      "symbols": [
+        "@48",
+        "@72",
+        "@140",
+        "@142"
+      ],
+      "exports": {
+        "@48": "lbl_8034A94C",
+        "@72": "lbl_8034A950",
+        "@140": "lbl_8034A954",
+        "@142": "lbl_8034A958"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

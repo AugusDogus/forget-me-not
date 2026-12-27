@@ -1,0 +1,47 @@
+{
+  "source": "game/methods/Logic80180714.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80180714": {
+      "symbols": [
+        "SetParticleHandlePosition"
+      ]
+    },
+    "Logic_80180764": {
+      "symbols": [
+        "SetParticleHandleFacing"
+      ],
+      "imports": {
+        "@45": "lbl_8034BB48"
+      }
+    },
+    "Logic_8018081C": {
+      "symbols": [
+        "SetParticleHandleTransform"
+      ],
+      "imports": {
+        "@45": "lbl_8034BB48"
+      }
+    },
+    "Logic_80180DFC": {
+      "symbols": [
+        "StartBankParticleGenerator"
+      ],
+      "imports": {
+        "StartParticleGenerator": "psStartGenerator",
+        "AttachParticleGeneratorTransform": "psAddGeneratorAppSRT"
+      }
+    },
+    "Constants_8034BB48": {
+      "symbols": [
+        "@45"
+      ],
+      "exports": {
+        "@45": "lbl_8034BB48"
+      }
+    }
+  }
+}

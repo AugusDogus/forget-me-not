@@ -1,0 +1,144 @@
+{
+  "source": "game/ConsolePositions.c",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "ShortcutPositions": {
+      "symbols": [
+        "shortcutPanelAnchor",
+        "shortcutCategoryAnchor",
+        "shortcutNameAnchor",
+        "shortcutCurrentAnchor",
+        "shortcutPreviousAnchor",
+        "shortcutNextAnchor",
+        "shortcutLeftAnchor",
+        "shortcutRightAnchor",
+        "shortcutOffset",
+        "panelFrameOrigin",
+        "currentFrameOrigin",
+        "previousFrameOrigin",
+        "nextFrameOrigin",
+        "leftFrameOrigin",
+        "rightFrameOrigin",
+        "categoryFrameOrigin",
+        "nameFrameOrigin",
+        "shortcutPanelPosition",
+        "currentItemPosition",
+        "previousItemPosition",
+        "nextItemPosition",
+        "previousArrowPosition",
+        "nextArrowPosition",
+        "categoryNamePosition",
+        "itemNamePosition",
+        "emptyItemPosition"
+      ],
+      "exports": {
+        "shortcutPanelAnchor": "lbl_8034CCC0",
+        "shortcutCategoryAnchor": "lbl_8034CCC8",
+        "shortcutNameAnchor": "lbl_8034CCD0",
+        "shortcutCurrentAnchor": "lbl_8034CCD8",
+        "shortcutPreviousAnchor": "lbl_8034CCE0",
+        "shortcutNextAnchor": "lbl_8034CCE8",
+        "shortcutLeftAnchor": "lbl_8034CCF0",
+        "shortcutRightAnchor": "lbl_8034CCF8",
+        "shortcutOffset": "lbl_8034CD00",
+        "panelFrameOrigin": "lbl_8034CD08",
+        "currentFrameOrigin": "lbl_8034CD10",
+        "previousFrameOrigin": "lbl_8034CD18",
+        "nextFrameOrigin": "lbl_8034CD20",
+        "leftFrameOrigin": "lbl_8034CD28",
+        "rightFrameOrigin": "lbl_8034CD30",
+        "categoryFrameOrigin": "lbl_8034CD38",
+        "nameFrameOrigin": "lbl_8034CD40",
+        "shortcutPanelPosition": "lbl_8034CD48",
+        "currentItemPosition": "lbl_8034CD50",
+        "previousItemPosition": "lbl_8034CD58",
+        "nextItemPosition": "lbl_8034CD60",
+        "previousArrowPosition": "lbl_8034CD68",
+        "nextArrowPosition": "lbl_8034CD70",
+        "categoryNamePosition": "lbl_8034CD78",
+        "itemNamePosition": "lbl_8034CD80",
+        "emptyItemPosition": "lbl_8034CD88"
+      }
+    },
+    "ConsolePositions": {
+      "symbols": [
+        "consoleItemPosition",
+        "consoleItemTarget",
+        "consoleItemRemaining",
+        "labelPosition",
+        "labelOffset",
+        "counterLabelPosition",
+        "splitLabelPosition",
+        "iconElementPosition",
+        "moneyCounterPosition",
+        "numberCounterPosition",
+        "clockLabelPosition",
+        "modelPreviewPosition",
+        "panelPosition",
+        "menuTabPosition",
+        "menuCursorPosition",
+        "centeredPickerLabel",
+        "centeredPickerUp",
+        "centeredPickerDown",
+        "pickerLabel",
+        "pickerUp",
+        "pickerDown",
+        "spinnerPosition",
+        "spinnerUp",
+        "spinnerDown",
+        "listMenuPosition",
+        "listMenuOffset",
+        "iconGaugePosition"
+      ],
+      "exports": {
+        "consoleItemPosition": "lbl_8034CDA0",
+        "consoleItemTarget": "lbl_8034CDA8",
+        "consoleItemRemaining": "lbl_8034CDB0",
+        "labelPosition": "defaultMenuLabelPosition",
+        "labelOffset": "defaultMenuLabelOffset",
+        "counterLabelPosition": "lbl_8034CDC8",
+        "splitLabelPosition": "lbl_8034CDD0",
+        "iconElementPosition": "lbl_8034CDD8",
+        "moneyCounterPosition": "lbl_8034CDE0",
+        "numberCounterPosition": "lbl_8034CDE8",
+        "clockLabelPosition": "lbl_8034CDF0",
+        "modelPreviewPosition": "lbl_8034CDF8",
+        "panelPosition": "lbl_8034CE00",
+        "menuTabPosition": "lbl_8034CE08",
+        "menuCursorPosition": "lbl_8034CE10",
+        "centeredPickerLabel": "lbl_8034CE18",
+        "centeredPickerUp": "lbl_8034CE20",
+        "centeredPickerDown": "lbl_8034CE28",
+        "pickerLabel": "lbl_8034CE30",
+        "pickerUp": "lbl_8034CE38",
+        "pickerDown": "lbl_8034CE40",
+        "spinnerPosition": "lbl_8034CE48",
+        "spinnerUp": "lbl_8034CE50",
+        "spinnerDown": "lbl_8034CE58",
+        "listMenuPosition": "lbl_8034CE60",
+        "listMenuOffset": "lbl_8034CE68",
+        "iconGaugePosition": "lbl_8034CE70"
+      }
+    },
+    "RucksackPositions": {
+      "symbols": [
+        "rucksackPreviewPosition",
+        "rucksackItemPosition",
+        "rucksackFrameCenter"
+      ],
+      "exports": {
+        "rucksackPreviewPosition": "lbl_8034CE80",
+        "rucksackItemPosition": "lbl_8034CE88",
+        "rucksackFrameCenter": "lbl_8034CE90"
+      }
+    },
+    "ChoiceMenuPosition": {
+      "symbols": [
+        "choiceMenuPosition"
+      ],
+      "exports": {
+        "choiceMenuPosition": "lbl_8034CF08"
+      }
+    }
+  }
+}

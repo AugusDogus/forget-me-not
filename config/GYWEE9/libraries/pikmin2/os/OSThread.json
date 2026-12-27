@@ -1,0 +1,74 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/os/OSThread.c",
+  "units": {
+    "OSThread": {
+      "symbols": [
+        "__OSThreadInit",
+        "OSInitThreadQueue",
+        "OSGetCurrentThread",
+        "OSIsThreadTerminated",
+        "OSDisableScheduler",
+        "OSEnableScheduler",
+        "UnsetRun",
+        "__OSGetEffectivePriority",
+        "SetEffectivePriority",
+        "SelectThread",
+        "__OSReschedule",
+        "OSCreateThread",
+        "OSExitThread",
+        "OSCancelThread",
+        "OSResumeThread",
+        "OSSuspendThread",
+        "OSSleepThread",
+        "OSWakeupThread",
+        "OSClearStack"
+      ],
+      "exports": {
+        "UnsetRun": "UnsetRun",
+        "SetEffectivePriority": "SetEffectivePriority"
+      },
+      "imports": {
+        "...bss.0": "RunQueue",
+        "Reschedule": "Reschedule",
+        "RunQueue": "RunQueue",
+        "RunQueueBits": "RunQueueBits",
+        "RunQueueHint": "RunQueueHint",
+        "SwitchThreadCallback": "SwitchThreadCallback"
+      }
+    },
+    "OSThread_bss_80317B58": {
+      "symbols": [
+        "RunQueue",
+        "IdleThread",
+        "DefaultThread",
+        "IdleContext"
+      ],
+      "exports": {
+        "RunQueue": "RunQueue"
+      }
+    },
+    "OSThread_sdata_80348BA8": {
+      "symbols": [
+        "SwitchThreadCallback"
+      ],
+      "exports": {
+        "SwitchThreadCallback": "SwitchThreadCallback"
+      },
+      "imports": {
+        "DefaultSwitchThreadCallback": "DefaultSwitchThreadCallback"
+      }
+    },
+    "OSThread_sbss_80349678": {
+      "symbols": [
+        "RunQueueBits",
+        "RunQueueHint",
+        "Reschedule"
+      ],
+      "exports": {
+        "RunQueueBits": "RunQueueBits",
+        "RunQueueHint": "RunQueueHint",
+        "Reschedule": "Reschedule"
+      }
+    }
+  }
+}

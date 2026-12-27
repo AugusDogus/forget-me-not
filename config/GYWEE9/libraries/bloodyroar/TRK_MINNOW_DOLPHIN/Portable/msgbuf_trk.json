@@ -1,0 +1,30 @@
+{
+  "source": "libs/bloodyroar/src/TRK_MINNOW_DOLPHIN/Portable/msgbuf.c",
+  "extra_cflags": [
+    "-rostr",
+    "-common off",
+    "-char signed",
+    "-pool off",
+    "-sdata 0",
+    "-sdata2 0",
+    "-use_lmw_stmw on",
+    "-inline noauto"
+  ],
+  "units": {
+    "msgbuf_trk_8022F6F0": {
+      "symbols": [
+        "TRKAppendBuffer1_ui64"
+      ]
+    },
+    "msgbuf_trk_8022F778": {
+      "symbols": [
+        "TRKAppendBuffer1_ui32"
+      ]
+    },
+    "msgbuf_trk_8022F7DC": {
+      "symbols": [
+        "TRKAppendBuffer1_ui16"
+      ]
+    }
+  }
+}

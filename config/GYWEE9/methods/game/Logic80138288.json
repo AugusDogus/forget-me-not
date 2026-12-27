@@ -1,0 +1,338 @@
+{
+  "source": "game/methods/Logic80138288.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "EnvironmentHeader": {
+      "symbols": [
+        "@264"
+      ],
+      "exports": {
+        "@264": "lbl_803484A8"
+      }
+    },
+    "Logic_80138288": {
+      "symbols": [
+        "__dt__10LeafEffectFv"
+      ],
+      "exports": {
+        "__dt__10LeafEffectFv": "DestroyLeafEffect"
+      },
+      "imports": {
+        "__vt__10LeafEffect": "lbl_802C1CA0",
+        "__vt__8LeafPool": "lbl_802C1D34",
+        "ClearLinks__29IntrusiveList<12LeafParticle>Fv": "fn_801399A0",
+        "__dt__8LeafNodeFv": "fn_80139518",
+        "__vt__29IntrusiveList<12LeafParticle>": "lbl_802C1D28",
+        "__vt__24ListNode<12LeafParticle>": "lbl_802C1D1C",
+        "Detach__24ListNode<12LeafParticle>Fv": "fn_80139904",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "Logic_80138BB4": {
+      "symbols": [
+        "SpawnLeafParticle"
+      ],
+      "imports": {
+        "Detach__24ListNode<12LeafParticle>Fv": "fn_80139904",
+        "Append__29IntrusiveList<12LeafParticle>FP24ListNode<12LeafParticle>": "fn_80139938",
+        "@466": "lbl_8034B260",
+        "@461": "lbl_8034B258",
+        "@462": "lbl_8034B268",
+        "@463": "lbl_8034B26C",
+        "@464": "lbl_8034B270"
+      }
+    },
+    "Logic_80138FC4": {
+      "symbols": [
+        "UpdateLeafParticles"
+      ],
+      "imports": {
+        "@399": "lbl_8034B274",
+        "@400": "lbl_8034B25C",
+        "@401": "lbl_8034B278",
+        "@406": "lbl_8034B288",
+        "@402": "lbl_8034B27C",
+        "@403": "lbl_8034B280",
+        "@404": "lbl_8034B284",
+        "Detach__24ListNode<12LeafParticle>Fv": "fn_80139904",
+        "Append__29IntrusiveList<12LeafParticle>FP24ListNode<12LeafParticle>": "fn_80139938"
+      }
+    },
+    "Logic_80139244": {
+      "symbols": [
+        "__ct__11LeafManagerFv"
+      ],
+      "exports": {
+        "__ct__11LeafManagerFv": "fn_80139244"
+      },
+      "imports": {
+        "__vt__11LeafManager": "lbl_802C1C50",
+        "@138": "lbl_802C1C28",
+        "__ct__10LeafEffectFv": "fn_80137F70"
+      }
+    },
+    "Logic_8013938C": {
+      "symbols": [
+        "__dt__11LeafManagerFv"
+      ],
+      "exports": {
+        "__dt__11LeafManagerFv": "DestroyLeafManager"
+      },
+      "imports": {
+        "__vt__11LeafManager": "lbl_802C1C50",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "Destroy_80139518": {
+      "symbols": [
+        "__dt__8LeafNodeFv"
+      ],
+      "exports": {
+        "__dt__8LeafNodeFv": "fn_80139518"
+      },
+      "imports": {
+        "__vt__8LeafNode": "lbl_802C1D10",
+        "__vt__24ListNode<12LeafParticle>": "lbl_802C1D1C",
+        "Detach__24ListNode<12LeafParticle>Fv": "fn_80139904"
+      }
+    },
+    "Logic_80139584": {
+      "symbols": [
+        "__ct__8LeafNodeFv"
+      ],
+      "exports": {
+        "__ct__8LeafNodeFv": "fn_80139584"
+      },
+      "imports": {
+        "__vt__24ListNode<12LeafParticle>": "lbl_802C1D1C",
+        "__vt__8LeafNode": "lbl_802C1D10"
+      }
+    },
+    "Logic_801395B8": {
+      "symbols": [
+        "__dt__8LeafPoolFv"
+      ],
+      "exports": {
+        "__dt__8LeafPoolFv": "fn_801395B8"
+      },
+      "imports": {
+        "__vt__8LeafPool": "lbl_802C1D34",
+        "ClearLinks__29IntrusiveList<12LeafParticle>Fv": "fn_801399A0",
+        "__dt__8LeafNodeFv": "fn_80139518",
+        "__vt__29IntrusiveList<12LeafParticle>": "lbl_802C1D28",
+        "__vt__24ListNode<12LeafParticle>": "lbl_802C1D1C",
+        "Detach__24ListNode<12LeafParticle>Fv": "fn_80139904"
+      }
+    },
+    "Logic_801396E0": {
+      "symbols": [
+        "__ct__8LeafTreeFPv"
+      ],
+      "exports": {
+        "__ct__8LeafTreeFPv": "fn_801396E0"
+      },
+      "imports": {
+        "__vt__8LeafTree": "lbl_802C1D04",
+        "@356": "lbl_802C1C44"
+      }
+    },
+    "Logic_80139738": {
+      "symbols": [
+        "__dt__8LeafTreeFv"
+      ],
+      "exports": {
+        "__dt__8LeafTreeFv": "fn_80139738"
+      },
+      "imports": {
+        "__vt__8LeafTree": "lbl_802C1D04"
+      }
+    },
+    "Destroy_801397AC": {
+      "symbols": [
+        "__dt__29IntrusiveList<12LeafParticle>Fv",
+        "__dt__24ListNode<12LeafParticle>Fv"
+      ],
+      "exports": {
+        "__dt__29IntrusiveList<12LeafParticle>Fv": "fn_801397AC",
+        "__dt__24ListNode<12LeafParticle>Fv": "fn_80139840"
+      },
+      "imports": {
+        "__vt__24ListNode<12LeafParticle>": "lbl_802C1D1C",
+        "__vt__29IntrusiveList<12LeafParticle>": "lbl_802C1D28",
+        "ClearLinks__29IntrusiveList<12LeafParticle>Fv": "fn_801399A0",
+        "Detach__24ListNode<12LeafParticle>Fv": "fn_80139904"
+      }
+    },
+    "Logic_80137F70": {
+      "symbols": [
+        "__ct__10LeafEffectFv"
+      ],
+      "exports": {
+        "__ct__10LeafEffectFv": "fn_80137F70"
+      },
+      "imports": {
+        "__vt__10LeafEffect": "lbl_802C1CA0",
+        "__vt__8LeafPool": "lbl_802C1D34",
+        "__vt__29IntrusiveList<12LeafParticle>": "lbl_802C1D28",
+        "__vt__24ListNode<12LeafParticle>": "lbl_802C1D1C",
+        "...data.0": "directions_802C1B40",
+        "InsertAfter__24ListNode<12LeafParticle>FP24ListNode<12LeafParticle>": "fn_8013989C",
+        "__ct__8LeafTreeFPv": "fn_801396E0",
+        "@264": "lbl_803484A8",
+        "__ct__8LeafNodeFv": "fn_80139584",
+        "__dt__8LeafNodeFv": "fn_80139518",
+        "ClearLinks__29IntrusiveList<12LeafParticle>Fv": "fn_801399A0",
+        "Append__29IntrusiveList<12LeafParticle>FP24ListNode<12LeafParticle>": "fn_80139938"
+      }
+    },
+    "Logic_80138D24": {
+      "symbols": [
+        "DrawLeafParticle"
+      ],
+      "imports": {
+        "...data.0": "directions_802C1B40",
+        "@410": "lbl_8034B290",
+        "Apply__8TevSetupFv": "ApplyTevSetup"
+      }
+    },
+    "LeafEffectData": {
+      "symbols": [
+        "directions",
+        "@97",
+        "@98",
+        "@99",
+        "@100",
+        "leafPaths",
+        "vertices",
+        "topNormal",
+        "bottomNormal",
+        "leafSource",
+        "leafPalette"
+      ],
+      "align": {
+        "@98": 2,
+        "@99": 2,
+        "@100": 2,
+        "leafPaths": 2,
+        "leafPalette": 2
+      },
+      "exports": {
+        "@97": "lbl_802C1B70",
+        "@98": "lbl_802C1B80",
+        "@99": "lbl_802C1B90",
+        "@100": "lbl_802C1BA0",
+        "leafSource": "lbl_802C1C28",
+        "directions": "directions_802C1B40"
+      }
+    },
+    "LeafEffectTables": {
+      "symbols": [
+        "@356",
+        "__vt__11LeafManager",
+        "__vt__10LeafEffect",
+        "__vt__10ObjectTree"
+      ],
+      "exports": {
+        "@356": "lbl_802C1C44",
+        "__vt__11LeafManager": "lbl_802C1C50",
+        "__vt__10LeafEffect": "lbl_802C1CA0"
+      },
+      "imports": {
+        "__dt__11LeafManagerFv": "DestroyLeafManager",
+        "BeginUpdate__11LeafManagerFUl": "BeginLeafManagerUpdate",
+        "@24@__dt__11LeafManagerFv": "fn_80139AC4",
+        "@48@__dt__11LeafManagerFv": "fn_80139ACC",
+        "@72@__dt__11LeafManagerFv": "fn_80139AD4",
+        "__dt__10LeafEffectFv": "DestroyLeafEffect",
+        "BeginUpdate__10LeafEffectFUl": "QueueLeafEffectUpdate",
+        "@24@__dt__10LeafEffectFv": "fn_80139AA4",
+        "@24@Draw__10LeafEffectFUl": "fn_80139A9C",
+        "@48@__dt__10LeafEffectFv": "fn_80139AB4",
+        "@48@LateUpdate__10LeafEffectFUl": "fn_80139AAC",
+        "@72@__dt__10LeafEffectFv": "fn_80139ABC",
+        "LateUpdate__10LeafEffectFUl": "UpdateLeafEffect",
+        "Draw__10LeafEffectFUl": "DrawLeafEffect"
+      },
+      "align": {
+        ".data": 4,
+        "__vt__11LeafManager": 4
+      },
+      "pooled_data": true
+    },
+    "LeafPoolTables": {
+      "symbols": [
+        "__vt__8LeafTree",
+        "__vt__8LeafNode",
+        "__vt__24ListNode<12LeafParticle>",
+        "__vt__29IntrusiveList<12LeafParticle>",
+        "__vt__8LeafPool",
+        "__vt__4Task",
+        "__vt__11TaskControl",
+        "__vt__10UpdateTask",
+        "__vt__22ListNode<10UpdateTask>",
+        "__vt__8DrawTask",
+        "__vt__19ListNode<8DrawTask>",
+        "__vt__13ScheduledTask",
+        "__vt__25ListNode<13ScheduledTask>"
+      ],
+      "exports": {
+        "__vt__8LeafTree": "lbl_802C1D04",
+        "__vt__8LeafNode": "lbl_802C1D10",
+        "__vt__24ListNode<12LeafParticle>": "lbl_802C1D1C",
+        "__vt__29IntrusiveList<12LeafParticle>": "lbl_802C1D28",
+        "__vt__8LeafPool": "lbl_802C1D34"
+      },
+      "imports": {
+        "__dt__8LeafTreeFv": "fn_80139738",
+        "__dt__8LeafNodeFv": "fn_80139518",
+        "__dt__24ListNode<12LeafParticle>Fv": "fn_80139840",
+        "__dt__29IntrusiveList<12LeafParticle>Fv": "fn_801397AC",
+        "__dt__8LeafPoolFv": "fn_801395B8"
+      },
+      "align": {
+        ".data": 4
+      },
+      "pooled_data": true
+    },
+    "Constants_8034B258": {
+      "symbols": [
+        "@461",
+        "@400",
+        "@466",
+        "@462",
+        "@463",
+        "@464",
+        "@399",
+        "@401",
+        "@402",
+        "@403",
+        "@404",
+        "@406",
+        "@410"
+      ],
+      "exports": {
+        "@461": "lbl_8034B258",
+        "@400": "lbl_8034B25C",
+        "@466": "lbl_8034B260",
+        "@462": "lbl_8034B268",
+        "@463": "lbl_8034B26C",
+        "@464": "lbl_8034B270",
+        "@399": "lbl_8034B274",
+        "@401": "lbl_8034B278",
+        "@402": "lbl_8034B27C",
+        "@403": "lbl_8034B280",
+        "@404": "lbl_8034B284",
+        "@406": "lbl_8034B288",
+        "@410": "lbl_8034B290"
+      }
+    }
+  }
+}

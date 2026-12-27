@@ -1,0 +1,32 @@
+{
+  "source": "wlp2/methods/Actions0000CF60.cpp",
+  "units": {
+    "Actions_0000CF60": {
+      "symbols": [
+        "ShowHybridCrossingResult"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_0000D354": {
+      "symbols": [
+        "ShowHybridCrossingFailure"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_0000DC2C": {
+      "symbols": [
+        "ShowHybridInspectionRejection"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

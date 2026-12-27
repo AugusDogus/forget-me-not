@@ -1,0 +1,24 @@
+{
+  "source": "game/methods/Logic8004AF14.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8004AF14": {
+      "symbols": [
+        "ResumeHoldingChildAfterHunger"
+      ]
+    },
+    "Logic_8004BE3C": {
+      "symbols": [
+        "ApplyPlayerActionStaminaCost"
+      ]
+    },
+    "Logic_8004E300": {
+      "symbols": [
+        "GetPlayerDreamType"
+      ]
+    }
+  }
+}

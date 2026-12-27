@@ -1,0 +1,61 @@
+{
+  "source": "game/methods/Logic8001EE98.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_8001EE98": {
+      "symbols": [
+        "FindNearbyMapPlacement"
+      ],
+      "imports": {
+        "@353": "lbl_8034A008",
+        "@354": "lbl_8034A048",
+        "@355": "lbl_8034A038",
+        "@374": "lbl_8034A050",
+        "@356": "lbl_80349FA0",
+        "@357": "lbl_80349FC0",
+        "@358": "lbl_80349FC4",
+        "@359": "lbl_80349FC8",
+        "@360": "lbl_8034A04C",
+        "@361": "lbl_80349FDC",
+        "@362": "lbl_80349FE0",
+        "@363": "lbl_80349FE4",
+        "@364": "lbl_80349FE8",
+        "@365": "lbl_80349FEC",
+        "@366": "lbl_80349FF0",
+        "@367": "lbl_80349FF4",
+        "@368": "lbl_80349FF8",
+        "@369": "lbl_80349FFC",
+        "@370": "lbl_8034A000",
+        "@371": "lbl_8034A004"
+      }
+    },
+    "Constants_80349FC0": {
+      "symbols": [
+        "@357",
+        "@358",
+        "@359"
+      ],
+      "exports": {
+        "@357": "lbl_80349FC0",
+        "@358": "lbl_80349FC4",
+        "@359": "lbl_80349FC8"
+      }
+    },
+    "Constants_8034A048": {
+      "symbols": [
+        "@354",
+        "@360",
+        "@374"
+      ],
+      "exports": {
+        "@354": "lbl_8034A048",
+        "@360": "lbl_8034A04C",
+        "@374": "lbl_8034A050"
+      }
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "source": "wlp2/methods/Logic0001E470.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0001E470": {
+      "symbols": [
+        "__sinit_Logic0001E470_cpp",
+        ".ctors",
+        "televisionHeader",
+        "@69",
+        "televisionGraphics",
+        "televisionTextures",
+        "@70",
+        "televisionDisplay"
+      ],
+      "exports": {
+        "__sinit_Logic0001E470_cpp": "fn_3_1E470",
+        "@69": "lbl_3_bss_54",
+        "@70": "lbl_3_bss_78"
+      },
+      "imports": {
+        "__dt__3AgcFv": "fn_3_1E53C",
+        "__register_global_object": "fn_3_216F0",
+        "__ct__14TextureDisplayFv": "fn_80190FD0",
+        "__vt__17TelevisionDisplay": "lbl_3_data_75C8",
+        "__ct__11ScreenLayerFv": "ConstructRoomTelevisionLayer",
+        "__dt__11ScreenLayerFv": "fn_800E54D4",
+        "__dt__17TelevisionDisplayFv": "fn_3_1E5E0"
+      },
+      "align": {
+        ".ctors": 4
+      }
+    },
+    "Logic_0001F258": {
+      "symbols": [
+        "ShowRoomCharacterGreeting"
+      ]
+    },
+    "Logic_0001F354": {
+      "symbols": [
+        "ShowRoomCharacterGiftReaction"
+      ],
+      "imports": {
+        "Group__8GiftItemCFv": "GetGiftItemGroup",
+        "@144": "jumptable_3_data_767C",
+        "@145": "jumptable_3_data_7660",
+        "@146": "jumptable_3_data_7644"
+      }
+    },
+    "Actions_0001E5E0": {
+      "symbols": [
+        "__dt__17TelevisionDisplayFv"
+      ],
+      "exports": {
+        "__dt__17TelevisionDisplayFv": "fn_3_1E5E0"
+      },
+      "imports": {
+        "__vt__17TelevisionDisplay": "lbl_3_data_75C8",
+        "__dt__11ScreenLayerFv": "fn_800E54D4",
+        "__dt__14TextureDisplayFv": "fn_80191014"
+      }
+    },
+    "Destroy_0001E53C": {
+      "symbols": [
+        "__dt__3AgcFv"
+      ],
+      "exports": {
+        "__dt__3AgcFv": "fn_3_1E53C"
+      },
+      "imports": {
+        "__vt__3Agc": "lbl_3_data_75E0"
+      }
+    },
+    "Vtables_000075C8": {
+      "symbols": [
+        "__vt__17TelevisionDisplay",
+        "__vt__3Agc"
+      ],
+      "exports": {
+        "__vt__17TelevisionDisplay": "lbl_3_data_75C8",
+        "__vt__3Agc": "lbl_3_data_75E0"
+      },
+      "imports": {
+        "__dt__17TelevisionDisplayFv": "fn_3_1E5E0",
+        "Unlink__8DrawTaskFv": "fn_3_1A18",
+        "Draw__14TextureDisplayFUl": "RenderToTexture",
+        "Render__17TelevisionDisplayFv": "RenderRoomTelevisionLayers",
+        "__dt__3AgcFv": "fn_3_1E53C"
+      }
+    },
+    "Data_00007644": {
+      "symbols": [
+        "@146",
+        "@145",
+        "@144"
+      ],
+      "exports": {
+        "@146": "jumptable_3_data_7644",
+        "@145": "jumptable_3_data_7660",
+        "@144": "jumptable_3_data_767C"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "RoomMessageOffsets": {
+      "symbols": [
+        "lbl_3_data_75F0",
+        "lbl_3_data_75F4",
+        "lbl_3_data_75F8",
+        "lbl_3_data_75FC",
+        "lbl_3_data_7600",
+        "lbl_3_data_7604",
+        "lbl_3_data_7608",
+        "lbl_3_data_760C",
+        "lbl_3_data_7610",
+        "lbl_3_data_7614",
+        "lbl_3_data_7618",
+        "lbl_3_data_761C",
+        "lbl_3_data_7620",
+        "lbl_3_data_7624",
+        "lbl_3_data_7628",
+        "lbl_3_data_762C",
+        "lbl_3_data_7630",
+        "lbl_3_data_7634",
+        "lbl_3_data_7638",
+        "lbl_3_data_763C",
+        "lbl_3_data_7640"
+      ]
+    }
+  }
+}

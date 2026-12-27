@@ -1,0 +1,55 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/MSL_C/MSL_Common/printf.c",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-str reuse,readonly",
+    "-inline deferred"
+  ],
+  "units": {
+    "printf": {
+      "symbols": [
+        "round_decimal"
+      ],
+      "exports": {
+        "round_decimal": "round_decimal"
+      }
+    },
+    "printf_2": {
+      "symbols": [
+        "longlong2str",
+        "long2str",
+        "parse_format"
+      ],
+      "exports": {
+        "longlong2str": "longlong2str",
+        "long2str": "long2str",
+        "parse_format": "parse_format"
+      },
+      "imports": {
+        "@1257": "@1249",
+        "@1316": "jumptable_802E8C54",
+        "@1451": "jumptable_802E8DB8",
+        "@1452": "jumptable_802E8CD8"
+      }
+    },
+    "printf_data_802E8BD0": {
+      "symbols": [
+        "@1257",
+        "@1316",
+        "@1452",
+        "@1451"
+      ],
+      "exports": {
+        "@1257": "@1249",
+        "@1316": "jumptable_802E8C54",
+        "@1452": "jumptable_802E8CD8",
+        "@1451": "jumptable_802E8DB8"
+      },
+      "imports": {
+        "longlong2str": "longlong2str",
+        "long2str": "long2str",
+        "parse_format": "parse_format"
+      }
+    }
+  }
+}

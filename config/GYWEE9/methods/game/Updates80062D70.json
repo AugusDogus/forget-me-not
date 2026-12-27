@@ -1,0 +1,28 @@
+{
+  "source": "game/methods/Updates80062D70.cpp",
+  "units": {
+    "Updates_80062D70": {
+      "symbols": [
+        "CheckResidentRouteProgress"
+      ]
+    },
+    "Updates_80064274": {
+      "symbols": [
+        "HandleResidentModeEvent"
+      ]
+    },
+    "Updates_8006F4EC": {
+      "symbols": [
+        "QueryChildInteractionDialogueTarget"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "GetGameTimeChapter": "Chapter__8GameTimeCFv"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

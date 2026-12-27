@@ -1,0 +1,62 @@
+{
+  "source": "game/CropGrowthParameters.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "CropGrowthThresholds": {
+      "symbols": [
+        "plotFlag8Minimum",
+        "plotFlag8Maximum",
+        "plotFlag9Minimum",
+        "plotFlag9Maximum",
+        "slotType2MinimumAge",
+        "slotType2MaximumAge",
+        "slotType3MinimumAge",
+        "slotType3MaximumAge",
+        "slotType4MinimumAge",
+        "slotType4MaximumAge"
+      ],
+      "exports": {
+        "plotFlag8Minimum": "lbl_8034A7D0",
+        "plotFlag8Maximum": "lbl_8034A7D2",
+        "plotFlag9Minimum": "lbl_8034A7D4",
+        "plotFlag9Maximum": "lbl_8034A7D6",
+        "slotType2MinimumAge": "lbl_8034A7D8",
+        "slotType2MaximumAge": "lbl_8034A7DA",
+        "slotType3MinimumAge": "lbl_8034A7DC",
+        "slotType3MaximumAge": "lbl_8034A7DE",
+        "slotType4MinimumAge": "lbl_8034A7E0",
+        "slotType4MaximumAge": "lbl_8034A7E2"
+      }
+    },
+    "CropQualityTextures": {
+      "symbols": [
+        "earlyTextureByQuality",
+        "lateTextureByQuality"
+      ],
+      "exports": {
+        "earlyTextureByQuality": "lbl_8034A804",
+        "lateTextureByQuality": "lbl_8034A808"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "CropGroundEdges": {
+      "symbols": [
+        "firstColumnEdge",
+        "lastColumnEdge",
+        "firstRowEdge",
+        "lastRowEdge"
+      ],
+      "exports": {
+        "firstColumnEdge": "lbl_8034A828",
+        "lastColumnEdge": "lbl_8034A829",
+        "firstRowEdge": "lbl_8034A82A",
+        "lastRowEdge": "lbl_8034A82B"
+      }
+    }
+  }
+}

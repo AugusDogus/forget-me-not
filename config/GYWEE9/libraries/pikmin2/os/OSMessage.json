@@ -1,0 +1,12 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/os/OSMessage.c",
+  "units": {
+    "OSMessage": {
+      "symbols": [
+        "OSInitMessageQueue",
+        "OSSendMessage",
+        "OSReceiveMessage"
+      ]
+    }
+  }
+}

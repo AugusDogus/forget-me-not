@@ -1,0 +1,71 @@
+{
+  "source": "game/methods/Operations80172384.cpp",
+  "units": {
+    "Operations_80172384": {
+      "symbols": [
+        "GetFishSpeciesWeights",
+        "GetFishRecord",
+        "speciesWeights",
+        "fishRecords"
+      ]
+    },
+    "Operations_801751E4": {
+      "symbols": [
+        "ConstructPreloadTexture"
+      ]
+    },
+    "Operations_80175530": {
+      "symbols": [
+        "ConstructPreloadGroup"
+      ]
+    },
+    "Operations_80178660": {
+      "symbols": [
+        "FreeLowArenaBlock",
+        "IsAddressInLowArenaBlock"
+      ],
+      "exports": {
+        "FreeLowArenaBlock": "Release__FPv"
+      }
+    },
+    "Operations_80178728": {
+      "symbols": [
+        "FreeHighArenaBlock",
+        "CheckArenaFragmentation"
+      ]
+    },
+    "Operations_80178844": {
+      "symbols": [
+        "FreeArrayBlock"
+      ]
+    },
+    "Operations_80179C58": {
+      "symbols": [
+        "DestroyHighArenaBlockArray"
+      ]
+    },
+    "Operations_80179EB0": {
+      "symbols": [
+        "DestroyLowArenaBlockArray"
+      ]
+    },
+    "Operations_80179F18": {
+      "symbols": [
+        "ConstructRingBuffer"
+      ]
+    },
+    "Operations_8017F188": {
+      "symbols": [
+        "InterpolateRotationKeys"
+      ],
+      "imports": {
+        "SlerpQuaternions": "C_QUATSlerp",
+        "@103": "lbl_8034BB18"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "source": "wlp2/methods/Logic0000299C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0000299C": {
+      "symbols": [
+        "__ct__12DigMapObjectFlll"
+      ],
+      "exports": {
+        "__ct__12DigMapObjectFlll": "fn_3_299C"
+      },
+      "imports": {
+        "__vt__14DigInteraction": "lbl_3_data_92C",
+        "__vt__17DigInteractionIds": "lbl_3_data_93C",
+        "__vt__28ListNode<16DigObjectLink<0>>": "lbl_3_data_838",
+        "__vt__16DigObjectLink<2>": "lbl_3_data_89C",
+        "__vt__16DigObjectLink<0>": "lbl_3_data_844",
+        "__vt__28ListNode<16DigObjectLink<1>>": "lbl_3_data_864",
+        "__vt__16DigObjectLink<1>": "lbl_3_data_870",
+        "__vt__28ListNode<16DigObjectLink<2>>": "lbl_3_data_890",
+        "__vt__12DigMapObject": "lbl_3_data_8BC"
+      }
+    },
+    "Logic_00002D0C": {
+      "symbols": [
+        "__ct__16DigGroundManagerFv"
+      ],
+      "exports": {
+        "__ct__16DigGroundManagerFv": "fn_3_2D0C"
+      },
+      "imports": {
+        "__vt__25ListNode<13ScheduledTask>": "lbl_3_data_950",
+        "__vt__22ListNode<10UpdateTask>": "lbl_3_data_998",
+        "__vt__10UpdateTask": "lbl_3_data_9A4",
+        "__vt__4Task": "lbl_3_data_9C4",
+        "__vt__19ListNode<8DrawTask>": "lbl_3_data_978",
+        "__vt__16DigGroundManager": "lbl_3_data_BD0",
+        "__vt__13ScheduledTask": "lbl_3_data_95C",
+        "__vt__8DrawTask": "lbl_3_data_984",
+        "__vt__11TaskControl": "lbl_3_data_9B8"
+      }
+    },
+    "Logic_00002E34": {
+      "symbols": [
+        "__dt__16DigGroundManagerFv"
+      ],
+      "exports": {
+        "__dt__16DigGroundManagerFv": "DestroyDigGroundManager"
+      },
+      "imports": {
+        "__vt__16DigGroundManager": "lbl_3_data_BD0",
+        "__vt__4Task": "lbl_3_data_9C4",
+        "__vt__11TaskControl": "lbl_3_data_9B8",
+        "__vt__10UpdateTask": "lbl_3_data_9A4",
+        "__vt__22ListNode<10UpdateTask>": "lbl_3_data_998",
+        "Detach__22ListNode<10UpdateTask>Fv": "DetachRoomUpdateTask",
+        "__vt__8DrawTask": "lbl_3_data_984",
+        "__vt__19ListNode<8DrawTask>": "lbl_3_data_978",
+        "Detach__19ListNode<8DrawTask>Fv": "DetachRoomDrawTask",
+        "__vt__13ScheduledTask": "lbl_3_data_95C",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_3_data_950",
+        "Detach__25ListNode<13ScheduledTask>Fv": "DetachRoomScheduledTask"
+      }
+    },
+    "Logic_00002F88": {
+      "symbols": [
+        "InitializeDigGroundForChapter"
+      ],
+      "imports": {
+        "digCounts": "lbl_3_data_B90",
+        "__dt__7DigTileFv": "DestroyDigTile",
+        "@197": "lbl_3_data_B9C",
+        "__ct__7DigTileFv": "fn_3_1DDC"
+      }
+    },
+    "Logic_000030B4": {
+      "symbols": [
+        "BeginUpdate__16DigGroundManagerFUl"
+      ],
+      "exports": {
+        "BeginUpdate__16DigGroundManagerFUl": "fn_3_30B4"
+      }
+    },
+    "Logic_000033BC": {
+      "symbols": [
+        "DrawActiveDigTileOutlines"
+      ]
+    },
+    "Vtables_00000838": {
+      "symbols": [
+        "__vt__28ListNode<16DigObjectLink<0>>",
+        "__vt__16DigObjectLink<0>",
+        "__vt__28ListNode<16DigObjectLink<1>>",
+        "__vt__16DigObjectLink<1>",
+        "__vt__28ListNode<16DigObjectLink<2>>"
+      ],
+      "exports": {
+        "__vt__28ListNode<16DigObjectLink<0>>": "lbl_3_data_838",
+        "__vt__16DigObjectLink<0>": "lbl_3_data_844",
+        "__vt__28ListNode<16DigObjectLink<1>>": "lbl_3_data_864",
+        "__vt__16DigObjectLink<1>": "lbl_3_data_870",
+        "__vt__28ListNode<16DigObjectLink<2>>": "lbl_3_data_890"
+      },
+      "imports": {
+        "__dt__28ListNode<16DigObjectLink<0>>Fv": "fn_3_139C",
+        "__dt__16DigObjectLink<0>Fv": "DestroyRoomActorIdLink",
+        "@24@16@__dt__16DigObjectLink<0>Fv": "fn_3_1880",
+        "Interact__14DigInteractionFP10StateEvent": "IgnoreRoomObjectInteraction",
+        "GetIds__17DigInteractionIdsFPl": "GetDefaultRoomInteractionIds",
+        "__dt__28ListNode<16DigObjectLink<1>>Fv": "fn_3_13F8",
+        "__dt__16DigObjectLink<1>Fv": "DestroyRoomActorTypeLink",
+        "@24@16@__dt__16DigObjectLink<1>Fv": "fn_3_186C",
+        "__dt__28ListNode<16DigObjectLink<2>>Fv": "fn_3_1454"
+      }
+    },
+    "Vtables_0000092C": {
+      "symbols": [
+        "__vt__14DigInteraction",
+        "__vt__17DigInteractionIds",
+        "__vt__25ListNode<13ScheduledTask>"
+      ],
+      "exports": {
+        "__vt__14DigInteraction": "lbl_3_data_92C",
+        "__vt__17DigInteractionIds": "lbl_3_data_93C",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_3_data_950"
+      },
+      "imports": {
+        "__dt__14DigInteractionFv": "fn_3_18C8",
+        "Interact__14DigInteractionFP10StateEvent": "IgnoreRoomObjectInteraction",
+        "__dt__17DigInteractionIdsFv": "fn_3_1200",
+        "GetIds__17DigInteractionIdsFPl": "GetDefaultRoomInteractionIds",
+        "__dt__25ListNode<13ScheduledTask>Fv": "fn_3_14B0"
+      }
+    },
+    "Vtables_00000978": {
+      "symbols": [
+        "__vt__19ListNode<8DrawTask>"
+      ],
+      "exports": {
+        "__vt__19ListNode<8DrawTask>": "lbl_3_data_978"
+      },
+      "imports": {
+        "__dt__19ListNode<8DrawTask>Fv": "fn_3_150C"
+      }
+    },
+    "Vtables_00000998": {
+      "symbols": [
+        "__vt__22ListNode<10UpdateTask>"
+      ],
+      "exports": {
+        "__vt__22ListNode<10UpdateTask>": "lbl_3_data_998"
+      },
+      "imports": {
+        "__dt__22ListNode<10UpdateTask>Fv": "fn_3_1568"
+      }
+    },
+    "Vtables_000009B8": {
+      "symbols": [
+        "__vt__11TaskControl",
+        "__vt__4Task"
+      ],
+      "exports": {
+        "__vt__11TaskControl": "lbl_3_data_9B8",
+        "__vt__4Task": "lbl_3_data_9C4"
+      },
+      "imports": {
+        "__dt__11TaskControlFv": "fn_3_1BE4",
+        "__dt__4TaskFv": "DestroyRoomTask",
+        "Unlink__13ScheduledTaskFv": "fn_3_197C",
+        "EndUpdate__13ScheduledTaskFUl": "EndRoomTaskUpdate",
+        "Tick__13ScheduledTaskFUl": "TickRoomTask",
+        "@24@__dt__4TaskFv": "fn_3_17F8",
+        "Unlink__8DrawTaskFv": "fn_3_1A18",
+        "Draw__8DrawTaskFUl": "DrawRoomTask",
+        "@48@__dt__4TaskFv": "fn_3_1800",
+        "Unlink__10UpdateTaskFv": "fn_3_1AAC",
+        "LateUpdate__10UpdateTaskFUl": "LateUpdateRoomTask",
+        "@72@__dt__4TaskFv": "fn_3_1808"
+      }
+    },
+    "Data_00000B90": {
+      "symbols": [
+        "digCounts",
+        "@197"
+      ],
+      "exports": {
+        "digCounts": "lbl_3_data_B90",
+        "@197": "lbl_3_data_B9C"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Vtables_00000BD0": {
+      "symbols": [
+        "__vt__16DigGroundManager"
+      ],
+      "exports": {
+        "__vt__16DigGroundManager": "lbl_3_data_BD0"
+      },
+      "imports": {
+        "__dt__16DigGroundManagerFv": "DestroyDigGroundManager",
+        "Unlink__13ScheduledTaskFv": "fn_3_197C",
+        "BeginUpdate__16DigGroundManagerFUl": "fn_3_30B4",
+        "EndUpdate__13ScheduledTaskFUl": "EndRoomTaskUpdate",
+        "Tick__13ScheduledTaskFUl": "TickRoomTask",
+        "@24@__dt__16DigGroundManagerFv": "fn_3_3524",
+        "Unlink__8DrawTaskFv": "fn_3_1A18",
+        "@24@Draw__16DigGroundManagerFUl": "fn_3_351C",
+        "@48@__dt__16DigGroundManagerFv": "fn_3_352C",
+        "Unlink__10UpdateTaskFv": "fn_3_1AAC",
+        "LateUpdate__10UpdateTaskFUl": "LateUpdateRoomTask",
+        "@72@__dt__16DigGroundManagerFv": "fn_3_3534",
+        "Draw__16DigGroundManagerFUl": "DrawActiveDigTileOutlines"
+      }
+    }
+  }
+}

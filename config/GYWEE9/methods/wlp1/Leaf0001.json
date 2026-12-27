@@ -1,0 +1,38 @@
+{
+  "source": "wlp1/methods/Leaf0001.cpp",
+  "units": {
+    "Leaf_00008310": {
+      "symbols": [
+        "SkipCropOutFocusUpdate",
+        "IgnoreCropOutTabSelection",
+        "IgnoreCropOutTabScroll"
+      ]
+    },
+    "Leaf_0000A510": {
+      "symbols": [
+        "SkipCookingFocusUpdate",
+        "IgnoreCookingTabSelection",
+        "IgnoreCookingTabScroll",
+        "IgnoreCookingHeldItemSelection"
+      ]
+    },
+    "Leaf_0000C4FC": {
+      "symbols": [
+        "IgnoreBreedingFocusUpdate",
+        "IgnoreBreedingTabSelection",
+        "IgnoreBreedingTabScroll",
+        "IgnoreBreedingHeldItem"
+      ]
+    },
+    "Leaf_0000D378": {
+      "symbols": [
+        "SkipStorageWindowDraw"
+      ]
+    },
+    "Leaf_0000D488": {
+      "symbols": [
+        "BeginStorageInput"
+      ]
+    }
+  }
+}

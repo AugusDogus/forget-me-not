@@ -1,0 +1,10 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/CheapReverb/creverb_fx.c",
+  "units": {
+    "creverb_fx": {
+      "symbols": [
+        "sndAuxCallbackReverbSTD"
+      ]
+    }
+  }
+}

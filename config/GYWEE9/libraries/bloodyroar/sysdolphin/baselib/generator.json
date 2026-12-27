@@ -1,0 +1,278 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/generator.c",
+  "units": {
+    "generator_80227244": {
+      "symbols": [
+        "psInitGenerators"
+      ],
+      "imports": {
+        "psGeneratorPool": "lbl_80349D80",
+        "psGenerators": "lbl_80349D8C",
+        "psGeneratorFree": "lbl_80349D90",
+        "psGeneratorCount": "lbl_80349D74",
+        "psGeneratorPeak": "lbl_80349D6E",
+        "psDelayedList": "lbl_80349D84",
+        "psCamera": "lbl_80349D94",
+        "psMtxCallback": "lbl_80349D9C",
+        "psStartCallback": "lbl_80349D98",
+        "psLastGenerator": "lbl_80349D88"
+      }
+    },
+    "generator_802272F8": {
+      "symbols": [
+        "psKillGenerator"
+      ],
+      "imports": {
+        "psGenerators": "lbl_80349D8C",
+        "psLastGenerator": "lbl_80349D88",
+        "@297": "lbl_8034C5C8",
+        "psRemoveGeneratorSRT": "psRemoveGeneratorAppSRT",
+        "psGeneratorFree": "lbl_80349D90",
+        "psGeneratorCount": "lbl_80349D74"
+      }
+    },
+    "generator_802274BC": {
+      "symbols": [
+        "psKillGeneratorID"
+      ],
+      "imports": {
+        "psGenerators": "lbl_80349D8C",
+        "psLastGenerator": "lbl_80349D88",
+        "@297": "lbl_8034C5C8",
+        "psRemoveGeneratorSRT": "psRemoveGeneratorAppSRT",
+        "psGeneratorFree": "lbl_80349D90",
+        "psGeneratorCount": "lbl_80349D74"
+      }
+    },
+    "generator_8022764C": {
+      "symbols": [
+        "psKillAllGenerators"
+      ],
+      "imports": {
+        "psGenerators": "lbl_80349D8C",
+        "psLastGenerator": "lbl_80349D88",
+        "@297": "lbl_8034C5C8",
+        "psRemoveGeneratorSRT": "psRemoveGeneratorAppSRT",
+        "psGeneratorFree": "lbl_80349D90",
+        "psGeneratorCount": "lbl_80349D74",
+        "psDelayedList": "lbl_80349D84"
+      }
+    },
+    "generator_80227844": {
+      "symbols": [
+        "psUpdateGeneratorJObj"
+      ],
+      "imports": {
+        "@419": "lbl_80348FAC",
+        "@420": "lbl_80348FB4"
+      }
+    },
+    "generator_80227B20": {
+      "symbols": [
+        "psEmitParticles"
+      ],
+      "imports": {
+        "@297": "lbl_8034C5C8",
+        "@778": "lbl_8034C5CC",
+        "@779": "lbl_8034C5D0",
+        "@780": "lbl_8034C5D8",
+        "psCamera": "lbl_80349D94",
+        "@781": "lbl_802E8450",
+        "@782": "lbl_802E845C",
+        "@783": "lbl_8034C5E0",
+        "@784": "lbl_8034C5E8",
+        "@785": "lbl_8034C5F0",
+        "@786": "lbl_8034C5F4",
+        "@794": "lbl_8034C620",
+        "@788": "lbl_8034C600",
+        "@787": "lbl_8034C5F8",
+        "@789": "lbl_8034C608",
+        "@795": "jumptable_802E8488",
+        "@790": "lbl_8034C610",
+        "@796": "jumptable_802E8468",
+        "@791": "lbl_8034C618",
+        "psMtxCallback": "lbl_80349D9C"
+      }
+    },
+    "generator_80228E94": {
+      "symbols": [
+        "psRunGenerators"
+      ],
+      "imports": {
+        "psDelayedList": "lbl_80349D84",
+        "psGenerators": "lbl_80349D8C",
+        "psLastGenerator": "lbl_80349D88",
+        "@419": "lbl_80348FAC",
+        "@420": "lbl_80348FB4",
+        "@297": "lbl_8034C5C8",
+        "@778": "lbl_8034C5CC",
+        "psRemoveGeneratorSRT": "psRemoveGeneratorAppSRT",
+        "psGeneratorFree": "lbl_80349D90",
+        "psGeneratorCount": "lbl_80349D74"
+      }
+    },
+    "generator_8022923C": {
+      "symbols": [
+        "psStartGeneratorJObj"
+      ],
+      "imports": {
+        "@901": "lbl_802E84AC",
+        "@902": "lbl_802E84B8"
+      }
+    },
+    "generator_802292E8": {
+      "symbols": [
+        "psStartGenerator"
+      ],
+      "imports": {
+        "psCmdCounts": "lbl_80342020",
+        "psCmdBanks": "lbl_80342120",
+        "psGeneratorFree": "lbl_80349D90",
+        "psGeneratorCount": "lbl_80349D74",
+        "psGeneratorPeak": "lbl_80349D6E",
+        "psLastGenerator": "lbl_80349D88",
+        "psGenerators": "lbl_80349D8C",
+        "psNextID": "lbl_80348FA8",
+        "@297": "lbl_8034C5C8",
+        "@778": "lbl_8034C5CC",
+        "@783": "lbl_8034C5E0",
+        "@1038": "lbl_8034C628",
+        "psTexBanks": "lbl_80341E20",
+        "@1041": "jumptable_802E84E0",
+        "@1039": "lbl_8034C62C",
+        "@779": "lbl_8034C5D0",
+        "@780": "lbl_8034C5D8",
+        "@1040": "lbl_8034C630",
+        "@785": "lbl_8034C5F0",
+        "@786": "lbl_8034C5F4",
+        "@784": "lbl_8034C5E8",
+        "psStartCallback": "lbl_80349D98",
+        "psAddGeneratorAppSRT_begin": "psAddGeneratorAppSRT"
+      }
+    },
+    "generator_802299FC": {
+      "symbols": [
+        "psStartGeneratorJObjDelayed"
+      ],
+      "exports": {
+        "psStartGeneratorJObjDelayed": "hsd_8039F6CC"
+      },
+      "imports": {
+        "@901": "lbl_802E84AC",
+        "@902": "lbl_802E84B8",
+        "psDelayedList": "lbl_80349D84"
+      }
+    },
+    "generator_data_802E8450": {
+      "symbols": [
+        "@781",
+        "@782",
+        "@796",
+        "@795",
+        "@901",
+        "@902",
+        "@1041"
+      ],
+      "exports": {
+        "@781": "lbl_802E8450",
+        "@782": "lbl_802E845C",
+        "@796": "jumptable_802E8468",
+        "@795": "jumptable_802E8488",
+        "@901": "lbl_802E84AC",
+        "@902": "lbl_802E84B8",
+        "@1041": "jumptable_802E84E0"
+      },
+      "imports": {
+        "psEmitParticles": "psEmitParticles",
+        "psStartGenerator": "psStartGenerator"
+      },
+      "align": {
+        "@796": 4,
+        "@902": 4,
+        "@1041": 4
+      }
+    },
+    "generator_sdata_80348FA8": {
+      "symbols": [
+        "psNextID",
+        "@419",
+        "@420"
+      ],
+      "exports": {
+        "psNextID": "lbl_80348FA8",
+        "@419": "lbl_80348FAC",
+        "@420": "lbl_80348FB4"
+      },
+      "align": {
+        "@419": 4,
+        "@420": 4
+      }
+    },
+    "generator_sbss_80349D80": {
+      "symbols": [
+        "psGeneratorPool",
+        "psDelayedList",
+        "psLastGenerator",
+        "psGenerators",
+        "psGeneratorFree",
+        "psCamera",
+        "psStartCallback",
+        "psMtxCallback"
+      ],
+      "exports": {
+        "psGeneratorPool": "lbl_80349D80",
+        "psDelayedList": "lbl_80349D84",
+        "psLastGenerator": "lbl_80349D88",
+        "psGenerators": "lbl_80349D8C",
+        "psGeneratorFree": "lbl_80349D90",
+        "psCamera": "lbl_80349D94",
+        "psStartCallback": "lbl_80349D98",
+        "psMtxCallback": "lbl_80349D9C"
+      }
+    },
+    "generator_sdata2_8034C5C8": {
+      "symbols": [
+        "@297",
+        "@778",
+        "@779",
+        "@780",
+        "@783",
+        "@784",
+        "@785",
+        "@786",
+        "@787",
+        "@788",
+        "@789",
+        "@790",
+        "@791",
+        "@794",
+        "@1038",
+        "@1039",
+        "@1040"
+      ],
+      "exports": {
+        "@297": "lbl_8034C5C8",
+        "@778": "lbl_8034C5CC",
+        "@779": "lbl_8034C5D0",
+        "@780": "lbl_8034C5D8",
+        "@783": "lbl_8034C5E0",
+        "@784": "lbl_8034C5E8",
+        "@785": "lbl_8034C5F0",
+        "@786": "lbl_8034C5F4",
+        "@787": "lbl_8034C5F8",
+        "@788": "lbl_8034C600",
+        "@789": "lbl_8034C608",
+        "@790": "lbl_8034C610",
+        "@791": "lbl_8034C618",
+        "@794": "lbl_8034C620",
+        "@1038": "lbl_8034C628",
+        "@1039": "lbl_8034C62C",
+        "@1040": "lbl_8034C630"
+      },
+      "align": {
+        "@784": 8,
+        "@794": 8
+      }
+    }
+  }
+}

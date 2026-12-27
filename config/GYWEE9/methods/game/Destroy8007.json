@@ -1,0 +1,260 @@
+{
+  "source": "game/methods/Destroy8007.cpp",
+  "units": {
+    "Destroy_80072908": {
+      "symbols": [
+        "__dt__14Class_802A92C0Fv"
+      ],
+      "imports": {
+        "__vt__14ResidentAction": "lbl_802A9AC4",
+        "__vt__14Class_802A92C0": "lbl_802A92C0"
+      },
+      "exports": {
+        "__dt__14Class_802A92C0Fv": "fn_80072908"
+      }
+    },
+    "Destroy_80073550": {
+      "symbols": [
+        "__dt__14Class_802A9B30Fv",
+        "__dt__14Class_802A9B18Fv",
+        "__dt__14Class_802A9854Fv",
+        "__dt__14Class_802A9810Fv",
+        "__dt__14Class_802A977CFv",
+        "__dt__14Class_802A9B3CFv",
+        "__dt__14Class_802A990CFv",
+        "__dt__14Class_802A96D4Fv",
+        "__dt__14Class_802A96E0Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802A9B30": "lbl_802A9B30",
+        "__vt__14Class_802A9B18": "lbl_802A9B18",
+        "__vt__14Class_802A9854": "lbl_802A9854",
+        "__vt__14Class_802A9810": "lbl_802A9810",
+        "__vt__14Class_802A977C": "lbl_802A977C",
+        "__vt__14Class_802A9B3C": "lbl_802A9B3C",
+        "__vt__14Class_802A990C": "lbl_802A990C",
+        "__vt__14Class_802A96D4": "lbl_802A96D4",
+        "__vt__14Class_802A96E0": "lbl_802A96E0"
+      },
+      "exports": {
+        "__dt__14Class_802A9B30Fv": "fn_80073550",
+        "__dt__14Class_802A9B18Fv": "fn_80073598",
+        "__dt__14Class_802A9854Fv": "fn_800735E0",
+        "__dt__14Class_802A9810Fv": "fn_80073628",
+        "__dt__14Class_802A977CFv": "fn_80073670",
+        "__dt__14Class_802A9B3CFv": "fn_800736B8",
+        "__dt__14Class_802A990CFv": "fn_80073700",
+        "__dt__14Class_802A96D4Fv": "DestroyPathRecordBlocks",
+        "__dt__14Class_802A96E0Fv": "fn_800737A4"
+      }
+    },
+    "Destroy_80073A48": {
+      "symbols": [
+        "__dt__14Class_802A9900Fv",
+        "__dt__14Class_802A98F4Fv",
+        "__dt__14Class_802A9898Fv",
+        "__dt__14Class_802A98A4Fv",
+        "__dt__14Class_802A96C8Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802A9900": "lbl_802A9900",
+        "__vt__14Class_802A98F4": "lbl_802A98F4",
+        "__vt__14Class_802A9898": "lbl_802A9898",
+        "__vt__14Class_802A98A4": "lbl_802A98A4",
+        "__vt__14Class_802A96C8": "lbl_802A96C8"
+      },
+      "exports": {
+        "__dt__14Class_802A9900Fv": "fn_80073A48",
+        "__dt__14Class_802A98F4Fv": "fn_80073A90",
+        "__dt__14Class_802A9898Fv": "fn_80073AD8",
+        "__dt__14Class_802A98A4Fv": "fn_80073B20",
+        "__dt__14Class_802A96C8Fv": "fn_80073B68"
+      }
+    },
+    "Destroy_80073C60": {
+      "symbols": [
+        "__dt__14Class_802A9684Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802A9684": "lbl_802A9684"
+      },
+      "exports": {
+        "__dt__14Class_802A9684Fv": "fn_80073C60"
+      }
+    },
+    "Destroy_8007B618": {
+      "symbols": [
+        "__dt__14Class_802AABA0Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802AABA0": "lbl_802AABA0"
+      },
+      "exports": {
+        "__dt__14Class_802AABA0Fv": "fn_8007B618"
+      }
+    },
+    "Destroy_8007B698": {
+      "symbols": [
+        "__dt__14Class_802AABC4Fv",
+        "__dt__14Class_802AABD0Fv"
+      ],
+      "imports": {
+        "__vt__14Class_80297B38": "__vt__10PackedBits",
+        "__vt__14Class_80297B2C": "__vt__10BitMask<3>",
+        "__vt__14Class_802AABC4": "lbl_802AABC4",
+        "__vt__14Class_802AABD0": "lbl_802AABD0",
+        "DestroyPackedArray": "__dt__11PackedArrayFv"
+      },
+      "exports": {
+        "__dt__14Class_802AABC4Fv": "fn_8007B698",
+        "__dt__14Class_802AABD0Fv": "fn_8007B718"
+      }
+    },
+    "Destroy_8007B87C": {
+      "symbols": [
+        "__dt__14Class_802C6278Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802979B8": "__vt__19ListNode<8DrawTask>",
+        "__vt__14Class_802979A4": "__vt__8DrawTask",
+        "__vt__14Class_802C6278": "lbl_802C6278"
+      },
+      "exports": {
+        "__dt__14Class_802C6278Fv": "fn_8007B87C"
+      }
+    },
+    "Destroy_8007DB24": {
+      "symbols": [
+        "__dt__14Class_802AAC40Fv"
+      ],
+      "imports": {
+        "__vt__14Class_80297B38": "__vt__10PackedBits",
+        "__vt__14Class_80297B2C": "__vt__10BitMask<3>",
+        "__vt__14Class_802AAC40": "lbl_802AAC40",
+        "DestroyPackedArray": "__dt__11PackedArrayFv"
+      },
+      "exports": {
+        "__dt__14Class_802AAC40Fv": "fn_8007DB24"
+      }
+    },
+    "Destroy_8007F5E8": {
+      "symbols": [
+        "__dt__14Class_802AB6D4Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802AB6D4": "lbl_802AB6D4"
+      },
+      "exports": {
+        "__dt__14Class_802AB6D4Fv": "fn_8007F5E8"
+      }
+    },
+    "ResidentAction00Table": {
+      "symbols": [
+        "__vt__14Class_802A92C0"
+      ],
+      "exports": {
+        "__vt__14Class_802A92C0": "lbl_802A92C0"
+      },
+      "imports": {
+        "__dt__14Class_802A92C0Fv": "fn_80072908",
+        "Finished__14Class_802A92C0Fv": "IsEmptyResidentActionFinished",
+        "Handle__14ResidentActionFUl": "HandleDefaultResidentAction",
+        "Change__14Class_802A92C0FUl": "CheckEmptyResidentActionChange",
+        "Interrupt__14ResidentActionFUl": "InterruptDefaultResidentAction",
+        "Advance__14ResidentActionFb": "AdvanceDefaultResidentAction",
+        "Update__14ResidentActionFv": "DefaultResidentActionUpdate",
+        "Event__14ResidentActionFPv": "HandleDefaultResidentActionEvent",
+        "Test__14ResidentActionFv": "TestDefaultResidentAction",
+        "Ready__14ResidentActionFv": "IsDefaultResidentActionReady",
+        "Busy__14ResidentActionFv": "IsDefaultResidentActionBusy",
+        "Query__14Class_802A92C0FPv": "QueryEmptyResidentActionTarget"
+      }
+    },
+    "ResidentPathTable": {
+      "symbols": [
+        "__vt__14Class_802A9684"
+      ],
+      "exports": {
+        "__vt__14Class_802A9684": "lbl_802A9684"
+      },
+      "imports": {
+        "__dt__14Class_802A9684Fv": "fn_80073C60"
+      }
+    },
+    "ResidentRouteStartTable": {
+      "symbols": [
+        "__vt__14Class_802A96C8"
+      ],
+      "exports": {
+        "__vt__14Class_802A96C8": "lbl_802A96C8"
+      },
+      "imports": {
+        "__dt__14Class_802A96C8Fv": "fn_80073B68"
+      }
+    },
+    "ResidentMotionGroupTable": {
+      "symbols": [
+        "__vt__14Class_802A977C"
+      ],
+      "exports": {
+        "__vt__14Class_802A977C": "lbl_802A977C"
+      },
+      "imports": {
+        "__dt__14Class_802A977CFv": "fn_80073670"
+      }
+    },
+    "ResidentMotionWeightsTable": {
+      "symbols": [
+        "__vt__14Class_802A9854"
+      ],
+      "exports": {
+        "__vt__14Class_802A9854": "lbl_802A9854"
+      },
+      "imports": {
+        "__dt__14Class_802A9854Fv": "fn_800735E0"
+      }
+    },
+    "ResidentChoiceTables": {
+      "symbols": [
+        "__vt__14Class_802A9898",
+        "__vt__14Class_802A98A4"
+      ],
+      "exports": {
+        "__vt__14Class_802A9898": "lbl_802A9898",
+        "__vt__14Class_802A98A4": "lbl_802A98A4"
+      },
+      "imports": {
+        "__dt__14Class_802A9898Fv": "fn_80073AD8",
+        "__dt__14Class_802A98A4Fv": "fn_80073B20"
+      }
+    },
+    "ResidentTargetChoiceTables": {
+      "symbols": [
+        "__vt__14Class_802A98F4",
+        "__vt__14Class_802A9900",
+        "__vt__14Class_802A990C"
+      ],
+      "exports": {
+        "__vt__14Class_802A98F4": "lbl_802A98F4",
+        "__vt__14Class_802A9900": "lbl_802A9900",
+        "__vt__14Class_802A990C": "lbl_802A990C"
+      },
+      "imports": {
+        "__dt__14Class_802A98F4Fv": "fn_80073A90",
+        "__dt__14Class_802A9900Fv": "fn_80073A48",
+        "__dt__14Class_802A990CFv": "fn_80073700"
+      }
+    },
+    "HeldItemVtable": {
+      "symbols": [
+        "__vt__14Class_802AABA0"
+      ],
+      "exports": {
+        "__vt__14Class_802AABA0": "lbl_802AABA0"
+      },
+      "imports": {
+        "__dt__14Class_802AABA0Fv": "fn_8007B618"
+      }
+    }
+  }
+}

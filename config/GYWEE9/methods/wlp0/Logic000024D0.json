@@ -1,0 +1,111 @@
+{
+  "source": "wlp0/methods/Logic000024D0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_000024D0": {
+      "symbols": [
+        "__ct__9TombSceneFv",
+        "@138",
+        "@139",
+        "@140"
+      ],
+      "exports": {
+        "__ct__9TombSceneFv": "fn_1_24D0",
+        "@138": "lbl_1_rodata_B8",
+        "@139": "lbl_1_rodata_BC",
+        "@140": "lbl_1_rodata_C0"
+      },
+      "imports": {
+        "__ct__10FieldSceneFl": "ConstructSceneState",
+        "__vt__9TombScene": "lbl_1_data_650",
+        "@137": "lbl_1_data_640",
+        "__ct__16CameraControllerFv": "fn_8008558C",
+        "__vt__14MiniCameraTask": "lbl_1_data_38C",
+        "__ct__9TombActorFsl": "fn_1_B100",
+        "__ct__11TombPartnerFs": "fn_1_C3BC",
+        "__ct__9TimerTaskFUll": "fn_1_598",
+        "__ct__8WaitTaskFv": "fn_1_14E8",
+        "__ct__12MiniResourceFv": "ConstructEffectManager",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_1_data_2FC",
+        "__vt__13ScheduledTask": "lbl_1_data_2E0",
+        "__vt__19ListNode<8DrawTask>": "lbl_1_data_2D4",
+        "__vt__8DrawTask": "lbl_1_data_2C0",
+        "__vt__22ListNode<10UpdateTask>": "lbl_1_data_2B4",
+        "__vt__10UpdateTask": "lbl_1_data_2A0",
+        "__vt__11TaskControl": "lbl_1_data_294",
+        "__vt__4Task": "lbl_1_data_244",
+        "__vt__8MiniTask": "lbl_1_data_338"
+      }
+    },
+    "Logic_0000297C": {
+      "symbols": [
+        "__dt__9TombSceneFv"
+      ],
+      "exports": {
+        "__dt__9TombSceneFv": "fn_1_297C"
+      },
+      "imports": {
+        "__vt__9TombScene": "lbl_1_data_650",
+        "__vt__10FieldScene": "lbl_1_data_668"
+      }
+    },
+    "Logic_00002B24": {
+      "symbols": [
+        "UpdateTombScene"
+      ]
+    },
+    "Logic_00003228": {
+      "symbols": [
+        "ShowTombScoreDialogue"
+      ]
+    },
+    "Logic_00003310": {
+      "symbols": [
+        "StartTombSuccessAction"
+      ],
+      "imports": {
+        "@137": "lbl_1_data_640",
+        "__ct__10TombActionFv": "fn_1_CA68"
+      }
+    },
+    "Logic_000034BC": {
+      "symbols": [
+        "StartTombTimeoutAction"
+      ],
+      "imports": {
+        "@137": "lbl_1_data_640",
+        "__ct__10TombActionFv": "fn_1_CA68"
+      }
+    },
+    "Logic_000035B8": {
+      "symbols": [
+        "UpdateTombTimeoutAction"
+      ],
+      "imports": {
+        "sceneTombTable": "lbl_1_data_520"
+      }
+    },
+    "TombSceneData": {
+      "symbols": [
+        "@137",
+        "__vt__9TombScene"
+      ],
+      "exports": {
+        "@137": "lbl_1_data_640",
+        "__vt__9TombScene": "lbl_1_data_650"
+      },
+      "imports": {
+        "__dt__9TombSceneFv": "fn_1_297C",
+        "Update__9TombSceneFP10StateEvent": "UpdateTombScene",
+        "fn_1_401C__10FieldSceneFv": "fn_1_401C",
+        "fn_1_4020__10FieldSceneFv": "fn_1_4020"
+      },
+      "align": {
+        "__vt__9TombScene": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "source": "game/methods/Effects800580F0.cpp",
+  "units": {
+    "Effects_800580F0": {
+      "symbols": [
+        "EnqueueLivestockProduct"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O4,s -opt noprop"
+  ]
+}

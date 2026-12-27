@@ -1,0 +1,63 @@
+{
+  "source": "game/methods/Leaf8001.cpp",
+  "units": {
+    "Leaf_800102D0": {
+      "symbols": [
+        "UnsetGameTime"
+      ]
+    },
+    "Leaf_80010620": {
+      "symbols": [
+        "SetAlarmTime"
+      ]
+    },
+    "Leaf_800106C4": {
+      "symbols": [
+        "SetAlarmEnabled",
+        "IsAlarmEnabled"
+      ]
+    },
+    "Leaf_800112BC": {
+      "symbols": [
+        "ReceiveMissingActorMessage"
+      ]
+    },
+    "Leaf_80011C1C": {
+      "symbols": [
+        "DisarmActorTimer"
+      ]
+    },
+    "Leaf_800128B8": {
+      "symbols": [
+        "IdleSceneState"
+      ]
+    },
+    "Leaf_80012A20": {
+      "symbols": [
+        "UpdateBaseScene",
+        "DrawBaseScene"
+      ]
+    },
+    "Leaf_80013078": {
+      "symbols": [
+        "BeforeSceneInitialization"
+      ]
+    },
+    "Leaf_800149D4": {
+      "symbols": [
+        "UpdateWorldScene"
+      ]
+    },
+    "Leaf_800182D8": {
+      "symbols": [
+        "ClearMapObjectPalette"
+      ]
+    },
+    "Leaf_8001A0A0": {
+      "symbols": [
+        "TickMapObjects",
+        "EndMapObjectsUpdate"
+      ]
+    }
+  }
+}

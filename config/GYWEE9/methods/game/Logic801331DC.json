@@ -1,0 +1,29 @@
+{
+  "source": "game/methods/Logic801331DC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_801331DC": {
+      "symbols": [
+        "TryQueueFarmOrderPickup"
+      ]
+    },
+    "Logic_801332CC": {
+      "symbols": [
+        "TryQueueAnimalOrderEvent"
+      ]
+    },
+    "Logic_801335DC": {
+      "symbols": [
+        "TryQueueShipmentSettlement"
+      ]
+    },
+    "Logic_801338A0": {
+      "symbols": [
+        "AreAnimalOrdersClear"
+      ]
+    }
+  }
+}

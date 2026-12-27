@@ -1,0 +1,42 @@
+{
+  "source": "game/methods/Logic80157850.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80157850": {
+      "symbols": [
+        "DrawBlackoutBands"
+      ],
+      "imports": {
+        "@71": "lbl_8034B710",
+        "@68": "lbl_8034B704",
+        "@69": "lbl_8034B708"
+      }
+    },
+    "Logic_80157950": {
+      "symbols": [
+        "EmitBlackoutQuad"
+      ],
+      "imports": {
+        "@152": "lbl_8034B6F0",
+        "@71": "lbl_8034B710",
+        "@153": "lbl_8034B6F8"
+      }
+    },
+    "Constants_8034B704": {
+      "symbols": [
+        "@68",
+        "@69"
+      ],
+      "exports": {
+        "@68": "lbl_8034B704",
+        "@69": "lbl_8034B708"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

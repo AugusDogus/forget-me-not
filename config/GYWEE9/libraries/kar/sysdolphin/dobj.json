@@ -1,0 +1,82 @@
+{
+  "source": "libs/kar/src/sysdolphin/dobj.c",
+  "units": {
+    "dobj": {
+      "symbols": [
+        "HSD_DObjSetCurrent",
+        "DObjLoad",
+        "HSD_DObjLoadDesc",
+        "HSD_DObjRemoveAll",
+        "HSD_DObjAlloc",
+        "HSD_DObjDisp",
+        "DObjRelease",
+        "DObjAmnesia",
+        "DObjInfoInit"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E63B0",
+        "@129": "lbl_802E63F8",
+        "@130": "lbl_80348D38",
+        "@131": "lbl_80348D40",
+        "@154": "lbl_80348D44",
+        "DObjCurrent": "lbl_80349C3C",
+        "DObjDefaultClass": "lbl_80349C38",
+        "_HSD_StateInvalidateTevRegister": "HSD_MObjSetCurrent",
+        "hsdClass": "lbl_802E7B78",
+        "hsdDObj": "lbl_802E63B0"
+      }
+    },
+    "dobj_data_802E63B0": {
+      "symbols": [
+        "hsdDObj",
+        "@129",
+        "@140",
+        "unused1",
+        "unused2",
+        "unused3",
+        "@234",
+        "@235"
+      ],
+      "exports": {
+        "hsdDObj": "lbl_802E63B0",
+        "@129": "lbl_802E63F8"
+      },
+      "imports": {
+        "DObjInfoInit": "DObjInfoInit"
+      },
+      "align": {
+        "@140": 4,
+        "unused1": 4,
+        "unused2": 4,
+        "unused3": 4,
+        "@234": 4
+      }
+    },
+    "dobj_sdata_80348D38": {
+      "symbols": [
+        "@130",
+        "@131",
+        "@154"
+      ],
+      "exports": {
+        "@130": "lbl_80348D38",
+        "@131": "lbl_80348D40",
+        "@154": "lbl_80348D44"
+      },
+      "align": {
+        "@131": 4,
+        "@154": 4
+      }
+    },
+    "dobj_sbss_80349C38": {
+      "symbols": [
+        "DObjDefaultClass",
+        "DObjCurrent"
+      ],
+      "exports": {
+        "DObjDefaultClass": "lbl_80349C38",
+        "DObjCurrent": "lbl_80349C3C"
+      }
+    }
+  }
+}

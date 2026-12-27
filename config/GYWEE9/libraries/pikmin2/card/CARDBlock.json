@@ -1,0 +1,17 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/card/CARDBlock.c",
+  "units": {
+    "CARDBlock": {
+      "symbols": [
+        "__CARDGetFatBlock",
+        "WriteCallback",
+        "EraseCallback",
+        "__CARDAllocBlock",
+        "__CARDUpdateFatBlock"
+      ],
+      "imports": {
+        "__CARDBlock": "lbl_803188E0"
+      }
+    }
+  }
+}

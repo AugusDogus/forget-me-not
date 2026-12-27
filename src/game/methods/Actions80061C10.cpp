@@ -1,0 +1,81 @@
+#include "dolphin/mtx.h"
+#include "game/Field.h"
+#include "game/ResidentAction.h"
+#include "game/State.h"
+
+struct ResidentSleep;
+struct TurnController {
+    u32 field00;
+    Vec target;
+    Vec direction;
+    f32 step;
+};
+
+struct ChildCarryAction : ResidentAction {
+    bool signaled;
+};
+
+extern "C" {
+void SetResidentHeading(Resident*, const Vec*);
+void PlayResidentStateMotion(Resident*, s32, s32);
+void PlayResidentStateMotionAtSpeed(Resident*, s32, s32, f32);
+void PlayResidentIndexedMotion(Resident*, s32, s32);
+void PlayResidentIndexedMotionAtSpeed(Resident*, s32, s32, f32);
+Vec* UpdateTurnDirection(TurnController*);
+extern void* gSaveGame;
+
+u32 GetSharedPartnerAffectionBonus(ResidentSleep*) {
+    u32 score = Field<u8>(gSaveGame, 0x11BB2) * (Field<u16>(gSaveGame, 0x11BB0) % 1000) +
+                Field<u8>(gSaveGame, 0x11BAE) * (Field<u16>(gSaveGame, 0x11BAC) % 1000);
+    u32 percent;
+    if (score >= 1000U) {
+        percent = 100;
+    } else {
+        percent = score * 100 / 1000U;
+    }
+    return percent * 10 / 100U;
+}
+
+void ApplyResidentMovementMotion(ResidentAction* self) {
+    s32 motion = Field<s32>(self, 0x10);
+    if (motion != -1) {
+        PlayResidentIndexedMotionAtSpeed(self->resident, motion, 0, Field<f32>(self, 0x1C));
+        return;
+    }
+    PlayResidentStateMotionAtSpeed(self->resident, 1, 0, Field<f32>(self, 0x1C));
+}
+
+void ApplyResidentStoppedMotion(ResidentAction* self) {
+    PlayResidentStateMotion(self->resident, 0, 0);
+}
+
+bool UpdateChildTurnToPlayer(ResidentAction* self, u32) {
+    SetResidentHeading(self->resident, UpdateTurnDirection(&Field<TurnController>(self, 0x20)));
+    return false;
+}
+
+s32 HandleInteractiveChildPutDownEvent(ChildCarryAction* self, void* event) {
+    if (Field<StateEvent>(event, 0).kind == 28) {
+        self->signaled = true;
+        return 1;
+    }
+    return 3;
+}
+
+s32 HandleChildPickupEvent(ChildCarryAction* self, void* event) {
+    if (Field<StateEvent>(event, 0).kind == 28) {
+        PlayResidentIndexedMotion(self->resident, 0x2C, 0);
+        self->signaled = true;
+        return 1;
+    }
+    return 3;
+}
+
+s32 HandleChildPutDownEvent(ChildCarryAction* self, void* event) {
+    if (Field<StateEvent>(event, 0).kind == 28) {
+        self->signaled = true;
+        return 1;
+    }
+    return 3;
+}
+}

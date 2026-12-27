@@ -1,0 +1,35 @@
+{
+  "source": "game/methods/Logic80068B14.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80068B14": {
+      "symbols": [
+        "TryChangeResidentSequenceMotion"
+      ],
+      "imports": {
+        "__ct__14Class_802A8E0CFl": "fn_801482F0",
+        "__vt__14Class_802A8E0C": "lbl_802A8E0C",
+        "__ct__14Class_802A9B18Fl": "ConstructResidentMotionSchedule",
+        "At__14Class_802A9B18CFUl": "GetResidentMotionRule",
+        "__ct__14Class_802A9B30FRC14Class_802A9B30": "CopyResidentMotionRule",
+        "__vt__14Class_802A9B30": "lbl_802A9B30",
+        "At__14Class_802A9B30CFUl": "GetResidentMotionCommand",
+        "__ct__14Class_802C4620FRC14Class_802C4620": "CopyMotionCommand",
+        "__dt__14Class_802C4620Fv": "fn_8014757C",
+        "Actions__14Class_802C4620CFv": "GetMotionCommandActionGroup",
+        "__ct__14Class_802A977CFRC14Class_802A977C": "CopyMotionActionGroup",
+        "__vt__14Class_802A977C": "lbl_802A977C",
+        "Empty__14Class_802A977CCFv": "IsMotionActionGroupEmpty",
+        "Options__14Class_802A977CCFv": "GetMotionGroupWeights",
+        "__ct__14Class_802A9854FRC14Class_802A9854": "CopyMotionWeights",
+        "__vt__14Class_802A9854": "lbl_802A9854",
+        "Select__14Class_802A9854CFv": "SelectWeightedMotionIndex",
+        "Action__14Class_802A977CCFUl": "GetMotionGroupActionId",
+        "__vt__14Class_802A9B18": "lbl_802A9B18"
+      }
+    }
+  }
+}

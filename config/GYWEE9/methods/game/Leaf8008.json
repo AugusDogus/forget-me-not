@@ -1,0 +1,371 @@
+{
+  "source": "game/methods/Leaf8008.cpp",
+  "units": {
+    "Leaf_800803C4": {
+      "symbols": [
+        "IgnoreEventPlayerMotion"
+      ]
+    },
+    "Leaf_8008041C": {
+      "symbols": [
+        "IgnoreEventCowMotion",
+        "IgnoreEventSheepMotion",
+        "IgnoreEventBirdMotion"
+      ]
+    },
+    "Leaf_8008089C": {
+      "symbols": [
+        "IsEventActorInInitState"
+      ]
+    },
+    "Leaf_80080984": {
+      "symbols": [
+        "GetEventActorYaw"
+      ]
+    },
+    "Leaf_80080B70": {
+      "symbols": [
+        "SetEventActorAttachment"
+      ]
+    },
+    "Leaf_80081E28": {
+      "symbols": [
+        "RejectEventActorMessage",
+        "EnterEventActorInit",
+        "BeginEventActorInit",
+        "TickEventActorInit",
+        "EndEventActorInit"
+      ]
+    },
+    "Leaf_80081EEC": {
+      "symbols": [
+        "TickEventActorIdle",
+        "EndEventActorIdleUpdate"
+      ]
+    },
+    "Leaf_80082188": {
+      "symbols": [
+        "EndEventActorPathUpdate"
+      ]
+    },
+    "Leaf_800822F8": {
+      "symbols": [
+        "EndEventActorTurnUpdate",
+        "EnterEventActorClip"
+      ]
+    },
+    "Leaf_800823C4": {
+      "symbols": [
+        "EndEventActorClipUpdate",
+        "GetDefaultEventActorGroup",
+        "GetDefaultEventActorKind"
+      ]
+    },
+    "Leaf_800823FC": {
+      "symbols": [
+        "GetEventBirdGroup",
+        "GetEventLivestockKind"
+      ]
+    },
+    "Leaf_80082B04": {
+      "symbols": [
+        "GetOperationGuideGraphics"
+      ]
+    },
+    "Leaf_80082FD8": {
+      "symbols": [
+        "SkipCommandSlotDraw"
+      ]
+    },
+    "Leaf_80083AB4": {
+      "symbols": [
+        "SkipCommandSlotTick",
+        "SkipCommandSlotEndUpdate"
+      ]
+    },
+    "Leaf_80084BCC": {
+      "symbols": [
+        "IsShortcutMenuClosed"
+      ]
+    },
+    "Leaf_80085554": {
+      "symbols": [
+        "GetMenuIconTextPass",
+        "GetMenuIconMarkerPass",
+        "GetMenuIconFrontPass",
+        "GetMenuLabelTextPass",
+        "GetIconElementMarkerPass",
+        "GetConsoleItemMarkerPass",
+        "SetMenuIconDepth"
+      ]
+    },
+    "Leaf_80085C5C": {
+      "symbols": [
+        "fn_80085C5C",
+        "fn_80085C60",
+        "fn_80085C64",
+        "fn_80085C68",
+        "fn_80085C6C",
+        "fn_80085C70",
+        "fn_80085C74"
+      ]
+    },
+    "Leaf_80085D14": {
+      "symbols": [
+        "fn_80085D14"
+      ]
+    },
+    "Leaf_80087F3C": {
+      "symbols": [
+        "ResetLivestockGuideCounters"
+      ]
+    },
+    "Leaf_80088494": {
+      "symbols": [
+        "CheckDefaultAnimalPosition"
+      ]
+    },
+    "Leaf_800893E0": {
+      "symbols": [
+        "SkipWaterSourceDraw"
+      ]
+    },
+    "Leaf_80089460": {
+      "symbols": [
+        "fn_80089460",
+        "fn_80089464",
+        "fn_8008946C",
+        "fn_80089474",
+        "fn_8008947C",
+        "fn_80089480",
+        "fn_80089488",
+        "fn_80089490"
+      ]
+    },
+    "Leaf_800894D8": {
+      "symbols": [
+        "fn_800894D8"
+      ]
+    },
+    "Leaf_8008953C": {
+      "symbols": [
+        "fn_8008953C",
+        "fn_80089544",
+        "fn_80089548",
+        "fn_80089550"
+      ]
+    },
+    "Leaf_80089630": {
+      "symbols": [
+        "fn_80089630",
+        "fn_80089634",
+        "fn_8008963C",
+        "fn_80089644",
+        "RejectWaterSourceEvent"
+      ]
+    },
+    "Leaf_80089F48": {
+      "symbols": [
+        "SkipPetFoodDraw"
+      ]
+    },
+    "Leaf_8008A00C": {
+      "symbols": [
+        "fn_8008A00C",
+        "fn_8008A014",
+        "fn_8008A01C",
+        "fn_8008A024",
+        "fn_8008A028",
+        "fn_8008A030",
+        "fn_8008A038"
+      ]
+    },
+    "Leaf_8008A094": {
+      "symbols": [
+        "fn_8008A094"
+      ]
+    },
+    "Leaf_8008A0F8": {
+      "symbols": [
+        "fn_8008A0F8",
+        "fn_8008A100",
+        "fn_8008A104",
+        "fn_8008A10C"
+      ]
+    },
+    "Leaf_8008A200": {
+      "symbols": [
+        "fn_8008A200",
+        "fn_8008A208",
+        "fn_8008A210"
+      ]
+    },
+    "Leaf_8008A22C": {
+      "symbols": [
+        "fn_8008A22C",
+        "fn_8008A234",
+        "fn_8008A23C",
+        "fn_8008A244"
+      ]
+    },
+    "Leaf_8008AC10": {
+      "symbols": [
+        "SkipCalfFeedDraw"
+      ]
+    },
+    "Leaf_8008ACBC": {
+      "symbols": [
+        "fn_8008ACBC",
+        "fn_8008ACC0",
+        "fn_8008ACC8",
+        "fn_8008ACD0",
+        "fn_8008ACD8",
+        "fn_8008ACDC",
+        "fn_8008ACE4",
+        "fn_8008ACEC"
+      ]
+    },
+    "Leaf_8008ADB4": {
+      "symbols": [
+        "fn_8008ADB4"
+      ]
+    },
+    "Leaf_8008AE18": {
+      "symbols": [
+        "fn_8008AE18",
+        "fn_8008AE20",
+        "fn_8008AE24",
+        "fn_8008AE2C"
+      ]
+    },
+    "Leaf_8008AF20": {
+      "symbols": [
+        "fn_8008AF20",
+        "fn_8008AF28",
+        "fn_8008AF30",
+        "fn_8008AF38"
+      ]
+    },
+    "Leaf_8008B860": {
+      "symbols": [
+        "GetLivestockTransferTarget",
+        "fn_8008B874",
+        "fn_8008B878",
+        "fn_8008B880",
+        "fn_8008B888"
+      ]
+    },
+    "Leaf_8008B91C": {
+      "symbols": [
+        "fn_8008B91C"
+      ]
+    },
+    "Leaf_8008B9B8": {
+      "symbols": [
+        "fn_8008B9B8"
+      ]
+    },
+    "Leaf_8008BA6C": {
+      "symbols": [
+        "fn_8008BA6C"
+      ]
+    },
+    "Leaf_8008BADC": {
+      "symbols": [
+        "fn_8008BADC"
+      ]
+    },
+    "Leaf_8008BB28": {
+      "symbols": [
+        "fn_8008BB28"
+      ]
+    },
+    "Leaf_8008BB98": {
+      "symbols": [
+        "fn_8008BB98"
+      ]
+    },
+    "Leaf_8008BDD4": {
+      "symbols": [
+        "fn_8008BDD4"
+      ]
+    },
+    "Leaf_8008BE44": {
+      "symbols": [
+        "fn_8008BE44",
+        "fn_8008BE4C",
+        "fn_8008BE50",
+        "fn_8008BE58"
+      ]
+    },
+    "Leaf_8008BF30": {
+      "symbols": [
+        "RejectLivestockTransferEvent"
+      ]
+    },
+    "Leaf_8008C980": {
+      "symbols": [
+        "SkipDoorActorDraw"
+      ]
+    },
+    "Leaf_8008CC98": {
+      "symbols": [
+        "fn_8008CC98",
+        "fn_8008CC9C",
+        "fn_8008CCA4",
+        "fn_8008CCAC"
+      ]
+    },
+    "Leaf_8008CCF0": {
+      "symbols": [
+        "fn_8008CCF0",
+        "fn_8008CCF8",
+        "fn_8008CD00"
+      ]
+    },
+    "Leaf_8008CD74": {
+      "symbols": [
+        "fn_8008CD74",
+        "fn_8008CD7C"
+      ]
+    },
+    "Leaf_8008CE6C": {
+      "symbols": [
+        "fn_8008CE6C",
+        "fn_8008CE70",
+        "fn_8008CE78",
+        "fn_8008CE80"
+      ]
+    },
+    "Leaf_8008CF20": {
+      "symbols": [
+        "fn_8008CF20"
+      ]
+    },
+    "Leaf_8008D004": {
+      "symbols": [
+        "fn_8008D004",
+        "fn_8008D00C",
+        "fn_8008D010"
+      ]
+    },
+    "Leaf_8008D204": {
+      "symbols": [
+        "fn_8008D204",
+        "IgnoreBusyDoorEvent"
+      ]
+    },
+    "Leaf_8008F008": {
+      "symbols": [
+        "GetSoilFertilizerLoss",
+        "IgnoreFarmAction"
+      ]
+    },
+    "Leaf_8008F6F8": {
+      "symbols": [
+        "AdvanceFarmActionPhase",
+        "ClearFarmAction"
+      ]
+    }
+  }
+}

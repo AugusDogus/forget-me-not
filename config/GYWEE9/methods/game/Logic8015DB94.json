@@ -1,0 +1,27 @@
+{
+  "source": "game/methods/Logic8015DB94.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8015DB94": {
+      "symbols": [
+        "HandleCatActorEvent"
+      ],
+      "imports": {
+        "variantMotionStatesTable": "lbl_802C6CE0"
+      }
+    },
+    "Logic_8015DE90": {
+      "symbols": [
+        "AdvanceCatTimers"
+      ]
+    },
+    "Logic_8015F8F4": {
+      "symbols": [
+        "CanHideCat"
+      ]
+    }
+  }
+}

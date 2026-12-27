@@ -1,0 +1,175 @@
+{
+  "source": "wlp1/methods/Actions00038A48.cpp",
+  "units": {
+    "Actions_00038A48": {
+      "symbols": [
+        "LoadCardMenuSaveSlot",
+        "FinishCardMenuSlotLoad"
+      ]
+    },
+    "Actions_00038C14": {
+      "symbols": [
+        "AdvanceCardMenuSlotWrite"
+      ]
+    },
+    "Actions_00039224": {
+      "symbols": [
+        "HandleCardMenuShutdown"
+      ]
+    },
+    "Actions_000393F0": {
+      "symbols": [
+        "BeginCardTransferProgress"
+      ]
+    },
+    "Actions_0003966C": {
+      "symbols": [
+        "HandleCardFileSelection"
+      ]
+    },
+    "Actions_00039BC8": {
+      "symbols": [
+        "SetCardChannelPresence"
+      ],
+      "imports": {
+        "saveLoadFrameKeys": "frameKeys_Wlp1_3748"
+      }
+    },
+    "Actions_0003C5E4": {
+      "symbols": [
+        "OpenCardMenuDialog",
+        "ConstructCardMenuSlot",
+        "DestroyCardMenuChannel"
+      ]
+    },
+    "Actions_0003C838": {
+      "symbols": [
+        "InitializeCardMenuAtlas",
+        "init_fn_2_3C838"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_0003D138": {
+      "symbols": [
+        "LoadTitleScreenAssets"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "@162": "lbl_2_data_402C",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "@163": "lbl_2_data_4038",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette"
+      }
+    },
+    "Actions_0003D2F0": {
+      "symbols": [
+        "GetTitleScreenTransition"
+      ]
+    },
+    "Actions_0003DB38": {
+      "symbols": [
+        "UpdateTitleScreenSprite"
+      ]
+    },
+    "Actions_0003DFD4": {
+      "symbols": [
+        "WrapTitleMenuOption"
+      ]
+    },
+    "Actions_0003E710": {
+      "symbols": [
+        "GetLogoScreenTransition",
+        "InitializeLogoSequence"
+      ]
+    },
+    "Actions_0003EBCC": {
+      "symbols": [
+        "InitializeLogoAtlas",
+        "init_fn_2_3EBCC"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_0003F64C": {
+      "symbols": [
+        "GetMemoryCardTransferredBytes"
+      ],
+      "imports": {
+        "GetCardTransferByteCount": "CARDGetXferredBytes"
+      }
+    },
+    "Actions_0003F718": {
+      "symbols": [
+        "__ct__Q211MemoryCards7ChannelFv"
+      ],
+      "exports": {
+        "__ct__Q211MemoryCards7ChannelFv": "fn_2_3F718"
+      }
+    },
+    "Actions_0003FAB8": {
+      "symbols": [
+        "RoundDreamClockUpToMinute",
+        "SetDreamWakeMinute"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "RoundGameTimeUpToMinute": "RoundUpMinute__8GameTimeFv",
+        "GetGameTimeSecond": "Second__8GameTimeCFv",
+        "AddGameTimeSeconds": "AddSeconds__8GameTimeFUl"
+      }
+    },
+    "Actions_0003FE40": {
+      "symbols": [
+        "__dt__Q212ConsoleDream5SceneFv",
+        "Leave__Q212ConsoleDream5SceneFv"
+      ],
+      "imports": {
+        "__vt__Q212ConsoleDream5Scene": "lbl_2_data_41C0",
+        "__dt__Q212ConsoleDream5SleepFv": "fn_2_3F8DC",
+        "__vt__Q212ConsoleDream9SceneBase": "lbl_2_data_38"
+      },
+      "exports": {
+        "__dt__Q212ConsoleDream5SceneFv": "fn_2_3FE40",
+        "Leave__Q212ConsoleDream5SceneFv": "fn_2_3FED8"
+      }
+    },
+    "Actions_0003D138Data": {
+      "symbols": [
+        "@162",
+        "@163"
+      ],
+      "exports": {
+        "@162": "lbl_2_data_402C",
+        "@163": "lbl_2_data_4038"
+      },
+      "align": {
+        ".data": 4,
+        "@163": 4
+      }
+    },
+    "Actions_0003FE40Vtable": {
+      "symbols": [
+        "__vt__Q212ConsoleDream5Scene"
+      ],
+      "exports": {
+        "__vt__Q212ConsoleDream5Scene": "lbl_2_data_41C0"
+      },
+      "imports": {
+        "EndFrame__Q212ConsoleDream5SceneFUl": "fn_2_3FF58",
+        "BeginFrame__Q212ConsoleDream5SceneFUl": "fn_2_3FF28",
+        "Leave__Q212ConsoleDream5SceneFv": "fn_2_3FED8",
+        "__dt__Q212ConsoleDream5SceneFv": "fn_2_3FE40"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

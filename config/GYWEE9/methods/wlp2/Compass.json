@@ -1,0 +1,70 @@
+{
+  "source": "shared/states/Compass.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "Compass_803EFF30": {
+      "exports": {
+        "__sinit_Compass_cpp": "__sinit_Compass_803EFF30_cpp"
+      },
+      "imports": {
+        "North": "lbl_3_data_0",
+        "South": "lbl_3_data_C",
+        "West": "lbl_3_data_18",
+        "East": "lbl_3_data_24"
+      },
+      "symbols": [
+        "__sinit_Compass_cpp",
+        ".ctors"
+      ]
+    },
+    "Compass_803F1C54": {
+      "exports": {
+        "__sinit_Compass_cpp": "__sinit_Compass_803F1C54_cpp"
+      },
+      "imports": {
+        "North": "lbl_3_data_B60",
+        "South": "lbl_3_data_B6C",
+        "West": "lbl_3_data_B78",
+        "East": "lbl_3_data_B84"
+      },
+      "symbols": [
+        "__sinit_Compass_cpp",
+        ".ctors"
+      ]
+    },
+    "Compass_803EFF30Data": {
+      "symbols": [
+        "North",
+        "South",
+        "West",
+        "East"
+      ],
+      "exports": {
+        "North": "lbl_3_data_0",
+        "South": "lbl_3_data_C",
+        "West": "lbl_3_data_18",
+        "East": "lbl_3_data_24"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Compass_803F1C54Data": {
+      "symbols": [
+        "North",
+        "South",
+        "West",
+        "East"
+      ],
+      "exports": {
+        "North": "lbl_3_data_B60",
+        "South": "lbl_3_data_B6C",
+        "West": "lbl_3_data_B78",
+        "East": "lbl_3_data_B84"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

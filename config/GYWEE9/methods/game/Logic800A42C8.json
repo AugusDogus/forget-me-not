@@ -1,0 +1,326 @@
+{
+  "source": "game/methods/Logic800A42C8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800A42C8": {
+      "symbols": [
+        "__ct__11FieldMarkerFv",
+        "GetTarget__11FieldMarkerFP8TargetId",
+        "Record__11FieldMarkerFv",
+        "Receive__11FieldMarkerFP11ItemMessage",
+        "fieldUp",
+        "@299",
+        "@99",
+        "@254",
+        "@315",
+        "@316",
+        "@317",
+        "@319",
+        "@376",
+        "@377",
+        "@378",
+        "@379",
+        "@511",
+        "@512",
+        "@513",
+        "@514",
+        "@515"
+      ],
+      "exports": {
+        "__ct__11FieldMarkerFv": "fn_800A42C8",
+        "GetTarget__11FieldMarkerFP8TargetId": "fn_800A43C4",
+        "Record__11FieldMarkerFv": "fn_800A4424",
+        "Receive__11FieldMarkerFP11ItemMessage": "fn_800A4450",
+        "fieldUp": "lbl_80250088",
+        "@299": "lbl_80250094",
+        "@99": "lbl_8034A838",
+        "@254": "lbl_8034A840",
+        "@315": "lbl_8034A844",
+        "@316": "lbl_8034A848",
+        "@317": "lbl_8034A84C",
+        "@319": "lbl_8034A850",
+        "@376": "lbl_8034A858",
+        "@377": "lbl_8034A85C",
+        "@378": "lbl_8034A860",
+        "@379": "lbl_8034A864",
+        "@511": "lbl_8034A868",
+        "@512": "lbl_8034A86C",
+        "@513": "lbl_8034A870",
+        "@514": "lbl_8034A874",
+        "@515": "lbl_8034A878"
+      },
+      "imports": {
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__ct__9CropActorFv": "fn_80094344",
+        "__vt__11FieldMarker": "lbl_802B2CF4",
+        "__vt__10FieldTimer": "lbl_80297E90",
+        "__ct__11FieldEffectFv": "ConstructVisibilityObject",
+        "grassStates": "lbl_802B2B08"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "Logic_800A458C": {
+      "symbols": [
+        "HandleGrassPatchInteraction",
+        "FinishGrassCutting"
+      ],
+      "imports": {
+        "fieldUp": "lbl_80250088",
+        "@254": "lbl_8034A840"
+      }
+    },
+    "Logic_800A4794": {
+      "symbols": [
+        "__ct__12FieldManagerFv",
+        "__dt__12FieldManagerFv",
+        "Load__12FieldManagerFv",
+        "__dt__11FieldMarkerFv",
+        "Unload__12FieldManagerFv"
+      ],
+      "exports": {
+        "__ct__12FieldManagerFv": "fn_800A4794",
+        "__dt__12FieldManagerFv": "fn_800A4900",
+        "Load__12FieldManagerFv": "LoadGrassField",
+        "__dt__11FieldMarkerFv": "fn_800A4C54",
+        "Unload__12FieldManagerFv": "UnloadGrassField"
+      },
+      "imports": {
+        "__vt__12FieldManager": "lbl_802B2BFC",
+        "__ct__10GrassBatchFv": "fn_800A5878",
+        "RegisterScheduledTask": "Register__11TaskManagerFP4TaskUl",
+        "ClearBatches__12FieldManagerFv": "fn_800A5614",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "__ct__11FieldMarkerFv": "fn_800A42C8",
+        "@299": "lbl_80250094",
+        "@315": "lbl_8034A844",
+        "@319": "lbl_8034A850",
+        "@316": "lbl_8034A848",
+        "@317": "lbl_8034A84C",
+        "SetClearing__12FieldManagerFv": "MarkGrassFieldClearing",
+        "__vt__11FieldMarker": "lbl_802B2CF4",
+        "__dt__11FieldEffectFv": "DestroyVisibilityObject",
+        "__vt__10FieldTimer": "lbl_80297E90",
+        "__dt__9CropActorFv": "DestroyPlotActor",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50"
+      }
+    },
+    "Logic_800A4E10": {
+      "symbols": [
+        "SetClearing__12FieldManagerFv",
+        "BeginUpdate__12FieldManagerFUl",
+        "EndUpdate__12FieldManagerFUl",
+        "LateUpdate__12FieldManagerFUl",
+        "Draw__12FieldManagerFUl"
+      ],
+      "exports": {
+        "SetClearing__12FieldManagerFv": "MarkGrassFieldClearing",
+        "BeginUpdate__12FieldManagerFUl": "fn_800A4EBC",
+        "EndUpdate__12FieldManagerFUl": "fn_800A4F88",
+        "LateUpdate__12FieldManagerFUl": "fn_800A4FD4",
+        "Draw__12FieldManagerFUl": "fn_800A5228"
+      },
+      "imports": {
+        "@376": "lbl_8034A858",
+        "@377": "lbl_8034A85C",
+        "@378": "lbl_8034A860",
+        "@379": "lbl_8034A864",
+        "seasonHandlers": "lbl_802B2B98",
+        "grassStates": "lbl_802B2B08",
+        "ClearBatches__12FieldManagerFv": "fn_800A5614",
+        "@511": "lbl_8034A868",
+        "@316": "lbl_8034A848",
+        "@512": "lbl_8034A86C",
+        "@513": "lbl_8034A870",
+        "@514": "lbl_8034A874",
+        "@515": "lbl_8034A878",
+        "__vt__9GrassList": "lbl_802B2BF0",
+        "__ct__9GrassDrawFv": "fn_800A58D0"
+      }
+    },
+    "Logic_800A54A0": {
+      "symbols": [
+        "UpdateWinterGrassVariants",
+        "FindPatch__12FieldManagerFP3VecPC3Vecl",
+        "ClearBatches__12FieldManagerFv"
+      ],
+      "exports": {
+        "FindPatch__12FieldManagerFP3VecPC3Vecl": "FindNearestGrassPatch",
+        "ClearBatches__12FieldManagerFv": "fn_800A5614"
+      },
+      "imports": {
+        "@254": "lbl_8034A840"
+      }
+    },
+    "Logic_800A580C": {
+      "symbols": [
+        "@24@__dt__11FieldMarkerFv",
+        "@168@16@Receive__11FieldMarkerFP11ItemMessage",
+        "@168@16@GetTarget__11FieldMarkerFP8TargetId",
+        "@168@16@__dt__11FieldMarkerFv",
+        "@48@__dt__11FieldMarkerFv",
+        "@24@Draw__12FieldManagerFUl",
+        "@24@__dt__12FieldManagerFv",
+        "@48@LateUpdate__12FieldManagerFUl",
+        "@48@__dt__12FieldManagerFv",
+        "__vt__9GrassList",
+        "__vt__12FieldManager",
+        "__vt__9TaskLinks",
+        "__vt__10UpdateTask",
+        "__vt__22ListNode<10UpdateTask>",
+        "__vt__8DrawTask",
+        "__vt__19ListNode<8DrawTask>",
+        "__vt__13ScheduledTask",
+        "__vt__25ListNode<13ScheduledTask>"
+      ],
+      "exports": {
+        "@24@__dt__11FieldMarkerFv": "fn_800A580C",
+        "@168@16@Receive__11FieldMarkerFP11ItemMessage": "fn_800A5814",
+        "@168@16@GetTarget__11FieldMarkerFP8TargetId": "fn_800A5828",
+        "@168@16@__dt__11FieldMarkerFv": "fn_800A583C",
+        "@48@__dt__11FieldMarkerFv": "fn_800A5850",
+        "@24@Draw__12FieldManagerFUl": "fn_800A5858",
+        "@24@__dt__12FieldManagerFv": "fn_800A5860",
+        "@48@LateUpdate__12FieldManagerFUl": "fn_800A5868",
+        "@48@__dt__12FieldManagerFv": "fn_800A5870",
+        "__vt__9GrassList": "lbl_802B2BF0",
+        "__vt__12FieldManager": "lbl_802B2BFC"
+      },
+      "imports": {
+        "__dt__11FieldMarkerFv": "fn_800A4C54",
+        "Receive__11FieldMarkerFP11ItemMessage": "fn_800A4450",
+        "GetTarget__11FieldMarkerFP8TargetId": "fn_800A43C4",
+        "Draw__12FieldManagerFUl": "fn_800A5228",
+        "__dt__12FieldManagerFv": "fn_800A4900",
+        "LateUpdate__12FieldManagerFUl": "fn_800A4FD4",
+        "__dt__9GrassListFv": "fn_800A5888",
+        "BeginUpdate__12FieldManagerFUl": "fn_800A4EBC",
+        "EndUpdate__12FieldManagerFUl": "fn_800A4F88"
+      },
+      "pooled_data": true
+    },
+    "Logic_800A5878": {
+      "symbols": [
+        "__ct__10GrassBatchFv",
+        "__dt__9GrassListFv",
+        "__ct__9GrassDrawFv",
+        "__vt__11FieldMarker",
+        "__vt__9CropActor",
+        "__vt__11LinkedActor",
+        "__vt__11ItemGroup59",
+        "__vt__23ListNode<11ItemGroup59>",
+        "__vt__11ItemGroup14",
+        "__vt__23ListNode<11ItemGroup14>",
+        "__vt__9ItemGroup",
+        "__vt__20ListNode<9ItemGroup>",
+        "__vt__7ActorId",
+        "__vt__11EventTarget",
+        "__vt__8GameTime"
+      ],
+      "exports": {
+        "__ct__10GrassBatchFv": "fn_800A5878",
+        "__dt__9GrassListFv": "fn_800A5888",
+        "__ct__9GrassDrawFv": "fn_800A58D0",
+        "__vt__11FieldMarker": "lbl_802B2CF4"
+      },
+      "imports": {
+        "__vt__9GrassList": "lbl_802B2BF0",
+        "__dt__11FieldMarkerFv": "fn_800A4C54",
+        "@24@__dt__11FieldMarkerFv": "fn_800A580C",
+        "@48@__dt__11FieldMarkerFv": "fn_800A5850",
+        "Receive__11FieldMarkerFP11ItemMessage": "fn_800A4450",
+        "GetTarget__11FieldMarkerFP8TargetId": "fn_800A43C4",
+        "@168@16@__dt__11FieldMarkerFv": "fn_800A583C",
+        "@168@16@Receive__11FieldMarkerFP11ItemMessage": "fn_800A5814",
+        "@168@16@GetTarget__11FieldMarkerFP8TargetId": "fn_800A5828",
+        "__dt__9CropActorFv": "DestroyPlotActor",
+        "@24@__dt__9CropActorFv": "fn_80093E98",
+        "@48@__dt__9CropActorFv": "fn_80093EB4",
+        "@112@16@__dt__9CropActorFv": "fn_80093EA0",
+        "Receive__11EventTargetFP11ItemMessage": "ReceiveDefaultActorMessage",
+        "GetTarget__7ActorIdFP8TargetId": "GetDefaultActorTarget",
+        "__dt__11LinkedActorFv": "DestroyLinkedActor",
+        "@24@__dt__11LinkedActorFv": "fn_8000A04C",
+        "@48@__dt__11LinkedActorFv": "fn_8000A068",
+        "@112@16@__dt__11LinkedActorFv": "fn_8000A054",
+        "__dt__11ItemGroup59Fv": "DestroyActorAreaLink",
+        "@64@16@__dt__11ItemGroup59Fv": "fn_8000A070",
+        "__dt__23ListNode<11ItemGroup59>Fv": "fn_80009770",
+        "__dt__11ItemGroup14Fv": "DestroyActorTypeLink",
+        "@24@16@__dt__11ItemGroup14Fv": "fn_8000A084",
+        "__dt__23ListNode<11ItemGroup14>Fv": "fn_80009714",
+        "__dt__9ItemGroupFv": "DestroyActorIdLink",
+        "@24@16@__dt__9ItemGroupFv": "fn_8000A098",
+        "__dt__20ListNode<9ItemGroup>Fv": "fn_800096B8",
+        "__dt__7ActorIdFv": "fn_8000A504",
+        "__dt__11EventTargetFv": "fn_8000A798"
+      },
+      "weak_exports": {
+        "__vt__9CropActor": "lbl_802ADDA4",
+        "__vt__11LinkedActor": "lbl_802978D0",
+        "__vt__11ItemGroup59": "lbl_802978B0",
+        "__vt__23ListNode<11ItemGroup59>": "lbl_802978A4",
+        "__vt__11ItemGroup14": "lbl_80297884",
+        "__vt__23ListNode<11ItemGroup14>": "lbl_80297878",
+        "__vt__9ItemGroup": "lbl_80297858",
+        "__vt__20ListNode<9ItemGroup>": "lbl_8029784C",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50"
+      },
+      "pooled_data": true
+    },
+    "GrassStates": {
+      "symbols": [
+        "__sinit_Logic800A42C8_cpp",
+        ".ctors",
+        "@63",
+        "@64",
+        "@65",
+        "@66",
+        "@67",
+        "@68",
+        "@69",
+        "@70",
+        "grassStatesTable0",
+        "@71",
+        "@72",
+        "@73",
+        "@74",
+        "grassStatesTable1",
+        "grassFiles"
+      ],
+      "exports": {
+        "__sinit_Logic800A42C8_cpp": "__sinit_GrassStates_cpp",
+        "grassStatesTable0": "lbl_802B2B08",
+        "grassStatesTable1": "lbl_802B2B98",
+        "...data.0": "lbl_802B2AA8",
+        "grassFiles": "lbl_802B2BC8"
+      },
+      "imports": {
+        "ApplyDailyGrassGrowth__11GrassStatesFv": "ApplyDailyGrassGrowth",
+        "HandleGrassPatchInteraction__11GrassStatesFP10StateEvent": "HandleGrassPatchInteraction",
+        "fn_800A44F8__11GrassStatesFv": "fn_800A44F8",
+        "FinishGrassCutting__11GrassStatesFP10StateEvent": "FinishGrassCutting",
+        "UpdateGrassGrazing__11GrassStatesFv": "UpdateGrassGrazing",
+        "IgnoreGrassEventsWhileGrazed__11GrassStatesFP10StateEvent": "IgnoreGrassEventsWhileGrazed",
+        "fn_800A4588__11GrassStatesFv": "fn_800A4588",
+        "IgnoreGrassEventsInClearing__11GrassStatesFP10StateEvent": "IgnoreGrassEventsInClearing",
+        "ResetSpringGrassVariants__11GrassStatesFv": "ResetSpringGrassVariants",
+        "fn_800A53B8__11GrassStatesFv": "fn_800A53B8",
+        "UpdateFallGrassVariants__11GrassStatesFv": "UpdateFallGrassVariants",
+        "UpdateWinterGrassVariants__11GrassStatesFv": "UpdateWinterGrassVariants"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

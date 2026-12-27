@@ -1,0 +1,59 @@
+{
+  "source": "game/methods/Actions800E0C08.cpp",
+  "units": {
+    "Actions_800E0C08": {
+      "symbols": [
+        "GetConsoleIconPosition"
+      ]
+    },
+    "Actions_800E0F34": {
+      "symbols": [
+        "ApplyMenuClearColor",
+        "EnableMenuAlphaBlending",
+        "SetMenuDepthAlways",
+        "SetMenuDepthLessEqual",
+        "BeginMenuAgcPass",
+        "EndMenuAgcPass"
+      ],
+      "imports": {
+        "gScreenAlias": "gScreen"
+      }
+    },
+    "Actions_800E1278": {
+      "symbols": [
+        "InitializeMenuShadows"
+      ]
+    },
+    "Actions_800E1388": {
+      "symbols": [
+        "ResetMenuAudio",
+        "PushMenuSoundGroup"
+      ]
+    },
+    "Actions_800E1484": {
+      "symbols": [
+        "PlayMenuSequence",
+        "FadeOutMenuSequence"
+      ]
+    },
+    "Actions_800E203C": {
+      "symbols": [
+        "SetConsoleItemTarget",
+        "SetConsoleItemPosition"
+      ]
+    },
+    "Actions_800E2188": {
+      "symbols": [
+        "GetConsoleItemTarget"
+      ]
+    },
+    "Actions_800E2254": {
+      "symbols": [
+        "SetConsoleItemRotation"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

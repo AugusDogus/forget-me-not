@@ -1,0 +1,20 @@
+{
+  "source": "game/methods/Logic80136690.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80136690": {
+      "symbols": [
+        "StageDeferredFarmOrders"
+      ],
+      "imports": {
+        "__ct__8ShipmentFv": "ConstructDailyStatement",
+        "__ct__10OrderInputFv": "fn_80054824",
+        "__dt__10OrderInputFv": "DestroyOrderSelection",
+        "__dt__8ShipmentFv": "DestroyDailyStatement"
+      }
+    }
+  }
+}

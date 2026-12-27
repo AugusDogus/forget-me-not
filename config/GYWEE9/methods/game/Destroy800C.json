@@ -1,0 +1,18 @@
+{
+  "source": "game/methods/Destroy800C.cpp",
+  "units": {
+    "Destroy_800CDB88": {
+      "symbols": [
+        "__dt__14Class_802B822CFv"
+      ],
+      "imports": {
+        "__vt__14Class_802971D4": "__vt__8GameTime",
+        "__vt__14Class_80297E90": "lbl_80297E90",
+        "__vt__14Class_802B822C": "lbl_802B822C"
+      },
+      "exports": {
+        "__dt__14Class_802B822CFv": "fn_800CDB88"
+      }
+    }
+  }
+}

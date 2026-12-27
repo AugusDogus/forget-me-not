@@ -1,0 +1,75 @@
+{
+  "source": "game/methods/Leaf8005.cpp",
+  "units": {
+    "Leaf_800545A0": {
+      "symbols": [
+        "ClearAnimalPurchaseOrder"
+      ]
+    },
+    "Leaf_8005460C": {
+      "symbols": [
+        "ClearToolOrders",
+        "ClearFacilityUpgradeOrders"
+      ]
+    },
+    "Leaf_80059664": {
+      "symbols": [
+        "CheckResidentInterruptOverride"
+      ]
+    },
+    "Leaf_8005BE2C": {
+      "symbols": [
+        "SetResidentMotionState"
+      ]
+    },
+    "Leaf_8005D2D4": {
+      "symbols": [
+        "GetInteractiveChildHoldTicks",
+        "GetHeldChildStickUpCount",
+        "GetHeldChildYButtonCount",
+        "GetHeldChildXButtonCount",
+        "GetChildCarryTicks",
+        "GetResidentTask",
+        "GetResidentBehavior",
+        "GetResidentMainAction",
+        "GetResidentPriorityAction",
+        "GetResidentSecondaryAction",
+        "GetResidentActivity",
+        "GetResidentBehaviorType",
+        "GetResidentMainActionType"
+      ],
+      "imports": {
+        "roomActorsAlias": "roomActors"
+      }
+    },
+    "Leaf_8005E954": {
+      "symbols": [
+        "GetResidentMapHistory"
+      ],
+      "imports": {
+        "roomActorsAlias": "roomActors"
+      }
+    },
+    "Leaf_8005EDCC": {
+      "symbols": [
+        "InitResidentMotionFlags",
+        "CopyResidentMotionFlags"
+      ]
+    },
+    "Leaf_8005F2DC": {
+      "symbols": [
+        "DefaultResidentActionUpdate"
+      ]
+    },
+    "Leaf_8005F61C": {
+      "symbols": [
+        "ClearNearbyLocationScores"
+      ]
+    },
+    "Leaf_8005F690": {
+      "symbols": [
+        "ClearResidentLocationScores"
+      ]
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "source": "game/methods/Logic80073860.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80073860": {
+      "symbols": [
+        "Clear__14PathBlocks<Ul>Fv"
+      ],
+      "exports": {
+        "Clear__14PathBlocks<Ul>Fv": "ClearPathNodeOffsetBlocks"
+      }
+    },
+    "Logic_800738C4": {
+      "symbols": [
+        "__dt__13PathBlock<Ul>Fv"
+      ],
+      "exports": {
+        "__dt__13PathBlock<Ul>Fv": "fn_800738C4"
+      },
+      "imports": {
+        "__vt__13PathBlock<Ul>": "lbl_802A9B7C",
+        "__vt__10ArrayBlock": "lbl_802A9B70",
+        "__dl__10ArrayBlockFPv": "FreeArrayBlock"
+      }
+    },
+    "Logic_80073954": {
+      "symbols": [
+        "Clear__24PathBlocks<10PathRecord>Fv"
+      ],
+      "exports": {
+        "Clear__24PathBlocks<10PathRecord>Fv": "ClearPathRecordBlocks"
+      }
+    },
+    "Logic_800739B8": {
+      "symbols": [
+        "__dt__23PathBlock<10PathRecord>Fv"
+      ],
+      "exports": {
+        "__dt__23PathBlock<10PathRecord>Fv": "fn_800739B8"
+      },
+      "imports": {
+        "__vt__23PathBlock<10PathRecord>": "lbl_802A9B64",
+        "__vt__10ArrayBlock": "lbl_802A9B70",
+        "__dl__10ArrayBlockFPv": "FreeArrayBlock"
+      }
+    },
+    "Logic_80073BB0": {
+      "symbols": [
+        "GetPathNodeByteOffset"
+      ]
+    },
+    "Logic_80073BB8": {
+      "symbols": [
+        "__dt__11RouteSearchFv"
+      ],
+      "exports": {
+        "__dt__11RouteSearchFv": "fn_80073BB8"
+      },
+      "imports": {
+        "__vt__11RouteSearch": "lbl_802A96EC",
+        "__vt__14PathBlocks<Ul>": "lbl_802A96E0",
+        "Clear__14PathBlocks<Ul>Fv": "ClearPathNodeOffsetBlocks",
+        "__dt__24PathBlocks<10PathRecord>Fv": "DestroyPathRecordBlocks"
+      }
+    },
+    "RouteSearchTables": {
+      "symbols": [
+        "__vt__24PathBlocks<10PathRecord>",
+        "__vt__14PathBlocks<Ul>",
+        "__vt__11RouteSearch"
+      ],
+      "exports": {
+        "__vt__24PathBlocks<10PathRecord>": "lbl_802A96D4",
+        "__vt__14PathBlocks<Ul>": "lbl_802A96E0",
+        "__vt__11RouteSearch": "lbl_802A96EC"
+      },
+      "imports": {
+        "__dt__24PathBlocks<10PathRecord>Fv": "DestroyPathRecordBlocks",
+        "__dt__14PathBlocks<Ul>Fv": "fn_800737A4",
+        "__dt__11RouteSearchFv": "fn_80073BB8"
+      }
+    },
+    "RouteBlockTables": {
+      "symbols": [
+        "__vt__23PathBlock<10PathRecord>",
+        "__vt__10ArrayBlock",
+        "__vt__13PathBlock<Ul>"
+      ],
+      "exports": {
+        "__vt__23PathBlock<10PathRecord>": "lbl_802A9B64",
+        "__vt__10ArrayBlock": "lbl_802A9B70",
+        "__vt__13PathBlock<Ul>": "lbl_802A9B7C"
+      },
+      "imports": {
+        "__dt__23PathBlock<10PathRecord>Fv": "fn_800739B8",
+        "__dt__10ArrayBlockFv": "DestroyArrayBlock",
+        "__dt__13PathBlock<Ul>Fv": "fn_800738C4"
+      }
+    }
+  }
+}

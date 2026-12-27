@@ -1,0 +1,35 @@
+{
+  "source": "game/MapSound.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "MapSound": {
+      "symbols": [
+        "Measure__8MapWorldFP10AreaResultPC11SoundRegionlP15CollisionRecordP3Vecf",
+        "SoundLevel__8MapWorldFP3VecUlP10AreaResult",
+        "@136",
+        "@137",
+        "@138",
+        "@139",
+        "@141",
+        "@166"
+      ],
+      "align": {
+        ".sdata2": 8,
+        "@137": 8,
+        "@141": 8
+      },
+      "imports": {
+        "@140": "lbl_80349FB8"
+      },
+      "exports": {
+        "@136": "lbl_8034A008",
+        "@137": "lbl_8034A010",
+        "@138": "lbl_8034A018",
+        "@139": "lbl_8034A020"
+      }
+    }
+  }
+}

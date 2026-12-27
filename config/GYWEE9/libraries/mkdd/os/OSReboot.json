@@ -1,0 +1,53 @@
+{
+  "source": "libs/mkdd/libs/dolphin/os/OSReboot.c",
+  "units": {
+    "OSReboot": {
+      "symbols": [
+        "Run"
+      ]
+    },
+    "OSReboot_2": {
+      "symbols": [
+        "__OSReboot"
+      ],
+      "imports": {
+        "...bss.0": "lbl_80317AE0",
+        "Callback": "Callback_0",
+        "Prepared": "Prepared",
+        "SaveEnd": "SaveEnd",
+        "SaveStart": "SaveStart"
+      }
+    },
+    "OSReboot_801B5204": {
+      "symbols": [
+        "Callback"
+      ],
+      "exports": {
+        "Callback": "Callback_0"
+      },
+      "imports": {
+        "Prepared": "Prepared"
+      }
+    },
+    "OSReboot_bss_80317AE0": {
+      "symbols": [
+        "Header"
+      ],
+      "exports": {
+        "Header": "lbl_80317AE0"
+      }
+    },
+    "OSReboot_sbss_80349638": {
+      "symbols": [
+        "SaveStart",
+        "SaveEnd",
+        "Prepared"
+      ],
+      "exports": {
+        "SaveStart": "SaveStart",
+        "SaveEnd": "SaveEnd",
+        "Prepared": "Prepared"
+      }
+    }
+  }
+}

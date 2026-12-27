@@ -1,0 +1,26 @@
+name: check
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        compiler: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Run host tests without a disc
+        env:
+          CXX: ${{ matrix.compiler }}
+        run: uv run --locked ./tests/run.sh
+      - name: Check README code maps
+        if: matrix.compiler == 'g++'
+        run: |
+          uv run --locked python assets/progress.py
+          git diff --exit-code -- assets/progress.svg assets/progress-dark.svg

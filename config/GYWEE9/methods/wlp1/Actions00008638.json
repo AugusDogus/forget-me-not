@@ -1,0 +1,28 @@
+{
+  "source": "wlp1/methods/Actions00008638.cpp",
+  "units": {
+    "Actions_00008638": {
+      "symbols": [
+        "ReleaseCookingMenuResources"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    },
+    "Actions_0000A794": {
+      "symbols": [
+        "ReleaseBreedingMenuResources"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

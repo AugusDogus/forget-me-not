@@ -1,0 +1,16 @@
+{
+  "source": "game/methods/Actions8014D2C0.cpp",
+  "units": {
+    "Actions_8014D2C0": {
+      "symbols": [
+        "ResetMapSoundPlayback"
+      ],
+      "imports": {
+        "@30": "lbl_8034B56C"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

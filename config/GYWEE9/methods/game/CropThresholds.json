@@ -1,0 +1,53 @@
+{
+  "source": "game/CropThresholds.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "CropThresholds": {
+      "symbols": [
+        "cropStageFactorMin",
+        "cropStageFactorMax",
+        "cropGrowthFactorMin",
+        "cropGrowthFactorMax",
+        "cropFlagSetIndexMax",
+        "cropFlagClearIndexMax",
+        "fruitColumnOrderMax",
+        "fruitRowOrderMax",
+        "fruitDropAngleMax",
+        "fruitDropMinutesMin",
+        "fruitDropMinutesMax"
+      ],
+      "exports": {
+        "cropStageFactorMin": "lbl_80346F00",
+        "cropStageFactorMax": "lbl_80346F04",
+        "cropGrowthFactorMin": "lbl_80346F08",
+        "cropGrowthFactorMax": "lbl_80346F0C",
+        "cropFlagSetIndexMax": "lbl_80346F10",
+        "cropFlagClearIndexMax": "lbl_80346F14",
+        "fruitColumnOrderMax": "lbl_80346F18",
+        "fruitRowOrderMax": "lbl_80346F1C",
+        "fruitDropAngleMax": "lbl_80346F20",
+        "fruitDropMinutesMin": "lbl_80346F24",
+        "fruitDropMinutesMax": "lbl_80346F28"
+      }
+    },
+    "GrassHarvest": {
+      "symbols": [
+        "grassHarvestYield"
+      ],
+      "exports": {
+        "grassHarvestYield": "lbl_80346F48"
+      }
+    },
+    "GrassGrowth": {
+      "symbols": [
+        "grassInitialGrowthMax"
+      ],
+      "exports": {
+        "grassInitialGrowthMax": "lbl_80346F50"
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "source": "game/methods/Handlers80152074.cpp",
+  "units": {
+    "Handlers_80152074": {
+      "symbols": [
+        "SerializePartnerAffection"
+      ]
+    },
+    "Handlers_8015D2D4": {
+      "symbols": [
+        "Serialize__7PetSaveFPv"
+      ],
+      "exports": {
+        "Serialize__7PetSaveFPv": "SerializePetSave"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

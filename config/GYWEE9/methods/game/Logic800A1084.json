@@ -1,0 +1,49 @@
+{
+  "source": "game/methods/Logic800A1084.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800A1084": {
+      "symbols": [
+        "GetCropHandlerIndex"
+      ]
+    },
+    "Logic_800A2250": {
+      "symbols": [
+        "SetTreeBSeason"
+      ]
+    },
+    "Logic_800A24DC": {
+      "symbols": [
+        "SelectCropGraphicHandlers"
+      ]
+    },
+    "Logic_800A25B4": {
+      "symbols": [
+        "GetTreeSeasonIndex"
+      ]
+    },
+    "Logic_800A4490": {
+      "symbols": [
+        "ApplyDailyGrassGrowth"
+      ]
+    },
+    "Logic_800A5A34": {
+      "symbols": [
+        "GetGrassGrowthStage"
+      ]
+    },
+    "Logic_800A72A0": {
+      "symbols": [
+        "UpdateSavedHorseStateFlag"
+      ]
+    },
+    "Logic_800A7A18": {
+      "symbols": [
+        "ShouldPauseRidingForEvent"
+      ]
+    }
+  }
+}

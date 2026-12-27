@@ -1,0 +1,22 @@
+{
+  "source": "game/methods/Updates80107D68.cpp",
+  "units": {
+    "Updates_80107D68": {
+      "symbols": [
+        "BuildOrbitCameraRotation"
+      ],
+      "imports": {
+        "BuildAxisRotationMatrix": "PSMTXRotRad"
+      }
+    },
+    "Updates_8010919C": {
+      "symbols": [
+        "IsEventActorVisible"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

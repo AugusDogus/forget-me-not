@@ -1,0 +1,74 @@
+{
+  "source": "libs/bloodyroar/src/dolphin/os/OSAlloc.c",
+  "compiler": "GC/1.2.5",
+  "units": {
+    "OSAlloc": {
+      "symbols": [
+        "OSCheckHeap"
+      ],
+      "imports": {
+        "...data.0": "lbl_802DFE90",
+        "ArenaEnd": "lbl_80349614",
+        "ArenaStart": "lbl_80349610",
+        "HeapArray": "lbl_80349608",
+        "NumHeaps": "lbl_8034960C"
+      }
+    },
+    "OSAlloc_data_802DFE90": {
+      "symbols": [
+        "@266",
+        "@267",
+        "@268",
+        "@269",
+        "@270",
+        "@271",
+        "@272",
+        "@273",
+        "@274",
+        "@275",
+        "@276",
+        "@277",
+        "@278",
+        "@296",
+        "@297",
+        "@298",
+        "@299",
+        "@300",
+        "@301"
+      ],
+      "exports": {
+        "@266": "lbl_802DFE90"
+      },
+      "align": {
+        "@268": 4,
+        "@270": 4,
+        "@271": 4,
+        "@272": 4,
+        "@273": 4,
+        "@274": 4,
+        "@275": 4,
+        "@276": 4,
+        "@277": 4,
+        "@278": 4,
+        "@297": 4,
+        "@298": 4,
+        "@299": 4,
+        "@300": 4
+      }
+    },
+    "OSAlloc_sbss_80349608": {
+      "symbols": [
+        "HeapArray",
+        "NumHeaps",
+        "ArenaStart",
+        "ArenaEnd"
+      ],
+      "exports": {
+        "HeapArray": "lbl_80349608",
+        "NumHeaps": "lbl_8034960C",
+        "ArenaStart": "lbl_80349610",
+        "ArenaEnd": "lbl_80349614"
+      }
+    }
+  }
+}

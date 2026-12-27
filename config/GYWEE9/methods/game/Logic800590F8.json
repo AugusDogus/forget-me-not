@@ -1,0 +1,27 @@
+{
+  "source": "game/methods/Logic800590F8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800590F8": {
+      "symbols": [
+        "LateUpdate__13ResidentActorFUl",
+        ".rodata"
+      ],
+      "exports": {
+        "LateUpdate__13ResidentActorFUl": "fn_800590F8",
+        "...rodata.0": "lbl_8024EE58",
+        "@55": "lbl_8024EEB4",
+        "@56": "lbl_8024EEC0",
+        "@69": "lbl_8024EECC",
+        "@70": "lbl_8024EED8"
+      },
+      "imports": {
+        "__vc__10ActorFlagsFUl": "__vc__12PriorityMaskFUl",
+        "@152": "lbl_8034A3D8"
+      }
+    }
+  }
+}

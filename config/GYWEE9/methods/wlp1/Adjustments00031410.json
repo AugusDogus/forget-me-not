@@ -1,0 +1,19 @@
+{
+  "source": "wlp1/methods/Adjustments00031410.cpp",
+  "units": {
+    "Adjustments_00031410": {
+      "symbols": [
+        "ReleaseDiaryPage"
+      ],
+      "imports": {
+        "CloseAnimationBank": "CloseAnimation__FPP13AnimationBank",
+        "ReleaseActorModel": "ReleaseModel__FPP10ActorModel"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-opt nocse"
+  ]
+}

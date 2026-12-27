@@ -1,0 +1,15 @@
+{
+  "source": "wlp2/methods/ListsInline.cpp",
+  "units": {
+    "Lists_00006484": {
+      "symbols": [
+        "Append__30IntrusiveList<13Item_803F4C84>FP25ListNode<13Item_803F4C84>",
+        "ClearLinks__30IntrusiveList<13Item_803EFDC4>Fv"
+      ],
+      "exports": {
+        "Append__30IntrusiveList<13Item_803F4C84>FP25ListNode<13Item_803F4C84>": "fn_3_6484",
+        "ClearLinks__30IntrusiveList<13Item_803EFDC4>Fv": "ClearRoomEntryLinks"
+      }
+    }
+  }
+}

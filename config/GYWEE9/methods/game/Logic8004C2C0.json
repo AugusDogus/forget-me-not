@@ -1,0 +1,197 @@
+{
+  "source": "game/methods/Logic8004C2C0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_8004C2C0": {
+      "symbols": [
+        "ApplyTimedPlayerSleep"
+      ]
+    },
+    "Logic_8004C87C": {
+      "symbols": [
+        "DrainPlayerFullness"
+      ]
+    },
+    "Logic_8004CDB8": {
+      "symbols": [
+        "GetPlayerAwakeStaminaFactor"
+      ],
+      "imports": {
+        "@177": "lbl_8034A388",
+        "@170": "lbl_8034A370",
+        "@171": "lbl_8034A374",
+        "@172": "lbl_8034A378",
+        "@169": "lbl_8034A36C",
+        "@174": "lbl_8034A380",
+        "@175": "lbl_8034A384",
+        "@173": "lbl_8034A37C"
+      }
+    },
+    "Logic_8004CED0": {
+      "symbols": [
+        "CalculatePlayerSleepSeconds"
+      ]
+    },
+    "Logic_8004D0FC": {
+      "symbols": [
+        "GetPlayerConsumeReaction"
+      ]
+    },
+    "Logic_8004D1EC": {
+      "symbols": [
+        "AwardToolGroupPoints"
+      ],
+      "imports": {
+        "@444": "jumptable_802A7860"
+      }
+    },
+    "Logic_8004D4F0": {
+      "symbols": [
+        "IncrementToolUseCount"
+      ],
+      "imports": {
+        "@521": "jumptable_802A78E0"
+      }
+    },
+    "Logic_8004D6E0": {
+      "symbols": [
+        "GetToolUseCount"
+      ],
+      "imports": {
+        "@559": "jumptable_802A7964"
+      }
+    },
+    "Logic_8004D7AC": {
+      "symbols": [
+        "AwardPlayerActionSkillPoints"
+      ],
+      "imports": {
+        "@856": "jumptable_802A79E8"
+      }
+    },
+    "Logic_8004DAE0": {
+      "symbols": [
+        "GetPlayerActionSpeedScale"
+      ],
+      "imports": {
+        "@865": "lbl_8034A390",
+        "@177": "lbl_8034A388",
+        "@866": "lbl_8034A394"
+      }
+    },
+    "Logic_8004DB98": {
+      "symbols": [
+        "ApplyPlayerMedicineEffects"
+      ],
+      "imports": {
+        "@697": "lbl_8034A3A8",
+        "@693": "lbl_8034A39C",
+        "@694": "lbl_8034A3A0",
+        "@695": "lbl_8034A3A4"
+      }
+    },
+    "Logic_8004DF34": {
+      "symbols": [
+        "ApplyPurchasedItemMoodGain"
+      ]
+    },
+    "Logic_8004E190": {
+      "symbols": [
+        "GetPlayerExpression"
+      ],
+      "imports": {
+        "@697": "lbl_8034A3A8"
+      }
+    },
+    "Logic_8004E24C": {
+      "symbols": [
+        "HasPlayerBeenAwakeFor16Hours"
+      ]
+    },
+    "Logic_8004E330": {
+      "symbols": [
+        "ClassifyPlayerActionSkill",
+        "skillRates"
+      ],
+      "imports": {
+        "@865": "lbl_8034A390",
+        "@978": "jumptable_802A7A68",
+        "@976": "lbl_8034A3B0",
+        "@977": "lbl_8034A3B4"
+      },
+      "exports": {
+        "skillRates": "lbl_8024ED38"
+      }
+    },
+    "PlayerSkillSwitches": {
+      "symbols": [
+        "@444",
+        "@521",
+        "@559",
+        "@856",
+        "@978"
+      ],
+      "exports": {
+        "@444": "jumptable_802A7860",
+        "@521": "jumptable_802A78E0",
+        "@559": "jumptable_802A7964",
+        "@856": "jumptable_802A79E8",
+        "@978": "jumptable_802A7A68"
+      }
+    },
+    "Constants_8034A36C": {
+      "symbols": [
+        "@169",
+        "@170",
+        "@171",
+        "@172",
+        "@173",
+        "@174",
+        "@175",
+        "@177",
+        "@865",
+        "@866"
+      ],
+      "exports": {
+        "@169": "lbl_8034A36C",
+        "@170": "lbl_8034A370",
+        "@171": "lbl_8034A374",
+        "@172": "lbl_8034A378",
+        "@173": "lbl_8034A37C",
+        "@174": "lbl_8034A380",
+        "@175": "lbl_8034A384",
+        "@177": "lbl_8034A388",
+        "@865": "lbl_8034A390",
+        "@866": "lbl_8034A394"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Constants_8034A39C": {
+      "symbols": [
+        "@693",
+        "@694",
+        "@695",
+        "@697",
+        "@976",
+        "@977"
+      ],
+      "exports": {
+        "@693": "lbl_8034A39C",
+        "@694": "lbl_8034A3A0",
+        "@695": "lbl_8034A3A4",
+        "@697": "lbl_8034A3A8",
+        "@976": "lbl_8034A3B0",
+        "@977": "lbl_8034A3B4"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

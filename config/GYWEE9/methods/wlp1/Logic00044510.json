@@ -1,0 +1,52 @@
+{
+  "source": "wlp1/methods/Logic00044510.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00044510": {
+      "symbols": [
+        "ReadMovieFile"
+      ]
+    },
+    "Logic_000446B0": {
+      "symbols": [
+        "SetupMovieYuvConversion"
+      ],
+      "imports": {
+        "@64": "lbl_2_rodata_17E8",
+        "@66": "lbl_2_rodata_17F0",
+        "@68": "lbl_2_rodata_17F4",
+        "@70": "lbl_2_rodata_17F8"
+      }
+    },
+    "Logic_00044ACC": {
+      "symbols": [
+        "DrawMovieYuvQuad"
+      ],
+      "imports": {
+        "@108": "lbl_2_rodata_17FC"
+      }
+    },
+    "Logic_000446B0Constants": {
+      "symbols": [
+        "@64",
+        "@66",
+        "@68",
+        "@70",
+        "@108"
+      ],
+      "exports": {
+        "@64": "lbl_2_rodata_17E8",
+        "@66": "lbl_2_rodata_17F0",
+        "@68": "lbl_2_rodata_17F4",
+        "@70": "lbl_2_rodata_17F8",
+        "@108": "lbl_2_rodata_17FC"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    }
+  }
+}

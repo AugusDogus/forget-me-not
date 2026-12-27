@@ -1,0 +1,69 @@
+{
+  "source": "game/methods/Leaf8010.cpp",
+  "units": {
+    "Leaf_80101B24": {
+      "symbols": [
+        "ResetBaseShaderEffect"
+      ]
+    },
+    "Leaf_80101B78": {
+      "symbols": [
+        "ApplyBaseShaderEffect"
+      ]
+    },
+    "Leaf_801023D4": {
+      "symbols": [
+        "fn_801023D4",
+        "fn_801023D8"
+      ]
+    },
+    "Leaf_80102C58": {
+      "symbols": [
+        "CanCloseFinishedDialogue"
+      ]
+    },
+    "Leaf_80103040": {
+      "symbols": [
+        "HoldPausedMessagePlayback"
+      ]
+    },
+    "Leaf_8010540C": {
+      "symbols": [
+        "SkipIdleChoiceMenuUpdate",
+        "SkipIdleChoiceMenuDraw"
+      ]
+    },
+    "Leaf_80105954": {
+      "symbols": [
+        "GetPagedItemMenuSelection"
+      ]
+    },
+    "Leaf_801066A4": {
+      "symbols": [
+        "GetQuantityMenuValue",
+        "IsQuantityMenuIdle"
+      ]
+    },
+    "Leaf_80107534": {
+      "symbols": [
+        "RejectPagedItemMenuOpen",
+        "SkipPagedItemMenuUpdate",
+        "SkipPagedItemMenuDraw",
+        "ReportPagedItemMenuNotIdle",
+        "RejectQuantityMenuOpen",
+        "SkipQuantityMenuUpdate",
+        "SkipQuantityMenuDraw"
+      ]
+    },
+    "Leaf_80107854": {
+      "symbols": [
+        "ReportPagedItemMenuIdle"
+      ]
+    },
+    "Leaf_80108CB0": {
+      "symbols": [
+        "StoreEventDialogueReply"
+      ]
+    }
+  }
+}

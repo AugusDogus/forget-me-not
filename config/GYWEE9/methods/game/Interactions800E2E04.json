@@ -1,0 +1,52 @@
+{
+  "source": "game/methods/Interactions800E2E04.cpp",
+  "units": {
+    "Interactions_800E2E04": {
+      "symbols": [
+        "UpdateConsoleItemFade"
+      ],
+      "imports": {
+        "SetAgcNodeAlphaOffset": "SetAlphaOffset__7AgcNodeFs",
+        "@111": "lbl_8034ACDC",
+        "@113": "lbl_8034AD10"
+      }
+    },
+    "Interactions_800E5598": {
+      "symbols": [
+        "ConfigureAgcSprite"
+      ],
+      "imports": {
+        "SelectAgcAnimationRoot": "Select__12AgcAnimationFUl",
+        "SelectAgcGroup": "Select__8AgcGroupFUlUl"
+      }
+    },
+    "Interactions_800E83E8": {
+      "symbols": [
+        "LoadModelPreviewGround"
+      ],
+      "imports": {
+        "@123": "lbl_802BAB0C",
+        "@124": "lbl_8034AD5C",
+        "BuildAxisRotationMatrix": "PSMTXRotRad",
+        "@111": "lbl_8034ACDC",
+        "LoadTexturedGplResource": "LoadTexturedGpl__FPP11GplResourcePCc",
+        "CreateGplInstance": "CreateDisplayObject__FPP11GplInstanceP11GplResourceUsPCc"
+      }
+    },
+    "PreviewGroundFile": {
+      "symbols": [
+        "@123"
+      ],
+      "exports": {
+        "@123": "lbl_802BAB0C"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

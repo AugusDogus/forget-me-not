@@ -1,0 +1,39 @@
+{
+  "source": "wlp1/methods/Logic00029E64.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00029E64": {
+      "symbols": [
+        "InitializeToolShelfWidgets"
+      ],
+      "imports": {
+        "@79": "lbl_2_rodata_1388",
+        "@157": "lbl_2_rodata_1398",
+        "@161": "lbl_2_rodata_13A8",
+        "@158": "lbl_2_rodata_139C",
+        "@159": "lbl_2_rodata_13A0"
+      }
+    },
+    "Logic_00029E64Constants": {
+      "symbols": [
+        "@157",
+        "@158",
+        "@159",
+        "@161"
+      ],
+      "exports": {
+        "@157": "lbl_2_rodata_1398",
+        "@158": "lbl_2_rodata_139C",
+        "@159": "lbl_2_rodata_13A0",
+        "@161": "lbl_2_rodata_13A8"
+      },
+      "align": {
+        ".rodata": 8,
+        "@161": 8
+      }
+    }
+  }
+}

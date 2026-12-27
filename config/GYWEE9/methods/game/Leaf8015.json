@@ -1,0 +1,49 @@
+{
+  "source": "game/methods/Leaf8015.cpp",
+  "units": {
+    "Leaf_80151A44": {
+      "symbols": [
+        "BindMapMotionObjects"
+      ]
+    },
+    "Leaf_801546A4": {
+      "symbols": [
+        "SkipCommonFileUpdateCompletion"
+      ]
+    },
+    "Leaf_80154B30": {
+      "symbols": [
+        "SelectFileUpdate"
+      ]
+    },
+    "Leaf_80154BCC": {
+      "symbols": [
+        "SkipFileUpdateBegin"
+      ]
+    },
+    "Leaf_80154C74": {
+      "symbols": [
+        "SkipFileUpdateCompletion"
+      ]
+    },
+    "Leaf_80154CFC": {
+      "symbols": [
+        "SkipFileUpdateFinish",
+        "SkipFileUpdaterDraw",
+        "IsFileUpdateDone"
+      ]
+    },
+    "Leaf_80159A18": {
+      "symbols": [
+        "SkipWildlifeTaskTick",
+        "SkipWildlifeTaskEndUpdate"
+      ]
+    },
+    "Leaf_8015A448": {
+      "symbols": [
+        "SkipWildlifeActorTick",
+        "SkipWildlifeActorEndUpdate"
+      ]
+    }
+  }
+}

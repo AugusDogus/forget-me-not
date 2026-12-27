@@ -1,0 +1,85 @@
+{
+  "source": "game/ResidentActionParameters.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "ResidentTravelLimits": {
+      "symbols": [
+        "travelRollLimits"
+      ],
+      "exports": {
+        "travelRollLimits": "lbl_8034A3F4"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "ResidentActionFlags": {
+      "symbols": [
+        "targetFlag1",
+        "targetFlag2",
+        "targetFlag3",
+        "targetFlag4",
+        "roomActionFlag1",
+        "roomActionMorePoints",
+        "roomActionFlag3"
+      ],
+      "exports": {
+        "targetFlag1": "residentTargetRestoreMotionFlag",
+        "targetFlag2": "residentScheduledTargetFlag",
+        "targetFlag3": "residentTargetActivationFlag",
+        "targetFlag4": "childTargetLookAtFlag",
+        "roomActionFlag1": "residentScheduledRouteFlag",
+        "roomActionMorePoints": "lbl_8034A4D5",
+        "roomActionFlag3": "residentPresetRouteFlag"
+      }
+    },
+    "ResidentTargetDistance": {
+      "symbols": [
+        "targetDistanceLimit"
+      ],
+      "exports": {
+        "targetDistanceLimit": "lbl_8034A4DC"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "ResidentRouteLimits": {
+      "symbols": [
+        "routePointCapacity",
+        "routeChoices"
+      ],
+      "exports": {
+        "routePointCapacity": "lbl_8034A4FC",
+        "routeChoices": "lbl_8034A500"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "ResidentModeVariants": {
+      "symbols": [
+        "changeModeVariants"
+      ],
+      "exports": {
+        "changeModeVariants": "residentClimbMotions"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "ResidentActionEffects": {
+      "symbols": [
+        "actionPointEffects",
+        "actionOptionEffects"
+      ],
+      "exports": {
+        "actionPointEffects": "lbl_8034A538",
+        "actionOptionEffects": "lbl_8034A53C"
+      }
+    }
+  }
+}

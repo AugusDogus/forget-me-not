@@ -1,0 +1,72 @@
+{
+  "source": "wlp1/methods/Logic0003BEF4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0003BEF4": {
+      "symbols": [
+        "HandleCardMenuReply"
+      ],
+      "imports": {
+        "@192": "jumptable_2_data_394C"
+      }
+    },
+    "Logic_0003DDDC": {
+      "symbols": [
+        "HandleTitleMenuInput"
+      ]
+    },
+    "Logic_0003E0D4": {
+      "symbols": [
+        "__sinit_Logic0003BEF4_cpp",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_Logic0003BEF4_cpp": "fn_2_3E0D4"
+      },
+      "imports": {
+        "north__14TitleResources": "lbl_2_data_3FE0",
+        "south__14TitleResources": "lbl_2_data_3FEC",
+        "graphics__14TitleResources": "lbl_2_bss_3EC",
+        "west__14TitleResources": "lbl_2_data_3FF8",
+        "east__14TitleResources": "lbl_2_data_4004",
+        "__dt__3AgcFv": "DestroyConsoleAgc",
+        "@210": "lbl_2_bss_3E0",
+        "__register_global_object": "RegisterConsoleModuleDestructor"
+      },
+      "align": {
+        ".ctors": 4
+      }
+    },
+    "Logic_0003BEF4Data": {
+      "symbols": [
+        "@192"
+      ],
+      "exports": {
+        "@192": "jumptable_2_data_394C"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_0003E0D4Data": {
+      "symbols": [
+        "north__14TitleResources",
+        "south__14TitleResources",
+        "west__14TitleResources",
+        "east__14TitleResources"
+      ],
+      "exports": {
+        "north__14TitleResources": "lbl_2_data_3FE0",
+        "south__14TitleResources": "lbl_2_data_3FEC",
+        "west__14TitleResources": "lbl_2_data_3FF8",
+        "east__14TitleResources": "lbl_2_data_4004"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

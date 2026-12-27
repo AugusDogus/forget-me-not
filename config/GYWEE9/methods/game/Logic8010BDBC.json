@@ -1,0 +1,41 @@
+{
+  "source": "game/methods/Logic8010BDBC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8010BDBC": {
+      "symbols": [
+        "Clear__10EventFlagsFv"
+      ],
+      "exports": {
+        "Clear__10EventFlagsFv": "ClearEventFlags"
+      },
+      "imports": {
+        "groups__10EventFlags": "lbl_80251B80"
+      }
+    },
+    "Logic_8010BE3C": {
+      "symbols": [
+        "ResetScenePairEventFlags"
+      ],
+      "imports": {
+        "__vc__13EventBits<64>FUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "Logic_8010C000": {
+      "symbols": [
+        "ClearActiveEventFlagRange"
+      ],
+      "imports": {
+        "__vc__13EventBits<64>FUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "Logic_8010C078": {
+      "symbols": [
+        "IncrementEventCounterRange"
+      ]
+    }
+  }
+}

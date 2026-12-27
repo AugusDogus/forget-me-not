@@ -1,0 +1,61 @@
+{
+  "source": "game/methods/Handlers80126B14.cpp",
+  "units": {
+    "Handlers_80126B14": {
+      "symbols": [
+        "OpenEventResourceDirectory"
+      ]
+    },
+    "Handlers_80129570": {
+      "symbols": [
+        "ResetEventCameraTask"
+      ]
+    },
+    "Handlers_8012B980": {
+      "symbols": [
+        "EndShadowShader"
+      ]
+    },
+    "Handlers_8012D6C8": {
+      "symbols": [
+        "StartWaypointPath"
+      ],
+      "imports": {
+        "@38": "lbl_8034B1A0"
+      }
+    },
+    "Handlers_8012D7F0": {
+      "symbols": [
+        "IsWaypointPathFinished"
+      ]
+    },
+    "Handlers_8012D868": {
+      "symbols": [
+        "TryGetPathContactTarget",
+        "SnapToWaypointPath"
+      ]
+    },
+    "Handlers_8012DDE8": {
+      "symbols": [
+        "IsStraightCursorFinished"
+      ]
+    },
+    "Handlers_8012E23C": {
+      "symbols": [
+        "IsCurvedCursorFinished"
+      ]
+    },
+    "Constants_8034B1A0": {
+      "symbols": [
+        "@38"
+      ],
+      "exports": {
+        "@38": "lbl_8034B1A0"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

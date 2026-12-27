@@ -1,0 +1,67 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/seq.c",
+  "units": {
+    "seq": {
+      "symbols": [
+        "seqGetPrivateId",
+        "seqStartPlay",
+        "StartPause",
+        "seqPause",
+        "seqStop",
+        "seqKillAllInstances",
+        "seqKillInstancesByGroupID",
+        "seqSpeed",
+        "seqContinue",
+        "seqMute",
+        "seqVolume",
+        "seqCrossFade",
+        "GenerateNextTrackEvent",
+        "HandleEvent",
+        "InitTrackEvents",
+        "HandleTrackEvents",
+        "seqHandle",
+        "seqInit",
+        "seqNote",
+        "seqInstance",
+        "seqMIDIPriority",
+        "seq_next_id",
+        "curFadeOutState",
+        "curSeqId",
+        "noteFree",
+        "cseq",
+        "seqFreeRoot",
+        "seqPausedRoot",
+        "seqActiveRoot",
+        "@1609",
+        "@548",
+        "@549",
+        "@550",
+        "@551",
+        "@553"
+      ],
+      "imports": {
+        "synthTrackVolume": "lbl_803279BC"
+      },
+      "exports": {
+        "@1609": "jumptable_802E22A8",
+        "GenerateNextTrackEvent": "GenerateNextTrackEvent",
+        "HandleEvent": "HandleEvent",
+        "HandleTrackEvents": "HandleTrackEvents",
+        "InitTrackEvents": "InitTrackEvents",
+        "StartPause": "StartPause",
+        "cseq": "lbl_80349918",
+        "curFadeOutState": "lbl_8034990C",
+        "curSeqId": "lbl_80349910",
+        "noteFree": "lbl_80349914",
+        "seqFreeRoot": "lbl_8034991C",
+        "seqInstance": "lbl_8031AB28",
+        "seqNote": "lbl_80319728",
+        "seq_next_id": "lbl_80349908"
+      },
+      "align": {
+        "@551": 8,
+        "curSeqId": 4
+      }
+    }
+  }
+}

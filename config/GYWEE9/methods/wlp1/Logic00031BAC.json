@@ -1,0 +1,210 @@
+{
+  "source": "wlp1/methods/Logic00031BAC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00031BAC": {
+      "symbols": [
+        "__ct__Q26Assets4MenuFv"
+      ],
+      "exports": {
+        "__ct__Q26Assets4MenuFv": "fn_2_31BAC"
+      },
+      "imports": {
+        "__ct__Q26Assets6DialogFv": "fn_800F121C",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_2_data_D3C",
+        "__vt__19ListNode<8DrawTask>": "lbl_2_data_628",
+        "__vt__10UpdateTask": "lbl_2_data_D00",
+        "__vt__13ScheduledTask": "lbl_2_data_D20",
+        "__vt__11TaskControl": "lbl_2_data_CF4",
+        "__vt__4Task": "lbl_2_data_CA4",
+        "__vt__Q26Assets4Menu": "lbl_2_data_36B4",
+        "__vt__8DrawTask": "lbl_2_data_634",
+        "__vt__22ListNode<10UpdateTask>": "lbl_2_data_D14",
+        "__ct__Q26Assets6SpriteFP3AgcUsUsUcPv": "ConstructConsoleItem",
+        "__ct__Q26Assets7TooltipFv": "ConstructNamedLabel",
+        "@120": "lbl_2_rodata_1620",
+        "__ct__Q26Assets12MoneyCounterFlf": "fn_800E663C",
+        "__ct__Q26Assets7CounterFv": "fn_800E6C2C",
+        "__ct__Q26Assets5ArrowFlP3AgcUsUsUsPv": "fn_800E5FC0",
+        "__defctor__Q26Assets6SpriteFv": "ConstructDefaultMenuPicture",
+        "__dt__Q26Assets6SpriteFv": "DestroyConsoleItem",
+        "__ct__Q26Assets3RowFv": "fn_2_31AB0",
+        "__dt__Q26Assets3RowFv": "fn_2_31B30",
+        "Initialize__Q26Assets4MenuFv": "fn_2_322B4"
+      }
+    },
+    "Logic_00031E58": {
+      "symbols": [
+        "__dt__Q26Assets4MenuFv"
+      ],
+      "exports": {
+        "__dt__Q26Assets4MenuFv": "DestroyAssetsMenu"
+      },
+      "imports": {
+        "__vt__Q26Assets4Menu": "lbl_2_data_36B4",
+        "__dt__Q26Assets3RowFv": "fn_2_31B30",
+        "__dt__Q26Assets6SpriteFv": "DestroyConsoleItem",
+        "__dt__Q26Assets5ArrowFv": "fn_800E616C",
+        "__dt__Q26Assets7CounterFv": "fn_800E6E1C",
+        "__vt__Q26Assets12MoneyCounter": "lbl_802BAE90",
+        "__vt__Q26Assets13CounterDigits": "lbl_2_data_1D38",
+        "__vt__8DrawTask": "lbl_2_data_634",
+        "__vt__19ListNode<8DrawTask>": "lbl_2_data_628",
+        "Detach__19ListNode<8DrawTask>Fv": "DetachConsoleDrawTask",
+        "__vt__Q26Assets17CounterBackground": "lbl_2_data_1D24",
+        "__vt__Q26Assets11CounterFont": "lbl_802CA288",
+        "__vt__Q26Assets12CounterStyle": "lbl_2_data_1BA8",
+        "__vt__Q26Assets12CounterImage": "lbl_802BAA60",
+        "__vt__12AgcAnimation": "lbl_2_data_1D14",
+        "__vt__25AgcElement<11AgcRootData>": "lbl_2_data_1D04",
+        "__vt__7AgcNode": "consoleAgcNodeVtable",
+        "__vt__26AgcElement<12AgcGroupData>": "lbl_2_data_618",
+        "__vt__Q26Assets7Tooltip": "lbl_802BB018",
+        "__dt__Q26Assets10TextBufferFv": "DestroyTextBuffer",
+        "__vt__Q26Assets7Caption": "lbl_802BB05C",
+        "__vt__Q26Assets11CaptionTask": "lbl_2_data_C90",
+        "__vt__Q26Assets11Positioning": "lbl_802CA0E4",
+        "__dt__Q26Assets5LabelFv": "DestroyMenuLabel",
+        "__vt__4Task": "lbl_2_data_CA4",
+        "__vt__11TaskControl": "lbl_2_data_CF4",
+        "__vt__10UpdateTask": "lbl_2_data_D00",
+        "__vt__22ListNode<10UpdateTask>": "lbl_2_data_D14",
+        "Detach__22ListNode<10UpdateTask>Fv": "DetachConsoleUpdateTask",
+        "__vt__13ScheduledTask": "lbl_2_data_D20",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_2_data_D3C",
+        "Detach__25ListNode<13ScheduledTask>Fv": "DetachConsoleScheduledTask",
+        "__dt__Q26Assets6DialogFv": "fn_800F1260"
+      }
+    },
+    "Logic_000322B4": {
+      "symbols": [
+        "Initialize__Q26Assets4MenuFv"
+      ],
+      "exports": {
+        "Initialize__Q26Assets4MenuFv": "fn_2_322B4"
+      },
+      "imports": {
+        "@71": "lbl_2_rodata_15F8",
+        "__vt__Q26Assets4Node": "consoleAgcNodeVtable",
+        "ResetAlpha__Q26Assets4NodeFv": "ResetAlpha__7AgcNodeFv",
+        "__vt__Q26Assets7Element": "consoleStorageElementVtable",
+        "__vt__Q26Assets5Frame": "__vt__8AgcFrame",
+        "@329": "lbl_2_rodata_1624",
+        "SelectAssetsMenuFrame": "SelectFrame_Wlp1_359EC__FP12AgcFrameSlotUl",
+        "@333": "lbl_2_rodata_1630",
+        "@330": "lbl_2_rodata_1628",
+        "SetValue__Q26Assets12MoneyCounterFl": "SetMoneyCounterValue",
+        "SetColors__Q26Assets12MoneyCounterFUlUl": "SetMoneyCounterColors",
+        "CountItem3__Q26Assets4MenuFv": "CountAssetsMenuFodder",
+        "SetValue__Q26Assets7CounterFl": "SetNumberCounterValue",
+        "SetColors__Q26Assets7CounterFUlUl": "SetNumberCounterColors",
+        "CountItem1__Q26Assets4MenuFv": "CountAssetsMenuFertilizer",
+        "@331": "lbl_2_rodata_162C",
+        "SetupTab__Q26Assets4MenuFl": "SetupAssetsMenuTooltip",
+        "SelectTab__Q26Assets4MenuFl": "SelectAssetsMenuTab"
+      }
+    },
+    "Logic_00032C80": {
+      "symbols": [
+        "HandleInput__Q26Assets4MenuFUlUl"
+      ],
+      "exports": {
+        "HandleInput__Q26Assets4MenuFUlUl": "HandleAssetsMenuInput"
+      },
+      "imports": {
+        "Scroll__Q26Assets4MenuFl": "ScrollAssetsMenuRows",
+        "ChangeTab__Q26Assets4MenuFl": "ChangeAssetsMenuTab",
+        "ShowHelp__Q26Assets4MenuFl": "ShowAssetsMenuHelp"
+      }
+    },
+    "Logic_00032E04": {
+      "symbols": [
+        "UpdateArrows__Q26Assets4MenuFUlUl"
+      ],
+      "exports": {
+        "UpdateArrows__Q26Assets4MenuFUlUl": "UpdateAssetsMenuArrows"
+      }
+    },
+    "Logic_00032E9C": {
+      "symbols": [
+        "Update__Q26Assets4MenuFv"
+      ],
+      "exports": {
+        "Update__Q26Assets4MenuFv": "UpdateAssetsMenuWidgets"
+      },
+      "imports": {
+        "Update__Q26Assets5ArrowFv": "UpdateMenuArrowAnimation",
+        "Update__Q26Assets6SpriteFv": "UpdateConsoleItemAnimation"
+      }
+    },
+    "Logic_00032F0C": {
+      "symbols": [
+        "RegisterControls__Q26Assets4MenuFv"
+      ],
+      "exports": {
+        "RegisterControls__Q26Assets4MenuFv": "RegisterAssetsMenuControls"
+      },
+      "imports": {
+        "RegisterTooltip__Q26Assets7TooltipFP11TaskManager": "QueueMenuTooltipDraw"
+      }
+    },
+    "Logic_00031BACConstants": {
+      "symbols": [
+        "@120",
+        "@329",
+        "@330",
+        "@331",
+        "@333"
+      ],
+      "exports": {
+        "@120": "lbl_2_rodata_1620",
+        "@329": "lbl_2_rodata_1624",
+        "@330": "lbl_2_rodata_1628",
+        "@331": "lbl_2_rodata_162C",
+        "@333": "lbl_2_rodata_1630"
+      },
+      "align": {
+        ".rodata": 8
+      }
+    },
+    "Logic_00031BACVtable": {
+      "symbols": [
+        "__vt__Q26Assets4Menu"
+      ],
+      "exports": {
+        "__vt__Q26Assets4Menu": "lbl_2_data_36B4"
+      },
+      "imports": {
+        "__dt__Q26Assets4MenuFv": "DestroyAssetsMenu",
+        "Unlink__13ScheduledTaskFv": "UnlinkConsoleScheduledTask",
+        "BeginUpdate__Q26Assets4MenuFUl": "UpdateAssetsMenu",
+        "EndUpdate__13ScheduledTaskFUl": "SkipConsoleTaskEndUpdate",
+        "Tick__13ScheduledTaskFUl": "SkipConsoleTaskTick",
+        "@24@__dt__Q26Assets4MenuFv": "fn_2_35998",
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "@24@Draw__Q26Assets4MenuFUl": "fn_2_35990",
+        "@48@__dt__Q26Assets4MenuFv": "fn_2_359A0",
+        "Unlink__10UpdateTaskFv": "UnlinkConsoleUpdateTask",
+        "LateUpdate__10UpdateTaskFUl": "SkipConsoleTaskLateUpdate",
+        "@72@__dt__Q26Assets4MenuFv": "fn_2_359A8",
+        "Draw__Q26Assets4MenuFUl": "DrawAssetsMenu",
+        "Show__Q26Assets4MenuFPCl": "ShowAssetsMenuMessage",
+        "Hide__Q26Assets4MenuFv": "HideAssetsMenuMessage",
+        "@15240@32@__dt__Q26Assets4MenuFv": "fn_2_359D8",
+        "ReservedC__Q26Assets6DialogFv": "QueueMenuDialog",
+        "Reserved10__Q26Assets6DialogFv": "CancelMenuDialog",
+        "Reserved14__Q26Assets6DialogFv": "fn_800F12C0",
+        "Reserved18__Q26Assets6DialogFv": "TickMenuDialog",
+        "Reserved1C__Q26Assets6DialogFv": "ShowMenuDialog",
+        "@15240@32@Show__Q26Assets4MenuFPCl": "fn_2_359C4",
+        "@15240@32@Hide__Q26Assets4MenuFv": "fn_2_359B0"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

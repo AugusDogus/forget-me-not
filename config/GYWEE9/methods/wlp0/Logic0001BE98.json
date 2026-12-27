@@ -1,0 +1,19 @@
+{
+  "source": "wlp0/methods/Logic0001BE98.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0001BE98": {
+      "symbols": [
+        "CollectBoardLoopMoves"
+      ]
+    },
+    "Logic_0001C250": {
+      "symbols": [
+        "CollectBoardPairCompletions"
+      ]
+    }
+  }
+}

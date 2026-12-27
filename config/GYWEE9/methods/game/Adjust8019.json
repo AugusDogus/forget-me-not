@@ -1,0 +1,28 @@
+{
+  "source": "game/methods/Adjust8019.cpp",
+  "units": {
+    "Adjust_80198734": {
+      "symbols": [
+        "@24@Dispatch__14Entry_80198734Fv",
+        "@24@Dispatch__14Entry_8019873CFv",
+        "@48@Dispatch__14Entry_80198744Fv",
+        "@48@Dispatch__14Entry_8019874CFv",
+        "@72@Dispatch__14Entry_80198754Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_80198734Fv": "SetOcclusionDrawDepthMode",
+        "Dispatch__14Entry_8019873CFv": "DestroyOcclusionManager",
+        "Dispatch__14Entry_80198744Fv": "UpdateCameraVisibilityCell",
+        "Dispatch__14Entry_8019874CFv": "DestroyOcclusionManager",
+        "Dispatch__14Entry_80198754Fv": "DestroyOcclusionManager"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_80198734Fv": "fn_80198734",
+        "@24@Dispatch__14Entry_8019873CFv": "fn_8019873C",
+        "@48@Dispatch__14Entry_80198744Fv": "fn_80198744",
+        "@48@Dispatch__14Entry_8019874CFv": "fn_8019874C",
+        "@72@Dispatch__14Entry_80198754Fv": "fn_80198754"
+      }
+    }
+  }
+}

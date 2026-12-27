@@ -1,0 +1,20 @@
+{
+  "source": "game/ResidentRoutePoints.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "ResidentRoutePoints": {
+      "symbols": [
+        ".data"
+      ],
+      "exports": {
+        "residentRoute1": "lbl_802DEAA8",
+        "residentRoute2": "lbl_802DEC28",
+        "residentRoute3": "lbl_802DEDB4",
+        "residentRoute4": "lbl_802DEFA0"
+      }
+    }
+  }
+}

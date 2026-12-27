@@ -1,0 +1,14 @@
+{
+  "source": "wlp2/methods/Effects000102E8.cpp",
+  "units": {
+    "Effects_000148B8": {
+      "symbols": [
+        "ShowRoomRecordInsertPrompt"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O4,s -opt noprop"
+  ]
+}

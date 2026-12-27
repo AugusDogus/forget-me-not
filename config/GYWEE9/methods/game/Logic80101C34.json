@@ -1,0 +1,311 @@
+{
+  "source": "game/methods/Logic80101C34.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80101C34": {
+      "symbols": [
+        "__ct__10DialogTaskFv"
+      ],
+      "exports": {
+        "__ct__10DialogTaskFv": "fn_80101C34"
+      },
+      "imports": {
+        "__vt__10DialogTask": "lbl_802BD398",
+        "@112": "lbl_8034AEC8",
+        "__ct__16MessageFormatterFv": "ConstructMessageFormatter",
+        "__ct__15MessagePlaybackFP10DialogTask": "ConstructMessagePlayback",
+        "__ct__20StandardMessagePanelFv": "ConstructStandardMessagePanel",
+        "__ct__21AlternateMessagePanelFv": "ConstructAlternateMessagePanel",
+        "RegisterScheduledTask": "Register__11TaskManagerFP4TaskUl"
+      }
+    },
+    "Logic_80101E58": {
+      "symbols": [
+        "__dt__15MessagePlaybackFv"
+      ],
+      "exports": {
+        "__dt__15MessagePlaybackFv": "fn_80101E58"
+      },
+      "imports": {
+        "__vt__15MessagePlayback": "lbl_802BD110",
+        "__vt__12ChoiceDialog": "lbl_802BD524",
+        "__vt__14AlternatePanel": "lbl_802BD514",
+        "__vt__13WindowVariant": "lbl_802BD504",
+        "__vt__10WindowBase": "lbl_802CA0E4",
+        "__vt__13StandardPanel": "lbl_802BD4F4",
+        "__vt__12ChoiceMarker": "lbl_802BAA60",
+        "__dt__10ChoiceTextFv": "DestroyTextBuffer"
+      }
+    },
+    "MessagePlaybackTable": {
+      "symbols": [
+        "__vt__15MessagePlayback"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__15MessagePlayback": "lbl_802BD110"
+      },
+      "imports": {
+        "__dt__15MessagePlaybackFv": "fn_80101E58",
+        "Unhandled__15MessagePlaybackFPCUc": "DeferMessagePlaybackToken",
+        "On00__15MessagePlaybackFPCUc": "FinishMessagePlayback",
+        "On02__15MessagePlaybackFPCUc": "RevealMessageSpace",
+        "On30__15MessagePlaybackFPCUc": "BeginMessageAdvanceWait",
+        "On31__15MessagePlaybackFPCUc": "HandleMessagePageBreak",
+        "On34__15MessagePlaybackFPCUc": "PlayMessageSoundEffect",
+        "On33__15MessagePlaybackFPCUc": "SetMessageRevealInterval",
+        "On32__15MessagePlaybackFPCUc": "DelayMessageReveal",
+        "On35__15MessagePlaybackFPCUc": "SetMessageRevealFlagsFromToken35",
+        "On36__15MessagePlaybackFPCUc": "SetMessageRevealFlagsFromToken36",
+        "On39__15MessagePlaybackFPCUc": "PauseMessagePlayback",
+        "On41__15MessagePlaybackFPCUc": "OpenInlineMessageChoices",
+        "On40__15MessagePlaybackFPCUc": "OpenBinaryMessageChoice",
+        "On50__15MessagePlaybackFPCUc": "SetMessageSpeakerExpression",
+        "On51__15MessagePlaybackFPCUc": "CheckMessageToken51Pause",
+        "On52__15MessagePlaybackFPCUc": "InvokeMessagePlaybackCallback",
+        "On53__15MessagePlaybackFPCUc": "StartMessageSpeakerAnimation",
+        "On54__15MessagePlaybackFPCUc": "StopMessageSpeakerAnimation",
+        "OnWide__15MessagePlaybackFPCUc": "RevealWideMessageGlyph"
+      }
+    },
+    "ChoiceDialogTables": {
+      "symbols": [
+        "__vt__13StandardPanel",
+        "__vt__13WindowVariant",
+        "__vt__14AlternatePanel",
+        "__vt__12ChoiceDialog"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__13StandardPanel": "lbl_802BD4F4",
+        "__vt__13WindowVariant": "lbl_802BD504",
+        "__vt__14AlternatePanel": "lbl_802BD514",
+        "__vt__12ChoiceDialog": "lbl_802BD524"
+      },
+      "imports": {
+        "__dt__13StandardPanelFv": "fn_80104F10",
+        "Draw__10WindowBaseFP3Agc": "fn_801827AC",
+        "__dt__13WindowVariantFv": "fn_80104CB0",
+        "__dt__14AlternatePanelFv": "fn_80104D0C",
+        "__dt__12ChoiceDialogFv": "fn_80104B50"
+      }
+    },
+    "Logic_80104B50": {
+      "symbols": [
+        "__dt__12ChoiceDialogFv"
+      ],
+      "exports": {
+        "__dt__12ChoiceDialogFv": "fn_80104B50"
+      },
+      "imports": {
+        "__vt__12ChoiceDialog": "lbl_802BD524",
+        "__vt__14AlternatePanel": "lbl_802BD514",
+        "__vt__13WindowVariant": "lbl_802BD504",
+        "__vt__10WindowBase": "lbl_802CA0E4",
+        "__vt__13StandardPanel": "lbl_802BD4F4",
+        "__vt__12ChoiceMarker": "lbl_802BAA60",
+        "__dt__10ChoiceTextFv": "DestroyTextBuffer"
+      }
+    },
+    "Logic_80104D78": {
+      "symbols": [
+        "__dt__10DialogTaskFv"
+      ],
+      "exports": {
+        "__dt__10DialogTaskFv": "DestroyDialogTask"
+      },
+      "imports": {
+        "__vt__10DialogTask": "lbl_802BD398",
+        "__vt__21AlternateMessagePanel": "lbl_802BD540",
+        "__vt__10WindowBase": "lbl_802CA0E4",
+        "__vt__20StandardMessagePanel": "lbl_802BD530",
+        "__dt__15MessagePlaybackFv": "fn_80101E58",
+        "__vt__16MessageFormatter": "lbl_802ADC6C",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "Destroy_80101DA0": {
+      "symbols": [
+        "__dt__21AlternateMessagePanelFv",
+        "__dt__20StandardMessagePanelFv"
+      ],
+      "exports": {
+        "__dt__21AlternateMessagePanelFv": "fn_80101DA0",
+        "__dt__20StandardMessagePanelFv": "fn_80101DFC"
+      },
+      "imports": {
+        "__vt__21AlternateMessagePanel": "lbl_802BD540",
+        "__vt__20StandardMessagePanel": "lbl_802BD530",
+        "__vt__10WindowBase": "lbl_802CA0E4"
+      }
+    },
+    "Destroy_80104868": {
+      "symbols": [
+        "__dt__11DialogPanelFv"
+      ],
+      "exports": {
+        "__dt__11DialogPanelFv": "fn_80104868"
+      },
+      "imports": {
+        "__vt__11DialogPanel": "lbl_802BD368",
+        "__vt__10WindowBase": "lbl_802CA0E4"
+      }
+    },
+    "Leaf_80104F7C": {
+      "symbols": [
+        "Draw__20StandardMessagePanelFP3Agc"
+      ],
+      "exports": {
+        "Draw__20StandardMessagePanelFP3Agc": "fn_80104F7C"
+      }
+    },
+    "Logic_8010254C": {
+      "symbols": [
+        "DrawActiveDialogueWindow"
+      ],
+      "imports": {
+        "@266": "lbl_8034AED8",
+        "@267": "lbl_8034AEDC",
+        "@112": "lbl_8034AEC8",
+        "__ct__10DialogTextFlffffUlUl": "fn_80184F4C",
+        "__vt__10DialogText": "lbl_802CA288",
+        "__vt__12TextRenderer": "lbl_80297A6C"
+      }
+    },
+    "States801048C4": {
+      "symbols": [
+        "__sinit_Logic80101C34_cpp",
+        ".ctors",
+        "@272",
+        "@273",
+        "@274",
+        "@275",
+        "@276",
+        "@277",
+        "@278",
+        "@279",
+        "@280",
+        "@281",
+        "states801048C4Table0",
+        "@282",
+        "@283",
+        "@284",
+        "@285",
+        "@286",
+        "@287",
+        "states801048C4Table1"
+      ],
+      "exports": {
+        "__sinit_Logic80101C34_cpp": "__sinit_States801048C4_cpp",
+        "states801048C4Table0": "lbl_802BD008",
+        "states801048C4Table1": "messagePlaybackHandlers",
+        "...data.0": "lbl_802BCF90"
+      },
+      "imports": {
+        "fn_801023D4__14States801048C4Fv": "fn_801023D4",
+        "fn_801023D8__14States801048C4Fv": "fn_801023D8",
+        "BeginDialogueWindowOpening__14States801048C4Fv": "BeginDialogueWindowOpening",
+        "DrawInitialDialoguePanel__14States801048C4Fv": "DrawInitialDialoguePanel",
+        "UpdateDialogueWindowOpening__14States801048C4Fv": "UpdateDialogueWindowOpening",
+        "DrawOpeningDialoguePanel__14States801048C4Fv": "DrawOpeningDialoguePanel",
+        "UpdateDialogueWindowPlayback__14States801048C4Fv": "UpdateDialogueWindowPlayback",
+        "DrawActiveDialogueWindow__14States801048C4Fv": "DrawActiveDialogueWindow",
+        "UpdateDialogueWindowClosing__14States801048C4Fv": "UpdateDialogueWindowClosing",
+        "DrawClosingDialoguePanel__14States801048C4Fv": "DrawClosingDialoguePanel",
+        "UpdateMessageReveal__16Commands801048C4Fv": "UpdateMessageReveal",
+        "UpdateMessageLineScroll__16Commands801048C4Fv": "UpdateMessageLineScroll",
+        "WaitForMessageAdvance__16Commands801048C4Fv": "WaitForMessageAdvance",
+        "UpdateMessageChoice__16Commands801048C4Fv": "UpdateMessageChoice",
+        "HoldPausedMessagePlayback__16Commands801048C4Fv": "HoldPausedMessagePlayback",
+        "CanCloseFinishedDialogue__16Commands801048C4Fv": "CanCloseFinishedDialogue"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "DialogTaskTables": {
+      "symbols": [
+        "__vt__11DialogPanel",
+        "__vt__12TextRenderer",
+        "__vt__10DialogTask",
+        "__vt__7Message",
+        "__vt__26AgcElement<12AgcGroupData>",
+        "__vt__7AgcNode",
+        "__vt__25AgcElement<11AgcRootData>",
+        "__vt__12AgcAnimation",
+        "__vt__16MessageFormatter"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__11DialogPanel": "lbl_802BD368",
+        "__vt__10DialogTask": "lbl_802BD398"
+      },
+      "imports": {
+        "__dt__11DialogPanelFv": "fn_80104868",
+        "Draw__10WindowBaseFP3Agc": "fn_801827AC",
+        "__dt__10DialogTaskFv": "DestroyDialogTask",
+        "BeginUpdate__10DialogTaskFUl": "UpdateDialogueWindow",
+        "@24@__dt__10DialogTaskFv": "fn_80104B40",
+        "@24@Draw__10DialogTaskFUl": "fn_80104B38",
+        "@48@__dt__10DialogTaskFv": "fn_80104B48",
+        "Draw__10DialogTaskFUl": "DrawDialogueWindow",
+        "__dt__12TextRendererFv": "fn_8000CC48",
+        "NewLine__12TextRendererFv": "HandleDefaultTextNewLine",
+        "__dt__16MessageFormatterFv": "fn_8008E348"
+      },
+      "pooled_data": true,
+      "weak_exports": {
+        "__vt__12TextRenderer": "lbl_80297A6C",
+        "__vt__16MessageFormatter": "lbl_802ADC6C"
+      }
+    },
+    "MessagePanelTables": {
+      "symbols": [
+        "__vt__20StandardMessagePanel",
+        "__vt__21AlternateMessagePanel",
+        "__vt__9TaskLinks",
+        "__vt__10UpdateTask",
+        "__vt__22ListNode<10UpdateTask>",
+        "__vt__8DrawTask",
+        "__vt__19ListNode<8DrawTask>",
+        "__vt__13ScheduledTask",
+        "__vt__25ListNode<13ScheduledTask>"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__20StandardMessagePanel": "lbl_802BD530",
+        "__vt__21AlternateMessagePanel": "lbl_802BD540"
+      },
+      "imports": {
+        "__dt__20StandardMessagePanelFv": "fn_80101DFC",
+        "Draw__20StandardMessagePanelFP3Agc": "fn_80104F7C",
+        "__dt__21AlternateMessagePanelFv": "fn_80101DA0",
+        "Draw__10WindowBaseFP3Agc": "fn_801827AC"
+      },
+      "pooled_data": true
+    },
+    "Constants_8034AED8": {
+      "symbols": [
+        "@266",
+        "@267"
+      ],
+      "exports": {
+        "@266": "lbl_8034AED8",
+        "@267": "lbl_8034AEDC"
+      }
+    }
+  }
+}

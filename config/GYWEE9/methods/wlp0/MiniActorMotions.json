@@ -1,0 +1,59 @@
+{
+  "source": "wlp0/methods/MiniActorMotions.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "MiniPlayerMotions": {
+      "symbols": [
+        "miniIdle",
+        "miniMove",
+        "miniReact",
+        "miniGuide",
+        "miniMotions"
+      ],
+      "exports": {
+        "miniIdle": "lbl_1_rodata_1E0",
+        "miniMove": "lbl_1_rodata_1F8",
+        "miniReact": "lbl_1_rodata_21C",
+        "miniGuide": "lbl_1_rodata_24C",
+        "miniMotions": "tombMotionSequences"
+      }
+    },
+    "MiniOpponentMotions": {
+      "symbols": [
+        "defaultOpponent",
+        "opponent22Idle",
+        "opponent23Idle",
+        "opponent22React",
+        "opponent23React",
+        "opponentMotions"
+      ],
+      "exports": {
+        "defaultOpponent": "lbl_1_rodata_348",
+        "opponent22Idle": "lbl_1_rodata_360",
+        "opponent23Idle": "lbl_1_rodata_378",
+        "opponent22React": "lbl_1_rodata_390",
+        "opponent23React": "lbl_1_rodata_3A8",
+        "opponentMotions": "boardOpponentMotions"
+      }
+    },
+    "DrinkMotions": {
+      "symbols": [
+        "drinkIdle",
+        "drinkRaiseCup",
+        "drinkGuideIdle",
+        "drinkGuideReact",
+        "drinkMotions"
+      ],
+      "exports": {
+        "drinkIdle": "lbl_1_rodata_3F0",
+        "drinkRaiseCup": "lbl_1_rodata_408",
+        "drinkGuideIdle": "lbl_1_rodata_420",
+        "drinkGuideReact": "lbl_1_rodata_438",
+        "drinkMotions": "drinkMotionSequences"
+      }
+    }
+  }
+}

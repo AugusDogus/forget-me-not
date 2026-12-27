@@ -1,0 +1,146 @@
+{
+  "source": "game/methods/Logic801AE860.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_801AE860": {
+      "symbols": [
+        "__ct__10FadeEffectFP6Shader"
+      ],
+      "exports": {
+        "__ct__10FadeEffectFP6Shader": "fn_801AE860"
+      },
+      "imports": {
+        "__vt__12ShaderEffect": "lbl_802DFB10",
+        "__vt__10FadeEffect": "lbl_802DFB30"
+      }
+    },
+    "Logic_801AE8E4": {
+      "symbols": [
+        "Update__10FadeEffectFv"
+      ],
+      "exports": {
+        "Update__10FadeEffectFv": "fn_801AE8E4"
+      },
+      "imports": {
+        "@41": "lbl_8034BE48",
+        "@35": "lbl_8034BE30",
+        "@36": "lbl_8034BE34",
+        "@34": "lbl_8034BE38",
+        "@37": "lbl_8034BE3C",
+        "@38": "lbl_8034BE40",
+        "@39": "lbl_8034BE50"
+      }
+    },
+    "Logic_801AEA00": {
+      "symbols": [
+        "Apply__10FadeEffectFv"
+      ],
+      "exports": {
+        "Apply__10FadeEffectFv": "fn_801AEA00"
+      }
+    },
+    "Logic_801AEEF4": {
+      "symbols": [
+        "__dt__14ShaderReceiverFv"
+      ],
+      "exports": {
+        "__dt__14ShaderReceiverFv": "fn_801AEEF4"
+      },
+      "imports": {
+        "__vt__14ShaderReceiver": "lbl_802DFB64",
+        "__vt__6Shader": "lbl_80299338"
+      }
+    },
+    "Logic_801AEF70": {
+      "symbols": [
+        "Initialize__14ShaderReceiverFv"
+      ],
+      "exports": {
+        "Initialize__14ShaderReceiverFv": "fn_801AEF70"
+      },
+      "imports": {
+        "@68": "lbl_802DFB50",
+        "__ct__14ShaderTileEdgeFv": "fn_801B0644",
+        "Initialize__14ShaderTileEdgeFv": "InitializeTileEdgeTexture"
+      }
+    },
+    "Logic_801AEFC8": {
+      "symbols": [
+        "Release__14ShaderReceiverFv"
+      ],
+      "exports": {
+        "Release__14ShaderReceiverFv": "fn_801AEFC8"
+      },
+      "imports": {
+        "Release__14ShaderTileEdgeFv": "ReleaseTileEdgeTexture"
+      }
+    },
+    "Logic_801AF028": {
+      "symbols": [
+        "SetTexture__14ShaderReceiverFRC9_GXTexObj"
+      ],
+      "exports": {
+        "SetTexture__14ShaderReceiverFRC9_GXTexObj": "SetShadowReceiverTexture"
+      }
+    },
+    "Logic_801AF084": {
+      "symbols": [
+        "Apply__14ShaderReceiverFv"
+      ],
+      "exports": {
+        "Apply__14ShaderReceiverFv": "fn_801AF084"
+      }
+    },
+    "Constants_8034BE30": {
+      "symbols": [
+        "@35",
+        "@36",
+        "@34",
+        "@37",
+        "@38"
+      ],
+      "exports": {
+        "@35": "lbl_8034BE30",
+        "@36": "lbl_8034BE34",
+        "@34": "lbl_8034BE38",
+        "@37": "lbl_8034BE3C",
+        "@38": "lbl_8034BE40"
+      }
+    },
+    "Constants_8034BE48": {
+      "symbols": [
+        "@41",
+        "@39"
+      ],
+      "exports": {
+        "@41": "lbl_8034BE48",
+        "@39": "lbl_8034BE50"
+      }
+    },
+    "ShaderReceiverData": {
+      "symbols": [
+        "@68",
+        "__vt__14ShaderReceiver"
+      ],
+      "exports": {
+        "@68": "lbl_802DFB50",
+        "__vt__14ShaderReceiver": "lbl_802DFB64"
+      },
+      "imports": {
+        "__dt__14ShaderReceiverFv": "fn_801AEEF4",
+        "Begin__6ShaderFv": "BeginDrawModifier",
+        "End__6ShaderFv": "EndDrawModifier",
+        "Apply__14ShaderReceiverFv": "fn_801AF084",
+        "Restore__14ShaderReceiverFv": "RestoreShadowReceiver",
+        "Initialize__14ShaderReceiverFv": "fn_801AEF70",
+        "Release__14ShaderReceiverFv": "fn_801AEFC8"
+      },
+      "align": {
+        "__vt__14ShaderReceiver": 4
+      }
+    }
+  }
+}

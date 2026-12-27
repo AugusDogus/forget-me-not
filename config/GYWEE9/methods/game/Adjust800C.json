@@ -1,0 +1,55 @@
+{
+  "source": "game/methods/Adjust800C.cpp",
+  "units": {
+    "Adjust_800C652C": {
+      "symbols": [
+        "@24@Dispatch__14Entry_800C652CFv",
+        "@484@16@Dispatch__14Entry_800C6534Fv",
+        "@484@16@Dispatch__14Entry_800C6548Fv",
+        "@484@16@Dispatch__14Entry_800C655CFv",
+        "@48@Dispatch__14Entry_800C6570Fv",
+        "@112@Dispatch__14Entry_800C6578Fv",
+        "@136@Dispatch__14Entry_800C6580Fv",
+        "@136@Dispatch__14Entry_800C6588Fv",
+        "@136@Dispatch__14Entry_800C6590Fv",
+        "@160@Dispatch__14Entry_800C6598Fv",
+        "@160@Dispatch__14Entry_800C65A0Fv",
+        "@184@Dispatch__14Entry_800C65A8Fv",
+        "@184@Dispatch__14Entry_800C65B0Fv",
+        "@136@Dispatch__14Entry_800C65B8Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_800C652CFv": "DestroyLargeAnimal",
+        "Dispatch__14Entry_800C6534Fv": "DispatchLargeAnimalEvent",
+        "Dispatch__14Entry_800C6548Fv": "GetLargeAnimalInteraction",
+        "Dispatch__14Entry_800C655CFv": "DestroyLargeAnimal",
+        "Dispatch__14Entry_800C6570Fv": "DestroyLargeAnimal",
+        "Dispatch__14Entry_800C6578Fv": "DestroyLargeAnimal",
+        "Dispatch__14Entry_800C6580Fv": "TickLargeAnimalState",
+        "Dispatch__14Entry_800C6588Fv": "EndLargeAnimalUpdate",
+        "Dispatch__14Entry_800C6590Fv": "BeginLargeAnimalUpdate",
+        "Dispatch__14Entry_800C6598Fv": "DrawLargeAnimal",
+        "Dispatch__14Entry_800C65A0Fv": "DestroyLargeAnimal",
+        "Dispatch__14Entry_800C65A8Fv": "QueueLargeAnimalDraw",
+        "Dispatch__14Entry_800C65B0Fv": "DestroyLargeAnimal",
+        "Dispatch__14Entry_800C65B8Fv": "DestroyLargeAnimal"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_800C652CFv": "fn_800C652C",
+        "@484@16@Dispatch__14Entry_800C6534Fv": "fn_800C6534",
+        "@484@16@Dispatch__14Entry_800C6548Fv": "fn_800C6548",
+        "@484@16@Dispatch__14Entry_800C655CFv": "fn_800C655C",
+        "@48@Dispatch__14Entry_800C6570Fv": "fn_800C6570",
+        "@112@Dispatch__14Entry_800C6578Fv": "fn_800C6578",
+        "@136@Dispatch__14Entry_800C6580Fv": "fn_800C6580",
+        "@136@Dispatch__14Entry_800C6588Fv": "fn_800C6588",
+        "@136@Dispatch__14Entry_800C6590Fv": "fn_800C6590",
+        "@160@Dispatch__14Entry_800C6598Fv": "fn_800C6598",
+        "@160@Dispatch__14Entry_800C65A0Fv": "fn_800C65A0",
+        "@184@Dispatch__14Entry_800C65A8Fv": "fn_800C65A8",
+        "@184@Dispatch__14Entry_800C65B0Fv": "fn_800C65B0",
+        "@136@Dispatch__14Entry_800C65B8Fv": "fn_800C65B8"
+      }
+    }
+  }
+}

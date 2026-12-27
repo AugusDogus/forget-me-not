@@ -1,0 +1,200 @@
+{
+  "source": "wlp1/methods/ConsoleLayouts.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "CalendarEvents": {
+      "symbols": [
+        "calendarEvents",
+        "calendarFiles"
+      ],
+      "exports": {
+        "calendarEvents": "lbl_2_rodata_14BC",
+        "calendarFiles": "lbl_2_rodata_152C"
+      },
+      "imports": {
+        "@41": "lbl_2_data_32BC",
+        "@42": "lbl_2_data_32CC",
+        "@43": "lbl_2_data_32DC",
+        "@44": "lbl_2_data_32EC",
+        "@45": "lbl_2_data_32FC",
+        "@46": "lbl_2_data_330C",
+        "@47": "lbl_2_data_331C",
+        "@48": "lbl_2_data_332C"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "CalendarPaths": {
+      "symbols": [
+        "@41",
+        "@42",
+        "@43",
+        "@44",
+        "@45",
+        "@46",
+        "@47",
+        "@48"
+      ],
+      "exports": {
+        "@41": "lbl_2_data_32BC",
+        "@42": "lbl_2_data_32CC",
+        "@43": "lbl_2_data_32DC",
+        "@44": "lbl_2_data_32EC",
+        "@45": "lbl_2_data_32FC",
+        "@46": "lbl_2_data_330C",
+        "@47": "lbl_2_data_331C",
+        "@48": "lbl_2_data_332C"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "AssetRows": {
+      "symbols": [
+        "assetRowIcons",
+        "assetRowMessageGroups",
+        "assetRowMessages"
+      ],
+      "exports": {
+        "assetRowIcons": "lbl_2_rodata_164C",
+        "assetRowMessageGroups": "lbl_2_rodata_1660",
+        "assetRowMessages": "lbl_2_rodata_1668"
+      },
+      "align": {
+        ".rodata": 4,
+        "assetRowMessages": 4
+      }
+    },
+    "CardChannels": {
+      "symbols": [
+        "cardChannelLayouts"
+      ],
+      "exports": {
+        "cardChannelLayouts": "lbl_2_rodata_16C8"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "CardSlots": {
+      "symbols": [
+        "cardSlotLayouts"
+      ],
+      "exports": {
+        "cardSlotLayouts": "lbl_2_rodata_16EC"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "ConsoleEvents": {
+      "symbols": [
+        "cardRemoved",
+        "cardInserted",
+        "sleepFrameEventA",
+        "sleepFrameEventB"
+      ],
+      "exports": {
+        "cardRemoved": "lbl_2_rodata_1790",
+        "cardInserted": "lbl_2_rodata_1792",
+        "sleepFrameEventA": "lbl_2_rodata_1798",
+        "sleepFrameEventB": "lbl_2_rodata_179C"
+      },
+      "align": {
+        ".rodata": 8,
+        "sleepFrameEventA": 8
+      }
+    },
+    "SaveSlots": {
+      "symbols": [
+        "savedSlotFlag",
+        "savedResidentIds"
+      ],
+      "exports": {
+        "savedSlotFlag": "lbl_2_rodata_17B8",
+        "savedResidentIds": "lbl_2_rodata_17BC"
+      },
+      "align": {
+        ".rodata": 8,
+        "savedResidentIds": 4
+      }
+    },
+    "TitleFrames": {
+      "symbols": [
+        "titleFrames"
+      ],
+      "exports": {
+        "titleFrames": "titleFrames"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "LogoFrames": {
+      "symbols": [
+        "logoFrames",
+        "logoDurationMs"
+      ],
+      "exports": {
+        "logoFrames": "lbl_2_data_40C8",
+        "logoDurationMs": "lbl_2_data_40D8"
+      },
+      "align": {
+        ".data": 8,
+        "logoDurationMs": 8
+      }
+    },
+    "SleepRandomOffset": {
+      "symbols": [
+        "maxSleepRandomOffset"
+      ],
+      "exports": {
+        "maxSleepRandomOffset": "lbl_2_data_4198"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "SaveCardNames": {
+      "symbols": [
+        "@49",
+        "@50",
+        "@51",
+        "@52",
+        "@53",
+        "@54",
+        "saveChapterNames",
+        "@55",
+        "saveFileName",
+        "@56",
+        "saveTitle"
+      ],
+      "exports": {
+        "@49": "lbl_2_data_4448",
+        "@50": "lbl_2_data_4458",
+        "@51": "lbl_2_data_4468",
+        "@52": "lbl_2_data_447C",
+        "@53": "lbl_2_data_4490",
+        "@54": "lbl_2_data_44A0",
+        "saveChapterNames": "lbl_2_data_44B0",
+        "@55": "lbl_2_data_44C8",
+        "saveFileName": "lbl_2_data_44D8",
+        "@56": "lbl_2_data_44DC",
+        "saveTitle": "lbl_2_data_44F0"
+      },
+      "align": {
+        ".data": 4,
+        "@50": 4,
+        "@52": 4,
+        "@53": 4,
+        "saveChapterNames": 4,
+        "saveFileName": 4,
+        "saveTitle": 4
+      }
+    }
+  }
+}

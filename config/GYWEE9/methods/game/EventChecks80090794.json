@@ -1,0 +1,17 @@
+{
+  "source": "game/methods/EventChecks80090794.cpp",
+  "units": {
+    "EventChecks_80090794": {
+      "symbols": [
+        "SetFarmPlotSeed"
+      ],
+      "imports": {
+        "ConstructCropItem": "__ct__8CropItemFl",
+        "IsCropItemEmpty": "Empty__8CropItemCFv"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

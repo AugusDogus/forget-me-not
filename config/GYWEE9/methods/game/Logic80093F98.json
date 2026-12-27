@@ -1,0 +1,165 @@
+{
+  "source": "game/methods/Logic80093F98.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80093F98": {
+      "symbols": [
+        "__dt__11CropDisplayFv"
+      ],
+      "exports": {
+        "__dt__11CropDisplayFv": "fn_80093F98"
+      },
+      "imports": {
+        "__vt__11CropDisplay": "lbl_802ADE0C",
+        "__vt__13CropFruitMask": "lbl_802ADE00",
+        "__vt__15CropFruitValues": "lbl_802ADDF4",
+        "__vt__14CropFruitArray": "lbl_802ADDE8",
+        "__vt__13CropLayerMask": "lbl_802ADDDC",
+        "__vt__10CropLayers": "lbl_80297CD8",
+        "__vt__10BitMask<2>": "__vt__10BitMask<3>",
+        "__dt__15CropDisplayPartFv": "fn_801513B8",
+        "__vt__15CropDisplayBase": "lbl_802ADE1C"
+      }
+    },
+    "Logic_800945B0": {
+      "symbols": [
+        "EnterUntilledPlot"
+      ]
+    },
+    "Logic_800946C0": {
+      "symbols": [
+        "EnterTilledPlot"
+      ]
+    },
+    "Logic_800947B4": {
+      "symbols": [
+        "EnterFoliageCropSeedStage"
+      ]
+    },
+    "Logic_80094950": {
+      "symbols": [
+        "EnterFoliageCropSproutStage"
+      ]
+    },
+    "Logic_80094A40": {
+      "symbols": [
+        "EnterFoliageCropGrowthStage2"
+      ]
+    },
+    "Logic_80094AB0": {
+      "symbols": [
+        "EnterFoliageCropGrowthStage3"
+      ]
+    },
+    "Logic_80094B28": {
+      "symbols": [
+        "EnterFoliageCropGrowthStage4"
+      ],
+      "imports": {
+        "__vt__10BitMask<2>": "__vt__10BitMask<3>",
+        "__vt__10CropLayers": "lbl_80297CD8",
+        "__vt__13CropLayerMask": "lbl_802ADDDC"
+      }
+    },
+    "Logic_80094C4C": {
+      "symbols": [
+        "EnterUnripeFoliageCrop"
+      ],
+      "imports": {
+        "__vt__14CropFruitArray": "lbl_802ADDE8",
+        "__vt__15CropFruitValues": "lbl_802ADDF4",
+        "__vt__13CropFruitMask": "lbl_802ADE00"
+      }
+    },
+    "Logic_80094D58": {
+      "symbols": [
+        "EnterRipeFoliageCrop"
+      ],
+      "imports": {
+        "__vt__14CropFruitArray": "lbl_802ADDE8",
+        "__vt__15CropFruitValues": "lbl_802ADDF4",
+        "__vt__13CropFruitMask": "lbl_802ADE00"
+      }
+    },
+    "Logic_80094EE4": {
+      "symbols": [
+        "EnterLateFoliageCropStage"
+      ],
+      "imports": {
+        "__vt__14CropFruitArray": "lbl_802ADDE8",
+        "__vt__15CropFruitValues": "lbl_802ADDF4",
+        "__vt__13CropFruitMask": "lbl_802ADE00"
+      }
+    },
+    "Logic_80095018": {
+      "symbols": [
+        "EnterFinalFoliageCropStage"
+      ],
+      "imports": {
+        "__vt__14CropFruitArray": "lbl_802ADDE8",
+        "__vt__15CropFruitValues": "lbl_802ADDF4",
+        "__vt__13CropFruitMask": "lbl_802ADE00"
+      }
+    },
+    "Logic_80095180": {
+      "symbols": [
+        "EnterRootCropSeedStage"
+      ]
+    },
+    "Logic_80095310": {
+      "symbols": [
+        "EnterRootCropSproutStage"
+      ]
+    },
+    "Logic_800953FC": {
+      "symbols": [
+        "EnterRootCropGrowthStage2"
+      ]
+    },
+    "Logic_8009546C": {
+      "symbols": [
+        "EnterRootCropGrowthStage3"
+      ]
+    },
+    "Logic_800954E4": {
+      "symbols": [
+        "EnterRootCropGrowthStage4"
+      ],
+      "imports": {
+        "__vt__10BitMask<2>": "__vt__10BitMask<3>",
+        "__vt__10CropLayers": "lbl_80297CD8",
+        "__vt__13CropLayerMask": "lbl_802ADDDC"
+      }
+    },
+    "CropDisplayTables": {
+      "symbols": [
+        "__vt__13CropLayerMask",
+        "__vt__14CropFruitArray",
+        "__vt__15CropFruitValues",
+        "__vt__13CropFruitMask",
+        "__vt__11CropDisplay",
+        "__vt__15CropDisplayBase"
+      ],
+      "exports": {
+        "__vt__13CropLayerMask": "lbl_802ADDDC",
+        "__vt__14CropFruitArray": "lbl_802ADDE8",
+        "__vt__15CropFruitValues": "lbl_802ADDF4",
+        "__vt__13CropFruitMask": "lbl_802ADE00",
+        "__vt__11CropDisplay": "lbl_802ADE0C",
+        "__vt__15CropDisplayBase": "lbl_802ADE1C"
+      },
+      "imports": {
+        "__dt__13CropLayerMaskFv": "fn_80092A3C",
+        "__dt__14CropFruitArrayFv": "fn_800929DC",
+        "__dt__15CropFruitValuesFv": "fn_8009296C",
+        "__dt__13CropFruitMaskFv": "fn_800928EC",
+        "__dt__11CropDisplayFv": "fn_80093F98",
+        "Draw__11CropDisplayFPA4_fPC3Vec": "DrawCropGraphic",
+        "__dt__15CropDisplayBaseFv": "fn_80094240"
+      }
+    }
+  }
+}

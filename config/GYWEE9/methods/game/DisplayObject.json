@@ -1,0 +1,90 @@
+{
+  "source": "game/DisplayObject.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "DisplayObject": {
+      "symbols": [
+        "CreateDisplayObject__FPP11GplInstanceP11GplResourceUsPCc",
+        "ReleaseDisplayObject__FPP11GplInstance",
+        "DisplayObjectSize__Fv",
+        "DisplayObjectSize__FUl",
+        "SetVertices__11GplInstanceFPv",
+        "IsEmpty__FP11GplInstance",
+        "Initialize__11GplInstanceFP11GplResourceUs",
+        "Initialize__11GplInstanceFv",
+        "Matrix__11GplInstanceFv",
+        "Hide__11GplInstanceFv",
+        "Show__11GplInstanceFv",
+        "SetMatrix__11GplInstanceFPA4_Cf",
+        "SetTexture__11GplInstanceFUlP12TextureEntry",
+        "SetColor__11GplInstanceFRC8_GXColor",
+        "ClearColor__11GplInstanceFv",
+        "EnableTextures__Fb",
+        "SetMaterialCallback__FPFP13MaterialState_v",
+        "SetStageCallback__FPFP8TevSetupP13MaterialState_v",
+        "SetDisplayMatrix__FUlPA4_Cf",
+        "GetDisplayMatrix__FUl",
+        "InitializeDisplay__Fv",
+        "RenderObject__FP11GplInstance",
+        "Draw__11GplInstanceFPA4_fie",
+        "ApplyModifier__FP11GplModifierP11GplInstance",
+        "ResetMaterial__Fv",
+        "SetMaterialMode__FUl",
+        "EnableMaterial__Fb",
+        "SetMaterialTexture__FP12TextureEntry",
+        "GetMaterial__Fv",
+        "SelectMaterial__FP11DisplayList",
+        "SetMaterialHook__FP12MaterialHook",
+        "ApplyStages__FP8TevSetupP13MaterialState",
+        "BeginInstances__FP11GplInstance",
+        "DrawInstance__FPA4_Cf",
+        "EndInstances__Fv",
+        "CopyVertices__11GplInstanceFP11GplResourcePv",
+        "ReleaseVertices__11GplInstanceFv",
+        "PositionArray__11GplInstanceFv",
+        "SkinArray__11GplInstanceFv",
+        "SetDisplayVertices__FPUc",
+        "DisplayVertices__Fv",
+        "SetOverrides__11GplInstanceFP15TextureOverrideUl",
+        "FindSlot__11GplInstanceFi",
+        "FindOverride__FP11GplModifierP11GplInstance",
+        "@24",
+        "@318",
+        "@319",
+        "@320",
+        "@321",
+        "@396",
+        "matrices",
+        "material",
+        "binding",
+        "defaultMaterial",
+        "stageCallback",
+        "texturesEnabled",
+        "currentInstance",
+        "displayVertices",
+        "rendering",
+        "@232"
+      ],
+      "align": {
+        ".data": 4,
+        "@318": 4,
+        "@319": 4,
+        "@320": 4,
+        "@321": 4,
+        ".bss": 4,
+        ".sbss": 4,
+        "currentInstance": 4,
+        ".sdata2": 8
+      },
+      "imports": {
+        "Apply__8TevSetupFv": "ApplyTevSetup"
+      },
+      "exports": {
+        "@24": "lbl_802CB4D8"
+      }
+    }
+  }
+}

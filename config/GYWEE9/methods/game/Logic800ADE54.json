@@ -1,0 +1,154 @@
+{
+  "source": "game/methods/Logic800ADE54.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800ADE54": {
+      "symbols": [
+        "__ct__5HorseFl",
+        "@294",
+        "@295",
+        "@296",
+        "@297",
+        "@470"
+      ],
+      "exports": {
+        "__ct__5HorseFl": "fn_800ADE54",
+        "@294": "lbl_8034A960",
+        "@295": "lbl_8034A964",
+        "@296": "lbl_8034A968",
+        "@297": "lbl_8034A96C",
+        "@470": "lbl_8034A970"
+      },
+      "imports": {
+        "__vt__10AnimalDate": "lbl_80297E90",
+        "__vt__12AnimalRecord": "lbl_802B4E08",
+        "__vt__5Horse": "lbl_802B4DB4",
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__14AnimalMovement": "lbl_802C1198"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Logic_800AE3AC": {
+      "symbols": [
+        "UpdateHorseMinuteStats"
+      ],
+      "imports": {
+        "@295": "lbl_8034A964",
+        "@470": "lbl_8034A970"
+      }
+    },
+    "Logic_800AE6CC": {
+      "symbols": [
+        "ApplyHorseWeatherStress"
+      ],
+      "imports": {
+        "weatherAdjustments": "lbl_802B4C78"
+      }
+    },
+    "Logic_80042ACC": {
+      "symbols": [
+        "Sick__5HorseCFv"
+      ],
+      "exports": {
+        "Sick__5HorseCFv": "fn_80042ACC"
+      }
+    },
+    "Logic_800B0760": {
+      "symbols": [
+        "State__5HorseCFv"
+      ],
+      "exports": {
+        "State__5HorseCFv": "fn_800B0760"
+      }
+    },
+    "Logic_800B21C4": {
+      "symbols": [
+        "Affection__5HorseCFv"
+      ],
+      "exports": {
+        "Affection__5HorseCFv": "fn_800B21C4"
+      }
+    },
+    "HorseTable": {
+      "symbols": [
+        "__vt__5Horse",
+        "__vt__11PriorityBit",
+        "__vt__8RoomInfo",
+        "__vt__10ActorSpeed",
+        "__vt__9SaveEntry",
+        "__vt__8GameTime"
+      ],
+      "exports": {
+        "__vt__5Horse": "lbl_802B4DB4"
+      },
+      "imports": {
+        "Sick__5HorseCFv": "fn_80042ACC",
+        "State__5HorseCFv": "fn_800B0760",
+        "Affection__5HorseCFv": "fn_800B21C4",
+        "__dt__9SaveEntryFv": "fn_800063AC"
+      },
+      "weak_exports": {
+        "__vt__9SaveEntry": "saveRecordVTable"
+      },
+      "pooled_data": true,
+      "align": {
+        ".data": 4
+      }
+    },
+    "AnimalRecordTable": {
+      "symbols": [
+        "__vt__12AnimalRecord"
+      ],
+      "exports": {
+        "__vt__12AnimalRecord": "lbl_802B4E08"
+      }
+    },
+    "Logic_800AE7C4": {
+      "symbols": [
+        "UpdateHorseFeedAtNoon"
+      ]
+    },
+    "Logic_800AE91C": {
+      "symbols": [
+        "UpdateHorseAtMidnight"
+      ]
+    },
+    "Logic_800B0B48": {
+      "symbols": [
+        "ChooseHorseCommandWhileMoving",
+        "weatherAdjustments",
+        "staminaWeights",
+        "sickWeights",
+        "restingWeights",
+        "exhaustedWeights",
+        "barnWeights",
+        "otherWeights",
+        "farmWeights",
+        "horseRoutineWeights",
+        "horseStressWeights"
+      ],
+      "exports": {
+        "staminaWeights": "lbl_802B4C90",
+        "sickWeights": "lbl_802B4CAC",
+        "horseRoutineWeights": "lbl_802B4D48",
+        "horseStressWeights": "lbl_802B4D70",
+        "...data.0": "lbl_802B4C78"
+      },
+      "align": {
+        "sickWeights": 4,
+        "restingWeights": 4,
+        "exhaustedWeights": 4,
+        "barnWeights": 4,
+        "otherWeights": 4,
+        "farmWeights": 4,
+        "horseRoutineWeights": 4,
+        "horseStressWeights": 4
+      }
+    }
+  }
+}

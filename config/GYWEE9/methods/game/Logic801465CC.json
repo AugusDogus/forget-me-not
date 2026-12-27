@@ -1,0 +1,13 @@
+{
+  "source": "game/methods/Logic801465CC.cpp",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_801465CC": {
+      "symbols": [
+        "ReleaseRecordArchive"
+      ]
+    }
+  }
+}

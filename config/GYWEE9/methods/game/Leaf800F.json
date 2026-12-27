@@ -1,0 +1,108 @@
+{
+  "source": "game/methods/Leaf800F.cpp",
+  "units": {
+    "Leaf_800F0370": {
+      "symbols": [
+        "GetClippedLabelFramePass"
+      ]
+    },
+    "Leaf_800F04C4": {
+      "symbols": [
+        "GetCounterLabelTextPass",
+        "GetSplitLabelTextPass"
+      ]
+    },
+    "Leaf_800F0508": {
+      "symbols": [
+        "GetMoneyCounterTextPass",
+        "GetMoneyCounterMarkerPass",
+        "GetNumberCounterTextPass",
+        "GetNumberCounterMarkerPass"
+      ]
+    },
+    "Leaf_800F0554": {
+      "symbols": [
+        "GetClockLabelTextPass",
+        "GetModelPreviewBackgroundPass"
+      ]
+    },
+    "Leaf_800F06D8": {
+      "symbols": [
+        "SetModelPreviewDepth",
+        "GetMenuTabMarkerPass",
+        "GetNumberPickerTextPass",
+        "GetNumberPickerMarkerPass",
+        "GetSpinnerTextPass",
+        "GetSpinnerMarkerPass",
+        "GetListMenuTextPass",
+        "GetListMenuMarkerPass",
+        "GetListMenuFramePass",
+        "GetIconGaugeFramePass"
+      ]
+    },
+    "Leaf_800F0A9C": {
+      "symbols": [
+        "IgnorePairLabelPositionChange",
+        "IgnorePairLabelPositionQuery"
+      ]
+    },
+    "Leaf_800F1DE4": {
+      "symbols": [
+        "DrawRucksackMenuHook"
+      ]
+    },
+    "Leaf_800F2154": {
+      "symbols": [
+        "MarkRucksackClosing"
+      ]
+    },
+    "Leaf_800F31A4": {
+      "symbols": [
+        "IgnoreRucksackAction",
+        "IgnoreRucksackFocus"
+      ],
+      "exports": {
+        "IgnoreRucksackAction": "fn_800F31A4",
+        "IgnoreRucksackFocus": "fn_800F31A8"
+      }
+    },
+    "Leaf_800F321C": {
+      "symbols": [
+        "OnRucksackMenuClose",
+        "FinishRucksackMessageRequest",
+        "FinishRucksackMessageClear"
+      ]
+    },
+    "Leaf_800F612C": {
+      "symbols": [
+        "DrawMapMenuHook"
+      ]
+    },
+    "Leaf_800F6200": {
+      "symbols": [
+        "ActivateMapMenuInput"
+      ]
+    },
+    "Leaf_800F6FA4": {
+      "symbols": [
+        "OnMapMenuDialogClose"
+      ]
+    },
+    "Leaf_800F9DE8": {
+      "symbols": [
+        "SetMapLampPalette"
+      ]
+    },
+    "Leaf_800FA128": {
+      "symbols": [
+        "SkipMapLampDraw"
+      ]
+    },
+    "Leaf_800FCBA8": {
+      "symbols": [
+        "GetTextBufferData",
+        "GetConstTextBufferData"
+      ]
+    }
+  }
+}

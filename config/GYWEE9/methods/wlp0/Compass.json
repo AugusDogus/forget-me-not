@@ -1,0 +1,35 @@
+{
+  "source": "shared/states/Compass.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "Compass_8037E8C4": {
+      "exports": {
+        "__sinit_Compass_cpp": "__sinit_Compass_8037E8C4_cpp"
+      },
+      "imports": {
+        "North": "lbl_1_data_2408",
+        "South": "lbl_1_data_2414",
+        "West": "lbl_1_data_2420",
+        "East": "lbl_1_data_242C"
+      },
+      "symbols": [
+        "__sinit_Compass_cpp",
+        ".ctors"
+      ]
+    },
+    "Compass_8037E8C4Data": {
+      "symbols": [
+        "North",
+        "South",
+        "West",
+        "East"
+      ],
+      "exports": {
+        "North": "lbl_1_data_2408",
+        "South": "lbl_1_data_2414",
+        "West": "lbl_1_data_2420",
+        "East": "lbl_1_data_242C"
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "source": "wlp2/methods/Handlers0000C244.cpp",
+  "units": {
+    "Handlers_0000C244": {
+      "symbols": [
+        "FinishAlternateHybridIdle"
+      ]
+    },
+    "Handlers_0000D07C": {
+      "symbols": [
+        "StartHybridCropNamingFade"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "@24": "lbl_3_rodata_1698",
+        "StartScreenFadeBetweenColors": "Start__10ScreenFadeF8_GXColor8_GXColorfbb",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Handlers_0000D3CC": {
+      "symbols": [
+        "AdvanceHybridCrossingFailure"
+      ]
+    },
+    "Handlers_0000E948": {
+      "symbols": [
+        "RollStandardHybridRule"
+      ],
+      "imports": {
+        "@24": "lbl_3_data_44F8"
+      }
+    },
+    "Handlers_0000EB58": {
+      "symbols": [
+        "RollFirstGenerationHybrid"
+      ],
+      "imports": {
+        "@24": "lbl_3_data_4504"
+      }
+    },
+    "Handlers_0000EFB0": {
+      "symbols": [
+        "MatchesHybridSpecies59"
+      ]
+    },
+    "Handlers_0000F038": {
+      "symbols": [
+        "MatchesHybridSpecies60"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

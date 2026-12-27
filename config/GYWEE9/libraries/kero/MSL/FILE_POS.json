@@ -1,0 +1,10 @@
+{
+  "source": "libs/kero/src/MSL/FILE_POS.c",
+  "units": {
+    "FILE_POS_802379F8": {
+      "symbols": [
+        "fseek"
+      ]
+    }
+  }
+}

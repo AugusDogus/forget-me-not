@@ -1,0 +1,28 @@
+{
+  "source": "game/methods/Actions800E70C0.cpp",
+  "units": {
+    "Actions_800E70C0": {
+      "symbols": [
+        "DrawQueuedNumberCounterIcon"
+      ]
+    },
+    "Actions_800ED660": {
+      "symbols": [
+        "DrawNumberPickerIcons"
+      ]
+    },
+    "Actions_800EFCE0": {
+      "symbols": [
+        "DrawIconGaugeFrame"
+      ]
+    },
+    "Actions_800EFF7C": {
+      "symbols": [
+        "CopyConsoleYearLabel"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

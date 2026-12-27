@@ -1,0 +1,23 @@
+{
+  "source": "game/methods/Actions80029738.cpp",
+  "units": {
+    "Actions_80029738": {
+      "symbols": [
+        "SelectPoultryMotionForState"
+      ]
+    },
+    "Actions_8002E78C": {
+      "symbols": [
+        "GetLivestockModelHeight"
+      ]
+    },
+    "Actions_8002F494": {
+      "symbols": [
+        "SetMotionFaceAnimation"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

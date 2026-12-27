@@ -1,0 +1,52 @@
+{
+  "source": "libs/kar/src/sysdolphin/objalloc.c",
+  "units": {
+    "objalloc": {
+      "symbols": [
+        "HSD_ObjFree"
+      ]
+    },
+    "objalloc_802167CC": {
+      "symbols": [
+        "HSD_ObjAllocAddFree"
+      ],
+      "imports": {
+        "@59": "lbl_802E77B0",
+        "@60": "lbl_80348E78",
+        "HSD_ObjHeap": "lbl_802E77A0"
+      }
+    },
+    "objalloc_80216A28": {
+      "symbols": [
+        "HSD_ObjAlloc"
+      ],
+      "imports": {
+        "HSD_ObjHeap": "lbl_802E77A0"
+      }
+    },
+    "objalloc_data_802E77B0": {
+      "symbols": [
+        "@59"
+      ],
+      "exports": {
+        "@59": "lbl_802E77B0"
+      }
+    },
+    "objalloc_sdata_80348E78": {
+      "symbols": [
+        "@60"
+      ],
+      "exports": {
+        "@60": "lbl_80348E78"
+      }
+    },
+    "objalloc_data_802E77A0": {
+      "symbols": [
+        "HSD_ObjHeap"
+      ],
+      "exports": {
+        "HSD_ObjHeap": "lbl_802E77A0"
+      }
+    }
+  }
+}

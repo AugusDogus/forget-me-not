@@ -1,0 +1,140 @@
+{
+  "source": "game/methods/Handlers80160CCC.cpp",
+  "units": {
+    "Handlers_80160CCC": {
+      "symbols": [
+        "AdvanceCatWander",
+        "CheckCatWanderEnd"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAtOrBefore": "__le__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_801617DC": {
+      "symbols": [
+        "AdvanceFastCatWander",
+        "CheckFastCatWanderEnd"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAtOrBefore": "__le__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_80161AC0": {
+      "symbols": [
+        "AdvanceCatRetreat",
+        "CheckCatRetreatEnd"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAtOrBefore": "__le__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_80161CC8": {
+      "symbols": [
+        "AdvanceDelayedCatWalk"
+      ]
+    },
+    "Handlers_801620F8": {
+      "symbols": [
+        "FinishCatTargetReaction"
+      ]
+    },
+    "Handlers_80162830": {
+      "symbols": [
+        "FinishCatFeeding"
+      ],
+      "imports": {
+        "@113": "lbl_8034B83C"
+      }
+    },
+    "Handlers_80165920": {
+      "symbols": [
+        "TransferDogMotionRecord"
+      ]
+    },
+    "Handlers_80168B58": {
+      "symbols": [
+        "CheckDogMotion0Timeout"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAfter": "__gt__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_80168C3C": {
+      "symbols": [
+        "CheckDogMotion2Timeout"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAfter": "__gt__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_80168D20": {
+      "symbols": [
+        "CheckDogMotion4Timeout"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAfter": "__gt__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_80168E04": {
+      "symbols": [
+        "CheckDogMotion5Timeout"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAfter": "__gt__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_80169418": {
+      "symbols": [
+        "CheckDogMotion6Timeout"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAfter": "__gt__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_801694FC": {
+      "symbols": [
+        "CheckDogMotion9Timeout"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAfter": "__gt__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_801695E0": {
+      "symbols": [
+        "CheckDogMotion10Timeout"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAfter": "__gt__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_8016A0B0": {
+      "symbols": [
+        "CheckDogMotion2AltTimeout"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAfter": "__gt__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_8016FAFC": {
+      "symbols": [
+        "LoadFishingCatchModel",
+        "@212"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

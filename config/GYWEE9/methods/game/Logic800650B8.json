@@ -1,0 +1,14 @@
+{
+  "source": "game/methods/Logic800650B8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800650B8": {
+      "symbols": [
+        "TryStartChildPlayerInteraction"
+      ]
+    }
+  }
+}

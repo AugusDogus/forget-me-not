@@ -1,0 +1,387 @@
+{
+  "source": "game/ActorSpeed.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-inline noauto"
+  ],
+  "units": {
+    "ActorSpeed_80073CA8": {
+      "symbols": [
+        "__dt__10ActorSpeedFv"
+      ]
+    },
+    "ActorSpeed_801466A4": {
+      "symbols": [
+        "Select__10ActorSpeedFl",
+        "SelectGroup__10ActorSpeedFl",
+        "SelectSmallGroup__10ActorSpeedFl"
+      ]
+    },
+    "ActorSpeed_8015F570": {
+      "symbols": [
+        "Restore__13VariantMotionFv"
+      ]
+    },
+    "ActorSpeed_8015F834": {
+      "symbols": [
+        "Play__13VariantMotionFllfb",
+        "SetMode__13VariantMotionFl"
+      ],
+      "imports": {
+        "@36": "lbl_8034B7E4"
+      }
+    },
+    "ActorSpeed_80160BFC": {
+      "symbols": [
+        "StartVariant1__FP13VariantMotion"
+      ],
+      "imports": {
+        "@527": "lbl_8034B820"
+      }
+    },
+    "ActorSpeed_80160D70": {
+      "symbols": [
+        "StartVariant0__FP13VariantMotion"
+      ]
+    },
+    "ActorSpeed_80160E50": {
+      "symbols": [
+        "StartVariant2__FP13VariantMotion"
+      ]
+    },
+    "ActorSpeed_80160F30": {
+      "symbols": [
+        "StartVariant4__FP13VariantMotion"
+      ]
+    },
+    "ActorSpeed_80161010": {
+      "symbols": [
+        "StartVariant5__FP13VariantMotion"
+      ]
+    },
+    "ActorSpeed_801610F0": {
+      "symbols": [
+        "StartVariant6__FP13VariantMotion"
+      ]
+    },
+    "ActorSpeed_801611D0": {
+      "symbols": [
+        "StartVariant7__FP13VariantMotion"
+      ]
+    },
+    "ActorSpeed_801612BC": {
+      "symbols": [
+        "StartVariant8__FP13VariantMotion"
+      ]
+    },
+    "ActorSpeed_801613A8": {
+      "symbols": [
+        "StartVariant9__FP13VariantMotion"
+      ]
+    },
+    "ActorSpeed_80161488": {
+      "symbols": [
+        "StartVariant12__FP13VariantMotion"
+      ],
+      "imports": {
+        "@543": "lbl_8034B824"
+      }
+    },
+    "ActorSpeed_80161578": {
+      "symbols": [
+        "StartVariant13__FP13VariantMotion"
+      ],
+      "imports": {
+        "@543": "lbl_8034B824"
+      }
+    },
+    "ActorSpeed_80161668": {
+      "symbols": [
+        "StartVariant14__FP13VariantMotion"
+      ]
+    },
+    "ActorSpeed_80161748": {
+      "symbols": [
+        "StartVariant3__FP13VariantMotion"
+      ],
+      "imports": {
+        "@574": "lbl_8034B828"
+      }
+    },
+    "ActorSpeed_80162164": {
+      "symbols": [
+        "StartVariant2Alt__FP13VariantMotion"
+      ]
+    },
+    "ActorSpeed_801625BC": {
+      "symbols": [
+        "StartVariant11__FP13VariantMotion"
+      ]
+    },
+    "ActorSpeed_801626B4": {
+      "symbols": [
+        "StartVariant11_1__FP13VariantMotion"
+      ]
+    },
+    "ActorSpeed_801627A0": {
+      "symbols": [
+        "StartVariant11_2__FP13VariantMotion"
+      ]
+    },
+    "ActorSpeed_80162918": {
+      "symbols": [
+        "StartVariant10__FP13VariantMotion"
+      ]
+    },
+    "ActorSpeed_80162A10": {
+      "symbols": [
+        "StartVariant17__FP13VariantMotion"
+      ],
+      "imports": {
+        "@634": "lbl_8034B840",
+        "@527": "lbl_8034B820"
+      }
+    },
+    "ActorSpeed_80162C08": {
+      "symbols": [
+        "ResumeVariant10__FP13VariantMotion"
+      ]
+    },
+    "ActorSpeed_80162C98": {
+      "symbols": [
+        "TickVariant2__FP13VariantMotion"
+      ]
+    },
+    "ActorSpeed_80162FB4": {
+      "symbols": [
+        "ResumeVariant13__FP13VariantMotion"
+      ],
+      "imports": {
+        "@543": "lbl_8034B824"
+      }
+    },
+    "ActorSpeed_801639E8": {
+      "symbols": [
+        "StartVariant5Alt__FP13VariantMotion"
+      ]
+    },
+    "ActorSpeed_8016807C": {
+      "symbols": [
+        "Restore__12SimpleMotionFv"
+      ]
+    },
+    "ActorSpeed_80168220": {
+      "symbols": [
+        "Play__12SimpleMotionFlfb",
+        "SetMode__12SimpleMotionFl"
+      ],
+      "imports": {
+        "@36": "lbl_8034B88C"
+      }
+    },
+    "ActorSpeed_80168ACC": {
+      "symbols": [
+        "StartMotion0__FP12SimpleMotion"
+      ]
+    },
+    "ActorSpeed_80168BB0": {
+      "symbols": [
+        "StartMotion2__FP12SimpleMotion"
+      ]
+    },
+    "ActorSpeed_80168C94": {
+      "symbols": [
+        "StartMotion4__FP12SimpleMotion"
+      ]
+    },
+    "ActorSpeed_80168D78": {
+      "symbols": [
+        "StartMotion5__FP12SimpleMotion"
+      ]
+    },
+    "ActorSpeed_801691F8": {
+      "symbols": [
+        "StartMotion3__FP12SimpleMotion"
+      ],
+      "imports": {
+        "@700": "lbl_8034B8C0"
+      }
+    },
+    "ActorSpeed_8016938C": {
+      "symbols": [
+        "StartMotion6__FP12SimpleMotion"
+      ]
+    },
+    "ActorSpeed_80169470": {
+      "symbols": [
+        "StartMotion9__FP12SimpleMotion"
+      ]
+    },
+    "ActorSpeed_80169554": {
+      "symbols": [
+        "StartMotion10__FP12SimpleMotion"
+      ]
+    },
+    "ActorSpeed_80169638": {
+      "symbols": [
+        "StartMotion1__FP12SimpleMotion"
+      ],
+      "imports": {
+        "@527": "lbl_8034B8C8"
+      }
+    },
+    "ActorSpeed_80169778": {
+      "symbols": [
+        "StartMotion7__FP12SimpleMotion"
+      ],
+      "imports": {
+        "@731": "lbl_8034B8CC"
+      }
+    },
+    "ActorSpeed_801698C0": {
+      "symbols": [
+        "StartMotion8__FP12SimpleMotion"
+      ],
+      "imports": {
+        "@747": "lbl_8034B8D0"
+      }
+    },
+    "ActorSpeed_80169A08": {
+      "symbols": [
+        "StartMotion14__FP12SimpleMotion"
+      ]
+    },
+    "ActorSpeed_80169AEC": {
+      "symbols": [
+        "StartMotion16__FP12SimpleMotion"
+      ]
+    },
+    "ActorSpeed_80169BD0": {
+      "symbols": [
+        "StartMotion17__FP12SimpleMotion"
+      ]
+    },
+    "ActorSpeed_80169CB4": {
+      "symbols": [
+        "StartMotion19__FP12SimpleMotion"
+      ]
+    },
+    "ActorSpeed_80169D98": {
+      "symbols": [
+        "StartMotion20__FP12SimpleMotion"
+      ]
+    },
+    "ActorSpeed_80169E7C": {
+      "symbols": [
+        "StartMotion11__FP12SimpleMotion"
+      ]
+    },
+    "ActorSpeed_80169F70": {
+      "symbols": [
+        "StartMotion12__FP12SimpleMotion"
+      ],
+      "imports": {
+        "@527": "lbl_8034B8C8"
+      }
+    },
+    "ActorSpeed_8016A024": {
+      "symbols": [
+        "StartMotion2Alt__FP12SimpleMotion"
+      ]
+    },
+    "ActorSpeed_8016A9BC": {
+      "symbols": [
+        "StartMotion18__FP12SimpleMotion"
+      ]
+    },
+    "ActorSpeed_8016AAA0": {
+      "symbols": [
+        "StartMotion19Alt__FP12SimpleMotion"
+      ]
+    },
+    "ActorSpeed_8016ACF0": {
+      "symbols": [
+        "ResumeMotion11__FP12SimpleMotion"
+      ]
+    },
+    "ActorSpeed_8016AD7C": {
+      "symbols": [
+        "TickMotion2__FP12SimpleMotion"
+      ]
+    },
+    "ActorSpeed_8016B090": {
+      "symbols": [
+        "ResumeMotion17__FP12SimpleMotion"
+      ]
+    },
+    "ActorSpeedVtable": {
+      "symbols": [
+        "__vt__10ActorSpeed"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "ActorSpeedTables": {
+      "symbols": [
+        "actorSpeeds",
+        "groupSpeeds",
+        "smallGroupSpeeds"
+      ],
+      "align": {
+        ".data": 8
+      }
+    },
+    "Constants_8034B7E4": {
+      "symbols": [
+        "@36"
+      ],
+      "exports": {
+        "@36": "lbl_8034B7E4"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Constants_8034B820": {
+      "symbols": [
+        "@527",
+        "@543",
+        "@574"
+      ],
+      "exports": {
+        "@527": "lbl_8034B820",
+        "@543": "lbl_8034B824",
+        "@574": "lbl_8034B828"
+      }
+    },
+    "Constants_8034B840": {
+      "symbols": [
+        "@634"
+      ],
+      "exports": {
+        "@634": "lbl_8034B840"
+      }
+    },
+    "Constants_8034B8C0": {
+      "symbols": [
+        "@700"
+      ],
+      "exports": {
+        "@700": "lbl_8034B8C0"
+      }
+    },
+    "Constants_8034B8C8": {
+      "symbols": [
+        "@527",
+        "@731",
+        "@747"
+      ],
+      "exports": {
+        "@527": "lbl_8034B8C8",
+        "@731": "lbl_8034B8CC",
+        "@747": "lbl_8034B8D0"
+      }
+    }
+  }
+}

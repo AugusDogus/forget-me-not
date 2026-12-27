@@ -1,0 +1,91 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/robj_constraints.c",
+  "units": {
+    "robj_constraints_80216DB4": {
+      "symbols": [
+        "resolveCnsDirUp"
+      ],
+      "imports": {
+        "...rodata.0": "lbl_80296AA8",
+        "@133": "lbl_802E77C0",
+        "@132": "lbl_80348E80",
+        "@134": "lbl_80348E88",
+        "@135": "lbl_80348E90",
+        "@138": "lbl_8034C498",
+        "@136": "lbl_8034C490",
+        "@265": "lbl_8034C4B0",
+        "@266": "lbl_8034C4A4",
+        "@267": "lbl_8034C4A0",
+        "@268": "lbl_8034C488",
+        "@269": "lbl_8034C4A8"
+      }
+    },
+    "robj_constraints_802175A4": {
+      "symbols": [
+        "HSD_RObjUpdateAll"
+      ],
+      "imports": {
+        "@92": "lbl_80296AA8",
+        "@133": "lbl_802E77C0",
+        "@132": "lbl_80348E80",
+        "@134": "lbl_80348E88",
+        "@135": "lbl_80348E90",
+        "@138": "lbl_8034C498",
+        "@136": "lbl_8034C490",
+        "@435": "lbl_80348E98",
+        "robjRotTypes": "lbl_802E77CC",
+        "@267": "lbl_8034C4A0",
+        "@266": "lbl_8034C4A4",
+        "@268": "lbl_8034C488",
+        "@269": "lbl_8034C4A8",
+        "expEvaluate": "fn_802180D4"
+      }
+    },
+    "robj_constraints_rodata_80296AA8": {
+      "symbols": [
+        "@92",
+        "@145",
+        "@146"
+      ],
+      "exports": {
+        "@92": "lbl_80296AA8"
+      }
+    },
+    "robj_constraints_data_802E77C0": {
+      "symbols": [
+        "@133",
+        "robjRotTypes"
+      ],
+      "exports": {
+        "@133": "lbl_802E77C0",
+        "robjRotTypes": "lbl_802E77CC"
+      },
+      "align": {
+        "robjRotTypes": 4
+      }
+    },
+    "robj_constraints_sdata2_8034C488": {
+      "symbols": [
+        "@268",
+        "@136",
+        "@138",
+        "@267",
+        "@266",
+        "@269",
+        "@265"
+      ],
+      "exports": {
+        "@268": "lbl_8034C488",
+        "@136": "lbl_8034C490",
+        "@138": "lbl_8034C498",
+        "@267": "lbl_8034C4A0",
+        "@266": "lbl_8034C4A4",
+        "@269": "lbl_8034C4A8",
+        "@265": "lbl_8034C4B0"
+      },
+      "align": {
+        "@138": 8
+      }
+    }
+  }
+}

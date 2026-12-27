@@ -1,0 +1,104 @@
+{
+  "source": "game/methods/Logic800F3584.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800F3584": {
+      "symbols": [
+        "BuildRucksackWindowSlots"
+      ],
+      "imports": {
+        "@41": "lbl_802515B8",
+        "@291": "lbl_8034ADF0",
+        "@303": "lbl_8034AE20",
+        "@292": "lbl_8034ADF4",
+        "@293": "lbl_8034ADF8",
+        "@294": "lbl_8034ADFC",
+        "@295": "lbl_8034AE00",
+        "@296": "lbl_8034AE04",
+        "@297": "lbl_8034AE08",
+        "@298": "lbl_8034AE0C",
+        "@299": "lbl_8034AE10",
+        "@300": "lbl_8034AE14",
+        "@301": "lbl_8034AE18",
+        "rucksackNavigation": "lbl_802BB308"
+      }
+    },
+    "Logic_800F4540": {
+      "symbols": [
+        "UpdateRucksackSelectionInput"
+      ]
+    },
+    "Logic_800F4614": {
+      "symbols": [
+        "HandleRucksackWindowInput"
+      ]
+    },
+    "Logic_800F48F0": {
+      "symbols": [
+        "QueueRucksackWindowWidgets"
+      ]
+    },
+    "Logic_800F4B1C": {
+      "symbols": [
+        "UpdateRucksackSelectionOverlay"
+      ]
+    },
+    "Logic_800F4CA4": {
+      "symbols": [
+        "ScrollRucksackWindowTabs"
+      ]
+    },
+    "Logic_800F4DBC": {
+      "symbols": [
+        "SelectRucksackWindowItem"
+      ]
+    },
+    "Constants_8034ADF0": {
+      "symbols": [
+        "@291",
+        "@292",
+        "@293",
+        "@294",
+        "@295",
+        "@296",
+        "@297",
+        "@298",
+        "@299",
+        "@300",
+        "@301"
+      ],
+      "exports": {
+        "@291": "lbl_8034ADF0",
+        "@292": "lbl_8034ADF4",
+        "@293": "lbl_8034ADF8",
+        "@294": "lbl_8034ADFC",
+        "@295": "lbl_8034AE00",
+        "@296": "lbl_8034AE04",
+        "@297": "lbl_8034AE08",
+        "@298": "lbl_8034AE0C",
+        "@299": "lbl_8034AE10",
+        "@300": "lbl_8034AE14",
+        "@301": "lbl_8034AE18"
+      }
+    },
+    "Constants_8034AE20": {
+      "symbols": [
+        "@303"
+      ],
+      "exports": {
+        "@303": "lbl_8034AE20"
+      }
+    },
+    "RucksackRotation": {
+      "symbols": [
+        "@41"
+      ],
+      "exports": {
+        "@41": "lbl_802515B8"
+      }
+    }
+  }
+}

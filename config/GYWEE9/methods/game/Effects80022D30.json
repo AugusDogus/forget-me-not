@@ -1,0 +1,18 @@
+{
+  "source": "game/methods/Effects80022D30.cpp",
+  "units": {
+    "Effects_80022D30": {
+      "symbols": [
+        "ReleaseWorldLighting"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "ReleaseManagedFile": "Release__11FileManagerFPv"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O4,s -opt noprop"
+  ]
+}

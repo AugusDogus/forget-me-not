@@ -1,0 +1,132 @@
+{
+  "source": "wlp0/methods/Logic000110C4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_000110C4": {
+      "symbols": [
+        "RefreshBoardCellSprites",
+        "boardTileSpriteKeys",
+        "boardEdgeSpriteKeys",
+        "@339",
+        "lbl_1_data_1894",
+        "lbl_1_data_1B1C"
+      ],
+      "exports": {
+        "@339": "jumptable_1_data_1878"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_000114E8": {
+      "symbols": [
+        "InitializeBoardCellLayout"
+      ]
+    },
+    "Logic_00011834": {
+      "symbols": [
+        "__ct__11BoardCursorFv",
+        "lbl_1_rodata_540",
+        "@105"
+      ],
+      "exports": {
+        "__ct__11BoardCursorFv": "fn_1_11834",
+        "@105": "lbl_1_rodata_548"
+      },
+      "imports": {
+        "__ct__11BoardSpriteFPC8BoardKeyf": "ConstructBoardSprite"
+      }
+    },
+    "Logic_000118A0": {
+      "symbols": [
+        "SetBoardCursorPlayer"
+      ]
+    },
+    "Logic_00011B4C": {
+      "symbols": [
+        "ResetBoardDisplay"
+      ]
+    },
+    "Logic_00011C10": {
+      "symbols": [
+        "DrawBoardDisplay"
+      ],
+      "imports": {
+        "@546": "lbl_1_rodata_4F8",
+        "@547": "lbl_1_rodata_4FC",
+        "@548": "lbl_1_rodata_50C"
+      }
+    },
+    "Logic_000122F0": {
+      "symbols": [
+        "UpdateBoardTurnTimer",
+        "@163",
+        "@165",
+        "@183",
+        "@236",
+        "@237"
+      ],
+      "exports": {
+        "@163": "lbl_1_rodata_550",
+        "@165": "lbl_1_rodata_558",
+        "@183": "lbl_1_rodata_560",
+        "@236": "lbl_1_rodata_564",
+        "@237": "lbl_1_rodata_568"
+      },
+      "align": {
+        "@165": 8
+      }
+    },
+    "Logic_00012818": {
+      "symbols": [
+        "UpdateBoardCaptureReveal"
+      ]
+    },
+    "Logic_00012A84": {
+      "symbols": [
+        "BeginBoardCursorMove"
+      ],
+      "imports": {
+        "@183": "lbl_1_rodata_560"
+      }
+    },
+    "Logic_00012B98": {
+      "symbols": [
+        "UpdateBoardCursorMove"
+      ],
+      "imports": {
+        "@236": "lbl_1_rodata_564",
+        "@237": "lbl_1_rodata_568"
+      }
+    },
+    "Logic_00012DB4": {
+      "symbols": [
+        "BeginBoardTileBlink"
+      ]
+    },
+    "BoardBackdropOrigin": {
+      "symbols": [
+        "@546",
+        "@547"
+      ],
+      "exports": {
+        "@546": "lbl_1_rodata_4F8",
+        "@547": "lbl_1_rodata_4FC"
+      }
+    },
+    "BoardTileWidth": {
+      "symbols": [
+        "@548"
+      ],
+      "exports": {
+        "@548": "lbl_1_rodata_50C"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    }
+  }
+}

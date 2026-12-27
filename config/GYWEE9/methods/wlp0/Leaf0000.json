@@ -1,0 +1,87 @@
+{
+  "source": "wlp0/methods/Leaf0000.cpp",
+  "units": {
+    "Leaf_00000590": {
+      "symbols": [
+        "DrawMinigameOverlay"
+      ]
+    },
+    "Leaf_00000D80": {
+      "symbols": [
+        "IgnoreIdleMinigameTimerEvent"
+      ]
+    },
+    "Leaf_000010E8": {
+      "symbols": [
+        "IgnorePausedMinigameTimerEvent"
+      ]
+    },
+    "Leaf_000014E0": {
+      "symbols": [
+        "IgnoreFinishedMinigameTimerEvent"
+      ]
+    },
+    "Leaf_000016CC": {
+      "symbols": [
+        "IgnoreIdleMinigameWaitEvent"
+      ]
+    },
+    "Leaf_0000180C": {
+      "symbols": [
+        "fn_1_180C",
+        "fn_1_1810",
+        "fn_1_1818",
+        "fn_1_181C"
+      ]
+    },
+    "Leaf_00001A98": {
+      "symbols": [
+        "DefaultMinigameLateUpdate"
+      ]
+    },
+    "Leaf_00001AC0": {
+      "symbols": [
+        "DefaultMinigameTaskDraw"
+      ]
+    },
+    "Leaf_00001AE8": {
+      "symbols": [
+        "DefaultMinigameEndUpdate",
+        "DefaultMinigameTaskTick"
+      ]
+    },
+    "Leaf_00002384": {
+      "symbols": [
+        "fn_1_2384"
+      ]
+    },
+    "Leaf_000024C0": {
+      "symbols": [
+        "TickMinigameCamera",
+        "EndMinigameCameraUpdate"
+      ]
+    },
+    "Leaf_0000401C": {
+      "symbols": [
+        "fn_1_401C",
+        "fn_1_4020",
+        "DefaultMinigameSceneUpdate"
+      ]
+    },
+    "Leaf_00004F10": {
+      "symbols": [
+        "AfterBoardSceneEvent"
+      ]
+    },
+    "Leaf_00005160": {
+      "symbols": [
+        "fn_1_5160"
+      ]
+    },
+    "Leaf_00006A6C": {
+      "symbols": [
+        "fn_1_6A6C"
+      ]
+    }
+  }
+}

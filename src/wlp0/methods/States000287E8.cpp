@@ -1,0 +1,171 @@
+#include "game/Field.h"
+#include "game/State.h"
+#include "wlp0/states/MiniObjectFacility.h"
+#include "game/Virtual.h"
+
+extern "C" {
+void StartEggIncubation(s32);
+s32 GetQuantityMenuValue(void*);
+u8 IsQuantityMenuIdle(void*);
+extern void* gDialogTask;
+extern s32 gSaveGame;
+extern void** gRecordPlayer;
+
+s32 PollMiniSupplyQuantityPrompt(MiniObjectFacility* self) {
+    if (Field<s32>(gDialogTask, 0x48) != 0) {
+        return 0;
+    }
+    ++self->state;
+    (self->*miniObjectFacilityTable[self->state].enter)();
+    return 0;
+}
+
+s32 PollMiniSupplyQuantity(MiniObjectFacility* self) {
+    s32 value;
+    void** value2;
+    void** value3;
+
+    if (IsQuantityMenuIdle(Field<void**>(self, 0xDC)) == 0) {
+        return 0;
+    }
+    value2 = Field<void**>(self, 0xDC);
+    if (value2 == NULL) {
+        value = -1;
+    } else {
+        value = GetQuantityMenuValue(value2);
+    }
+    if (value <= 0) {
+        value3 = Field<void**>(self, 0xDC);
+        delete reinterpret_cast<Polymorphic<0x0>*>(value3);
+        Field<void**>(self, 0xDC) = NULL;
+        self->state = 0x45;
+        (self->*miniObjectFacilityTable[self->state].enter)();
+        return 0;
+    }
+    ++self->state;
+    (self->*miniObjectFacilityTable[self->state].enter)();
+    return 0;
+}
+
+s32 PollMiniSupplyCapacityWarning(MiniObjectFacility* self) {
+    void** value;
+
+    if (Field<s32>(gDialogTask, 0x48) != 0) {
+        return 0;
+    }
+    value = Field<void**>(self, 0xD8);
+    delete reinterpret_cast<Polymorphic<0x0>*>(value);
+    Field<void**>(self, 0xD8) = NULL;
+    self->state = 0x4A;
+    (self->*miniObjectFacilityTable[self->state].enter)();
+    return 0;
+}
+
+s32 HandleMiniRecordPlayerEvent(MiniObjectFacility* self, StateEvent* event) {
+    s32 value;
+    void* value2;
+
+    value = event->kind;
+    switch (value) {
+    case 1:
+        Field<s32>(self, 0x108) = Field<s32>(event, 0xC);
+        self->state = 0x24;
+        (self->*miniObjectFacilityTable[self->state].enter)();
+        break;
+    case 10:
+        if (Field<s32>(event, 8) == 0) {
+            value2 = *gRecordPlayer;
+            if (Field<s32>(value2, 4) == -1) {
+                Field<s32>(self, 0x104) = 0xA7;
+                self->state = 1;
+                (self->*miniObjectFacilityTable[self->state].enter)();
+            } else if (Field<u8>(value2, 8) == 0) {
+                self->state = 0x29;
+                (self->*miniObjectFacilityTable[self->state].enter)();
+            } else {
+                self->state = 0x2A;
+                (self->*miniObjectFacilityTable[self->state].enter)();
+            }
+        } else {
+            Field<s32>(self, 0x104) = 0x1CC;
+            self->state = 1;
+            (self->*miniObjectFacilityTable[self->state].enter)();
+        }
+        break;
+    }
+    return 0;
+}
+
+s32 HandleMiniFodderStorageEvent(MiniObjectFacility* self, StateEvent* event) {
+    s32 value;
+    s32 value2;
+
+    value2 = 0;
+    value = event->kind;
+    switch (value) {
+    case 10:
+        self->state = 1;
+        (self->*miniObjectFacilityTable[self->state].enter)();
+        break;
+    case 2:
+        self->state = 0x34;
+        (self->*miniObjectFacilityTable[self->state].enter)();
+        break;
+    case 3:
+        self->state = 0x32;
+        (self->*miniObjectFacilityTable[self->state].enter)();
+        break;
+    default:
+        value2 = 3;
+        break;
+    }
+    return value2;
+}
+
+s32 StartMiniEggIncubation(MiniObjectFacility* self, StateEvent* event) {
+    if (event->kind != 0x1C) {
+        return 3;
+    }
+    StartEggIncubation(gSaveGame + 0x124B4);
+    ++self->state;
+    (self->*miniObjectFacilityTable[self->state].enter)();
+    return 0;
+}
+
+s32 StartMiniFacilityQuarterTurn(MiniObjectFacility* self, StateEvent* event) {
+    if (event->kind != 0x1C) {
+        return 3;
+    }
+    Field<s32>(self, 0x108) = Field<s32>(event, 8);
+    ++self->state;
+    (self->*miniObjectFacilityTable[self->state].enter)();
+    return 0;
+}
+
+s32 AdvanceMiniFacilityOnCompletion(MiniObjectFacility* self, StateEvent* event) {
+    if (event->kind != 0x1C) {
+        return 3;
+    }
+    ++self->state;
+    (self->*miniObjectFacilityTable[self->state].enter)();
+    return 0;
+}
+
+s32 AdvanceMiniFacilityAfterItemAction(MiniObjectFacility* self, StateEvent* event) {
+    if (event->kind != 0x1C) {
+        return 3;
+    }
+    ++self->state;
+    (self->*miniObjectFacilityTable[self->state].enter)();
+    return 1;
+}
+
+s32 PollMiniFacilityTreeDialogue(MiniObjectFacility* self) {
+    if (Field<s32>(gDialogTask, 0x48) != 0) {
+        return 0;
+    }
+    self->state = 8;
+    (self->*miniObjectFacilityTable[self->state].enter)();
+    return 0;
+}
+}

@@ -1,0 +1,105 @@
+{
+  "source": "game/methods/Operations80020FF4.cpp",
+  "units": {
+    "Operations_8002840C": {
+      "symbols": [
+        "GetChapterMotionBank"
+      ]
+    },
+    "Operations_80029290": {
+      "symbols": [
+        "GetPlayerToolMotionColumn",
+        "@33"
+      ],
+      "exports": {
+        "@33": "jumptable_8029E64C"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Operations_8002A0D4": {
+      "symbols": [
+        "GetResidentMotionBank"
+      ]
+    },
+    "Operations_8002A2A8": {
+      "symbols": [
+        "ResolveResidentMotionBank",
+        "@71"
+      ],
+      "exports": {
+        "@71": "jumptable_8029E870"
+      }
+    },
+    "Operations_8002AB00": {
+      "symbols": [
+        "ConstructMotionOptions"
+      ]
+    },
+    "Operations_8002AB5C": {
+      "symbols": [
+        "ConstructVariantMotionOptions"
+      ]
+    },
+    "Operations_8002D118": {
+      "symbols": [
+        "GetFishAnimationBank"
+      ]
+    },
+    "Operations_8002DCBC": {
+      "symbols": [
+        "CreateLivestockModel",
+        "@230",
+        "@229"
+      ],
+      "imports": {
+        "CreateSkinnedActorModel": "CreateSkinnedModel__FPP10ActorModelP8SkeletonP11GplResourcePv"
+      },
+      "exports": {
+        "@230": "jumptable_8029F738",
+        "@229": "jumptable_8029F7A4"
+      }
+    },
+    "Operations_8002E278": {
+      "symbols": [
+        "CreateFishModel"
+      ],
+      "imports": {
+        "BindGplTexturePalette": "Bind__11GplResourceFP14TexturePalette",
+        "CreateActorModel": "CreateModel__FPP10ActorModelP8SkeletonP11GplResourcePv"
+      }
+    },
+    "Operations_8002E330": {
+      "symbols": [
+        "ApplyLivestockPalettes"
+      ],
+      "imports": {
+        "GetTexturePaletteEntry": "Entry__14TexturePaletteFUl",
+        "SetActorModelTexture": "SetTexture__10ActorModelFUlP12TextureEntry"
+      }
+    },
+    "Operations_8002EED8": {
+      "symbols": [
+        "DestroyDogPaletteSlots",
+        "DestroyLivestockPaletteSlots"
+      ]
+    },
+    "Operations_8002F01C": {
+      "symbols": [
+        "DestroyAlternateCharacterModelSlots",
+        "DestroyAnimalModelSlots"
+      ]
+    },
+    "Operations_8002F160": {
+      "symbols": [
+        "DestroyWildAnimalModelSlots",
+        "DestroyPoultryModelSlots"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

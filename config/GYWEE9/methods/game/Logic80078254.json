@@ -1,0 +1,134 @@
+{
+  "source": "game/methods/Logic80078254.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80078254": {
+      "symbols": [
+        "ClearResidentLocationHistory"
+      ]
+    },
+    "Logic_80078320": {
+      "symbols": [
+        "MarkResidentTopicLineSeen"
+      ],
+      "imports": {
+        "__vc__10RecordBitsFUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "Logic_80078374": {
+      "symbols": [
+        "MarkChildTopicLineSeen"
+      ],
+      "imports": {
+        "__vc__10RecordBitsFUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "Logic_800783F8": {
+      "symbols": [
+        "MarkResidentGreetingLineSeen"
+      ],
+      "imports": {
+        "__vc__10RecordBitsFUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "Logic_800796D8": {
+      "symbols": [
+        "__ct__15ResidentManagerFv"
+      ],
+      "exports": {
+        "__ct__15ResidentManagerFv": "fn_800796D8"
+      },
+      "imports": {
+        "roomActorsAlias": "roomActors",
+        "__vt__10BitMask<5>": "__vt__10BitMask<3>",
+        "__vt__12ResidentMask": "lbl_802AABD0",
+        "__vt__10BitMask<1>": "__vt__10BitMask<3>",
+        "__vt__17ResidentGroupMask": "lbl_802AABC4",
+        "__ct__8HeldItemFv": "ConstructResidentHeldItemSlot",
+        "__dt__8HeldItemFv": "fn_8007B618",
+        "__vt__15ResidentHistory": "lbl_802AABB8"
+      }
+    },
+    "Logic_80079838": {
+      "symbols": [
+        "__dt__15ResidentManagerFv"
+      ],
+      "exports": {
+        "__dt__15ResidentManagerFv": "fn_80079838"
+      },
+      "imports": {
+        "__vt__15ResidentHistory": "lbl_802AABB8",
+        "Clear__15ResidentHistoryFv": "Clear__9IdHistoryFv",
+        "__dt__8HeldItemFv": "fn_8007B618",
+        "__vt__17ResidentGroupMask": "lbl_802AABC4",
+        "__vt__10BitMask<1>": "__vt__10BitMask<3>",
+        "__vt__12ResidentMask": "lbl_802AABD0",
+        "__vt__10BitMask<5>": "__vt__10BitMask<3>",
+        "roomActorsAlias": "roomActors"
+      }
+    },
+    "Logic_80079974": {
+      "symbols": [
+        "CreateResidentActors",
+        "@217"
+      ],
+      "imports": {
+        "__ct__13ResidentActorFll": "fn_800589D0"
+      },
+      "exports": {
+        "@217": "lbl_802AAB50"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_80079A64": {
+      "symbols": [
+        "DestroyResidentActors"
+      ],
+      "imports": {
+        "Clear__15ResidentHistoryFv": "Clear__9IdHistoryFv"
+      }
+    },
+    "Logic_8007B1C0": {
+      "symbols": [
+        "GetResidentHeldItem"
+      ]
+    },
+    "Logic_8007B288": {
+      "symbols": [
+        "ClearResidentHeldItem"
+      ]
+    },
+    "Logic_8007B448": {
+      "symbols": [
+        "ReleaseResidentHeldItemModel"
+      ]
+    },
+    "Logic_8007B498": {
+      "symbols": [
+        "ConfigureResidentHeldItemModel"
+      ]
+    },
+    "ResidentManagerTables": {
+      "symbols": [
+        "__vt__15ResidentHistory",
+        "__vt__17ResidentGroupMask",
+        "__vt__12ResidentMask"
+      ],
+      "exports": {
+        "__vt__15ResidentHistory": "lbl_802AABB8",
+        "__vt__17ResidentGroupMask": "lbl_802AABC4",
+        "__vt__12ResidentMask": "lbl_802AABD0"
+      },
+      "imports": {
+        "__dt__15ResidentHistoryFv": "DestroyResidentHistory",
+        "__dt__17ResidentGroupMaskFv": "fn_8007B698",
+        "__dt__12ResidentMaskFv": "fn_8007B718"
+      }
+    }
+  }
+}

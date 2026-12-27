@@ -1,0 +1,10 @@
+{
+  "source": "libs/kero/src/TRK_MINNOW_DOLPHIN/Portable/msg.c",
+  "units": {
+    "msg_8022EF94": {
+      "symbols": [
+        "TRKMessageSend"
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "source": "game/methods/Logic80133470.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80133470": {
+      "symbols": [
+        "TryQueueToolHouseDelivery"
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/mtx/vec.c",
+  "units": {
+    "vec_801B8AFC": {
+      "symbols": [
+        "PSVECScale"
+      ]
+    },
+    "vec_801B8B60": {
+      "symbols": [
+        "PSVECSquareMag"
+      ]
+    },
+    "vec_801B8B78": {
+      "symbols": [
+        "PSVECMag"
+      ],
+      "imports": {
+        "@211": "lbl_8034BEC8",
+        "@212": "lbl_8034BECC"
+      }
+    },
+    "vec_801B8C18": {
+      "symbols": [
+        "PSVECSquareDistance"
+      ]
+    },
+    "vec_801B8C40": {
+      "symbols": [
+        "PSVECDistance"
+      ],
+      "imports": {
+        "@211": "lbl_8034BEC8",
+        "@212": "lbl_8034BECC"
+      }
+    },
+    "vec_sdata2_8034BEC8": {
+      "symbols": [
+        "@211",
+        "@212"
+      ],
+      "exports": {
+        "@211": "lbl_8034BEC8",
+        "@212": "lbl_8034BECC"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2"
+}

@@ -1,0 +1,134 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/baselib/robj.cpp",
+  "extra_cflags": [
+    "-lang=c"
+  ],
+  "units": {
+    "robj_80216BA8": {
+      "symbols": [
+        "HSD_RObjGetByType"
+      ]
+    },
+    "robj_80216C00": {
+      "symbols": [
+        "HSD_RObjGetGlobalPosition"
+      ],
+      "exports": {
+        "HSD_RObjGetGlobalPosition": "fn_80216C00"
+      },
+      "imports": {
+        "@798": "lbl_80296AA8",
+        "@842": "lbl_802E77C0",
+        "@841": "lbl_80348E80",
+        "@843": "lbl_80348E88",
+        "@844": "lbl_80348E90",
+        "@847": "lbl_8034C498",
+        "@845": "lbl_8034C490"
+      }
+    },
+    "robj_802180D4": {
+      "symbols": [
+        "expEvaluate"
+      ],
+      "exports": {
+        "expEvaluate": "fn_802180D4"
+      },
+      "imports": {
+        "arg_buf": "lbl_80349D40",
+        "arg_buf_size": "lbl_80349D44",
+        "HSD_Alloc": "HSD_MemAlloc",
+        "@1544": "lbl_802E7884",
+        "@841": "lbl_80348E80",
+        "@1545": "lbl_80348EA0",
+        "@844": "lbl_80348E90",
+        "@843": "lbl_80348E88",
+        "@1546": "lbl_8034C4BC",
+        "HSD_ByteCodeEval": "HSD_ByteCodeEval",
+        "@1416": "lbl_8034C4B8"
+      }
+    },
+    "robj_80218570": {
+      "symbols": [
+        "dummy_func"
+      ],
+      "exports": {
+        "dummy_func": "fn_80218570"
+      },
+      "imports": {
+        "@893": "lbl_8034C4A4"
+      }
+    },
+    "robj_data_802E780C": {
+      "symbols": [
+        "@1303",
+        "@1304",
+        "@1305",
+        "@1417",
+        "@1463",
+        "@1544",
+        "@1658",
+        "@1704"
+      ],
+      "exports": {
+        "@1303": "lbl_802E780C",
+        "@1417": "lbl_802E7850",
+        "@1544": "lbl_802E7884"
+      },
+      "align": {
+        ".data": 4,
+        "@1304": 4,
+        "@1305": 4,
+        "@1417": 4,
+        "@1463": 4,
+        "@1658": 4,
+        "@1704": 4
+      }
+    },
+    "robj_sdata_80348E80": {
+      "symbols": [
+        "@841",
+        "@843",
+        "@844",
+        "@1134",
+        "@1448",
+        "@1545",
+        "@1557"
+      ],
+      "exports": {
+        "@841": "lbl_80348E80",
+        "@843": "lbl_80348E88",
+        "@844": "lbl_80348E90",
+        "@1134": "lbl_80348E98",
+        "@1448": "lbl_80348E9C",
+        "@1545": "lbl_80348EA0",
+        "@1557": "lbl_80348EA4"
+      },
+      "align": {
+        "@843": 4,
+        "@844": 4,
+        "@1134": 4,
+        "@1557": 4
+      }
+    },
+    "robj_sbss_80349D40": {
+      "symbols": [
+        "arg_buf",
+        "arg_buf_size"
+      ],
+      "exports": {
+        "arg_buf": "lbl_80349D40",
+        "arg_buf_size": "lbl_80349D44"
+      }
+    },
+    "robj_sdata2_8034C4B8": {
+      "symbols": [
+        "@1416",
+        "@1546"
+      ],
+      "exports": {
+        "@1416": "lbl_8034C4B8",
+        "@1546": "lbl_8034C4BC"
+      }
+    }
+  }
+}

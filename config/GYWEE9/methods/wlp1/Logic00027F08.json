@@ -1,0 +1,171 @@
+{
+  "source": "wlp1/methods/Logic00027F08.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00027F08": {
+      "symbols": [
+        "__dt__9SeedShelfFv"
+      ],
+      "exports": {
+        "__dt__9SeedShelfFv": "DestroySeedShelf"
+      },
+      "imports": {
+        "__vt__9SeedShelf": "lbl_2_data_26E8",
+        "__dt__11ShelfNumberFv": "fn_800E80A4",
+        "__vt__9MenuLabel": "lbl_802BB018",
+        "__dt__8MenuTextFv": "DestroyTextBuffer",
+        "__vt__13MenuLabelBase": "lbl_802BB05C",
+        "__vt__11MenuDraw<2>": "lbl_2_data_C90",
+        "__vt__8DrawTask": "lbl_2_data_634",
+        "__vt__19ListNode<8DrawTask>": "lbl_2_data_628",
+        "Detach__19ListNode<8DrawTask>Fv": "DetachConsoleDrawTask",
+        "__vt__14MenuLabelStyle": "lbl_802CA0E4",
+        "__dt__11MenuCaptionFv": "DestroyMenuLabel",
+        "__dt__11MenuPictureFv": "DestroyConsoleItem",
+        "__vt__4Task": "lbl_2_data_CA4",
+        "__vt__11TaskControl": "lbl_2_data_CF4",
+        "__vt__10UpdateTask": "lbl_2_data_D00",
+        "__vt__22ListNode<10UpdateTask>": "lbl_2_data_D14",
+        "Detach__22ListNode<10UpdateTask>Fv": "DetachConsoleUpdateTask",
+        "__vt__13ScheduledTask": "lbl_2_data_D20",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_2_data_D3C",
+        "Detach__25ListNode<13ScheduledTask>Fv": "DetachConsoleScheduledTask",
+        "__dt__11ShelfDialogFv": "fn_800F1260"
+      }
+    },
+    "Logic_000298D8": {
+      "symbols": [
+        "__ct__9ToolShelfFv"
+      ],
+      "exports": {
+        "__ct__9ToolShelfFv": "fn_2_298D8"
+      },
+      "imports": {
+        "__ct__11ShelfDialogFv": "fn_800F121C",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_2_data_D3C",
+        "__vt__13ScheduledTask": "lbl_2_data_D20",
+        "__vt__8DrawTask": "lbl_2_data_634",
+        "__vt__4Task": "lbl_2_data_CA4",
+        "__vt__9ToolShelf": "lbl_2_data_2E04",
+        "__vt__22ListNode<10UpdateTask>": "lbl_2_data_D14",
+        "__vt__10UpdateTask": "lbl_2_data_D00",
+        "__vt__11TaskControl": "lbl_2_data_CF4",
+        "__ct__11MenuPictureFv": "ConstructDefaultMenuPicture",
+        "__dt__11MenuPictureFv": "DestroyConsoleItem",
+        "__vt__19ListNode<8DrawTask>": "lbl_2_data_628",
+        "__ct__7MenuTabFv": "fn_800EC138",
+        "__dt__7MenuTabFv": "DestroyConsoleMenuTab",
+        "__ct__9MenuLabelFv": "ConstructNamedLabel",
+        "__ct__9MenuArrowFlP3AgclllPv": "fn_800E5FC0",
+        "@138": "lbl_2_rodata_1394"
+      }
+    },
+    "Logic_00029B10": {
+      "symbols": [
+        "__dt__9ToolShelfFv"
+      ],
+      "exports": {
+        "__dt__9ToolShelfFv": "DestroyToolShelf"
+      },
+      "imports": {
+        "__vt__9ToolShelf": "lbl_2_data_2E04",
+        "__dt__9MenuArrowFv": "fn_800E616C",
+        "__vt__9MenuLabel": "lbl_802BB018",
+        "__dt__8MenuTextFv": "DestroyTextBuffer",
+        "__vt__13MenuLabelBase": "lbl_802BB05C",
+        "__vt__11MenuDraw<2>": "lbl_2_data_C90",
+        "__vt__8DrawTask": "lbl_2_data_634",
+        "__vt__19ListNode<8DrawTask>": "lbl_2_data_628",
+        "Detach__19ListNode<8DrawTask>Fv": "DetachConsoleDrawTask",
+        "__vt__14MenuLabelStyle": "lbl_802CA0E4",
+        "__dt__11MenuCaptionFv": "DestroyMenuLabel",
+        "__dt__11MenuPictureFv": "DestroyConsoleItem",
+        "__dt__7MenuTabFv": "DestroyConsoleMenuTab",
+        "__vt__4Task": "lbl_2_data_CA4",
+        "__vt__11TaskControl": "lbl_2_data_CF4",
+        "__vt__10UpdateTask": "lbl_2_data_D00",
+        "__vt__22ListNode<10UpdateTask>": "lbl_2_data_D14",
+        "Detach__22ListNode<10UpdateTask>Fv": "DetachConsoleUpdateTask",
+        "__vt__13ScheduledTask": "lbl_2_data_D20",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_2_data_D3C",
+        "Detach__25ListNode<13ScheduledTask>Fv": "DetachConsoleScheduledTask",
+        "__dt__11ShelfDialogFv": "fn_800F1260"
+      }
+    },
+    "Logic_00027F08Vtable": {
+      "symbols": [
+        "__vt__9SeedShelf"
+      ],
+      "exports": {
+        "__vt__9SeedShelf": "lbl_2_data_26E8"
+      },
+      "imports": {
+        "Tick__13ScheduledTaskFUl": "SkipConsoleTaskTick",
+        "EndUpdate__13ScheduledTaskFUl": "SkipConsoleTaskEndUpdate",
+        "Unlink__13ScheduledTaskFv": "UnlinkConsoleScheduledTask",
+        "@24@__dt__9SeedShelfFv": "fn_2_29884",
+        "@24@Draw__9SeedShelfFUl": "fn_2_2987C",
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "@48@__dt__9SeedShelfFv": "fn_2_2988C",
+        "LateUpdate__10UpdateTaskFUl": "SkipConsoleTaskLateUpdate",
+        "Unlink__10UpdateTaskFv": "UnlinkConsoleUpdateTask",
+        "@72@__dt__9SeedShelfFv": "fn_2_29894",
+        "@8704@32@OnFinish__9SeedShelfFRCl": "fn_2_2989C",
+        "@8704@32@OnStart__9SeedShelfFRC11MenuRequest": "fn_2_298B0",
+        "Open__11ShelfDialogFllll": "ShowMenuDialog",
+        "HandleInput__11ShelfDialogFUlUl": "TickMenuDialog",
+        "Dispatch__11ShelfDialogFv": "fn_800F12C0",
+        "Close__11ShelfDialogFv": "CancelMenuDialog",
+        "Queue__11ShelfDialogFlll": "QueueMenuDialog",
+        "@8704@32@__dt__9SeedShelfFv": "fn_2_298C4",
+        "OnFinish__9SeedShelfFRCl": "HandleSeedShelfChoice",
+        "OnStart__9SeedShelfFRC11MenuRequest": "ShowSeedShelfMessage",
+        "Draw__9SeedShelfFUl": "DrawSeedShelf",
+        "BeginUpdate__9SeedShelfFUl": "UpdateSeedShelf",
+        "__dt__9SeedShelfFv": "DestroySeedShelf"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_000298D8Vtable": {
+      "symbols": [
+        "__vt__9ToolShelf"
+      ],
+      "exports": {
+        "__vt__9ToolShelf": "lbl_2_data_2E04"
+      },
+      "imports": {
+        "Tick__13ScheduledTaskFUl": "SkipConsoleTaskTick",
+        "EndUpdate__13ScheduledTaskFUl": "SkipConsoleTaskEndUpdate",
+        "Unlink__13ScheduledTaskFv": "UnlinkConsoleScheduledTask",
+        "@24@__dt__9ToolShelfFv": "fn_2_2BE08",
+        "@24@Draw__9ToolShelfFUl": "fn_2_2BE00",
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "@48@__dt__9ToolShelfFv": "fn_2_2BE10",
+        "LateUpdate__10UpdateTaskFUl": "SkipConsoleTaskLateUpdate",
+        "Unlink__10UpdateTaskFv": "UnlinkConsoleUpdateTask",
+        "@72@__dt__9ToolShelfFv": "fn_2_2BE18",
+        "@6452@32@OnFinish__9ToolShelfFRCl": "fn_2_2BE20",
+        "@6452@32@OnStart__9ToolShelfFRC11MenuRequest": "fn_2_2BE34",
+        "Open__11ShelfDialogFllll": "ShowMenuDialog",
+        "HandleInput__11ShelfDialogFUlUl": "TickMenuDialog",
+        "Dispatch__11ShelfDialogFv": "fn_800F12C0",
+        "Close__11ShelfDialogFv": "CancelMenuDialog",
+        "Queue__11ShelfDialogFlll": "QueueMenuDialog",
+        "@6452@32@__dt__9ToolShelfFv": "fn_2_2BE48",
+        "OnFinish__9ToolShelfFRCl": "HandleToolShelfChoice",
+        "OnStart__9ToolShelfFRC11MenuRequest": "ShowToolShelfMessage",
+        "Draw__9ToolShelfFUl": "DrawToolShelf",
+        "BeginUpdate__9ToolShelfFUl": "UpdateToolShelf",
+        "__dt__9ToolShelfFv": "DestroyToolShelf"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

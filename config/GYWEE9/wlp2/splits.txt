@@ -1,0 +1,2190 @@
+Sections:
+	.text       type:code align:4
+	.ctors      type:rodata align:4
+	.dtors      type:rodata align:4
+	.rodata     type:rodata align:32
+	.data       type:data align:32
+	.bss        type:bss align:8
+
+wlp2/states/Compass_803EFF30Data.cpp:
+	.data       start:0x00000000 end:0x00000030 align:4
+
+wlp2/methods/RoomCameraSettings.cpp:
+	.data       start:0x00000030 end:0x000007D8
+
+wlp2/methods/Data_000007D8.cpp:
+	.data       start:0x000007D8 end:0x000007E6 align:4
+
+wlp2/methods/Vtables_000007E8.cpp:
+	.data       start:0x000007E8 end:0x00000838 align:4
+
+wlp2/methods/Vtables_00000838.cpp:
+	.data       start:0x00000838 end:0x0000089C align:4
+
+wlp2/methods/Vtables_0000089C.cpp:
+	.data       start:0x0000089C end:0x0000092C align:4
+
+wlp2/methods/Vtables_0000092C.cpp:
+	.data       start:0x0000092C end:0x0000095C align:4
+
+wlp2/methods/Vtables_0000095C.cpp:
+	.data       start:0x0000095C end:0x00000978 align:4
+
+wlp2/methods/Vtables_00000978.cpp:
+	.data       start:0x00000978 end:0x00000984 align:4
+
+wlp2/methods/Vtables_00000984.cpp:
+	.data       start:0x00000984 end:0x00000998 align:4
+
+wlp2/methods/Vtables_00000998.cpp:
+	.data       start:0x00000998 end:0x000009A4 align:4
+
+wlp2/methods/Vtables_000009A4.cpp:
+	.data       start:0x000009A4 end:0x000009B8 align:4
+
+wlp2/methods/Vtables_000009B8.cpp:
+	.data       start:0x000009B8 end:0x00000A14 align:4
+
+wlp2/methods/Vtables_00000A14.cpp:
+	.data       start:0x00000A14 end:0x00000A44 align:4
+
+wlp2/methods/Constants_00000000.cpp:
+	.rodata     start:0x00000000 end:0x0000002C align:4
+
+wlp2/methods/Constants_00000030.cpp:
+	.rodata     start:0x00000030 end:0x00000054
+
+wlp2/methods/Constants_00000060.cpp:
+	.rodata     start:0x00000060 end:0x00000074 align:32
+
+wlp2/methods/Logic_00000000.cpp:
+	.text       start:0x00000000 end:0x000009B0
+
+wlp2/methods/Logic_000009B0.cpp:
+	.text       start:0x000009B0 end:0x00000CE0
+
+wlp2/methods/Leaf_00000CE0.cpp:
+	.text       start:0x00000CE0 end:0x00000CE8
+
+wlp2/methods/Logic_00000CE8.cpp:
+	.text       start:0x00000CE8 end:0x00000D24
+
+wlp2/methods/Destroy_00000D24.cpp:
+	.text       start:0x00000D24 end:0x00000D6C
+
+wlp2/methods/Leaf_00000D6C.cpp:
+	.text       start:0x00000D6C end:0x00000D7C
+
+wlp2/methods/Logic_00000D7C.cpp:
+	.text       start:0x00000D7C end:0x00000E38
+
+wlp2/methods/Logic_00000E38.cpp:
+	.text       start:0x00000E38 end:0x00000FC8
+
+wlp2/methods/Leaf_00000FC8.cpp:
+	.text       start:0x00000FC8 end:0x00000FD8
+
+wlp2/methods/Logic_00000FD8.cpp:
+	.text       start:0x00000FD8 end:0x00001090
+
+wlp2/methods/Logic_00001090.cpp:
+	.text       start:0x00001090 end:0x00001148
+
+wlp2/methods/Logic_00001148.cpp:
+	.text       start:0x00001148 end:0x00001200
+
+wlp2/methods/Destroy_00001200.cpp:
+	.text       start:0x00001200 end:0x0000125C
+
+wlp2/methods/Logic_0000125C.cpp:
+	.text       start:0x0000125C end:0x00001340
+
+wlp2/methods/Destroy_00001340.cpp:
+	.text       start:0x00001340 end:0x000015C4
+
+wlp2/methods/Lists_000015C4.cpp:
+	.text       start:0x000015C4 end:0x00001730
+
+wlp2/states/Compass_803EFF30.cpp:
+	.text       start:0x00001730 end:0x000017F8
+	.ctors      start:0x00000000 end:0x00000004
+
+wlp2/methods/Adjust_000017F8.cpp:
+	.text       start:0x000017F8 end:0x000018C0
+
+wlp2/methods/Leaf_000018C0.cpp:
+	.text       start:0x000018C0 end:0x000018C8
+
+wlp2/methods/Destroy_000018C8.cpp:
+	.text       start:0x000018C8 end:0x0000197C
+
+wlp2/methods/Actions_0000197C.cpp:
+	.text       start:0x0000197C end:0x0000199C
+
+wlp2/methods/Leaf_0000199C.cpp:
+	.text       start:0x0000199C end:0x000019AC
+
+wlp2/methods/Destroy_000019AC.cpp:
+	.text       start:0x000019AC end:0x00001A18
+
+wlp2/methods/Actions_00001A18.cpp:
+	.text       start:0x00001A18 end:0x00001A38
+
+wlp2/methods/Leaf_00001A38.cpp:
+	.text       start:0x00001A38 end:0x00001A40
+
+wlp2/methods/Destroy_00001A40.cpp:
+	.text       start:0x00001A40 end:0x00001AAC
+
+wlp2/methods/Actions_00001AAC.cpp:
+	.text       start:0x00001AAC end:0x00001ACC
+
+wlp2/methods/Leaf_00001ACC.cpp:
+	.text       start:0x00001ACC end:0x00001AD4
+
+wlp2/methods/Logic_00001AD4.cpp:
+	.text       start:0x00001AD4 end:0x00001BE4
+
+wlp2/methods/Destroy_00001BE4.cpp:
+	.text       start:0x00001BE4 end:0x00001C2C
+
+wlp2/methods/Logic_00001C2C.cpp:
+	.text       start:0x00001C2C end:0x00001DDC
+	.bss        start:0x00000000 end:0x0000004C
+
+wlp2/methods/Logic_00001DDC.cpp:
+	.text       start:0x00001DDC end:0x00001EC4
+
+wlp2/methods/Logic_00001EC4.cpp:
+	.text       start:0x00001EC4 end:0x00001F80
+
+wlp2/methods/Logic_00001F80.cpp:
+	.text       start:0x00001F80 end:0x0000208C
+
+wlp2/methods/States_0000208C.cpp:
+	.text       start:0x0000208C end:0x00002154
+
+wlp2/methods/Logic_00002154.cpp:
+	.text       start:0x00002154 end:0x0000235C
+
+wlp2/methods/Logic_0000235C.cpp:
+	.text       start:0x0000235C end:0x0000245C
+
+wlp2/methods/Logic_0000245C.cpp:
+	.text       start:0x0000245C end:0x00002510
+
+wlp2/methods/Logic_00002510.cpp:
+	.text       start:0x00002510 end:0x000025B8
+
+wlp2/methods/Logic_000025B8.cpp:
+	.text       start:0x000025B8 end:0x00002660
+
+wlp2/methods/Logic_00002660.cpp:
+	.text       start:0x00002660 end:0x0000274C
+
+wlp2/methods/Leaf_0000274C.cpp:
+	.text       start:0x0000274C end:0x00002760
+
+wlp2/methods/States_00002760.cpp:
+	.text       start:0x00002760 end:0x000027F0
+
+wlp2/methods/Leaf_000027F0.cpp:
+	.text       start:0x000027F0 end:0x00002804
+
+wlp2/methods/Actions_00002804.cpp:
+	.text       start:0x00002804 end:0x00002824
+
+wlp2/methods/Logic_00002824.cpp:
+	.text       start:0x00002824 end:0x000028E0
+
+wlp2/methods/Logic_000028E0.cpp:
+	.text       start:0x000028E0 end:0x0000299C
+
+wlp2/methods/Logic_0000299C.cpp:
+	.text       start:0x0000299C end:0x00002B94
+
+wlp2/states/DigGroundStates.cpp:
+	.text       start:0x00002B94 end:0x00002C84
+	.ctors      start:0x00000004 end:0x00000008
+	.data       start:0x00000A48 end:0x00000AD8
+
+wlp2/methods/DigRolls.cpp:
+	.data       start:0x00000AD8 end:0x00000AE8
+
+wlp2/methods/Logic_00002C84.cpp:
+	.text       start:0x00002C84 end:0x00002D0C
+	.data       start:0x00000AE8 end:0x00000B60 align:4
+
+wlp2/states/Compass_803F1C54Data.cpp:
+	.data       start:0x00000B60 end:0x00000B90 align:4
+
+wlp2/methods/Data_00000B90.cpp:
+	.data       start:0x00000B90 end:0x00000BB7 align:4
+
+wlp2/methods/Data_00000BC0.cpp:
+	.data       start:0x00000BC0 end:0x00000BD0 align:32
+
+wlp2/methods/Vtables_00000BD0.cpp:
+	.data       start:0x00000BD0 end:0x00000C24 align:4
+
+wlp2/methods/Logic_00002D0C.cpp:
+	.text       start:0x00002D0C end:0x00002E34
+
+wlp2/methods/Logic_00002E34.cpp:
+	.text       start:0x00002E34 end:0x00002F88
+
+wlp2/methods/Logic_00002F88.cpp:
+	.text       start:0x00002F88 end:0x00003060
+
+wlp2/methods/Actions_00003060.cpp:
+	.text       start:0x00003060 end:0x000030B4
+
+wlp2/methods/Logic_000030B4.cpp:
+	.text       start:0x000030B4 end:0x00003160
+
+wlp2/methods/Actions_00003160.cpp:
+	.text       start:0x00003160 end:0x000031EC
+
+wlp2/methods/Updates_000031EC.cpp:
+	.text       start:0x000031EC end:0x000033BC
+
+wlp2/methods/Logic_000033BC.cpp:
+	.text       start:0x000033BC end:0x00003454
+
+wlp2/states/Compass_803F1C54.cpp:
+	.text       start:0x00003454 end:0x0000351C
+	.ctors      start:0x00000008 end:0x0000000C
+
+wlp2/methods/Adjust_0000351C.cpp:
+	.text       start:0x0000351C end:0x0000353C
+
+wlp2/methods/Destroy_0000353C.cpp:
+	.text       start:0x0000353C end:0x0000359C
+
+wlp2/methods/Logic_0000359C.cpp:
+	.text       start:0x0000359C end:0x00003654
+
+wlp2/methods/Logic_00003654.cpp:
+	.text       start:0x00003654 end:0x00003864
+
+wlp2/methods/Logic_00003864.cpp:
+	.text       start:0x00003864 end:0x00003C14
+
+wlp2/methods/Logic_00003C14.cpp:
+	.text       start:0x00003C14 end:0x00003EAC
+
+wlp2/methods/Logic_00003EAC.cpp:
+	.text       start:0x00003EAC end:0x00004000
+
+wlp2/methods/Logic_00004000.cpp:
+	.text       start:0x00004000 end:0x00004BCC
+
+wlp2/methods/Logic_00004BCC.cpp:
+	.text       start:0x00004BCC end:0x00004E38
+
+wlp2/methods/Logic_00004E38.cpp:
+	.text       start:0x00004E38 end:0x00005244
+
+wlp2/methods/Logic_00005244.cpp:
+	.text       start:0x00005244 end:0x0000602C
+
+wlp2/methods/Actions_0000602C.cpp:
+	.text       start:0x0000602C end:0x00006050
+
+wlp2/methods/Leaf_00006050.cpp:
+	.text       start:0x00006050 end:0x00006058
+
+wlp2/methods/Logic_00006058.cpp:
+	.text       start:0x00006058 end:0x0000623C
+
+wlp2/methods/Actions_0000623C.cpp:
+	.text       start:0x0000623C end:0x00006290
+
+wlp2/methods/Logic_00006290.cpp:
+	.text       start:0x00006290 end:0x000062E4
+
+wlp2/methods/Destroy_000062E4.cpp:
+	.text       start:0x000062E4 end:0x0000641C
+
+wlp2/methods/Lists_0000641C.cpp:
+	.text       start:0x0000641C end:0x00006484
+
+wlp2/methods/Lists_00006484.cpp:
+	.text       start:0x00006484 end:0x00006538
+
+wlp2/RoomPlacement.cpp:
+	.text       start:0x00006538 end:0x00006B68
+	.ctors      start:0x0000000C end:0x00000010
+	.rodata     start:0x00000078 end:0x000015C8
+	.data       start:0x00000C28 end:0x00002870
+
+wlp2/methods/RoomArchives.cpp:
+	.rodata     start:0x000015C8 end:0x00001620 align:4
+	.data       start:0x00002870 end:0x000032D4 align:4
+
+wlp2/methods/Data_000032D4.cpp:
+	.data       start:0x000032D4 end:0x000033F8 align:4
+
+wlp2/methods/Data_000033F8.cpp:
+	.data       start:0x000033F8 end:0x00003490 align:4
+
+wlp2/methods/Vtables_00003490.cpp:
+	.data       start:0x00003490 end:0x00003508 align:4
+
+wlp2/methods/Vtables_00003508.cpp:
+	.data       start:0x00003508 end:0x00003514 align:4
+
+wlp2/methods/Constants_00001620.cpp:
+	.rodata     start:0x00001620 end:0x00001624 align:4
+
+wlp2/methods/Constants_00001624.cpp:
+	.rodata     start:0x00001624 end:0x00001628 align:4
+
+wlp2/methods/Constants_00001628.cpp:
+	.rodata     start:0x00001628 end:0x00001640 align:4
+
+wlp2/methods/HybridTransform.cpp:
+	.rodata     start:0x00001640 end:0x00001658
+
+wlp2/methods/Constants_00001658.cpp:
+	.rodata     start:0x00001658 end:0x00001680
+
+wlp2/methods/HybridOrigin.cpp:
+	.rodata     start:0x00001680 end:0x0000168C
+
+wlp2/methods/Constants_0000168C.cpp:
+	.rodata     start:0x0000168C end:0x00001690 align:4
+
+wlp2/methods/Constants_00001690.cpp:
+	.rodata     start:0x00001690 end:0x0000169C align:4
+
+wlp2/methods/Constants_0000169C.cpp:
+	.rodata     start:0x0000169C end:0x000016B4 align:4
+
+wlp2/methods/HybridFade.cpp:
+	.rodata     start:0x000016B4 end:0x000016BC align:4
+
+wlp2/methods/Constants_000016BC.cpp:
+	.rodata     start:0x000016BC end:0x000016D4 align:4
+
+wlp2/methods/HybridResultFade.cpp:
+	.rodata     start:0x000016D4 end:0x000016DC align:4
+
+wlp2/methods/Constants_000016DC.cpp:
+	.rodata     start:0x000016DC end:0x000016F4 align:4
+
+wlp2/methods/Constants_000016F8.cpp:
+	.rodata     start:0x000016F8 end:0x00001720
+
+wlp2/methods/Adjust_00006B68.cpp:
+	.text       start:0x00006B68 end:0x00006B88
+
+wlp2/methods/Destroy_00006B88.cpp:
+	.text       start:0x00006B88 end:0x00006BD0
+
+wlp2/ObjectTree.cpp:
+	.text       start:0x00006BD0 end:0x00007620
+
+wlp2/methods/Leaf_00007620.cpp:
+	.text       start:0x00007620 end:0x00007630
+
+wlp2/methods/Logic_00007630.cpp:
+	.text       start:0x00007630 end:0x00007990
+
+wlp2/methods/Logic_00007990.cpp:
+	.text       start:0x00007990 end:0x00007B54
+
+wlp2/methods/States_00007B54.cpp:
+	.text       start:0x00007B54 end:0x00007C4C
+
+wlp2/methods/Logic_00007C4C.cpp:
+	.text       start:0x00007C4C end:0x00007E34
+
+wlp2/methods/Actions_00007E34.cpp:
+	.text       start:0x00007E34 end:0x00007E5C
+
+wlp2/methods/Leaf_00007E5C.cpp:
+	.text       start:0x00007E5C end:0x00007E70
+
+wlp2/methods/States_00007E70.cpp:
+	.text       start:0x00007E70 end:0x00007EAC
+
+wlp2/methods/Logic_00007EAC.cpp:
+	.text       start:0x00007EAC end:0x00008298
+
+wlp2/methods/Logic_00008298.cpp:
+	.text       start:0x00008298 end:0x0000838C
+
+wlp2/methods/Actions_0000838C.cpp:
+	.text       start:0x0000838C end:0x000083A0
+
+wlp2/methods/Logic_000083A0.cpp:
+	.text       start:0x000083A0 end:0x00008494
+
+wlp2/methods/Logic_00008494.cpp:
+	.text       start:0x00008494 end:0x0000856C
+
+wlp2/methods/Leaf_0000856C.cpp:
+	.text       start:0x0000856C end:0x00008574
+
+wlp2/methods/Actions_00008574.cpp:
+	.text       start:0x00008574 end:0x000085B8
+
+wlp2/methods/Logic_000085B8.cpp:
+	.text       start:0x000085B8 end:0x00008688
+
+wlp2/methods/Logic_00008688.cpp:
+	.text       start:0x00008688 end:0x000089A8
+
+wlp2/methods/Logic_000089A8.cpp:
+	.text       start:0x000089A8 end:0x00008C0C
+
+wlp2/methods/States_00008C0C.cpp:
+	.text       start:0x00008C0C end:0x00008C4C
+
+wlp2/methods/Logic_00008C4C.cpp:
+	.text       start:0x00008C4C end:0x00008D9C
+
+wlp2/methods/Logic_00008D9C.cpp:
+	.text       start:0x00008D9C end:0x00008E0C
+
+wlp2/methods/Logic_00008E0C.cpp:
+	.text       start:0x00008E0C end:0x00008E7C
+
+wlp2/methods/Actions_00008E7C.cpp:
+	.text       start:0x00008E7C end:0x00008F64
+
+wlp2/methods/Logic_00008F64.cpp:
+	.text       start:0x00008F64 end:0x00009688
+
+wlp2/methods/Actions_00009688.cpp:
+	.text       start:0x00009688 end:0x000096A4
+
+wlp2/methods/Logic_000096A4.cpp:
+	.text       start:0x000096A4 end:0x000097D8
+
+wlp2/methods/Actions_000097D8.cpp:
+	.text       start:0x000097D8 end:0x000097EC
+
+wlp2/methods/Logic_000097EC.cpp:
+	.text       start:0x000097EC end:0x00009B98
+
+wlp2/methods/Actions_00009B98.cpp:
+	.text       start:0x00009B98 end:0x00009C1C
+
+wlp2/methods/States_00009C1C.cpp:
+	.text       start:0x00009C1C end:0x00009CDC
+
+wlp2/methods/Logic_00009CDC.cpp:
+	.text       start:0x00009CDC end:0x00009EE4
+
+wlp2/methods/Logic_00009EE4.cpp:
+	.text       start:0x00009EE4 end:0x0000A008
+
+wlp2/methods/Logic_0000A008.cpp:
+	.text       start:0x0000A008 end:0x0000A214
+
+wlp2/methods/Actions_0000A214.cpp:
+	.text       start:0x0000A214 end:0x0000A310
+
+wlp2/methods/Operations_0000A310.cpp:
+	.text       start:0x0000A310 end:0x0000A338
+
+wlp2/methods/Logic_0000A338.cpp:
+	.text       start:0x0000A338 end:0x0000A550
+
+wlp2/methods/Actions_0000A550.cpp:
+	.text       start:0x0000A550 end:0x0000A5B8
+
+wlp2/methods/Logic_0000A5B8.cpp:
+	.text       start:0x0000A5B8 end:0x0000A87C
+
+wlp2/states/RoomStates803F907C.cpp:
+	.text       start:0x0000A87C end:0x0000BC18
+	.ctors      start:0x00000010 end:0x00000014
+	.data       start:0x00003518 end:0x00004238
+
+wlp2/methods/HybridChoices.cpp:
+	.data       start:0x00004238 end:0x000042C0
+
+wlp2/methods/Data_000042C0.cpp:
+	.data       start:0x000042C0 end:0x000042E8 align:4
+
+wlp2/methods/HybridGaugeChanges.cpp:
+	.data       start:0x000042E8 end:0x00004308
+
+wlp2/methods/Vtables_00004308.cpp:
+	.data       start:0x00004308 end:0x00004314 align:4
+
+wlp2/methods/Vtables_00004314.cpp:
+	.data       start:0x00004314 end:0x000043B8 align:4
+
+wlp2/methods/HybridAnimations.cpp:
+	.data       start:0x000043B8 end:0x000043D8
+
+wlp2/methods/Data_000043D8.cpp:
+	.data       start:0x000043D8 end:0x000044E0 align:4
+
+wlp2/methods/HybridResultAnimation.cpp:
+	.data       start:0x000044E0 end:0x000044E8
+
+wlp2/methods/Vtables_000044E8.cpp:
+	.data       start:0x000044E8 end:0x000044F4 align:4
+
+wlp2/methods/HybridRolls.cpp:
+	.data       start:0x000044F8 end:0x00004508
+
+wlp2/methods/HybridRules.cpp:
+	.data       start:0x00004508 end:0x00004694
+
+wlp2/methods/Vtables_00004694.cpp:
+	.data       start:0x00004694 end:0x000046A0 align:4
+
+wlp2/methods/Vtables_000046A0.cpp:
+	.data       start:0x000046A0 end:0x000046AC align:4
+
+wlp2/methods/Adjust_0000BC18.cpp:
+	.text       start:0x0000BC18 end:0x0000BCAC
+
+wlp2/methods/Leaf_0000BCAC.cpp:
+	.text       start:0x0000BCAC end:0x0000BCC0
+
+wlp2/methods/Destroy_0000BCC0.cpp:
+	.text       start:0x0000BCC0 end:0x0000BD08
+
+wlp2/methods/States_0000BD08.cpp:
+	.text       start:0x0000BD08 end:0x0000BD44
+
+wlp2/methods/Leaf_0000BD44.cpp:
+	.text       start:0x0000BD44 end:0x0000BD4C
+
+wlp2/methods/Logic_0000BD4C.cpp:
+	.text       start:0x0000BD4C end:0x0000BDF0
+
+wlp2/methods/Actions_0000BDF0.cpp:
+	.text       start:0x0000BDF0 end:0x0000BE2C
+
+wlp2/methods/Updates_0000BE2C.cpp:
+	.text       start:0x0000BE2C end:0x0000BE84
+
+wlp2/methods/Leaf_0000BE84.cpp:
+	.text       start:0x0000BE84 end:0x0000BE8C
+
+wlp2/methods/Logic_0000BE8C.cpp:
+	.text       start:0x0000BE8C end:0x0000BFD0
+
+wlp2/methods/Leaf_0000BFD0.cpp:
+	.text       start:0x0000BFD0 end:0x0000BFD8
+
+wlp2/methods/Actions_0000BFD8.cpp:
+	.text       start:0x0000BFD8 end:0x0000C024
+
+wlp2/methods/Leaf_0000C024.cpp:
+	.text       start:0x0000C024 end:0x0000C02C
+
+wlp2/methods/Updates_0000C02C.cpp:
+	.text       start:0x0000C02C end:0x0000C154
+
+wlp2/methods/Leaf_0000C154.cpp:
+	.text       start:0x0000C154 end:0x0000C15C
+
+wlp2/methods/Actions_0000C15C.cpp:
+	.text       start:0x0000C15C end:0x0000C1A8
+
+wlp2/methods/Logic_0000C1A8.cpp:
+	.text       start:0x0000C1A8 end:0x0000C1F0
+
+wlp2/methods/Leaf_0000C1F0.cpp:
+	.text       start:0x0000C1F0 end:0x0000C1F8
+
+wlp2/methods/Actions_0000C1F8.cpp:
+	.text       start:0x0000C1F8 end:0x0000C23C
+
+wlp2/methods/Leaf_0000C23C.cpp:
+	.text       start:0x0000C23C end:0x0000C244
+
+wlp2/methods/Handlers_0000C244.cpp:
+	.text       start:0x0000C244 end:0x0000C294
+
+wlp2/methods/Leaf_0000C294.cpp:
+	.text       start:0x0000C294 end:0x0000C29C
+
+wlp2/methods/Logic_0000C29C.cpp:
+	.text       start:0x0000C29C end:0x0000C344
+
+wlp2/methods/Leaf_0000C344.cpp:
+	.text       start:0x0000C344 end:0x0000C360
+
+wlp2/methods/Actions_0000C360.cpp:
+	.text       start:0x0000C360 end:0x0000C388
+
+wlp2/methods/Logic_0000C388.cpp:
+	.text       start:0x0000C388 end:0x0000C3D0
+
+wlp2/methods/Leaf_0000C3D0.cpp:
+	.text       start:0x0000C3D0 end:0x0000C3D8
+
+wlp2/methods/Operations_0000C3D8.cpp:
+	.text       start:0x0000C3D8 end:0x0000C470
+
+wlp2/methods/Leaf_0000C470.cpp:
+	.text       start:0x0000C470 end:0x0000C478
+
+wlp2/methods/Operations_0000C478.cpp:
+	.text       start:0x0000C478 end:0x0000C500
+
+wlp2/methods/Leaf_0000C500.cpp:
+	.text       start:0x0000C500 end:0x0000C508
+
+wlp2/methods/Actions_0000C508.cpp:
+	.text       start:0x0000C508 end:0x0000C5E4
+
+wlp2/methods/Leaf_0000C5E4.cpp:
+	.text       start:0x0000C5E4 end:0x0000C5EC
+
+wlp2/methods/Handlers_0000C5EC.cpp:
+	.text       start:0x0000C5EC end:0x0000C680
+
+wlp2/methods/Leaf_0000C680.cpp:
+	.text       start:0x0000C680 end:0x0000C688
+
+wlp2/methods/Actions_0000C688.cpp:
+	.text       start:0x0000C688 end:0x0000C710
+
+wlp2/methods/Leaf_0000C710.cpp:
+	.text       start:0x0000C710 end:0x0000C720
+
+wlp2/methods/Logic_0000C720.cpp:
+	.text       start:0x0000C720 end:0x0000C820
+
+wlp2/methods/Actions_0000C820.cpp:
+	.text       start:0x0000C820 end:0x0000C86C
+
+wlp2/methods/Leaf_0000C86C.cpp:
+	.text       start:0x0000C86C end:0x0000C87C
+
+wlp2/methods/Logic_0000C87C.cpp:
+	.text       start:0x0000C87C end:0x0000C97C
+
+wlp2/methods/Logic_0000C97C.cpp:
+	.text       start:0x0000C97C end:0x0000CA50
+
+wlp2/methods/Leaf_0000CA50.cpp:
+	.text       start:0x0000CA50 end:0x0000CA58
+
+wlp2/methods/Logic_0000CA58.cpp:
+	.text       start:0x0000CA58 end:0x0000CB54
+
+wlp2/methods/Leaf_0000CB54.cpp:
+	.text       start:0x0000CB54 end:0x0000CB5C
+
+wlp2/methods/Actions_0000CB5C.cpp:
+	.text       start:0x0000CB5C end:0x0000CBF4
+
+wlp2/methods/Leaf_0000CBF4.cpp:
+	.text       start:0x0000CBF4 end:0x0000CBFC
+
+wlp2/methods/Actions_0000CBFC.cpp:
+	.text       start:0x0000CBFC end:0x0000CC24
+
+wlp2/methods/Leaf_0000CC24.cpp:
+	.text       start:0x0000CC24 end:0x0000CC2C
+
+wlp2/methods/Actions_0000CC2C.cpp:
+	.text       start:0x0000CC2C end:0x0000CC80
+
+wlp2/methods/Leaf_0000CC80.cpp:
+	.text       start:0x0000CC80 end:0x0000CC88
+
+wlp2/methods/Logic_0000CC88.cpp:
+	.text       start:0x0000CC88 end:0x0000CD20
+
+wlp2/methods/Leaf_0000CD20.cpp:
+	.text       start:0x0000CD20 end:0x0000CD28
+
+wlp2/methods/Actions_0000CD28.cpp:
+	.text       start:0x0000CD28 end:0x0000CDA4
+
+wlp2/methods/Leaf_0000CDA4.cpp:
+	.text       start:0x0000CDA4 end:0x0000CDAC
+
+wlp2/methods/Logic_0000CDAC.cpp:
+	.text       start:0x0000CDAC end:0x0000CE60
+
+wlp2/methods/Leaf_0000CE60.cpp:
+	.text       start:0x0000CE60 end:0x0000CE68
+
+wlp2/methods/Actions_0000CE68.cpp:
+	.text       start:0x0000CE68 end:0x0000CEF4
+
+wlp2/methods/Leaf_0000CEF4.cpp:
+	.text       start:0x0000CEF4 end:0x0000CEFC
+
+wlp2/methods/Logic_0000CEFC.cpp:
+	.text       start:0x0000CEFC end:0x0000CF58
+
+wlp2/methods/Leaf_0000CF58.cpp:
+	.text       start:0x0000CF58 end:0x0000CF60
+
+wlp2/methods/Actions_0000CF60.cpp:
+	.text       start:0x0000CF60 end:0x0000CFC8
+
+wlp2/methods/Leaf_0000CFC8.cpp:
+	.text       start:0x0000CFC8 end:0x0000CFD0
+
+wlp2/methods/Logic_0000CFD0.cpp:
+	.text       start:0x0000CFD0 end:0x0000D074
+
+wlp2/methods/Leaf_0000D074.cpp:
+	.text       start:0x0000D074 end:0x0000D07C
+
+wlp2/methods/Handlers_0000D07C.cpp:
+	.text       start:0x0000D07C end:0x0000D0F0
+
+wlp2/methods/Leaf_0000D0F0.cpp:
+	.text       start:0x0000D0F0 end:0x0000D0F8
+
+wlp2/methods/Logic_0000D0F8.cpp:
+	.text       start:0x0000D0F8 end:0x0000D34C
+
+wlp2/methods/Leaf_0000D34C.cpp:
+	.text       start:0x0000D34C end:0x0000D354
+
+wlp2/methods/Actions_0000D354.cpp:
+	.text       start:0x0000D354 end:0x0000D3C4
+
+wlp2/methods/Leaf_0000D3C4.cpp:
+	.text       start:0x0000D3C4 end:0x0000D3CC
+
+wlp2/methods/Handlers_0000D3CC.cpp:
+	.text       start:0x0000D3CC end:0x0000D460
+
+wlp2/methods/Leaf_0000D460.cpp:
+	.text       start:0x0000D460 end:0x0000D468
+
+wlp2/methods/Actions_0000D468.cpp:
+	.text       start:0x0000D468 end:0x0000D4BC
+
+wlp2/methods/Leaf_0000D4BC.cpp:
+	.text       start:0x0000D4BC end:0x0000D4C4
+
+wlp2/methods/Logic_0000D4C4.cpp:
+	.text       start:0x0000D4C4 end:0x0000D5A8
+
+wlp2/methods/Leaf_0000D5A8.cpp:
+	.text       start:0x0000D5A8 end:0x0000D5B0
+
+wlp2/methods/Actions_0000D5B0.cpp:
+	.text       start:0x0000D5B0 end:0x0000D638
+
+wlp2/methods/Leaf_0000D638.cpp:
+	.text       start:0x0000D638 end:0x0000D640
+
+wlp2/methods/Handlers_0000D640.cpp:
+	.text       start:0x0000D640 end:0x0000D684
+
+wlp2/methods/Leaf_0000D684.cpp:
+	.text       start:0x0000D684 end:0x0000D68C
+
+wlp2/methods/Actions_0000D68C.cpp:
+	.text       start:0x0000D68C end:0x0000D6E4
+
+wlp2/methods/Leaf_0000D6E4.cpp:
+	.text       start:0x0000D6E4 end:0x0000D6EC
+
+wlp2/methods/Handlers_0000D6EC.cpp:
+	.text       start:0x0000D6EC end:0x0000D764
+
+wlp2/methods/Leaf_0000D764.cpp:
+	.text       start:0x0000D764 end:0x0000D76C
+
+wlp2/methods/Logic_0000D76C.cpp:
+	.text       start:0x0000D76C end:0x0000D854
+
+wlp2/methods/Leaf_0000D854.cpp:
+	.text       start:0x0000D854 end:0x0000D85C
+
+wlp2/methods/Logic_0000D85C.cpp:
+	.text       start:0x0000D85C end:0x0000D958
+
+wlp2/methods/Leaf_0000D958.cpp:
+	.text       start:0x0000D958 end:0x0000D960
+
+wlp2/methods/Actions_0000D960.cpp:
+	.text       start:0x0000D960 end:0x0000D9A8
+
+wlp2/methods/Leaf_0000D9A8.cpp:
+	.text       start:0x0000D9A8 end:0x0000D9B0
+
+wlp2/methods/Logic_0000D9B0.cpp:
+	.text       start:0x0000D9B0 end:0x0000DA54
+
+wlp2/methods/Leaf_0000DA54.cpp:
+	.text       start:0x0000DA54 end:0x0000DA5C
+
+wlp2/methods/Actions_0000DA5C.cpp:
+	.text       start:0x0000DA5C end:0x0000DAA4
+
+wlp2/methods/Leaf_0000DAA4.cpp:
+	.text       start:0x0000DAA4 end:0x0000DAAC
+
+wlp2/methods/Logic_0000DAAC.cpp:
+	.text       start:0x0000DAAC end:0x0000DB08
+
+wlp2/methods/Leaf_0000DB08.cpp:
+	.text       start:0x0000DB08 end:0x0000DB10
+
+wlp2/methods/Operations_0000DB10.cpp:
+	.text       start:0x0000DB10 end:0x0000DBA8
+
+wlp2/methods/Leaf_0000DBA8.cpp:
+	.text       start:0x0000DBA8 end:0x0000DBB0
+
+wlp2/methods/Logic_0000DBB0.cpp:
+	.text       start:0x0000DBB0 end:0x0000DC24
+
+wlp2/methods/Leaf_0000DC24.cpp:
+	.text       start:0x0000DC24 end:0x0000DC2C
+
+wlp2/methods/Actions_0000DC2C.cpp:
+	.text       start:0x0000DC2C end:0x0000DC94
+
+wlp2/methods/Leaf_0000DC94.cpp:
+	.text       start:0x0000DC94 end:0x0000DC9C
+
+wlp2/methods/Handlers_0000DC9C.cpp:
+	.text       start:0x0000DC9C end:0x0000DCE0
+
+wlp2/methods/Leaf_0000DCE0.cpp:
+	.text       start:0x0000DCE0 end:0x0000DCE8
+
+wlp2/methods/Logic_0000DCE8.cpp:
+	.text       start:0x0000DCE8 end:0x0000DD58
+
+wlp2/methods/Leaf_0000DD58.cpp:
+	.text       start:0x0000DD58 end:0x0000DD60
+
+wlp2/methods/Logic_0000DD60.cpp:
+	.text       start:0x0000DD60 end:0x0000DE14
+
+wlp2/methods/Leaf_0000DE14.cpp:
+	.text       start:0x0000DE14 end:0x0000DE1C
+
+wlp2/methods/Actions_0000DE1C.cpp:
+	.text       start:0x0000DE1C end:0x0000DE74
+
+wlp2/methods/Leaf_0000DE74.cpp:
+	.text       start:0x0000DE74 end:0x0000DE7C
+
+wlp2/methods/Handlers_0000DE7C.cpp:
+	.text       start:0x0000DE7C end:0x0000DEF4
+
+wlp2/methods/Leaf_0000DEF4.cpp:
+	.text       start:0x0000DEF4 end:0x0000DEFC
+
+wlp2/methods/Destroy_0000DEFC.cpp:
+	.text       start:0x0000DEFC end:0x0000DF44
+
+wlp2/methods/Logic_0000DF44.cpp:
+	.text       start:0x0000DF44 end:0x0000DF90
+
+wlp2/methods/Logic_0000DF90.cpp:
+	.text       start:0x0000DF90 end:0x0000DFC4
+
+wlp2/methods/Actions_0000DFC4.cpp:
+	.text       start:0x0000DFC4 end:0x0000DFE4
+
+wlp2/methods/Logic_0000DFE4.cpp:
+	.text       start:0x0000DFE4 end:0x0000E0CC
+
+wlp2/methods/Logic_0000E0CC.cpp:
+	.text       start:0x0000E0CC end:0x0000E3A4
+
+wlp2/methods/Logic_0000E3A4.cpp:
+	.text       start:0x0000E3A4 end:0x0000E618
+
+wlp2/methods/Logic_0000E618.cpp:
+	.text       start:0x0000E618 end:0x0000E948
+
+wlp2/methods/Handlers_0000E948.cpp:
+	.text       start:0x0000E948 end:0x0000E970
+
+wlp2/methods/Logic_0000E970.cpp:
+	.text       start:0x0000E970 end:0x0000EB58
+
+wlp2/methods/Handlers_0000EB58.cpp:
+	.text       start:0x0000EB58 end:0x0000EB80
+
+wlp2/methods/Logic_0000EB80.cpp:
+	.text       start:0x0000EB80 end:0x0000EBB4
+
+wlp2/methods/Logic_0000EBB4.cpp:
+	.text       start:0x0000EBB4 end:0x0000EBFC
+
+wlp2/methods/Actions_0000EBFC.cpp:
+	.text       start:0x0000EBFC end:0x0000EC18
+
+wlp2/methods/Logic_0000EC18.cpp:
+	.text       start:0x0000EC18 end:0x0000EC50
+
+wlp2/methods/Logic_0000EC50.cpp:
+	.text       start:0x0000EC50 end:0x0000EC84
+
+wlp2/methods/Logic_0000EC84.cpp:
+	.text       start:0x0000EC84 end:0x0000ECD0
+
+wlp2/methods/Logic_0000ECD0.cpp:
+	.text       start:0x0000ECD0 end:0x0000ED50
+
+wlp2/methods/Logic_0000ED50.cpp:
+	.text       start:0x0000ED50 end:0x0000ED84
+
+wlp2/methods/Logic_0000ED84.cpp:
+	.text       start:0x0000ED84 end:0x0000EDB8
+
+wlp2/methods/Actions_0000EDB8.cpp:
+	.text       start:0x0000EDB8 end:0x0000EDD4
+
+wlp2/methods/Logic_0000EDD4.cpp:
+	.text       start:0x0000EDD4 end:0x0000EE08
+
+wlp2/methods/Logic_0000EE08.cpp:
+	.text       start:0x0000EE08 end:0x0000EE60
+
+wlp2/methods/Logic_0000EE60.cpp:
+	.text       start:0x0000EE60 end:0x0000EE94
+
+wlp2/methods/Logic_0000EE94.cpp:
+	.text       start:0x0000EE94 end:0x0000EEC8
+
+wlp2/methods/Actions_0000EEC8.cpp:
+	.text       start:0x0000EEC8 end:0x0000EEE4
+
+wlp2/methods/Logic_0000EEE4.cpp:
+	.text       start:0x0000EEE4 end:0x0000EF18
+
+wlp2/methods/Logic_0000EF18.cpp:
+	.text       start:0x0000EF18 end:0x0000EF4C
+
+wlp2/methods/Logic_0000EF4C.cpp:
+	.text       start:0x0000EF4C end:0x0000EF84
+
+wlp2/methods/Logic_0000EF84.cpp:
+	.text       start:0x0000EF84 end:0x0000EFB0
+
+wlp2/methods/Handlers_0000EFB0.cpp:
+	.text       start:0x0000EFB0 end:0x0000F00C
+
+wlp2/methods/Logic_0000F00C.cpp:
+	.text       start:0x0000F00C end:0x0000F038
+
+wlp2/methods/Handlers_0000F038.cpp:
+	.text       start:0x0000F038 end:0x0000F094
+
+wlp2/methods/Logic_0000F094.cpp:
+	.text       start:0x0000F094 end:0x0000F0CC
+
+wlp2/methods/Logic_0000F0CC.cpp:
+	.text       start:0x0000F0CC end:0x0000F104
+
+wlp2/methods/Logic_0000F104.cpp:
+	.text       start:0x0000F104 end:0x0000F180
+
+wlp2/methods/Actions_0000F180.cpp:
+	.text       start:0x0000F180 end:0x0000F19C
+
+wlp2/methods/Logic_0000F19C.cpp:
+	.text       start:0x0000F19C end:0x0000F218
+
+wlp2/methods/Logic_0000F218.cpp:
+	.text       start:0x0000F218 end:0x0000F294
+
+wlp2/methods/Actions_0000F294.cpp:
+	.text       start:0x0000F294 end:0x0000F2E8
+
+wlp2/methods/Logic_0000F2E8.cpp:
+	.text       start:0x0000F2E8 end:0x0000F334
+
+wlp2/methods/Actions_0000F334.cpp:
+	.text       start:0x0000F334 end:0x0000F350
+
+wlp2/methods/Logic_0000F350.cpp:
+	.text       start:0x0000F350 end:0x0000F3C4
+
+wlp2/methods/Logic_0000F3C4.cpp:
+	.text       start:0x0000F3C4 end:0x0000F414
+
+wlp2/methods/Logic_0000F414.cpp:
+	.text       start:0x0000F414 end:0x0000F50C
+
+wlp2/methods/Logic_0000F50C.cpp:
+	.text       start:0x0000F50C end:0x0000F5A0
+
+wlp2/methods/Operations_0000F5A0.cpp:
+	.text       start:0x0000F5A0 end:0x0000F5D0
+
+wlp2/methods/Logic_0000F5D0.cpp:
+	.text       start:0x0000F5D0 end:0x0000F650
+
+wlp2/methods/Logic_0000F650.cpp:
+	.text       start:0x0000F650 end:0x0000F704
+
+wlp2/methods/Logic_0000F704.cpp:
+	.text       start:0x0000F704 end:0x0000F7B8
+
+wlp2/methods/Destroy_0000F7B8.cpp:
+	.text       start:0x0000F7B8 end:0x0000F800
+
+wlp2/methods/Leaf_0000F800.cpp:
+	.text       start:0x0000F800 end:0x0000F80C
+
+wlp2/methods/Logic_0000F80C.cpp:
+	.text       start:0x0000F80C end:0x0000F830
+
+wlp2/methods/Actions_0000F830.cpp:
+	.text       start:0x0000F830 end:0x0000F868
+
+wlp2/methods/Logic_0000F868.cpp:
+	.text       start:0x0000F868 end:0x0000FA78
+
+wlp2/methods/Destroy_0000FA78.cpp:
+	.text       start:0x0000FA78 end:0x0000FAC0
+
+wlp2/methods/Logic_0000FAC0.cpp:
+	.text       start:0x0000FAC0 end:0x00010590
+	.rodata     start:0x00001720 end:0x00001748
+	.data       start:0x000046B0 end:0x00004790
+
+wlp2/methods/Logic_00010590.cpp:
+	.text       start:0x00010590 end:0x00010D1C
+
+wlp2/methods/Logic_00010D1C.cpp:
+	.text       start:0x00010D1C end:0x00010F18
+
+wlp2/methods/Logic_00010F18.cpp:
+	.text       start:0x00010F18 end:0x000111B0
+
+wlp2/methods/Logic_000111B0.cpp:
+	.text       start:0x000111B0 end:0x00011220
+
+wlp2/methods/Actions_00011220.cpp:
+	.text       start:0x00011220 end:0x0001124C
+
+wlp2/methods/Logic_0001124C.cpp:
+	.text       start:0x0001124C end:0x000112F8
+
+wlp2/methods/Logic_000112F8.cpp:
+	.text       start:0x000112F8 end:0x000113E0
+
+wlp2/methods/States_000113E0.cpp:
+	.text       start:0x000113E0 end:0x0001141C
+
+wlp2/methods/Logic_0001141C.cpp:
+	.text       start:0x0001141C end:0x00011500
+
+wlp2/methods/States_00011500.cpp:
+	.text       start:0x00011500 end:0x0001153C
+
+wlp2/methods/Logic_0001153C.cpp:
+	.text       start:0x0001153C end:0x000115F4
+
+wlp2/methods/Logic_000115F4.cpp:
+	.text       start:0x000115F4 end:0x00011B74
+
+wlp2/methods/Logic_00011B74.cpp:
+	.text       start:0x00011B74 end:0x00011D68
+
+wlp2/methods/Leaf_00011D68.cpp:
+	.text       start:0x00011D68 end:0x00011D8C
+
+wlp2/methods/Logic_00011D8C.cpp:
+	.text       start:0x00011D8C end:0x00011EF0
+
+wlp2/methods/Leaf_00011EF0.cpp:
+	.text       start:0x00011EF0 end:0x00011EF8
+
+wlp2/methods/States_00011EF8.cpp:
+	.text       start:0x00011EF8 end:0x00011F60
+
+wlp2/methods/Leaf_00011F60.cpp:
+	.text       start:0x00011F60 end:0x00011F84
+
+wlp2/methods/Logic_00011F84.cpp:
+	.text       start:0x00011F84 end:0x00012048
+
+wlp2/methods/Leaf_00012048.cpp:
+	.text       start:0x00012048 end:0x00012050
+
+wlp2/methods/Logic_00012050.cpp:
+	.text       start:0x00012050 end:0x000120CC
+
+wlp2/methods/Leaf_000120CC.cpp:
+	.text       start:0x000120CC end:0x000120D4
+
+wlp2/methods/States_000120D4.cpp:
+	.text       start:0x000120D4 end:0x000121E4
+
+wlp2/methods/Leaf_000121E4.cpp:
+	.text       start:0x000121E4 end:0x000121F4
+
+wlp2/methods/Updates_000121F4.cpp:
+	.text       start:0x000121F4 end:0x00012274
+
+wlp2/methods/Leaf_00012274.cpp:
+	.text       start:0x00012274 end:0x0001227C
+
+wlp2/methods/Logic_0001227C.cpp:
+	.text       start:0x0001227C end:0x000123CC
+
+wlp2/methods/Leaf_000123CC.cpp:
+	.text       start:0x000123CC end:0x000123DC
+
+wlp2/methods/Logic_000123DC.cpp:
+	.text       start:0x000123DC end:0x000124C8
+
+wlp2/methods/Actions_000124C8.cpp:
+	.text       start:0x000124C8 end:0x00012524
+
+wlp2/methods/Logic_00012524.cpp:
+	.text       start:0x00012524 end:0x00012648
+
+wlp2/methods/Leaf_00012648.cpp:
+	.text       start:0x00012648 end:0x00012650
+
+wlp2/methods/Actions_00012650.cpp:
+	.text       start:0x00012650 end:0x00012688
+
+wlp2/methods/Leaf_00012688.cpp:
+	.text       start:0x00012688 end:0x0001269C
+
+wlp2/methods/Logic_0001269C.cpp:
+	.text       start:0x0001269C end:0x00012760
+
+wlp2/methods/Leaf_00012760.cpp:
+	.text       start:0x00012760 end:0x00012768
+
+wlp2/methods/Handlers_00012768.cpp:
+	.text       start:0x00012768 end:0x000127EC
+
+wlp2/methods/Leaf_000127EC.cpp:
+	.text       start:0x000127EC end:0x000127F4
+
+wlp2/methods/Logic_000127F4.cpp:
+	.text       start:0x000127F4 end:0x000128D8
+
+wlp2/methods/Leaf_000128D8.cpp:
+	.text       start:0x000128D8 end:0x000128E8
+
+wlp2/methods/Logic_000128E8.cpp:
+	.text       start:0x000128E8 end:0x000129F4
+
+wlp2/methods/Leaf_000129F4.cpp:
+	.text       start:0x000129F4 end:0x000129FC
+
+wlp2/methods/States_000129FC.cpp:
+	.text       start:0x000129FC end:0x00012A64
+
+wlp2/methods/Leaf_00012A64.cpp:
+	.text       start:0x00012A64 end:0x00012A74
+
+wlp2/methods/Handlers_00012A74.cpp:
+	.text       start:0x00012A74 end:0x00012AE0
+
+wlp2/methods/Leaf_00012AE0.cpp:
+	.text       start:0x00012AE0 end:0x00012AE8
+
+wlp2/methods/Logic_00012AE8.cpp:
+	.text       start:0x00012AE8 end:0x00012C68
+
+wlp2/methods/Leaf_00012C68.cpp:
+	.text       start:0x00012C68 end:0x00012C78
+
+wlp2/methods/Updates_00012C78.cpp:
+	.text       start:0x00012C78 end:0x00012CDC
+
+wlp2/methods/Leaf_00012CDC.cpp:
+	.text       start:0x00012CDC end:0x00012CE4
+
+wlp2/methods/States_00012CE4.cpp:
+	.text       start:0x00012CE4 end:0x00012D54
+
+wlp2/methods/Leaf_00012D54.cpp:
+	.text       start:0x00012D54 end:0x00012D68
+
+wlp2/methods/States_00012D68.cpp:
+	.text       start:0x00012D68 end:0x00012E5C
+
+wlp2/methods/Leaf_00012E5C.cpp:
+	.text       start:0x00012E5C end:0x00012E74
+
+wlp2/methods/Logic_00012E74.cpp:
+	.text       start:0x00012E74 end:0x00013094
+
+wlp2/methods/Logic_00013094.cpp:
+	.text       start:0x00013094 end:0x00013180
+
+wlp2/methods/Leaf_00013180.cpp:
+	.text       start:0x00013180 end:0x00013198
+
+wlp2/methods/Logic_00013198.cpp:
+	.text       start:0x00013198 end:0x00013274
+
+wlp2/methods/Leaf_00013274.cpp:
+	.text       start:0x00013274 end:0x00013284
+
+wlp2/methods/Logic_00013284.cpp:
+	.text       start:0x00013284 end:0x0001335C
+
+wlp2/methods/Leaf_0001335C.cpp:
+	.text       start:0x0001335C end:0x00013364
+
+wlp2/methods/Logic_00013364.cpp:
+	.text       start:0x00013364 end:0x00013508
+
+wlp2/methods/Actions_00013508.cpp:
+	.text       start:0x00013508 end:0x00013564
+
+wlp2/methods/Logic_00013564.cpp:
+	.text       start:0x00013564 end:0x00013730
+
+wlp2/methods/Leaf_00013730.cpp:
+	.text       start:0x00013730 end:0x00013738
+
+wlp2/methods/Actions_00013738.cpp:
+	.text       start:0x00013738 end:0x00013770
+
+wlp2/methods/Logic_00013770.cpp:
+	.text       start:0x00013770 end:0x000138CC
+
+wlp2/methods/Leaf_000138CC.cpp:
+	.text       start:0x000138CC end:0x000138DC
+
+wlp2/methods/Logic_000138DC.cpp:
+	.text       start:0x000138DC end:0x000139FC
+
+wlp2/methods/Leaf_000139FC.cpp:
+	.text       start:0x000139FC end:0x00013A18
+
+wlp2/methods/Logic_00013A18.cpp:
+	.text       start:0x00013A18 end:0x00013B04
+
+wlp2/methods/Leaf_00013B04.cpp:
+	.text       start:0x00013B04 end:0x00013B0C
+
+wlp2/methods/Logic_00013B0C.cpp:
+	.text       start:0x00013B0C end:0x00013B80
+
+wlp2/methods/Leaf_00013B80.cpp:
+	.text       start:0x00013B80 end:0x00013B88
+
+wlp2/methods/States_00013B88.cpp:
+	.text       start:0x00013B88 end:0x00013BEC
+
+wlp2/methods/Leaf_00013BEC.cpp:
+	.text       start:0x00013BEC end:0x00013BFC
+
+wlp2/methods/Actions_00013BFC.cpp:
+	.text       start:0x00013BFC end:0x00013C44
+
+wlp2/methods/Leaf_00013C44.cpp:
+	.text       start:0x00013C44 end:0x00013C4C
+
+wlp2/methods/States_00013C4C.cpp:
+	.text       start:0x00013C4C end:0x00013CF8
+
+wlp2/methods/Leaf_00013CF8.cpp:
+	.text       start:0x00013CF8 end:0x00013D08
+
+wlp2/methods/Logic_00013D08.cpp:
+	.text       start:0x00013D08 end:0x00013DB8
+
+wlp2/methods/Leaf_00013DB8.cpp:
+	.text       start:0x00013DB8 end:0x00013DC0
+
+wlp2/methods/States_00013DC0.cpp:
+	.text       start:0x00013DC0 end:0x00013E24
+
+wlp2/methods/Leaf_00013E24.cpp:
+	.text       start:0x00013E24 end:0x00013E40
+
+wlp2/methods/States_00013E40.cpp:
+	.text       start:0x00013E40 end:0x00013E84
+
+wlp2/methods/Leaf_00013E84.cpp:
+	.text       start:0x00013E84 end:0x00013E94
+
+wlp2/methods/Logic_00013E94.cpp:
+	.text       start:0x00013E94 end:0x000140B0
+
+wlp2/methods/Actions_000140B0.cpp:
+	.text       start:0x000140B0 end:0x0001410C
+
+wlp2/methods/Leaf_0001410C.cpp:
+	.text       start:0x0001410C end:0x00014114
+
+wlp2/methods/Logic_00014114.cpp:
+	.text       start:0x00014114 end:0x0001429C
+
+wlp2/methods/Actions_0001429C.cpp:
+	.text       start:0x0001429C end:0x000142D4
+
+wlp2/methods/Logic_000142D4.cpp:
+	.text       start:0x000142D4 end:0x000143C4
+
+wlp2/methods/Leaf_000143C4.cpp:
+	.text       start:0x000143C4 end:0x000143D4
+
+wlp2/methods/Logic_000143D4.cpp:
+	.text       start:0x000143D4 end:0x00014500
+
+wlp2/methods/Leaf_00014500.cpp:
+	.text       start:0x00014500 end:0x0001451C
+
+wlp2/methods/Logic_0001451C.cpp:
+	.text       start:0x0001451C end:0x00014694
+
+wlp2/methods/Leaf_00014694.cpp:
+	.text       start:0x00014694 end:0x0001469C
+
+wlp2/methods/Logic_0001469C.cpp:
+	.text       start:0x0001469C end:0x00014730
+
+wlp2/methods/Leaf_00014730.cpp:
+	.text       start:0x00014730 end:0x00014738
+
+wlp2/methods/States_00014738.cpp:
+	.text       start:0x00014738 end:0x000147A0
+
+wlp2/methods/Leaf_000147A0.cpp:
+	.text       start:0x000147A0 end:0x000147C4
+
+wlp2/methods/Logic_000147C4.cpp:
+	.text       start:0x000147C4 end:0x000148B0
+
+wlp2/methods/Leaf_000148B0.cpp:
+	.text       start:0x000148B0 end:0x000148B8
+
+wlp2/methods/Effects_000148B8.cpp:
+	.text       start:0x000148B8 end:0x00014918
+
+wlp2/methods/Leaf_00014918.cpp:
+	.text       start:0x00014918 end:0x00014928
+
+wlp2/methods/Logic_00014928.cpp:
+	.text       start:0x00014928 end:0x00014A70
+
+wlp2/methods/Leaf_00014A70.cpp:
+	.text       start:0x00014A70 end:0x00014A8C
+
+wlp2/methods/States_00014A8C.cpp:
+	.text       start:0x00014A8C end:0x00014AF0
+
+wlp2/methods/Leaf_00014AF0.cpp:
+	.text       start:0x00014AF0 end:0x00014AF8
+
+wlp2/methods/Actions_00014AF8.cpp:
+	.text       start:0x00014AF8 end:0x00014B70
+
+wlp2/methods/Leaf_00014B70.cpp:
+	.text       start:0x00014B70 end:0x00014B78
+
+wlp2/methods/Logic_00014B78.cpp:
+	.text       start:0x00014B78 end:0x00014C4C
+
+wlp2/methods/Leaf_00014C4C.cpp:
+	.text       start:0x00014C4C end:0x00014C5C
+
+wlp2/methods/Actions_00014C5C.cpp:
+	.text       start:0x00014C5C end:0x00014CD4
+
+wlp2/methods/Leaf_00014CD4.cpp:
+	.text       start:0x00014CD4 end:0x00014CDC
+
+wlp2/methods/Logic_00014CDC.cpp:
+	.text       start:0x00014CDC end:0x00014DB0
+
+wlp2/methods/Leaf_00014DB0.cpp:
+	.text       start:0x00014DB0 end:0x00014DC0
+
+wlp2/methods/Actions_00014DC0.cpp:
+	.text       start:0x00014DC0 end:0x00014E38
+
+wlp2/methods/Leaf_00014E38.cpp:
+	.text       start:0x00014E38 end:0x00014E40
+
+wlp2/methods/Logic_00014E40.cpp:
+	.text       start:0x00014E40 end:0x00014F00
+
+wlp2/methods/Leaf_00014F00.cpp:
+	.text       start:0x00014F00 end:0x00014F24
+
+wlp2/methods/Logic_00014F24.cpp:
+	.text       start:0x00014F24 end:0x00014FE8
+
+wlp2/methods/Leaf_00014FE8.cpp:
+	.text       start:0x00014FE8 end:0x00014FF4
+
+wlp2/methods/Logic_00014FF4.cpp:
+	.text       start:0x00014FF4 end:0x0001510C
+
+wlp2/methods/Leaf_0001510C.cpp:
+	.text       start:0x0001510C end:0x00015124
+
+wlp2/methods/Updates_00015124.cpp:
+	.text       start:0x00015124 end:0x00015140
+
+wlp2/methods/Leaf_00015140.cpp:
+	.text       start:0x00015140 end:0x00015160
+
+wlp2/methods/Logic_00015160.cpp:
+	.text       start:0x00015160 end:0x000151DC
+
+wlp2/methods/Leaf_000151DC.cpp:
+	.text       start:0x000151DC end:0x000151FC
+
+wlp2/methods/Logic_000151FC.cpp:
+	.text       start:0x000151FC end:0x00015278
+
+wlp2/methods/Leaf_00015278.cpp:
+	.text       start:0x00015278 end:0x00015280
+
+wlp2/methods/Logic_00015280.cpp:
+	.text       start:0x00015280 end:0x0001535C
+
+wlp2/methods/Leaf_0001535C.cpp:
+	.text       start:0x0001535C end:0x00015380
+
+wlp2/methods/Logic_00015380.cpp:
+	.text       start:0x00015380 end:0x00015454
+
+wlp2/methods/Leaf_00015454.cpp:
+	.text       start:0x00015454 end:0x0001545C
+
+wlp2/methods/Logic_0001545C.cpp:
+	.text       start:0x0001545C end:0x000154CC
+
+wlp2/methods/Leaf_000154CC.cpp:
+	.text       start:0x000154CC end:0x000154EC
+
+wlp2/methods/Actions_000154EC.cpp:
+	.text       start:0x000154EC end:0x00015534
+
+wlp2/methods/Leaf_00015534.cpp:
+	.text       start:0x00015534 end:0x0001553C
+
+wlp2/methods/States_0001553C.cpp:
+	.text       start:0x0001553C end:0x000155A4
+
+wlp2/methods/Leaf_000155A4.cpp:
+	.text       start:0x000155A4 end:0x000155C8
+
+wlp2/methods/Logic_000155C8.cpp:
+	.text       start:0x000155C8 end:0x0001568C
+
+wlp2/methods/Leaf_0001568C.cpp:
+	.text       start:0x0001568C end:0x00015694
+
+wlp2/methods/Actions_00015694.cpp:
+	.text       start:0x00015694 end:0x000156C8
+
+wlp2/methods/Leaf_000156C8.cpp:
+	.text       start:0x000156C8 end:0x000156D8
+
+wlp2/methods/Logic_000156D8.cpp:
+	.text       start:0x000156D8 end:0x0001576C
+
+wlp2/methods/Leaf_0001576C.cpp:
+	.text       start:0x0001576C end:0x00015774
+
+wlp2/methods/Actions_00015774.cpp:
+	.text       start:0x00015774 end:0x000157A8
+
+wlp2/methods/Leaf_000157A8.cpp:
+	.text       start:0x000157A8 end:0x000157B8
+
+wlp2/methods/Logic_000157B8.cpp:
+	.text       start:0x000157B8 end:0x000158E8
+
+wlp2/methods/Leaf_000158E8.cpp:
+	.text       start:0x000158E8 end:0x0001590C
+
+wlp2/methods/Logic_0001590C.cpp:
+	.text       start:0x0001590C end:0x00015B9C
+
+wlp2/methods/Leaf_00015B9C.cpp:
+	.text       start:0x00015B9C end:0x00015BB0
+
+wlp2/methods/Logic_00015BB0.cpp:
+	.text       start:0x00015BB0 end:0x00015E6C
+
+wlp2/methods/Leaf_00015E6C.cpp:
+	.text       start:0x00015E6C end:0x00015E7C
+
+wlp2/methods/Logic_00015E7C.cpp:
+	.text       start:0x00015E7C end:0x00015EF8
+
+wlp2/methods/Logic_00015EF8.cpp:
+	.text       start:0x00015EF8 end:0x00015FE4
+
+wlp2/methods/Leaf_00015FE4.cpp:
+	.text       start:0x00015FE4 end:0x00015FFC
+
+wlp2/methods/Logic_00015FFC.cpp:
+	.text       start:0x00015FFC end:0x0001630C
+
+wlp2/methods/Actions_0001630C.cpp:
+	.text       start:0x0001630C end:0x00016368
+
+wlp2/methods/Logic_00016368.cpp:
+	.text       start:0x00016368 end:0x0001642C
+
+wlp2/methods/Leaf_0001642C.cpp:
+	.text       start:0x0001642C end:0x00016434
+
+wlp2/methods/Actions_00016434.cpp:
+	.text       start:0x00016434 end:0x0001646C
+
+wlp2/methods/Logic_0001646C.cpp:
+	.text       start:0x0001646C end:0x00016558
+
+wlp2/methods/Leaf_00016558.cpp:
+	.text       start:0x00016558 end:0x00016560
+
+wlp2/methods/Logic_00016560.cpp:
+	.text       start:0x00016560 end:0x000166E8
+
+wlp2/methods/Leaf_000166E8.cpp:
+	.text       start:0x000166E8 end:0x000166FC
+
+wlp2/methods/Logic_000166FC.cpp:
+	.text       start:0x000166FC end:0x000167EC
+
+wlp2/methods/States_000167EC.cpp:
+	.text       start:0x000167EC end:0x00016854
+
+wlp2/methods/Leaf_00016854.cpp:
+	.text       start:0x00016854 end:0x00016864
+
+wlp2/methods/Logic_00016864.cpp:
+	.text       start:0x00016864 end:0x00016A38
+
+wlp2/methods/Actions_00016A38.cpp:
+	.text       start:0x00016A38 end:0x00016A94
+
+wlp2/methods/States_00016A94.cpp:
+	.text       start:0x00016A94 end:0x00016B7C
+
+wlp2/methods/Leaf_00016B7C.cpp:
+	.text       start:0x00016B7C end:0x00016B84
+
+wlp2/methods/Actions_00016B84.cpp:
+	.text       start:0x00016B84 end:0x00016BBC
+
+wlp2/methods/Logic_00016BBC.cpp:
+	.text       start:0x00016BBC end:0x00016DB0
+
+wlp2/methods/Leaf_00016DB0.cpp:
+	.text       start:0x00016DB0 end:0x00016DB8
+
+wlp2/methods/Logic_00016DB8.cpp:
+	.text       start:0x00016DB8 end:0x00016F00
+
+wlp2/methods/Leaf_00016F00.cpp:
+	.text       start:0x00016F00 end:0x00016F24
+
+wlp2/methods/Logic_00016F24.cpp:
+	.text       start:0x00016F24 end:0x000170CC
+
+wlp2/methods/Leaf_000170CC.cpp:
+	.text       start:0x000170CC end:0x000170D4
+
+wlp2/methods/Logic_000170D4.cpp:
+	.text       start:0x000170D4 end:0x000171CC
+
+wlp2/methods/Leaf_000171CC.cpp:
+	.text       start:0x000171CC end:0x000171D4
+
+wlp2/methods/States_000171D4.cpp:
+	.text       start:0x000171D4 end:0x00017270
+
+wlp2/methods/Leaf_00017270.cpp:
+	.text       start:0x00017270 end:0x00017280
+
+wlp2/methods/Logic_00017280.cpp:
+	.text       start:0x00017280 end:0x00017324
+
+wlp2/methods/Logic_00017324.cpp:
+	.text       start:0x00017324 end:0x000173C0
+
+wlp2/methods/Logic_000173C0.cpp:
+	.text       start:0x000173C0 end:0x0001745C
+
+wlp2/methods/Logic_0001745C.cpp:
+	.text       start:0x0001745C end:0x00017840
+
+wlp2/methods/Logic_00017840.cpp:
+	.text       start:0x00017840 end:0x00017950
+
+wlp2/methods/States_00017950.cpp:
+	.text       start:0x00017950 end:0x00017A9C
+
+wlp2/methods/Logic_00017A9C.cpp:
+	.text       start:0x00017A9C end:0x00017BDC
+
+wlp2/methods/Logic_00017BDC.cpp:
+	.text       start:0x00017BDC end:0x00017D34
+
+wlp2/methods/States_00017D34.cpp:
+	.text       start:0x00017D34 end:0x00017E04
+
+wlp2/methods/Logic_00017E04.cpp:
+	.text       start:0x00017E04 end:0x00017F0C
+
+wlp2/methods/States_00017F0C.cpp:
+	.text       start:0x00017F0C end:0x00017F90
+
+wlp2/methods/Logic_00017F90.cpp:
+	.text       start:0x00017F90 end:0x00018060
+
+wlp2/methods/Logic_00018060.cpp:
+	.text       start:0x00018060 end:0x0001832C
+
+wlp2/methods/Logic_0001832C.cpp:
+	.text       start:0x0001832C end:0x00018590
+
+wlp2/methods/States_00018590.cpp:
+	.text       start:0x00018590 end:0x000185F4
+
+wlp2/methods/Leaf_000185F4.cpp:
+	.text       start:0x000185F4 end:0x000185FC
+
+wlp2/methods/States_000185FC.cpp:
+	.text       start:0x000185FC end:0x000186B4
+
+wlp2/methods/Logic_000186B4.cpp:
+	.text       start:0x000186B4 end:0x00018784
+
+wlp2/methods/Logic_00018784.cpp:
+	.text       start:0x00018784 end:0x00018880
+
+wlp2/methods/Actions_00018880.cpp:
+	.text       start:0x00018880 end:0x000188DC
+
+wlp2/methods/Logic_000188DC.cpp:
+	.text       start:0x000188DC end:0x00018BA0
+
+wlp2/methods/Leaf_00018BA0.cpp:
+	.text       start:0x00018BA0 end:0x00018BA8
+
+wlp2/methods/Actions_00018BA8.cpp:
+	.text       start:0x00018BA8 end:0x00018BE0
+
+wlp2/methods/Logic_00018BE0.cpp:
+	.text       start:0x00018BE0 end:0x00018C44
+
+wlp2/methods/Leaf_00018C44.cpp:
+	.text       start:0x00018C44 end:0x00018C4C
+
+wlp2/methods/States_00018C4C.cpp:
+	.text       start:0x00018C4C end:0x00018CB0
+
+wlp2/methods/Leaf_00018CB0.cpp:
+	.text       start:0x00018CB0 end:0x00018CC0
+
+wlp2/methods/Destroy_00018CC0.cpp:
+	.text       start:0x00018CC0 end:0x00018D1C
+
+wlp2/states/RoomObjectFacility.cpp:
+	.text       start:0x00018D1C end:0x0001CCBC
+	.ctors      start:0x00000014 end:0x00000018
+	.data       start:0x00004790 end:0x00007250 align:4
+
+wlp2/methods/Data_00007250.cpp:
+	.data       start:0x00007250 end:0x000072BC align:4
+
+wlp2/methods/FacilityPromptDefaults.cpp:
+	.data       start:0x000072BC end:0x000072C0 align:4
+
+wlp2/methods/FacilityPromptJumps.cpp:
+	.data       start:0x000072C0 end:0x00007328
+
+wlp2/methods/Data_00007328.cpp:
+	.data       start:0x00007328 end:0x0000733B align:4
+
+wlp2/methods/FacilityConfig.cpp:
+	.rodata     start:0x00001748 end:0x000018D0 align:4
+	.data       start:0x0000733C end:0x00007344 align:4
+
+wlp2/methods/Data_00007344.cpp:
+	.data       start:0x00007344 end:0x000073AC align:4
+
+wlp2/methods/Vtables_000073AC.cpp:
+	.data       start:0x000073AC end:0x000073BC align:4
+
+wlp2/methods/Vtables_000073BC.cpp:
+	.data       start:0x000073BC end:0x000073CC align:4
+
+wlp2/methods/Vtables_000073CC.cpp:
+	.data       start:0x000073CC end:0x00007478 align:4
+
+wlp2/methods/Constants_000018D0.cpp:
+	.rodata     start:0x000018D0 end:0x000018E8 align:4
+
+wlp2/methods/FacilityFade.cpp:
+	.rodata     start:0x000018E8 end:0x000018EC
+
+wlp2/methods/Constants_000018EC.cpp:
+	.rodata     start:0x000018EC end:0x000018F4 align:4
+
+wlp2/methods/FacilityFirstFade.cpp:
+	.rodata     start:0x000018F4 end:0x000018F8 align:4
+
+wlp2/methods/Constants_000018F8.cpp:
+	.rodata     start:0x000018F8 end:0x000018FC align:4
+
+wlp2/methods/FacilityColors.cpp:
+	.rodata     start:0x000018FC end:0x00001908 align:4
+
+wlp2/methods/Constants_00001908.cpp:
+	.rodata     start:0x00001908 end:0x00001910 align:4
+
+wlp2/methods/Constants_00001910.cpp:
+	.rodata     start:0x00001910 end:0x00001914 align:4
+
+wlp2/methods/Constants_00001914.cpp:
+	.rodata     start:0x00001914 end:0x00001924 align:4
+
+wlp2/methods/Constants_00001924.cpp:
+	.rodata     start:0x00001924 end:0x0000192C align:4
+
+wlp2/methods/Constants_00001930.cpp:
+	.rodata     start:0x00001930 end:0x00001938
+
+wlp2/methods/Constants_00001938.cpp:
+	.rodata     start:0x00001938 end:0x00001948 align:4
+
+wlp2/methods/FacilityStep.cpp:
+	.rodata     start:0x00001948 end:0x0000194C align:4
+
+wlp2/methods/Constants_0000194C.cpp:
+	.rodata     start:0x0000194C end:0x00001950 align:4
+
+wlp2/methods/FacilityMenu.cpp:
+	.rodata     start:0x00001950 end:0x000019C8 align:4
+
+wlp2/methods/Constants_000019C8.cpp:
+	.rodata     start:0x000019C8 end:0x000019D4 align:4
+
+wlp2/methods/TelevisionFadeIn.cpp:
+	.rodata     start:0x000019D4 end:0x000019DC align:4
+
+wlp2/methods/Constants_000019DC.cpp:
+	.rodata     start:0x000019DC end:0x000019E0 align:4
+
+wlp2/methods/TelevisionFadeOut.cpp:
+	.rodata     start:0x000019E0 end:0x000019E8
+
+wlp2/methods/TelevisionKeys.cpp:
+	.rodata     start:0x000019E8 end:0x00001A08
+	.data       start:0x00007478 end:0x000074DB
+
+wlp2/methods/Data_000074DC.cpp:
+	.data       start:0x000074DC end:0x00007518 align:4
+
+wlp2/methods/TelevisionRoll.cpp:
+	.data       start:0x00007518 end:0x00007520
+
+wlp2/methods/Vtables_00007520.cpp:
+	.data       start:0x00007520 end:0x00007530 align:4
+
+wlp2/methods/Vtables_00007530.cpp:
+	.data       start:0x00007530 end:0x000075B4 align:4
+
+wlp2/methods/Vtables_000075B4.cpp:
+	.data       start:0x000075B4 end:0x000075C8 align:4
+
+wlp2/methods/Vtables_000075C8.cpp:
+	.data       start:0x000075C8 end:0x000075EC align:4
+
+wlp2/methods/RoomMessageOffsets.cpp:
+	.data       start:0x000075F0 end:0x00007644
+
+wlp2/methods/Data_00007644.cpp:
+	.data       start:0x00007644 end:0x00007698 align:4
+
+wlp2/methods/Vtables_00007698.cpp:
+	.data       start:0x00007698 end:0x0000773C align:4
+
+wlp2/methods/Constants_00001A08.cpp:
+	.rodata     start:0x00001A08 end:0x00001A0C align:4
+
+wlp2/methods/TelevisionForecastImages.cpp:
+	.rodata     start:0x00001A0C end:0x00001A54 align:4
+
+wlp2/methods/TelevisionForecastMessages.cpp:
+	.rodata     start:0x00001A54 end:0x00001AE4 align:4
+
+wlp2/methods/RoomActorStarts.cpp:
+	.rodata     start:0x00001AE8 end:0x00001B24
+
+wlp2/methods/RoomActorDurations.cpp:
+	.rodata     start:0x00001B24 end:0x00001B6C align:4
+
+wlp2/methods/Constants_00001B6C.cpp:
+	.rodata     start:0x00001B6C end:0x00001B70 align:4
+
+wlp2/methods/Constants_00001B70.cpp:
+	.rodata     start:0x00001B70 end:0x00001B78
+
+wlp2/methods/Constants_00001B78.cpp:
+	.rodata     start:0x00001B78 end:0x00001B94 align:4
+
+wlp2/methods/Constants_00001B98.cpp:
+	.rodata     start:0x00001B98 end:0x00001BA8
+
+wlp2/methods/RoomPropBounds.cpp:
+	.rodata     start:0x00001BA8 end:0x00001BC0
+
+wlp2/methods/Constants_00001BC0.cpp:
+	.rodata     start:0x00001BC0 end:0x00001BC4 align:4
+
+wlp2/methods/Adjust_0001CCBC.cpp:
+	.text       start:0x0001CCBC end:0x0001CD50
+
+wlp2/methods/Destroy_0001CD50.cpp:
+	.text       start:0x0001CD50 end:0x0001CD98
+
+wlp2/methods/Logic_0001CD98.cpp:
+	.text       start:0x0001CD98 end:0x0001CE70
+
+wlp2/methods/Logic_0001CE70.cpp:
+	.text       start:0x0001CE70 end:0x0001D0B0
+
+wlp2/methods/Logic_0001D0B0.cpp:
+	.text       start:0x0001D0B0 end:0x0001D278
+
+wlp2/methods/Actions_0001D278.cpp:
+	.text       start:0x0001D278 end:0x0001D454
+
+wlp2/methods/Interactions_0001D454.cpp:
+	.text       start:0x0001D454 end:0x0001D4CC
+
+wlp2/methods/Actions_0001D4CC.cpp:
+	.text       start:0x0001D4CC end:0x0001D50C
+
+wlp2/methods/Logic_0001D50C.cpp:
+	.text       start:0x0001D50C end:0x0001D588
+
+wlp2/methods/Handlers_0001D588.cpp:
+	.text       start:0x0001D588 end:0x0001D5DC
+
+wlp2/methods/Leaf_0001D5DC.cpp:
+	.text       start:0x0001D5DC end:0x0001D5E8
+
+wlp2/methods/Logic_0001D5E8.cpp:
+	.text       start:0x0001D5E8 end:0x0001D66C
+
+wlp2/methods/Handlers_0001D66C.cpp:
+	.text       start:0x0001D66C end:0x0001D740
+
+wlp2/methods/Leaf_0001D740.cpp:
+	.text       start:0x0001D740 end:0x0001D74C
+
+wlp2/methods/Logic_0001D74C.cpp:
+	.text       start:0x0001D74C end:0x0001D8E8
+
+wlp2/methods/Destroy_0001D8E8.cpp:
+	.text       start:0x0001D8E8 end:0x0001D944
+
+wlp2/methods/Actions_0001D944.cpp:
+	.text       start:0x0001D944 end:0x0001DAA8
+
+wlp2/methods/Actions_0001DAA8.cpp:
+	.text       start:0x0001DAA8 end:0x0001DB28
+
+wlp2/methods/Logic_0001DB28.cpp:
+	.text       start:0x0001DB28 end:0x0001DCA0
+
+wlp2/methods/Logic_0001DCA0.cpp:
+	.text       start:0x0001DCA0 end:0x0001DE0C
+
+wlp2/methods/Logic_0001DE0C.cpp:
+	.text       start:0x0001DE0C end:0x0001DE8C
+
+wlp2/methods/Logic_0001DE8C.cpp:
+	.text       start:0x0001DE8C end:0x0001DF38
+
+wlp2/methods/Logic_0001DF38.cpp:
+	.text       start:0x0001DF38 end:0x0001DFB8
+
+wlp2/methods/Logic_0001DFB8.cpp:
+	.text       start:0x0001DFB8 end:0x0001E038
+
+wlp2/methods/Handlers_0001E038.cpp:
+	.text       start:0x0001E038 end:0x0001E128
+
+wlp2/methods/Logic_0001E128.cpp:
+	.text       start:0x0001E128 end:0x0001E318
+
+wlp2/methods/Leaf_0001E318.cpp:
+	.text       start:0x0001E318 end:0x0001E31C
+
+wlp2/methods/Actions_0001E31C.cpp:
+	.text       start:0x0001E31C end:0x0001E3F4
+
+wlp2/methods/Destroy_0001E3F4.cpp:
+	.text       start:0x0001E3F4 end:0x0001E470
+
+wlp2/methods/Logic_0001E470.cpp:
+	.text       start:0x0001E470 end:0x0001E508
+	.ctors      start:0x00000018 end:0x0000001C
+	.bss        start:0x00000050 end:0x00000300
+
+wlp2/methods/Actions_0001E508.cpp:
+	.text       start:0x0001E508 end:0x0001E53C
+
+wlp2/methods/Destroy_0001E53C.cpp:
+	.text       start:0x0001E53C end:0x0001E584
+
+wlp2/methods/Adjust_0001E584.cpp:
+	.text       start:0x0001E584 end:0x0001E5E0
+
+wlp2/methods/Actions_0001E5E0.cpp:
+	.text       start:0x0001E5E0 end:0x0001E65C
+
+wlp2/methods/Actions_0001E65C.cpp:
+	.text       start:0x0001E65C end:0x0001E69C
+
+wlp2/methods/Logic_0001E69C.cpp:
+	.text       start:0x0001E69C end:0x0001E9FC
+
+wlp2/methods/Logic_0001E9FC.cpp:
+	.text       start:0x0001E9FC end:0x0001EC14
+
+wlp2/methods/Logic_0001EC14.cpp:
+	.text       start:0x0001EC14 end:0x0001EDA8
+
+wlp2/methods/States_0001EDA8.cpp:
+	.text       start:0x0001EDA8 end:0x0001EE20
+
+wlp2/methods/Logic_0001EE20.cpp:
+	.text       start:0x0001EE20 end:0x0001EF40
+
+wlp2/methods/Actions_0001EF40.cpp:
+	.text       start:0x0001EF40 end:0x0001EF68
+
+wlp2/methods/States_0001EF68.cpp:
+	.text       start:0x0001EF68 end:0x0001EFAC
+
+wlp2/methods/Logic_0001EFAC.cpp:
+	.text       start:0x0001EFAC end:0x0001F180
+
+wlp2/methods/Leaf_0001F180.cpp:
+	.text       start:0x0001F180 end:0x0001F194
+
+wlp2/methods/Logic_0001F194.cpp:
+	.text       start:0x0001F194 end:0x0001F258
+
+wlp2/methods/Logic_0001F258.cpp:
+	.text       start:0x0001F258 end:0x0001F354
+
+wlp2/methods/Logic_0001F354.cpp:
+	.text       start:0x0001F354 end:0x0001F778
+
+wlp2/methods/Logic_0001F778.cpp:
+	.text       start:0x0001F778 end:0x0001F7C4
+
+wlp2/methods/Logic_0001F7C4.cpp:
+	.text       start:0x0001F7C4 end:0x0001F874
+
+wlp2/methods/Logic_0001F874.cpp:
+	.text       start:0x0001F874 end:0x0001F90C
+
+wlp2/methods/Adjust_0001F90C.cpp:
+	.text       start:0x0001F90C end:0x0001F9A0
+
+wlp2/methods/Actions_0001F9A0.cpp:
+	.text       start:0x0001F9A0 end:0x0001F9F8
+
+wlp2/methods/Leaf_0001F9F8.cpp:
+	.text       start:0x0001F9F8 end:0x0001FA00
+
+wlp2/methods/Handlers_0001FA00.cpp:
+	.text       start:0x0001FA00 end:0x0001FA4C
+
+wlp2/methods/Leaf_0001FA4C.cpp:
+	.text       start:0x0001FA4C end:0x0001FA54
+
+wlp2/methods/Actions_0001FA54.cpp:
+	.text       start:0x0001FA54 end:0x0001FAAC
+
+wlp2/methods/Leaf_0001FAAC.cpp:
+	.text       start:0x0001FAAC end:0x0001FAC4
+
+wlp2/methods/Logic_0001FAC4.cpp:
+	.text       start:0x0001FAC4 end:0x0001FB90
+
+wlp2/methods/Actions_0001FB90.cpp:
+	.text       start:0x0001FB90 end:0x0001FBF4
+
+wlp2/methods/Leaf_0001FBF4.cpp:
+	.text       start:0x0001FBF4 end:0x0001FBFC
+
+wlp2/methods/Logic_0001FBFC.cpp:
+	.text       start:0x0001FBFC end:0x0001FC74
+
+wlp2/methods/Leaf_0001FC74.cpp:
+	.text       start:0x0001FC74 end:0x0001FC84
+
+wlp2/methods/Actions_0001FC84.cpp:
+	.text       start:0x0001FC84 end:0x0001FCC8
+
+wlp2/methods/Actions_0001FCC8.cpp:
+	.text       start:0x0001FCC8 end:0x0001FDA8
+
+wlp2/methods/Leaf_0001FDA8.cpp:
+	.text       start:0x0001FDA8 end:0x0001FDB0
+
+wlp2/methods/Actions_0001FDB0.cpp:
+	.text       start:0x0001FDB0 end:0x0001FE08
+
+wlp2/methods/Leaf_0001FE08.cpp:
+	.text       start:0x0001FE08 end:0x0001FE10
+
+wlp2/methods/Handlers_0001FE10.cpp:
+	.text       start:0x0001FE10 end:0x0001FE5C
+
+wlp2/methods/Leaf_0001FE5C.cpp:
+	.text       start:0x0001FE5C end:0x0001FE64
+
+wlp2/methods/Actions_0001FE64.cpp:
+	.text       start:0x0001FE64 end:0x0001FEBC
+
+wlp2/methods/Leaf_0001FEBC.cpp:
+	.text       start:0x0001FEBC end:0x0001FEC4
+
+wlp2/methods/Handlers_0001FEC4.cpp:
+	.text       start:0x0001FEC4 end:0x0001FF10
+
+wlp2/methods/Leaf_0001FF10.cpp:
+	.text       start:0x0001FF10 end:0x0001FF18
+
+wlp2/methods/Actions_0001FF18.cpp:
+	.text       start:0x0001FF18 end:0x0001FF70
+
+wlp2/methods/Leaf_0001FF70.cpp:
+	.text       start:0x0001FF70 end:0x0001FF78
+
+wlp2/methods/Handlers_0001FF78.cpp:
+	.text       start:0x0001FF78 end:0x0001FFC4
+
+wlp2/methods/Leaf_0001FFC4.cpp:
+	.text       start:0x0001FFC4 end:0x0001FFCC
+
+wlp2/methods/Actions_0001FFCC.cpp:
+	.text       start:0x0001FFCC end:0x00020024
+
+wlp2/methods/Leaf_00020024.cpp:
+	.text       start:0x00020024 end:0x0002002C
+
+wlp2/methods/Handlers_0002002C.cpp:
+	.text       start:0x0002002C end:0x00020078
+
+wlp2/methods/Leaf_00020078.cpp:
+	.text       start:0x00020078 end:0x00020088
+
+wlp2/methods/Actions_00020088.cpp:
+	.text       start:0x00020088 end:0x00020164
+
+wlp2/methods/Operations_00020164.cpp:
+	.text       start:0x00020164 end:0x000201F8
+
+wlp2/states/RoomStates8040E9F8.cpp:
+	.text       start:0x000201F8 end:0x0002088C
+	.ctors      start:0x0000001C end:0x00000020
+	.data       start:0x00007740 end:0x00007B78
+
+wlp2/methods/RoomStateRoll.cpp:
+	.data       start:0x00007B78 end:0x00007B7C
+
+wlp2/methods/Logic_0002088C.cpp:
+	.text       start:0x0002088C end:0x00020B00
+
+wlp2/methods/Logic_00020B00.cpp:
+	.text       start:0x00020B00 end:0x00020CD0
+
+wlp2/methods/Logic_00020CD0.cpp:
+	.text       start:0x00020CD0 end:0x00020D9C
+
+wlp2/methods/States_00020D9C.cpp:
+	.text       start:0x00020D9C end:0x00020E14
+
+wlp2/methods/Logic_00020E14.cpp:
+	.text       start:0x00020E14 end:0x00020F04
+
+wlp2/methods/Actions_00020F04.cpp:
+	.text       start:0x00020F04 end:0x00020F2C
+
+wlp2/methods/States_00020F2C.cpp:
+	.text       start:0x00020F2C end:0x00020FD4
+
+wlp2/methods/Leaf_00020FD4.cpp:
+	.text       start:0x00020FD4 end:0x00020FE8
+
+wlp2/methods/Actions_00020FE8.cpp:
+	.text       start:0x00020FE8 end:0x0002101C
+
+wlp2/methods/Leaf_0002101C.cpp:
+	.text       start:0x0002101C end:0x00021050
+
+wlp2/methods/Actions_00021050.cpp:
+	.text       start:0x00021050 end:0x00021098
+
+wlp2/methods/Leaf_00021098.cpp:
+	.text       start:0x00021098 end:0x000210A0
+
+wlp2/methods/States_000210A0.cpp:
+	.text       start:0x000210A0 end:0x00021108
+
+wlp2/methods/Leaf_00021108.cpp:
+	.text       start:0x00021108 end:0x00021124
+
+wlp2/methods/Logic_00021124.cpp:
+	.text       start:0x00021124 end:0x000211FC
+
+wlp2/methods/Logic_000211FC.cpp:
+	.text       start:0x000211FC end:0x000212BC
+
+wlp2/methods/Leaf_000212BC.cpp:
+	.text       start:0x000212BC end:0x000212C4
+
+wlp2/methods/States_000212C4.cpp:
+	.text       start:0x000212C4 end:0x00021378
+
+wlp2/states/RoomStates8040FB78.cpp:
+	.text       start:0x00021378 end:0x0002165C
+	.ctors      start:0x00000020 end:0x00000024
+	.data       start:0x00007B80 end:0x00007D60
+
+wlp2/methods/Vtables_00007D60.cpp:
+	.data       start:0x00007D60 end:0x00007E04 align:4
+
+wlp2/methods/Data_00007E08.cpp:
+	.data       start:0x00007E08 end:0x00007E1B
+
+wlp2/methods/Adjust_0002165C.cpp:
+	.text       start:0x0002165C end:0x000216F0
+
+wlp2/methods/Logic_000216F0.cpp:
+	.text       start:0x000216F0 end:0x00021718
+
+wlp2/methods/Logic_00021718.cpp:
+	.text       start:0x00021718 end:0x00021778
+	.dtors      start:0x00000000 end:0x00000004
+	.bss        start:0x00000300 end:0x00000304
+
+wlp2/RelocationRoom.cpp:
+	.text       start:0x00021778 end:0x00021818
+
+wlp2/methods/Logic_00021818.cpp:
+	.text       start:0x00021818 end:0x00021880

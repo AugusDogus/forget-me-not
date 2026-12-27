@@ -1,0 +1,117 @@
+{
+  "source": "wlp2/methods/Actions0000197C.cpp",
+  "units": {
+    "Actions_0000197C": {
+      "symbols": [
+        "Unlink__13ScheduledTaskFv"
+      ],
+      "exports": {
+        "Unlink__13ScheduledTaskFv": "fn_3_197C"
+      },
+      "imports": {
+        "Detach__25ListNode<13ScheduledTask>Fv": "DetachRoomScheduledTask"
+      }
+    },
+    "Actions_00001A18": {
+      "symbols": [
+        "Unlink__8DrawTaskFv"
+      ],
+      "exports": {
+        "Unlink__8DrawTaskFv": "fn_3_1A18"
+      },
+      "imports": {
+        "Detach__19ListNode<8DrawTask>Fv": "DetachRoomDrawTask"
+      }
+    },
+    "Actions_00001AAC": {
+      "symbols": [
+        "Unlink__10UpdateTaskFv"
+      ],
+      "exports": {
+        "Unlink__10UpdateTaskFv": "fn_3_1AAC"
+      },
+      "imports": {
+        "Detach__22ListNode<10UpdateTask>Fv": "DetachRoomUpdateTask"
+      }
+    },
+    "Actions_00002804": {
+      "symbols": [
+        "ForwardDugTileEvent"
+      ]
+    },
+    "Actions_00003060": {
+      "symbols": [
+        "ClearDigGroundTiles"
+      ]
+    },
+    "Actions_00003160": {
+      "symbols": [
+        "UpdateDigReportStatus"
+      ],
+      "imports": {
+        "FindSavedResident": "SavedResident__FPvl"
+      }
+    },
+    "Actions_0000602C": {
+      "symbols": [
+        "DeleteRoomObjectEntries"
+      ]
+    },
+    "Actions_0000623C": {
+      "symbols": [
+        "DrawRoomParticles"
+      ],
+      "imports": {
+        "gCameraAlias": "gCamera"
+      }
+    },
+    "Actions_00007E34": {
+      "symbols": [
+        "DrawHybridPlant"
+      ]
+    },
+    "Vtables_0000095C": {
+      "symbols": [
+        "__vt__13ScheduledTask"
+      ],
+      "exports": {
+        "__vt__13ScheduledTask": "lbl_3_data_95C"
+      },
+      "imports": {
+        "__dt__13ScheduledTaskFv": "fn_3_1910",
+        "Unlink__13ScheduledTaskFv": "fn_3_197C",
+        "EndUpdate__13ScheduledTaskFUl": "EndRoomTaskUpdate",
+        "Tick__13ScheduledTaskFUl": "TickRoomTask"
+      }
+    },
+    "Vtables_00000984": {
+      "symbols": [
+        "__vt__8DrawTask"
+      ],
+      "exports": {
+        "__vt__8DrawTask": "lbl_3_data_984"
+      },
+      "imports": {
+        "__dt__8DrawTaskFv": "fn_3_19AC",
+        "Unlink__8DrawTaskFv": "fn_3_1A18",
+        "Draw__8DrawTaskFUl": "DrawRoomTask"
+      }
+    },
+    "Vtables_000009A4": {
+      "symbols": [
+        "__vt__10UpdateTask"
+      ],
+      "exports": {
+        "__vt__10UpdateTask": "lbl_3_data_9A4"
+      },
+      "imports": {
+        "__dt__10UpdateTaskFv": "fn_3_1A40",
+        "Unlink__10UpdateTaskFv": "fn_3_1AAC",
+        "LateUpdate__10UpdateTaskFUl": "LateUpdateRoomTask"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

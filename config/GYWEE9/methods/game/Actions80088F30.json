@@ -1,0 +1,18 @@
+{
+  "source": "game/methods/Actions80088F30.cpp",
+  "units": {
+    "Actions_80088F30": {
+      "symbols": [
+        "IsEggIncubationDue"
+      ]
+    },
+    "Actions_8008E0A8": {
+      "symbols": [
+        "GetCurrentBroadcastProgram"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

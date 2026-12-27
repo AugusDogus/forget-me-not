@@ -1,0 +1,29 @@
+{
+  "source": "wlp0/methods/Actions00018108.cpp",
+  "units": {
+    "Actions_00018108": {
+      "symbols": [
+        "SimulateBoardEdgePlacement"
+      ]
+    },
+    "Actions_00018300": {
+      "symbols": [
+        "UndoSimulatedBoardMove"
+      ]
+    },
+    "Actions_0001A274": {
+      "symbols": [
+        "StartRedBoardMoveSearch",
+        "StartBlueBoardMoveSearch"
+      ]
+    },
+    "Actions_0001B4E0": {
+      "symbols": [
+        "BeginOpponentBoardEdgeScan"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "source": "game/Texture.cpp",
+  "units": {
+    "Texture_801A5E3C": {
+      "symbols": [
+        "Unpack__14TexturePaletteFv",
+        "Entry__14TexturePaletteFUl",
+        "Count__14TexturePaletteCFv",
+        "InitTexture__FP9_GXTexObjP12TextureEntry",
+        "InitTexture__FP9_GXTexObjPC12TextureEntry14_GXTexWrapMode12_GXTexFilter",
+        "InitTexture__FP9_GXTexObjPC12TextureEntry14_GXTexWrapMode14_GXTexWrapMode12_GXTexFilter12_GXTexFilter",
+        "InitTexture__14TexturePaletteCFP9_GXTexObjUl",
+        "TextureOffset__FUlUlUlPC12TextureBlock",
+        "@72",
+        "@73"
+      ],
+      "imports": {
+        "@97": "lbl_8034BDC0"
+      },
+      "exports": {
+        "@72": "lbl_802CB718",
+        "@73": "lbl_802CB724"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "Constants_8034BDC0": {
+      "symbols": [
+        "@97"
+      ],
+      "exports": {
+        "@97": "lbl_8034BDC0"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-inline noauto"
+  ]
+}

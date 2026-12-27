@@ -1,0 +1,48 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/hw_dolphin.c",
+  "units": {
+    "hw_dolphin": {
+      "symbols": [
+        "salCallback",
+        "dspInitCallback",
+        "dspResumeCallback",
+        "salInitAi",
+        "salStartAi",
+        "salExitAi",
+        "salAiGetDest",
+        "salInitDsp",
+        "salExitDsp",
+        "salCtrlDsp",
+        "salGetStartDelay",
+        "hwInitIrq",
+        "hwExitIrq",
+        "hwEnableIrq",
+        "hwDisableIrq",
+        "hwIRQEnterCritical",
+        "hwIRQLeaveCritical",
+        "dsp_task",
+        "dram_image",
+        "oldState",
+        "hwIrqLevel",
+        "salDspInitIsDone",
+        "salLastTick",
+        "salLogicActive",
+        "salLogicIsWaiting",
+        "salDspIsDone",
+        "salAIBufferBase",
+        "salAIBufferIndex",
+        "userCallback"
+      ],
+      "exports": {
+        "dspInitCallback": "dspInitCallback",
+        "dspResumeCallback": "dspResumeCallback",
+        "salCallback": "salCallback"
+      },
+      "align": {
+        "dram_image": 32,
+        "salDspInitIsDone": 4,
+        "userCallback": 4
+      }
+    }
+  }
+}

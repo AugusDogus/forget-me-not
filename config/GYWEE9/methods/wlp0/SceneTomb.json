@@ -1,0 +1,38 @@
+{
+  "source": "wlp0/states/SceneTomb.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "SceneTomb": {
+      "exports": {
+        "__sinit_SceneTomb_cpp": "__sinit_SceneTomb_cpp",
+        "sceneTombTable": "lbl_1_data_520"
+      },
+      "imports": {
+        "BeginTombIntro__9SceneTombFv": "BeginTombIntro",
+        "WaitForTombIntro__9SceneTombFP10StateEvent": "WaitForTombIntro",
+        "PauseTombGame__9SceneTombFv": "PauseTombGame",
+        "HandleTombPauseInput__9SceneTombFP10StateEvent": "HandleTombPauseInput",
+        "ResumeTombGame__9SceneTombFv": "ResumeTombGame",
+        "UpdateTombResume__9SceneTombFP10StateEvent": "UpdateTombResume",
+        "BeginTombGameplay__9SceneTombFv": "BeginTombGameplay",
+        "UpdateTombGameplay__9SceneTombFP10StateEvent": "UpdateTombGameplay",
+        "ShowTombScoreDialogue__9SceneTombFv": "ShowTombScoreDialogue",
+        "WaitForTombScoreDialogue__9SceneTombFP10StateEvent": "WaitForTombScoreDialogue",
+        "StartTombSuccessAction__9SceneTombFv": "StartTombSuccessAction",
+        "UpdateTombSuccessAction__9SceneTombFP10StateEvent": "UpdateTombSuccessAction",
+        "StartTombTimeoutAction__9SceneTombFv": "StartTombTimeoutAction",
+        "UpdateTombTimeoutAction__9SceneTombFP10StateEvent": "UpdateTombTimeoutAction",
+        "ShowTombTimeoutDialogue__9SceneTombFv": "ShowTombTimeoutDialogue",
+        "WaitForTombTimeoutDialogue__9SceneTombFP10StateEvent": "WaitForTombTimeoutDialogue",
+        "ShowTombSuccessDialogue__9SceneTombFv": "ShowTombSuccessDialogue",
+        "WaitForTombSuccessDialogue__9SceneTombFP10StateEvent": "WaitForTombSuccessDialogue",
+        "StartTombSuccessEffects__9SceneTombFv": "StartTombSuccessEffects",
+        "WaitForTombSuccessEffects__9SceneTombFP10StateEvent": "WaitForTombSuccessEffects",
+        "StartTombFadeIn__9SceneTombFv": "StartTombFadeIn",
+        "WaitForTombFadeIn__9SceneTombFP10StateEvent": "WaitForTombFadeIn",
+        "StartTombFadeOut__9SceneTombFv": "StartTombFadeOut",
+        "FinishTombFadeOut__9SceneTombFP10StateEvent": "FinishTombFadeOut"
+      }
+    }
+  }
+}

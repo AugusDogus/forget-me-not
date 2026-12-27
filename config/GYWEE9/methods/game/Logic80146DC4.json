@@ -1,0 +1,21 @@
+{
+  "source": "game/methods/Logic80146DC4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80146DC4": {
+      "symbols": [
+        "GetResidentLocationListIndex",
+        "@119"
+      ],
+      "exports": {
+        "@119": "jumptable_802C444C"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

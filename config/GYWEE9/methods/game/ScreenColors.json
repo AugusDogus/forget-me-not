@@ -1,0 +1,118 @@
+{
+  "source": "game/ScreenColors.c",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "ActionFadeColors": {
+      "symbols": [
+        "actionFadeStart",
+        "actionHoldStart",
+        "itemFadeStart",
+        "itemFadeEnd",
+        "viewFadeStart",
+        "viewFadeEnd",
+        "longFadeStart"
+      ],
+      "exports": {
+        "actionFadeStart": "lbl_8034CC70",
+        "actionHoldStart": "lbl_8034CC74",
+        "itemFadeStart": "lbl_8034CC78",
+        "itemFadeEnd": "lbl_8034CC7C",
+        "viewFadeStart": "lbl_8034CC80",
+        "viewFadeEnd": "lbl_8034CC84",
+        "longFadeStart": "lbl_8034CC88"
+      }
+    },
+    "ActionPointFadeColors": {
+      "symbols": [
+        "actionPointFadeStart",
+        "quickFadeStart",
+        "quickFadeEnd",
+        "placementFadeStart",
+        "placementFadeEnd"
+      ],
+      "exports": {
+        "actionPointFadeStart": "lbl_8034CC90",
+        "quickFadeStart": "lbl_8034CC94",
+        "quickFadeEnd": "lbl_8034CC98",
+        "placementFadeStart": "lbl_8034CC9C",
+        "placementFadeEnd": "lbl_8034CCA0"
+      }
+    },
+    "EventFadeColor": {
+      "symbols": [
+        "eventFadeStart"
+      ],
+      "exports": {
+        "eventFadeStart": "lbl_8034CCA8"
+      }
+    },
+    "BarnFadeColor": {
+      "symbols": [
+        "barnFadeEnd"
+      ],
+      "exports": {
+        "barnFadeEnd": "lbl_8034CD90"
+      }
+    },
+    "DoorFadeColor": {
+      "symbols": [
+        "doorFadeStart"
+      ],
+      "exports": {
+        "doorFadeStart": "lbl_8034CD98"
+      }
+    },
+    "RucksackFadeColors": {
+      "symbols": [
+        "rucksackFadeEnd",
+        "rucksackFadeStart"
+      ],
+      "exports": {
+        "rucksackFadeEnd": "lbl_8034CE78",
+        "rucksackFadeStart": "lbl_8034CE7C"
+      }
+    },
+    "MapMenuFadeColors": {
+      "symbols": [
+        "mapMenuFadeEnd",
+        "mapMenuFadeStart"
+      ],
+      "exports": {
+        "mapMenuFadeEnd": "lbl_8034CE98",
+        "mapMenuFadeStart": "lbl_8034CE9C"
+      }
+    },
+    "EnterFishingFadeStart": {
+      "symbols": [
+        "enterFishingFadeStart"
+      ],
+      "exports": {
+        "enterFishingFadeStart": "lbl_8034CF68"
+      }
+    },
+    "ExitFishingFadeStart": {
+      "symbols": [
+        "exitFishingFadeStart"
+      ],
+      "exports": {
+        "exitFishingFadeStart": "lbl_8034CF70"
+      }
+    },
+    "DisabledFogColor": {
+      "symbols": [
+        "disabledFogColor"
+      ],
+      "exports": {
+        "disabledFogColor": "lbl_8034CF78"
+      }
+    },
+    "HsdFogZeroColor": {
+      "symbols": [
+        "hsdFogZeroColor"
+      ],
+      "exports": {
+        "hsdFogZeroColor": "lbl_8034CF90"
+      }
+    }
+  }
+}

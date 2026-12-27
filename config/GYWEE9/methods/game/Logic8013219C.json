@@ -1,0 +1,43 @@
+{
+  "source": "game/methods/Logic8013219C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8013219C": {
+      "symbols": [
+        "StartFacilityUpgrade",
+        "upgradeDelays"
+      ],
+      "exports": {
+        "upgradeDelays": "lbl_80254940"
+      }
+    },
+    "Logic_801326EC": {
+      "symbols": [
+        "RecordBreedingNotice"
+      ]
+    },
+    "Logic_8013279C": {
+      "symbols": [
+        "RecordSupplyOrderNotice"
+      ]
+    },
+    "Logic_80134478": {
+      "symbols": [
+        "ResetOrderDeliveryState"
+      ]
+    },
+    "Logic_80136144": {
+      "symbols": [
+        "GetDeliveredToolId"
+      ]
+    },
+    "Logic_80136960": {
+      "symbols": [
+        "DecodeLinkNameCharacter"
+      ]
+    }
+  }
+}

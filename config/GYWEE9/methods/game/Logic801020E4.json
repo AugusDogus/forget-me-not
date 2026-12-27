@@ -1,0 +1,60 @@
+{
+  "source": "game/methods/Logic801020E4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_801020E4": {
+      "symbols": [
+        "TryOpenDialogueWindow"
+      ],
+      "imports": {
+        "@88": "lbl_8034AED0",
+        "@86": "lbl_8034AECC"
+      }
+    },
+    "Logic_8010274C": {
+      "symbols": [
+        "ConstructMessagePlayback"
+      ],
+      "imports": {
+        "@86": "lbl_8034AECC",
+        "@125": "lbl_8034AEC8",
+        "@126": "lbl_8034AEE0",
+        "@127": "lbl_8034AEE4",
+        "@128": "lbl_8034AEDC"
+      }
+    },
+    "Logic_80102BCC": {
+      "symbols": [
+        "UpdateMessageReveal"
+      ]
+    },
+    "Logic_80102FF0": {
+      "symbols": [
+        "UpdateMessageChoice"
+      ]
+    },
+    "Logic_8010343C": {
+      "symbols": [
+        "ResetMessagePlayback"
+      ],
+      "imports": {
+        "@125": "lbl_8034AEC8"
+      }
+    },
+    "Constants_8034AEC8": {
+      "symbols": [
+        "@125",
+        "@86",
+        "@88"
+      ],
+      "exports": {
+        "@125": "lbl_8034AEC8",
+        "@86": "lbl_8034AECC",
+        "@88": "lbl_8034AED0"
+      }
+    }
+  }
+}

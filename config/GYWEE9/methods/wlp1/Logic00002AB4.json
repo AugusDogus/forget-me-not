@@ -1,0 +1,22 @@
+{
+  "source": "wlp1/methods/Logic00002AB4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00002AB4": {
+      "symbols": [
+        "__ct__Q213RucksackPages7DigsiteFv"
+      ],
+      "exports": {
+        "__ct__Q213RucksackPages7DigsiteFv": "ConstructDigsiteMenu"
+      },
+      "imports": {
+        "__ct__Q213RucksackPages6DialogFv": "fn_800F121C",
+        "__ct__Q213RucksackPages4MenuFv": "fn_800F1610",
+        "__vt__Q213RucksackPages7Digsite": "lbl_2_data_354"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source": "shared/methods/Logic8038B720.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0002A780": {
+      "symbols": [
+        "OpenMiniFacilityTreeMenu"
+      ],
+      "imports": {
+        "@23": "lbl_1_data_7A28",
+        "__ct__12FacilityMenuFv": "ConstructChoiceMenu",
+        "@24": "lbl_1_rodata_1E80"
+      }
+    },
+    "Logic_0002A8D8": {
+      "symbols": [
+        "HandleMiniFacilityTreeChoice"
+      ],
+      "imports": {
+        "miniObjectFacilityTable": "lbl_1_data_63F0"
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "source": "game/methods/Logic80078278.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80078278": {
+      "symbols": [
+        "RecordResidentLocation"
+      ]
+    },
+    "Logic_8007929C": {
+      "symbols": [
+        "GetChildSkillAbility"
+      ]
+    },
+    "Logic_800792AC": {
+      "symbols": [
+        "GetChildSkillInterest"
+      ]
+    },
+    "Logic_800792BC": {
+      "symbols": [
+        "GetChildAbilityPoints"
+      ]
+    },
+    "Logic_800792CC": {
+      "symbols": [
+        "GetChildInterestPoints"
+      ]
+    },
+    "Logic_80079B04": {
+      "symbols": [
+        "CheckResident9Condition12"
+      ]
+    },
+    "Logic_8007AF58": {
+      "symbols": [
+        "GetAverageResidentAffinity"
+      ]
+    },
+    "Logic_8007D3F8": {
+      "symbols": [
+        "DrawCatModel"
+      ]
+    },
+    "Logic_8007EA78": {
+      "symbols": [
+        "AcquireLivestockModelStorage"
+      ]
+    },
+    "Logic_8007EAA8": {
+      "symbols": [
+        "AcquireBirdModelStorage"
+      ]
+    },
+    "Logic_8007EB20": {
+      "symbols": [
+        "GetCatModelStorage"
+      ]
+    },
+    "Logic_8007F910": {
+      "symbols": [
+        "EnableEventActor"
+      ]
+    }
+  }
+}

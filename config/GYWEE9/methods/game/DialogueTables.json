@@ -1,0 +1,49 @@
+{
+  "source": "game/DialogueTables.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "DialogueTables": {
+      "symbols": [
+        "partnerActors",
+        "eventDialogue",
+        "childEvents",
+        "dialogueRules",
+        "giftMenuItems",
+        "topic72Replies",
+        "topic72Messages",
+        "childOtherLinesA",
+        "childOtherLinesB",
+        "childOtherLinesC",
+        "childPreferredLinesA",
+        "childPreferredLinesB",
+        "childActorOrder",
+        "dialogueActorOrder"
+      ],
+      "exports": {
+        "partnerActors": "lbl_80251D40",
+        "eventDialogue": "lbl_80251D50",
+        "childEvents": "lbl_80251F3C",
+        "dialogueRules": "lbl_80251F4C",
+        "giftMenuItems": "residentGiftMenuItems",
+        "topic72Replies": "lbl_80253944",
+        "topic72Messages": "lbl_80253950",
+        "childOtherLinesA": "lbl_8025395C",
+        "childOtherLinesB": "lbl_80253AE8",
+        "childOtherLinesC": "lbl_80253C74",
+        "childPreferredLinesA": "lbl_80253E00",
+        "childPreferredLinesB": "lbl_80253F8C",
+        "childActorOrder": "lbl_80254118",
+        "dialogueActorOrder": "lbl_802C0450"
+      },
+      "align": {
+        ".rodata": 8,
+        ".data": 4,
+        "topic72Messages": 4,
+        "childOtherLinesA": 4
+      }
+    }
+  }
+}

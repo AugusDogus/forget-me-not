@@ -1,0 +1,79 @@
+{
+  "source": "game/methods/Logic800ECB60.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800ECB60": {
+      "symbols": [
+        "SetupArrows__12NumberPickerFv"
+      ],
+      "exports": {
+        "SetupArrows__12NumberPickerFv": "SetupNumberPickerArrows"
+      },
+      "imports": {
+        "@131": "lbl_8034AD10",
+        "@128": "lbl_8034ACF0",
+        "@127": "lbl_8034ACDC",
+        "@129": "lbl_8034AD4C"
+      }
+    },
+    "Logic_800ECE00": {
+      "symbols": [
+        "SetRange__12NumberPickerFlll"
+      ],
+      "exports": {
+        "SetRange__12NumberPickerFlll": "SetNumberPickerRange"
+      }
+    },
+    "Logic_800ECE8C": {
+      "symbols": [
+        "SetPosition__12NumberPickerFPC5Point"
+      ],
+      "exports": {
+        "SetPosition__12NumberPickerFPC5Point": "fn_800ECE8C"
+      },
+      "imports": {
+        "@131": "lbl_8034AD10",
+        "@158": "lbl_8034AD48",
+        "@159": "lbl_8034AD88",
+        "@160": "lbl_8034ADA8",
+        "@161": "lbl_8034ADB8"
+      }
+    },
+    "Logic_800ED290": {
+      "symbols": [
+        "Update__12NumberPickerFUlUl"
+      ],
+      "exports": {
+        "Update__12NumberPickerFUlUl": "HandleNumberPickerInput"
+      },
+      "imports": {
+        "Refresh__12NumberPickerFv": "fn_800ED508"
+      }
+    },
+    "Logic_800ED508": {
+      "symbols": [
+        "Refresh__12NumberPickerFv"
+      ],
+      "exports": {
+        "Refresh__12NumberPickerFv": "fn_800ED508"
+      },
+      "imports": {
+        "__ct__13MenuFormatterFv": "ConstructMessageFormatter",
+        "__ct__13TemporaryTextFv": "ConstructTemporaryTextBuffer",
+        "__dt__13TemporaryTextFv": "DestroyTemporaryTextBuffer",
+        "__vt__13MenuFormatter": "lbl_802ADC6C"
+      }
+    },
+    "Constants_8034ADB8": {
+      "symbols": [
+        "@161"
+      ],
+      "exports": {
+        "@161": "lbl_8034ADB8"
+      }
+    }
+  }
+}

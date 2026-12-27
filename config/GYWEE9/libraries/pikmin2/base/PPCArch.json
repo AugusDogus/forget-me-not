@@ -1,0 +1,35 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/base/PPCArch.c",
+  "units": {
+    "PPCArch": {
+      "symbols": [
+        "PPCMfmsr",
+        "PPCMtmsr",
+        "PPCMfhid0",
+        "PPCMthid0",
+        "PPCMfl2cr",
+        "PPCMtl2cr",
+        "PPCMtdec",
+        "PPCSync",
+        "PPCHalt",
+        "PPCMtmmcr0",
+        "PPCMtmmcr1",
+        "PPCMtpmc1",
+        "PPCMtpmc2",
+        "PPCMtpmc3",
+        "PPCMtpmc4",
+        "PPCMffpscr",
+        "PPCMtfpscr",
+        "PPCMfhid2",
+        "PPCMthid2",
+        "PPCMtwpar",
+        "PPCDisableSpeculation",
+        "PPCSetFpNonIEEEMode"
+      ],
+      "exports": {
+        "PPCMtdec": "PPCMtdec",
+        "PPCHalt": "PPCHalt"
+      }
+    }
+  }
+}

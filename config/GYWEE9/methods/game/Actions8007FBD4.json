@@ -1,0 +1,18 @@
+{
+  "source": "game/methods/Actions8007FBD4.cpp",
+  "units": {
+    "Actions_8007FBD4": {
+      "symbols": [
+        "StartEventActorPath"
+      ]
+    },
+    "Actions_8007FD14": {
+      "symbols": [
+        "ClearEventActorPath"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

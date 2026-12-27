@@ -1,0 +1,57 @@
+{
+  "source": "game/methods/Logic8019B6C0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8019B6C0": {
+      "symbols": [
+        "__ct__13ScreenRequestFv"
+      ],
+      "exports": {
+        "__ct__13ScreenRequestFv": "fn_8019B6C0"
+      },
+      "imports": {
+        "__vt__25ListNode<13ScreenRequest>": "lbl_802CB308",
+        "__vt__13ScreenRequest": "lbl_802CB2F8"
+      }
+    },
+    "Logic_8019B6F4": {
+      "symbols": [
+        "__dt__13ScreenRequestFv"
+      ],
+      "exports": {
+        "__dt__13ScreenRequestFv": "fn_8019B6F4"
+      },
+      "imports": {
+        "__vt__13ScreenRequest": "lbl_802CB2F8",
+        "Detach__25ListNode<13ScreenRequest>Fv": "DetachScreenRequest",
+        "__vt__25ListNode<13ScreenRequest>": "lbl_802CB308"
+      }
+    },
+    "Logic_8019B82C": {
+      "symbols": [
+        "__dt__11ScreenQueueFv",
+        "__vt__11ScreenQueue",
+        "__vt__30IntrusiveList<13ScreenRequest>",
+        "__vt__13ScreenRequest",
+        "__vt__25ListNode<13ScreenRequest>"
+      ],
+      "exports": {
+        "__dt__11ScreenQueueFv": "fn_8019B82C",
+        "__vt__11ScreenQueue": "lbl_802CB2E0",
+        "__vt__30IntrusiveList<13ScreenRequest>": "lbl_802CB2EC",
+        "__vt__13ScreenRequest": "lbl_802CB2F8",
+        "__vt__25ListNode<13ScreenRequest>": "lbl_802CB308"
+      },
+      "imports": {
+        "ClearLinks__30IntrusiveList<13ScreenRequest>Fv": "ClearScreenRequestLinks",
+        "Detach__25ListNode<13ScreenRequest>Fv": "DetachScreenRequest",
+        "__dt__30IntrusiveList<13ScreenRequest>Fv": "fn_8019BA1C",
+        "__dt__13ScreenRequestFv": "fn_8019B6F4",
+        "__dt__25ListNode<13ScreenRequest>Fv": "fn_8019B9C0"
+      }
+    }
+  }
+}

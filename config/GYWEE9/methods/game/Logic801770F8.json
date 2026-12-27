@@ -1,0 +1,160 @@
+{
+  "source": "game/methods/Logic801770F8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_801770F8": {
+      "symbols": [
+        "__ct__15SceneControllerFv",
+        "@83"
+      ],
+      "imports": {
+        "__vt__9SceneTask": "lbl_802C9BB8",
+        "__vt__15SceneController": "lbl_802C9B50",
+        "__vt__11SceneHandle": "lbl_802C9BAC",
+        "__vt__11ActiveScene": "lbl_802C9BA0",
+        "@84": "lbl_802C9A90",
+        "__ct__13SceneServiceAFv": "ConstructInitializationScene",
+        "__ct__13SceneServiceBFv": "ConstructChapterTransitionScene"
+      },
+      "exports": {
+        "@83": "lbl_80348970"
+      }
+    },
+    "Logic_80177338": {
+      "symbols": [
+        "__dt__15SceneControllerFv"
+      ],
+      "exports": {
+        "__dt__15SceneControllerFv": "fn_80177338"
+      },
+      "imports": {
+        "__vt__15SceneController": "lbl_802C9B50",
+        "__vt__11ActiveScene": "lbl_802C9BA0",
+        "__vt__11SceneHandle": "lbl_802C9BAC",
+        "__vt__9SceneTask": "lbl_802C9BB8",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "SceneServices": {
+      "symbols": [
+        "initializationScene",
+        "chapterTransitionScene"
+      ]
+    },
+    "Directions_80178204": {
+      "symbols": [
+        "__sinit_Logic801770F8_cpp",
+        ".ctors",
+        "sceneNorth",
+        "sceneSouth",
+        "sceneWest",
+        "sceneEast"
+      ],
+      "exports": {
+        "__sinit_Logic801770F8_cpp": "__sinit_Directions_80178204_cpp",
+        "...data.0": "directions_802C9A60"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "SceneControllerTables": {
+      "symbols": [
+        "__vt__15SceneController",
+        "__vt__11ActiveScene",
+        "__vt__11SceneHandle",
+        "__vt__9SceneTask"
+      ],
+      "exports": {
+        "__vt__15SceneController": "lbl_802C9B50",
+        "__vt__11ActiveScene": "lbl_802C9BA0",
+        "__vt__11SceneHandle": "lbl_802C9BAC",
+        "__vt__9SceneTask": "lbl_802C9BB8"
+      },
+      "imports": {
+        "__dt__15SceneControllerFv": "fn_80177338",
+        "Unlink__13ScheduledTaskFv": "IgnoreSceneTaskUnlink",
+        "BeginUpdate__15SceneControllerFUl": "Leave__15SceneControllerFv",
+        "EndUpdate__15SceneControllerFUl": "EndSceneControllerUpdate",
+        "Tick__15SceneControllerFUl": "TickSceneController",
+        "@24@__dt__15SceneControllerFv": "fn_801782CC",
+        "@48@__dt__15SceneControllerFv": "fn_801782D4",
+        "@72@__dt__15SceneControllerFv": "fn_801782DC",
+        "__dt__11ActiveSceneFv": "fn_80178024",
+        "__dt__11SceneHandleFv": "fn_80178080",
+        "__dt__9SceneTaskFv": "fn_801780C8",
+        "@24@__dt__9SceneTaskFv": "fn_801782B4",
+        "@48@__dt__9SceneTaskFv": "fn_801782BC",
+        "@72@__dt__9SceneTaskFv": "fn_801782C4"
+      }
+    },
+    "SceneTaskBases": {
+      "symbols": [
+        "__vt__4Task",
+        "__vt__11TaskControl",
+        "__vt__10UpdateTask",
+        "__vt__22ListNode<10UpdateTask>",
+        "__vt__8DrawTask",
+        "__vt__19ListNode<8DrawTask>",
+        "__vt__13ScheduledTask",
+        "__vt__25ListNode<13ScheduledTask>"
+      ],
+      "pooled_data": true
+    },
+    "Logic_801780C8": {
+      "symbols": [
+        "__dt__9SceneTaskFv"
+      ],
+      "exports": {
+        "__dt__9SceneTaskFv": "fn_801780C8"
+      },
+      "imports": {
+        "__vt__9SceneTask": "lbl_802C9BB8",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "Destroy_80178024": {
+      "symbols": [
+        "__dt__11ActiveSceneFv",
+        "__dt__11SceneHandleFv"
+      ],
+      "imports": {
+        "__vt__11SceneHandle": "lbl_802C9BAC",
+        "__vt__11ActiveScene": "lbl_802C9BA0"
+      },
+      "exports": {
+        "__dt__11ActiveSceneFv": "fn_80178024",
+        "__dt__11SceneHandleFv": "fn_80178080"
+      }
+    },
+    "Adjust_801782B4": {
+      "symbols": [
+        "@24@__dt__9SceneTaskFv",
+        "@48@__dt__9SceneTaskFv",
+        "@72@__dt__9SceneTaskFv",
+        "@24@__dt__15SceneControllerFv",
+        "@48@__dt__15SceneControllerFv",
+        "@72@__dt__15SceneControllerFv"
+      ],
+      "imports": {
+        "__dt__9SceneTaskFv": "fn_801780C8",
+        "__dt__15SceneControllerFv": "fn_80177338"
+      },
+      "exports": {
+        "@24@__dt__9SceneTaskFv": "fn_801782B4",
+        "@48@__dt__9SceneTaskFv": "fn_801782BC",
+        "@72@__dt__9SceneTaskFv": "fn_801782C4",
+        "@24@__dt__15SceneControllerFv": "fn_801782CC",
+        "@48@__dt__15SceneControllerFv": "fn_801782D4",
+        "@72@__dt__15SceneControllerFv": "fn_801782DC"
+      }
+    }
+  }
+}

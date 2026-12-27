@@ -1,0 +1,55 @@
+{
+  "source": "wlp2/methods/Adjust0001.cpp",
+  "units": {
+    "Adjust_0000BC18": {
+      "symbols": [
+        "@24@Dispatch__12Entry_3_BC18Fv",
+        "@348@16@Dispatch__12Entry_3_BC20Fv",
+        "@348@16@Dispatch__12Entry_3_BC34Fv",
+        "@348@16@Dispatch__12Entry_3_BC48Fv",
+        "@48@Dispatch__12Entry_3_BC5CFv",
+        "@112@Dispatch__12Entry_3_BC64Fv",
+        "@112@Dispatch__12Entry_3_BC6CFv",
+        "@112@Dispatch__12Entry_3_BC74Fv",
+        "@136@Dispatch__12Entry_3_BC7CFv",
+        "@136@Dispatch__12Entry_3_BC84Fv",
+        "@160@Dispatch__12Entry_3_BC8CFv",
+        "@160@Dispatch__12Entry_3_BC94Fv",
+        "@184@Dispatch__12Entry_3_BC9CFv",
+        "@112@Dispatch__12Entry_3_BCA4Fv"
+      ],
+      "imports": {
+        "Dispatch__12Entry_3_BC18Fv": "DestroyHybridPlant",
+        "Dispatch__12Entry_3_BC20Fv": "DispatchHybridPlantInteraction",
+        "Dispatch__12Entry_3_BC34Fv": "GetHybridPlantInteractionIds",
+        "Dispatch__12Entry_3_BC48Fv": "DestroyHybridPlant",
+        "Dispatch__12Entry_3_BC5CFv": "DestroyHybridPlant",
+        "Dispatch__12Entry_3_BC64Fv": "TickHybridPlant",
+        "Dispatch__12Entry_3_BC6CFv": "EndHybridPlantUpdate",
+        "Dispatch__12Entry_3_BC74Fv": "BeginHybridPlantUpdate",
+        "Dispatch__12Entry_3_BC7CFv": "DrawHybridPlant",
+        "Dispatch__12Entry_3_BC84Fv": "DestroyHybridPlant",
+        "Dispatch__12Entry_3_BC8CFv": "LateUpdateHybridPlant",
+        "Dispatch__12Entry_3_BC94Fv": "DestroyHybridPlant",
+        "Dispatch__12Entry_3_BC9CFv": "DestroyHybridPlant",
+        "Dispatch__12Entry_3_BCA4Fv": "DestroyHybridPlant"
+      },
+      "exports": {
+        "@24@Dispatch__12Entry_3_BC18Fv": "fn_3_BC18",
+        "@348@16@Dispatch__12Entry_3_BC20Fv": "fn_3_BC20",
+        "@348@16@Dispatch__12Entry_3_BC34Fv": "fn_3_BC34",
+        "@348@16@Dispatch__12Entry_3_BC48Fv": "fn_3_BC48",
+        "@48@Dispatch__12Entry_3_BC5CFv": "fn_3_BC5C",
+        "@112@Dispatch__12Entry_3_BC64Fv": "fn_3_BC64",
+        "@112@Dispatch__12Entry_3_BC6CFv": "fn_3_BC6C",
+        "@112@Dispatch__12Entry_3_BC74Fv": "fn_3_BC74",
+        "@136@Dispatch__12Entry_3_BC7CFv": "fn_3_BC7C",
+        "@136@Dispatch__12Entry_3_BC84Fv": "fn_3_BC84",
+        "@160@Dispatch__12Entry_3_BC8CFv": "fn_3_BC8C",
+        "@160@Dispatch__12Entry_3_BC94Fv": "fn_3_BC94",
+        "@184@Dispatch__12Entry_3_BC9CFv": "fn_3_BC9C",
+        "@112@Dispatch__12Entry_3_BCA4Fv": "fn_3_BCA4"
+      }
+    }
+  }
+}

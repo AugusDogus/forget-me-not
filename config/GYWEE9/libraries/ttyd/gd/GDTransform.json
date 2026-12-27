@@ -1,0 +1,10 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/gd/GDTransform.c",
+  "units": {
+    "GDTransform_801FAB0C": {
+      "symbols": [
+        "GDSetCurrentMtx"
+      ]
+    }
+  }
+}

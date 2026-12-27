@@ -1,0 +1,112 @@
+{
+  "source": "game/methods/Actions80032B28.cpp",
+  "units": {
+    "Actions_80032B28": {
+      "symbols": [
+        "SetDefaultPlayerActionMask",
+        "SetPlayerActionMaskForCarriedActor"
+      ],
+      "imports": {
+        "roomActorsAlias": "roomActors"
+      }
+    },
+    "Actions_8003367C": {
+      "symbols": [
+        "PlayPlayerPickupFollowThrough"
+      ]
+    },
+    "Actions_8003370C": {
+      "symbols": [
+        "BeginPlayerItemHandoff"
+      ]
+    },
+    "Actions_8003398C": {
+      "symbols": [
+        "BeginPlayerTreeShake"
+      ],
+      "imports": {
+        "roomActorsAlias": "roomActors"
+      }
+    },
+    "Actions_80034318": {
+      "symbols": [
+        "PlayPlayerItemStowMotion"
+      ]
+    },
+    "Actions_800343EC": {
+      "symbols": [
+        "BeginPlayerItemEquip"
+      ]
+    },
+    "Actions_800344A4": {
+      "symbols": [
+        "BeginPlayerConditionMotion"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_800346E8": {
+      "symbols": [
+        "UpdatePlayerStaminaRest"
+      ]
+    },
+    "Actions_80034824": {
+      "symbols": [
+        "ApplyPlayerConsumptionFullness"
+      ]
+    },
+    "Actions_800354FC": {
+      "symbols": [
+        "UpdatePlayerDialogueTurn",
+        "FinishPlayerDialogueTurn"
+      ],
+      "imports": {
+        "@131": "lbl_8034A1E0"
+      }
+    },
+    "Actions_80036990": {
+      "symbols": [
+        "BeginPlayerTalkDelay"
+      ]
+    },
+    "Actions_80037C94": {
+      "symbols": [
+        "BeginPlayerRecordInsertion"
+      ]
+    },
+    "Actions_80037DEC": {
+      "symbols": [
+        "BeginPlayerRecordReturn"
+      ]
+    },
+    "Actions_800380B4": {
+      "symbols": [
+        "BeginEmptyHandedPickup"
+      ]
+    },
+    "Actions_800381CC": {
+      "symbols": [
+        "PlayMountedPlayerIdle"
+      ]
+    },
+    "Actions_8003834C": {
+      "symbols": [
+        "FinishPlayerFoodInteraction"
+      ]
+    },
+    "Actions_800383A8": {
+      "symbols": [
+        "AcceptPlayerActionAndAdvance"
+      ]
+    },
+    "Actions_80038460": {
+      "symbols": [
+        "AdvancePlayerOnActionComplete"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

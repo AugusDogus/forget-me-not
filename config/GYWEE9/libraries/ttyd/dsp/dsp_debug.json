@@ -1,0 +1,10 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/dsp/dsp_debug.c",
+  "units": {
+    "dsp_debug_801C3F14": {
+      "symbols": [
+        "__DSP_debug_printf"
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "source": "game/methods/Logic80128074.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80128074": {
+      "symbols": [
+        "MatchesEventSeenFlag"
+      ]
+    },
+    "Logic_801280CC": {
+      "symbols": [
+        "MatchesEventConditionFlag"
+      ]
+    }
+  }
+}

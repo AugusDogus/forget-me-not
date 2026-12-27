@@ -1,0 +1,93 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/exi/EXIBios.c",
+  "units": {
+    "EXIBios": {
+      "symbols": [
+        "SetExiInterruptMask",
+        "EXIImm",
+        "EXIImmEx",
+        "EXIDma",
+        "EXISync",
+        "EXIClearInterrupts",
+        "EXISetExiCallback",
+        "__EXIProbe",
+        "EXIProbe",
+        "EXIProbeEx",
+        "EXIAttach",
+        "EXIDetach",
+        "EXISelect",
+        "EXIDeselect",
+        "EXIIntrruptHandler",
+        "TCIntrruptHandler",
+        "EXTIntrruptHandler",
+        "EXIInit",
+        "EXILock",
+        "EXIUnlock",
+        "EXIGetState",
+        "UnlockedHandler",
+        "EXIGetID"
+      ],
+      "imports": {
+        "Ecb": "Ecb",
+        "IDSerialPort1": "IDSerialPort1"
+      }
+    },
+    "EXIBios_data_802E6150": {
+      "symbols": [
+        "@3",
+        "@412",
+        "@413",
+        "@414",
+        "@415",
+        "@416",
+        "@417",
+        "@418",
+        "@419",
+        "@420",
+        "@421",
+        "@422",
+        "@423"
+      ],
+      "exports": {
+        "@3": "lbl_802E6150"
+      },
+      "align": {
+        "@412": 4,
+        "@413": 4,
+        "@417": 4,
+        "@418": 4,
+        "@420": 4,
+        "@421": 4,
+        "@422": 4,
+        "@423": 4
+      }
+    },
+    "EXIBios_bss_80340C60": {
+      "symbols": [
+        "Ecb"
+      ],
+      "exports": {
+        "Ecb": "Ecb"
+      }
+    },
+    "EXIBios_sdata_80348CE0": {
+      "symbols": [
+        "__EXIVersion"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E6150"
+      }
+    },
+    "EXIBios_sbss_80349AD0": {
+      "symbols": [
+        "IDSerialPort1"
+      ],
+      "exports": {
+        "IDSerialPort1": "IDSerialPort1"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-O3,p"
+  ]
+}

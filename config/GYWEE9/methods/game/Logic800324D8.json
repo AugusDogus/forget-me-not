@@ -1,0 +1,105 @@
+{
+  "source": "game/methods/Logic800324D8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800324D8": {
+      "symbols": [
+        "FindPlayerItemDropPose",
+        "@14"
+      ],
+      "imports": {
+        "@45": "lbl_8034A190",
+        "@40": "lbl_8034A1C0",
+        "@41": "lbl_8034A1C4",
+        "@42": "lbl_8034A1B8",
+        "@43": "lbl_8034A158"
+      },
+      "exports": {
+        "@14": "lbl_8024EC70"
+      }
+    },
+    "Logic_800326B4": {
+      "symbols": [
+        "TryEnterPlayerConditionState"
+      ],
+      "imports": {
+        "actionParams": "lbl_8024EBF8"
+      }
+    },
+    "Logic_80032924": {
+      "symbols": [
+        "SetChildInfluenceFromResident"
+      ],
+      "imports": {
+        "@176": "jumptable_8029FE64"
+      }
+    },
+    "Logic_80032988": {
+      "symbols": [
+        "SetChildInfluenceFromItem"
+      ],
+      "imports": {
+        "@198": "jumptable_8029FE90"
+      }
+    },
+    "Logic_80032A20": {
+      "symbols": [
+        "SetChildInfluenceFromTargetKind"
+      ]
+    },
+    "Logic_80032A78": {
+      "symbols": [
+        "SetChildInfluenceFromHeldItem"
+      ],
+      "imports": {
+        "@232": "jumptable_8029FED4"
+      }
+    },
+    "Logic_80032BA0": {
+      "symbols": [
+        "SetChildInfluenceFromTargetIdAndItem"
+      ]
+    },
+    "Logic_80032C10": {
+      "symbols": [
+        "SetChildInfluenceFromTargetKindAndItem"
+      ]
+    },
+    "PlayerItemTables": {
+      "symbols": [
+        "@176",
+        "@198",
+        "@232"
+      ],
+      "exports": {
+        "@176": "jumptable_8029FE64",
+        "@198": "jumptable_8029FE90",
+        "@232": "jumptable_8029FED4"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "PlayerActionParams": {
+      "symbols": [
+        "actionParams"
+      ],
+      "exports": {
+        "actionParams": "lbl_8024EBF8"
+      }
+    },
+    "Constants_8034A1C0": {
+      "symbols": [
+        "@40",
+        "@41"
+      ],
+      "exports": {
+        "@40": "lbl_8034A1C0",
+        "@41": "lbl_8034A1C4"
+      }
+    }
+  }
+}

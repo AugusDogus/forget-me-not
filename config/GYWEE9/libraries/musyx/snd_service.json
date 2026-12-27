@@ -1,0 +1,17 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/snd_service.c",
+  "units": {
+    "snd_service": {
+      "symbols": [
+        "sndRand",
+        "sndSin",
+        "sndBSearch",
+        "sndConvertMs",
+        "sndConvertTicks",
+        "sndConvert2Ms",
+        "sndSintab",
+        "last_rnd"
+      ]
+    }
+  }
+}

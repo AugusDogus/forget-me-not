@@ -1,0 +1,88 @@
+#include "game/Field.h"
+#include "game/Memory.h"
+#include "game/Scene.h"
+#include "game/Screen.h"
+#include "game/ScreenEffect.h"
+#include "game/ConsoleMovie.h"
+#include "wlp1/MoviePlayer.h"
+
+extern SceneController* gSceneController;
+extern void* gSaveGame;
+
+namespace ConsoleMovie {
+struct GameState {
+    u32 field00;
+    Transition next;
+};
+
+extern "C" {
+extern GameState* gRuntimeState;
+extern char lbl_2_data_41D8[]; // Fallback movie path from ConsoleDefaults.
+void ResetMenuAudio();
+void MuteMapAudioForMenu();
+void ResetTevKonstSelectors();
+void ReleaseConsoleMovie(Movie*);
+void CheckMovieDvdErrors();
+}
+
+Movie::Movie()
+    : buffer(NULL), x(0), y(0), offsetX(-320), offsetY(-240), width(320), height(240), state(0),
+      finished(false), playing(false), flagC2(false) {
+    ResetMenuAudio();
+    renderMode = gScreen->adjusted;
+}
+
+Movie::~Movie() {
+    ReleaseConsoleMovie(this);
+    ResetTevKonstSelectors();
+}
+
+extern "C" s32 FinishStaffRollMovie(Movie* movie) {
+    movie->finished = true;
+    movie->next.scene = 0x1D;
+    movie->next.mode = 0x20;
+    movie->next.arg0 = 0;
+    gRuntimeState->next = movie->next;
+    gSceneController->Request(1, false);
+    return 0;
+}
+
+Dream::Dream() {
+    MuteMapAudioForMenu();
+    gScreenEffects->Start(2);
+    const char* path;
+    s32 dreamType = Field<s32>(gSaveGame, 0x11CE8);
+    switch (dreamType) {
+    case 1:
+    default:
+        path = "dreaming_normal.thp";
+        break;
+    case 0:
+        path = "dreaming_bad.thp";
+        break;
+    case 2:
+        path = "dreaming_good.thp";
+        break;
+    }
+    PrepareConsoleMovie(this, path, MoviePlayer::Loop);
+}
+
+extern "C" void PrepareConsoleMovie(Movie* movie, const char* path, s32 loop) {
+    ReleaseConsoleMovie(movie);
+    InitializeMoviePlayer(2);
+    SetMovieReadWaitCallback(CheckMovieDvdErrors);
+    if (!OpenMovieFile(path, FALSE)) {
+        OpenMovieFile(lbl_2_data_41D8, FALSE);
+    }
+    movie->buffer = new ("ConsoleMovie.cpp", 126) u8[CalculateMovieBufferSize()];
+    SetMovieBuffer(movie->buffer);
+    PrepareMoviePlayback(0, loop, 0);
+    MovieVideoInfo info;
+    GetMovieVideoInfo(&info);
+    movie->x = (movie->renderMode.fbWidth - static_cast<s32>(info.width)) / 2;
+    movie->y = (movie->renderMode.efbHeight - static_cast<s32>(info.height)) / 2;
+    movie->width = info.width;
+    movie->height = info.height;
+}
+
+} // namespace ConsoleMovie

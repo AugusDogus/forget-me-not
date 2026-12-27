@@ -1,0 +1,75 @@
+{
+  "source": "wlp1/methods/Logic000151E8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_000151E8": {
+      "symbols": [
+        "UpdateNameEntryInput"
+      ],
+      "imports": {
+        "@41": "lbl_2_rodata_85C"
+      }
+    },
+    "Logic_000153A8": {
+      "symbols": [
+        "HandleNameEntryControls"
+      ]
+    },
+    "Logic_00015750": {
+      "symbols": [
+        "QueueNameEntryDraw"
+      ]
+    },
+    "Logic_000158B8": {
+      "symbols": [
+        "LoadNameEntryKeyboardLabels"
+      ]
+    },
+    "Logic_0001594C": {
+      "symbols": [
+        "FocusNameEntryKeyboard"
+      ]
+    },
+    "Logic_000159AC": {
+      "symbols": [
+        "DrawNameEntryKeyboard"
+      ],
+      "imports": {
+        "@230": "lbl_2_rodata_838"
+      }
+    },
+    "Logic_00015AD4": {
+      "symbols": [
+        "SelectNameEntryButton"
+      ],
+      "imports": {
+        "@250": "lbl_2_rodata_830",
+        "@230": "lbl_2_rodata_838"
+      }
+    },
+    "Logic_00015D98": {
+      "symbols": [
+        "StartNameEntryPrompt"
+      ]
+    },
+    "Logic_00015E1C": {
+      "symbols": [
+        "FinishNameEntryPrompt"
+      ]
+    },
+    "Logic_000151E8Constants": {
+      "symbols": [
+        "@41"
+      ],
+      "exports": {
+        "@41": "lbl_2_rodata_85C"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    }
+  }
+}

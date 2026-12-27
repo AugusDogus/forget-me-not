@@ -1,0 +1,112 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/pobj.c",
+  "units": {
+    "pobj": {
+      "symbols": [
+        "HSD_PObjLoadDesc",
+        "HSD_PObjRemoveAll",
+        "HSD_PObjAlloc",
+        "HSD_ClearVtxDesc"
+      ],
+      "imports": {
+        "@258": "lbl_80348DE0",
+        "@335": "lbl_80348DE8",
+        "hsdPObj": "lbl_802E6F98",
+        "pobjArrayDesc": "lbl_80349CEC",
+        "pobjDefaultClass": "lbl_80349CD8",
+        "pobjVtxDesc": "lbl_80349CF0"
+      }
+    },
+    "pobj_8020D53C": {
+      "symbols": [
+        "SetupSharedVtxModelMtx"
+      ],
+      "imports": {
+        "mtx_mark": "lbl_803413F0",
+        "_HSD_TObjGetCurrentByType": "HSD_TObjGetCurrentByType",
+        "perfStat": "lbl_802E79F0",
+        "@1172": "lbl_80348DF0",
+        "@1173": "lbl_80348DF8"
+      }
+    },
+    "pobj_8020D7BC": {
+      "symbols": [
+        "SetupEnvelopeModelMtx"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E6F98",
+        "mtx_mark": "lbl_803413F0",
+        "_HSD_TObjGetCurrentByType": "HSD_TObjGetCurrentByType",
+        "perfStat": "lbl_802E79F0",
+        "@1277": "lbl_8034C320",
+        "@258": "lbl_80348DE0",
+        "@1172": "lbl_80348DF0",
+        "@1173": "lbl_80348DF8",
+        "@276": "lbl_8034C2F8",
+        "@1279": "lbl_80348E00"
+      }
+    },
+    "pobj_data_802E71DC": {
+      "symbols": [
+        "@1049",
+        "@1050",
+        "@1051",
+        "@1278",
+        "@1280",
+        "@1345",
+        "@1414",
+        "@1415"
+      ],
+      "exports": {
+        "@1049": "lbl_802E71DC",
+        "@1345": "lbl_802E729C"
+      },
+      "align": {
+        ".data": 4,
+        "@1050": 4,
+        "@1051": 4,
+        "@1278": 4,
+        "@1280": 4,
+        "@1414": 4
+      }
+    },
+    "pobj_bss_803413F0": {
+      "symbols": [
+        "mtx_mark"
+      ],
+      "exports": {
+        "mtx_mark": "lbl_803413F0"
+      }
+    },
+    "pobj_sdata_80348DE0": {
+      "symbols": [
+        "@258",
+        "@335",
+        "@1172",
+        "@1173",
+        "@1279"
+      ],
+      "exports": {
+        "@258": "lbl_80348DE0",
+        "@335": "lbl_80348DE8",
+        "@1172": "lbl_80348DF0",
+        "@1173": "lbl_80348DF8",
+        "@1279": "lbl_80348E00"
+      },
+      "align": {
+        "@335": 4,
+        "@1172": 4,
+        "@1173": 4,
+        "@1279": 4
+      }
+    },
+    "pobj_sdata2_8034C320": {
+      "symbols": [
+        "@1277"
+      ],
+      "exports": {
+        "@1277": "lbl_8034C320"
+      }
+    }
+  }
+}

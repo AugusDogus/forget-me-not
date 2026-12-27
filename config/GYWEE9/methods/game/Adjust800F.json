@@ -1,0 +1,102 @@
+{
+  "source": "game/methods/Adjust800F.cpp",
+  "units": {
+    "Adjust_800F71AC": {
+      "symbols": [
+        "@24@Dispatch__14Entry_800F71ACFv",
+        "@24@Dispatch__14Entry_800F71B4Fv",
+        "@48@Dispatch__14Entry_800F71BCFv",
+        "@72@Dispatch__14Entry_800F71C4Fv",
+        "@3388@32@Dispatch__14Entry_800F71CCFv",
+        "@3388@32@Dispatch__14Entry_800F71E0Fv",
+        "@3388@32@Dispatch__14Entry_800F71F4Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_800F71ACFv": "DrawMapMenuHook",
+        "Dispatch__14Entry_800F71B4Fv": "DestroyMapMenu",
+        "Dispatch__14Entry_800F71BCFv": "DestroyMapMenu",
+        "Dispatch__14Entry_800F71C4Fv": "DestroyMapMenu",
+        "Dispatch__14Entry_800F71CCFv": "OnMapMenuDialogClose",
+        "Dispatch__14Entry_800F71E0Fv": "HandleMapMenuRequest",
+        "Dispatch__14Entry_800F71F4Fv": "DestroyMapMenu"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_800F71ACFv": "fn_800F71AC",
+        "@24@Dispatch__14Entry_800F71B4Fv": "fn_800F71B4",
+        "@48@Dispatch__14Entry_800F71BCFv": "fn_800F71BC",
+        "@72@Dispatch__14Entry_800F71C4Fv": "fn_800F71C4",
+        "@3388@32@Dispatch__14Entry_800F71CCFv": "fn_800F71CC",
+        "@3388@32@Dispatch__14Entry_800F71E0Fv": "fn_800F71E0",
+        "@3388@32@Dispatch__14Entry_800F71F4Fv": "fn_800F71F4"
+      }
+    },
+    "Adjust_800F851C": {
+      "symbols": [
+        "@20@4@Dispatch__14Entry_800F851CFv",
+        "@20@4@Dispatch__14Entry_800F8530Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_800F851CFv": "SerializeSavedDishes",
+        "Dispatch__14Entry_800F8530Fv": "DestroySavedDishes"
+      },
+      "exports": {
+        "@20@4@Dispatch__14Entry_800F851CFv": "fn_800F851C",
+        "@20@4@Dispatch__14Entry_800F8530Fv": "fn_800F8530"
+      }
+    },
+    "Adjust_800F960C": {
+      "symbols": [
+        "@32@4@Dispatch__14Entry_800F960CFv",
+        "@32@4@Dispatch__14Entry_800F9620Fv",
+        "@172@4@Dispatch__14Entry_800F9634Fv",
+        "@172@4@Dispatch__14Entry_800F9648Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_800F960CFv": "SerializeToolRackFlags",
+        "Dispatch__14Entry_800F9620Fv": "DestroySavedFlags",
+        "Dispatch__14Entry_800F9634Fv": "SerializeItemStorage",
+        "Dispatch__14Entry_800F9648Fv": "DestroyItemStorage"
+      },
+      "exports": {
+        "@32@4@Dispatch__14Entry_800F960CFv": "fn_800F960C",
+        "@32@4@Dispatch__14Entry_800F9620Fv": "fn_800F9620",
+        "@172@4@Dispatch__14Entry_800F9634Fv": "fn_800F9634",
+        "@172@4@Dispatch__14Entry_800F9648Fv": "fn_800F9648"
+      }
+    },
+    "Adjust_800FAFB4": {
+      "symbols": [
+        "@24@Dispatch__14Entry_800FAFB4Fv",
+        "@24@Dispatch__14Entry_800FAFBCFv",
+        "@48@Dispatch__14Entry_800FAFC4Fv",
+        "@72@Dispatch__14Entry_800FAFCCFv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_800FAFB4Fv": "SkipMapLampDraw",
+        "Dispatch__14Entry_800FAFBCFv": "DestroyMapLamp",
+        "Dispatch__14Entry_800FAFC4Fv": "DestroyMapLamp",
+        "Dispatch__14Entry_800FAFCCFv": "DestroyMapLamp"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_800FAFB4Fv": "fn_800FAFB4",
+        "@24@Dispatch__14Entry_800FAFBCFv": "fn_800FAFBC",
+        "@48@Dispatch__14Entry_800FAFC4Fv": "fn_800FAFC4",
+        "@72@Dispatch__14Entry_800FAFCCFv": "fn_800FAFCC"
+      }
+    },
+    "Adjust_800FF910": {
+      "symbols": [
+        "@880@4@Dispatch__14Entry_800FF910Fv",
+        "@880@4@Dispatch__14Entry_800FF924Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_800FF910Fv": "SerializeSavedNames",
+        "Dispatch__14Entry_800FF924Fv": "DestroySavedNames"
+      },
+      "exports": {
+        "@880@4@Dispatch__14Entry_800FF910Fv": "fn_800FF910",
+        "@880@4@Dispatch__14Entry_800FF924Fv": "fn_800FF924"
+      }
+    }
+  }
+}

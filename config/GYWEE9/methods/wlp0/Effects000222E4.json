@@ -1,0 +1,14 @@
+{
+  "source": "wlp0/methods/Effects000222E4.cpp",
+  "units": {
+    "Effects_000268B4": {
+      "symbols": [
+        "ShowMiniRecordInsertPrompt"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O4,s -opt noprop"
+  ]
+}

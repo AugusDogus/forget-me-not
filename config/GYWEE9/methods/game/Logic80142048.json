@@ -1,0 +1,39 @@
+{
+  "source": "game/methods/Logic80142048.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80142048": {
+      "symbols": [
+        "ConfigureSnowflakeCounts"
+      ]
+    },
+    "Logic_80142804": {
+      "symbols": [
+        "ReleaseStarResources"
+      ]
+    },
+    "Logic_8014649C": {
+      "symbols": [
+        "GetSelectedRecordSong"
+      ]
+    },
+    "Logic_80146638": {
+      "symbols": [
+        "GetRecordIdByIndex"
+      ]
+    },
+    "Logic_80147834": {
+      "symbols": [
+        "ReadMoveCommandActionId"
+      ]
+    },
+    "Logic_80147A7C": {
+      "symbols": [
+        "ReadTargetCommandActionId"
+      ]
+    }
+  }
+}

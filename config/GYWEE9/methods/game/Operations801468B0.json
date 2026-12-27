@@ -1,0 +1,101 @@
+{
+  "source": "game/methods/Operations801468B0.cpp",
+  "units": {
+    "Operations_801468B0": {
+      "symbols": [
+        "ConstructResidentScheduleList"
+      ]
+    },
+    "Operations_801469D4": {
+      "symbols": [
+        "CopyResidentScheduleDay",
+        "InitResidentScheduleDay"
+      ]
+    },
+    "Operations_80146AA8": {
+      "symbols": [
+        "CopyResidentScheduleVisit",
+        "InitResidentScheduleVisit"
+      ]
+    },
+    "Operations_80146FF8": {
+      "symbols": [
+        "ConstructResidentLocations"
+      ]
+    },
+    "Operations_801470F4": {
+      "symbols": [
+        "CopyResidentLocationList",
+        "InitResidentLocationList"
+      ]
+    },
+    "Operations_80147140": {
+      "symbols": [
+        "InitResidentHome",
+        "CopyResidentHome"
+      ]
+    },
+    "Operations_8014719C": {
+      "symbols": [
+        "ConstructResidentMotionSchedule"
+      ]
+    },
+    "Operations_801472C4": {
+      "symbols": [
+        "CopyResidentMotionRule"
+      ]
+    },
+    "Operations_80147414": {
+      "symbols": [
+        "InitEmptyMotionCommand"
+      ]
+    },
+    "Operations_80147520": {
+      "symbols": [
+        "CopyMotionCommand"
+      ]
+    },
+    "Operations_80147B94": {
+      "symbols": [
+        "InitEmptyMotionTarget",
+        "InitMotionLocationTarget",
+        "InitMotionPositionTarget",
+        "ConstructMotionTargetCopy"
+      ]
+    },
+    "Operations_80147D88": {
+      "symbols": [
+        "InitEmptyMotionActionGroup"
+      ]
+    },
+    "Operations_80147DDC": {
+      "symbols": [
+        "CopyMotionActionGroup"
+      ]
+    },
+    "Operations_80147EE0": {
+      "symbols": [
+        "InitEmptyMotionWeights"
+      ]
+    },
+    "Operations_80147F38": {
+      "symbols": [
+        "CopyMotionWeights"
+      ]
+    },
+    "Operations_801487FC": {
+      "symbols": [
+        "ConstructResidentGiftPreferences"
+      ]
+    },
+    "Operations_80148AF0": {
+      "symbols": [
+        "ConstructResidentTargetActions"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

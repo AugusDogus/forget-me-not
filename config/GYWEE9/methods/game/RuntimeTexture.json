@@ -1,0 +1,27 @@
+{
+  "source": "game/RuntimeTexture.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "RuntimeTexture": {
+      "symbols": [
+        "__ct__14RuntimeTextureFv",
+        "__ct__14RuntimeTextureFUlUl9_GXTexFmt14_GXTexWrapMode12_GXTexFilter",
+        "__dt__14RuntimeTextureFv",
+        "Init__14RuntimeTextureFUlUl9_GXTexFmt14_GXTexWrapMode12_GXTexFilter",
+        "Allocate__14RuntimeTextureFUl",
+        "Release__14RuntimeTextureFPUc",
+        "textureSource",
+        "__vt__14RuntimeTexture",
+        "@24"
+      ],
+      "align": {
+        ".data": 8,
+        "__vt__14RuntimeTexture": 4,
+        ".sdata2": 4
+      }
+    }
+  }
+}

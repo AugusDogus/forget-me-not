@@ -1,0 +1,25 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/TRK_MINNOW_DOLPHIN/dolphin_trk.c",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-str reuse,readonly",
+    "-inline deferred",
+    "-sdata 0",
+    "-sdata2 0"
+  ],
+  "units": {
+    "dolphin_trk": {
+      "symbols": [
+        "TRKInitializeTarget"
+      ],
+      "imports": {
+        "lc_base": "lbl_80344368"
+      }
+    },
+    "dolphin_trk_2": {
+      "symbols": [
+        "EnableMetroTRKInterrupts"
+      ]
+    }
+  }
+}

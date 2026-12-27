@@ -1,0 +1,33 @@
+{
+  "source": "libs/kero/src/MSL/ansi_fp.c",
+  "units": {
+    "ansi_fp_80236EB0": {
+      "symbols": [
+        "__str2dec"
+      ]
+    },
+    "ansi_fp_80236934": {
+      "symbols": [
+        "__num2dec_internal",
+        "@316"
+      ],
+      "imports": {
+        "__count_trailing_zerol": "__count_trailing_zerol"
+      },
+      "align": {
+        ".sdata2": 8
+      }
+    },
+    "ansi_fp_80236B70": {
+      "symbols": [
+        "__two_exp",
+        "@stringBase0",
+        "@347"
+      ],
+      "align": {
+        ".rodata": 8,
+        ".data": 8
+      }
+    }
+  }
+}

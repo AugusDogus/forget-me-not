@@ -1,0 +1,25 @@
+{
+  "source": "libs/bloodyroar/src/TRK_MINNOW_DOLPHIN/Portable/serpoll.c",
+  "compiler": "GC/1.3",
+  "extra_cflags": [
+    "-rostr",
+    "-common off",
+    "-char signed",
+    "-pool off",
+    "-sdata 0",
+    "-sdata2 0",
+    "-use_lmw_stmw on",
+    "-inline deferred"
+  ],
+  "units": {
+    "serpoll_variants_8022FC18": {
+      "symbols": [
+        "TRKGetInput"
+      ],
+      "imports": {
+        "TRKTestForPacket": "TRKTestForPacket",
+        "gTRKFramingState": "lbl_80343DC4"
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "source": "game/methods/EventChecks800E28E8.cpp",
+  "units": {
+    "EventChecks_800E28E8": {
+      "symbols": [
+        "ConfigureConsoleItemFade"
+      ],
+      "imports": {
+        "@50": "lbl_8034ACDC",
+        "@52": "lbl_8034AD10"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

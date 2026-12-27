@@ -1,0 +1,198 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/texp.c",
+  "units": {
+    "texp": {
+      "symbols": [
+        "HSD_TExpFreeList",
+        "HSD_TExpTev",
+        "HSD_TExpCnst"
+      ],
+      "imports": {
+        "@349": "lbl_80348F50",
+        "@350": "lbl_80348F58",
+        "@447": "lbl_80348F60",
+        "@456": "lbl_802E7D20",
+        "@479": "lbl_802E7D2C"
+      }
+    },
+    "texp_2": {
+      "symbols": [
+        "HSD_TExpColorInSub"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E7D20",
+        "@349": "lbl_80348F50",
+        "@447": "lbl_80348F60",
+        "@644": "jumptable_802E7E80"
+      }
+    },
+    "texp_3": {
+      "symbols": [
+        "HSD_TExpAlphaInSub"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E7D20",
+        "@349": "lbl_80348F50",
+        "@447": "lbl_80348F60",
+        "@752": "jumptable_802E7F20"
+      }
+    },
+    "texp_4": {
+      "symbols": [
+        "HSD_TExpOrder",
+        "AssignColorReg",
+        "AssignColorKonst",
+        "AssignAlphaKonst",
+        "TExpAssignReg"
+      ],
+      "imports": {
+        "@1092": "lbl_802E7FFC",
+        "@349": "lbl_80348F50",
+        "@350": "lbl_80348F58",
+        "@499": "lbl_802E7D48",
+        "alpha_in$785": "lbl_802E7F3C",
+        "alpha_in$820": "lbl_802E7F5C",
+        "color_in$786": "lbl_802E7F4C",
+        "color_sel$840": "lbl_802E7FAC",
+        "scalar_sel$839": "lbl_802E7F6C",
+        "scalar_sel$883": "lbl_802E7FBC"
+      }
+    },
+    "texp_5": {
+      "symbols": [
+        "HSD_TExpSetReg",
+        "HSD_TExpSetupTev",
+        "HSD_TExpCompile",
+        "HSD_TExpFreeTevDesc"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E7D20",
+        "@1092": "lbl_802E7FFC",
+        "@1372": "lbl_8034C548",
+        "@1373": "lbl_8034C550",
+        "@1441": "lbl_80348F6C",
+        "@349": "lbl_80348F50",
+        "@456": "lbl_802E7D20",
+        "TExp2TevDesc": "TExp2TevDesc"
+      }
+    },
+    "texp_8021B84C": {
+      "symbols": [
+        "HSD_TExpUnref"
+      ]
+    },
+    "texp_8021DCF0": {
+      "symbols": [
+        "TExp2TevDesc"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E7D20",
+        "@349": "lbl_80348F50",
+        "@350": "lbl_80348F58",
+        "@1238": "lbl_80348F64"
+      }
+    },
+    "texp_data_802E7D20": {
+      "symbols": [
+        "@456",
+        "@479",
+        "@499",
+        "@638",
+        "@639",
+        "@640",
+        "@641",
+        "@642",
+        "@643",
+        "@644",
+        "@747",
+        "@748",
+        "@749",
+        "@750",
+        "@751",
+        "@752",
+        "alpha_in$785",
+        "color_in$786",
+        "alpha_in$820",
+        "scalar_sel$839",
+        "color_sel$840",
+        "scalar_sel$883",
+        "@1092",
+        "out_reg$1101",
+        "@1239",
+        "@1240",
+        "kcolor_id$1244",
+        "tevreg_id$1245",
+        "@1371"
+      ],
+      "exports": {
+        "@456": "lbl_802E7D20",
+        "@479": "lbl_802E7D2C",
+        "@499": "lbl_802E7D48",
+        "@644": "jumptable_802E7E80",
+        "@747": "lbl_802E7E9C",
+        "@752": "jumptable_802E7F20",
+        "alpha_in$785": "lbl_802E7F3C",
+        "color_in$786": "lbl_802E7F4C",
+        "alpha_in$820": "lbl_802E7F5C",
+        "scalar_sel$839": "lbl_802E7F6C",
+        "color_sel$840": "lbl_802E7FAC",
+        "scalar_sel$883": "lbl_802E7FBC",
+        "@1092": "lbl_802E7FFC"
+      },
+      "imports": {
+        "HSD_TExpColorInSub": "HSD_TExpColorInSub",
+        "HSD_TExpAlphaInSub": "HSD_TExpAlphaInSub"
+      },
+      "align": {
+        "@479": 4,
+        "@499": 4,
+        "@640": 4,
+        "@641": 4,
+        "@643": 4,
+        "@644": 4,
+        "@748": 4,
+        "@750": 4,
+        "@751": 4,
+        "@752": 4,
+        "out_reg$1101": 4,
+        "@1240": 4,
+        "kcolor_id$1244": 4
+      }
+    },
+    "texp_sdata_80348F50": {
+      "symbols": [
+        "@349",
+        "@350",
+        "@447",
+        "@1238",
+        "@1441"
+      ],
+      "exports": {
+        "@349": "lbl_80348F50",
+        "@350": "lbl_80348F58",
+        "@447": "lbl_80348F60",
+        "@1238": "lbl_80348F64",
+        "@1441": "lbl_80348F6C"
+      },
+      "align": {
+        "@350": 4,
+        "@447": 4,
+        "@1238": 4,
+        "@1441": 4
+      }
+    },
+    "texp_sdata2_8034C548": {
+      "symbols": [
+        "@1372",
+        "@1373"
+      ],
+      "exports": {
+        "@1372": "lbl_8034C548",
+        "@1373": "lbl_8034C550"
+      },
+      "align": {
+        "@1373": 8
+      }
+    }
+  }
+}

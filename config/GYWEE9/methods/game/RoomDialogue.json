@@ -1,0 +1,18 @@
+{
+  "source": "game/RoomDialogue.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "RoomDialogue": {
+      "symbols": [
+        "roomDialogueRanges",
+        "roomDialogueVariants"
+      ],
+      "align": {
+        ".rodata": 4
+      }
+    }
+  }
+}

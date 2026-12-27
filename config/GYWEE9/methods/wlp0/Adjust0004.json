@@ -1,0 +1,25 @@
+{
+  "source": "wlp0/methods/Adjust0004.cpp",
+  "units": {
+    "Adjust_00020FF4": {
+      "symbols": [
+        "@24@Dispatch__13Entry_1_20FF4Fv",
+        "@24@Dispatch__13Entry_1_20FFCFv",
+        "@48@Dispatch__13Entry_1_21004Fv",
+        "@72@Dispatch__13Entry_1_2100CFv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_1_20FF4Fv": "DrawMinigameRoomParticles",
+        "Dispatch__13Entry_1_20FFCFv": "DestroyMinigameRoomObject",
+        "Dispatch__13Entry_1_21004Fv": "DestroyMinigameRoomObject",
+        "Dispatch__13Entry_1_2100CFv": "DestroyMinigameRoomObject"
+      },
+      "exports": {
+        "@24@Dispatch__13Entry_1_20FF4Fv": "fn_1_20FF4",
+        "@24@Dispatch__13Entry_1_20FFCFv": "fn_1_20FFC",
+        "@48@Dispatch__13Entry_1_21004Fv": "fn_1_21004",
+        "@72@Dispatch__13Entry_1_2100CFv": "fn_1_2100C"
+      }
+    }
+  }
+}

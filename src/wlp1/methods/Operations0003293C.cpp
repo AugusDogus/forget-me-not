@@ -1,0 +1,100 @@
+#include "game/Field.h"
+#include "game/Virtual.h"
+
+extern "C" {
+s32 StartAssetsMenuFadeIn(void*);
+s32 PollAssetsMenuFadeIn(void*);
+s32 BeginAssetsMenuInput(void*);
+s32 UpdateAssetsMenuInput(void*);
+s32 StartAssetsMenuFadeOut(void*);
+u8 PollAssetsMenuFadeOut(void*);
+void UpdateAssetsMenuWidgets(void*);
+void RegisterAssetsMenuControls(void*);
+s32 StartCardMenuFadeIn(void*);
+s32 PollCardMenuFadeIn(void*);
+s32 BeginCardMenuActions(void*);
+s32 UpdateCardMenuActions(void*);
+s32 StartCardMenuFadeOut(void*);
+u8 PollCardMenuFadeOut(void*);
+void UpdateCardMenuCursor(void*);
+
+s32 UpdateAssetsMenu(void* self) {
+    u32 value;
+    u8 value2;
+
+    value2 = 1;
+    UpdateAssetsMenuWidgets(self);
+    value = Field<u32>(self, 0x3B5C);
+    switch (value) {
+    case 0:
+        StartAssetsMenuFadeIn(self);
+        value2 = 0;
+        /* fallthrough */
+    case 1:
+        PollAssetsMenuFadeIn(self);
+        break;
+    case 2:
+        BeginAssetsMenuInput(self);
+        /* fallthrough */
+    case 3:
+        UpdateAssetsMenuInput(self);
+        break;
+    case 4:
+        StartAssetsMenuFadeOut(self);
+        /* fallthrough */
+    case 5:
+        if (PollAssetsMenuFadeOut(self) != 0) {
+            value2 = 0;
+        }
+        break;
+    case 6:
+    default:
+        value2 = 0;
+        break;
+    }
+    if (value2 != 0) {
+        RegisterAssetsMenuControls(self);
+    }
+    return 0;
+}
+
+s32 UpdateCardMenu(void* self) {
+    u32 value;
+    u8 value2;
+
+    value2 = 1;
+    UpdateCardMenuCursor(self);
+    value = Field<u32>(self, 0x316C);
+    switch (value) {
+    case 0:
+        StartCardMenuFadeIn(self);
+        value2 = 0;
+        /* fallthrough */
+    case 1:
+        PollCardMenuFadeIn(self);
+        break;
+    case 2:
+        BeginCardMenuActions(self);
+        /* fallthrough */
+    case 3:
+        UpdateCardMenuActions(self);
+        break;
+    case 4:
+        StartCardMenuFadeOut(self);
+        /* fallthrough */
+    case 5:
+        if (PollCardMenuFadeOut(self) != 0) {
+            value2 = 0;
+        }
+        break;
+    case 6:
+    default:
+        value2 = 0;
+        break;
+    }
+    if (value2 != 0) {
+        reinterpret_cast<Method0<0x10, 0x54, void>*>(self)->Invoke();
+    }
+    return 0;
+}
+}

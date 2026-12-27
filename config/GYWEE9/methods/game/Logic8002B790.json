@@ -1,0 +1,33 @@
+{
+  "source": "game/methods/Logic8002B790.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8002C284": {
+      "symbols": [
+        "LoadAlternateCharacterModel"
+      ]
+    },
+    "Logic_8002C3E8": {
+      "symbols": [
+        "ReleaseAlternateCharacterModels"
+      ]
+    },
+    "Logic_8002C4A4": {
+      "symbols": [
+        "QueueLivestockPalette",
+        "@181"
+      ],
+      "exports": {
+        "@181": "jumptable_8029F670"
+      }
+    },
+    "Logic_8002C74C": {
+      "symbols": [
+        "LoadWildAnimalModel"
+      ]
+    }
+  }
+}

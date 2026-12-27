@@ -1,0 +1,54 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/ai/ai.c",
+  "units": {
+    "ai": {
+      "symbols": [
+        "AIRegisterDMACallback",
+        "AIInitDMA",
+        "AIStartDMA",
+        "AIStopDMA",
+        "AIGetDMAStartAddr",
+        "AISetStreamPlayState",
+        "AIGetStreamPlayState",
+        "AISetDSPSampleRate",
+        "AIGetDSPSampleRate"
+      ],
+      "imports": {
+        "__AID_Callback": "__AID_Callback",
+        "__AI_SRC_INIT": "__AI_SRC_INIT"
+      }
+    },
+    "ai_2": {
+      "symbols": [
+        "AIGetStreamSampleRate",
+        "AISetStreamVolLeft",
+        "AIGetStreamVolLeft",
+        "AISetStreamVolRight",
+        "AIGetStreamVolRight",
+        "AIInit"
+      ],
+      "imports": {
+        "__AIDHandler": "__AIDHandler",
+        "__AID_Callback": "__AID_Callback",
+        "__AISHandler": "__AISHandler",
+        "__AIS_Callback": "__AIS_Callback",
+        "__AI_init_flag": "__AI_init_flag",
+        "__AI_set_stream_sample_rate": "__AI_set_stream_sample_rate",
+        "__CallbackStack": "__CallbackStack",
+        "bound_32KHz": "bound_32KHz",
+        "bound_48KHz": "bound_48KHz",
+        "buffer": "buffer",
+        "max_wait": "max_wait",
+        "min_wait": "min_wait"
+      }
+    },
+    "ai_sdata_80348C20": {
+      "symbols": [
+        "__AIVersion"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E14B0"
+      }
+    }
+  }
+}

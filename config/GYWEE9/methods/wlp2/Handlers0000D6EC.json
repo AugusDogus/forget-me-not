@@ -1,0 +1,19 @@
+{
+  "source": "wlp2/methods/Handlers0000D6EC.cpp",
+  "units": {
+    "Handlers_0000D6EC": {
+      "symbols": [
+        "HandleHybridCrossingRepeatChoice"
+      ]
+    },
+    "Handlers_0000DE7C": {
+      "symbols": [
+        "HandleHybridInspectionRepeatChoice"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

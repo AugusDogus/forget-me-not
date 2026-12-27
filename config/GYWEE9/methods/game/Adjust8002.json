@@ -1,0 +1,28 @@
+{
+  "source": "game/methods/Adjust8002.cpp",
+  "units": {
+    "Adjust_80027F00": {
+      "symbols": [
+        "@24@Dispatch__14Entry_80027F00Fv",
+        "@24@Dispatch__14Entry_80027F08Fv",
+        "@48@Dispatch__14Entry_80027F10Fv",
+        "@72@Dispatch__14Entry_80027F18Fv",
+        "@76@Dispatch__14Entry_80027F20Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_80027F00Fv": "DrawRoomObject",
+        "Dispatch__14Entry_80027F08Fv": "DestroyRoomObject",
+        "Dispatch__14Entry_80027F10Fv": "DestroyRoomObject",
+        "Dispatch__14Entry_80027F18Fv": "DestroyRoomObject",
+        "Dispatch__14Entry_80027F20Fv": "DestroyRoomObject"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_80027F00Fv": "fn_80027F00",
+        "@24@Dispatch__14Entry_80027F08Fv": "fn_80027F08",
+        "@48@Dispatch__14Entry_80027F10Fv": "fn_80027F10",
+        "@72@Dispatch__14Entry_80027F18Fv": "fn_80027F18",
+        "@76@Dispatch__14Entry_80027F20Fv": "fn_80027F20"
+      }
+    }
+  }
+}

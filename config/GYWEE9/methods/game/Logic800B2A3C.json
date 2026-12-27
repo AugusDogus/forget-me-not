@@ -1,0 +1,94 @@
+{
+  "source": "game/methods/Logic800B2A3C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800B2A3C": {
+      "symbols": [
+        "Tick__14CompanionActorFUl",
+        "lowerBound",
+        "upperBound",
+        "commandStates",
+        "@135",
+        "@156",
+        "@76",
+        "@100",
+        "@101",
+        "@169",
+        "@170"
+      ],
+      "exports": {
+        "Tick__14CompanionActorFUl": "fn_800B2A3C",
+        "lowerBound": "lbl_80250210",
+        "upperBound": "lbl_8025021C",
+        "commandStates": "lbl_802B4E20",
+        "@135": "jumptable_802B4EF8",
+        "@156": "jumptable_802B4F80",
+        "@76": "lbl_8034A9BC",
+        "@100": "lbl_8034A9C0",
+        "@101": "lbl_8034A9C4",
+        "@169": "lbl_8034A9C8",
+        "@170": "lbl_8034A9CC"
+      },
+      "align": {
+        ".rodata": 4,
+        ".sdata2": 4
+      }
+    },
+    "Logic_800B2B48": {
+      "symbols": [
+        "LateUpdate__14CompanionActorFUl"
+      ],
+      "exports": {
+        "LateUpdate__14CompanionActorFUl": "fn_800B2B48"
+      },
+      "imports": {
+        "upperBound": "lbl_8025021C",
+        "lowerBound": "lbl_80250210",
+        "@76": "lbl_8034A9BC"
+      }
+    },
+    "Logic_800B2CC0": {
+      "symbols": [
+        "ResumeCompanionMovementAnimation"
+      ],
+      "imports": {
+        "@101": "lbl_8034A9C4",
+        "@100": "lbl_8034A9C0"
+      }
+    },
+    "Logic_800B2DC0": {
+      "symbols": [
+        "DispatchCompanionEvent"
+      ]
+    },
+    "Logic_800B2E80": {
+      "symbols": [
+        "SetCompanionState"
+      ],
+      "imports": {
+        "@135": "jumptable_802B4EF8"
+      }
+    },
+    "Logic_800B2EF4": {
+      "symbols": [
+        "ApplyCompanionMotionCommand"
+      ],
+      "imports": {
+        "commandStates": "lbl_802B4E20",
+        "@156": "jumptable_802B4F80"
+      }
+    },
+    "Logic_800B300C": {
+      "symbols": [
+        "PlayCompanionAction"
+      ],
+      "imports": {
+        "@169": "lbl_8034A9C8",
+        "@170": "lbl_8034A9CC"
+      }
+    }
+  }
+}

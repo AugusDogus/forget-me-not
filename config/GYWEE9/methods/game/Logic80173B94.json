@@ -1,0 +1,78 @@
+{
+  "source": "game/methods/Logic80173B94.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-inline noauto"
+  ],
+  "units": {
+    "FishingActorStorage": {
+      "symbols": [
+        ".bss"
+      ]
+    },
+    "Logic_80173B94": {
+      "symbols": [
+        "InitializeFishingData"
+      ],
+      "imports": {
+        "@42": "lbl_80256AB8"
+      }
+    },
+    "Logic_80173BEC": {
+      "symbols": [
+        "ClearFishingData"
+      ],
+      "imports": {
+        "@42": "lbl_80256AB8"
+      }
+    },
+    "Logic_80173CC0": {
+      "symbols": [
+        "__ct__14FishingSessionFv"
+      ],
+      "exports": {
+        "__ct__14FishingSessionFv": "fn_80173CC0"
+      },
+      "imports": {
+        "__vt__14FishingSession": "lbl_802C9794",
+        "gFishingSession": "gFishingSessionAlias",
+        "__nw__FUlPv": "PlacementNew",
+        "__ct__12FishingActorFv": "fn_800873A4"
+      }
+    },
+    "Destroy_80173B38": {
+      "symbols": [
+        "__dt__11FishingDataFv"
+      ],
+      "imports": {
+        "__vt__11FishingData": "lbl_802C98A8"
+      },
+      "exports": {
+        "__dt__11FishingDataFv": "fn_80173B38"
+      }
+    },
+    "FishingDataVtable": {
+      "symbols": [
+        "__vt__11FishingData"
+      ],
+      "exports": {
+        "__vt__11FishingData": "lbl_802C98A8"
+      },
+      "imports": {
+        "__dt__11FishingDataFv": "fn_80173B38"
+      }
+    },
+    "Operations_80173AFC": {
+      "symbols": [
+        "__ct__11FishingDataFv"
+      ],
+      "exports": {
+        "__ct__11FishingDataFv": "fn_80173AFC"
+      },
+      "imports": {
+        "__vt__11FishingData": "lbl_802C98A8"
+      }
+    }
+  }
+}

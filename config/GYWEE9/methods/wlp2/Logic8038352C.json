@@ -1,0 +1,160 @@
+{
+  "source": "shared/methods/Logic8038352C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00010590": {
+      "symbols": [
+        "__ct__14FacilityObjectFllP3VecPC3VecPvlff"
+      ],
+      "exports": {
+        "__ct__14FacilityObjectFllP3VecPC3VecPvlff": "fn_3_10590"
+      },
+      "imports": {
+        "__vt__12FacilityBase": "lbl_3_data_92C",
+        "__vt__17FacilityInterface": "lbl_3_data_93C",
+        "__ct__13FacilityLinksFlll": "fn_80010904",
+        "__vt__30ListNode<18FacilityObjectBase>": "lbl_3_data_7E8",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_3_data_950",
+        "__vt__13ScheduledTask": "lbl_3_data_95C",
+        "__vt__18FacilityObjectBase": "lbl_3_data_7F4",
+        "__vt__19ListNode<8DrawTask>": "lbl_3_data_978",
+        "__vt__22ListNode<10UpdateTask>": "lbl_3_data_998",
+        "__vt__10UpdateTask": "lbl_3_data_9A4",
+        "__vt__11TaskControl": "lbl_3_data_9B8",
+        "__vt__4Task": "lbl_3_data_9C4",
+        "__vt__8DrawTask": "lbl_3_data_984",
+        "__vt__14FacilityObject": "lbl_3_data_73CC",
+        "@265": "lbl_3_rodata_18D0",
+        "@272": "jumptable_3_data_7250",
+        "@266": "lbl_3_rodata_18D4",
+        "@267": "lbl_3_rodata_18D8",
+        "@268": "lbl_3_rodata_18DC",
+        "GetRoomPieceFlag": "GetRoomPieceFlagProxy",
+        "__vt__14FeedDisplayBit": "lbl_3_data_3508",
+        "ResetFacilityState": "fn_3_1153C",
+        "@269": "lbl_3_rodata_18E0",
+        "SetFacilityAnimationRate": "fn_3_111B0",
+        "RewindFacilityAnimation": "RewindRoomFacilityAnimation",
+        "@270": "lbl_3_rodata_18E4"
+      }
+    },
+    "Logic_00010D1C": {
+      "symbols": [
+        "__dt__14FacilityObjectFv"
+      ],
+      "exports": {
+        "__dt__14FacilityObjectFv": "DestroyRoomFacilityObject"
+      },
+      "imports": {
+        "__vt__14FacilityObject": "lbl_3_data_73CC",
+        "__vt__4Task": "lbl_3_data_9C4",
+        "__vt__11TaskControl": "lbl_3_data_9B8",
+        "__vt__10UpdateTask": "lbl_3_data_9A4",
+        "__vt__22ListNode<10UpdateTask>": "lbl_3_data_998",
+        "Detach__22ListNode<10UpdateTask>Fv": "DetachRoomUpdateTask",
+        "__vt__8DrawTask": "lbl_3_data_984",
+        "__vt__19ListNode<8DrawTask>": "lbl_3_data_978",
+        "Detach__19ListNode<8DrawTask>Fv": "DetachRoomDrawTask",
+        "__vt__13ScheduledTask": "lbl_3_data_95C",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_3_data_950",
+        "Detach__25ListNode<13ScheduledTask>Fv": "DetachRoomScheduledTask",
+        "__dt__18FacilityObjectBaseFv": "DestroyRoomFacilityBase",
+        "__vt__17FacilityInterface": "lbl_3_data_93C",
+        "__vt__12FacilityBase": "lbl_3_data_92C"
+      }
+    },
+    "Vtables_000007E8": {
+      "symbols": [
+        "__vt__30ListNode<18FacilityObjectBase>",
+        "__vt__18FacilityObjectBase"
+      ],
+      "exports": {
+        "__vt__30ListNode<18FacilityObjectBase>": "lbl_3_data_7E8",
+        "__vt__18FacilityObjectBase": "lbl_3_data_7F4"
+      },
+      "imports": {
+        "__dt__30ListNode<18FacilityObjectBase>Fv": "fn_3_1340",
+        "__dt__18FacilityObjectBaseFv": "DestroyRoomFacilityBase",
+        "@24@__dt__18FacilityObjectBaseFv": "fn_3_1894",
+        "@48@__dt__18FacilityObjectBaseFv": "fn_3_18B0",
+        "@112@__dt__18FacilityObjectBaseFv": "fn_3_18B8",
+        "@132@16@__dt__18FacilityObjectBaseFv": "fn_3_189C",
+        "Handle__12FacilityBaseFPv": "IgnoreRoomObjectInteraction",
+        "Describe__17FacilityInterfaceFPv": "GetDefaultRoomInteractionIds"
+      }
+    },
+    "Data_00007250": {
+      "symbols": [
+        "@272"
+      ],
+      "exports": {
+        "@272": "jumptable_3_data_7250"
+      },
+      "imports": {
+        "__ct__14FacilityObjectFllP3VecPC3VecPvlff": "fn_3_10590"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Vtables_000073CC": {
+      "symbols": [
+        "__vt__14FacilityObject"
+      ],
+      "exports": {
+        "__vt__14FacilityObject": "lbl_3_data_73CC"
+      },
+      "imports": {
+        "__dt__14FacilityObjectFv": "DestroyRoomFacilityObject",
+        "@24@__dt__14FacilityObjectFv": "fn_3_1CCBC",
+        "@48@__dt__14FacilityObjectFv": "fn_3_1CD00",
+        "@112@__dt__14FacilityObjectFv": "fn_3_1CD08",
+        "@132@__dt__14FacilityObjectFv": "fn_3_1CD48",
+        "Unlink__13ScheduledTaskFv": "fn_3_197C",
+        "@132@BeginUpdate__14FacilityObjectFUl": "fn_3_1CD20",
+        "@132@EndUpdate__14FacilityObjectFUl": "fn_3_1CD18",
+        "@132@Tick__14FacilityObjectFUl": "fn_3_1CD10",
+        "@156@__dt__14FacilityObjectFv": "fn_3_1CD30",
+        "Unlink__8DrawTaskFv": "fn_3_1A18",
+        "@156@Draw__14FacilityObjectFUl": "fn_3_1CD28",
+        "@180@__dt__14FacilityObjectFv": "fn_3_1CD38",
+        "Unlink__10UpdateTaskFv": "fn_3_1AAC",
+        "LateUpdate__10UpdateTaskFUl": "LateUpdateRoomTask",
+        "@204@__dt__14FacilityObjectFv": "fn_3_1CD40",
+        "BeginUpdate__14FacilityObjectFUl": "BeginRoomFacilityUpdate",
+        "Tick__14FacilityObjectFUl": "TickRoomFacility",
+        "EndUpdate__14FacilityObjectFUl": "EndRoomFacilityUpdate",
+        "Draw__14FacilityObjectFUl": "DrawRoomFacility",
+        "Handle__14FacilityObjectFPv": "HandleRoomFacilityEvent",
+        "Describe__14FacilityObjectFPv": "GetRoomFacilityPrompt",
+        "@268@16@__dt__14FacilityObjectFv": "fn_3_1CCEC",
+        "@268@16@Handle__14FacilityObjectFPv": "fn_3_1CCC4",
+        "@268@16@Describe__14FacilityObjectFPv": "fn_3_1CCD8"
+      }
+    },
+    "Constants_000018D0": {
+      "symbols": [
+        "@265",
+        "@266",
+        "@267",
+        "@268",
+        "@269",
+        "@270"
+      ],
+      "exports": {
+        "@265": "lbl_3_rodata_18D0",
+        "@266": "lbl_3_rodata_18D4",
+        "@267": "lbl_3_rodata_18D8",
+        "@268": "lbl_3_rodata_18DC",
+        "@269": "lbl_3_rodata_18E0",
+        "@270": "lbl_3_rodata_18E4"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    }
+  }
+}

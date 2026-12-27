@@ -1,0 +1,43 @@
+{
+  "source": "game/AnimationSample.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "AnimationSample": {
+      "symbols": [
+        "SampleAnimation__FP15AnimationSample",
+        "Sample__15AnimationSampleFv",
+        "Matrix__15AnimationSampleFPA4_fPC12AnimationKey",
+        "Scale__15AnimationSampleFP9KeyStream",
+        "Rotation__15AnimationSampleFP9KeyStream",
+        "Translation__15AnimationSampleFP9KeyStream",
+        "animationFile",
+        "interpolationError",
+        "quaternionScale",
+        "easeScale",
+        "quaternionType",
+        "easeType",
+        "@33"
+      ],
+      "align": {
+        ".data": 8,
+        "interpolationError": 4,
+        ".sdata": 8,
+        ".sdata2": 8
+      },
+      "imports": {
+        "@35": "lbl_8034BD70"
+      },
+      "exports": {
+        "@33": "lbl_8034BD68",
+        "easeType": "easeType",
+        "easeScale": "easeScale",
+        "animationFile": "animationFile",
+        "interpolationError": "interpolationError",
+        "Translation__15AnimationSampleFP9KeyStream": "fn_801A17DC"
+      }
+    }
+  }
+}

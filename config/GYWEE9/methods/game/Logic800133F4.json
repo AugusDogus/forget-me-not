@@ -1,0 +1,58 @@
+{
+  "source": "game/methods/Logic800133F4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800133F4": {
+      "symbols": [
+        "__sinit_Logic800133F4_cpp",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_Logic800133F4_cpp": "fn_800133F4"
+      },
+      "imports": {
+        "...bss.0": "lbl_802E8F28",
+        "sceneBuffer": "lbl_80349018"
+      },
+      "align": {
+        ".ctors": 4
+      }
+    },
+    "Logic_80013CEC": {
+      "symbols": [
+        "UpgradeChapterTools",
+        "@66"
+      ],
+      "imports": {
+        "UpdateToolRackUpgrades": "UpdateUpgrades__8ToolRackFv"
+      },
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "@66": "jumptable_802981C8"
+      }
+    },
+    "SceneBuffer": {
+      "symbols": [
+        "sceneBuffer"
+      ],
+      "exports": {
+        "sceneBuffer": "lbl_80349018"
+      }
+    },
+    "SceneArchiveStorage": {
+      "symbols": [
+        ".bss"
+      ],
+      "exports": {
+        "@19": "lbl_802E8F28",
+        "@20": "lbl_802E8F34",
+        "sceneArchive": "lbl_802E8F40"
+      }
+    }
+  }
+}

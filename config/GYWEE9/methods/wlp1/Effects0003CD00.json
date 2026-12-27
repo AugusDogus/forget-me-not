@@ -1,0 +1,17 @@
+{
+  "source": "wlp1/methods/Effects0003CD00.cpp",
+  "units": {
+    "Effects_0003CD00": {
+      "symbols": [
+        "QueueSystemCardSaveMenu"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O1,s -schedule on"
+  ]
+}

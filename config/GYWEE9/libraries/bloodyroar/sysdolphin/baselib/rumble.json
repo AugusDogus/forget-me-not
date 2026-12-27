@@ -1,0 +1,34 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/rumble.c",
+  "units": {
+    "rumble": {
+      "symbols": [
+        "HSD_PadRumbleRemoveAll",
+        "HSD_PadRumbleAdd",
+        "HSD_PadRumbleInterpret1",
+        "HSD_PadRumbleInterpret",
+        "HSD_PadRumbleInit"
+      ],
+      "imports": {
+        "padRumbleListDefault": "lbl_802E7768",
+        "padRumbleLists": "lbl_80341688"
+      }
+    },
+    "rumble_data_802E7768": {
+      "symbols": [
+        "padRumbleListDefault"
+      ],
+      "exports": {
+        "padRumbleListDefault": "lbl_802E7768"
+      }
+    },
+    "rumble_bss_80341688": {
+      "symbols": [
+        "padRumbleLists"
+      ],
+      "exports": {
+        "padRumbleLists": "lbl_80341688"
+      }
+    }
+  }
+}

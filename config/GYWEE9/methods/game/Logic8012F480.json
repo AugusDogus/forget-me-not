@@ -1,0 +1,140 @@
+{
+  "source": "game/methods/Logic8012F480.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "EnvironmentSource": {
+      "symbols": [
+        "@436"
+      ],
+      "exports": {
+        "@436": "lbl_80348478"
+      }
+    },
+    "Logic_8012F480": {
+      "symbols": [
+        "CreateEnvironmentTasks"
+      ],
+      "imports": {
+        "...data.0": "directions_802C1210",
+        "@436": "lbl_80348478",
+        "__ct__Q28EnvTasks3SkyFv": "fn_800D7608",
+        "__ct__Q28EnvTasks3SunFv": "fn_800D7D60",
+        "__ct__Q28EnvTasks4MoonFv": "fn_800D9728",
+        "__ct__Q28EnvTasks6CloudsFv": "fn_800DA204",
+        "__ct__Q28EnvTasks5DropsFv": "fn_800DC664",
+        "__ct__Q28EnvTasks6LeavesFv": "fn_80139244",
+        "__ct__Q28EnvTasks5StarsFv": "fn_80142394",
+        "__ct__Q28EnvTasks9Effect100Fv": "fn_8014A038",
+        "__ct__Q28EnvTasks6GroundFv": "fn_8014C324",
+        "__ct__Q28EnvTasks6LightsFv": "fn_80022AA0",
+        "Load__Q28EnvTasks6LightsFPCcPCcPCc": "LoadWorldLighting",
+        "__ct__Q28EnvTasks9MapObjectFv": "fn_80130944",
+        "Open__Q28EnvTasks9MapObjectFl": "OpenEnvironmentMapObjects"
+      }
+    },
+    "Logic_8012F7B8": {
+      "symbols": [
+        "DestroyEnvironmentTasks"
+      ],
+      "imports": {
+        "Release__Q28EnvTasks6LightsFv": "ReleaseWorldLighting",
+        "Close__Q28EnvTasks9MapObjectFv": "CloseEnvironmentMapObjects"
+      }
+    },
+    "Logic_80130944": {
+      "symbols": [
+        "__ct__Q28EnvTasks9MapObjectFv"
+      ],
+      "exports": {
+        "__ct__Q28EnvTasks9MapObjectFv": "fn_80130944"
+      },
+      "imports": {
+        "__ct__Q28EnvTasks11MapListenerFv": "fn_8001C2CC",
+        "__vt__Q28EnvTasks9MapObject": "lbl_802991C0",
+        "__vt__Q28EnvTasks7MapPass": "lbl_802991AC",
+        "__vt__Q28EnvTasks10ObjectPass": "lbl_80299178",
+        "__vt__25ListNode<13Item_8001A4D4>": "lbl_802982A4",
+        "__vt__30IntrusiveList<13Item_8001A4D4>": "lbl_802992E4",
+        "InsertAfter__25ListNode<13Item_8001A4D4>FP25ListNode<13Item_8001A4D4>": "InsertInteractableActorAfter",
+        "__vt__Q28EnvTasks10ObjectList": "lbl_802992F0"
+      }
+    },
+    "EnvironmentTasks": {
+      "symbols": [
+        "environmentSkyTask",
+        "environmentSunTask",
+        "environmentMoonTask",
+        "environmentCloudTask",
+        "environmentDropTask",
+        "environmentLeafTask",
+        "environmentStarTask",
+        "environmentWindTask",
+        "environmentTerrainTask",
+        "environmentLightsTask",
+        "environmentMapObjectTask",
+        "environmentFarmPlotsTask"
+      ]
+    },
+    "EnvironmentResources": {
+      "symbols": [
+        "__sinit_Logic8012F480_cpp",
+        "directions_802C1210",
+        "mapLightFile",
+        "mapAmbientFile",
+        "mapFogFile",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_Logic8012F480_cpp": "__sinit_Directions_80130BB0_cpp"
+      }
+    },
+    "Logic_8012F428": {
+      "symbols": [
+        "__dt__13DayTimerOwnerFv"
+      ],
+      "exports": {
+        "__dt__13DayTimerOwnerFv": "fn_8012F428"
+      },
+      "imports": {
+        "__vt__13DayTimerOwner": "lbl_802C143C"
+      }
+    },
+    "DayTimerOwnerTable": {
+      "symbols": [
+        "__vt__Q28EnvTasks10ObjectList",
+        "__vt__25ListNode<13Item_8001A4D4>",
+        "__vt__30IntrusiveList<13Item_8001A4D4>",
+        "__vt__4Task",
+        "__vt__11TaskControl",
+        "__vt__10UpdateTask",
+        "__vt__22ListNode<10UpdateTask>",
+        "__vt__8DrawTask",
+        "__vt__19ListNode<8DrawTask>",
+        "__vt__13ScheduledTask",
+        "__vt__25ListNode<13ScheduledTask>",
+        "__vt__13DayTimerOwner"
+      ],
+      "exports": {
+        "__vt__13DayTimerOwner": "lbl_802C143C"
+      },
+      "imports": {
+        "__dt__13DayTimerOwnerFv": "fn_8012F428",
+        "__dt__Q28EnvTasks10ObjectListFv": "fn_8001A668",
+        "__dt__25ListNode<13Item_8001A4D4>Fv": "fn_80015334",
+        "__dt__30IntrusiveList<13Item_8001A4D4>Fv": "fn_8001A3C8"
+      },
+      "align": {
+        ".data": 4
+      },
+      "pooled_data": true,
+      "weak_exports": {
+        "__vt__Q28EnvTasks10ObjectList": "lbl_802992F0",
+        "__vt__25ListNode<13Item_8001A4D4>": "lbl_802982A4",
+        "__vt__30IntrusiveList<13Item_8001A4D4>": "lbl_802992E4"
+      }
+    }
+  }
+}

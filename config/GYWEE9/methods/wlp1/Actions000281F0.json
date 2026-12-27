@@ -1,0 +1,43 @@
+{
+  "source": "wlp1/methods/Actions000281F0.cpp",
+  "units": {
+    "Actions_000281F0": {
+      "symbols": [
+        "ReleaseSeedShelfResources"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    },
+    "Actions_00029DF8": {
+      "symbols": [
+        "ReleaseToolShelfResources"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    },
+    "Actions_0002C41C": {
+      "symbols": [
+        "ReleaseFeedBoxResources"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    },
+    "Actions_0002F320": {
+      "symbols": [
+        "DestroyCalendarCell"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

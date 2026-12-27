@@ -1,0 +1,83 @@
+{
+  "source": "game/ObjectSky.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "ObjectSky": {
+      "symbols": [
+        "Draw__7SkyCopyFUl",
+        "Render__11SkyRendererFv",
+        "UpdateSkyBlend",
+        "__ct__9ObjectSkyFv",
+        "__dt__9ObjectSkyFv",
+        "LoadRenderer__9ObjectSkyFv",
+        "CloseRenderer__9ObjectSkyFv",
+        "__dt__11SkyRendererFv",
+        "BeginUpdate__9ObjectSkyFUl",
+        "Draw__9ObjectSkyFUl",
+        "__dt__7SkyCopyFv",
+        "__sinit_ObjectSky_cpp",
+        "@24@Draw__9ObjectSkyFUl",
+        "@24@__dt__9ObjectSkyFv",
+        "@48@__dt__9ObjectSkyFv",
+        "@72@__dt__9ObjectSkyFv",
+        ".ctors",
+        "@191",
+        "@260",
+        "@261",
+        "__vt__9ObjectSky",
+        "__vt__11SkyRenderer",
+        "__vt__7SkyCopy",
+        "@85",
+        "skyCopy",
+        "@102",
+        "@108",
+        "@135",
+        "@136",
+        "@137",
+        "@145",
+        "@169",
+        "@170",
+        "@172"
+      ],
+      "align": {
+        ".ctors": 4,
+        ".data": 4,
+        "@261": 4,
+        "__vt__9ObjectSky": 4,
+        ".bss": 8,
+        ".sdata2": 8,
+        "@145": 8
+      },
+      "imports": {
+        "Apply__8TevSetupFv": "ApplyTevSetup",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "Draw__15TextureRendererFUl": "RenderToTexture",
+        "View__6CameraCFv": "GetCameraView",
+        "__ct__15TextureRendererFv": "fn_80190FD0",
+        "__dt__15TextureRendererFv": "fn_80191014"
+      },
+      "exports": {
+        "__ct__9ObjectSkyFv": "fn_800D7608",
+        "__sinit_ObjectSky_cpp": "__sinit_ObjectSky_cpp"
+      }
+    },
+    "SkyCopyGlobals": {
+      "symbols": [
+        "sourceWidth",
+        "sourceHeight",
+        "copyWidth",
+        "copyHeight",
+        "copyBuffer",
+        "reloadSky"
+      ],
+      "align": {
+        ".sbss": 8
+      }
+    }
+  }
+}

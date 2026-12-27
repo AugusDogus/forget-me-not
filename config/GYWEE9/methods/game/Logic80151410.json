@@ -1,0 +1,97 @@
+{
+  "source": "game/methods/Logic80151410.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "WindSwayScale": {
+      "symbols": [
+        "@20"
+      ],
+      "exports": {
+        "@20": "lbl_8034B5EC"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Logic_80151410": {
+      "symbols": [
+        "SetWindSwayAngle",
+        "initialSwayPosition"
+      ],
+      "exports": {
+        "initialSwayPosition": "lbl_80255778"
+      }
+    },
+    "Logic_801514B8": {
+      "symbols": [
+        "ApplyWindSway"
+      ],
+      "imports": {
+        "@23": "lbl_8034B5F0",
+        "@15": "lbl_8034B5D8",
+        "@16": "lbl_8034B5DC",
+        "@17": "lbl_8034B5E0",
+        "initialSwayPosition": "lbl_80255778",
+        "@18": "lbl_8034B5E4",
+        "@20": "lbl_8034B5EC",
+        "@19": "lbl_8034B5E8"
+      }
+    },
+    "Logic_80151644": {
+      "symbols": [
+        "SampleSpatialWindSway"
+      ],
+      "imports": {
+        "@23": "lbl_8034B5F0",
+        "@19": "lbl_8034B5E8",
+        "@29": "lbl_8034B5F8",
+        "@15": "lbl_8034B5D8",
+        "@16": "lbl_8034B5DC",
+        "@17": "lbl_8034B5E0"
+      }
+    },
+    "Logic_80151780": {
+      "symbols": [
+        "BuildWindSwayMatrix"
+      ]
+    },
+    "Logic_801518CC": {
+      "symbols": [
+        "ComposeWindSwayTransform"
+      ],
+      "imports": {
+        "@18": "lbl_8034B5E4"
+      }
+    },
+    "Constants_8034B5D8": {
+      "symbols": [
+        "@15",
+        "@16",
+        "@17",
+        "@18",
+        "@19"
+      ],
+      "exports": {
+        "@15": "lbl_8034B5D8",
+        "@16": "lbl_8034B5DC",
+        "@17": "lbl_8034B5E0",
+        "@18": "lbl_8034B5E4",
+        "@19": "lbl_8034B5E8"
+      }
+    },
+    "Constants_8034B5F0": {
+      "symbols": [
+        "@23",
+        "@29"
+      ],
+      "exports": {
+        "@23": "lbl_8034B5F0",
+        "@29": "lbl_8034B5F8"
+      }
+    }
+  }
+}

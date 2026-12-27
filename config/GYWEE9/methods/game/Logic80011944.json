@@ -1,0 +1,95 @@
+{
+  "source": "game/methods/Logic80011944.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80011944": {
+      "symbols": [
+        "__ct__10TimerActorFv"
+      ],
+      "exports": {
+        "__ct__10TimerActorFv": "fn_80011944"
+      },
+      "imports": {
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__ct__15PositionedActorFlll": "fn_80010904",
+        "__vt__10TimerActor": "lbl_80297ED8"
+      }
+    },
+    "Logic_80011B00": {
+      "symbols": [
+        "EndUpdate__10TimerActorFUl"
+      ],
+      "exports": {
+        "EndUpdate__10TimerActorFUl": "fn_80011B00"
+      },
+      "imports": {
+        "__vt__11ItemMessage": "lbl_802971C8",
+        "@114": "lbl_80349EC0"
+      }
+    },
+    "Logic_80011C44": {
+      "symbols": [
+        "@196@16@GetTarget__10TimerActorFP8TargetId",
+        "@196@16@__dt__10TimerActorFv",
+        "@48@__dt__10TimerActorFv",
+        "@112@Tick__10TimerActorFUl",
+        "@112@EndUpdate__10TimerActorFUl",
+        "@112@BeginUpdate__10TimerActorFUl",
+        "@136@Draw__10TimerActorFUl",
+        "@136@__dt__10TimerActorFv",
+        "@160@LateUpdate__10TimerActorFUl",
+        "@160@__dt__10TimerActorFv",
+        "@184@__dt__10TimerActorFv",
+        "@112@__dt__10TimerActorFv",
+        "GetTarget__10TimerActorFP8TargetId",
+        "Tick__10TimerActorFUl",
+        "BeginUpdate__10TimerActorFUl",
+        "Draw__10TimerActorFUl",
+        "LateUpdate__10TimerActorFUl",
+        "__vt__10TimerActor"
+      ],
+      "exports": {
+        "__vt__10TimerActor": "lbl_80297ED8"
+      },
+      "imports": {
+        "__dt__10TimerActorFv": "DestroyTimerActor",
+        "@24@__dt__10TimerActorFv": "fn_80011C28",
+        "EndUpdate__10TimerActorFUl": "fn_80011B00",
+        "Receive__10TimerActorFP11ItemMessage": "HandleTimerActorMessage",
+        "@196@16@Receive__10TimerActorFP11ItemMessage": "fn_80011C30"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "Logic_80011CF0": {
+      "symbols": [
+        "__dt__10TimerActorFv"
+      ],
+      "exports": {
+        "__dt__10TimerActorFv": "DestroyTimerActor"
+      },
+      "imports": {
+        "__vt__10TimerActor": "lbl_80297ED8",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "__dt__15PositionedActorFv": "DestroyPositionedActor",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50"
+      }
+    },
+    "Constants_80349EC0": {
+      "symbols": [
+        "@114"
+      ],
+      "exports": {
+        "@114": "lbl_80349EC0"
+      }
+    }
+  }
+}

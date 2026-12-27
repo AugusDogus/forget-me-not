@@ -1,0 +1,21 @@
+{
+  "source": "game/MapSoundLevels.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "MapSoundLevels": {
+      "symbols": [
+        ".sdata"
+      ],
+      "exports": {
+        "mapSoundIndexMin": "lbl_803487E0",
+        "mapSoundIndexMax": "lbl_803487E4",
+        "specialStreamMin": "lbl_803487E8",
+        "specialStreamMax": "lbl_803487EC",
+        "daytimeVolume": "lbl_803487F0",
+        "silentVolume": "lbl_803487F4",
+        "volumeRiseStep": "lbl_803487F8",
+        "volumeFallStep": "lbl_803487FC"
+      }
+    }
+  }
+}

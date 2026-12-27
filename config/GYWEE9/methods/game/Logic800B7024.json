@@ -1,0 +1,59 @@
+{
+  "source": "game/methods/Logic800B7024.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800B7024": {
+      "symbols": [
+        "ChooseCompanionIdleMotion"
+      ]
+    },
+    "Logic_800B70F8": {
+      "symbols": [
+        "ChooseCompanionRestMotion"
+      ]
+    },
+    "Logic_800B71CC": {
+      "symbols": [
+        "ChooseCompanionMovingFeedMotion"
+      ]
+    },
+    "Logic_800B7320": {
+      "symbols": [
+        "ChooseCompanionAlternateFeedMotion"
+      ]
+    },
+    "Logic_800B747C": {
+      "symbols": [
+        "ChooseCompanionDefaultFeedMotion"
+      ]
+    },
+    "Logic_800B75D8": {
+      "symbols": [
+        "ChooseCompanionStandingMotion"
+      ]
+    },
+    "Logic_800B76B4": {
+      "symbols": [
+        "ChooseCompanionPostRestMotion"
+      ]
+    },
+    "Logic_800B7790": {
+      "symbols": [
+        "ChooseCompanionRoamingMotion"
+      ]
+    },
+    "Logic_800B7864": {
+      "symbols": [
+        "CopyCompanionActionPreset"
+      ]
+    },
+    "Logic_800B78C8": {
+      "symbols": [
+        "NextCompanionDialogueMessage"
+      ]
+    }
+  }
+}

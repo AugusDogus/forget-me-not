@@ -1,0 +1,462 @@
+{
+  "source": "game/states/AnimalStates800D0F9C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800CDBFC": {
+      "symbols": [
+        "BeginCowWalk"
+      ],
+      "imports": {
+        "@316": "lbl_8034AB04",
+        "@315": "lbl_8034AB00"
+      }
+    },
+    "Logic_800CDCC4": {
+      "symbols": [
+        "AdvanceCowWalk"
+      ]
+    },
+    "Logic_800CDD68": {
+      "symbols": [
+        "TickCowWalk"
+      ],
+      "imports": {
+        "@424": "jumptable_802B9DA0",
+        "@421": "lbl_8034AB08",
+        "@422": "lbl_8034AB0C",
+        "@423": "lbl_8034AB10",
+        "__vt__14LivestockEvent": "lbl_802971C8"
+      }
+    },
+    "Logic_800CE574": {
+      "symbols": [
+        "UpdateCowMeal"
+      ],
+      "imports": {
+        "__vt__14LivestockEvent": "lbl_802971C8",
+        "@422": "lbl_8034AB0C"
+      }
+    },
+    "Logic_800CE8A4": {
+      "symbols": [
+        "BeginGuidedCowExitApproach"
+      ],
+      "imports": {
+        "__vt__14LivestockEvent": "lbl_802971C8",
+        "@422": "lbl_8034AB0C"
+      }
+    },
+    "Logic_800CEA10": {
+      "symbols": [
+        "BeginCowExitCrossing"
+      ],
+      "imports": {
+        "@482": "lbl_8034AB14",
+        "__vt__14LivestockEvent": "lbl_802971C8",
+        "@422": "lbl_8034AB0C"
+      }
+    },
+    "Logic_800CEB8C": {
+      "symbols": [
+        "CompleteCowRoomChange"
+      ],
+      "imports": {
+        "__vt__14LivestockEvent": "lbl_802971C8",
+        "@422": "lbl_8034AB0C",
+        "@482": "lbl_8034AB14",
+        "@535": "lbl_8034AB18",
+        "@536": "lbl_8034AB1C"
+      }
+    },
+    "Logic_800CEE70": {
+      "symbols": [
+        "BeginCowMilkingQueueWalk"
+      ],
+      "imports": {
+        "@316": "lbl_8034AB04",
+        "@315": "lbl_8034AB00"
+      }
+    },
+    "Logic_800CEF08": {
+      "symbols": [
+        "AdvanceCowMilkingRoute"
+      ],
+      "imports": {
+        "@422": "lbl_8034AB0C"
+      }
+    },
+    "Logic_800CF010": {
+      "symbols": [
+        "BeginCowMilkingReturnWalk"
+      ],
+      "imports": {
+        "@316": "lbl_8034AB04",
+        "@315": "lbl_8034AB00",
+        "__vt__14LivestockEvent": "lbl_802971C8",
+        "@422": "lbl_8034AB0C"
+      }
+    },
+    "Logic_800CF15C": {
+      "symbols": [
+        "FinishCowMilkingReturnWalk"
+      ],
+      "imports": {
+        "__vt__14LivestockEvent": "lbl_802971C8",
+        "@422": "lbl_8034AB0C"
+      }
+    },
+    "Logic_800CF448": {
+      "symbols": [
+        "AdvanceCowStatusDialogue"
+      ],
+      "imports": {
+        "__vt__14LivestockEvent": "lbl_802971C8",
+        "@422": "lbl_8034AB0C"
+      }
+    },
+    "Logic_800CF6C8": {
+      "symbols": [
+        "BeginCowWashReaction"
+      ]
+    },
+    "Logic_800CF8E0": {
+      "symbols": [
+        "SendCowMilkProduct"
+      ],
+      "imports": {
+        "__vt__14LivestockEvent": "lbl_802971C8",
+        "@422": "lbl_8034AB0C"
+      }
+    },
+    "Logic_800CFA8C": {
+      "symbols": [
+        "FinishCowCalvingDialogue"
+      ],
+      "imports": {
+        "__vt__14LivestockEvent": "lbl_802971C8",
+        "@422": "lbl_8034AB0C"
+      }
+    },
+    "Logic_800CFC1C": {
+      "symbols": [
+        "FinishCowItemReaction"
+      ],
+      "imports": {
+        "__vt__14LivestockEvent": "lbl_802971C8",
+        "@422": "lbl_8034AB0C"
+      }
+    },
+    "Logic_800CFD60": {
+      "symbols": [
+        "FinishCowHandFeeding"
+      ],
+      "imports": {
+        "__vt__14LivestockEvent": "lbl_802971C8",
+        "@422": "lbl_8034AB0C"
+      }
+    },
+    "Logic_800CFF78": {
+      "symbols": [
+        "FinishStoredCowResponse"
+      ],
+      "imports": {
+        "__vt__14LivestockEvent": "lbl_802971C8",
+        "@422": "lbl_8034AB0C"
+      }
+    },
+    "Logic_800D0140": {
+      "symbols": [
+        "UpdateGuidedCowMovement"
+      ]
+    },
+    "Logic_800D01AC": {
+      "symbols": [
+        "TryStartGuidedCowExit"
+      ]
+    },
+    "Logic_800D0370": {
+      "symbols": [
+        "UpdateGuidedCowTurn"
+      ]
+    },
+    "Logic_800D0408": {
+      "symbols": [
+        "BeginCalfOfferApproach"
+      ],
+      "imports": {
+        "@316": "lbl_8034AB04",
+        "@315": "lbl_8034AB00"
+      }
+    },
+    "Logic_800D04F8": {
+      "symbols": [
+        "HandleCowInteraction"
+      ],
+      "imports": {
+        "@923": "jumptable_802B9DF8"
+      }
+    },
+    "Logic_800D0D10": {
+      "symbols": [
+        "HandleCowGuideEvent"
+      ]
+    },
+    "Logic_800D0D88": {
+      "symbols": [
+        "HandleCowGuideTurnEvent"
+      ]
+    },
+    "Logic_800D0E0C": {
+      "symbols": [
+        "HandleCalfItemOffer"
+      ]
+    },
+    "Constants_8034AB00": {
+      "symbols": [
+        "@315",
+        "@316",
+        "@421",
+        "@422",
+        "@423"
+      ],
+      "exports": {
+        "@315": "lbl_8034AB00",
+        "@316": "lbl_8034AB04",
+        "@421": "lbl_8034AB08",
+        "@422": "lbl_8034AB0C",
+        "@423": "lbl_8034AB10"
+      }
+    },
+    "Constants_8034AB14": {
+      "symbols": [
+        "@482",
+        "@535",
+        "@536"
+      ],
+      "exports": {
+        "@482": "lbl_8034AB14",
+        "@535": "lbl_8034AB18",
+        "@536": "lbl_8034AB1C"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "AnimalStates800D0F9C": {
+      "exports": {
+        "__sinit_AnimalStates800D0F9C_cpp": "__sinit_AnimalStates800D0F9C_cpp",
+        "animalStates800D0F9CTable": "largeAnimalStateTable",
+        "...data.0": "lbl_802B8240",
+        "@424": "jumptable_802B9DA0",
+        "@923": "jumptable_802B9DF8"
+      },
+      "imports": {
+        "EnterCowIdle__20AnimalStates800D0F9CFl": "EnterCowIdle",
+        "fn_800CE488__20AnimalStates800D0F9CFP10StateEvent": "fn_800CE488",
+        "TickCowIdle__20AnimalStates800D0F9CFv": "TickCowIdle",
+        "fn_800CE4E4__20AnimalStates800D0F9CFv": "fn_800CE4E4",
+        "HandleCowInteraction__20AnimalStates800D0F9CFP10StateEvent": "HandleCowInteraction",
+        "EnterAlternateCowIdle__20AnimalStates800D0F9CFl": "EnterAlternateCowIdle",
+        "fn_800CE1E4__20AnimalStates800D0F9CFP10StateEvent": "fn_800CE1E4",
+        "TickAlternateCowIdle__20AnimalStates800D0F9CFv": "TickAlternateCowIdle",
+        "fn_800CE240__20AnimalStates800D0F9CFv": "fn_800CE240",
+        "EnterCowNightRest__20AnimalStates800D0F9CFl": "EnterCowNightRest",
+        "UpdateRestingCowIllness__20AnimalStates800D0F9CFP10StateEvent": "UpdateRestingCowIllness",
+        "CheckCowWakeTime__20AnimalStates800D0F9CFv": "CheckCowWakeTime",
+        "fn_800CE360__20AnimalStates800D0F9CFv": "fn_800CE360",
+        "EnterCowRest__20AnimalStates800D0F9CFl": "EnterCowRest",
+        "fn_800CE3D4__20AnimalStates800D0F9CFP10StateEvent": "fn_800CE3D4",
+        "TickCowRest__20AnimalStates800D0F9CFv": "TickCowRest",
+        "fn_800CE414__20AnimalStates800D0F9CFv": "fn_800CE414",
+        "BeginCowWalk__20AnimalStates800D0F9CFl": "BeginCowWalk",
+        "AdvanceCowWalk__20AnimalStates800D0F9CFP10StateEvent": "AdvanceCowWalk",
+        "TickCowWalk__20AnimalStates800D0F9CFv": "TickCowWalk",
+        "fn_800CE0C0__20AnimalStates800D0F9CFv": "fn_800CE0C0",
+        "PlayCowWalkInterruption__20AnimalStates800D0F9CFl": "PlayCowWalkInterruption",
+        "fn_800CE124__20AnimalStates800D0F9CFP10StateEvent": "fn_800CE124",
+        "ResumeCowWalkAfterMotion__20AnimalStates800D0F9CFv": "ResumeCowWalkAfterMotion",
+        "fn_800CE170__20AnimalStates800D0F9CFv": "fn_800CE170",
+        "BeginCowMeal__20AnimalStates800D0F9CFl": "BeginCowMeal",
+        "fn_800CE56C__20AnimalStates800D0F9CFP10StateEvent": "fn_800CE56C",
+        "fn_800CE570__20AnimalStates800D0F9CFv": "fn_800CE570",
+        "UpdateCowMeal__20AnimalStates800D0F9CFv": "UpdateCowMeal",
+        "BeginCowFeedSearchFailure__20AnimalStates800D0F9CFl": "BeginCowFeedSearchFailure",
+        "fn_800CE750__20AnimalStates800D0F9CFP10StateEvent": "fn_800CE750",
+        "CheckCowFeedSearchMotion__20AnimalStates800D0F9CFv": "CheckCowFeedSearchMotion",
+        "fn_800CE798__20AnimalStates800D0F9CFv": "fn_800CE798",
+        "PlayCowMissingFeedReaction__20AnimalStates800D0F9CFl": "PlayCowMissingFeedReaction",
+        "fn_800CE7E0__20AnimalStates800D0F9CFP10StateEvent": "fn_800CE7E0",
+        "FinishCowMissingFeedReaction__20AnimalStates800D0F9CFv": "FinishCowMissingFeedReaction",
+        "fn_800CE82C__20AnimalStates800D0F9CFv": "fn_800CE82C",
+        "PlayCowArrivalReaction__20AnimalStates800D0F9CFl": "PlayCowArrivalReaction",
+        "fn_800CE854__20AnimalStates800D0F9CFP10StateEvent": "fn_800CE854",
+        "FinishCowArrivalReaction__20AnimalStates800D0F9CFv": "FinishCowArrivalReaction",
+        "fn_800CE8A0__20AnimalStates800D0F9CFv": "fn_800CE8A0",
+        "BeginCowExitCrossing__20AnimalStates800D0F9CFl": "BeginCowExitCrossing",
+        "AdvanceCowExitCrossing__20AnimalStates800D0F9CFP10StateEvent": "AdvanceCowExitCrossing",
+        "CompleteCowRoomChange__20AnimalStates800D0F9CFv": "CompleteCowRoomChange",
+        "fn_800CEE6C__20AnimalStates800D0F9CFv": "fn_800CEE6C",
+        "IgnoreBusyCowEvent__20AnimalStates800D0F9CFP10StateEvent": "IgnoreBusyCowEvent",
+        "BeginGuidedCowExitApproach__20AnimalStates800D0F9CFl": "BeginGuidedCowExitApproach",
+        "AdvanceGuidedCowExitApproach__20AnimalStates800D0F9CFP10StateEvent": "AdvanceGuidedCowExitApproach",
+        "CheckGuidedCowExitArrival__20AnimalStates800D0F9CFv": "CheckGuidedCowExitArrival",
+        "fn_800CEA0C__20AnimalStates800D0F9CFv": "fn_800CEA0C",
+        "BeginCowMilkingQueueWalk__20AnimalStates800D0F9CFl": "BeginCowMilkingQueueWalk",
+        "AdvanceCowMilkingRoute__20AnimalStates800D0F9CFP10StateEvent": "AdvanceCowMilkingRoute",
+        "CheckCowMilkingQueueArrival__20AnimalStates800D0F9CFv": "CheckCowMilkingQueueArrival",
+        "fn_800CF00C__20AnimalStates800D0F9CFv": "fn_800CF00C",
+        "EnterCowMilkingQueueIdle__20AnimalStates800D0F9CFl": "EnterCowMilkingQueueIdle",
+        "fn_800CF33C__20AnimalStates800D0F9CFP10StateEvent": "fn_800CF33C",
+        "fn_800CF340__20AnimalStates800D0F9CFv": "fn_800CF340",
+        "fn_800CF344__20AnimalStates800D0F9CFv": "fn_800CF344",
+        "BeginCowMilkingReturnWalk__20AnimalStates800D0F9CFl": "BeginCowMilkingReturnWalk",
+        "FinishCowMilkingReturnWalk__20AnimalStates800D0F9CFv": "FinishCowMilkingReturnWalk",
+        "fn_800CF348__20AnimalStates800D0F9CFl": "fn_800CF348",
+        "fn_800CF34C__20AnimalStates800D0F9CFP10StateEvent": "fn_800CF34C",
+        "fn_800CF350__20AnimalStates800D0F9CFv": "fn_800CF350",
+        "fn_800CF354__20AnimalStates800D0F9CFv": "fn_800CF354",
+        "AdvanceCowCareOnCue__20AnimalStates800D0F9CFP10StateEvent": "AdvanceCowCareOnCue",
+        "PlayCowMedicineReaction__20AnimalStates800D0F9CFl": "PlayCowMedicineReaction",
+        "fn_800CF37C__20AnimalStates800D0F9CFP10StateEvent": "fn_800CF37C",
+        "ResumeCowAfterMedicine__20AnimalStates800D0F9CFv": "ResumeCowAfterMedicine",
+        "fn_800CF3A4__20AnimalStates800D0F9CFv": "fn_800CF3A4",
+        "ResetCowStatusMessageStage__20AnimalStates800D0F9CFl": "ResetCowStatusMessageStage",
+        "fn_800CF3B4__20AnimalStates800D0F9CFP10StateEvent": "fn_800CF3B4",
+        "fn_800CF3B8__20AnimalStates800D0F9CFv": "fn_800CF3B8",
+        "fn_800CF3BC__20AnimalStates800D0F9CFv": "fn_800CF3BC",
+        "AdvanceCowInteractionOnCue__20AnimalStates800D0F9CFP10StateEvent": "AdvanceCowInteractionOnCue",
+        "OpenNextCowStatusMessage__20AnimalStates800D0F9CFl": "OpenNextCowStatusMessage",
+        "fn_800CF444__20AnimalStates800D0F9CFP10StateEvent": "fn_800CF444",
+        "AdvanceCowStatusDialogue__20AnimalStates800D0F9CFv": "AdvanceCowStatusDialogue",
+        "fn_800CF53C__20AnimalStates800D0F9CFv": "fn_800CF53C",
+        "PlayCowTalkReaction__20AnimalStates800D0F9CFl": "PlayCowTalkReaction",
+        "fn_800CF58C__20AnimalStates800D0F9CFP10StateEvent": "fn_800CF58C",
+        "FinishCowTalkReaction__20AnimalStates800D0F9CFv": "FinishCowTalkReaction",
+        "fn_800CF5D8__20AnimalStates800D0F9CFv": "fn_800CF5D8",
+        "fn_800CF5DC__20AnimalStates800D0F9CFl": "fn_800CF5DC",
+        "fn_800CF5E0__20AnimalStates800D0F9CFP10StateEvent": "fn_800CF5E0",
+        "ResumeRestingCowAfterTalk__20AnimalStates800D0F9CFv": "ResumeRestingCowAfterTalk",
+        "fn_800CF608__20AnimalStates800D0F9CFv": "fn_800CF608",
+        "fn_800CF60C__20AnimalStates800D0F9CFl": "fn_800CF60C",
+        "fn_800CF610__20AnimalStates800D0F9CFP10StateEvent": "fn_800CF610",
+        "fn_800CF614__20AnimalStates800D0F9CFv": "fn_800CF614",
+        "fn_800CF618__20AnimalStates800D0F9CFv": "fn_800CF618",
+        "BeginCowPettingReaction__20AnimalStates800D0F9CFl": "BeginCowPettingReaction",
+        "fn_800CF668__20AnimalStates800D0F9CFP10StateEvent": "fn_800CF668",
+        "FinishCowPettingReaction__20AnimalStates800D0F9CFv": "FinishCowPettingReaction",
+        "fn_800CF6B4__20AnimalStates800D0F9CFv": "fn_800CF6B4",
+        "fn_800CF6B8__20AnimalStates800D0F9CFl": "fn_800CF6B8",
+        "fn_800CF6BC__20AnimalStates800D0F9CFP10StateEvent": "fn_800CF6BC",
+        "fn_800CF6C0__20AnimalStates800D0F9CFv": "fn_800CF6C0",
+        "fn_800CF6C4__20AnimalStates800D0F9CFv": "fn_800CF6C4",
+        "BeginCowWashReaction__20AnimalStates800D0F9CFl": "BeginCowWashReaction",
+        "fn_800CF75C__20AnimalStates800D0F9CFP10StateEvent": "fn_800CF75C",
+        "FinishCowWashReaction__20AnimalStates800D0F9CFv": "FinishCowWashReaction",
+        "fn_800CF7A8__20AnimalStates800D0F9CFv": "fn_800CF7A8",
+        "fn_800CF7AC__20AnimalStates800D0F9CFl": "fn_800CF7AC",
+        "fn_800CF7B0__20AnimalStates800D0F9CFP10StateEvent": "fn_800CF7B0",
+        "fn_800CF7B4__20AnimalStates800D0F9CFv": "fn_800CF7B4",
+        "fn_800CF7B8__20AnimalStates800D0F9CFv": "fn_800CF7B8",
+        "BeginCowBrushReaction__20AnimalStates800D0F9CFl": "BeginCowBrushReaction",
+        "fn_800CF7FC__20AnimalStates800D0F9CFP10StateEvent": "fn_800CF7FC",
+        "FinishCowBrushReaction__20AnimalStates800D0F9CFv": "FinishCowBrushReaction",
+        "fn_800CF848__20AnimalStates800D0F9CFv": "fn_800CF848",
+        "BeginCowMilking__20AnimalStates800D0F9CFl": "BeginCowMilking",
+        "fn_800CF870__20AnimalStates800D0F9CFP10StateEvent": "fn_800CF870",
+        "fn_800CF874__20AnimalStates800D0F9CFv": "fn_800CF874",
+        "fn_800CF878__20AnimalStates800D0F9CFv": "fn_800CF878",
+        "PlayCowMilkingMotion__20AnimalStates800D0F9CFl": "PlayCowMilkingMotion",
+        "fn_800CF8D8__20AnimalStates800D0F9CFP10StateEvent": "fn_800CF8D8",
+        "fn_800CF8DC__20AnimalStates800D0F9CFv": "fn_800CF8DC",
+        "SendCowMilkProduct__20AnimalStates800D0F9CFv": "SendCowMilkProduct",
+        "fn_800CF9FC__20AnimalStates800D0F9CFl": "fn_800CF9FC",
+        "fn_800CFA00__20AnimalStates800D0F9CFP10StateEvent": "fn_800CFA00",
+        "fn_800CFA04__20AnimalStates800D0F9CFv": "fn_800CFA04",
+        "fn_800CFA08__20AnimalStates800D0F9CFv": "fn_800CFA08",
+        "EndCowMilkingOnCue__20AnimalStates800D0F9CFP10StateEvent": "EndCowMilkingOnCue",
+        "fn_800CFA0C__20AnimalStates800D0F9CFl": "fn_800CFA0C",
+        "fn_800CFA10__20AnimalStates800D0F9CFP10StateEvent": "fn_800CFA10",
+        "fn_800CFA14__20AnimalStates800D0F9CFv": "fn_800CFA14",
+        "fn_800CFA18__20AnimalStates800D0F9CFv": "fn_800CFA18",
+        "OpenCowCalvingDialogue__20AnimalStates800D0F9CFl": "OpenCowCalvingDialogue",
+        "fn_800CFA88__20AnimalStates800D0F9CFP10StateEvent": "fn_800CFA88",
+        "FinishCowCalvingDialogue__20AnimalStates800D0F9CFv": "FinishCowCalvingDialogue",
+        "fn_800CFB8C__20AnimalStates800D0F9CFv": "fn_800CFB8C",
+        "fn_800CFB90__20AnimalStates800D0F9CFl": "fn_800CFB90",
+        "fn_800CFB94__20AnimalStates800D0F9CFP10StateEvent": "fn_800CFB94",
+        "ResumeCowAfterCalvingDialogue__20AnimalStates800D0F9CFv": "ResumeCowAfterCalvingDialogue",
+        "fn_800CFBBC__20AnimalStates800D0F9CFv": "fn_800CFBBC",
+        "fn_800CFBC0__20AnimalStates800D0F9CFl": "fn_800CFBC0",
+        "fn_800CFBC4__20AnimalStates800D0F9CFP10StateEvent": "fn_800CFBC4",
+        "fn_800CFBC8__20AnimalStates800D0F9CFv": "fn_800CFBC8",
+        "fn_800CFBCC__20AnimalStates800D0F9CFv": "fn_800CFBCC",
+        "BeginCowItemReaction__20AnimalStates800D0F9CFl": "BeginCowItemReaction",
+        "fn_800CFC14__20AnimalStates800D0F9CFP10StateEvent": "fn_800CFC14",
+        "fn_800CFC18__20AnimalStates800D0F9CFv": "fn_800CFC18",
+        "FinishCowItemReaction__20AnimalStates800D0F9CFv": "FinishCowItemReaction",
+        "fn_800CFCE0__20AnimalStates800D0F9CFl": "fn_800CFCE0",
+        "fn_800CFCE4__20AnimalStates800D0F9CFP10StateEvent": "fn_800CFCE4",
+        "fn_800CFCE8__20AnimalStates800D0F9CFv": "fn_800CFCE8",
+        "fn_800CFCEC__20AnimalStates800D0F9CFv": "fn_800CFCEC",
+        "BeginCowHandFeeding__20AnimalStates800D0F9CFl": "BeginCowHandFeeding",
+        "fn_800CFD58__20AnimalStates800D0F9CFP10StateEvent": "fn_800CFD58",
+        "fn_800CFD5C__20AnimalStates800D0F9CFv": "fn_800CFD5C",
+        "FinishCowHandFeeding__20AnimalStates800D0F9CFv": "FinishCowHandFeeding",
+        "fn_800CFE9C__20AnimalStates800D0F9CFl": "fn_800CFE9C",
+        "fn_800CFEA0__20AnimalStates800D0F9CFP10StateEvent": "fn_800CFEA0",
+        "fn_800CFEA4__20AnimalStates800D0F9CFv": "fn_800CFEA4",
+        "fn_800CFEA8__20AnimalStates800D0F9CFv": "fn_800CFEA8",
+        "BeginCowAnnoyanceReaction__20AnimalStates800D0F9CFl": "BeginCowAnnoyanceReaction",
+        "fn_800CFEEC__20AnimalStates800D0F9CFP10StateEvent": "fn_800CFEEC",
+        "FinishCowAnnoyanceReaction__20AnimalStates800D0F9CFv": "FinishCowAnnoyanceReaction",
+        "fn_800CFF38__20AnimalStates800D0F9CFv": "fn_800CFF38",
+        "fn_800CFF3C__20AnimalStates800D0F9CFl": "fn_800CFF3C",
+        "fn_800CFF40__20AnimalStates800D0F9CFP10StateEvent": "fn_800CFF40",
+        "fn_800CFF44__20AnimalStates800D0F9CFv": "fn_800CFF44",
+        "fn_800CFF48__20AnimalStates800D0F9CFv": "fn_800CFF48",
+        "PlayStoredCowResponse__20AnimalStates800D0F9CFl": "PlayStoredCowResponse",
+        "fn_800CFF70__20AnimalStates800D0F9CFP10StateEvent": "fn_800CFF70",
+        "fn_800CFF74__20AnimalStates800D0F9CFv": "fn_800CFF74",
+        "FinishStoredCowResponse__20AnimalStates800D0F9CFv": "FinishStoredCowResponse",
+        "fn_800D003C__20AnimalStates800D0F9CFl": "fn_800D003C",
+        "fn_800D0040__20AnimalStates800D0F9CFP10StateEvent": "fn_800D0040",
+        "fn_800D0044__20AnimalStates800D0F9CFv": "fn_800D0044",
+        "fn_800D0048__20AnimalStates800D0F9CFv": "fn_800D0048",
+        "PlayCowCareResponse__20AnimalStates800D0F9CFl": "PlayCowCareResponse",
+        "fn_800D0070__20AnimalStates800D0F9CFP10StateEvent": "fn_800D0070",
+        "FinishCowCareResponse__20AnimalStates800D0F9CFv": "FinishCowCareResponse",
+        "fn_800D00BC__20AnimalStates800D0F9CFv": "fn_800D00BC",
+        "BeginGuidedCowMovement__20AnimalStates800D0F9CFl": "BeginGuidedCowMovement",
+        "UpdateGuidedCowMovement__20AnimalStates800D0F9CFP10StateEvent": "UpdateGuidedCowMovement",
+        "fn_800D01A8__20AnimalStates800D0F9CFv": "fn_800D01A8",
+        "TryStartGuidedCowExit__20AnimalStates800D0F9CFv": "TryStartGuidedCowExit",
+        "HandleCowGuideEvent__20AnimalStates800D0F9CFP10StateEvent": "HandleCowGuideEvent",
+        "BeginCowGuideTurnDelay__20AnimalStates800D0F9CFl": "BeginCowGuideTurnDelay",
+        "TickCowGuideTurnDelay__20AnimalStates800D0F9CFP10StateEvent": "TickCowGuideTurnDelay",
+        "CheckCowGuideTurnDelay__20AnimalStates800D0F9CFv": "CheckCowGuideTurnDelay",
+        "fn_800D0308__20AnimalStates800D0F9CFv": "fn_800D0308",
+        "BeginGuidedCowTurn__20AnimalStates800D0F9CFl": "BeginGuidedCowTurn",
+        "UpdateGuidedCowTurn__20AnimalStates800D0F9CFP10StateEvent": "UpdateGuidedCowTurn",
+        "CheckCowGuideTurnTimeout__20AnimalStates800D0F9CFv": "CheckCowGuideTurnTimeout",
+        "fn_800D0404__20AnimalStates800D0F9CFv": "fn_800D0404",
+        "HandleCowGuideTurnEvent__20AnimalStates800D0F9CFP10StateEvent": "HandleCowGuideTurnEvent",
+        "BeginCalfOfferApproach__20AnimalStates800D0F9CFl": "BeginCalfOfferApproach",
+        "AdvanceCalfOfferOnArrival__20AnimalStates800D0F9CFv": "AdvanceCalfOfferOnArrival",
+        "fn_800D04F4__20AnimalStates800D0F9CFv": "fn_800D04F4",
+        "__dt__14LivestockEventFv": "fn_800063F4"
+      },
+      "symbols": [
+        "__sinit_AnimalStates800D0F9C_cpp",
+        ".data",
+        ".ctors"
+      ],
+      "weak_exports": {
+        "__vt__14LivestockEvent": "lbl_802971C8"
+      },
+      "pooled_data": true
+    }
+  }
+}

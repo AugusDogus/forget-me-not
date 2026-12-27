@@ -1,0 +1,57 @@
+{
+  "source": "game/methods/Handlers8017295C.cpp",
+  "units": {
+    "Handlers_8017295C": {
+      "symbols": [
+        "TryBeginFishingReel"
+      ]
+    },
+    "Handlers_80172D5C": {
+      "symbols": [
+        "ResolveFishingCast"
+      ],
+      "imports": {
+        "gMapWorldAlias": "gMapWorld",
+        "CanFishAtMapPoint": "CanFish__8MapWorldFPC3Vec"
+      }
+    },
+    "Handlers_80173914": {
+      "symbols": [
+        "GetFishReelFrames"
+      ],
+      "imports": {
+        "@37": "lbl_8034B9CC",
+        "@36": "lbl_8034B9C8"
+      }
+    },
+    "Handlers_80177F78": {
+      "symbols": [
+        "RequestPostEventScene"
+      ],
+      "imports": {
+        "QueueSceneChangeEvent": "SignalSceneChange__Fv",
+        "IsSceneInPairGroup": "IsPairedScene__Fi",
+        "QueueScenePairEvent": "SignalScenePair__Fv"
+      }
+    },
+    "Handlers_8017D660": {
+      "symbols": [
+        "ChangeMotionSequence"
+      ]
+    },
+    "Constants_8034B9C8": {
+      "symbols": [
+        "@36",
+        "@37"
+      ],
+      "exports": {
+        "@36": "lbl_8034B9C8",
+        "@37": "lbl_8034B9CC"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

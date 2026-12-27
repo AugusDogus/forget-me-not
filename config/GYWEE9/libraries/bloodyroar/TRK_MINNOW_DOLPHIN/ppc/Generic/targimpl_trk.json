@@ -1,0 +1,23 @@
+{
+  "source": "libs/bloodyroar/src/TRK_MINNOW_DOLPHIN/ppc/Generic/targimpl.c",
+  "extra_cflags": [
+    "-rostr",
+    "-common off",
+    "-char signed",
+    "-pool off",
+    "-sdata 0",
+    "-sdata2 0",
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "targimpl_trk_80234784": {
+      "symbols": [
+        "TRKTargetAccessFP"
+      ],
+      "imports": {
+        "gTRKExceptionStatus": "gTRKExceptionStatus",
+        "TRKPPCAccessFPRegister": "TRKPPCAccessFPRegister"
+      }
+    }
+  }
+}

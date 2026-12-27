@@ -1,0 +1,111 @@
+{
+  "source": "game/methods/Logic8016FBBC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "FishingBounds": {
+      "symbols": [
+        "@196",
+        "@197"
+      ],
+      "exports": {
+        "@196": "lbl_80256A50",
+        "@197": "lbl_80256A5C"
+      }
+    },
+    "Logic_8016FBBC": {
+      "symbols": [
+        "__ct__11FishingTaskFv"
+      ],
+      "exports": {
+        "__ct__11FishingTaskFv": "ConstructFishingTask"
+      },
+      "imports": {
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__ct__15PositionedActorFlll": "fn_80010904",
+        "__vt__11FishingTask": "lbl_802C8CA0",
+        "__ct__16FishingModelBaseFv": "ConstructCharacterModelSlot",
+        "__vt__12FishingModel": "lbl_802AAC4C",
+        "__ct__16FishingModelPartFv": "fn_8002B80C",
+        "__dt__16FishingModelPartFv": "fn_8002B790",
+        "@81": "lbl_8034B920",
+        "@82": "lbl_8034B924",
+        "SetLocation__12ActorLink<2>FlP3Vec": "SetActorLocation"
+      }
+    },
+    "Logic_8016FF24": {
+      "symbols": [
+        "__dt__11FishingTaskFv",
+        "__vt__11FishingTask"
+      ],
+      "exports": {
+        "__dt__11FishingTaskFv": "DestroyFishingTask",
+        "__vt__11FishingTask": "lbl_802C8CA0"
+      },
+      "imports": {
+        "__dt__13FishingMotionFv": "DestroyActorMotionPose",
+        "__vt__12FishingModel": "lbl_802AAC4C",
+        "__dt__16FishingModelPartFv": "fn_8002B790",
+        "__vt__16FishingModelBase": "lbl_802AAC88",
+        "__dt__17FishingModelStateFv": "fn_80176654",
+        "__dt__16FishingAnimationFv": "DestroyMotionSequence",
+        "__vt__16FishingModelDraw": "lbl_802C6278",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "__dt__15PositionedActorFv": "DestroyPositionedActor",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50",
+        "@24@__dt__11FishingTaskFv": "fn_80170BE8",
+        "@48@__dt__11FishingTaskFv": "fn_80170C2C",
+        "@112@__dt__11FishingTaskFv": "fn_80170C74",
+        "@112@BeginUpdate__11FishingTaskFUl": "fn_80170C44",
+        "@112@EndUpdate__11FishingTaskFUl": "fn_80170C3C",
+        "@112@Tick__11FishingTaskFUl": "fn_80170C34",
+        "@136@__dt__11FishingTaskFv": "fn_80170C54",
+        "@136@Draw__11FishingTaskFUl": "fn_80170C4C",
+        "@160@__dt__11FishingTaskFv": "fn_80170C64",
+        "@160@LateUpdate__11FishingTaskFUl": "fn_80170C5C",
+        "@184@__dt__11FishingTaskFv": "fn_80170C6C",
+        "BeginUpdate__11FishingTaskFUl": "BeginFishingTaskUpdate",
+        "Tick__11FishingTaskFUl": "TickFishingTask",
+        "EndUpdate__11FishingTaskFUl": "EndFishingTaskUpdate",
+        "LateUpdate__11FishingTaskFUl": "QueueFishingTaskDraw",
+        "Draw__11FishingTaskFUl": "DrawFishingTask",
+        "Describe__11FishingTaskFPv": "DispatchFishingBobberCommand",
+        "OnEvent__11FishingTaskFPv": "GetFishingTaskTargetId",
+        "@804@16@__dt__11FishingTaskFv": "fn_80170C18",
+        "@804@16@Describe__11FishingTaskFPv": "fn_80170BF0",
+        "@804@16@OnEvent__11FishingTaskFPv": "fn_80170C04"
+      }
+    },
+    "Logic_80170410": {
+      "symbols": [
+        "QueueFishingTaskDraw"
+      ],
+      "imports": {
+        "@196": "lbl_80256A50",
+        "@197": "lbl_80256A5C",
+        "@215": "lbl_8034B92C"
+      }
+    },
+    "Logic_8017052C": {
+      "symbols": [
+        "DrawFishingTask"
+      ]
+    },
+    "Constants_8034B920": {
+      "symbols": [
+        "@81",
+        "@82"
+      ],
+      "exports": {
+        "@81": "lbl_8034B920",
+        "@82": "lbl_8034B924"
+      }
+    }
+  }
+}

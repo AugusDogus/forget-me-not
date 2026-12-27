@@ -1,0 +1,472 @@
+{
+  "source": "game/methods/Leaf8003.cpp",
+  "units": {
+    "Leaf_8003311C": {
+      "symbols": [
+        "TickPlayerItemUseTimer",
+        "fn_8003312C"
+      ]
+    },
+    "Leaf_800333F8": {
+      "symbols": [
+        "fn_800333F8",
+        "fn_800333FC"
+      ]
+    },
+    "Leaf_80033594": {
+      "symbols": [
+        "TickPlayerItemPickupTimer",
+        "fn_800335A4"
+      ]
+    },
+    "Leaf_800336BC": {
+      "symbols": [
+        "fn_800336BC"
+      ]
+    },
+    "Leaf_80033708": {
+      "symbols": [
+        "fn_80033708"
+      ]
+    },
+    "Leaf_800337B0": {
+      "symbols": [
+        "TickPlayerItemHandoffTimer",
+        "fn_800337C0"
+      ]
+    },
+    "Leaf_800339E4": {
+      "symbols": [
+        "TickPlayerTreeShakeTimer",
+        "fn_800339F4"
+      ]
+    },
+    "Leaf_80033AB0": {
+      "symbols": [
+        "fn_80033AB0",
+        "fn_80033AB4",
+        "fn_80033AB8",
+        "fn_80033ABC",
+        "ResetPlayerTreeShakeRetryTimer",
+        "TickPlayerTreeShakeRetryTimer",
+        "fn_80033ADC"
+      ]
+    },
+    "Leaf_8003400C": {
+      "symbols": [
+        "fn_8003400C"
+      ]
+    },
+    "Leaf_800340B0": {
+      "symbols": [
+        "fn_800340B0"
+      ]
+    },
+    "Leaf_80034230": {
+      "symbols": [
+        "fn_80034230"
+      ]
+    },
+    "Leaf_800342B0": {
+      "symbols": [
+        "ResetPlayerShortcutHoldTimer",
+        "TickPlayerShortcutHoldTimer"
+      ]
+    },
+    "Leaf_80034314": {
+      "symbols": [
+        "fn_80034314"
+      ]
+    },
+    "Leaf_80034364": {
+      "symbols": [
+        "fn_80034364"
+      ]
+    },
+    "Leaf_800343E8": {
+      "symbols": [
+        "fn_800343E8"
+      ]
+    },
+    "Leaf_80034444": {
+      "symbols": [
+        "fn_80034444"
+      ]
+    },
+    "Leaf_800344A0": {
+      "symbols": [
+        "fn_800344A0"
+      ]
+    },
+    "Leaf_800344EC": {
+      "symbols": [
+        "fn_800344EC"
+      ]
+    },
+    "Leaf_80034544": {
+      "symbols": [
+        "fn_80034544"
+      ]
+    },
+    "Leaf_80034590": {
+      "symbols": [
+        "fn_80034590"
+      ]
+    },
+    "Leaf_80034600": {
+      "symbols": [
+        "fn_80034600"
+      ]
+    },
+    "Leaf_8003464C": {
+      "symbols": [
+        "fn_8003464C"
+      ]
+    },
+    "Leaf_8003468C": {
+      "symbols": [
+        "fn_8003468C"
+      ]
+    },
+    "Leaf_8003479C": {
+      "symbols": [
+        "fn_8003479C"
+      ]
+    },
+    "Leaf_800348CC": {
+      "symbols": [
+        "fn_800348CC"
+      ]
+    },
+    "Leaf_80034924": {
+      "symbols": [
+        "fn_80034924"
+      ]
+    },
+    "Leaf_80034964": {
+      "symbols": [
+        "fn_80034964"
+      ]
+    },
+    "Leaf_80034CA8": {
+      "symbols": [
+        "fn_80034CA8"
+      ]
+    },
+    "Leaf_80034D54": {
+      "symbols": [
+        "fn_80034D54"
+      ]
+    },
+    "Leaf_80034E50": {
+      "symbols": [
+        "fn_80034E50"
+      ]
+    },
+    "Leaf_80034F40": {
+      "symbols": [
+        "fn_80034F40"
+      ]
+    },
+    "Leaf_80035090": {
+      "symbols": [
+        "fn_80035090"
+      ]
+    },
+    "Leaf_800350DC": {
+      "symbols": [
+        "fn_800350DC",
+        "fn_800350E0"
+      ]
+    },
+    "Leaf_80035498": {
+      "symbols": [
+        "fn_80035498"
+      ]
+    },
+    "Leaf_80035574": {
+      "symbols": [
+        "fn_80035574"
+      ]
+    },
+    "Leaf_800356D4": {
+      "symbols": [
+        "fn_800356D4"
+      ]
+    },
+    "Leaf_80035884": {
+      "symbols": [
+        "PauseClockForPlayerEvent"
+      ]
+    },
+    "Leaf_80035910": {
+      "symbols": [
+        "fn_80035910"
+      ]
+    },
+    "Leaf_80035CDC": {
+      "symbols": [
+        "TickPlayerTargetCheck",
+        "fn_80035CEC"
+      ]
+    },
+    "Leaf_80035DA8": {
+      "symbols": [
+        "fn_80035DA8",
+        "fn_80035DAC",
+        "fn_80035DB0",
+        "fn_80035DB4"
+      ]
+    },
+    "Leaf_80035E1C": {
+      "symbols": [
+        "TickPlayerOffer",
+        "fn_80035E2C"
+      ]
+    },
+    "Leaf_80035EE8": {
+      "symbols": [
+        "fn_80035EE8",
+        "fn_80035EEC",
+        "fn_80035EF0",
+        "fn_80035EF4"
+      ]
+    },
+    "Leaf_80035F78": {
+      "symbols": [
+        "TickPlayerActorPickup",
+        "fn_80035F88"
+      ]
+    },
+    "Leaf_80036100": {
+      "symbols": [
+        "PauseClockForPickupReply",
+        "fn_80036110",
+        "fn_80036114",
+        "fn_80036118"
+      ]
+    },
+    "Leaf_8003616C": {
+      "symbols": [
+        "TickPlayerPutDown",
+        "fn_8003617C"
+      ]
+    },
+    "Leaf_8003628C": {
+      "symbols": [
+        "fn_8003628C",
+        "fn_80036290",
+        "fn_80036294"
+      ]
+    },
+    "Leaf_80036430": {
+      "symbols": [
+        "TickPlayerPetting",
+        "fn_80036440"
+      ]
+    },
+    "Leaf_8003657C": {
+      "symbols": [
+        "TickPlayerAnimalWash",
+        "fn_8003658C"
+      ]
+    },
+    "Leaf_80036660": {
+      "symbols": [
+        "fn_80036660",
+        "fn_80036664",
+        "fn_80036668",
+        "fn_8003666C"
+      ]
+    },
+    "Leaf_800366B0": {
+      "symbols": [
+        "fn_800366B0",
+        "fn_800366B4"
+      ]
+    },
+    "Leaf_800367B8": {
+      "symbols": [
+        "fn_800367B8",
+        "fn_800367BC",
+        "fn_800367C0"
+      ]
+    },
+    "Leaf_80036824": {
+      "symbols": [
+        "fn_80036824",
+        "fn_80036828",
+        "fn_8003682C"
+      ]
+    },
+    "Leaf_8003688C": {
+      "symbols": [
+        "fn_8003688C",
+        "fn_80036890"
+      ]
+    },
+    "Leaf_80036984": {
+      "symbols": [
+        "fn_80036984",
+        "fn_80036988",
+        "fn_8003698C"
+      ]
+    },
+    "Leaf_800369F4": {
+      "symbols": [
+        "CountPlayerTalkFrames",
+        "fn_80036A04"
+      ]
+    },
+    "Leaf_80036AC0": {
+      "symbols": [
+        "PauseClockForPlayerTalk",
+        "fn_80036AD0",
+        "fn_80036AD4",
+        "fn_80036AD8"
+      ]
+    },
+    "Leaf_80036B98": {
+      "symbols": [
+        "fn_80036B98",
+        "fn_80036B9C"
+      ]
+    },
+    "Leaf_80036C60": {
+      "symbols": [
+        "fn_80036C60",
+        "fn_80036C64",
+        "fn_80036C68",
+        "fn_80036C6C"
+      ]
+    },
+    "Leaf_80036CC0": {
+      "symbols": [
+        "fn_80036CC0",
+        "fn_80036CC4"
+      ]
+    },
+    "Leaf_80036F38": {
+      "symbols": [
+        "fn_80036F38",
+        "fn_80036F3C"
+      ]
+    },
+    "Leaf_80037000": {
+      "symbols": [
+        "fn_80037000",
+        "fn_80037004",
+        "fn_80037008",
+        "fn_8003700C"
+      ]
+    },
+    "Leaf_8003708C": {
+      "symbols": [
+        "CountLivestockGuideContactFrames",
+        "fn_8003709C"
+      ]
+    },
+    "Leaf_800372C8": {
+      "symbols": [
+        "ResetLivestockGuideTracking"
+      ]
+    },
+    "Leaf_80037560": {
+      "symbols": [
+        "fn_80037560"
+      ]
+    },
+    "Leaf_80037870": {
+      "symbols": [
+        "CountPlayerTossFrames"
+      ]
+    },
+    "Leaf_800378E4": {
+      "symbols": [
+        "fn_800378E4",
+        "ResetPlayerItemFlightTimer"
+      ]
+    },
+    "Leaf_80037968": {
+      "symbols": [
+        "fn_80037968"
+      ]
+    },
+    "Leaf_80037A44": {
+      "symbols": [
+        "fn_80037A44",
+        "fn_80037A48"
+      ]
+    },
+    "Leaf_80037A9C": {
+      "symbols": [
+        "fn_80037A9C"
+      ]
+    },
+    "Leaf_80037BC0": {
+      "symbols": [
+        "PauseClockForRecordChange",
+        "fn_80037BD0",
+        "fn_80037BD4"
+      ]
+    },
+    "Leaf_80037C84": {
+      "symbols": [
+        "fn_80037C84",
+        "fn_80037C88",
+        "fn_80037C8C",
+        "fn_80037C90"
+      ]
+    },
+    "Leaf_80037CD4": {
+      "symbols": [
+        "fn_80037CD4",
+        "fn_80037CD8"
+      ]
+    },
+    "Leaf_80037E2C": {
+      "symbols": [
+        "fn_80037E2C",
+        "fn_80037E30"
+      ]
+    },
+    "Leaf_80037FCC": {
+      "symbols": [
+        "PauseClockForPlayerBoxPickup",
+        "fn_80037FDC",
+        "fn_80037FE0"
+      ]
+    },
+    "Leaf_800380A4": {
+      "symbols": [
+        "fn_800380A4",
+        "fn_800380A8",
+        "fn_800380AC",
+        "fn_800380B0"
+      ]
+    },
+    "Leaf_800380F4": {
+      "symbols": [
+        "fn_800380F4",
+        "fn_800380F8"
+      ]
+    },
+    "Leaf_8003820C": {
+      "symbols": [
+        "fn_8003820C",
+        "fn_80038210"
+      ]
+    },
+    "Leaf_80038348": {
+      "symbols": [
+        "fn_80038348"
+      ]
+    },
+    "Leaf_8003839C": {
+      "symbols": [
+        "fn_8003839C",
+        "IgnorePlayerStateEvent"
+      ]
+    }
+  }
+}

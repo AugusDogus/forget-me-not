@@ -1,0 +1,174 @@
+{
+  "source": "wlp1/methods/Logic0000C698.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0000C698": {
+      "symbols": [
+        "__ct__Q213StorageScreen6ScreenFv"
+      ],
+      "exports": {
+        "__ct__Q213StorageScreen6ScreenFv": "fn_2_C698"
+      },
+      "imports": {
+        "__ct__Q213StorageScreen6SharedFv": "fn_800F121C",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_2_data_D3C",
+        "__vt__13ScheduledTask": "lbl_2_data_D20",
+        "__vt__8DrawTask": "lbl_2_data_634",
+        "__vt__19ListNode<8DrawTask>": "lbl_2_data_628",
+        "__vt__22ListNode<10UpdateTask>": "lbl_2_data_D14",
+        "__vt__10UpdateTask": "lbl_2_data_D00",
+        "__vt__11TaskControl": "lbl_2_data_CF4",
+        "__vt__4Task": "lbl_2_data_CA4",
+        "__vt__Q213StorageScreen6Screen": "lbl_2_data_B24",
+        "__ct__Q213StorageScreen6SpriteFP3AgcUsUsUcPv": "ConstructConsoleItem",
+        "__ct__Q213StorageScreen6CursorFv": "ConstructNamedLabel",
+        "@106": "lbl_2_rodata_1CC",
+        "__ct__Q213StorageScreen4IconFf": "ConstructMenuIconPanel",
+        "__defctor__Q213StorageScreen4IconFv": "ConstructDefaultConsoleIconPanel",
+        "__dt__Q213StorageScreen4IconFv": "fn_800EA820",
+        "__ct__Q213StorageScreen5ArrowFlP3AgcUsUsUcPv": "fn_800E5FC0",
+        "__ct__Q213StorageScreen7CaptionFl": "fn_800E5884",
+        "__ct__Q213StorageScreen7ControlFv": "fn_800EC68C"
+      }
+    },
+    "Logic_0000CA00": {
+      "symbols": [
+        "__dt__Q213StorageScreen6ScreenFv"
+      ],
+      "exports": {
+        "__dt__Q213StorageScreen6ScreenFv": "DestroyStorageScreen"
+      },
+      "imports": {
+        "__vt__Q213StorageScreen6Screen": "lbl_2_data_B24",
+        "__dt__Q213StorageScreen7ControlFv": "fn_800EC9D8",
+        "__dt__Q213StorageScreen7CaptionFv": "fn_800E5B18",
+        "__dt__Q213StorageScreen5ArrowFv": "fn_800E616C",
+        "__dt__Q213StorageScreen4IconFv": "fn_800EA820",
+        "__dt__Q213StorageScreen6SpriteFv": "DestroyConsoleItem",
+        "__vt__Q213StorageScreen6Cursor": "lbl_802BB018",
+        "__dt__Q213StorageScreen9AnimationFv": "DestroyTextBuffer",
+        "__vt__Q213StorageScreen10CursorBase": "lbl_802BB05C",
+        "__vt__Q213StorageScreen10CursorDraw": "lbl_2_data_C90",
+        "__vt__8DrawTask": "lbl_2_data_634",
+        "__vt__19ListNode<8DrawTask>": "lbl_2_data_628",
+        "Detach__19ListNode<8DrawTask>Fv": "DetachConsoleDrawTask",
+        "__vt__Q213StorageScreen20PositioningInterface": "lbl_802CA0E4",
+        "__dt__Q213StorageScreen5LabelFv": "DestroyMenuLabel",
+        "__vt__4Task": "lbl_2_data_CA4",
+        "__vt__11TaskControl": "lbl_2_data_CF4",
+        "__vt__10UpdateTask": "lbl_2_data_D00",
+        "__vt__22ListNode<10UpdateTask>": "lbl_2_data_D14",
+        "Detach__22ListNode<10UpdateTask>Fv": "DetachConsoleUpdateTask",
+        "__vt__13ScheduledTask": "lbl_2_data_D20",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_2_data_D3C",
+        "Detach__25ListNode<13ScheduledTask>Fv": "DetachConsoleScheduledTask",
+        "__dt__Q213StorageScreen6SharedFv": "fn_800F1260"
+      }
+    },
+    "Logic_0000C698Constants": {
+      "symbols": [
+        "@106"
+      ],
+      "exports": {
+        "@106": "lbl_2_rodata_1CC"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "Logic_0000C698Vtable": {
+      "symbols": [
+        "__vt__Q213StorageScreen6Screen"
+      ],
+      "exports": {
+        "__vt__Q213StorageScreen6Screen": "lbl_2_data_B24"
+      },
+      "imports": {
+        "Tick__13ScheduledTaskFUl": "SkipConsoleTaskTick",
+        "EndUpdate__13ScheduledTaskFUl": "SkipConsoleTaskEndUpdate",
+        "Unlink__13ScheduledTaskFv": "UnlinkConsoleScheduledTask",
+        "@24@__dt__Q213StorageScreen6ScreenFv": "fn_2_10E14",
+        "@24@Draw__Q213StorageScreen6ScreenFUl": "fn_2_10E0C",
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "@48@__dt__Q213StorageScreen6ScreenFv": "fn_2_10E1C",
+        "LateUpdate__10UpdateTaskFUl": "SkipConsoleTaskLateUpdate",
+        "Unlink__10UpdateTaskFv": "UnlinkConsoleUpdateTask",
+        "@72@__dt__Q213StorageScreen6ScreenFv": "fn_2_10E24",
+        "@19956@32@Hide__Q213StorageScreen6ScreenFPQ213StorageScreen14StorageRequest": "fn_2_10E2C",
+        "@19956@32@Show__Q213StorageScreen6ScreenFPQ213StorageScreen14StorageRequest": "fn_2_10E40",
+        "@19956@32@Open__Q213StorageScreen6ScreenFllll": "fn_2_10E54",
+        "Reserved18__Q213StorageScreen14StateInterfaceFv": "TickMenuDialog",
+        "Reserved14__Q213StorageScreen14StateInterfaceFv": "fn_800F12C0",
+        "Reserved10__Q213StorageScreen14StateInterfaceFv": "CancelMenuDialog",
+        "Reserved0C__Q213StorageScreen14StateInterfaceFv": "QueueMenuDialog",
+        "@19956@32@__dt__Q213StorageScreen6ScreenFv": "fn_2_10E68",
+        "Reserved134__Q213StorageScreen6ScreenFv": "GetDefaultStorageDescription",
+        "Reserved130__Q213StorageScreen6ScreenFv": "GetDefaultStorageLabel",
+        "Reserved12C__Q213StorageScreen6ScreenFv": "IgnoreStoragePreviousCommand",
+        "Reserved128__Q213StorageScreen6ScreenFv": "IgnoreStorageNextCommand",
+        "Reserved124__Q213StorageScreen6ScreenFv": "IgnoreStorageTabChange",
+        "Reserved120__Q213StorageScreen6ScreenFv": "IgnoreStorageTabSwitch",
+        "Reserved11C__Q213StorageScreen6ScreenFv": "CancelStorageSelection",
+        "Reserved118__Q213StorageScreen6ScreenFv": "ConfirmStorageSelection",
+        "Reserved114__Q213StorageScreen6ScreenFv": "fn_2_10BB8",
+        "Reserved110__Q213StorageScreen6ScreenFv": "ShowNextStoragePage",
+        "Reserved10C__Q213StorageScreen6ScreenFv": "ShowPreviousStoragePage",
+        "Reserved108__Q213StorageScreen6ScreenFv": "SetStorageIconFocus",
+        "Open__Q213StorageScreen6ScreenFllll": "OpenStorageDialogue",
+        "Hide__Q213StorageScreen6ScreenFPQ213StorageScreen14StorageRequest": "HideStorageRequest",
+        "Show__Q213StorageScreen6ScreenFPQ213StorageScreen14StorageRequest": "ShowStorageRequest",
+        "ReservedF8__Q213StorageScreen6ScreenFv": "WaitForStorageFadeOut",
+        "ReservedF4__Q213StorageScreen6ScreenFv": "StartStorageFadeOut",
+        "ReservedF0__Q213StorageScreen6ScreenFv": "CloseStorageWindow",
+        "ReservedEC__Q213StorageScreen6ScreenFv": "UpdateStorageInput",
+        "ReservedE8__Q213StorageScreen6ScreenFv": "BeginStorageInput",
+        "ReservedE4__Q213StorageScreen6ScreenFv": "WaitForStorageFadeIn",
+        "ReservedE0__Q213StorageScreen6ScreenFv": "StartStorageFadeIn",
+        "ReservedDC__Q213StorageScreen6ScreenFv": "CompleteStorageSelection",
+        "ReservedD8__Q213StorageScreen6ScreenFv": "BeginStorageSelection",
+        "ReservedD4__Q213StorageScreen6ScreenFv": "ConfirmStorageQuantity",
+        "ReservedD0__Q213StorageScreen6ScreenFv": "ChooseStorageQuantity",
+        "ReservedCC__Q213StorageScreen6ScreenFv": "ApplyStorageTransfer",
+        "ReservedC8__Q213StorageScreen6ScreenFv": "CompareStorageItems",
+        "ReservedC4__Q213StorageScreen6ScreenFv": "IsStorageGroupCompatible",
+        "ReservedC0__Q213StorageScreen6ScreenFv": "ReverseStorageSelection",
+        "ReservedBC__Q213StorageScreen6ScreenFv": "ExchangeStorageHandWithBox",
+        "ReservedB8__Q213StorageScreen6ScreenFv": "ExchangeStorageHandWithBag",
+        "ReservedB4__Q213StorageScreen6ScreenFv": "LocateStorageDestination",
+        "ReservedB0__Q213StorageScreen6ScreenFv": "AllowStorageItemSelection",
+        "ReservedAC__Q213StorageScreen6ScreenFv": "LocateStorageSelection",
+        "ReservedA8__Q213StorageScreen6ScreenFv": "IsStorageTabSelected",
+        "OnSecondPanel__Q213StorageScreen6ScreenFv": "IsStorageBoxSelected",
+        "OnFirstPanel__Q213StorageScreen6ScreenFv": "IsStorageBagSelected",
+        "Reserved9C__Q213StorageScreen6ScreenFv": "IsStorageHandSelected",
+        "Refresh__Q213StorageScreen6ScreenFv": "UpdateStorageCaption",
+        "Select__Q213StorageScreen6ScreenFUl": "SelectStorageButton",
+        "Reserved90__Q213StorageScreen6ScreenFv": "HighlightStorageSelection",
+        "Reserved8C__Q213StorageScreen6ScreenFv": "UpdateStoragePageNumbers",
+        "Reserved88__Q213StorageScreen6ScreenFv": "UpdateStorageArrowVisibility",
+        "Reserved84__Q213StorageScreen6ScreenFv": "UpdateStorageHandIcon",
+        "Reserved80__Q213StorageScreen6ScreenFv": "UpdateStoragePages",
+        "Reserved7C__Q213StorageScreen6ScreenFv": "RefreshStoragePanels",
+        "Reserved78__Q213StorageScreen6ScreenFv": "GetStorageBagPageCount",
+        "Reserved74__Q213StorageScreen6ScreenFv": "GetStorageBagCapacity",
+        "Reserved70__Q213StorageScreen6ScreenFv": "PositionStorageIcons",
+        "InitializeSecondPanel__Q213StorageScreen6ScreenFP3Agc": "InitializeStorageBoxPanel",
+        "InitializeFirstPanel__Q213StorageScreen6ScreenFP3Agc": "InitializeStorageBagPanel",
+        "UpdateArrows__Q213StorageScreen6ScreenFUlUl": "UpdateStorageArrowPresses",
+        "DrawMenu__Q213StorageScreen6ScreenFv": "RegisterStorageControls",
+        "Reserved5C__Q213StorageScreen6ScreenFv": "UpdateStorageAnimations",
+        "HandleInput__Q213StorageScreen6ScreenFUlUl": "HandleStorageInput",
+        "Initialize__Q213StorageScreen6ScreenFP3Agc": "LoadStorageWindow",
+        "Draw__Q213StorageScreen6ScreenFUl": "SkipStorageWindowDraw",
+        "BeginUpdate__Q213StorageScreen6ScreenFUl": "UpdateStorageWindow",
+        "__dt__Q213StorageScreen6ScreenFv": "DestroyStorageScreen"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

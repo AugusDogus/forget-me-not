@@ -1,0 +1,94 @@
+{
+  "source": "wlp1/methods/Logic0003DB5C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0003DB5C": {
+      "symbols": [
+        "BeginTitleScreenFadeIn"
+      ],
+      "imports": {
+        "@45": "lbl_2_rodata_1764",
+        "@44": "lbl_2_rodata_1760",
+        "@57": "lbl_2_rodata_1768"
+      }
+    },
+    "Logic_0003DD4C": {
+      "symbols": [
+        "BeginTitleScreenFadeOut"
+      ],
+      "imports": {
+        "@64": "lbl_2_rodata_1770",
+        "@63": "lbl_2_rodata_176C",
+        "@57": "lbl_2_rodata_1768"
+      }
+    },
+    "Logic_0003E8C8": {
+      "symbols": [
+        "StartLogoDisplayTimer"
+      ]
+    },
+    "Logic_0003ED18": {
+      "symbols": [
+        "ProbeMemoryCards"
+      ]
+    },
+    "Logic_0003F140": {
+      "symbols": [
+        "FormatMemoryCardAsync"
+      ]
+    },
+    "Logic_0003F538": {
+      "symbols": [
+        "QueryMemoryCardFreeSpace"
+      ]
+    },
+    "Logic_0003F5D0": {
+      "symbols": [
+        "IsMemoryCardFileLimitExceeded"
+      ]
+    },
+    "Logic_0003FB30": {
+      "symbols": [
+        "SetDreamWakeMidnight"
+      ]
+    },
+    "Logic_0003FF28": {
+      "symbols": [
+        "BeginFrame__Q212ConsoleDream5SceneFUl"
+      ],
+      "exports": {
+        "BeginFrame__Q212ConsoleDream5SceneFUl": "fn_2_3FF28"
+      }
+    },
+    "Logic_0003FF58": {
+      "symbols": [
+        "EndFrame__Q212ConsoleDream5SceneFUl"
+      ],
+      "exports": {
+        "EndFrame__Q212ConsoleDream5SceneFUl": "fn_2_3FF58"
+      }
+    },
+    "Logic_0003DB5CConstants": {
+      "symbols": [
+        "@44",
+        "@45",
+        "@57",
+        "@63",
+        "@64"
+      ],
+      "exports": {
+        "@44": "lbl_2_rodata_1760",
+        "@45": "lbl_2_rodata_1764",
+        "@57": "lbl_2_rodata_1768",
+        "@63": "lbl_2_rodata_176C",
+        "@64": "lbl_2_rodata_1770"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    }
+  }
+}

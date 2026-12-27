@@ -1,0 +1,15 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/gx/GXMisc.c",
+  "units": {
+    "GXMisc_801CDE50": {
+      "symbols": [
+        "GXReadDrawSync"
+      ]
+    },
+    "GXMisc_801CE024": {
+      "symbols": [
+        "GXPeekZ"
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "source": "libs/kar/src/sysdolphin/aobj.c",
+  "units": {
+    "aobj": {
+      "symbols": [
+        "HSD_AObjRemove",
+        "HSD_AObjFree"
+      ],
+      "imports": {
+        "hsdAObj_alloc_data": "lbl_80341368"
+      }
+    },
+    "aobj_bss_80341368": {
+      "symbols": [
+        "hsdAObj_alloc_data"
+      ],
+      "exports": {
+        "hsdAObj_alloc_data": "lbl_80341368"
+      }
+    }
+  }
+}

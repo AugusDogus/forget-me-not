@@ -1,0 +1,240 @@
+{
+  "source": "game/states/ObjectFarm.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "ObjectFarm": {
+      "symbols": [
+        "__sinit_ObjectFarm_cpp",
+        ".ctors",
+        ".data"
+      ],
+      "pooled_data": true,
+      "exports": {
+        "__sinit_ObjectFarm_cpp": "__sinit_ObjectFarm_cpp",
+        "objectFarmTable": "farmPlotStateTable",
+        "...data.0": "lbl_802ADE38",
+        "__vt__8CropSave": "lbl_802B2048"
+      },
+      "imports": {
+        "EnterInactiveFarmPlot__10ObjectFarmFP10StateEvent": "EnterInactiveFarmPlot",
+        "fn_80095EAC__10ObjectFarmFP10StateEvent": "fn_80095EAC",
+        "fn_800964EC__10ObjectFarmFP10StateEvent": "fn_800964EC",
+        "fn_80096994__10ObjectFarmFP10StateEvent": "fn_80096994",
+        "fn_80096EF0__10ObjectFarmFP10StateEvent": "fn_80096EF0",
+        "IgnoreFarmAction__10ObjectFarmFP10StateEvent": "IgnoreFarmAction",
+        "EnterUntilledPlot__10ObjectFarmFP10StateEvent": "EnterUntilledPlot",
+        "fn_80095EB0__10ObjectFarmFP10StateEvent": "fn_80095EB0",
+        "UpdateUntilledPlotSoil__10ObjectFarmFP10StateEvent": "UpdateUntilledPlotSoil",
+        "DispatchUntilledPlotEvents__10ObjectFarmFP10StateEvent": "DispatchUntilledPlotEvents",
+        "HandleUntilledPlotRequest__10ObjectFarmFP10StateEvent": "HandleUntilledPlotRequest",
+        "FinishCropWatering__10ObjectFarmFP10StateEvent": "FinishCropWatering",
+        "FinishFarmSoilTreatment__10ObjectFarmFP10StateEvent": "FinishFarmSoilTreatment",
+        "DispatchFarmActionCompletion__10ObjectFarmFP10StateEvent": "DispatchFarmActionCompletion",
+        "FinishFarmHoeAction__10ObjectFarmFP10StateEvent": "FinishFarmHoeAction",
+        "TryOpenCropInspection__10ObjectFarmFP10StateEvent": "TryOpenCropInspection",
+        "EnterTilledPlot__10ObjectFarmFP10StateEvent": "EnterTilledPlot",
+        "TryExpireTilledPlot__10ObjectFarmFP10StateEvent": "TryExpireTilledPlot",
+        "UpdateTilledPlotSoil__10ObjectFarmFP10StateEvent": "UpdateTilledPlotSoil",
+        "DispatchTilledPlotEvents__10ObjectFarmFP10StateEvent": "DispatchTilledPlotEvents",
+        "HandleTilledPlotRequest__10ObjectFarmFP10StateEvent": "HandleTilledPlotRequest",
+        "FinishCropPlanting__10ObjectFarmFP10StateEvent": "FinishCropPlanting",
+        "EnterFoliageCropSeedStage__10ObjectFarmFP10StateEvent": "EnterFoliageCropSeedStage",
+        "TrySproutFoliageCrop__10ObjectFarmFP10StateEvent": "TrySproutFoliageCrop",
+        "UpdateFoliageCropSeedGrowth__10ObjectFarmFP10StateEvent": "UpdateFoliageCropSeedGrowth",
+        "DispatchFoliageCropSeedEvents__10ObjectFarmFP10StateEvent": "DispatchFoliageCropSeedEvents",
+        "HandleFoliageCropSeedRequest__10ObjectFarmFP10StateEvent": "HandleFoliageCropSeedRequest",
+        "EnterFoliageCropSproutStage__10ObjectFarmFP10StateEvent": "EnterFoliageCropSproutStage",
+        "TryAdvanceFoliageCropSprout__10ObjectFarmFP10StateEvent": "TryAdvanceFoliageCropSprout",
+        "UpdateFoliageCropSproutGrowth__10ObjectFarmFP10StateEvent": "UpdateFoliageCropSproutGrowth",
+        "DispatchFoliageCropSproutEvents__10ObjectFarmFP10StateEvent": "DispatchFoliageCropSproutEvents",
+        "HandleFoliageCropSproutRequest__10ObjectFarmFP10StateEvent": "HandleFoliageCropSproutRequest",
+        "FinishFarmSickleAction__10ObjectFarmFP10StateEvent": "FinishFarmSickleAction",
+        "EnterFoliageCropGrowthStage2__10ObjectFarmFP10StateEvent": "EnterFoliageCropGrowthStage2",
+        "TryAdvanceFoliageCropGrowthStage2__10ObjectFarmFP10StateEvent": "TryAdvanceFoliageCropGrowthStage2",
+        "UpdateFoliageCropGrowthStage2__10ObjectFarmFP10StateEvent": "UpdateFoliageCropGrowthStage2",
+        "DispatchFoliageCropGrowthStage2Events__10ObjectFarmFP10StateEvent": "DispatchFoliageCropGrowthStage2Events",
+        "HandleFoliageCropGrowthStage2Request__10ObjectFarmFP10StateEvent": "HandleFoliageCropGrowthStage2Request",
+        "EnterFoliageCropGrowthStage3__10ObjectFarmFP10StateEvent": "EnterFoliageCropGrowthStage3",
+        "TryAdvanceFoliageCropGrowthStage3__10ObjectFarmFP10StateEvent": "TryAdvanceFoliageCropGrowthStage3",
+        "UpdateFoliageCropGrowthStage3__10ObjectFarmFP10StateEvent": "UpdateFoliageCropGrowthStage3",
+        "DispatchFoliageCropGrowthStage3Events__10ObjectFarmFP10StateEvent": "DispatchFoliageCropGrowthStage3Events",
+        "HandleFoliageCropGrowthStage3Request__10ObjectFarmFP10StateEvent": "HandleFoliageCropGrowthStage3Request",
+        "EnterFoliageCropGrowthStage4__10ObjectFarmFP10StateEvent": "EnterFoliageCropGrowthStage4",
+        "TryAdvanceFoliageCropGrowthStage4__10ObjectFarmFP10StateEvent": "TryAdvanceFoliageCropGrowthStage4",
+        "UpdateFoliageCropGrowthStage4__10ObjectFarmFP10StateEvent": "UpdateFoliageCropGrowthStage4",
+        "DispatchFoliageCropGrowthStage4Events__10ObjectFarmFP10StateEvent": "DispatchFoliageCropGrowthStage4Events",
+        "HandleFoliageCropGrowthStage4Request__10ObjectFarmFP10StateEvent": "HandleFoliageCropGrowthStage4Request",
+        "EnterUnripeFoliageCrop__10ObjectFarmFP10StateEvent": "EnterUnripeFoliageCrop",
+        "TryRipenFoliageCrop__10ObjectFarmFP10StateEvent": "TryRipenFoliageCrop",
+        "UpdateUnripeFoliageCropGrowth__10ObjectFarmFP10StateEvent": "UpdateUnripeFoliageCropGrowth",
+        "DispatchUnripeFoliageCropEvents__10ObjectFarmFP10StateEvent": "DispatchUnripeFoliageCropEvents",
+        "HandleUnripeFoliageCropRequest__10ObjectFarmFP10StateEvent": "HandleUnripeFoliageCropRequest",
+        "EnterRipeFoliageCrop__10ObjectFarmFP10StateEvent": "EnterRipeFoliageCrop",
+        "TryAdvanceRipeFoliageCrop__10ObjectFarmFP10StateEvent": "TryAdvanceRipeFoliageCrop",
+        "UpdateRipeFoliageCropGrowth__10ObjectFarmFP10StateEvent": "UpdateRipeFoliageCropGrowth",
+        "DispatchRipeFoliageCropEvents__10ObjectFarmFP10StateEvent": "DispatchRipeFoliageCropEvents",
+        "HandleRipeFoliageCropRequest__10ObjectFarmFP10StateEvent": "HandleRipeFoliageCropRequest",
+        "FinishFoliageCropHoeAction__10ObjectFarmFP10StateEvent": "FinishFoliageCropHoeAction",
+        "FinishFoliageCropSickleAction__10ObjectFarmFP10StateEvent": "FinishFoliageCropSickleAction",
+        "FinishFoliageCropHarvest__10ObjectFarmFP10StateEvent": "FinishFoliageCropHarvest",
+        "EnterLateFoliageCropStage__10ObjectFarmFP10StateEvent": "EnterLateFoliageCropStage",
+        "TryAdvanceLateFoliageCrop__10ObjectFarmFP10StateEvent": "TryAdvanceLateFoliageCrop",
+        "UpdateLateFoliageCropGrowth__10ObjectFarmFP10StateEvent": "UpdateLateFoliageCropGrowth",
+        "DispatchLateFoliageCropEvents__10ObjectFarmFP10StateEvent": "DispatchLateFoliageCropEvents",
+        "HandleLateFoliageCropRequest__10ObjectFarmFP10StateEvent": "HandleLateFoliageCropRequest",
+        "EnterFinalFoliageCropStage__10ObjectFarmFP10StateEvent": "EnterFinalFoliageCropStage",
+        "TryExpireFoliageCrop__10ObjectFarmFP10StateEvent": "TryExpireFoliageCrop",
+        "UpdateFinalFoliageCropGrowth__10ObjectFarmFP10StateEvent": "UpdateFinalFoliageCropGrowth",
+        "DispatchFinalFoliageCropEvents__10ObjectFarmFP10StateEvent": "DispatchFinalFoliageCropEvents",
+        "HandleFinalFoliageCropRequest__10ObjectFarmFP10StateEvent": "HandleFinalFoliageCropRequest",
+        "EnterRootCropSeedStage__10ObjectFarmFP10StateEvent": "EnterRootCropSeedStage",
+        "TrySproutRootCrop__10ObjectFarmFP10StateEvent": "TrySproutRootCrop",
+        "UpdateRootCropSeedGrowth__10ObjectFarmFP10StateEvent": "UpdateRootCropSeedGrowth",
+        "DispatchRootCropSeedEvents__10ObjectFarmFP10StateEvent": "DispatchRootCropSeedEvents",
+        "HandleRootCropSeedRequest__10ObjectFarmFP10StateEvent": "HandleRootCropSeedRequest",
+        "EnterRootCropSproutStage__10ObjectFarmFP10StateEvent": "EnterRootCropSproutStage",
+        "TryAdvanceRootCropSprout__10ObjectFarmFP10StateEvent": "TryAdvanceRootCropSprout",
+        "UpdateRootCropSproutGrowth__10ObjectFarmFP10StateEvent": "UpdateRootCropSproutGrowth",
+        "DispatchRootCropSproutEvents__10ObjectFarmFP10StateEvent": "DispatchRootCropSproutEvents",
+        "HandleRootCropSproutRequest__10ObjectFarmFP10StateEvent": "HandleRootCropSproutRequest",
+        "EnterRootCropGrowthStage2__10ObjectFarmFP10StateEvent": "EnterRootCropGrowthStage2",
+        "TryAdvanceRootCropGrowthStage2__10ObjectFarmFP10StateEvent": "TryAdvanceRootCropGrowthStage2",
+        "UpdateRootCropGrowthStage2__10ObjectFarmFP10StateEvent": "UpdateRootCropGrowthStage2",
+        "DispatchRootCropGrowthStage2Events__10ObjectFarmFP10StateEvent": "DispatchRootCropGrowthStage2Events",
+        "HandleRootCropGrowthStage2Request__10ObjectFarmFP10StateEvent": "HandleRootCropGrowthStage2Request",
+        "EnterRootCropGrowthStage3__10ObjectFarmFP10StateEvent": "EnterRootCropGrowthStage3",
+        "TryAdvanceRootCropGrowthStage3__10ObjectFarmFP10StateEvent": "TryAdvanceRootCropGrowthStage3",
+        "UpdateRootCropGrowthStage3__10ObjectFarmFP10StateEvent": "UpdateRootCropGrowthStage3",
+        "DispatchRootCropGrowthStage3Events__10ObjectFarmFP10StateEvent": "DispatchRootCropGrowthStage3Events",
+        "HandleRootCropGrowthStage3Request__10ObjectFarmFP10StateEvent": "HandleRootCropGrowthStage3Request",
+        "EnterRootCropGrowthStage4__10ObjectFarmFP10StateEvent": "EnterRootCropGrowthStage4",
+        "TryAdvanceRootCropGrowthStage4__10ObjectFarmFP10StateEvent": "TryAdvanceRootCropGrowthStage4",
+        "UpdateRootCropGrowthStage4__10ObjectFarmFP10StateEvent": "UpdateRootCropGrowthStage4",
+        "DispatchRootCropGrowthStage4Events__10ObjectFarmFP10StateEvent": "DispatchRootCropGrowthStage4Events",
+        "HandleRootCropGrowthStage4Request__10ObjectFarmFP10StateEvent": "HandleRootCropGrowthStage4Request",
+        "EnterRipeRootCrop__10ObjectFarmFP10StateEvent": "EnterRipeRootCrop",
+        "TryAdvanceRipeRootCrop__10ObjectFarmFP10StateEvent": "TryAdvanceRipeRootCrop",
+        "UpdateRipeRootCropGrowth__10ObjectFarmFP10StateEvent": "UpdateRipeRootCropGrowth",
+        "DispatchRipeRootCropEvents__10ObjectFarmFP10StateEvent": "DispatchRipeRootCropEvents",
+        "HandleRipeRootCropRequest__10ObjectFarmFP10StateEvent": "HandleRipeRootCropRequest",
+        "FinishRootCropHoeAction__10ObjectFarmFP10StateEvent": "FinishRootCropHoeAction",
+        "FinishRootCropSickleAction__10ObjectFarmFP10StateEvent": "FinishRootCropSickleAction",
+        "FinishRootCropHarvest__10ObjectFarmFP10StateEvent": "FinishRootCropHarvest",
+        "EnterFinalRootCropStage__10ObjectFarmFP10StateEvent": "EnterFinalRootCropStage",
+        "TryExpireRootCrop__10ObjectFarmFP10StateEvent": "TryExpireRootCrop",
+        "UpdateFinalRootCropGrowth__10ObjectFarmFP10StateEvent": "UpdateFinalRootCropGrowth",
+        "DispatchFinalRootCropEvents__10ObjectFarmFP10StateEvent": "DispatchFinalRootCropEvents",
+        "HandleFinalRootCropRequest__10ObjectFarmFP10StateEvent": "HandleFinalRootCropRequest",
+        "EnterTreeSeedStage__10ObjectFarmFP10StateEvent": "EnterTreeSeedStage",
+        "TrySproutTreeSeed__10ObjectFarmFP10StateEvent": "TrySproutTreeSeed",
+        "UpdateTreeSeedGrowth__10ObjectFarmFP10StateEvent": "UpdateTreeSeedGrowth",
+        "DispatchTreeSeedEvents__10ObjectFarmFP10StateEvent": "DispatchTreeSeedEvents",
+        "HandleTreeSeedRequest__10ObjectFarmFP10StateEvent": "HandleTreeSeedRequest",
+        "EnterTreeSproutStage__10ObjectFarmFP10StateEvent": "EnterTreeSproutStage",
+        "TryAdvanceTreeSprout__10ObjectFarmFP10StateEvent": "TryAdvanceTreeSprout",
+        "UpdateTreeSproutGrowth__10ObjectFarmFP10StateEvent": "UpdateTreeSproutGrowth",
+        "DispatchTreeSproutEvents__10ObjectFarmFP10StateEvent": "DispatchTreeSproutEvents",
+        "HandleTreeSproutRequest__10ObjectFarmFP10StateEvent": "HandleTreeSproutRequest",
+        "EnterTreeGrowthStage2__10ObjectFarmFP10StateEvent": "EnterTreeGrowthStage2",
+        "TryAdvanceTreeGrowthStage2__10ObjectFarmFP10StateEvent": "TryAdvanceTreeGrowthStage2",
+        "UpdateTreeGrowthStage2__10ObjectFarmFP10StateEvent": "UpdateTreeGrowthStage2",
+        "DispatchTreeGrowthStage2Events__10ObjectFarmFP10StateEvent": "DispatchTreeGrowthStage2Events",
+        "HandleTreeGrowthStage2Request__10ObjectFarmFP10StateEvent": "HandleTreeGrowthStage2Request",
+        "EnterTreeGrowthStage3__10ObjectFarmFP10StateEvent": "EnterTreeGrowthStage3",
+        "TryFinishTreeGrowth__10ObjectFarmFP10StateEvent": "TryFinishTreeGrowth",
+        "UpdateTreeGrowthStage3__10ObjectFarmFP10StateEvent": "UpdateTreeGrowthStage3",
+        "DispatchTreeGrowthStage3Events__10ObjectFarmFP10StateEvent": "DispatchTreeGrowthStage3Events",
+        "HandleTreeGrowthStage3Request__10ObjectFarmFP10StateEvent": "HandleTreeGrowthStage3Request",
+        "FinishTreeHoeAction__10ObjectFarmFP10StateEvent": "FinishTreeHoeAction",
+        "FinishTreeSickleAction__10ObjectFarmFP10StateEvent": "FinishTreeSickleAction",
+        "EnterOutOfSeasonTree__10ObjectFarmFP10StateEvent": "EnterOutOfSeasonTree",
+        "TryStartTreeFruitSeason__10ObjectFarmFP10StateEvent": "TryStartTreeFruitSeason",
+        "UpdateOutOfSeasonTreeQuality__10ObjectFarmFP10StateEvent": "UpdateOutOfSeasonTreeQuality",
+        "DispatchOutOfSeasonTreeEvents__10ObjectFarmFP10StateEvent": "DispatchOutOfSeasonTreeEvents",
+        "HandleOutOfSeasonTreeRequest__10ObjectFarmFP10StateEvent": "HandleOutOfSeasonTreeRequest",
+        "HandleTreeShakeAction__10ObjectFarmFP10StateEvent": "HandleTreeShakeAction",
+        "EnterFruitingTree__10ObjectFarmFP10StateEvent": "EnterFruitingTree",
+        "UpdateFruitingTreeSeason__10ObjectFarmFP10StateEvent": "UpdateFruitingTreeSeason",
+        "UpdateFruitingTreeLayersAndAge__10ObjectFarmFP10StateEvent": "UpdateFruitingTreeLayersAndAge",
+        "DispatchFruitingTreeEvents__10ObjectFarmFP10StateEvent": "DispatchFruitingTreeEvents",
+        "HandleFruitingTreeRequest__10ObjectFarmFP10StateEvent": "HandleFruitingTreeRequest",
+        "__dt__11CropPatternFv": "fn_800928EC",
+        "__dt__15CropPairStorageFv": "fn_8009296C",
+        "__dt__9CropPairsFv": "fn_800929DC",
+        "__dt__16CropFlagSnapshotFv": "fn_80092A3C",
+        "__dt__10SaveRecordFv": "fn_800063AC",
+        "__dt__10BitMask<2>Fv": "__dt__10BitMask<3>Fv",
+        "__dt__13CropSaveFlagsFv": "fn_8000F6A8",
+        "__dt__8CropSaveFv": "fn_8000F194",
+        "Transfer__8CropSaveFPv": "TransferCropSave"
+      },
+      "align": {
+        ".data": 4
+      },
+      "weak_exports": {
+        "__vt__11CropPattern": "lbl_802ADE00",
+        "__vt__15CropPairStorage": "lbl_802ADDF4",
+        "__vt__9CropPairs": "lbl_802ADDE8",
+        "__vt__16CropFlagSnapshot": "lbl_802ADDDC",
+        "__vt__10SaveRecord": "saveRecordVTable",
+        "__vt__10BitMask<2>": "__vt__10BitMask<3>",
+        "__vt__13CropSaveFlags": "lbl_80297CD8"
+      }
+    },
+    "Logic_8000F194": {
+      "symbols": [
+        "__dt__8CropSaveFv"
+      ],
+      "exports": {
+        "__dt__8CropSaveFv": "fn_8000F194"
+      },
+      "imports": {
+        "__vt__8CropSave": "lbl_802B2048",
+        "__dt__8CropSlotFv": "fn_8000F2A8",
+        "__vt__13CropSaveFlags": "lbl_80297CD8",
+        "__vt__10BitMask<2>": "__vt__10BitMask<3>",
+        "__vt__10SaveRecord": "saveRecordVTable"
+      }
+    },
+    "Logic_800981F8": {
+      "symbols": [
+        "FinishFoliageCropHarvest__10ObjectFarmFP10StateEvent"
+      ],
+      "exports": {
+        "FinishFoliageCropHarvest__10ObjectFarmFP10StateEvent": "FinishFoliageCropHarvest"
+      },
+      "imports": {
+        "__vt__9CropPairs": "lbl_802ADDE8",
+        "__vt__15CropPairStorage": "lbl_802ADDF4",
+        "__vt__11CropPattern": "lbl_802ADE00",
+        "__vc__13CropSaveFlagsFUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "Logic_8009E7E0": {
+      "symbols": [
+        "__ct__8CropSaveFv"
+      ],
+      "exports": {
+        "__ct__8CropSaveFv": "fn_8009E7E0"
+      },
+      "imports": {
+        "__vt__10SaveRecord": "saveRecordVTable",
+        "__vt__8CropSave": "lbl_802B2048",
+        "__vt__10BitMask<2>": "__vt__10BitMask<3>",
+        "__vt__13CropSaveFlags": "lbl_80297CD8",
+        "__ct__8CropSlotFv": "ConstructCropSlot",
+        "__dt__8CropSlotFv": "fn_8000F2A8"
+      }
+    },
+    "Logic_8009FAA0": {
+      "symbols": [
+        "GetTreeLayerSnapshot"
+      ],
+      "imports": {
+        "__vt__10BitMask<2>": "__vt__10BitMask<3>",
+        "__vt__13CropSaveFlags": "lbl_80297CD8",
+        "__vt__16CropFlagSnapshot": "lbl_802ADDDC"
+      }
+    }
+  }
+}

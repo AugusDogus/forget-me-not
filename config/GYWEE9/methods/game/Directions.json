@@ -1,0 +1,122 @@
+{
+  "source": "game/Directions.cpp",
+  "units": {
+    "Directions_800153C4": {
+      "symbols": [
+        "__sinit_Directions_cpp",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_Directions_cpp": "__sinit_Directions_800153C4_cpp"
+      },
+      "imports": {
+        "directions": "directions_80298240"
+      }
+    },
+    "Directions_800238D8": {
+      "symbols": [
+        "__sinit_Directions_cpp",
+        "directions",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_Directions_cpp": "__sinit_Directions_800238D8_cpp",
+        "directions": "directions_80299F38"
+      }
+    },
+    "Directions_8004F9E8": {
+      "symbols": [
+        "__sinit_Directions_cpp",
+        "directions",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_Directions_cpp": "__sinit_Directions_8004F9E8_cpp",
+        "directions": "directions_802A7AD8"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Directions_800A7B64": {
+      "symbols": [
+        "__sinit_Directions_cpp",
+        "directions",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_Directions_cpp": "__sinit_Directions_800A7B64_cpp",
+        "directions": "directions_802B2E68"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Directions_801399EC": {
+      "symbols": [
+        "__sinit_Directions_cpp",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_Directions_cpp": "__sinit_Directions_801399EC_cpp"
+      },
+      "imports": {
+        "directions": "directions_802C1B40"
+      }
+    },
+    "Directions_80144B4C": {
+      "symbols": [
+        "__sinit_Directions_cpp",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_Directions_cpp": "__sinit_Directions_80144B4C_cpp"
+      },
+      "imports": {
+        "directions": "directions_802C3DC8"
+      }
+    },
+    "Directions_80151D30": {
+      "symbols": [
+        "__sinit_Directions_cpp",
+        "directions",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_Directions_cpp": "__sinit_Directions_80151D30_cpp",
+        "directions": "directions_802C54E0"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "Directions_801A8B5C": {
+      "symbols": [
+        "__sinit_Directions_cpp",
+        "directions",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_Directions_cpp": "__sinit_Directions_801A8B5C_cpp",
+        "directions": "directions_802CB790"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Directions_801A8C0C": {
+      "symbols": [
+        "__sinit_Directions_cpp",
+        "directions",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_Directions_cpp": "__sinit_Directions_801A8C0C_cpp",
+        "directions": "directions_802CB7C0"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

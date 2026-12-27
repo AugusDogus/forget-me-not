@@ -1,0 +1,16 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/card/CARDNet.c",
+  "units": {
+    "CARDNet_801CAFE4": {
+      "symbols": [
+        "CARDSetAttributesAsync"
+      ]
+    },
+    "CARDNet_sdata_80348C50": {
+      "symbols": [
+        "__CARDVendorID",
+        "__CARDPermMask"
+      ]
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "source": "game/states/States8018FC28.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "States8018FC28": {
+      "exports": {
+        "__sinit_States8018FC28_cpp": "__sinit_States8018FC28_cpp",
+        "states8018FC28Table": "lbl_802CAF84",
+        "...data.0": "lbl_802CAF48"
+      },
+      "imports": {
+        "InitializeRouteSearch__14States8018FC28Fv": "InitializeRouteSearch",
+        "ExploreInitialRoute__14States8018FC28Fv": "ExploreInitialRoute",
+        "ExploreAlternateRoutes__14States8018FC28Fv": "ExploreAlternateRoutes",
+        "CompleteRouteSearch__14States8018FC28Fv": "CompleteRouteSearch",
+        "FailRouteSearch__14States8018FC28Fv": "FailRouteSearch"
+      },
+      "align": {
+        ".data": 4,
+        ".ctors": 4
+      },
+      "symbols": [
+        "__sinit_States8018FC28_cpp",
+        ".ctors",
+        "@15",
+        "@16",
+        "@17",
+        "@18",
+        "@19",
+        "states8018FC28Table"
+      ]
+    },
+    "PathQueueTables": {
+      "symbols": [
+        "__vt__24PathBlocks<10PathRecord>",
+        "__vt__14PathBlocks<Ul>",
+        "__vt__14States8018FC28"
+      ],
+      "weak_exports": {
+        "__vt__24PathBlocks<10PathRecord>": "lbl_802A96D4",
+        "__vt__14PathBlocks<Ul>": "lbl_802A96E0",
+        "__vt__14States8018FC28": "lbl_802A96EC"
+      },
+      "imports": {
+        "__dt__24PathBlocks<10PathRecord>Fv": "DestroyPathRecordBlocks",
+        "__dt__14PathBlocks<Ul>Fv": "fn_800737A4",
+        "__dt__14States8018FC28Fv": "fn_80073BB8"
+      },
+      "pooled_data": true
+    },
+    "PathBlockTables": {
+      "symbols": [
+        "__vt__13PathBlock<Ul>",
+        "__vt__23PathBlock<10PathRecord>",
+        "__vt__10ArrayBlock"
+      ],
+      "weak_exports": {
+        "__vt__13PathBlock<Ul>": "lbl_802A9B7C",
+        "__vt__23PathBlock<10PathRecord>": "lbl_802A9B64",
+        "__vt__10ArrayBlock": "lbl_802A9B70"
+      },
+      "imports": {
+        "__dt__13PathBlock<Ul>Fv": "fn_800738C4",
+        "__dt__23PathBlock<10PathRecord>Fv": "fn_800739B8",
+        "__dt__10ArrayBlockFv": "DestroyArrayBlock"
+      },
+      "pooled_data": true
+    }
+  }
+}

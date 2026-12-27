@@ -1,0 +1,22 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/dvd/dvdqueue.c",
+  "units": {
+    "dvdqueue": {
+      "symbols": [
+        "__DVDClearWaitingQueue",
+        "__DVDPushWaitingQueue",
+        "__DVDPopWaitingQueue",
+        "__DVDCheckWaitingQueue",
+        "__DVDDequeueWaitingQueue"
+      ],
+      "imports": {
+        "...bss.0": "WaitingQueue"
+      }
+    },
+    "dvdqueue_bss_803186B8": {
+      "symbols": [
+        "WaitingQueue"
+      ]
+    }
+  }
+}

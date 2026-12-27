@@ -1,0 +1,17 @@
+{
+  "source": "libs/kar/src/sysdolphin/displayfunc.c",
+  "extra_cflags": [
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "displayfunc_retail_802120D4": {
+      "symbols": [
+        "HSD_JObjMakePositionMtx"
+      ],
+      "imports": {
+        "@252": "lbl_802E76C4",
+        "@253": "lbl_802E76D4"
+      }
+    }
+  }
+}

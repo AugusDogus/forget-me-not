@@ -1,0 +1,71 @@
+{
+  "source": "game/methods/Logic800B32D8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800B32C0": {
+      "symbols": [
+        "Sick__9CompanionCFv"
+      ],
+      "exports": {
+        "Sick__9CompanionCFv": "fn_800B32C0"
+      }
+    },
+    "Logic_800B32D8": {
+      "symbols": [
+        "__ct__9CompanionFll"
+      ],
+      "exports": {
+        "__ct__9CompanionFll": "fn_800B32D8"
+      },
+      "imports": {
+        "__vt__12AnimalRecord": "lbl_802B4E08",
+        "__vt__10AnimalDate": "lbl_80297E90",
+        "__vt__9Companion": "lbl_802B506C",
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__14AnimalMovement": "lbl_802C1198",
+        "@286": "lbl_8034A9D4",
+        "@287": "lbl_8034A9D8",
+        "@288": "lbl_8034A9DC",
+        "@289": "lbl_8034A9E0"
+      }
+    },
+    "Logic_800B45C8": {
+      "symbols": [
+        "ApplyCompanionHandFeeding"
+      ]
+    },
+    "Constants_8034A9D4": {
+      "symbols": [
+        "@286",
+        "@287",
+        "@288",
+        "@289"
+      ],
+      "exports": {
+        "@286": "lbl_8034A9D4",
+        "@287": "lbl_8034A9D8",
+        "@288": "lbl_8034A9DC",
+        "@289": "lbl_8034A9E0"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "CompanionVtable": {
+      "symbols": [
+        "__vt__9Companion"
+      ],
+      "exports": {
+        "__vt__9Companion": "lbl_802B506C"
+      },
+      "imports": {
+        "Sick__9CompanionCFv": "fn_800B32C0",
+        "State__9CompanionCFv": "IsSheepGoatCoatDirty",
+        "Affection__9CompanionCFv": "GetSheepGoatAffection"
+      }
+    }
+  }
+}

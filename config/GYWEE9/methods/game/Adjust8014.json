@@ -1,0 +1,146 @@
+{
+  "source": "game/methods/Adjust8014.cpp",
+  "units": {
+    "Adjust_801415F8": {
+      "symbols": [
+        "@24@Dispatch__14Entry_801415F8Fv",
+        "@48@Dispatch__14Entry_80141600Fv",
+        "@48@Dispatch__14Entry_80141608Fv",
+        "@72@Dispatch__14Entry_80141610Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_801415F8Fv": "DestroyEraseManager",
+        "Dispatch__14Entry_80141600Fv": "UpdateEraseView",
+        "Dispatch__14Entry_80141608Fv": "DestroyEraseManager",
+        "Dispatch__14Entry_80141610Fv": "DestroyEraseManager"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_801415F8Fv": "fn_801415F8",
+        "@48@Dispatch__14Entry_80141600Fv": "fn_80141600",
+        "@48@Dispatch__14Entry_80141608Fv": "fn_80141608",
+        "@72@Dispatch__14Entry_80141610Fv": "fn_80141610"
+      }
+    },
+    "Adjust_80142374": {
+      "symbols": [
+        "@24@Dispatch__14Entry_80142374Fv",
+        "@24@Dispatch__14Entry_8014237CFv",
+        "@24@Dispatch__14Entry_80142384Fv",
+        "@24@Dispatch__14Entry_8014238CFv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_80142374Fv": "RecycleSnowflake",
+        "Dispatch__14Entry_8014237CFv": "EmitSnowflake",
+        "Dispatch__14Entry_80142384Fv": "ConfigureSnowflakeCounts",
+        "Dispatch__14Entry_8014238CFv": "DestroySnowTask"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_80142374Fv": "fn_80142374",
+        "@24@Dispatch__14Entry_8014237CFv": "fn_8014237C",
+        "@24@Dispatch__14Entry_80142384Fv": "fn_80142384",
+        "@24@Dispatch__14Entry_8014238CFv": "fn_8014238C"
+      }
+    },
+    "Adjust_801436D4": {
+      "symbols": [
+        "@24@Dispatch__14Entry_801436D4Fv",
+        "@24@Dispatch__14Entry_801436DCFv",
+        "@48@Dispatch__14Entry_801436E4Fv",
+        "@72@Dispatch__14Entry_801436ECFv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_801436D4Fv": "DrawStarField",
+        "Dispatch__14Entry_801436DCFv": "DestroyStarTask",
+        "Dispatch__14Entry_801436E4Fv": "DestroyStarTask",
+        "Dispatch__14Entry_801436ECFv": "DestroyStarTask"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_801436D4Fv": "fn_801436D4",
+        "@24@Dispatch__14Entry_801436DCFv": "fn_801436DC",
+        "@48@Dispatch__14Entry_801436E4Fv": "fn_801436E4",
+        "@72@Dispatch__14Entry_801436ECFv": "fn_801436EC"
+      }
+    },
+    "Adjust_80144BFC": {
+      "symbols": [
+        "@24@Dispatch__14Entry_80144BFCFv",
+        "@24@Dispatch__14Entry_80144C04Fv",
+        "@48@Dispatch__14Entry_80144C0CFv",
+        "@72@Dispatch__14Entry_80144C14Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_80144BFCFv": "DrawPlantInstances",
+        "Dispatch__14Entry_80144C04Fv": "DestroyPlantGraphics",
+        "Dispatch__14Entry_80144C0CFv": "DestroyPlantGraphics",
+        "Dispatch__14Entry_80144C14Fv": "DestroyPlantGraphics"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_80144BFCFv": "fn_80144BFC",
+        "@24@Dispatch__14Entry_80144C04Fv": "fn_80144C04",
+        "@48@Dispatch__14Entry_80144C0CFv": "fn_80144C0C",
+        "@72@Dispatch__14Entry_80144C14Fv": "fn_80144C14"
+      }
+    },
+    "Adjust_8014A398": {
+      "symbols": [
+        "@24@Dispatch__14Entry_8014A398Fv",
+        "@24@Dispatch__14Entry_8014A3A0Fv",
+        "@48@Dispatch__14Entry_8014A3A8Fv",
+        "@72@Dispatch__14Entry_8014A3B0Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_8014A398Fv": "SkipWindTaskDraw",
+        "Dispatch__14Entry_8014A3A0Fv": "DestroyWindTask",
+        "Dispatch__14Entry_8014A3A8Fv": "DestroyWindTask",
+        "Dispatch__14Entry_8014A3B0Fv": "DestroyWindTask"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_8014A398Fv": "fn_8014A398",
+        "@24@Dispatch__14Entry_8014A3A0Fv": "fn_8014A3A0",
+        "@48@Dispatch__14Entry_8014A3A8Fv": "fn_8014A3A8",
+        "@72@Dispatch__14Entry_8014A3B0Fv": "fn_8014A3B0"
+      }
+    },
+    "Adjust_8014CE38": {
+      "symbols": [
+        "@24@Dispatch__14Entry_8014CE38Fv",
+        "@24@Dispatch__14Entry_8014CE40Fv",
+        "@48@Dispatch__14Entry_8014CE48Fv",
+        "@72@Dispatch__14Entry_8014CE50Fv",
+        "@24@Dispatch__14Entry_8014CE58Fv",
+        "@24@Dispatch__14Entry_8014CE60Fv",
+        "@48@Dispatch__14Entry_8014CE68Fv",
+        "@72@Dispatch__14Entry_8014CE70Fv",
+        "@76@Dispatch__14Entry_8014CE78Fv",
+        "@76@Dispatch__14Entry_8014CE80Fv",
+        "@76@Dispatch__14Entry_8014CE88Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_8014CE38Fv": "DrawTerrainPart",
+        "Dispatch__14Entry_8014CE40Fv": "DestroyTerrainPart",
+        "Dispatch__14Entry_8014CE48Fv": "DestroyTerrainPart",
+        "Dispatch__14Entry_8014CE50Fv": "DestroyTerrainPart",
+        "Dispatch__14Entry_8014CE58Fv": "SkipTerrainManagerDraw",
+        "Dispatch__14Entry_8014CE60Fv": "DestroyTerrainManager",
+        "Dispatch__14Entry_8014CE68Fv": "DestroyTerrainManager",
+        "Dispatch__14Entry_8014CE70Fv": "DestroyTerrainManager",
+        "Dispatch__14Entry_8014CE78Fv": "UnbindTerrainPalette",
+        "Dispatch__14Entry_8014CE80Fv": "BindTerrainPalette",
+        "Dispatch__14Entry_8014CE88Fv": "DestroyTerrainManager"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_8014CE38Fv": "fn_8014CE38",
+        "@24@Dispatch__14Entry_8014CE40Fv": "fn_8014CE40",
+        "@48@Dispatch__14Entry_8014CE48Fv": "fn_8014CE48",
+        "@72@Dispatch__14Entry_8014CE50Fv": "fn_8014CE50",
+        "@24@Dispatch__14Entry_8014CE58Fv": "fn_8014CE58",
+        "@24@Dispatch__14Entry_8014CE60Fv": "fn_8014CE60",
+        "@48@Dispatch__14Entry_8014CE68Fv": "fn_8014CE68",
+        "@72@Dispatch__14Entry_8014CE70Fv": "fn_8014CE70",
+        "@76@Dispatch__14Entry_8014CE78Fv": "fn_8014CE78",
+        "@76@Dispatch__14Entry_8014CE80Fv": "fn_8014CE80",
+        "@76@Dispatch__14Entry_8014CE88Fv": "fn_8014CE88"
+      }
+    }
+  }
+}

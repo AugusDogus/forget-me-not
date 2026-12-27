@@ -1,0 +1,13 @@
+{
+  "source": "game/methods/Logic80134104.cpp",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80134104": {
+      "symbols": [
+        "UpdateScheduledFarmOrders"
+      ]
+    }
+  }
+}

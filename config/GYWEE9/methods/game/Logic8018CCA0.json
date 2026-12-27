@@ -1,0 +1,118 @@
+{
+  "source": "game/methods/Logic8018CCA0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8018CCA0": {
+      "symbols": [
+        "CreateSoundEffectVoice"
+      ],
+      "imports": {
+        "@50": "lbl_802CAE40",
+        "__vt__10EffectLink": "lbl_802CAF3C",
+        "__vt__11EffectVoice": "lbl_802CAF30"
+      }
+    },
+    "Logic_8018CDE0": {
+      "symbols": [
+        "CreateSequenceVoice"
+      ],
+      "imports": {
+        "@50": "lbl_802CAE40",
+        "__vt__12SequenceLink": "lbl_802CAF24",
+        "__vt__13SequenceVoice": "lbl_802CAF18"
+      }
+    },
+    "Logic_8018D248": {
+      "symbols": [
+        "CreateEmitterVoice"
+      ],
+      "imports": {
+        "@50": "lbl_802CAE40",
+        "__vt__10EffectLink": "lbl_802CAF3C",
+        "__vt__11EffectVoice": "lbl_802CAF30",
+        "__vt__12EmitterVoice": "lbl_802CAEAC"
+      }
+    },
+    "Logic_8018DE94": {
+      "symbols": [
+        "__dt__11EffectVoiceFv"
+      ],
+      "exports": {
+        "__dt__11EffectVoiceFv": "fn_8018DE94"
+      },
+      "imports": {
+        "__vt__11EffectVoice": "lbl_802CAF30",
+        "__vt__10EffectLink": "lbl_802CAF3C"
+      }
+    },
+    "Logic_8018DF18": {
+      "symbols": [
+        "__dt__13SequenceVoiceFv"
+      ],
+      "exports": {
+        "__dt__13SequenceVoiceFv": "fn_8018DF18"
+      },
+      "imports": {
+        "__vt__13SequenceVoice": "lbl_802CAF18",
+        "__vt__12SequenceLink": "lbl_802CAF24"
+      }
+    },
+    "Logic_8018DF9C": {
+      "symbols": [
+        "__dt__12EmitterVoiceFv"
+      ],
+      "exports": {
+        "__dt__12EmitterVoiceFv": "fn_8018DF9C"
+      },
+      "imports": {
+        "__vt__12EmitterVoice": "lbl_802CAEAC",
+        "__vt__11EffectVoice": "lbl_802CAF30",
+        "__vt__10EffectLink": "lbl_802CAF3C"
+      }
+    },
+    "Logic_8018EFA4": {
+      "symbols": [
+        "CompleteRouteSearch"
+      ]
+    },
+    "Logic_8018F500": {
+      "symbols": [
+        "FindPathNodeOffsetIndex"
+      ]
+    },
+    "EmitterVoiceTable": {
+      "symbols": [
+        "__vt__12EmitterVoice"
+      ],
+      "exports": {
+        "__vt__12EmitterVoice": "lbl_802CAEAC"
+      },
+      "imports": {
+        "__dt__12EmitterVoiceFv": "fn_8018DF9C"
+      }
+    },
+    "SoundVoiceTables": {
+      "symbols": [
+        "__vt__13SequenceVoice",
+        "__vt__12SequenceLink",
+        "__vt__11EffectVoice",
+        "__vt__10EffectLink"
+      ],
+      "exports": {
+        "__vt__13SequenceVoice": "lbl_802CAF18",
+        "__vt__12SequenceLink": "lbl_802CAF24",
+        "__vt__11EffectVoice": "lbl_802CAF30",
+        "__vt__10EffectLink": "lbl_802CAF3C"
+      },
+      "imports": {
+        "__dt__13SequenceVoiceFv": "fn_8018DF18",
+        "__dt__12SequenceLinkFv": "fn_8018D564",
+        "__dt__11EffectVoiceFv": "fn_8018DE94",
+        "__dt__10EffectLinkFv": "fn_8018D508"
+      }
+    }
+  }
+}

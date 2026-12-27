@@ -1,0 +1,39 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/db/db.c",
+  "units": {
+    "db": {
+      "symbols": [
+        "DBInit"
+      ],
+      "imports": {
+        "DBVerbose": "DBVerbose",
+        "__DBExceptionDestination": "__DBExceptionDestination",
+        "__DBInterface": "__DBInterface"
+      }
+    },
+    "db_2": {
+      "symbols": [
+        "__DBExceptionDestination",
+        "__DBIsExceptionMarked",
+        "DBPrintf"
+      ],
+      "exports": {
+        "__DBExceptionDestination": "__DBExceptionDestination"
+      },
+      "imports": {
+        "__DBExceptionDestinationAux": "__DBExceptionDestinationAux",
+        "__DBInterface": "__DBInterface"
+      }
+    },
+    "db_sbss_80349900": {
+      "symbols": [
+        "__DBInterface",
+        "DBVerbose"
+      ],
+      "exports": {
+        "__DBInterface": "__DBInterface",
+        "DBVerbose": "DBVerbose"
+      }
+    }
+  }
+}

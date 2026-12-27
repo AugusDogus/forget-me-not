@@ -1,0 +1,24 @@
+{
+  "source": "game/methods/Logic800DD078.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800DD078": {
+      "symbols": [
+        "__sinit_Logic800DD078_cpp",
+        ".ctors",
+        "@57",
+        "dropPool"
+      ],
+      "align": {
+        ".ctors": 4,
+        ".bss": 8
+      },
+      "exports": {
+        "__sinit_Logic800DD078_cpp": "__sinit_Logic800DD078_cpp"
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "source": "game/methods/Operations8019135C.cpp",
+  "units": {
+    "Operations_8019135C": {
+      "symbols": [
+        "FinishTextureRender"
+      ],
+      "imports": {
+        "ntsc480iRenderMode": "GXNtsc480IntDf",
+        "gScreenAlias": "gScreen"
+      }
+    },
+    "Operations_8019AD5C": {
+      "symbols": [
+        "ConstructDvdErrorScreen"
+      ],
+      "imports": {
+        "lbl_8034915C": "gDvdErrorScreen",
+        "UnpackTexturePalette": "Unpack__14TexturePaletteFv"
+      },
+      "exports": {
+        "ConstructDvdErrorScreen": "__ct__14DvdErrorScreenFv"
+      }
+    },
+    "Operations_8019B7A8": {
+      "symbols": [
+        "ConstructScreenRequestQueue"
+      ],
+      "exports": {
+        "ConstructScreenRequestQueue": "InitScreenQueue"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

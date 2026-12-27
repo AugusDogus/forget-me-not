@@ -1,0 +1,37 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/spline.c",
+  "units": {
+    "spline_80214B2C": {
+      "symbols": [
+        "splArcLength"
+      ],
+      "imports": {
+        "@117": "lbl_8034C430",
+        "@118": "lbl_8034C408",
+        "@119": "lbl_8034C418",
+        "@120": "lbl_8034C420",
+        "@121": "lbl_8034C428",
+        "@122": "lbl_8034C400",
+        "@123": "lbl_8034C3F0",
+        "@124": "lbl_8034C3F4"
+      }
+    },
+    "spline_sdata2_8034C418": {
+      "symbols": [
+        "@119",
+        "@120",
+        "@121",
+        "@117"
+      ],
+      "exports": {
+        "@119": "lbl_8034C418",
+        "@120": "lbl_8034C420",
+        "@121": "lbl_8034C428",
+        "@117": "lbl_8034C430"
+      },
+      "align": {
+        "@120": 8
+      }
+    }
+  }
+}

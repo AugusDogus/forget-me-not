@@ -1,0 +1,16 @@
+{
+  "source": "libs/kar/src/sysdolphin/pobj.c",
+  "extra_cflags": [
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "pobj_retail_8020D524": {
+      "symbols": [
+        "HSD_PObjClearMtxMark"
+      ],
+      "imports": {
+        "PObjMtxMark": "lbl_803413F0"
+      }
+    }
+  }
+}

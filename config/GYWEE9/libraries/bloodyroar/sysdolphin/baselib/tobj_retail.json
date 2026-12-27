@@ -1,0 +1,38 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/tobj.c",
+  "units": {
+    "tobj_retail_80206390": {
+      "symbols": [
+        "HSD_TObjAssignResources"
+      ],
+      "imports": {
+        "@849": "jumptable_802E6748",
+        "@444": "lbl_802E6590",
+        "@369": "lbl_80348D50"
+      }
+    },
+    "tobj_retail_802065F0": {
+      "symbols": [
+        "HSD_TObjSetup"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E64D0",
+        "tobjCurrentList": "lbl_80349C44",
+        "@369": "lbl_80348D50",
+        "@929": "lbl_80348D6C",
+        "@740": "lbl_80348D68"
+      }
+    },
+    "tobj_retail_data_802E6748": {
+      "symbols": [
+        "@849"
+      ],
+      "exports": {
+        "@849": "jumptable_802E6748"
+      },
+      "imports": {
+        "HSD_TObjAssignResources": "HSD_TObjAssignResources"
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "source": "game/methods/Adjust800D.cpp",
+  "units": {
+    "Adjust_800D692C": {
+      "symbols": [
+        "@24@Dispatch__14Entry_800D692CFv",
+        "@48@Dispatch__14Entry_800D6934Fv",
+        "@72@Dispatch__14Entry_800D693CFv",
+        "@172@4@Dispatch__14Entry_800D6944Fv",
+        "@172@4@Dispatch__14Entry_800D6958Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_800D692CFv": "DestroyCropLedger",
+        "Dispatch__14Entry_800D6934Fv": "DestroyCropLedger",
+        "Dispatch__14Entry_800D693CFv": "DestroyCropLedger",
+        "Dispatch__14Entry_800D6944Fv": "SerializeCropLedger",
+        "Dispatch__14Entry_800D6958Fv": "DestroyCropLedger"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_800D692CFv": "fn_800D692C",
+        "@48@Dispatch__14Entry_800D6934Fv": "fn_800D6934",
+        "@72@Dispatch__14Entry_800D693CFv": "fn_800D693C",
+        "@172@4@Dispatch__14Entry_800D6944Fv": "fn_800D6944",
+        "@172@4@Dispatch__14Entry_800D6958Fv": "fn_800D6958"
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/MSL_C/MSL_Common_Embedded/Math/Double_precision/e_atan2.c",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-str reuse,readonly",
+    "-inline deferred"
+  ],
+  "units": {
+    "e_atan2": {
+      "symbols": [
+        "__ieee754_atan2"
+      ],
+      "imports": {
+        "@100": "lbl_8034C7E8",
+        "@101": "lbl_8034C7F0",
+        "@102": "lbl_8034C7F8",
+        "@103": "lbl_8034C800",
+        "@104": "lbl_8034C808",
+        "@105": "lbl_8034C810",
+        "@106": "lbl_8034C818",
+        "@107": "lbl_8034C820",
+        "@108": "lbl_8034C828",
+        "@109": "lbl_8034C830",
+        "@99": "lbl_8034C7E0",
+        "atan": "atan"
+      }
+    },
+    "e_atan2_sdata2_8034C7E0": {
+      "symbols": [
+        "@99",
+        "@100",
+        "@101",
+        "@102",
+        "@103",
+        "@104",
+        "@105",
+        "@106",
+        "@107",
+        "@108",
+        "@109"
+      ],
+      "exports": {
+        "@99": "lbl_8034C7E0",
+        "@100": "lbl_8034C7E8",
+        "@101": "lbl_8034C7F0",
+        "@102": "lbl_8034C7F8",
+        "@103": "lbl_8034C800",
+        "@104": "lbl_8034C808",
+        "@105": "lbl_8034C810",
+        "@106": "lbl_8034C818",
+        "@107": "lbl_8034C820",
+        "@108": "lbl_8034C828",
+        "@109": "lbl_8034C830"
+      }
+    }
+  }
+}

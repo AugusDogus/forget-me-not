@@ -1,0 +1,124 @@
+{
+  "source": "game/methods/Logic801AD4D4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "WaveDefaults": {
+      "symbols": [
+        ".rodata"
+      ],
+      "exports": {
+        "heightBlock": "lbl_802966A8"
+      }
+    },
+    "Logic_801AD4D4": {
+      "symbols": [
+        "__ct__12RenderObjectFv"
+      ],
+      "exports": {
+        "__ct__12RenderObjectFv": "fn_801AD4D4"
+      },
+      "imports": {
+        "__vt__10RenderBase": "lbl_80299338",
+        "__vt__12RenderObject": "lbl_802DFAB4"
+      }
+    },
+    "Logic_801AE0E8": {
+      "symbols": [
+        "LoadWaterNormalMap"
+      ],
+      "imports": {
+        "@26": "lbl_802DFA90",
+        "@27": "lbl_802DFAA4",
+        "@29": "lbl_8034BE10"
+      }
+    },
+    "Logic_801AE1A8": {
+      "symbols": [
+        "ReleaseWaterNormalMap"
+      ]
+    },
+    "Logic_801AE1F4": {
+      "symbols": [
+        "SetTexture__11FoamSurfaceFP9_GXTexObj"
+      ],
+      "exports": {
+        "SetTexture__11FoamSurfaceFP9_GXTexObj": "fn_801AE1F4"
+      }
+    },
+    "Logic_801AE2C8": {
+      "symbols": [
+        "ConfigureFoamSurfaceMaterial"
+      ],
+      "imports": {
+        "Apply__8TevSetupFv": "ApplyTevSetup"
+      }
+    },
+    "Logic_801AE508": {
+      "symbols": [
+        "__ct__9WaveLayerFP12WaterSurface"
+      ],
+      "exports": {
+        "__ct__9WaveLayerFP12WaterSurface": "fn_801AE508"
+      },
+      "imports": {
+        "__vt__10WaterLayer": "lbl_802DFB10",
+        "__vt__9WaveLayer": "lbl_802DFAF0",
+        "...rodata.0": "lbl_802966A8",
+        "@78": "lbl_8034BE24",
+        "@79": "lbl_8034BE20",
+        "@80": "lbl_8034BE28",
+        "@81": "lbl_8034BE2C"
+      }
+    },
+    "Logic_801AE6E8": {
+      "symbols": [
+        "Update__9WaveLayerFv"
+      ],
+      "exports": {
+        "Update__9WaveLayerFv": "fn_801AE6E8"
+      },
+      "imports": {
+        "@79": "lbl_8034BE20"
+      }
+    },
+    "WaterBumpTextures": {
+      "symbols": [
+        "lbl_803495A4",
+        "waterNormalMapTexture"
+      ],
+      "align": {
+        ".sbss": 4
+      }
+    },
+    "Constants_8034BE20": {
+      "symbols": [
+        "@79",
+        "@78",
+        "@80",
+        "@81"
+      ],
+      "exports": {
+        "@79": "lbl_8034BE20",
+        "@78": "lbl_8034BE24",
+        "@80": "lbl_8034BE28",
+        "@81": "lbl_8034BE2C"
+      }
+    },
+    "WaterShaderNames": {
+      "symbols": [
+        "@26",
+        "@27"
+      ],
+      "exports": {
+        "@26": "lbl_802DFA90",
+        "@27": "lbl_802DFAA4"
+      },
+      "align": {
+        "@27": 4
+      }
+    }
+  }
+}

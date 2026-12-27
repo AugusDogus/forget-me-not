@@ -1,0 +1,20 @@
+{
+  "source": "game/RoomInfo.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "RoomInfo": {
+      "symbols": [
+        "__ct__8RoomInfoFl",
+        "Set__8RoomInfoFl",
+        "IsInterior__8RoomInfoCFv",
+        "Group__8RoomInfoCFv",
+        "__dt__8RoomInfoFv",
+        "roomRecords",
+        "__vt__8RoomInfo"
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "source": "shared/ObjectTree.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-pragma \"inline_max_size(1024)\"",
+    "-opt nocse"
+  ],
+  "units": {
+    "ObjectTree": {
+      "symbols": [
+        "Relocate__14ObjectTreeDataFv",
+        "Relocate__10ObjectNodeFPUc"
+      ],
+      "exports": {
+        "Relocate__14ObjectTreeDataFv": "fn_3_6BD0",
+        "Relocate__10ObjectNodeFPUc": "fn_3_6C10"
+      }
+    }
+  }
+}

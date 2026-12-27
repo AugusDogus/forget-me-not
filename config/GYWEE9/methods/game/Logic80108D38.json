@@ -1,0 +1,109 @@
+{
+  "source": "game/methods/Logic80108D38.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-inline noauto"
+  ],
+  "units": {
+    "Logic_80108D38": {
+      "symbols": [
+        "__dt__10EventSceneFv"
+      ],
+      "exports": {
+        "__dt__10EventSceneFv": "DestroyEventScene"
+      },
+      "imports": {
+        "__vt__10EventScene": "lbl_802BDD94",
+        "__vt__9EventMask": "lbl_802BDDFC",
+        "__vt__27IntrusiveList<10EventActor>": "lbl_802BDE2C",
+        "ClearLinks__27IntrusiveList<10EventActor>Fv": "ClearEventActorLinks",
+        "__vt__22ListNode<10EventActor>": "lbl_802AB6E0",
+        "Detach__22ListNode<10EventActor>Fv": "DetachEventActorNode",
+        "__dt__15SceneControllerFv": "DestroyCameraTask",
+        "__dt__10ScriptTaskFv": "DestroyScriptTask"
+      }
+    },
+    "Logic_801090A0": {
+      "symbols": [
+        "DrawEventSceneModels"
+      ]
+    },
+    "Logic_80109120": {
+      "symbols": [
+        "IsActorControlledByEvent"
+      ]
+    },
+    "Logic_8010927C": {
+      "symbols": [
+        "FindEventSceneActor"
+      ]
+    },
+    "Logic_801092D0": {
+      "symbols": [
+        "RegisterEventActor"
+      ],
+      "imports": {
+        "@167": "lbl_802BDC50",
+        "__ct__11EventPlayerFlll": "fn_80080BD4",
+        "__ct__10EventActorFll": "fn_8007F328",
+        "__ct__9BarnActorFlllllll": "fn_80080D3C",
+        "__ct__9CoopActorFllll": "fn_80080E90",
+        "__ct__8EventPetFll": "fn_80080FC4",
+        "__ct__14EventCompanionFll": "fn_8008111C",
+        "Insert__27IntrusiveList<10EventActor>FP22ListNode<10EventActor>P22ListNode<10EventActor>": "fn_8010B5FC"
+      }
+    },
+    "Logic_80109830": {
+      "symbols": [
+        "CreateEventBarnActor"
+      ],
+      "imports": {
+        "@167": "lbl_802BDC50",
+        "__ct__9BarnActorFlllllll": "fn_80080D3C"
+      }
+    },
+    "Logic_80109974": {
+      "symbols": [
+        "CreateEventCoopActor"
+      ],
+      "imports": {
+        "@167": "lbl_802BDC50",
+        "__ct__9CoopActorFllll": "fn_80080E90"
+      }
+    },
+    "Logic_80109A90": {
+      "symbols": [
+        "GetOrCreateEventActor"
+      ]
+    },
+    "Logic_80109B20": {
+      "symbols": [
+        "RemoveEventActor"
+      ]
+    },
+    "EventSceneTable": {
+      "symbols": [
+        "__vt__10EventScene"
+      ],
+      "exports": {
+        "__vt__10EventScene": "lbl_802BDD94"
+      },
+      "imports": {
+        "@1244@BeginUpdate__10EventSceneFUl": "fn_8010B764",
+        "@1268@__dt__10EventSceneFv": "fn_8010B774",
+        "@1268@Draw__10EventSceneFUl": "fn_8010B76C",
+        "@1292@__dt__10EventSceneFv": "fn_8010B77C",
+        "@1316@__dt__10EventSceneFv": "fn_8010B784",
+        "@1244@__dt__10EventSceneFv": "fn_8010B78C",
+        "Draw__10EventSceneFUl": "DrawEventSceneModels",
+        "BeginUpdate__10EventSceneFUl": "UpdateEventScene",
+        "Execute__10EventSceneFl": "ExecuteEventSceneCommand",
+        "__dt__10EventSceneFv": "DestroyEventScene"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

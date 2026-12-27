@@ -1,0 +1,44 @@
+{
+  "source": "wlp1/methods/Logic00022084.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00022084": {
+      "symbols": [
+        "PopOrderMenuStep"
+      ],
+      "imports": {
+        "__ct__Q212OrderChoices9OrderTextFv": "ConstructTemporaryTextBuffer",
+        "__ct__Q212OrderChoices9OrderTextFPCUc": "ConstructTemporaryTextBufferFromMessage",
+        "__dt__Q212OrderChoices9OrderTextFv": "DestroyTemporaryTextBuffer"
+      }
+    },
+    "Logic_00022BCC": {
+      "symbols": [
+        "AdvanceOrderMenuStep"
+      ]
+    },
+    "Logic_00024200": {
+      "symbols": [
+        "OpenAnimalOrderChoices"
+      ]
+    },
+    "Logic_00024420": {
+      "symbols": [
+        "OpenOrderItemSlotChoices"
+      ]
+    },
+    "Logic_00024634": {
+      "symbols": [
+        "OpenFacilityOrderChoices"
+      ]
+    },
+    "Logic_00024838": {
+      "symbols": [
+        "OpenAnimalSaleChoices"
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/card/CARDUnlock.c",
+  "units": {
+    "CARDUnlock": {
+      "symbols": [
+        "bitrev",
+        "ReadArrayUnlock",
+        "DummyLen",
+        "__CARDUnlock",
+        "InitCallback",
+        "DoneCallback"
+      ],
+      "exports": {
+        "InitCallback": "InitCallback",
+        "DoneCallback": "DoneCallback"
+      },
+      "imports": {
+        "CardData": "CardData",
+        "__CARDBlock": "lbl_803188E0",
+        "next": "next"
+      }
+    },
+    "CARDUnlock_data_802E17A0": {
+      "symbols": [
+        "CardData"
+      ],
+      "exports": {
+        "CardData": "CardData"
+      }
+    },
+    "CARDUnlock_sdata_80348C48": {
+      "symbols": [
+        "next"
+      ],
+      "exports": {
+        "next": "next"
+      }
+    }
+  }
+}

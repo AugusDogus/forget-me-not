@@ -1,0 +1,33 @@
+{
+  "source": "game/CameraPresets.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "FocusCameraPreset": {
+      "symbols": [
+        "focusCamera"
+      ],
+      "exports": {
+        "focusCamera": "lbl_802ABC18"
+      }
+    },
+    "PanCameraPreset": {
+      "symbols": [
+        "panCamera"
+      ],
+      "exports": {
+        "panCamera": "panViewPreset"
+      }
+    },
+    "RoomCameraPreset": {
+      "symbols": [
+        "roomCamera"
+      ],
+      "exports": {
+        "roomCamera": "roomViewPreset"
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/tev.c",
+  "extra_cflags": [
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "tev_retail_802080FC": {
+      "symbols": [
+        "HSD_Index2TevStage"
+      ],
+      "imports": {
+        "@393": "jumptable_802E6BF0",
+        "@370": "lbl_80348D88",
+        "@371": "lbl_80348D90"
+      }
+    },
+    "tev_retail_8020828C": {
+      "symbols": [
+        "HSD_TexCoordID2Num"
+      ],
+      "imports": {
+        "@370": "lbl_80348D88",
+        "@371": "lbl_80348D90"
+      }
+    },
+    "tev_retail_data_802E6BF0": {
+      "symbols": [
+        "@393"
+      ],
+      "exports": {
+        "@393": "jumptable_802E6BF0"
+      },
+      "imports": {
+        "HSD_Index2TevStage": "HSD_Index2TevStage"
+      }
+    },
+    "tev_retail_sdata_80348D88": {
+      "symbols": [
+        "@370",
+        "@371"
+      ],
+      "exports": {
+        "@370": "lbl_80348D88",
+        "@371": "lbl_80348D90"
+      },
+      "align": {
+        "@371": 4
+      }
+    }
+  }
+}

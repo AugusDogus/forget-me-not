@@ -1,0 +1,41 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/texpdag.c",
+  "units": {
+    "texpdag": {
+      "symbols": [
+        "order_dag"
+      ],
+      "imports": {
+        "assign_reg": "assign_reg"
+      }
+    },
+    "texpdag_2": {
+      "symbols": [
+        "HSD_TExpMakeDag"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E8088",
+        "@537": "lbl_80348F78",
+        "CalcDistance": "CalcDistance"
+      }
+    },
+    "texpdag_3": {
+      "symbols": [
+        "SimplifySrc"
+      ],
+      "imports": {
+        "texpArgZero": "lbl_80348F80"
+      }
+    },
+    "texpdag_sdata_80348F78": {
+      "symbols": [
+        "@537",
+        "texpArgZero"
+      ],
+      "exports": {
+        "@537": "lbl_80348F78",
+        "texpArgZero": "lbl_80348F80"
+      }
+    }
+  }
+}

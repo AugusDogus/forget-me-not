@@ -1,0 +1,19 @@
+{
+  "source": "game/methods/Adjustments800E92D0.cpp",
+  "units": {
+    "Adjustments_800E92D0": {
+      "symbols": [
+        "ReleasePreviewGround"
+      ],
+      "imports": {
+        "CloseGplResource": "CloseGpl__FPP11GplResource",
+        "ReleaseGplInstance": "ReleaseDisplayObject__FPP11GplInstance"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-opt nocse"
+  ]
+}

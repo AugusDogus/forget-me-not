@@ -1,0 +1,70 @@
+{
+  "source": "game/methods/Actions8010299C.cpp",
+  "units": {
+    "Actions_8010299C": {
+      "symbols": [
+        "ClearMessagePlaybackBuffer"
+      ]
+    },
+    "Actions_8010671C": {
+      "symbols": [
+        "OpenIdleQuantityMenu"
+      ],
+      "imports": {
+        "@55": "lbl_8034AF64",
+        "@56": "lbl_8034AF68",
+        "@57": "lbl_8034AF1C"
+      }
+    },
+    "Actions_80106BF4": {
+      "symbols": [
+        "UpdateQuantityMenuClosing"
+      ]
+    },
+    "Actions_80108A14": {
+      "symbols": [
+        "UpdateOrbitCamera"
+      ]
+    },
+    "Actions_8010A878": {
+      "symbols": [
+        "UnloadChapterEventArchives"
+      ],
+      "imports": {
+        "CloseResourceArchive": "Close__15ResourceArchiveFv"
+      }
+    },
+    "Actions_8010A988": {
+      "symbols": [
+        "TryStartEventIfAllowed"
+      ]
+    },
+    "Actions_8010B740": {
+      "symbols": [
+        "ExecuteEventSceneCommand"
+      ]
+    },
+    "Actions_8010BEB0": {
+      "symbols": [
+        "AdvanceDiaryEventFlags",
+        "AdvanceChapterEventFlags"
+      ]
+    },
+    "Constants_8034AF64": {
+      "symbols": [
+        "@55",
+        "@56"
+      ],
+      "exports": {
+        "@55": "lbl_8034AF64",
+        "@56": "lbl_8034AF68"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

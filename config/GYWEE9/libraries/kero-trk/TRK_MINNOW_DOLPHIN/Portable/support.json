@@ -1,0 +1,30 @@
+{
+  "source": "libs/kero/src/TRK_MINNOW_DOLPHIN/Portable/support.c",
+  "units": {
+    "support_802328F0": {
+      "symbols": [
+        "HandlePositionFileSupportRequest"
+      ]
+    },
+    "support_80232A80": {
+      "symbols": [
+        "HandleCloseFileSupportRequest"
+      ]
+    },
+    "support_80232BA0": {
+      "symbols": [
+        "HandleOpenFileSupportRequest"
+      ]
+    },
+    "support_80232D48": {
+      "symbols": [
+        "TRKRequestSend"
+      ]
+    },
+    "support_80232EEC": {
+      "symbols": [
+        "TRKSuppAccessFile"
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "source": "game/methods/Logic800E52CC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800E52CC": {
+      "symbols": [
+        "__ct__9AgcSpriteFP3AgcP9_GXTexObjUlUlUc"
+      ],
+      "exports": {
+        "__ct__9AgcSpriteFP3AgcP9_GXTexObjUlUlUc": "ConstructAgcSprite"
+      },
+      "imports": {
+        "__vt__9AgcSprite": "lbl_802BAF74",
+        "@41": "lbl_80251400"
+      }
+    },
+    "Logic_800E54D4": {
+      "symbols": [
+        "__dt__9AgcSpriteFv"
+      ],
+      "exports": {
+        "__dt__9AgcSpriteFv": "fn_800E54D4"
+      },
+      "imports": {
+        "__vt__9AgcSprite": "lbl_802BAF74"
+      }
+    },
+    "AgcSpriteTable": {
+      "symbols": [
+        "__vt__9AgcSprite"
+      ],
+      "exports": {
+        "__vt__9AgcSprite": "lbl_802BAF74"
+      },
+      "imports": {
+        "__dt__9AgcSpriteFv": "fn_800E54D4"
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "source": "game/methods/Destroy8010.cpp",
+  "units": {
+    "Destroy_80101B7C": {
+      "symbols": [
+        "__dt__14Class_802DFC20Fv",
+        "__dt__14Class_802DFAD0Fv"
+      ],
+      "imports": {
+        "__vt__12DrawModifier": "lbl_80299338",
+        "__vt__14Class_802DFC20": "lbl_802DFC20",
+        "__vt__14Class_802DFAD0": "lbl_802DFAD0"
+      },
+      "exports": {
+        "__dt__14Class_802DFC20Fv": "fn_80101B7C",
+        "__dt__14Class_802DFAD0Fv": "fn_80101BD8"
+      }
+    },
+    "Destroy_80104CB0": {
+      "symbols": [
+        "__dt__14Class_802BD504Fv",
+        "__dt__14Class_802BD514Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802CA0E4": "lbl_802CA0E4",
+        "__vt__14Class_802BD504": "lbl_802BD504",
+        "__vt__14Class_802BD514": "lbl_802BD514"
+      },
+      "exports": {
+        "__dt__14Class_802BD504Fv": "fn_80104CB0",
+        "__dt__14Class_802BD514Fv": "fn_80104D0C"
+      }
+    },
+    "Destroy_80104F10": {
+      "symbols": [
+        "__dt__14Class_802BD4F4Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802CA0E4": "lbl_802CA0E4",
+        "__vt__14Class_802BD504": "lbl_802BD504",
+        "__vt__14Class_802BD4F4": "lbl_802BD4F4"
+      },
+      "exports": {
+        "__dt__14Class_802BD4F4Fv": "fn_80104F10"
+      }
+    },
+    "Destroy_80108CB8": {
+      "symbols": [
+        "__dt__14Class_802BDDFCFv"
+      ],
+      "imports": {
+        "__vt__14Class_80297B38": "__vt__10PackedBits",
+        "__vt__14Class_80297B2C": "__vt__10BitMask<3>",
+        "__vt__14Class_802BDDFC": "lbl_802BDDFC",
+        "DestroyPackedArray": "__dt__11PackedArrayFv"
+      },
+      "exports": {
+        "__dt__14Class_802BDDFCFv": "fn_80108CB8"
+      }
+    },
+    "Destroy_8010B500": {
+      "symbols": [
+        "__dt__14Class_802BDE2CFv"
+      ],
+      "imports": {
+        "__vt__14Class_802AB6E0": "lbl_802AB6E0",
+        "__vt__14Class_802BDE2C": "lbl_802BDE2C"
+      },
+      "exports": {
+        "__dt__14Class_802BDE2CFv": "fn_8010B500"
+      }
+    },
+    "Destroy_8010B968": {
+      "symbols": [
+        "__dt__14Class_802BDE90Fv",
+        "__dt__14Class_802BDE9CFv",
+        "__dt__14Class_802BDEA8Fv",
+        "__dt__14Class_802BDEB4Fv",
+        "__dt__14Class_802BDEC0Fv"
+      ],
+      "imports": {
+        "__vt__14Class_80297B38": "__vt__10PackedBits",
+        "__vt__14Class_80297B2C": "__vt__10BitMask<3>",
+        "__vt__14Class_802BDE90": "lbl_802BDE90",
+        "__vt__14Class_802BDE9C": "lbl_802BDE9C",
+        "__vt__14Class_802BDEA8": "lbl_802BDEA8",
+        "__vt__14Class_802BDEB4": "lbl_802BDEB4",
+        "__vt__14Class_802BDEC0": "lbl_802BDEC0",
+        "DestroyPackedArray": "__dt__11PackedArrayFv"
+      },
+      "exports": {
+        "__dt__14Class_802BDE90Fv": "fn_8010B968",
+        "__dt__14Class_802BDE9CFv": "fn_8010B9E8",
+        "__dt__14Class_802BDEA8Fv": "fn_8010BA68",
+        "__dt__14Class_802BDEB4Fv": "fn_8010BAE8",
+        "__dt__14Class_802BDEC0Fv": "fn_8010BB68"
+      }
+    },
+    "FoamSurfaceTable": {
+      "symbols": [
+        "__vt__14Class_802DFAD0"
+      ],
+      "exports": {
+        "__vt__14Class_802DFAD0": "lbl_802DFAD0"
+      },
+      "imports": {
+        "__dt__14Class_802DFAD0Fv": "fn_80101BD8",
+        "Begin__12DrawModifierFv": "BeginDrawModifier",
+        "End__12DrawModifierFv": "EndDrawModifier",
+        "Apply__14Class_802DFAD0Fv": "ApplyFoamSurfaceShader",
+        "Reset__14Class_802DFAD0Fv": "ResetFoamSurfaceShader"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "WaterTintTable": {
+      "symbols": [
+        "__vt__14Class_802DFC20"
+      ],
+      "exports": {
+        "__vt__14Class_802DFC20": "lbl_802DFC20"
+      },
+      "imports": {
+        "__dt__14Class_802DFC20Fv": "fn_80101B7C",
+        "Begin__12DrawModifierFv": "BeginDrawModifier",
+        "End__12DrawModifierFv": "EndDrawModifier",
+        "Apply__14Class_802DFC20Fv": "ApplyWaterTintShader",
+        "Reset__14Class_802DFC20Fv": "ResetWaterTintShader"
+      },
+      "align": {
+        ".data": 8
+      }
+    }
+  }
+}

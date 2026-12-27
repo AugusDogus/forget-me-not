@@ -1,0 +1,70 @@
+{
+  "source": "game/methods/Actions80189D7C.cpp",
+  "units": {
+    "Actions_80189D7C": {
+      "symbols": [
+        "SetEffectsMasterVolume",
+        "SetMusicMasterVolume",
+        "SetSoundGroupVolume"
+      ]
+    },
+    "Actions_80189FCC": {
+      "symbols": [
+        "PrepareHighQualityReverb"
+      ]
+    },
+    "Actions_8018B6C4": {
+      "symbols": [
+        "GetFirstStreamId"
+      ]
+    },
+    "Actions_8018B8F8": {
+      "symbols": [
+        "ReleaseMonoStreamBuffer"
+      ]
+    },
+    "Actions_8018C590": {
+      "symbols": [
+        "ConfigureSoundListener"
+      ]
+    },
+    "Actions_8018C640": {
+      "symbols": [
+        "BindSoundListenerVectors"
+      ]
+    },
+    "Actions_8018C6E4": {
+      "symbols": [
+        "RemoveSoundListener"
+      ]
+    },
+    "Actions_8018E220": {
+      "symbols": [
+        "SetRouteSearchMap"
+      ]
+    },
+    "Actions_8018E3E4": {
+      "symbols": [
+        "ResetRouteSearch"
+      ]
+    },
+    "Actions_8018F058": {
+      "symbols": [
+        "FailRouteSearch"
+      ]
+    },
+    "Actions_8018F208": {
+      "symbols": [
+        "SortPathScores"
+      ]
+    },
+    "Actions_8018FBB8": {
+      "symbols": [
+        "RemoveLastPathEntries"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

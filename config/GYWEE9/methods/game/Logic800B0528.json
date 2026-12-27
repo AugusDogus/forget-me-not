@@ -1,0 +1,94 @@
+{
+  "source": "game/methods/Logic800B0528.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800B0528": {
+      "symbols": [
+        "CanHandFeedHorse"
+      ]
+    },
+    "Logic_800B0780": {
+      "symbols": [
+        "ScheduleHorseAction"
+      ]
+    },
+    "Logic_800B3104": {
+      "symbols": [
+        "GetSheepGoatInteraction"
+      ]
+    },
+    "Logic_800B45AC": {
+      "symbols": [
+        "SelectGoatMilkItem"
+      ]
+    },
+    "Logic_800B53A4": {
+      "symbols": [
+        "GetSheepGoatLongPetDelayLimit"
+      ]
+    },
+    "Logic_800B5404": {
+      "symbols": [
+        "GetSheepGoatShortPetDelayLimit"
+      ]
+    },
+    "Logic_800B67AC": {
+      "symbols": [
+        "RandomizeSheepGoatChaseDrive"
+      ]
+    },
+    "Logic_800B68D0": {
+      "symbols": [
+        "IncreaseSheepGoatChaseDrive"
+      ]
+    },
+    "Logic_800B6FB8": {
+      "symbols": [
+        "ScheduleSheepGoatMotion"
+      ]
+    },
+    "Logic_800BE95C": {
+      "symbols": [
+        "RecoverBirdHealthByStressLevel"
+      ]
+    },
+    "Logic_800BEB64": {
+      "symbols": [
+        "GetBirdStressMotionMode"
+      ]
+    },
+    "Logic_800BF1BC": {
+      "symbols": [
+        "ApplyBirdPlacementReaction"
+      ]
+    },
+    "Logic_800BF6AC": {
+      "symbols": [
+        "HandFeedBird"
+      ]
+    },
+    "Logic_800BF718": {
+      "symbols": [
+        "ScheduleBirdAction"
+      ]
+    },
+    "Logic_800CACF0": {
+      "symbols": [
+        "ScheduleCowAction"
+      ]
+    },
+    "Logic_800D634C": {
+      "symbols": [
+        "DecayCropLedgerScoreAtMidnight"
+      ]
+    },
+    "Logic_800D68B0": {
+      "symbols": [
+        "AddCropLedgerScore"
+      ]
+    }
+  }
+}

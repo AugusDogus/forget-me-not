@@ -1,0 +1,22 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/os/OSAudioSystem.c",
+  "units": {
+    "OSAudioSystem": {
+      "symbols": [
+        "__OSInitAudioSystem",
+        "__OSStopAudioSystem"
+      ],
+      "imports": {
+        "DSPInitCode": "DSPInitCode"
+      }
+    },
+    "OSAudioSystem_data_802E0228": {
+      "symbols": [
+        "DSPInitCode"
+      ],
+      "exports": {
+        "DSPInitCode": "DSPInitCode"
+      }
+    }
+  }
+}

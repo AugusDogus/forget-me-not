@@ -1,0 +1,85 @@
+{
+  "source": "game/methods/Logic80174EAC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80174EAC": {
+      "symbols": [
+        "PreloadFontAndMapTextures",
+        "@126",
+        "@122",
+        "@123",
+        "@124",
+        "@125",
+        "@127",
+        "@128"
+      ],
+      "imports": {},
+      "exports": {
+        "@126": "lbl_80348960"
+      },
+      "align": {
+        "@123": 4,
+        "@124": 4,
+        "@127": 4,
+        "@128": 4
+      }
+    },
+    "PreloadSync": {
+      "symbols": [
+        "preloadDrawSyncToken"
+      ]
+    },
+    "Updates_80174E00": {
+      "symbols": [
+        "__dt__14PreloadManagerFv"
+      ],
+      "exports": {
+        "__dt__14PreloadManagerFv": "fn_80174E00"
+      },
+      "imports": {
+        "__vt__14PreloadManager": "lbl_802C9934",
+        "__dt__14PreloadTextureFv": "fn_801751F4",
+        "__dt__12PreloadGroupFv": "fn_80175548"
+      }
+    },
+    "Destroy_801751F4": {
+      "symbols": [
+        "__dt__14PreloadTextureFv"
+      ],
+      "imports": {
+        "__vt__14PreloadTexture": "lbl_802C9928"
+      },
+      "exports": {
+        "__dt__14PreloadTextureFv": "fn_801751F4"
+      }
+    },
+    "PreloadVtables": {
+      "symbols": [
+        "__vt__14PreloadTexture",
+        "__vt__14PreloadManager"
+      ],
+      "exports": {
+        "__vt__14PreloadTexture": "lbl_802C9928",
+        "__vt__14PreloadManager": "lbl_802C9934"
+      },
+      "imports": {
+        "__dt__14PreloadTextureFv": "fn_801751F4",
+        "__dt__14PreloadManagerFv": "fn_80174E00"
+      }
+    },
+    "Updates_80174D64": {
+      "symbols": [
+        "__ct__14PreloadManagerFv"
+      ],
+      "imports": {
+        "__ct__12PreloadGroupFv": "ConstructPreloadGroup",
+        "__dt__12PreloadGroupFv": "fn_80175548",
+        "__ct__14PreloadTextureFv": "ConstructPreloadTexture",
+        "__vt__14PreloadManager": "lbl_802C9934"
+      }
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "source": "game/methods/Actions80079CA0.cpp",
+  "units": {
+    "Actions_80079CA0": {
+      "symbols": [
+        "IsOtherResidentRandomRouteActive",
+        "IsResident13RandomRouteActive"
+      ],
+      "imports": {
+        "GetPackedArrayValue": "Get__11PackedArrayCFUl"
+      }
+    },
+    "Actions_8007AF00": {
+      "symbols": [
+        "MarkAllResidentStatTopics"
+      ],
+      "imports": {
+        "GetResidentActorForSlot": "ActorId__10RoomActorsFl",
+        "FindSavedResident": "SavedResident__FPvl"
+      }
+    },
+    "Actions_8007B010": {
+      "symbols": [
+        "IsChildInterestType4Pending"
+      ]
+    },
+    "Actions_8007B514": {
+      "symbols": [
+        "IsResidentHeldItemSlotFree"
+      ]
+    },
+    "Actions_8007BA94": {
+      "symbols": [
+        "AdvanceResidentModelAnimation"
+      ]
+    },
+    "Actions_8007C0C0": {
+      "symbols": [
+        "PlayPlayerActionMotion",
+        "PlayPlayerActionMotionAtSpeed",
+        "PlayPlayerActionVariantAtSpeed",
+        "PlayPlayerActionVariant"
+      ]
+    },
+    "Actions_8007C294": {
+      "symbols": [
+        "PlayHorseActionMotion",
+        "PlayHorseActionMotionAtSpeed"
+      ]
+    },
+    "Actions_8007C438": {
+      "symbols": [
+        "PlayCowActionMotion",
+        "PlayCowActionMotionAtSpeed",
+        "PlaySheepActionMotion",
+        "PlaySheepActionMotionAtSpeed",
+        "PlayBirdActionMotion",
+        "PlayBirdActionMotionAtSpeed",
+        "PlayDogActionMotionAtSpeed",
+        "PlayActor38ActionMotion"
+      ]
+    },
+    "Actions_8007C724": {
+      "symbols": [
+        "PlayCatActionMotionAtSpeed"
+      ]
+    },
+    "Actions_8007C870": {
+      "symbols": [
+        "PlayActorMotionSequence",
+        "PlayActorMotionSequenceAtSpeed",
+        "SetActorDisplayExpression"
+      ]
+    },
+    "Actions_8007C910": {
+      "symbols": [
+        "SetActorDisplaySpeaking",
+        "SetActorDisplayHeldItem",
+        "SetActorDisplayHeldModel"
+      ]
+    },
+    "Actions_8007C9F8": {
+      "symbols": [
+        "RelaxActorDisplayGaze"
+      ],
+      "imports": {
+        "RelaxActorModelCorrection": "Relax__10ActorModelFUlf"
+      }
+    },
+    "Actions_8007CE74": {
+      "symbols": [
+        "AdvanceAnimalModelAnimation"
+      ]
+    },
+    "Actions_8007D020": {
+      "symbols": [
+        "SetLivestockModelTextureFrame",
+        "SetBirdModelTextureFrame",
+        "SetDogModelTextureFrame",
+        "RefreshLivestockModelTextures"
+      ]
+    },
+    "Actions_8007D224": {
+      "symbols": [
+        "AdvanceCatModelAnimation"
+      ]
+    },
+    "Actions_8007D3D4": {
+      "symbols": [
+        "SetCatModelTextureFrame"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

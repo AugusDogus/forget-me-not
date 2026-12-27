@@ -1,0 +1,62 @@
+{
+  "source": "game/MenuResources.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "MenuPreviewColors": {
+      "symbols": [
+        ".sdata"
+      ],
+      "align": {
+        ".sdata": 4
+      },
+      "exports": {
+        "previewLight": "menuDiffuseLightColor",
+        "previewAmbient": "lbl_803477BC",
+        "itemLight": "lbl_803477C0",
+        "itemAmbient": "lbl_803477C4"
+      }
+    },
+    "MenuResources": {
+      "symbols": [
+        "commonMenuHeader",
+        "commonMenuTextures",
+        "alternateMenuHeader",
+        "alternateMenuTextures"
+      ],
+      "align": {
+        ".sbss": 4
+      },
+      "exports": {
+        "commonMenuHeader": "lbl_80349288",
+        "commonMenuTextures": "lbl_8034928C",
+        "alternateMenuHeader": "lbl_80349290",
+        "alternateMenuTextures": "lbl_80349294"
+      }
+    },
+    "ActiveMenu": {
+      "symbols": [
+        "activeMenu"
+      ],
+      "exports": {
+        "activeMenu": "activeMenu"
+      }
+    },
+    "MenuPageResources": {
+      "symbols": [
+        "rucksackHeader",
+        "rucksackTextures",
+        "mapMenuHeader",
+        "mapMenuTextures"
+      ],
+      "exports": {
+        "rucksackHeader": "rucksackHeader",
+        "rucksackTextures": "rucksackTextures",
+        "mapMenuHeader": "mapMenuAgcHeader",
+        "mapMenuTextures": "mapMenuTexturePalette"
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/util.c",
+  "units": {
+    "util": {
+      "symbols": [
+        "HSD_MulColor",
+        "HSD_GetNbBits",
+        "HSD_Index2PosNrmMtx"
+      ],
+      "imports": {
+        "@31": "lbl_80348E68",
+        "@32": "lbl_80348E70",
+        "@33": "jumptable_802E7778"
+      }
+    },
+    "util_data_802E7778": {
+      "symbols": [
+        "@33"
+      ],
+      "exports": {
+        "@33": "jumptable_802E7778"
+      },
+      "imports": {
+        "HSD_Index2PosNrmMtx": "HSD_Index2PosNrmMtx"
+      }
+    },
+    "util_sdata_80348E68": {
+      "symbols": [
+        "@31",
+        "@32"
+      ],
+      "exports": {
+        "@31": "lbl_80348E68",
+        "@32": "lbl_80348E70"
+      },
+      "align": {
+        "@32": 4
+      }
+    }
+  }
+}

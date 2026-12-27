@@ -1,0 +1,88 @@
+{
+  "source": "game/MapWorld.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "MapWorld": {
+      "symbols": [
+        "Reset__8MapWorldFv",
+        "Release__8MapWorldFv",
+        "Load__8MapWorldFPvl",
+        "LoadAll__8MapWorldFv",
+        "SetGround__8MapWorldFl",
+        "gMapResources",
+        "groundKind",
+        "triggerRoom"
+      ],
+      "align": {
+        ".sbss": 4
+      }
+    },
+    "MapWorld_8001CB30": {
+      "symbols": [
+        "Ready__8MapWorldFl",
+        "GroundHeight__8MapWorldFP3Vec",
+        "RoomHeight__8MapWorldFlP3Vec",
+        "OnGround__8MapWorldFPC3Vec",
+        "CameraHeight__8MapWorldFP3Vec"
+      ],
+      "imports": {
+        "@90": "defaultGroundHeight"
+      }
+    },
+    "MapWorld_8001CE20": {
+      "symbols": [
+        "InObjectArea__8MapWorldFlPC3Vec",
+        "InFieldObstacles__8MapWorldFlPC3Vec"
+      ]
+    },
+    "MapWorld_8001D1E8": {
+      "symbols": [
+        "MoveInField__8MapWorldFP3VecPC3VecPC3VecUlUlf"
+      ]
+    },
+    "MapWorld_8001D3F8": {
+      "symbols": [
+        "GroundFlags__8MapWorldFPC3Vec"
+      ]
+    },
+    "MapWorld_8001D9F8": {
+      "symbols": [
+        "SetTriggerPath__8MapWorldFlPC3VecPC3Vec",
+        "Triggered__8MapWorldFUl",
+        "CanFish__8MapWorldFPC3Vec",
+        "FishingArea__8MapWorldFP3Vec",
+        "WaterHeight__8MapWorldFP3Vec"
+      ],
+      "imports": {
+        "Contains__8MapEntryCFUlP3Vec": "fn_8019AC7C",
+        "@90": "defaultGroundHeight"
+      }
+    },
+    "MapWorld_8001DCC8": {
+      "symbols": [
+        "ClampFishingPoint__8MapWorldFP3VecPC3Vec",
+        "ListenerPosition__8MapWorldFUl"
+      ],
+      "imports": {
+        "@90": "lbl_8034A008",
+        "Constrain__14CollisionLayerFP3VecPC3VecPC3Vecbf": "fn_8002009C"
+      }
+    },
+    "MapWorldInstance": {
+      "symbols": [
+        "gMapWorld"
+      ],
+      "align": {
+        ".sbss": 4
+      }
+    },
+    "MapWorldHeight": {
+      "symbols": [
+        "defaultGroundHeight"
+      ],
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "game/methods/Actions80007890.cpp",
+  "units": {
+    "Actions_80007890": {
+      "symbols": [
+        "BindMapDropSlot"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

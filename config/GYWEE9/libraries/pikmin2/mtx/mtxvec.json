@@ -1,0 +1,15 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/mtx/mtxvec.c",
+  "units": {
+    "mtxvec": {
+      "symbols": [
+        "PSMTXMultVec"
+      ]
+    },
+    "mtxvec_2": {
+      "symbols": [
+        "PSMTXMultVecSR"
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "source": "game/methods/Destroy8003.cpp",
+  "units": {
+    "Destroy_80032DF0": {
+      "symbols": [
+        "__dt__14Class_802A00C8Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802A00C8": "lbl_802A00C8"
+      },
+      "exports": {
+        "__dt__14Class_802A00C8Fv": "fn_80032DF0"
+      }
+    }
+  }
+}

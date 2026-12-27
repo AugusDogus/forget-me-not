@@ -1,0 +1,22 @@
+{
+  "source": "game/LinkStatus.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-Cpp_exceptions on"
+  ],
+  "units": {
+    "Logic_801AB974": {
+      "symbols": [
+        "QueueLinkCommand"
+      ]
+    },
+    "Logic_801AB9CC": {
+      "symbols": [
+        "DispatchLinkCommands",
+        "@26",
+        "@25"
+      ]
+    }
+  }
+}

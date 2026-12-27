@@ -1,0 +1,30 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/particle/psinterpret.cpp",
+  "extra_cflags": [
+    "-lang=c",
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "psinterpret_retail_8022713C": {
+      "symbols": [
+        "_psListGetNext"
+      ]
+    },
+    "psinterpret_retail_802235CC": {
+      "symbols": [
+        "getFloat"
+      ],
+      "imports": {
+        "BYTEF32": "lbl_80349D78"
+      }
+    },
+    "psinterpret_retail_sbss_80349D78": {
+      "symbols": [
+        "BYTEF32"
+      ],
+      "exports": {
+        "BYTEF32": "lbl_80349D78"
+      }
+    }
+  }
+}

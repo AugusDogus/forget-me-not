@@ -1,0 +1,10 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/gx/GXDisplayList.c",
+  "units": {
+    "GXDisplayList": {
+      "symbols": [
+        "GXCallDisplayList"
+      ]
+    }
+  }
+}

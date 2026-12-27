@@ -1,0 +1,58 @@
+{
+  "source": "game/methods/Logic80008254.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80008254": {
+      "symbols": [
+        "EnterMapItemState"
+      ]
+    },
+    "Logic_800084C0": {
+      "symbols": [
+        "CheckMapItemLanding"
+      ]
+    },
+    "Logic_8000850C": {
+      "symbols": [
+        "CheckMapItemExpiry"
+      ]
+    },
+    "Logic_800086AC": {
+      "symbols": [
+        "FinishMapItemDialogue"
+      ],
+      "imports": {
+        "__vt__11ItemMessage": "lbl_802971C8",
+        "@34": "lbl_80349E64"
+      }
+    },
+    "Logic_80008F0C": {
+      "symbols": [
+        "EnterStoredItemState"
+      ]
+    },
+    "Logic_80009018": {
+      "symbols": [
+        "FinishMapDropDialogue"
+      ],
+      "imports": {
+        "__vt__11ItemMessage": "lbl_802971C8",
+        "@34": "lbl_80349E64"
+      }
+    },
+    "Constants_80349E64": {
+      "symbols": [
+        "@34"
+      ],
+      "exports": {
+        "@34": "lbl_80349E64"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

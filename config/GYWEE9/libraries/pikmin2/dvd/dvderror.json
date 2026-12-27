@@ -1,0 +1,16 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/dvd/dvderror.c",
+  "units": {
+    "dvderror": {
+      "symbols": [
+        "ErrorCode2Num",
+        "__DVDStoreErrorCode"
+      ]
+    },
+    "dvderror_data_802E0FD0": {
+      "symbols": [
+        "ErrorTable"
+      ]
+    }
+  }
+}

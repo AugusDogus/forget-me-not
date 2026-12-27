@@ -1,0 +1,201 @@
+{
+  "source": "game/methods/Logic8017402C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-inline noauto"
+  ],
+  "units": {
+    "FishingActorVectors": {
+      "symbols": [
+        "@54",
+        "@81"
+      ],
+      "exports": {
+        "@54": "lbl_80256AB8",
+        "@81": "lbl_80256AC4"
+      }
+    },
+    "EnterFishingFadeEnd": {
+      "symbols": [
+        "@99"
+      ],
+      "exports": {
+        "@99": "lbl_8034CF6C"
+      },
+      "align": {
+        ".sbss2": 4
+      }
+    },
+    "ExitFishingFadeEnd": {
+      "symbols": [
+        "@159"
+      ],
+      "exports": {
+        "@159": "lbl_8034CF74"
+      },
+      "align": {
+        ".sbss2": 4
+      }
+    },
+    "Logic_8017402C": {
+      "symbols": [
+        "EndFishingSession"
+      ],
+      "imports": {
+        "@54": "lbl_80256AB8"
+      }
+    },
+    "Logic_801740EC": {
+      "symbols": [
+        "ChangeFishingSessionState"
+      ],
+      "imports": {
+        "fishingStatesTable": "lbl_802C968C"
+      }
+    },
+    "Logic_801741A0": {
+      "symbols": [
+        "ResetFishingSession"
+      ],
+      "imports": {
+        "@54": "lbl_80256AB8"
+      }
+    },
+    "Logic_80174378": {
+      "symbols": [
+        "PositionPlayerForFishingSession"
+      ],
+      "imports": {
+        "@81": "lbl_80256AC4",
+        "__vt__12FishingEvent": "lbl_802971C8",
+        "@90": "lbl_8034B9D8"
+      }
+    },
+    "Logic_80174480": {
+      "symbols": [
+        "SpawnFishingSessionActor"
+      ],
+      "imports": {
+        "__nw__FUlPv": "PlacementNew",
+        "__ct__12FishingActorFv": "fn_800873A4",
+        "@129": "lbl_8034B9D4",
+        "@99": "lbl_8034CF6C",
+        "@98": "lbl_8034B9DC"
+      }
+    },
+    "Logic_80174674": {
+      "symbols": [
+        "ResumePlayerAfterFishingSetup"
+      ],
+      "imports": {
+        "__vt__12FishingEvent": "lbl_802971C8",
+        "@90": "lbl_8034B9D8"
+      }
+    },
+    "Logic_80174818": {
+      "symbols": [
+        "CleanUpFishingSession"
+      ],
+      "imports": {
+        "@54": "lbl_80256AB8",
+        "__vt__12FishingEvent": "lbl_802971C8",
+        "@90": "lbl_8034B9D8",
+        "@159": "lbl_8034CF74",
+        "@158": "lbl_8034B9E4",
+        "@129": "lbl_8034B9D4"
+      }
+    },
+    "Constants_8034B9D4": {
+      "symbols": [
+        "@129",
+        "@90",
+        "@98"
+      ],
+      "exports": {
+        "@129": "lbl_8034B9D4",
+        "@90": "lbl_8034B9D8",
+        "@98": "lbl_8034B9DC"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Constants_8034B9E4": {
+      "symbols": [
+        "@158"
+      ],
+      "exports": {
+        "@158": "lbl_8034B9E4"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Logic_80173E8C": {
+      "symbols": [
+        "__dt__14FishingSessionFv"
+      ],
+      "exports": {
+        "__dt__14FishingSessionFv": "DestroyFishingSession"
+      },
+      "imports": {
+        "__vt__14FishingSession": "lbl_802C9794",
+        "gFishingSession": "gFishingSessionAlias",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "FishingStates": {
+      "exports": {
+        "fishingStatesTable": "lbl_802C968C",
+        "...data.0": "lbl_802C9560",
+        "__sinit_Logic8017402C_cpp": "__sinit_FishingStates_cpp",
+        "__vt__14FishingSession": "lbl_802C9794"
+      },
+      "imports": {
+        "ResetFishingSession__13FishingStatesFv": "ResetFishingSession",
+        "PollFishingSessionActivation__13FishingStatesFv": "PollFishingSessionActivation",
+        "fn_80174288__13FishingStatesFv": "fn_80174288",
+        "StartFishingEntryFade__13FishingStatesFv": "StartFishingEntryFade",
+        "PollFishingEntryFade__13FishingStatesFv": "PollFishingEntryFade",
+        "PositionPlayerForFishingSession__13FishingStatesFv": "PositionPlayerForFishingSession",
+        "SpawnFishingSessionActor__13FishingStatesFv": "SpawnFishingSessionActor",
+        "PollFishingActorFadeIn__13FishingStatesFv": "PollFishingActorFadeIn",
+        "fn_801745E8__13FishingStatesFv": "fn_801745E8",
+        "fn_801745F0__13FishingStatesFv": "fn_801745F0",
+        "EnterActiveFishingSession__13FishingStatesFv": "EnterActiveFishingSession",
+        "ResumePlayerAfterFishingSetup__13FishingStatesFv": "ResumePlayerAfterFishingSetup",
+        "fn_80174714__13FishingStatesFv": "fn_80174714",
+        "fn_80174718__13FishingStatesFv": "fn_80174718",
+        "fn_80174720__13FishingStatesFv": "fn_80174720",
+        "StartFishingExitFade__13FishingStatesFv": "StartFishingExitFade",
+        "PollFishingExitFade__13FishingStatesFv": "PollFishingExitFade",
+        "fn_80174810__13FishingStatesFv": "fn_80174810",
+        "CleanUpFishingSession__13FishingStatesFv": "CleanUpFishingSession",
+        "ReturnFishingSessionToIdle__13FishingStatesFv": "ReturnFishingSessionToIdle",
+        "fn_801749EC__13FishingStatesFv": "fn_801749EC",
+        "__dt__12FishingEventFv": "fn_800063F4",
+        "__dt__14FishingSessionFv": "DestroyFishingSession",
+        "BeginUpdate__14FishingSessionFUl": "BeginFishingSessionUpdate",
+        "@24@__dt__14FishingSessionFv": "fn_80174D4C",
+        "@48@__dt__14FishingSessionFv": "fn_80174D54",
+        "@72@__dt__14FishingSessionFv": "fn_80174D5C"
+      },
+      "symbols": [
+        "__sinit_Logic8017402C_cpp",
+        ".ctors",
+        ".data"
+      ],
+      "move_before": {
+        "__vt__12FishingEvent": "__vt__25ListNode<13ScheduledTask>",
+        "__vt__14FishingSession": "__vt__25ListNode<13ScheduledTask>"
+      },
+      "pooled_data": true,
+      "weak_exports": {
+        "__vt__12FishingEvent": "lbl_802971C8"
+      }
+    }
+  }
+}

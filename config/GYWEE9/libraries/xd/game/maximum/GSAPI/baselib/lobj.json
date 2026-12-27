@@ -1,0 +1,135 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/baselib/lobj.cpp",
+  "extra_cflags": [
+    "-lang=c"
+  ],
+  "units": {
+    "lobj": {
+      "symbols": [
+        "HSD_LObjGetLightMaskDiffuse",
+        "HSD_LObjGetLightMaskAttnFunc",
+        "HSD_LObjGetLightMaskAlpha",
+        "HSD_LObjGetLightMaskSpecular",
+        "HSD_LObjGetNbActive"
+      ],
+      "imports": {
+        "lightmask_alpha": "lbl_80349CCC",
+        "lightmask_attnfunc": "lbl_80349CC8",
+        "lightmask_diffuse": "lbl_80349CC0",
+        "lightmask_specular": "lbl_80349CC4",
+        "nb_active_lights": "lbl_80349CBC"
+      }
+    },
+    "lobj_2": {
+      "symbols": [
+        "HSD_LObjGetActiveByIndex"
+      ],
+      "imports": {
+        "active_lights": "lbl_80341398"
+      }
+    },
+    "lobj_3": {
+      "symbols": [
+        "HSD_LObjSetup"
+      ],
+      "imports": {
+        "@528": "lbl_8034C298",
+        "@529": "lbl_8034C29C",
+        "@640": "lbl_8034C2A8"
+      }
+    },
+    "lobj_4": {
+      "symbols": [
+        "HSD_LObjGetCurrentByType"
+      ],
+      "imports": {
+        "current_lights": "lbl_80349CB8"
+      }
+    },
+    "lobj_5": {
+      "symbols": [
+        "HSD_LObjGetPosition",
+        "HSD_LObjGetInterest"
+      ]
+    },
+    "lobj_80209A90": {
+      "symbols": [
+        "HSD_LObjGetLightVector"
+      ],
+      "imports": {
+        "@598": "lbl_80296A58",
+        "@599": "lbl_80296A64",
+        "@612": "lbl_8034C2A0",
+        "@528": "lbl_8034C298",
+        "@529": "lbl_8034C29C"
+      }
+    },
+    "lobj_80209D18": {
+      "symbols": [
+        "HSD_LObjSetupSpecularInit"
+      ],
+      "imports": {
+        "@612": "lbl_8034C2A0",
+        "@528": "lbl_8034C298",
+        "@711": "lbl_8034C2AC",
+        "active_lights": "lbl_80341398",
+        "nb_active_lights": "lbl_80349CBC",
+        "@529": "lbl_8034C29C",
+        "@403": "lbl_80348DB8",
+        "@404": "lbl_80348DC0"
+      }
+    },
+    "lobj_rodata_80296A58": {
+      "symbols": [
+        "@598",
+        "@599"
+      ],
+      "exports": {
+        "@598": "lbl_80296A58",
+        "@599": "lbl_80296A64"
+      }
+    },
+    "lobj_bss_80341398": {
+      "symbols": [
+        "active_lights"
+      ],
+      "exports": {
+        "active_lights": "lbl_80341398"
+      }
+    },
+    "lobj_sbss_80349CB8": {
+      "symbols": [
+        "current_lights",
+        "nb_active_lights",
+        "lightmask_diffuse",
+        "lightmask_specular",
+        "lightmask_attnfunc",
+        "lightmask_alpha"
+      ],
+      "exports": {
+        "current_lights": "lbl_80349CB8",
+        "nb_active_lights": "lbl_80349CBC",
+        "lightmask_diffuse": "lbl_80349CC0",
+        "lightmask_specular": "lbl_80349CC4",
+        "lightmask_attnfunc": "lbl_80349CC8",
+        "lightmask_alpha": "lbl_80349CCC"
+      }
+    },
+    "lobj_sdata2_8034C298": {
+      "symbols": [
+        "@528",
+        "@529",
+        "@612",
+        "@640",
+        "@711"
+      ],
+      "exports": {
+        "@528": "lbl_8034C298",
+        "@529": "lbl_8034C29C",
+        "@612": "lbl_8034C2A0",
+        "@640": "lbl_8034C2A8",
+        "@711": "lbl_8034C2AC"
+      }
+    }
+  }
+}

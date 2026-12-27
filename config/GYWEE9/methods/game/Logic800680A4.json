@@ -1,0 +1,72 @@
+{
+  "source": "game/methods/Logic800680A4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800680A4": {
+      "symbols": [
+        "__ct__14Class_802A97C0FP8Resident"
+      ],
+      "exports": {
+        "__ct__14Class_802A97C0FP8Resident": "fn_800680A4"
+      },
+      "imports": {
+        "__vt__14ResidentAction": "lbl_802A9AC4",
+        "__vt__14Class_802A00C8": "lbl_802A00C8",
+        "__vt__14Class_802A97C0": "lbl_802A97C0",
+        "@104": "lbl_8034A4D8",
+        "__ct__14Class_802A9B18Fl": "ConstructResidentMotionSchedule",
+        "Empty__14Class_802A9B18CFv": "IsResidentMotionScheduleEmpty",
+        "At__14Class_802A9B18CFUl": "GetResidentMotionRule",
+        "At__14Class_802A9B30CFUl": "GetResidentMotionCommand",
+        "__ct__14Class_802C4620FRC14Class_802C4620": "CopyMotionCommand",
+        "__dt__14Class_802C4620Fv": "fn_8014757C",
+        "__vt__14Class_802A9B30": "lbl_802A9B30",
+        "Destination__14Class_802C4620CFv": "GetMotionCommandDestination",
+        "__ct__14Class_802A9810FRC14Class_802A9810": "ConstructMotionTargetCopy",
+        "__vt__14Class_802A9810": "lbl_802A9810",
+        "@105": "lbl_8034A4EC",
+        "Location__14Class_802A9810CFv": "GetMotionTargetLocation",
+        "__vt__14Class_802A8EB4": "lbl_802A8EB4",
+        "__vt__14Class_802A8EA8": "lbl_802A8EA8",
+        "Select__14Class_802A8EA8CFlPC9IdHistory": "Select__15IdMapControllerCFlPC9IdHistory",
+        "NodeAt__14Class_802A8EB4CFUl": "NodeAt__15IdMapControllerCFUl",
+        "Position__14Class_802A9810CFv": "GetMotionTargetPosition",
+        "@106": "lbl_8034A4E8",
+        "__vt__14Class_802A9B18": "lbl_802A9B18"
+      }
+    },
+    "Constants_8034A4E8": {
+      "symbols": [
+        "@106",
+        "@105"
+      ],
+      "exports": {
+        "@106": "lbl_8034A4E8",
+        "@105": "lbl_8034A4EC"
+      }
+    },
+    "ResidentMotionTargetTable": {
+      "symbols": [
+        "__vt__14Class_802A8EA8",
+        "__vt__14Class_802A8EB4",
+        "__vt__14Class_802A9810"
+      ],
+      "exports": {
+        "__vt__14Class_802A9810": "lbl_802A9810"
+      },
+      "imports": {
+        "__dt__14Class_802A9810Fv": "fn_80073628",
+        "__dt__14Class_802A8EA8Fv": "fn_8005F2E0",
+        "__dt__14Class_802A8EB4Fv": "fn_8005F33C"
+      },
+      "weak_exports": {
+        "__vt__14Class_802A8EA8": "lbl_802A8EA8",
+        "__vt__14Class_802A8EB4": "lbl_802A8EB4"
+      },
+      "pooled_data": true
+    }
+  }
+}

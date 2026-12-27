@@ -1,0 +1,53 @@
+{
+  "source": "libs/kero/src/TRK_MINNOW_DOLPHIN/Os/dolphin/dolphin_trk_glue.c",
+  "units": {
+    "dolphin_trk_glue_8023534C": {
+      "symbols": [
+        "WriteUART1"
+      ],
+      "imports": {
+        "gWritePos": "lbl_80344378",
+        "gWriteBuf": "lbl_80345494"
+      }
+    },
+    "dolphin_trk_glue_80235374": {
+      "symbols": [
+        "WriteUARTFlush"
+      ],
+      "imports": {
+        "gWritePos": "lbl_80344378",
+        "gWriteBuf": "lbl_80345494"
+      }
+    },
+    "dolphin_trk_glue_802354C0": {
+      "symbols": [
+        "InitMetroTRKCommTable",
+        "@133",
+        "@134"
+      ],
+      "align": {
+        ".rodata": 4,
+        "@134": 4
+      }
+    },
+    "dolphin_trk_glue_8023525C": {
+      "symbols": [
+        "TRKReadUARTPoll",
+        "gWritePos",
+        "gReadPos",
+        "gReadCount",
+        "_MetroTRK_Has_Framing",
+        "gReadBuf",
+        "gWriteBuf"
+      ],
+      "exports": {
+        "gWritePos": "lbl_80344378",
+        "gWriteBuf": "lbl_80345494"
+      },
+      "align": {
+        ".bss": 8,
+        "gWriteBuf": 4
+      }
+    }
+  }
+}

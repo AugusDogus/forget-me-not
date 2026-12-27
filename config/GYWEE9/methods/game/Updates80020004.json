@@ -1,0 +1,42 @@
+{
+  "source": "game/methods/Updates80020004.cpp",
+  "units": {
+    "Updates_8002CEA0": {
+      "symbols": [
+        "ReleaseAllDogPalettes"
+      ],
+      "imports": {
+        "CloseResourceArchive": "Close__15ResourceArchiveFv"
+      }
+    },
+    "Updates_8002F674": {
+      "symbols": [
+        "SetFaceSpeakingState"
+      ],
+      "imports": {
+        "@18": "lbl_8034A150"
+      }
+    },
+    "Updates_8002FAB4": {
+      "symbols": [
+        "ApplyCatFaceTextures"
+      ],
+      "imports": {
+        "GetTexturePaletteEntry": "Entry__14TexturePaletteFUl",
+        "SetActorModelTexture": "SetTexture__10ActorModelFUlP12TextureEntry"
+      }
+    },
+    "Constants_8034A150": {
+      "symbols": [
+        "@18"
+      ],
+      "exports": {
+        "@18": "lbl_8034A150"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

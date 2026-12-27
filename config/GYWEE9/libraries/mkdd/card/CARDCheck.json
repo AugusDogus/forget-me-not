@@ -1,0 +1,25 @@
+{
+  "source": "libs/mkdd/libs/dolphin/card/CARDCheck.c",
+  "units": {
+    "CARDCheck": {
+      "symbols": [
+        "__CARDCheckSum",
+        "VerifyID",
+        "VerifyDir",
+        "VerifyFAT",
+        "__CARDVerify",
+        "CARDCheckExAsync",
+        "CARDCheckAsync",
+        "CARDCheck"
+      ],
+      "exports": {
+        "VerifyID": "VerifyID",
+        "VerifyDir": "VerifyDir",
+        "VerifyFAT": "VerifyFAT"
+      },
+      "imports": {
+        "__CARDBlock": "lbl_803188E0"
+      }
+    }
+  }
+}

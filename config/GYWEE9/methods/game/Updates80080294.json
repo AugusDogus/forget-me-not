@@ -1,0 +1,97 @@
+{
+  "source": "game/methods/Updates80080294.cpp",
+  "units": {
+    "Updates_80080294": {
+      "symbols": [
+        "OverrideEventActorMotion"
+      ]
+    },
+    "Updates_80080A0C": {
+      "symbols": [
+        "SetCarriedEventActor"
+      ],
+      "imports": {
+        "@63": "lbl_8034A5AC"
+      }
+    },
+    "Updates_800823DC": {
+      "symbols": [
+        "WrapEventActorBearing"
+      ]
+    },
+    "Updates_800880B4": {
+      "symbols": [
+        "SpawnAnimalMedicineEffect"
+      ],
+      "imports": {
+        "@85": "lbl_8034A6EC",
+        "@86": "lbl_8034A6B4"
+      }
+    },
+    "Updates_80089FC8": {
+      "symbols": [
+        "GetPetFoodTarget"
+      ]
+    },
+    "Updates_8008A1EC": {
+      "symbols": [
+        "MarkPetFoodAvailable"
+      ]
+    },
+    "Updates_8008A218": {
+      "symbols": [
+        "ClearPetFoodAvailability"
+      ]
+    },
+    "Updates_8008AC90": {
+      "symbols": [
+        "GetCalfFeedTarget"
+      ]
+    },
+    "Updates_8008AF0C": {
+      "symbols": [
+        "QueueCalfFeed"
+      ]
+    },
+    "Updates_8008CE88": {
+      "symbols": [
+        "BeginDoorTransition"
+      ],
+      "imports": {
+        "ConstructMapChangePoint": "__ct__14MapChangePointFl",
+        "@139": "lbl_8034A76C",
+        "GetMapChangeRoom": "Room__14MapChangePointCFv",
+        "@140": "lbl_8034A75C",
+        "@63": "lbl_80349EB8",
+        "StartScreenFadeBetweenColors": "Start__10ScreenFadeF8_GXColor8_GXColorfbb",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Constants_8034A6EC": {
+      "symbols": [
+        "@85"
+      ],
+      "exports": {
+        "@85": "lbl_8034A6EC"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Constants_8034A76C": {
+      "symbols": [
+        "@139"
+      ],
+      "exports": {
+        "@139": "lbl_8034A76C"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

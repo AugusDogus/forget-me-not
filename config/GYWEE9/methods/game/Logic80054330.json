@@ -1,0 +1,66 @@
+{
+  "source": "game/methods/Logic80054330.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80054330": {
+      "symbols": [
+        "GetOrderedSupplyQuantity"
+      ]
+    },
+    "Logic_80054A04": {
+      "symbols": [
+        "GetOrderSelectionItem"
+      ]
+    },
+    "Logic_80054A14": {
+      "symbols": [
+        "GetOrderSelectionQuantity"
+      ]
+    },
+    "Logic_80054AF8": {
+      "symbols": [
+        "Clear__14OrderSelectionFv"
+      ],
+      "exports": {
+        "Clear__14OrderSelectionFv": "ClearFarmOrderSelection"
+      }
+    },
+    "Logic_80054FDC": {
+      "symbols": [
+        "GetBulkOrderSupplyQuantity"
+      ]
+    },
+    "Logic_8005729C": {
+      "symbols": [
+        "__ct__10SavedToolsFv"
+      ],
+      "exports": {
+        "__ct__10SavedToolsFv": "fn_8005729C"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__10SavedTools": "lbl_802BC010"
+      }
+    },
+    "SavedFlagsTable": {
+      "symbols": [
+        "__vt__10SavedTools"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__10SavedTools": "lbl_802BC010"
+      },
+      "imports": {
+        "__dt__10SavedToolsFv": "DestroySavedFlags",
+        "Serialize__10SavedToolsFPv": "SerializeToolRackFlags",
+        "@32@4@__dt__10SavedToolsFv": "fn_800F9620",
+        "@32@4@Serialize__10SavedToolsFPv": "fn_800F960C"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source": "game/methods/Effects800780FC.cpp",
+  "units": {
+    "Effects_800780FC": {
+      "symbols": [
+        "GetChildMotionTimerScale"
+      ],
+      "imports": {
+        "@14": "lbl_8034A548",
+        "@12": "lbl_8034A544",
+        "@11": "lbl_8034A540"
+      }
+    },
+    "Constants_8034A540": {
+      "symbols": [
+        "@11"
+      ],
+      "exports": {
+        "@11": "lbl_8034A540"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O4,s -fp_contract off"
+  ]
+}

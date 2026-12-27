@@ -1,0 +1,15 @@
+{
+  "source": "libs/kar/src/sysdolphin/memory.c",
+  "units": {
+    "memory_80219800": {
+      "symbols": [
+        "HSD_Free"
+      ]
+    },
+    "memory_80219820": {
+      "symbols": [
+        "HSD_MemAlloc"
+      ]
+    }
+  }
+}

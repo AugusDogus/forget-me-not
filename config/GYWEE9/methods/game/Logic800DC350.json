@@ -1,0 +1,17 @@
+{
+  "source": "game/methods/Logic800DC350.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800DC350": {
+      "symbols": [
+        "Configure__8RainTaskFPC15WeatherSettings"
+      ],
+      "imports": {
+        "SetCounts__12ParticleListFUlUlfl": "SetWeatherParticleCounts"
+      }
+    }
+  }
+}

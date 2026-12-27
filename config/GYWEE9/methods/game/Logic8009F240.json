@@ -1,0 +1,17 @@
+{
+  "source": "game/methods/Logic8009F240.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8009F240": {
+      "symbols": [
+        "RollCropQualityUpgrade"
+      ],
+      "imports": {
+        "GetCropFertilizerRequirement": "Fertilizer__8CropItemCFv"
+      }
+    }
+  }
+}

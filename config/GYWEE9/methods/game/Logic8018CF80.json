@@ -1,0 +1,22 @@
+{
+  "source": "game/methods/Logic8018CF80.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8018CF80": {
+      "symbols": [
+        "CreateAudioStreamGroup"
+      ],
+      "imports": {
+        "@53": "lbl_802CAE40",
+        "__vt__9GroupLink": "lbl_802CAF0C",
+        "__vt__10StreamList": "lbl_802CAF00",
+        "__vt__10StreamLink": "lbl_802CAEF4",
+        "__vt__10AudioGroup": "lbl_802CAEDC",
+        "__ct__11AudioStreamFPcP10AudioGroupPC10StreamInfossPUl": "fn_8018B6E4"
+      }
+    }
+  }
+}

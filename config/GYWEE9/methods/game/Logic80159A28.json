@@ -1,0 +1,111 @@
+{
+  "source": "game/methods/Logic80159A28.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80159A28": {
+      "symbols": [
+        "__ct__Q28Wildlife5ActorFQ28Wildlife7Speciesl"
+      ],
+      "exports": {
+        "__ct__Q28Wildlife5ActorFQ28Wildlife7Speciesl": "fn_80159A28"
+      },
+      "imports": {
+        "__vt__Q28Wildlife11EventTarget": "lbl_80297A50",
+        "__vt__Q28Wildlife7ActorId": "lbl_80297A3C",
+        "__ct__Q28Wildlife15PositionedActorFlll": "fn_80010904",
+        "__vt__Q28Wildlife5Actor": "lbl_802C618C",
+        "__vt__Q28Wildlife6Object": "__vt__15LinkedMapObject",
+        "__vt__Q28Wildlife9ModelDraw": "lbl_802C6278",
+        "__ct__Q28Wildlife9AnimationFv": "ConstructMotionSequence",
+        "@163": "lbl_8034B788",
+        "@164": "lbl_8034B794",
+        "SetPosition__Q28Wildlife12ActorLink<2>FP3Vec": "SetActorPosition",
+        "SetLocation__Q28Wildlife12ActorLink<2>FlP3Vec": "SetActorLocation",
+        "@168": "lbl_8034B778",
+        "@165": "lbl_8034B774",
+        "@166": "lbl_8034B780"
+      }
+    },
+    "Logic_80159FF0": {
+      "symbols": [
+        "__dt__Q28Wildlife5ActorFv"
+      ],
+      "exports": {
+        "__dt__Q28Wildlife5ActorFv": "DestroyWildlifeActor"
+      },
+      "imports": {
+        "__vt__Q28Wildlife5Actor": "lbl_802C618C",
+        "__dt__Q28Wildlife9AnimationFv": "DestroyMotionSequence",
+        "__vt__Q28Wildlife9ModelDraw": "lbl_802C6278",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "__vt__Q28Wildlife6Object": "__vt__15LinkedMapObject",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "__dt__Q28Wildlife15PositionedActorFv": "DestroyPositionedActor",
+        "__vt__Q28Wildlife7ActorId": "lbl_80297A3C",
+        "__vt__Q28Wildlife11EventTarget": "lbl_80297A50"
+      }
+    },
+    "Logic_8015A4AC": {
+      "symbols": [
+        "PrepareWildlifeActorDraw"
+      ],
+      "imports": {
+        "@163": "lbl_8034B788",
+        "@166": "lbl_8034B780"
+      }
+    },
+    "Logic_8015A624": {
+      "symbols": [
+        "IsWildlifeVisible",
+        "@283",
+        "@284"
+      ],
+      "exports": {
+        "@283": "lbl_80256270",
+        "@284": "lbl_8025627C"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "WildlifeActorData": {
+      "symbols": [
+        "__vt__Q28Wildlife5Actor",
+        "@164"
+      ],
+      "exports": {
+        "__vt__Q28Wildlife5Actor": "lbl_802C618C",
+        "@164": "lbl_8034B794"
+      },
+      "imports": {
+        "__dt__Q28Wildlife5ActorFv": "DestroyWildlifeActor",
+        "@24@__dt__Q28Wildlife5ActorFv": "fn_8015C7EC",
+        "@48@__dt__Q28Wildlife5ActorFv": "fn_8015C808",
+        "@112@__dt__Q28Wildlife5ActorFv": "fn_8015C850",
+        "@112@BeginUpdate__Q28Wildlife5ActorFUl": "fn_8015C820",
+        "@112@EndUpdate__Q28Wildlife5ActorFUl": "fn_8015C818",
+        "@112@Tick__Q28Wildlife5ActorFUl": "fn_8015C810",
+        "@136@__dt__Q28Wildlife5ActorFv": "fn_8015C830",
+        "@136@Draw__Q28Wildlife5ActorFUl": "fn_8015C828",
+        "@160@__dt__Q28Wildlife5ActorFv": "fn_8015C840",
+        "@160@LateUpdate__Q28Wildlife5ActorFUl": "fn_8015C838",
+        "@184@__dt__Q28Wildlife5ActorFv": "fn_8015C848",
+        "Tick__Q28Wildlife5ActorFUl": "SkipWildlifeActorTick",
+        "BeginUpdate__Q28Wildlife5ActorFUl": "BeginWildlifeActorUpdate",
+        "EndUpdate__Q28Wildlife5ActorFUl": "SkipWildlifeActorEndUpdate",
+        "Draw__Q28Wildlife5ActorFUl": "DrawWildlifeActor",
+        "LateUpdate__Q28Wildlife5ActorFUl": "PrepareWildlifeActorDraw",
+        "@668@16@__dt__Q28Wildlife5ActorFv": "fn_8015C7F4",
+        "Describe__Q28Wildlife11EventTargetFPv": "ReceiveDefaultActorMessage",
+        "OnEvent__Q28Wildlife7ActorIdFPv": "GetDefaultActorTarget"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

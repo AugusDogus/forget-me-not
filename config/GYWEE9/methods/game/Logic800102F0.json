@@ -1,0 +1,29 @@
+{
+  "source": "game/methods/Logic800102F0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800102F0": {
+      "symbols": [
+        "AdvanceGameClock"
+      ]
+    },
+    "Logic_80010498": {
+      "symbols": [
+        "SetTimeBeforeChapterStart"
+      ]
+    },
+    "Logic_80010528": {
+      "symbols": [
+        "SetTimeToNextChapter"
+      ]
+    },
+    "Logic_8001075C": {
+      "symbols": [
+        "FindActorLinkById"
+      ]
+    }
+  }
+}

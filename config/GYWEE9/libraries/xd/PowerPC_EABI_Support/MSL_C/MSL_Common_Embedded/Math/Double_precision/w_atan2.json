@@ -1,0 +1,16 @@
+{
+  "source": "libs/xd/src/PowerPC_EABI_Support/MSL_C/MSL_Common_Embedded/Math/Double_precision/w_atan2.c",
+  "extra_cflags": [
+    "-str reuse,pool,readonly",
+    "-gccinc",
+    "-common off",
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "w_atan2": {
+      "symbols": [
+        "atan2"
+      ]
+    }
+  }
+}

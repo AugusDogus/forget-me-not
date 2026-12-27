@@ -1,0 +1,39 @@
+{
+  "source": "game/Aram.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "Aram": {
+      "symbols": [
+        "__ct__9AramCacheFv",
+        "__dt__9AramCacheFv",
+        "Reserve__9AramCacheFPCcl",
+        "Find__9AramCacheFPCc",
+        "SetAlias__9AramCacheFPCcPCc",
+        "IsAlias__9AramCacheFPCcPCc",
+        "__ct__8AramFileFPCc",
+        "__dt__8AramFileFv",
+        "Open__8AramFileFPCc",
+        "Close__8AramFileFv",
+        "Size__8AramFileFv",
+        "Read__8AramFileFPvUll",
+        "ReadAsync__8AramFileFPvUll",
+        "WriteAsync__8AramFileFPvUll",
+        "Busy__8AramFileFv",
+        "Complete__8AramFileFP10ARQRequest",
+        "__vt__8AramFile",
+        "__vt__9AramCache"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "AramGlobals": {
+      "symbols": [
+        "gAramCache"
+      ],
+      "align": {
+        ".sbss": 4
+      }
+    }
+  }
+}

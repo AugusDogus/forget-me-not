@@ -1,0 +1,192 @@
+{
+  "source": "game/methods/Logic80083AC4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_80083AC4": {
+      "symbols": [
+        "__ct__8ShortcutFv"
+      ],
+      "exports": {
+        "__ct__8ShortcutFv": "ConstructShortcutMenu"
+      },
+      "imports": {
+        "__vt__8Shortcut": "lbl_802AB8D8",
+        "__ct__11ConsoleItemFP3AgcUsUsUcP8AgcFrame": "ConstructConsoleItem",
+        "__ct__11IconElementFlP3AgcUsUsUcP8AgcFrame": "fn_800E5FC0",
+        "__ct__13MenuTextLabelFl": "ConstructMenuLabel",
+        "__ct__8MenuIconFv": "ConstructDefaultMenuIconPanel",
+        "__dt__8MenuIconFv": "fn_800EA820",
+        "__vt__12ShortcutDraw": "lbl_802AB92C"
+      }
+    },
+    "Logic_80083E74": {
+      "symbols": [
+        "__dt__8ShortcutFv"
+      ],
+      "exports": {
+        "__dt__8ShortcutFv": "DestroyShortcutMenu"
+      },
+      "imports": {
+        "__vt__8Shortcut": "lbl_802AB8D8",
+        "__vt__12ShortcutDraw": "lbl_802AB92C",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "__dt__8MenuIconFv": "fn_800EA820",
+        "__dt__11ConsoleItemFv": "DestroyConsoleItem",
+        "__dt__13MenuTextLabelFv": "DestroyMenuLabel",
+        "__dt__11IconElementFv": "fn_800E616C",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "Logic_800840DC": {
+      "symbols": [
+        "InitializeShortcutLayout",
+        "@45"
+      ],
+      "imports": {
+        "@319": "lbl_8034A604",
+        "@320": "lbl_8034A608",
+        "@322": "lbl_8034A610",
+        "shortcutPanelKeys": "lbl_802AB880",
+        "shortcutItemKeys": "lbl_802AB8A0"
+      },
+      "exports": {
+        "@45": "lbl_8024F718"
+      }
+    },
+    "Logic_800846F4": {
+      "symbols": [
+        "BeginUpdate__8ShortcutFUl"
+      ],
+      "exports": {
+        "BeginUpdate__8ShortcutFUl": "fn_800846F4"
+      }
+    },
+    "Logic_80084780": {
+      "symbols": [
+        "Draw__8ShortcutFUl"
+      ],
+      "exports": {
+        "Draw__8ShortcutFUl": "DrawShortcutMenu"
+      }
+    },
+    "Logic_80084AB0": {
+      "symbols": [
+        "RefreshShortcutMenu"
+      ]
+    },
+    "Logic_80084C14": {
+      "symbols": [
+        "HandleShortcutNavigation"
+      ]
+    },
+    "Logic_80084E20": {
+      "symbols": [
+        "EaseShortcutOffset"
+      ],
+      "imports": {
+        "@420": "lbl_8034A620",
+        "@421": "lbl_8034A624",
+        "@422": "lbl_8034A628",
+        "@423": "lbl_8034A618"
+      }
+    },
+    "Logic_80084E9C": {
+      "symbols": [
+        "PositionShortcutElements"
+      ]
+    },
+    "Logic_8008514C": {
+      "symbols": [
+        "SelectShortcutSlot"
+      ],
+      "imports": {
+        "@512": "lbl_8034A62C",
+        "@513": "lbl_8034A630",
+        "@423": "lbl_8034A618",
+        "@514": "lbl_8034A634",
+        "__ct__17TemporaryMenuTextFv": "ConstructTemporaryTextBuffer",
+        "__dt__17TemporaryMenuTextFv": "DestroyTemporaryTextBuffer"
+      }
+    },
+    "ShortcutFrameKeys": {
+      "symbols": [
+        "shortcutPanelKeys",
+        "shortcutItemKeys"
+      ],
+      "exports": {
+        "shortcutPanelKeys": "lbl_802AB880",
+        "shortcutItemKeys": "lbl_802AB8A0"
+      },
+      "align": {
+        "shortcutItemKeys": 4
+      }
+    },
+    "ShortcutTables": {
+      "symbols": [
+        "__vt__8Shortcut",
+        "__vt__12ShortcutDraw"
+      ],
+      "exports": {
+        "__vt__8Shortcut": "lbl_802AB8D8",
+        "__vt__12ShortcutDraw": "lbl_802AB92C"
+      },
+      "imports": {
+        "__dt__8ShortcutFv": "DestroyShortcutMenu",
+        "BeginUpdate__8ShortcutFUl": "fn_800846F4",
+        "@24@__dt__8ShortcutFv": "fn_8008553C",
+        "@24@Draw__8ShortcutFUl": "fn_80085534",
+        "@48@__dt__8ShortcutFv": "fn_80085544",
+        "@72@__dt__8ShortcutFv": "fn_8008554C",
+        "Draw__8ShortcutFUl": "DrawShortcutMenu",
+        "__dt__12ShortcutDrawFv": "fn_80083DD4",
+        "Draw__12ShortcutDrawFUl": "DispatchShortcutDraw"
+      }
+    },
+    "Constants_8034A604": {
+      "symbols": [
+        "@319",
+        "@320"
+      ],
+      "exports": {
+        "@319": "lbl_8034A604",
+        "@320": "lbl_8034A608"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Constants_8034A610": {
+      "symbols": [
+        "@322",
+        "@423"
+      ],
+      "exports": {
+        "@322": "lbl_8034A610",
+        "@423": "lbl_8034A618"
+      }
+    },
+    "Constants_8034A620": {
+      "symbols": [
+        "@420",
+        "@421",
+        "@422",
+        "@512",
+        "@513",
+        "@514"
+      ],
+      "exports": {
+        "@420": "lbl_8034A620",
+        "@421": "lbl_8034A624",
+        "@422": "lbl_8034A628",
+        "@512": "lbl_8034A62C",
+        "@513": "lbl_8034A630",
+        "@514": "lbl_8034A634"
+      }
+    }
+  }
+}

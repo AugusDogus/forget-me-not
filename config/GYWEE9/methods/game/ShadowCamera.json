@@ -1,0 +1,75 @@
+{
+  "source": "game/ShadowCamera.cpp",
+  "units": {
+    "Updates_8012B580": {
+      "symbols": [
+        "SetShadowOrthographicProjection"
+      ],
+      "imports": {
+        "projectionCamera__12ShadowPasses": "shadowProjectionCamera",
+        "@58": "lbl_8034B120",
+        "@59": "lbl_8034B138"
+      }
+    },
+    "Constants_8034B138": {
+      "symbols": [
+        "@59"
+      ],
+      "exports": {
+        "@59": "lbl_8034B138"
+      }
+    },
+    "Operations_8012B474": {
+      "symbols": [
+        "Draw__13ShadowManagerFUl"
+      ],
+      "exports": {
+        "Draw__13ShadowManagerFUl": "BeginShadowRendering"
+      },
+      "imports": {
+        "savedProjection__12ShadowPasses": "lbl_802FBFF4",
+        "projectionCamera__12ShadowPasses": "shadowProjectionCamera",
+        "shadowFogColor": "lbl_8034B128",
+        "@48": "lbl_8034B118",
+        "@49": "lbl_8034B110",
+        "@50": "lbl_8034B124",
+        "@52": "lbl_8034B130"
+      }
+    },
+    "Operations_8012B63C": {
+      "symbols": [
+        "Draw__Q212ShadowPasses6Pass40FUl",
+        "Draw__Q212ShadowPasses6Pass50FUl",
+        "Draw__Q212ShadowPasses6Pass20FUl"
+      ],
+      "exports": {
+        "Draw__Q212ShadowPasses6Pass40FUl": "ConfigureDualChannelShadowPass",
+        "Draw__Q212ShadowPasses6Pass50FUl": "ConfigureTexturedShadowPass",
+        "Draw__Q212ShadowPasses6Pass20FUl": "ConfigureRedChannelShadowPass"
+      },
+      "imports": {
+        "@48": "lbl_8034B118"
+      }
+    },
+    "Operations_8012B9D8": {
+      "symbols": [
+        "SetShadowExtents"
+      ],
+      "imports": {
+        "extents__12ShadowPasses": "shadowExtents"
+      }
+    },
+    "Constants_8034B130": {
+      "symbols": [
+        "@52"
+      ],
+      "exports": {
+        "@52": "lbl_8034B130"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

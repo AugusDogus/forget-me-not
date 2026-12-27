@@ -1,0 +1,40 @@
+#include "game/Field.h"
+
+extern "C" {
+void PositionCookingCategoryCursor(void*);
+void ConfirmCookingCategory(void*);
+void CancelCookingCategorySelection(void*);
+s32 PlaySoundEffect(u8*, s32, s32);
+
+s32 HandleCookingCategoryInput(void* self, u32 repeat, u32 pressed) {
+    if (Field<s32>(self, 0x5ED8) != 0) {
+        return 1;
+    }
+    if ((repeat & 0x10000) || (repeat & 8)) {
+        --Field<s32>(self, 0x5EF0);
+        if (Field<s32>(self, 0x5EF0) < 0) {
+            Field<s32>(self, 0x5EF0) = 0;
+        }
+        PlaySoundEffect(Field<u8*>(self, 0x5484), 1, 0);
+    }
+    if ((repeat & 0x20000) || (repeat & 4)) {
+        ++Field<s32>(self, 0x5EF0);
+        if (Field<s32>(self, 0x5EF0) >= Field<s32>(self, 0x5EF4)) {
+            Field<s32>(self, 0x5EF0) = Field<s32>(self, 0x5EF4) - 1;
+        }
+        PlaySoundEffect(Field<u8*>(self, 0x5484), 1, 0);
+    }
+    if (pressed & 0x100) {
+        ConfirmCookingCategory(self);
+        PlaySoundEffect(Field<u8*>(self, 0x5484), 3, 0);
+        return 0;
+    }
+    if (pressed & 0x200) {
+        CancelCookingCategorySelection(self);
+        PlaySoundEffect(Field<u8*>(self, 0x5484), 2, 0);
+        return 0;
+    }
+    PositionCookingCategoryCursor(self);
+    return 0;
+}
+}

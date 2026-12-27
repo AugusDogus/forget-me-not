@@ -1,0 +1,53 @@
+{
+  "source": "wlp0/methods/Logic000145E0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_000145E0": {
+      "symbols": [
+        "GetBoardHalfWidthAtY",
+        "@11",
+        "@12",
+        "@13",
+        "@14",
+        "@15",
+        "@35",
+        "@36",
+        "@37",
+        "@38"
+      ],
+      "imports": {
+        "@10": "lbl_1_rodata_5D0",
+        "@18": "lbl_1_rodata_5E0"
+      },
+      "exports": {
+        "@11": "lbl_1_rodata_5F0",
+        "@12": "lbl_1_rodata_5F4",
+        "@13": "lbl_1_rodata_5F8",
+        "@14": "lbl_1_rodata_5FC",
+        "@15": "lbl_1_rodata_600",
+        "@35": "lbl_1_rodata_604",
+        "@36": "lbl_1_rodata_608",
+        "@37": "lbl_1_rodata_60C",
+        "@38": "lbl_1_rodata_610"
+      }
+    },
+    "Logic_000146D8": {
+      "symbols": [
+        "GetBoardHalfHeightAtX"
+      ],
+      "imports": {
+        "@34": "lbl_1_rodata_5D8",
+        "@35": "lbl_1_rodata_604",
+        "@12": "lbl_1_rodata_5F4",
+        "@36": "lbl_1_rodata_608",
+        "@37": "lbl_1_rodata_60C",
+        "@38": "lbl_1_rodata_610",
+        "@18": "lbl_1_rodata_5E0"
+      }
+    }
+  }
+}

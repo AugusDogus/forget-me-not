@@ -1,0 +1,19 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/particle/psdisptev.cpp",
+  "extra_cflags": [
+    "-lang=c"
+  ],
+  "units": {
+    "psdisptev_8022D9F4": {
+      "symbols": [
+        "psSetupTevInvalidState"
+      ],
+      "exports": {
+        "psSetupTevInvalidState": "fn_8022D9F4"
+      },
+      "imports": {
+        "prevTev": "lbl_80349DE8"
+      }
+    }
+  }
+}

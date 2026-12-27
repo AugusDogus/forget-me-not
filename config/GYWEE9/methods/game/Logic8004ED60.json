@@ -1,0 +1,61 @@
+{
+  "source": "game/methods/Logic8004EA50.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8004ED60": {
+      "symbols": [
+        "ResolvePlayerCommands"
+      ],
+      "imports": {
+        "@97": "lbl_8034A3C8",
+        "playerCommands": "lbl_80292A78"
+      }
+    },
+    "Logic_8004EFDC": {
+      "symbols": [
+        "GetItemCommandSource"
+      ],
+      "imports": {
+        "@173": "jumptable_802A7B08"
+      }
+    },
+    "Logic_8004F210": {
+      "symbols": [
+        "GetCarriedActorCommandSource"
+      ]
+    },
+    "Logic_8004F25C": {
+      "symbols": [
+        "CanCarryActorThroughMapChange"
+      ]
+    },
+    "Logic_8004F2EC": {
+      "symbols": [
+        "GetPlayerCommandTarget"
+      ],
+      "imports": {
+        "@387": "jumptable_802A7B84"
+      }
+    },
+    "Logic_8004F8CC": {
+      "symbols": [
+        "IsPutDownPositionClear"
+      ]
+    },
+    "PlayerCommandSwitches": {
+      "symbols": [
+        "@173",
+        "@387",
+        "@97"
+      ],
+      "exports": {
+        "@173": "jumptable_802A7B08",
+        "@387": "jumptable_802A7B84",
+        "@97": "lbl_8034A3C8"
+      }
+    }
+  }
+}

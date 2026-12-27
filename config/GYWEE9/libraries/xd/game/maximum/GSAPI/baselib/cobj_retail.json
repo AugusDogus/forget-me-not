@@ -1,0 +1,31 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/baselib/cobj.cpp",
+  "extra_cflags": [
+    "-lang=c",
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "cobj_retail_8020B500": {
+      "symbols": [
+        "CObjLoad"
+      ],
+      "exports": {
+        "CObjLoad": "CObjLoad"
+      },
+      "imports": {
+        "@875": "lbl_8034C2C0",
+        "y_axis$831": "lbl_802E6F68",
+        "@210": "lbl_80348DC8",
+        "@545": "lbl_80348DD8"
+      }
+    },
+    "cobj_retail_sdata2_8034C2C0": {
+      "symbols": [
+        "@875"
+      ],
+      "exports": {
+        "@875": "lbl_8034C2C0"
+      }
+    }
+  }
+}

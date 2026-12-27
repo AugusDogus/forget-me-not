@@ -1,0 +1,92 @@
+{
+  "source": "game/MapObject.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "LinkedMapObject": {
+      "symbols": [
+        "Matrices__15LinkedMapObjectFPA4_fPA4_f",
+        "Heading__15LinkedMapObjectFv",
+        "Position__15LinkedMapObjectFv",
+        "Kind__15LinkedMapObjectFv"
+      ]
+    },
+    "MapObject": {
+      "symbols": [
+        "__ct__13MapObjectBaseFv",
+        "__dt__13MapObjectBaseFv",
+        "ConfigureDefault__13MapObjectBaseFv",
+        "ConfigureById__13MapObjectBaseFl",
+        "ConfigureBySlot__13MapObjectBaseFUl",
+        "ConfigureSmall__13MapObjectBaseFl",
+        "ConfigureLarge__13MapObjectBaseFv",
+        "ConfigureFixed__13MapObjectBaseFv",
+        "SetGroup__13MapObjectBaseFl",
+        "SetRadius__13MapObjectBaseFf",
+        "Bind__13MapObjectBaseFll",
+        "CopySettings__13MapObjectBaseFPC13MapObjectBase",
+        "Collision__13MapObjectBaseFv",
+        "CheckPosition__13MapObjectBaseFv",
+        "Move__13MapObjectBaseFP3VecPC3VecPC3Vec",
+        "Contact__13MapObjectBaseCFv",
+        "Mask__13MapObjectBaseCFv",
+        "Attach__15LinkedMapObjectFv",
+        "Detach__15LinkedMapObjectFv",
+        "Attach__9MapObjectFv",
+        "Detach__9MapObjectFv",
+        "@24",
+        "@44",
+        "@45",
+        "@46",
+        "@92"
+      ],
+      "imports": {
+        "@47": "jumptable_802C5620",
+        "@81": "jumptable_802C5690"
+      }
+    },
+    "MapObjectPosition": {
+      "symbols": [
+        "Kind__9MapObjectFv",
+        "Position__9MapObjectFv",
+        "Heading__9MapObjectFv",
+        "Matrices__9MapObjectFPA4_fPA4_f",
+        "__vt__13MapObjectBase",
+        "__vt__25ListNode<13MapObjectBase>"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "pooled_data": true
+    },
+    "MapObjectSwitches": {
+      "symbols": [
+        "@47",
+        "@81"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "@47": "jumptable_802C5620",
+        "@81": "jumptable_802C5690"
+      }
+    },
+    "Directions_801528AC": {
+      "symbols": [
+        "__sinit_MapObject_cpp",
+        "mapNorth",
+        "mapSouth",
+        "mapWest",
+        "mapEast",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_MapObject_cpp": "__sinit_Directions_801528AC_cpp",
+        "mapNorth": "directions_802C55F0"
+      },
+      "align": {
+        ".data": 8
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/card/CARDBios.c",
+  "units": {
+    "CARDBios_801C47E8": {
+      "symbols": [
+        "__CARDDefaultApiCallback"
+      ]
+    }
+  }
+}

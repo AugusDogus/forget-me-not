@@ -1,0 +1,56 @@
+{
+  "source": "game/methods/Logic800E0250.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800E0250": {
+      "symbols": [
+        "__ct__13RucksackSceneFll"
+      ],
+      "exports": {
+        "__ct__13RucksackSceneFll": "fn_800E0250"
+      },
+      "imports": {
+        "__ct__12ConsoleSceneFl": "ConstructSceneState",
+        "__vt__13RucksackScene": "lbl_802BA9D4",
+        "@48": "lbl_802BA9B8",
+        "__ct__13EffectManagerFv": "ConstructEffectManager"
+      }
+    },
+    "Logic_800E0358": {
+      "symbols": [
+        "__dt__13RucksackSceneFv"
+      ],
+      "exports": {
+        "__dt__13RucksackSceneFv": "fn_800E0358"
+      },
+      "imports": {
+        "__vt__13RucksackScene": "lbl_802BA9D4",
+        "__dt__13EffectManagerFv": "DestroyEffectManager",
+        "__vt__12ConsoleScene": "lbl_80298124"
+      }
+    },
+    "RucksackSceneTable": {
+      "symbols": [
+        "@48",
+        "__vt__13RucksackScene"
+      ],
+      "exports": {
+        "@48": "lbl_802BA9B8",
+        "__vt__13RucksackScene": "lbl_802BA9D4"
+      },
+      "imports": {
+        "BeginFrame__12ConsoleSceneFUl": "DrawBaseScene",
+        "EndFrame__12ConsoleSceneFUl": "ResetBaseScene",
+        "Update__13RucksackSceneFv": "UpdateRucksackScene",
+        "__dt__13RucksackSceneFv": "fn_800E0358"
+      },
+      "align": {
+        ".data": 4,
+        "__vt__13RucksackScene": 4
+      }
+    }
+  }
+}

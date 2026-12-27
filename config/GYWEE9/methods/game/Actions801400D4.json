@@ -1,0 +1,160 @@
+{
+  "source": "game/methods/Actions801400D4.cpp",
+  "units": {
+    "Actions_80140A58": {
+      "symbols": [
+        "LoadPathDataArchive",
+        "ClosePathDataArchive"
+      ],
+      "imports": {
+        "@5": "lbl_802C3AFC",
+        "LoadResourceArchive": "Load__15ResourceArchiveFPCc",
+        "lbl_80349210": "gArchives",
+        "MountResourceDirectory": "Mount__14ArchiveManagerFP17ResourceDirectory",
+        "UnmountResourceDirectory": "Unmount__14ArchiveManagerFP17ResourceDirectory",
+        "CloseResourceArchive": "Close__15ResourceArchiveFv"
+      }
+    },
+    "Actions_80141018": {
+      "symbols": [
+        "SetEraseTargetActor"
+      ]
+    },
+    "Actions_8014102C": {
+      "symbols": [
+        "QueueEraseManagerUpdate"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterUpdateTask": "Register__11UpdateQueueFP10UpdateTaskUl"
+      }
+    },
+    "Actions_8014154C": {
+      "symbols": [
+        "IsEraseFadeInactive"
+      ]
+    },
+    "Actions_801428B0": {
+      "symbols": [
+        "QueueStarDraw"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Actions_80143DF4": {
+      "symbols": [
+        "QueuePlantDraw"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Actions_80144FB8": {
+      "symbols": [
+        "InitializeChildSchedule"
+      ]
+    },
+    "Actions_80145424": {
+      "symbols": [
+        "GetScheduleEventMessageId"
+      ]
+    },
+    "Actions_801456C8": {
+      "symbols": [
+        "InitializeScheduleEvents"
+      ]
+    },
+    "Actions_801460D4": {
+      "symbols": [
+        "FarmingAbility__10ChildStatsCFv",
+        "RanchingAbility__10ChildStatsCFv",
+        "ArtAbility__10ChildStatsCFv",
+        "MusicAbility__10ChildStatsCFv",
+        "AthleticsAbility__10ChildStatsCFv",
+        "ScholarshipInterest__10ChildStatsCFv",
+        "RanchingInterest__10ChildStatsCFv",
+        "ArtInterest__10ChildStatsCFv",
+        "MusicInterest__10ChildStatsCFv",
+        "AthleticsInterest__10ChildStatsCFv"
+      ],
+      "exports": {
+        "FarmingAbility__10ChildStatsCFv": "GetChildFarmingAbility",
+        "RanchingAbility__10ChildStatsCFv": "GetChildRanchingAbility",
+        "ArtAbility__10ChildStatsCFv": "GetChildArtAbility",
+        "MusicAbility__10ChildStatsCFv": "GetChildMusicAbility",
+        "AthleticsAbility__10ChildStatsCFv": "GetChildAthleticsAbility",
+        "ScholarshipInterest__10ChildStatsCFv": "GetChildScholarshipInterest",
+        "RanchingInterest__10ChildStatsCFv": "GetChildRanchingInterest",
+        "ArtInterest__10ChildStatsCFv": "GetChildArtInterest",
+        "MusicInterest__10ChildStatsCFv": "GetChildMusicInterest",
+        "AthleticsInterest__10ChildStatsCFv": "GetChildAthleticsInterest"
+      }
+    },
+    "Actions_801463AC": {
+      "symbols": [
+        "DestroyRecordPlayer",
+        "EnableRecordPlayback"
+      ]
+    },
+    "Actions_8014674C": {
+      "symbols": [
+        "ResolveActorSlot",
+        "UsesLowInteractionCamera"
+      ]
+    },
+    "Actions_80146990": {
+      "symbols": [
+        "GetResidentScheduleDay"
+      ]
+    },
+    "Actions_80146A10": {
+      "symbols": [
+        "MatchesResidentScheduleChapter",
+        "HasResidentScheduleFlag"
+      ]
+    },
+    "Actions_80146A64": {
+      "symbols": [
+        "GetResidentScheduleVisit"
+      ]
+    },
+    "Actions_80146BB4": {
+      "symbols": [
+        "GetResidentVisitLocation"
+      ]
+    },
+    "Actions_801470AC": {
+      "symbols": [
+        "GetResidentHome",
+        "GetResidentLocationList"
+      ]
+    },
+    "Actions_8014716C": {
+      "symbols": [
+        "IsResidentHomeRoom"
+      ]
+    },
+    "Actions_80147234": {
+      "symbols": [
+        "GetResidentMotionRuleCount"
+      ]
+    },
+    "PathArchiveName": {
+      "symbols": [
+        "@5"
+      ],
+      "exports": {
+        "@5": "lbl_802C3AFC"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

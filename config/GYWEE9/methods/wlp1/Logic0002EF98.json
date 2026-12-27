@@ -1,0 +1,24 @@
+{
+  "source": "wlp1/methods/Logic0002EF98.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0002EF98": {
+      "symbols": [
+        "ShowAlarmMenuMessage"
+      ]
+    },
+    "Logic_00030AC4": {
+      "symbols": [
+        "ShowCalendarMessage"
+      ]
+    },
+    "Logic_00035938": {
+      "symbols": [
+        "ShowAssetsMenuMessage"
+      ]
+    }
+  }
+}

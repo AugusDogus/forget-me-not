@@ -1,0 +1,50 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/os/OSRtc.c",
+  "units": {
+    "OSRtc": {
+      "symbols": [
+        "WriteSramCallback"
+      ],
+      "exports": {
+        "WriteSramCallback": "WriteSramCallback"
+      },
+      "imports": {
+        "...bss.0": "Scb",
+        "WriteSram": "WriteSram"
+      }
+    },
+    "OSRtc_2": {
+      "symbols": [
+        "__OSInitSram",
+        "__OSLockSram",
+        "__OSLockSramEx",
+        "UnlockSram",
+        "__OSUnlockSram",
+        "__OSUnlockSramEx",
+        "__OSSyncSram",
+        "OSGetSoundMode",
+        "OSSetSoundMode",
+        "OSGetWirelessID",
+        "OSSetWirelessID",
+        "OSGetGbsMode",
+        "OSSetGbsMode"
+      ],
+      "exports": {
+        "UnlockSram": "UnlockSram"
+      },
+      "imports": {
+        "...bss.0": "Scb",
+        "Scb": "Scb",
+        "WriteSramCallback": "WriteSramCallback"
+      }
+    },
+    "OSRtc_bss_80317B00": {
+      "symbols": [
+        "Scb"
+      ],
+      "exports": {
+        "Scb": "Scb"
+      }
+    }
+  }
+}

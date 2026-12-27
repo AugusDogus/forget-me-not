@@ -1,0 +1,51 @@
+{
+  "source": "wlp0/methods/Logic00008FE0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00008FE0": {
+      "symbols": [
+        "__dt__10DrinkSceneFv"
+      ],
+      "exports": {
+        "__dt__10DrinkSceneFv": "fn_1_8FE0"
+      },
+      "imports": {
+        "__vt__10DrinkScene": "lbl_1_data_DA8",
+        "__vt__14DrinkSceneBase": "lbl_1_data_668"
+      }
+    },
+    "Logic_000091B8": {
+      "symbols": [
+        "UpdateDrinkScene"
+      ]
+    },
+    "Logic_000091FC": {
+      "symbols": [
+        "DispatchDrinkSceneEvent"
+      ],
+      "imports": {
+        "sceneDrinkTable": "lbl_1_data_C98"
+      }
+    },
+    "DrinkSceneTable": {
+      "symbols": [
+        "__vt__10DrinkScene"
+      ],
+      "exports": {
+        "__vt__10DrinkScene": "lbl_1_data_DA8"
+      },
+      "imports": {
+        "__dt__10DrinkSceneFv": "fn_1_8FE0",
+        "Update__10DrinkSceneFP10StateEvent": "UpdateDrinkScene",
+        "fn_1_401C__14DrinkSceneBaseFv": "fn_1_401C",
+        "fn_1_4020__14DrinkSceneBaseFv": "fn_1_4020"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "source": "libs/kar/src/sysdolphin/jobj.c",
+  "units": {
+    "jobj": {
+      "symbols": [
+        "HSD_JObjMtxIsDirty"
+      ],
+      "exports": {
+        "HSD_JObjMtxIsDirty": "HSD_JObjMtxIsDirty"
+      },
+      "imports": {
+        "@54": "lbl_80348E08",
+        "@55": "lbl_80348E10"
+      }
+    },
+    "jobj_2": {
+      "symbols": [
+        "HSD_JObjMakeMatrix",
+        "JObjUpdateFunc"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E72D8",
+        "@1020": "lbl_8034C328",
+        "@1021": "lbl_8034C330",
+        "@1022": "lbl_8034C338",
+        "@1023": "lbl_8034C340",
+        "@1025": "lbl_80348E20",
+        "@1028": "lbl_8034C348",
+        "@1029": "jumptable_802E7380",
+        "@1031": "lbl_8034C350",
+        "@247": "lbl_80348E18",
+        "@54": "lbl_80348E08",
+        "@55": "lbl_80348E10",
+        "JObjDPtclCallback": "lbl_80349D00",
+        "JObjJSoundCallback": "lbl_80349D04",
+        "JObjPtclTargetCallback": "lbl_80349D08",
+        "JObjUfcCallbacks": "lbl_80349CFC"
+      }
+    },
+    "jobj_3": {
+      "symbols": [
+        "HSD_JObjUnref",
+        "HSD_JObjUnrefThis",
+        "HSD_JObjSetFlags"
+      ],
+      "imports": {
+        "@1436": "lbl_802E74B8",
+        "@1581": "lbl_802E74EC",
+        "@54": "lbl_80348E08",
+        "@55": "lbl_80348E10"
+      }
+    },
+    "jobj_4": {
+      "symbols": [
+        "HSD_JObjClearFlags"
+      ],
+      "imports": {
+        "@54": "lbl_80348E08",
+        "@55": "lbl_80348E10"
+      }
+    },
+    "jobj_5": {
+      "symbols": [
+        "HSD_JObjSetCurrent"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E72D8",
+        "JObjCurrent": "lbl_80349D0C"
+      }
+    },
+    "jobj_6": {
+      "symbols": [
+        "HSD_JObjSetupMatrixSub"
+      ],
+      "imports": {
+        "@1021": "lbl_8034C330",
+        "@1023": "lbl_8034C340",
+        "@1028": "lbl_8034C348",
+        "@2283": "lbl_8034C35C",
+        "@2284": "lbl_8034C360",
+        "@54": "lbl_80348E08",
+        "@55": "lbl_80348E10",
+        "PSVECScale": "PSVECScale",
+        "resolveIKJoint1": "resolveIKJoint1",
+        "resolveIKJoint2": "resolveIKJoint2"
+      }
+    },
+    "jobj_7": {
+      "symbols": [
+        "JObjInit"
+      ],
+      "imports": {
+        "@1023": "lbl_8034C340",
+        "hsdJObj": "lbl_802E72D8"
+      }
+    },
+    "jobj_8": {
+      "symbols": [
+        "JObjRelease",
+        "JObjAmnesia"
+      ],
+      "imports": {
+        "JObjCurrent": "lbl_80349D0C",
+        "JObjDefaultClass": "lbl_80349CF8",
+        "JObjUfcCallbacks": "lbl_80349CFC",
+        "hsdJObj": "lbl_802E72D8"
+      }
+    },
+    "jobj_data_802E72D8": {
+      "symbols": [
+        "hsdJObj",
+        "@248",
+        "@1024",
+        "@1026",
+        "@1027",
+        "@1029",
+        "@1341",
+        "unused1",
+        "unused2",
+        "@1435",
+        "@1436",
+        "@1437",
+        "@1581",
+        "@1646",
+        "@1737",
+        "@1738",
+        "@1739",
+        "@1740",
+        "@1741",
+        "@1770",
+        "unused3",
+        "unused4",
+        "unused5",
+        "unused6",
+        "unused7",
+        "unused8",
+        "unused9",
+        "unused10",
+        "unused11",
+        "unused12",
+        "unused13",
+        "@2691",
+        "@2692"
+      ],
+      "exports": {
+        "hsdJObj": "lbl_802E72D8",
+        "@1029": "jumptable_802E7380",
+        "@1341": "lbl_802E7468",
+        "@1436": "lbl_802E74B8",
+        "@1581": "lbl_802E74EC"
+      },
+      "imports": {
+        "JObjInfoInit": "fn_80211668",
+        "JObjUpdateFunc": "JObjUpdateFunc"
+      },
+      "align": {
+        "@1024": 4,
+        "@1026": 4,
+        "@1027": 4,
+        "@1029": 4,
+        "unused1": 4,
+        "unused2": 4,
+        "@1435": 4,
+        "@1437": 4,
+        "@1581": 4,
+        "@1646": 4,
+        "@1738": 4,
+        "@1739": 4,
+        "@1740": 4,
+        "@1741": 4,
+        "@1770": 4,
+        "unused3": 4,
+        "unused5": 4,
+        "unused6": 4,
+        "unused8": 4,
+        "unused9": 4,
+        "unused10": 4,
+        "unused11": 4,
+        "unused12": 4,
+        "unused13": 4,
+        "@2691": 4
+      }
+    },
+    "jobj_sdata2_8034C328": {
+      "symbols": [
+        "@1020",
+        "@1021",
+        "@1022",
+        "@1023",
+        "@1028",
+        "@1031"
+      ],
+      "exports": {
+        "@1020": "lbl_8034C328",
+        "@1021": "lbl_8034C330",
+        "@1022": "lbl_8034C338",
+        "@1023": "lbl_8034C340",
+        "@1028": "lbl_8034C348",
+        "@1031": "lbl_8034C350"
+      },
+      "align": {
+        "@1022": 8,
+        "@1028": 8
+      }
+    }
+  }
+}

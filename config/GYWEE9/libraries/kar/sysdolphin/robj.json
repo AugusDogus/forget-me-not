@@ -1,0 +1,41 @@
+{
+  "source": "libs/kar/src/sysdolphin/robj.c",
+  "units": {
+    "robj": {
+      "symbols": [
+        "resolveLimits"
+      ],
+      "imports": {
+        "@465": "jumptable_802E77D8",
+        "RObjAssertJObj": "lbl_80348E90",
+        "RObjSourceFile": "lbl_80348E80"
+      }
+    },
+    "robj_2": {
+      "symbols": [
+        "HSD_RObjLoadDesc",
+        "HSD_RObjRemoveAll",
+        "HSD_RObjAlloc",
+        "HSD_RObjFree"
+      ],
+      "imports": {
+        "RObjAssertNew": "lbl_80348E9C",
+        "RObjDegToRad": "lbl_8034C4B8",
+        "RObjSourceFile": "lbl_80348E80",
+        "RObjUnexpectedTypeMessage": "lbl_802E7850",
+        "hsdRObj_alloc_data": "lbl_80341710"
+      }
+    },
+    "robj_data_802E77D8": {
+      "symbols": [
+        "@465"
+      ],
+      "exports": {
+        "@465": "jumptable_802E77D8"
+      },
+      "imports": {
+        "resolveLimits": "resolveLimits"
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "source": "game/Geometry.cpp",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "Bounds": {
+      "symbols": [
+        "__ct__6BoundsFffffff",
+        "Set__6BoundsFffffff",
+        "Transform__6BoundsFPA4_Cf",
+        "@34"
+      ],
+      "imports": {
+        "@28": "lbl_8034BA70",
+        "@29": "lbl_8034BA74",
+        "@30": "lbl_8034BA78"
+      },
+      "exports": {
+        "@34": "lbl_8026AA50"
+      }
+    },
+    "Geometry": {
+      "symbols": [
+        "ClosestPointXZ__FP3VecP3VecP3VecP3Vec",
+        "ProjectPointXZ__FP3VecP3VecP3VecP3Vec",
+        "IntersectXZ__FP3VecP3VecP3VecP3VecP3Vec",
+        "CrossesAbove__FP3VecP3VecP3VecP3Vec",
+        "TriangleHeight__FPC3VecPC3Vec",
+        "InsideTriangleXZ__FPC3VecPC3Vec"
+      ],
+      "imports": {
+        "@30": "lbl_8034BA80",
+        "@57": "lbl_8034BA84"
+      }
+    },
+    "Constants_8034BA70": {
+      "symbols": [
+        "@28",
+        "@29",
+        "@30"
+      ],
+      "exports": {
+        "@28": "lbl_8034BA70",
+        "@29": "lbl_8034BA74",
+        "@30": "lbl_8034BA78"
+      }
+    }
+  }
+}

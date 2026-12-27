@@ -1,0 +1,61 @@
+{
+  "source": "game/LoadQueue.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "LoadQueue": {
+      "symbols": [
+        "__ct__11LoadRequestFv",
+        "__dt__11LoadRequestFv",
+        "Execute__11LoadRequestFv",
+        "Complete__11LoadRequestFl",
+        "Decoded__11LoadRequestFv",
+        "__ct__9LoadQueueFv",
+        "__dt__9LoadQueueFv",
+        "Reset__9LoadQueueFv",
+        "Read__9LoadQueueFPCcP10FileBufferQ211FileManager6Source",
+        "ReadCompressed__9LoadQueueFPCcP10FileBuffer",
+        "Cache__9LoadQueueFPCcPCc",
+        "CacheAndRead__9LoadQueueFPCcPCcP10FileBuffer",
+        "Mount__9LoadQueueFP17ResourceDirectoryP10FileBuffer",
+        "Start__9LoadQueueFv",
+        "Busy__9LoadQueueFv",
+        "Wait__9LoadQueueFv",
+        "Execute__9LoadQueueFv",
+        "AllocateBuffers__9LoadQueueFv",
+        "Sleep__9LoadQueueFx",
+        "Complete__9LoadQueueFlP11LoadRequest",
+        "Resume__9LoadQueueFv",
+        "Run__9LoadQueueFPv",
+        "@4@Decoded__11LoadRequestFv",
+        "@4@__dt__11LoadRequestFv",
+        "__dt__14DecodeCallbackFv",
+        "__dt__12AramCallbackFv",
+        "__ct__10FileBufferFv",
+        "@84",
+        "@106",
+        "__vt__9LoadQueue",
+        "__vt__11LoadRequest",
+        "__vt__14DecodeCallback",
+        "__vt__12AramCallback"
+      ],
+      "align": {
+        ".data": 4,
+        "__vt__9LoadQueue": 4
+      },
+      "exports": {
+        "__vt__12AramCallback": "LoadQueueAramCallbackTable",
+        "@4@Decoded__11LoadRequestFv": "fn_80199E38",
+        "@4@__dt__11LoadRequestFv": "fn_80199E40",
+        "__dt__12AramCallbackFv": "LoadQueueAramCallbackDestructor"
+      }
+    },
+    "LoadQueueGlobals": {
+      "symbols": [
+        "gLoadQueue"
+      ],
+      "align": {
+        ".sbss": 4
+      }
+    }
+  }
+}

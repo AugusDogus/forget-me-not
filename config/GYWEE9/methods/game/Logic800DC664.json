@@ -1,0 +1,101 @@
+{
+  "source": "game/methods/Logic800DC664.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800DC664": {
+      "symbols": [
+        "__ct__10ObjectDropFv",
+        "__dt__10ObjectDropFv",
+        "BeginUpdate__10ObjectDropFUl",
+        "LateUpdate__10ObjectDropFUl",
+        "Draw__10ObjectDropFUl",
+        "dropFrustum"
+      ],
+      "align": {
+        ".bss": 8
+      },
+      "imports": {
+        "@221": "lbl_8034AC8C",
+        "@222": "lbl_8034AC90",
+        "@84": "lbl_8034AC80",
+        "@85": "lbl_8034AC84",
+        "@86": "lbl_8034AC88",
+        "@87": "lbl_802BA338",
+        "@88": "lbl_802BA348",
+        "Append__24IntrusiveList<8Particle>FP19ListNode<8Particle>": "AppendWeatherParticleNode",
+        "ClearLinks__24IntrusiveList<8Particle>Fv": "fn_800DB72C",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "Update__10SnowDrawerFv": "UpdateSnowflakes",
+        "__ct__10SnowDrawerFP10ObjectDrop": "fn_80141674"
+      },
+      "exports": {
+        "__ct__10ObjectDropFv": "fn_800DC664"
+      }
+    },
+    "Logic_800DD160": {
+      "symbols": [
+        "@24@Draw__10ObjectDropFUl",
+        "@24@__dt__10ObjectDropFv",
+        "@48@LateUpdate__10ObjectDropFUl",
+        "@48@__dt__10ObjectDropFv",
+        "@72@__dt__10ObjectDropFv"
+      ]
+    },
+    "DropDisplayList": {
+      "symbols": [
+        "dropDisplayList",
+        "dropDisplayListSize",
+        "dropDisplayListUsed"
+      ],
+      "align": {
+        ".sbss": 8
+      }
+    },
+    "DropSourceFiles": {
+      "symbols": [
+        "@87",
+        "@88"
+      ],
+      "align": {
+        ".data": 4,
+        "@88": 4
+      },
+      "exports": {
+        "@87": "lbl_802BA338",
+        "@88": "lbl_802BA348"
+      }
+    },
+    "ObjectDropTable": {
+      "symbols": [
+        "__vt__10ObjectDrop"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "DropConstants": {
+      "symbols": [
+        "@84",
+        "@85",
+        "@86",
+        "@221",
+        "@222"
+      ],
+      "align": {
+        ".sdata2": 8
+      },
+      "exports": {
+        "@84": "lbl_8034AC80",
+        "@85": "lbl_8034AC84",
+        "@86": "lbl_8034AC88",
+        "@221": "lbl_8034AC8C",
+        "@222": "lbl_8034AC90"
+      }
+    }
+  }
+}

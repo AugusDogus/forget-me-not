@@ -1,0 +1,143 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/pad/Pad.c",
+  "units": {
+    "Pad": {
+      "symbols": [
+        "UpdateOrigin",
+        "PADOriginCallback",
+        "PADOriginUpdateCallback",
+        "PADProbeCallback",
+        "PADTypeAndStatusCallback",
+        "PADReceiveCheckCallback",
+        "PADReset",
+        "PADRecalibrate",
+        "PADInit",
+        "PADRead",
+        "PADControlMotor",
+        "PADSetSpec",
+        "SPEC0_MakeStatus",
+        "SPEC1_MakeStatus",
+        "SPEC2_MakeStatus",
+        "OnReset",
+        "SamplingHandler",
+        "PADSetSamplingCallback",
+        "__PADDisableRecalibration"
+      ],
+      "exports": {
+        "UpdateOrigin": "UpdateOrigin",
+        "PADOriginCallback": "PADOriginCallback",
+        "PADOriginUpdateCallback": "PADOriginUpdateCallback",
+        "PADProbeCallback": "PADProbeCallback",
+        "PADTypeAndStatusCallback": "PADTypeAndStatusCallback",
+        "PADReceiveCheckCallback": "PADReceiveCheckCallback",
+        "SPEC0_MakeStatus": "SPEC0_MakeStatus",
+        "SPEC1_MakeStatus": "SPEC1_MakeStatus",
+        "SPEC2_MakeStatus": "SPEC2_MakeStatus",
+        "OnReset": "OnReset_801C1394",
+        "SamplingHandler": "SamplingHandler"
+      },
+      "imports": {
+        "...bss.0": "lbl_80318890",
+        "AnalogMode": "AnalogMode",
+        "BarrelBits": "BarrelBits",
+        "CheckingBits": "CheckingBits",
+        "CmdCalibrate": "CmdCalibrate",
+        "CmdReadOrigin": "CmdReadOrigin",
+        "EnabledBits": "EnabledBits",
+        "Initialized": "Initialized",
+        "MakeStatus": "MakeStatus",
+        "Origin": "Origin",
+        "PendingBits": "PendingBits",
+        "RecalibrateBits": "RecalibrateBits",
+        "ResetFunctionInfo": "lbl_802E14A0",
+        "ResettingBits": "ResettingBits",
+        "ResettingChan": "ResettingChan",
+        "SamplingCallback": "SamplingCallback",
+        "Spec": "Spec",
+        "Type": "lbl_80318890",
+        "WaitingBits": "WaitingBits",
+        "XPatchBits": "XPatchBits",
+        "recalibrated$385": "lbl_803497DC"
+      }
+    },
+    "Pad_data_802E1458": {
+      "symbols": [
+        "@3",
+        "ResetFunctionInfo"
+      ],
+      "exports": {
+        "@3": "lbl_802E1458",
+        "ResetFunctionInfo": "lbl_802E14A0"
+      },
+      "imports": {
+        "OnReset": "OnReset_801C1394"
+      },
+      "align": {
+        "ResetFunctionInfo": 4
+      }
+    },
+    "Pad_bss_80318890": {
+      "symbols": [
+        "Type",
+        "Origin",
+        "CmdProbeDevice"
+      ],
+      "exports": {
+        "Type": "lbl_80318890",
+        "Origin": "Origin"
+      }
+    },
+    "Pad_sdata_80348C00": {
+      "symbols": [
+        "__PADVersion",
+        "ResettingChan",
+        "XPatchBits",
+        "AnalogMode",
+        "Spec",
+        "MakeStatus",
+        "CmdReadOrigin",
+        "CmdCalibrate"
+      ],
+      "exports": {
+        "ResettingChan": "ResettingChan",
+        "XPatchBits": "XPatchBits",
+        "AnalogMode": "AnalogMode",
+        "Spec": "Spec",
+        "MakeStatus": "MakeStatus",
+        "CmdReadOrigin": "CmdReadOrigin",
+        "CmdCalibrate": "CmdCalibrate"
+      },
+      "imports": {
+        "...data.0": "lbl_802E1458",
+        "SPEC2_MakeStatus": "SPEC2_MakeStatus"
+      }
+    },
+    "Pad_sbss_803497B8": {
+      "symbols": [
+        "Initialized",
+        "EnabledBits",
+        "ResettingBits",
+        "RecalibrateBits",
+        "WaitingBits",
+        "CheckingBits",
+        "PendingBits",
+        "BarrelBits",
+        "SamplingCallback",
+        "recalibrated$385",
+        "__PADSpec"
+      ],
+      "exports": {
+        "Initialized": "Initialized",
+        "EnabledBits": "EnabledBits",
+        "ResettingBits": "ResettingBits",
+        "RecalibrateBits": "RecalibrateBits",
+        "WaitingBits": "WaitingBits",
+        "CheckingBits": "CheckingBits",
+        "PendingBits": "PendingBits",
+        "BarrelBits": "BarrelBits",
+        "SamplingCallback": "SamplingCallback",
+        "recalibrated$385": "lbl_803497DC"
+      }
+    }
+  }
+}

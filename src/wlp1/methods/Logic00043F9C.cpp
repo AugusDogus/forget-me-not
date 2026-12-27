@@ -1,0 +1,177 @@
+#include "dolphin/thread.h"
+#include "wlp1/MoviePlayer.h"
+
+extern "C" {
+extern MovieDmaBuffer movieDmaBuffers[2];
+extern s32 movieDmaIndex;
+extern s32 movieAudioMode;
+extern MovieDmaCallback previousDmaCallback;
+extern s16* movieLastDma;
+extern s16* movieDmaSource;
+
+void AIInitDMA(void*, u32);
+u32 AIGetDMAStartAddr();
+BOOL OSEnableInterrupts();
+void DCFlushRange(void*, u32);
+void DCInvalidateRange(void*, u32);
+void MixMovieAudio(s16*, const s16*, u32);
+
+static inline s16* CachedDmaStart() {
+    const u32 cachedRegion = 0x80000000U;
+    return reinterpret_cast<s16*>(AIGetDMAStartAddr() + cachedRegion);
+}
+
+void HandleMovieAudioDma() {
+    if (movieAudioMode == 0) {
+        movieDmaIndex ^= 1;
+        AIInitDMA(movieDmaBuffers[movieDmaIndex], sizeof(MovieDmaBuffer));
+        BOOL enabled = OSEnableInterrupts();
+        MixMovieAudio(movieDmaBuffers[movieDmaIndex], NULL, MovieDmaSamples);
+        DCFlushRange(movieDmaBuffers[movieDmaIndex], sizeof(MovieDmaBuffer));
+        OSRestoreInterrupts(enabled);
+    } else {
+        if (movieAudioMode == 1) {
+            if (movieLastDma) {
+                movieDmaSource = movieLastDma;
+            }
+            previousDmaCallback();
+            movieLastDma = CachedDmaStart();
+        } else {
+            previousDmaCallback();
+            movieDmaSource = CachedDmaStart();
+        }
+        movieDmaIndex ^= 1;
+        AIInitDMA(movieDmaBuffers[movieDmaIndex], sizeof(MovieDmaBuffer));
+        BOOL enabled = OSEnableInterrupts();
+        if (movieDmaSource) {
+            DCInvalidateRange(movieDmaSource, sizeof(MovieDmaBuffer));
+        }
+        MixMovieAudio(movieDmaBuffers[movieDmaIndex], movieDmaSource, MovieDmaSamples);
+        DCFlushRange(movieDmaBuffers[movieDmaIndex], sizeof(MovieDmaBuffer));
+        OSRestoreInterrupts(enabled);
+    }
+}
+}
+
+extern "C" {
+extern u16 movieVolumeTable[];
+void* memcpy(void*, const void*, u32);
+void* memset(void*, int, u32);
+MovieAudioBuffer* PopDecodedMovieAudioBuffer(s32);
+}
+
+static inline s32 ClampMovieSample(s32 value) {
+    if (value < -32768) {
+        value = -32768;
+    }
+    if (value > 32767) {
+        value = 32767;
+    }
+    return value;
+}
+
+static inline u16 NextMovieVolume() {
+    if (moviePlayer.volumeFrames != 0) {
+        --moviePlayer.volumeFrames;
+        moviePlayer.volume += moviePlayer.volumeStep;
+    } else {
+        moviePlayer.volume = moviePlayer.targetVolume;
+    }
+    return movieVolumeTable[static_cast<s32>(moviePlayer.volume)];
+}
+
+static inline void ConsumeMovieSamples(s16* cursor, u32 count) {
+    moviePlayer.playing->samples -= count;
+    moviePlayer.playing->cursor = cursor;
+    if (moviePlayer.playing->samples == 0) {
+        PushFreeMovieAudioBuffer(moviePlayer.playing);
+        moviePlayer.playing = NULL;
+    }
+}
+
+static inline u32 MovieSampleCount(u32 remaining) {
+    u32 count;
+    if (moviePlayer.playing->samples >= remaining) {
+        count = remaining;
+    } else {
+        count = moviePlayer.playing->samples;
+    }
+    return count;
+}
+
+extern "C" void MixMovieAudio(s16* dst, const s16* source, u32 samples) {
+    u32 remaining;
+    s16* output;
+    const s16* input;
+    if (source) {
+        if (moviePlayer.open && moviePlayer.internalState == MoviePlayer::Playing &&
+            moviePlayer.hasAudio) {
+            remaining = samples;
+            output = dst;
+            input = source;
+            for (;;) {
+                if (!moviePlayer.playing) {
+                    moviePlayer.playing = PopDecodedMovieAudioBuffer(0);
+                    if (!moviePlayer.playing) {
+                        memcpy(output, input, remaining * 4);
+                        return;
+                    }
+                    ++moviePlayer.audioFrame;
+                }
+                if (moviePlayer.playing->samples != 0) {
+                    u32 count = MovieSampleCount(remaining);
+                    s16* audio = moviePlayer.playing->cursor;
+                    for (u32 i = 0; i < count; ++i) {
+                        u16 volume = NextMovieVolume();
+                        output[0] = ClampMovieSample(input[0] + ((volume * audio[0]) >> 15));
+                        output[1] = ClampMovieSample(input[1] + ((volume * audio[1]) >> 15));
+                        output += 2;
+                        input += 2;
+                        audio += 2;
+                    }
+                    remaining -= count;
+                    ConsumeMovieSamples(audio, count);
+                    if (remaining == 0) {
+                        break;
+                    }
+                }
+            }
+        } else {
+            memcpy(dst, source, samples * 4);
+        }
+    } else {
+        if (moviePlayer.open && moviePlayer.internalState == MoviePlayer::Playing &&
+            moviePlayer.hasAudio) {
+            remaining = samples;
+            output = dst;
+            for (;;) {
+                if (!moviePlayer.playing) {
+                    moviePlayer.playing = PopDecodedMovieAudioBuffer(0);
+                    if (!moviePlayer.playing) {
+                        memset(output, 0, remaining * 4);
+                        return;
+                    }
+                    ++moviePlayer.audioFrame;
+                }
+                if (moviePlayer.playing->samples != 0) {
+                    u32 count = MovieSampleCount(remaining);
+                    s16* audio = moviePlayer.playing->cursor;
+                    for (u32 i = 0; i < count; ++i) {
+                        u16 volume = NextMovieVolume();
+                        output[0] = ClampMovieSample((volume * audio[0]) >> 15);
+                        output[1] = ClampMovieSample((volume * audio[1]) >> 15);
+                        output += 2;
+                        audio += 2;
+                    }
+                    remaining -= count;
+                    ConsumeMovieSamples(audio, count);
+                    if (remaining == 0) {
+                        break;
+                    }
+                }
+            }
+        } else {
+            memset(dst, 0, samples * 4);
+        }
+    }
+}

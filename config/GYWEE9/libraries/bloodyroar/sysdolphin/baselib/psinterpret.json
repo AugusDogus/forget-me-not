@@ -1,0 +1,185 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/psinterpret.c",
+  "units": {
+    "psinterpret": {
+      "symbols": [
+        "HSD_JObjAddTranslationZ",
+        "HSD_JObjAddTranslationY",
+        "HSD_JObjAddTranslationX"
+      ],
+      "exports": {
+        "HSD_JObjAddTranslationZ": "HSD_JObjAddTranslationZ",
+        "HSD_JObjAddTranslationY": "HSD_JObjAddTranslationY",
+        "HSD_JObjAddTranslationX": "HSD_JObjAddTranslationX"
+      },
+      "imports": {
+        "@328": "lbl_80348F90",
+        "@329": "lbl_80348F98"
+      }
+    },
+    "psinterpret_2": {
+      "symbols": [
+        "ps_sqrtf"
+      ],
+      "exports": {
+        "ps_sqrtf": "ps_sqrtf"
+      },
+      "imports": {
+        "@378": "lbl_8034C568",
+        "@379": "lbl_8034C578",
+        "@380": "lbl_8034C580"
+      }
+    },
+    "psinterpret_3": {
+      "symbols": [
+        "psSetGeneratorJObj"
+      ],
+      "exports": {
+        "psSetGeneratorJObj": "psSetGeneratorJObj"
+      },
+      "imports": {
+        "@1185": "lbl_802E8408",
+        "@1186": "lbl_802E8414"
+      }
+    },
+    "psinterpret_8022322C": {
+      "symbols": [
+        "psKillFamily"
+      ],
+      "imports": {
+        "psGetParticleList": "_psListGetFirst",
+        "psPointJObjs": "lbl_80342220",
+        "psRemoveParticle": "_psListDelete"
+      }
+    },
+    "psinterpret_80223338": {
+      "symbols": [
+        "psKillGeneratorParticles"
+      ],
+      "imports": {
+        "psGetParticleList": "_psListGetFirst",
+        "psPointJObjs": "lbl_80342220",
+        "psRemoveParticle": "_psListDelete"
+      }
+    },
+    "psinterpret_8022344C": {
+      "symbols": [
+        "psSetCallbackTable"
+      ],
+      "imports": {
+        "psCallbackTable": "lbl_80349D68"
+      }
+    },
+    "psinterpret_8022345C": {
+      "symbols": [
+        "psUpdateParticleJObj"
+      ],
+      "imports": {
+        "@328": "lbl_80348F90",
+        "@329": "lbl_80348F98"
+      }
+    },
+    "psinterpret_80223634": {
+      "symbols": [
+        "modifyDirGenBase"
+      ],
+      "imports": {
+        "@375": "lbl_8034C560",
+        "@378": "lbl_8034C568",
+        "@376": "lbl_8034C56C",
+        "@377": "lbl_8034C570",
+        "@379": "lbl_8034C578",
+        "@380": "lbl_8034C580",
+        "@382": "lbl_8034C590",
+        "@381": "lbl_8034C588"
+      }
+    },
+    "psinterpret_802238C8": {
+      "symbols": [
+        "modifyDir"
+      ],
+      "imports": {
+        "@375": "lbl_8034C560",
+        "@378": "lbl_8034C568",
+        "@376": "lbl_8034C56C",
+        "@377": "lbl_8034C570",
+        "@379": "lbl_8034C578",
+        "@380": "lbl_8034C580",
+        "@382": "lbl_8034C590",
+        "@381": "lbl_8034C588"
+      }
+    },
+    "psinterpret_80223B38": {
+      "symbols": [
+        "psTurnToJObj"
+      ],
+      "exports": {
+        "psTurnToJObj": "psTurnToJObj"
+      },
+      "imports": {
+        "@328": "lbl_80348F90",
+        "@329": "lbl_80348F98",
+        "@378": "lbl_8034C568",
+        "@379": "lbl_8034C578",
+        "@380": "lbl_8034C580"
+      }
+    },
+    "psinterpret_data_802E8408": {
+      "symbols": [
+        "@1185",
+        "@1186",
+        "@1223"
+      ],
+      "exports": {
+        "@1185": "lbl_802E8408",
+        "@1186": "lbl_802E8414",
+        "@1223": "lbl_802E843C"
+      },
+      "align": {
+        "@1186": 4,
+        "@1223": 4
+      }
+    },
+    "psinterpret_sdata_80348F90": {
+      "symbols": [
+        "@328",
+        "@329",
+        "@1224"
+      ],
+      "exports": {
+        "@328": "lbl_80348F90",
+        "@329": "lbl_80348F98",
+        "@1224": "lbl_80348FA0"
+      },
+      "align": {
+        "@329": 4,
+        "@1224": 4
+      }
+    },
+    "psinterpret_sdata2_8034C560": {
+      "symbols": [
+        "@375",
+        "@378",
+        "@376",
+        "@377",
+        "@379",
+        "@380",
+        "@381",
+        "@382"
+      ],
+      "exports": {
+        "@375": "lbl_8034C560",
+        "@378": "lbl_8034C568",
+        "@376": "lbl_8034C56C",
+        "@377": "lbl_8034C570",
+        "@379": "lbl_8034C578",
+        "@380": "lbl_8034C580",
+        "@381": "lbl_8034C588",
+        "@382": "lbl_8034C590"
+      },
+      "align": {
+        "@379": 8
+      }
+    }
+  }
+}

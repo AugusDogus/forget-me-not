@@ -1,0 +1,23 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/s_data.c",
+  "units": {
+    "s_data": {
+      "symbols": [
+        "dataInitStack",
+        "InsertData",
+        "sndSetSampleDataUploadCallback",
+        "sndPushGroup",
+        "sndPopGroup",
+        "seqPlaySong",
+        "sndSeqPlayEx",
+        "gs",
+        "sp"
+      ],
+      "exports": {
+        "InsertData": "InsertData",
+        "gs": "lbl_80335DB8",
+        "sp": "lbl_803499F8"
+      }
+    }
+  }
+}

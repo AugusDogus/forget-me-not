@@ -1,0 +1,56 @@
+{
+  "source": "game/methods/Logic80178558.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80178558": {
+      "symbols": [
+        "InitializeWithArena__6MemoryFPUcUlPUcUl"
+      ]
+    },
+    "Logic_8017860C": {
+      "symbols": [
+        "Allocate__FUlPCcl"
+      ]
+    },
+    "Logic_801786D4": {
+      "symbols": [
+        "AllocateHighArenaBlock"
+      ]
+    },
+    "Logic_801787F0": {
+      "symbols": [
+        "AllocateArrayBlock"
+      ]
+    },
+    "Logic_80179520": {
+      "symbols": [
+        "__nw__FUlPv"
+      ],
+      "exports": {
+        "__nw__FUlPv": "PlacementNew"
+      }
+    },
+    "ArenaCounters": {
+      "symbols": [
+        "arenasFragmented",
+        "lowArenaFragmented",
+        "highArenaFragmented",
+        "lowArenaAllocationCount",
+        "lbl_80349490",
+        "highArenaAllocationCount",
+        "peakHighArenaAllocationCount"
+      ],
+      "align": {
+        "lowArenaAllocationCount": 4
+      },
+      "exports": {
+        "arenasFragmented": "lbl_80349488",
+        "lowArenaFragmented": "lbl_80349489",
+        "highArenaFragmented": "lbl_8034948A"
+      }
+    }
+  }
+}

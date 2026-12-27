@@ -1,0 +1,64 @@
+{
+  "source": "game/methods/Logic800B48F4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800B48F4": {
+      "symbols": [
+        "ApplyCompanionAutoFeeding"
+      ]
+    },
+    "Logic_800B4ADC": {
+      "symbols": [
+        "ApplyCompanionBrushing"
+      ]
+    },
+    "Logic_800B4C58": {
+      "symbols": [
+        "ApplyCompanionWashing"
+      ]
+    },
+    "Logic_800B4DDC": {
+      "symbols": [
+        "ApplyCompanionMedicine"
+      ]
+    },
+    "Logic_800B4F28": {
+      "symbols": [
+        "ResolveCompanionAffectionInteraction"
+      ]
+    },
+    "Logic_800B5464": {
+      "symbols": [
+        "SetCompanionAffectionReaction"
+      ]
+    },
+    "Logic_800B559C": {
+      "symbols": [
+        "SetCompanionAnnoyanceReaction"
+      ]
+    },
+    "Logic_800B5754": {
+      "symbols": [
+        "ResolveCompanionShownItemReaction"
+      ]
+    },
+    "Logic_800B60E0": {
+      "symbols": [
+        "ApplyCompanionAnnoyancePenalty"
+      ]
+    },
+    "Logic_800B62BC": {
+      "symbols": [
+        "UpdateSheepWoolGrade"
+      ]
+    },
+    "Logic_800B6830": {
+      "symbols": [
+        "ShouldSheepChaseTarget"
+      ]
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "source": "wlp2/methods/States000113E0.cpp",
+  "units": {
+    "States_000113E0": {
+      "symbols": [
+        "EndRoomFacilityUpdate"
+      ],
+      "imports": {
+        "roomObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "States_00011500": {
+      "symbols": [
+        "HandleRoomFacilityEvent"
+      ],
+      "imports": {
+        "roomObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "States_00011EF8": {
+      "symbols": [
+        "AdvanceRoomFacilityDialogue"
+      ],
+      "imports": {
+        "roomObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "States_000120D4": {
+      "symbols": [
+        "DispatchRoomFacilityAfterAnimation"
+      ],
+      "imports": {
+        "roomObjectFacilityTable": "lbl_3_data_5CF0",
+        "RequestSceneChange": "Request__15SceneControllerFib"
+      }
+    },
+    "States_000129FC": {
+      "symbols": [
+        "AdvanceRoomSleepDialogue"
+      ],
+      "imports": {
+        "roomObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "States_00012CE4": {
+      "symbols": [
+        "AwaitRoomTelevisionEntryFade"
+      ],
+      "imports": {
+        "roomObjectFacilityTable": "lbl_3_data_5CF0",
+        "IsScreenFading": "IsFading__10ScreenFadeCFv",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "States_00012D68": {
+      "symbols": [
+        "ReleaseRoomTelevisionTasks"
+      ],
+      "imports": {
+        "@92": "lbl_3_rodata_18F8",
+        "roomObjectFacilityTable": "lbl_3_data_5CF0",
+        "IsScreenFading": "IsFading__10ScreenFadeCFv",
+        "StartScreenFadeToColor": "Start__10ScreenFadeF8_GXColorfbb",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "States_00013B88": {
+      "symbols": [
+        "FinishRoomChildScheduleMessage"
+      ],
+      "imports": {
+        "roomObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "States_00013C4C": {
+      "symbols": [
+        "HandleRoomScheduleEventReply"
+      ],
+      "imports": {
+        "roomObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "States_00013DC0": {
+      "symbols": [
+        "FinishRoomScheduleEventMessage"
+      ],
+      "imports": {
+        "roomObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "States_00013E40": {
+      "symbols": [
+        "ResetRoomItemBoxState"
+      ],
+      "imports": {
+        "roomObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "States_00014738": {
+      "symbols": [
+        "WaitForRoomItemBoxDialogue"
+      ],
+      "imports": {
+        "roomObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "States_00014A8C": {
+      "symbols": [
+        "RequestRoomRecordReturn"
+      ],
+      "imports": {
+        "roomObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "States_0001553C": {
+      "symbols": [
+        "WaitForRoomIncubationMessage"
+      ],
+      "imports": {
+        "roomObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "States_000167EC": {
+      "symbols": [
+        "PollRoomSupplyQuantityPrompt"
+      ],
+      "imports": {
+        "roomObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "States_00016A94": {
+      "symbols": [
+        "PollRoomSupplyQuantity"
+      ],
+      "imports": {
+        "roomObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "States_000171D4": {
+      "symbols": [
+        "PollRoomSupplyCapacityWarning"
+      ],
+      "imports": {
+        "roomObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "States_00017950": {
+      "symbols": [
+        "HandleRoomRecordPlayerEvent"
+      ],
+      "imports": {
+        "roomObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "States_00017D34": {
+      "symbols": [
+        "HandleRoomFodderStorageEvent"
+      ],
+      "imports": {
+        "roomObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "States_00017F0C": {
+      "symbols": [
+        "StartRoomEggIncubation"
+      ],
+      "imports": {
+        "roomObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

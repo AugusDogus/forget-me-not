@@ -1,0 +1,89 @@
+{
+  "source": "game/methods/Operations801A03E4.cpp",
+  "units": {
+    "Operations_801A67A8": {
+      "symbols": [
+        "ConstructMotionBlend"
+      ],
+      "imports": {
+        "CreateAnimationPlayback": "CreatePlayback__FPP8Playback"
+      }
+    },
+    "Operations_801A6B80": {
+      "symbols": [
+        "AdvanceMotionBlend"
+      ],
+      "imports": {
+        "AdvancePlayback": "Advance__8PlaybackFv"
+      }
+    },
+    "Operations_801A892C": {
+      "symbols": [
+        "GetRoomDialogueVariant"
+      ]
+    },
+    "Operations_801A8A74": {
+      "symbols": [
+        "GetRoomDialogueResponseAction",
+        "GetRoomDialogueResponseValue"
+      ]
+    },
+    "Operations_801A8AD8": {
+      "symbols": [
+        "GetRoomDialogueOptionValue",
+        "IsRoomDialogueEnd",
+        "GetDigItem",
+        "GetDigTablet"
+      ]
+    },
+    "Operations_801A8D30": {
+      "symbols": [
+        "__ct__12LinkProtocolFv"
+      ],
+      "exports": {
+        "__ct__12LinkProtocolFv": "fn_801A8D30"
+      },
+      "imports": {
+        "__vt__12LinkProtocol": "lbl_802DF628",
+        "__vt__13LinkInterface": "lbl_802DF72C"
+      }
+    },
+    "Operations_801A9248": {
+      "symbols": [
+        "UpdateLinkConfirmation"
+      ]
+    },
+    "Operations_801A9598": {
+      "symbols": [
+        "UpdateLinkErrorStage"
+      ]
+    },
+    "Operations_801AA968": {
+      "symbols": [
+        "GetGbaLinkResponse"
+      ]
+    },
+    "Operations_801AE7F0": {
+      "symbols": [
+        "ApplyWaveLayer"
+      ]
+    },
+    "Operations_801AEE90": {
+      "symbols": [
+        "ConstructShadowShader"
+      ]
+    },
+    "LinkInterfaceTable": {
+      "symbols": [
+        "__vt__13LinkInterface"
+      ],
+      "exports": {
+        "__vt__13LinkInterface": "lbl_802DF72C"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "source": "game/methods/States80031F78.cpp",
+  "units": {
+    "States_80031F78": {
+      "symbols": [
+        "AdvancePlayerState"
+      ],
+      "imports": {
+        "objectSyosakuStateTable": "lbl_802A3AA8"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

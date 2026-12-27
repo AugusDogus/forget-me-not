@@ -1,0 +1,50 @@
+{
+  "source": "wlp0/methods/Updates000241F0.cpp",
+  "units": {
+    "Updates_000241F0": {
+      "symbols": [
+        "StartMiniFacilitySceneFade"
+      ],
+      "imports": {
+        "@40": "lbl_1_rodata_1E98",
+        "@57": "lbl_1_rodata_1E94",
+        "gClockAlias": "gClock"
+      }
+    },
+    "Updates_00024C74": {
+      "symbols": [
+        "StartMiniTelevisionEntryFade"
+      ],
+      "imports": {
+        "@61": "lbl_1_rodata_1EB0",
+        "@69": "lbl_1_rodata_1EA8",
+        "gClockAlias": "gClock"
+      }
+    },
+    "Updates_00027120": {
+      "symbols": [
+        "RefillMiniCoopFeed"
+      ]
+    },
+    "FacilityFadeOut": {
+      "symbols": [
+        "@40"
+      ],
+      "exports": {
+        "@40": "lbl_1_rodata_1E98"
+      }
+    },
+    "FacilityExitFade": {
+      "symbols": [
+        "@61"
+      ],
+      "exports": {
+        "@61": "lbl_1_rodata_1EB0"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

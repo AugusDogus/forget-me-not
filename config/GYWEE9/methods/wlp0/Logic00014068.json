@@ -1,0 +1,31 @@
+{
+  "source": "wlp0/methods/Logic00014068.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_00014068": {
+      "symbols": [
+        "FindBoardTriangleAtCursor"
+      ]
+    },
+    "Logic_00014238": {
+      "symbols": [
+        "FindNearestBoardTriangleEdge",
+        "@131",
+        "@132"
+      ],
+      "exports": {
+        "@131": "lbl_1_rodata_5E8",
+        "@132": "lbl_1_rodata_5EC"
+      }
+    },
+    "Logic_000143F8": {
+      "symbols": [
+        "FindBoardEdgeAtCursor"
+      ]
+    }
+  }
+}

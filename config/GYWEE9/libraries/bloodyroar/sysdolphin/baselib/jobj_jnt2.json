@@ -1,0 +1,36 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/jobj.c",
+  "extra_cflags": [
+    "-inline deferred"
+  ],
+  "units": {
+    "jobj_jnt2_8021051C": {
+      "symbols": [
+        "resolveIKJoint2"
+      ],
+      "imports": {
+        "lbl_8017B300": "lbl_80296A88",
+        "@1310": "lbl_8034C340",
+        "@1251": "lbl_80348E18",
+        "@1530": "lbl_80348E2C",
+        "@1425": "lbl_8034C35C",
+        "@1426": "lbl_8034C330",
+        "@1427": "lbl_8034C348",
+        "@1428": "lbl_8034C360",
+        "@1531": "lbl_80348E30",
+        "@1532": "lbl_8034C370",
+        "@1533": "lbl_8034C374"
+      }
+    },
+    "jobj_jnt2_sdata2_8034C370": {
+      "symbols": [
+        "@1532",
+        "@1533"
+      ],
+      "exports": {
+        "@1532": "lbl_8034C370",
+        "@1533": "lbl_8034C374"
+      }
+    }
+  }
+}

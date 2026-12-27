@@ -1,0 +1,50 @@
+{
+  "source": "wlp0/methods/Actions00028308.cpp",
+  "units": {
+    "Actions_00028308": {
+      "symbols": [
+        "UpdateMiniSupplyChoiceMenu"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Actions_00028430": {
+      "symbols": [
+        "DrawMiniSupplyChoiceMenu"
+      ]
+    },
+    "Actions_00028A34": {
+      "symbols": [
+        "UpdateMiniSupplyQuantityMenu"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Actions_00028B80": {
+      "symbols": [
+        "DrawMiniSupplyQuantityMenu"
+      ]
+    },
+    "Actions_0002A87C": {
+      "symbols": [
+        "UpdateMiniFacilityTreeMenu"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Actions_0002ABA4": {
+      "symbols": [
+        "DrawMiniFacilityTreeMenu"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

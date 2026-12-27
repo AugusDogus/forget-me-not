@@ -1,0 +1,13 @@
+{
+  "source": "libs/kar/src/sysdolphin/psinterpret.c",
+  "units": {
+    "psinterpret": {
+      "symbols": [
+        "kar_psinterpret__near_80430270"
+      ],
+      "imports": {
+        "lbl_805DCDD0": "lbl_80348FA8"
+      }
+    }
+  }
+}

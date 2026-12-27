@@ -1,0 +1,155 @@
+{
+  "source": "game/methods/Logic8018B36C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8018B36C": {
+      "symbols": [
+        "__dt__10StreamListFv"
+      ],
+      "exports": {
+        "__dt__10StreamListFv": "DestroyAudioStreamGroup"
+      },
+      "imports": {
+        "__vt__10StreamList": "lbl_802CAEDC",
+        "__vt__31IntrusiveList<14STMControlMono>": "lbl_802CAF00",
+        "ClearLinks__31IntrusiveList<14STMControlMono>Fv": "ClearMonoStreamLinks",
+        "__vt__26ListNode<14STMControlMono>": "lbl_802CAEF4",
+        "Detach__26ListNode<14STMControlMono>Fv": "DetachMonoStreamNode",
+        "__vt__22ListNode<10StreamList>": "lbl_802CAF0C",
+        "Detach__22ListNode<10StreamList>Fv": "DetachStreamGroupNode"
+      }
+    },
+    "Logic_8018B47C": {
+      "symbols": [
+        "AreAllStreamChannelsNonIdle"
+      ]
+    },
+    "Logic_8018B4B8": {
+      "symbols": [
+        "AllocateStreamChannels"
+      ]
+    },
+    "Logic_8018B57C": {
+      "symbols": [
+        "SetStreamChannelVolume"
+      ]
+    },
+    "Logic_8018B5D8": {
+      "symbols": [
+        "StartStreamChannels"
+      ]
+    },
+    "Logic_8018B63C": {
+      "symbols": [
+        "StopStreamChannels"
+      ]
+    },
+    "Logic_8018B6E4": {
+      "symbols": [
+        "__ct__14STMControlMonoFPcP10StreamListP9DspHeaderssPUl"
+      ],
+      "exports": {
+        "__ct__14STMControlMonoFPcP10StreamListP9DspHeaderssPUl": "fn_8018B6E4"
+      },
+      "imports": {
+        "__vt__26ListNode<14STMControlMono>": "lbl_802CAEF4",
+        "__vt__14STMControlMono": "lbl_802CAEB8"
+      }
+    },
+    "Logic_8018B830": {
+      "symbols": [
+        "__dt__14STMControlMonoFv"
+      ],
+      "exports": {
+        "__dt__14STMControlMonoFv": "DestroyMonoStream"
+      },
+      "imports": {
+        "__vt__14STMControlMono": "lbl_802CAEB8",
+        "__vt__26ListNode<14STMControlMono>": "lbl_802CAEF4",
+        "Detach__26ListNode<14STMControlMono>Fv": "DetachMonoStreamNode"
+      }
+    },
+    "Logic_8018B948": {
+      "symbols": [
+        "AllocateMonoStream"
+      ],
+      "imports": {
+        "@208": "lbl_802CAE40"
+      }
+    },
+    "Logic_8018BB30": {
+      "symbols": [
+        "RefillMonoStream"
+      ]
+    },
+    "Logic_8018BE38": {
+      "symbols": [
+        "Complete__14STMControlMonoFP7DvdFilel10DvdCommand"
+      ],
+      "exports": {
+        "Complete__14STMControlMonoFP7DvdFilel10DvdCommand": "CompleteMonoStreamDvdRead"
+      },
+      "imports": {
+        "@332": "lbl_802CAE58"
+      }
+    },
+    "Logic_8018BFE0": {
+      "symbols": [
+        "PrimeMonoStream"
+      ]
+    },
+    "Logic_8018C18C": {
+      "symbols": [
+        "ActivateMonoStream"
+      ]
+    },
+    "Logic_8018C388": {
+      "symbols": [
+        "StopMonoStream"
+      ]
+    },
+    "SoundControlMessages": {
+      "symbols": [
+        "@208",
+        "@332"
+      ],
+      "exports": {
+        "@208": "lbl_802CAE40",
+        "@332": "lbl_802CAE58"
+      },
+      "align": {
+        ".data": 16
+      }
+    },
+    "StreamControlTables": {
+      "symbols": [
+        "__vt__14STMControlMono",
+        "__vt__10StreamList",
+        "__vt__26ListNode<14STMControlMono>",
+        "__vt__31IntrusiveList<14STMControlMono>",
+        "__vt__22ListNode<10StreamList>"
+      ],
+      "exports": {
+        "__vt__14STMControlMono": "lbl_802CAEB8",
+        "__vt__10StreamList": "lbl_802CAEDC",
+        "__vt__26ListNode<14STMControlMono>": "lbl_802CAEF4",
+        "__vt__31IntrusiveList<14STMControlMono>": "lbl_802CAF00",
+        "__vt__22ListNode<10StreamList>": "lbl_802CAF0C"
+      },
+      "imports": {
+        "@20@__dt__14STMControlMonoFv": "fn_8018E038",
+        "@20@Complete__14STMControlMonoFP7DvdFilel10DvdCommand": "fn_8018E040",
+        "Complete__14STMControlMonoFP7DvdFilel10DvdCommand": "CompleteMonoStreamDvdRead",
+        "__dt__14STMControlMonoFv": "DestroyMonoStream",
+        "@20@__dt__10StreamListFv": "fn_8018E030",
+        "__dt__10StreamListFv": "DestroyAudioStreamGroup",
+        "__dt__26ListNode<14STMControlMono>Fv": "fn_8018D654",
+        "__dt__31IntrusiveList<14STMControlMono>Fv": "fn_8018D5C0",
+        "__dt__22ListNode<10StreamList>Fv": "fn_8018D6B0"
+      }
+    }
+  }
+}

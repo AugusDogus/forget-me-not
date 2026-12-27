@@ -1,0 +1,14 @@
+{
+  "source": "game/methods/Updates80006544.cpp",
+  "units": {
+    "Updates_80006544": {
+      "symbols": [
+        "HasFreeMapItemSlot",
+        "HasFreeMapDropSlot"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

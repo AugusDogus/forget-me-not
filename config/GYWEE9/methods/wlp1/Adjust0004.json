@@ -1,0 +1,34 @@
+{
+  "source": "wlp1/methods/Adjust0004.cpp",
+  "units": {
+    "Adjust_00027B3C": {
+      "symbols": [
+        "@24@Dispatch__13Entry_2_27B3CFv",
+        "@24@Dispatch__13Entry_2_27B44Fv",
+        "@48@Dispatch__13Entry_2_27B4CFv",
+        "@72@Dispatch__13Entry_2_27B54Fv",
+        "@18352@32@Dispatch__13Entry_2_27B5CFv",
+        "@18352@32@Dispatch__13Entry_2_27B70Fv",
+        "@18352@32@Dispatch__13Entry_2_27B84Fv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_2_27B3CFv": "DrawOrderMenu",
+        "Dispatch__13Entry_2_27B44Fv": "DestroyOrderMenu",
+        "Dispatch__13Entry_2_27B4CFv": "DestroyOrderMenu",
+        "Dispatch__13Entry_2_27B54Fv": "DestroyOrderMenu",
+        "Dispatch__13Entry_2_27B5CFv": "HandleOrderMenuChoice",
+        "Dispatch__13Entry_2_27B70Fv": "ShowOrderMenuMessage",
+        "Dispatch__13Entry_2_27B84Fv": "DestroyOrderMenu"
+      },
+      "exports": {
+        "@24@Dispatch__13Entry_2_27B3CFv": "fn_2_27B3C",
+        "@24@Dispatch__13Entry_2_27B44Fv": "fn_2_27B44",
+        "@48@Dispatch__13Entry_2_27B4CFv": "fn_2_27B4C",
+        "@72@Dispatch__13Entry_2_27B54Fv": "fn_2_27B54",
+        "@18352@32@Dispatch__13Entry_2_27B5CFv": "fn_2_27B5C",
+        "@18352@32@Dispatch__13Entry_2_27B70Fv": "fn_2_27B70",
+        "@18352@32@Dispatch__13Entry_2_27B84Fv": "fn_2_27B84"
+      }
+    }
+  }
+}

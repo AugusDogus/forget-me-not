@@ -1,0 +1,11 @@
+{
+  "source": "game/LocationAvailable.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "LocationAvailable": {
+      "symbols": [
+        "LocationAvailable__Fl"
+      ]
+    }
+  }
+}

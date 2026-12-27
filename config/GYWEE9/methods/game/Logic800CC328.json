@@ -1,0 +1,66 @@
+{
+  "source": "game/methods/Logic800CC328.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800CC328": {
+      "symbols": [
+        "SelectNextCowStatusMessage"
+      ]
+    },
+    "Logic_800CC928": {
+      "symbols": [
+        "SelectCowCalvingMessage"
+      ]
+    },
+    "Logic_800CCA80": {
+      "symbols": [
+        "StartNaturalCowPregnancy"
+      ]
+    },
+    "Logic_800CCB38": {
+      "symbols": [
+        "StartOrderedCowPregnancy"
+      ]
+    },
+    "Logic_800CCD54": {
+      "symbols": [
+        "IsCowInEarlyPregnancy"
+      ]
+    },
+    "Logic_800CCE1C": {
+      "symbols": [
+        "RollCowBreedingSuccess",
+        "@489",
+        "@488"
+      ],
+      "exports": {
+        "@489": "jumptable_802B8088",
+        "@488": "jumptable_802B80D8"
+      }
+    },
+    "Logic_800CD028": {
+      "symbols": [
+        "CheckCalfBarnApproach"
+      ],
+      "imports": {
+        "@511": "lbl_8034AADC",
+        "@512": "lbl_8034AAD8",
+        "barnEntrance": "lbl_80251070",
+        "barnTarget": "lbl_8025107C"
+      }
+    },
+    "BarnPoints": {
+      "symbols": [
+        "barnEntrance",
+        "barnTarget"
+      ],
+      "exports": {
+        "barnEntrance": "lbl_80251070",
+        "barnTarget": "lbl_8025107C"
+      }
+    }
+  }
+}

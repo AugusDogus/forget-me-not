@@ -1,0 +1,27 @@
+{
+  "source": "game/ResidentSlot.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "ResidentSlot": {
+      "symbols": [
+        "Slot__10RoomActorsFl",
+        "ActorId__10RoomActorsFl"
+      ]
+    },
+    "ResidentSlot_8007962C": {
+      "symbols": [
+        "LookupSlot__10RoomActorsFl",
+        "LookupId__10RoomActorsFl",
+        "residentIds",
+        "residentSlots"
+      ],
+      "align": {
+        ".rodata": 4
+      },
+      "exports": {
+        "residentIds": "residentIds",
+        "residentSlots": "residentSlots"
+      }
+    }
+  }
+}

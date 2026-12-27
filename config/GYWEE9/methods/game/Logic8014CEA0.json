@@ -1,0 +1,23 @@
+{
+  "source": "game/methods/Logic8014CEA0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8014CEA0": {
+      "symbols": [
+        "SetSoundKeyVolume"
+      ],
+      "imports": {
+        "@73": "lbl_8034B56C",
+        "@74": "lbl_8034B568"
+      }
+    },
+    "Logic_8014D0CC": {
+      "symbols": [
+        "IsSoundKeyPlaying"
+      ]
+    }
+  }
+}

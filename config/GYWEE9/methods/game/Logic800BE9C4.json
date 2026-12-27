@@ -1,0 +1,29 @@
+{
+  "source": "game/methods/Logic800BE9C4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800BE9C4": {
+      "symbols": [
+        "ScheduleBirdRestDeadlines"
+      ]
+    },
+    "Logic_800BEA68": {
+      "symbols": [
+        "ChooseLaidEggItem"
+      ]
+    },
+    "Logic_800BEEB8": {
+      "symbols": [
+        "ScheduleHenEgg"
+      ]
+    },
+    "Logic_800BEF34": {
+      "symbols": [
+        "RollBirdIllness"
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "source": "wlp0/methods/Logic00016628.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00016628": {
+      "symbols": [
+        "BuildBoardSpansByQ"
+      ]
+    },
+    "Logic_00016850": {
+      "symbols": [
+        "BuildBoardSpansByR"
+      ]
+    },
+    "Logic_00016A78": {
+      "symbols": [
+        "BuildBoardSpansByS"
+      ]
+    }
+  }
+}

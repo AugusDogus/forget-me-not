@@ -1,0 +1,17 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/CheapReverb/creverb.c",
+  "units": {
+    "creverb": {
+      "symbols": [
+        "HandleReverb",
+        "ReverbSTDCallback",
+        "value0_3",
+        "value0_6",
+        "i2fMagic"
+      ],
+      "exports": {
+        "HandleReverb": "CheapHandleReverb"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "source": "game/methods/Effects800F9DF0.cpp",
+  "units": {
+    "Effects_800F9DF0": {
+      "symbols": [
+        "ApplyMapLampMaterials"
+      ],
+      "imports": {
+        "BindPreloadedGplTexture": "BindPreloaded__11GplResourceFUlP9_GXTexObjUlUl",
+        "SetGplMaterialHook": "SetHook__11GplResourceFUlP12MaterialHook",
+        "BindGplSlotPalette": "Bind__11GplResourceFUlP14TexturePalette"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O4,s -opt noprop"
+  ]
+}

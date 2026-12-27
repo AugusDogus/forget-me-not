@@ -1,0 +1,159 @@
+{
+  "source": "wlp0/methods/States000009B4.cpp",
+  "units": {
+    "States_000009B4": {
+      "symbols": [
+        "EnterMinigameTimerState",
+        "BeginMinigameTimerUpdate"
+      ],
+      "imports": {
+        "miniCommonTable0": "lbl_1_data_60",
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "States_00001630": {
+      "symbols": [
+        "DispatchMinigameWaitEvent",
+        "EnterMinigameWaitState"
+      ],
+      "imports": {
+        "miniCommonTable1": "lbl_1_data_108"
+      }
+    },
+    "States_00002B68": {
+      "symbols": [
+        "EnterTombSceneState",
+        "DispatchTombSceneEvent"
+      ],
+      "imports": {
+        "sceneTombTable": "lbl_1_data_520"
+      }
+    },
+    "States_00002C94": {
+      "symbols": [
+        "WaitForTombIntro"
+      ],
+      "imports": {
+        "sceneTombTable": "lbl_1_data_520"
+      }
+    },
+    "States_00002D88": {
+      "symbols": [
+        "HandleTombPauseInput"
+      ],
+      "imports": {
+        "sceneTombTable": "lbl_1_data_520"
+      }
+    },
+    "States_00002E6C": {
+      "symbols": [
+        "UpdateTombResume"
+      ],
+      "imports": {
+        "sceneTombTable": "lbl_1_data_520"
+      }
+    },
+    "States_000032B0": {
+      "symbols": [
+        "WaitForTombScoreDialogue"
+      ],
+      "imports": {
+        "sceneTombTable": "lbl_1_data_520"
+      }
+    },
+    "States_0000340C": {
+      "symbols": [
+        "UpdateTombSuccessAction"
+      ],
+      "imports": {
+        "sceneTombTable": "lbl_1_data_520"
+      }
+    },
+    "States_000036E4": {
+      "symbols": [
+        "WaitForTombTimeoutDialogue"
+      ],
+      "imports": {
+        "sceneTombTable": "lbl_1_data_520"
+      }
+    },
+    "States_00003778": {
+      "symbols": [
+        "WaitForTombSuccessDialogue"
+      ],
+      "imports": {
+        "sceneTombTable": "lbl_1_data_520"
+      }
+    },
+    "States_0000385C": {
+      "symbols": [
+        "WaitForTombSuccessEffects"
+      ],
+      "imports": {
+        "sceneTombTable": "lbl_1_data_520"
+      }
+    },
+    "States_00004890": {
+      "symbols": [
+        "EnterBoardSceneState"
+      ],
+      "imports": {
+        "sceneBoardTable": "lbl_1_data_814"
+      }
+    },
+    "States_00004FD4": {
+      "symbols": [
+        "UpdateBoardPause",
+        "ResumeBoardGame"
+      ],
+      "imports": {
+        "sceneBoardTable": "lbl_1_data_814"
+      }
+    },
+    "States_0000555C": {
+      "symbols": [
+        "UpdateBoardTutorial"
+      ],
+      "imports": {
+        "sceneBoardTable": "lbl_1_data_814"
+      }
+    },
+    "States_0000565C": {
+      "symbols": [
+        "UpdateBoardTutorialIntro"
+      ],
+      "imports": {
+        "sceneBoardTable": "lbl_1_data_814"
+      }
+    },
+    "States_0000571C": {
+      "symbols": [
+        "HandleBoardTutorialRepeat"
+      ],
+      "imports": {
+        "sceneBoardTable": "lbl_1_data_814"
+      }
+    },
+    "States_00005900": {
+      "symbols": [
+        "HandleBoardTutorialChoice"
+      ],
+      "imports": {
+        "sceneBoardTable": "lbl_1_data_814"
+      }
+    },
+    "States_00006A70": {
+      "symbols": [
+        "ExitBoardAfterResults"
+      ],
+      "imports": {
+        "sceneBoardTable": "lbl_1_data_814"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

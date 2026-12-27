@@ -1,0 +1,52 @@
+{
+  "source": "wlp1/methods/Updates00041E44.cpp",
+  "units": {
+    "Updates_00041E44": {
+      "symbols": [
+        "VerifySaveFileChecksum"
+      ]
+    },
+    "Updates_00042300": {
+      "symbols": [
+        "StoreSaveFileChecksum"
+      ]
+    },
+    "Updates_00042EC8": {
+      "symbols": [
+        "ShutdownMoviePlayer"
+      ]
+    },
+    "Updates_0004385C": {
+      "symbols": [
+        "StopMoviePlayback"
+      ],
+      "imports": {
+        "VISetPreRetraceCallback": "VISetPostRetraceCallback"
+      }
+    },
+    "Updates_00043F28": {
+      "symbols": [
+        "RecycleUsedMovieFrames"
+      ]
+    },
+    "Updates_00044DBC": {
+      "symbols": [
+        "CancelMovieReadThread"
+      ]
+    },
+    "Updates_00045140": {
+      "symbols": [
+        "CancelMovieVideoThread"
+      ]
+    },
+    "Updates_000456AC": {
+      "symbols": [
+        "CancelMovieAudioThread"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

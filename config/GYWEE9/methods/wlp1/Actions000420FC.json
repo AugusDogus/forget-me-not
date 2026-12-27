@@ -1,0 +1,18 @@
+{
+  "source": "wlp1/methods/Actions000420FC.cpp",
+  "units": {
+    "Actions_000420FC": {
+      "symbols": [
+        "WriteSaveFileHeader"
+      ]
+    },
+    "Actions_000458F4": {
+      "symbols": [
+        "PopDecodedMovieAudioBuffer"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

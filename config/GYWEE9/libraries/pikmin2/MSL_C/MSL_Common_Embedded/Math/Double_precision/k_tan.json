@@ -1,0 +1,53 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/MSL_C/MSL_Common_Embedded/Math/Double_precision/k_tan.c",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-str reuse,readonly",
+    "-inline deferred"
+  ],
+  "units": {
+    "k_tan": {
+      "symbols": [
+        "__kernel_tan"
+      ],
+      "imports": {
+        "@105": "lbl_8034CB58",
+        "@106": "lbl_8034CB60",
+        "@107": "lbl_8034CB68",
+        "@108": "lbl_8034CB70",
+        "@109": "lbl_8034CB78",
+        "@110": "lbl_8034CB80",
+        "@112": "lbl_8034CB88",
+        "T": "lbl_80296F78"
+      }
+    },
+    "k_tan_rodata_80296F78": {
+      "symbols": [
+        "T"
+      ],
+      "exports": {
+        "T": "lbl_80296F78"
+      }
+    },
+    "k_tan_sdata2_8034CB58": {
+      "symbols": [
+        "@105",
+        "@106",
+        "@107",
+        "@108",
+        "@109",
+        "@110",
+        "@112"
+      ],
+      "exports": {
+        "@105": "lbl_8034CB58",
+        "@106": "lbl_8034CB60",
+        "@107": "lbl_8034CB68",
+        "@108": "lbl_8034CB70",
+        "@109": "lbl_8034CB78",
+        "@110": "lbl_8034CB80",
+        "@112": "lbl_8034CB88"
+      }
+    }
+  }
+}

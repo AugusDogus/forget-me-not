@@ -1,0 +1,40 @@
+{
+  "source": "game/methods/Destroy8008.cpp",
+  "units": {
+    "Destroy_800824F8": {
+      "symbols": [
+        "__dt__14Class_802AB6E0Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802AB6E0": "lbl_802AB6E0"
+      },
+      "exports": {
+        "__dt__14Class_802AB6E0Fv": "fn_800824F8"
+      }
+    },
+    "Destroy_80083DD4": {
+      "symbols": [
+        "__dt__14Class_802AB92CFv"
+      ],
+      "imports": {
+        "__vt__14Class_802979B8": "__vt__19ListNode<8DrawTask>",
+        "__vt__14Class_802979A4": "__vt__8DrawTask",
+        "__vt__14Class_802AB92C": "lbl_802AB92C"
+      },
+      "exports": {
+        "__dt__14Class_802AB92CFv": "fn_80083DD4"
+      }
+    },
+    "Destroy_8008E348": {
+      "symbols": [
+        "__dt__14Class_802ADC6CFv"
+      ],
+      "imports": {
+        "__vt__14Class_802ADC6C": "lbl_802ADC6C"
+      },
+      "exports": {
+        "__dt__14Class_802ADC6CFv": "fn_8008E348"
+      }
+    }
+  }
+}

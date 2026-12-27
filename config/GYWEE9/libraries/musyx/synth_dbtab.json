@@ -1,0 +1,10 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/synth_dbtab.c",
+  "units": {
+    "synth_dbtab": {
+      "symbols": [
+        ".data"
+      ]
+    }
+  }
+}

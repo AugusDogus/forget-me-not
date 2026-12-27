@@ -1,0 +1,24 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/os/OSLink.c",
+  "units": {
+    "OSLink_801B4580": {
+      "symbols": [
+        "Link"
+      ],
+      "exports": {
+        "Link": "Link"
+      },
+      "imports": {
+        "Relocate": "Relocate"
+      }
+    },
+    "OSLink_801B4860": {
+      "symbols": [
+        "OSLink"
+      ],
+      "imports": {
+        "Link": "Link"
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "source": "wlp1/methods/Adjust0003.cpp",
+  "units": {
+    "Adjust_0001C264": {
+      "symbols": [
+        "@24@Dispatch__13Entry_2_1C264Fv",
+        "@24@Dispatch__13Entry_2_1C26CFv",
+        "@48@Dispatch__13Entry_2_1C274Fv",
+        "@72@Dispatch__13Entry_2_1C27CFv",
+        "@31180@32@Dispatch__13Entry_2_1C284Fv",
+        "@31180@32@Dispatch__13Entry_2_1C298Fv",
+        "@31180@32@Dispatch__13Entry_2_1C2ACFv",
+        "@31180@32@Dispatch__13Entry_2_1C2C0Fv",
+        "@31180@32@Dispatch__13Entry_2_1C2D4Fv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_2_1C264Fv": "OnShopMenuDraw",
+        "Dispatch__13Entry_2_1C26CFv": "DestroyShopMenu",
+        "Dispatch__13Entry_2_1C274Fv": "DestroyShopMenu",
+        "Dispatch__13Entry_2_1C27CFv": "DestroyShopMenu",
+        "Dispatch__13Entry_2_1C284Fv": "FinishShopMenuDialog",
+        "Dispatch__13Entry_2_1C298Fv": "StartShopMenuDialog",
+        "Dispatch__13Entry_2_1C2ACFv": "OpenShopMenuDialog",
+        "Dispatch__13Entry_2_1C2C0Fv": "HandleShopMenuDialogInput",
+        "Dispatch__13Entry_2_1C2D4Fv": "DestroyShopMenu"
+      },
+      "exports": {
+        "@24@Dispatch__13Entry_2_1C264Fv": "fn_2_1C264",
+        "@24@Dispatch__13Entry_2_1C26CFv": "fn_2_1C26C",
+        "@48@Dispatch__13Entry_2_1C274Fv": "fn_2_1C274",
+        "@72@Dispatch__13Entry_2_1C27CFv": "fn_2_1C27C",
+        "@31180@32@Dispatch__13Entry_2_1C284Fv": "fn_2_1C284",
+        "@31180@32@Dispatch__13Entry_2_1C298Fv": "fn_2_1C298",
+        "@31180@32@Dispatch__13Entry_2_1C2ACFv": "fn_2_1C2AC",
+        "@31180@32@Dispatch__13Entry_2_1C2C0Fv": "fn_2_1C2C0",
+        "@31180@32@Dispatch__13Entry_2_1C2D4Fv": "fn_2_1C2D4"
+      }
+    }
+  }
+}

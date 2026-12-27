@@ -1,0 +1,19 @@
+{
+  "source": "libs/bloodyroar/src/dolphin/gx/GXTransform.c",
+  "compiler": "GC/1.2.5",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "GXTransform": {
+      "symbols": [
+        "GXProject"
+      ],
+      "imports": {
+        "@11": "lbl_8034C010",
+        "@12": "lbl_8034C014",
+        "@13": "lbl_8034C018"
+      }
+    }
+  }
+}

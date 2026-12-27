@@ -1,0 +1,36 @@
+{
+  "source": "libs/kar/src/sysdolphin/texpdag.c",
+  "units": {
+    "texpdag_2": {
+      "symbols": [
+        "HSD_TExpColorOp",
+        "HSD_TExpAlphaOp"
+      ],
+      "imports": {
+        "@274": "lbl_80348F50",
+        "TExpAssertTevType": "lbl_802E7D48",
+        "TExpAssertTexp": "lbl_80348F58"
+      }
+    },
+    "texpdag_3": {
+      "symbols": [
+        "HSD_TExpColorIn"
+      ],
+      "imports": {
+        "@274": "lbl_80348F50",
+        "TExpAssertTevType": "lbl_802E7D48",
+        "TExpAssertTexp": "lbl_80348F58"
+      }
+    },
+    "texpdag_4": {
+      "symbols": [
+        "HSD_TExpAlphaIn"
+      ],
+      "imports": {
+        "@274": "lbl_80348F50",
+        "TExpAssertTevType": "lbl_802E7D48",
+        "TExpAssertTexp": "lbl_80348F58"
+      }
+    }
+  }
+}

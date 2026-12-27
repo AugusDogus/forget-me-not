@@ -1,0 +1,17 @@
+{
+  "source": "shared/methods/Logic80386CA4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00013D08": {
+      "symbols": [
+        "OpenMiniScheduleEventMessage"
+      ],
+      "exports": {
+        "OpenMiniScheduleEventMessage": "OpenRoomScheduleEventMessage"
+      }
+    }
+  }
+}

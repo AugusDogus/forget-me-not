@@ -1,0 +1,11 @@
+{
+  "source": "libs/kar/src/sysdolphin/pobj.c",
+  "compiler": "GC/1.2.5",
+  "units": {
+    "pobj": {
+      "symbols": [
+        "PObjUpdateFunc"
+      ]
+    }
+  }
+}

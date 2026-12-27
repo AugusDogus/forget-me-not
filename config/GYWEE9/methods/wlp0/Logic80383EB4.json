@@ -1,0 +1,25 @@
+{
+  "source": "shared/methods/Logic80383EB4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00022F14": {
+      "symbols": [
+        "DescribeMiniFacilityPrompt"
+      ],
+      "imports": {
+        "@160": "jumptable_1_data_79C0"
+      }
+    },
+    "FacilityPromptJumps": {
+      "symbols": [
+        "@160"
+      ],
+      "exports": {
+        "@160": "jumptable_1_data_79C0"
+      }
+    }
+  }
+}

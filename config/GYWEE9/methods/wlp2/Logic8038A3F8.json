@@ -1,0 +1,36 @@
+{
+  "source": "shared/methods/Logic8038A3F8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0001745C": {
+      "symbols": [
+        "DispatchMiniFacilityInteraction"
+      ],
+      "exports": {
+        "DispatchMiniFacilityInteraction": "DispatchRoomFacilityInteraction"
+      },
+      "imports": {
+        "miniObjectFacilityTable": "lbl_3_data_5CF0",
+        "facilityInteractionConfigs": "lbl_3_rodata_175C",
+        "@121": "jumptable_3_data_7344"
+      }
+    },
+    "Data_00007344": {
+      "symbols": [
+        "@121"
+      ],
+      "exports": {
+        "@121": "jumptable_3_data_7344"
+      },
+      "imports": {
+        "DispatchMiniFacilityInteraction": "DispatchRoomFacilityInteraction"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

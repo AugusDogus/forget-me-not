@@ -1,0 +1,13 @@
+{
+  "source": "libs/bloodyroar/src/dolphin/mtx/mtx.c",
+  "units": {
+    "mtx": {
+      "symbols": [
+        "PSMTXTranspose"
+      ],
+      "imports": {
+        "@6": "lbl_8034BE94"
+      }
+    }
+  }
+}

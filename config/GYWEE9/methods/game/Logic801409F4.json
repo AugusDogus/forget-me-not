@@ -1,0 +1,133 @@
+{
+  "source": "game/methods/Logic801409F4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "StarBufferRegistrations": {
+      "symbols": [
+        ".bss"
+      ],
+      "exports": {
+        "@176": "lbl_802FC348",
+        "@204": "lbl_802FC354"
+      }
+    },
+    "Logic_801409F4": {
+      "symbols": [
+        "__ct__13EffectArchiveFv"
+      ],
+      "exports": {
+        "__ct__13EffectArchiveFv": "fn_801409F4"
+      }
+    },
+    "Logic_80140B20": {
+      "symbols": [
+        "__ct__12EraseManagerFv"
+      ],
+      "imports": {
+        "__vt__12EraseManager": "lbl_802C3B34"
+      }
+    },
+    "Logic_80140CA0": {
+      "symbols": [
+        "__dt__12EraseManagerFv"
+      ],
+      "exports": {
+        "__dt__12EraseManagerFv": "DestroyEraseManager"
+      },
+      "imports": {
+        "__vt__12EraseManager": "lbl_802C3B34",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "Logic_80140DF0": {
+      "symbols": [
+        "InitializeEraseManager"
+      ],
+      "imports": {
+        "@197": "lbl_802C3B10",
+        "__vt__14Class_80299338": "lbl_80299338",
+        "__vt__14Class_802DFC00": "lbl_802DFC00",
+        "@198": "lbl_802C3B24",
+        "@200": "lbl_8034B474",
+        "@199": "lbl_8034B470",
+        "@201": "lbl_8034B478"
+      }
+    },
+    "Logic_80143650": {
+      "symbols": [
+        "__sinit_Logic801409F4_cpp",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_Logic801409F4_cpp": "fn_80143650"
+      },
+      "imports": {
+        "@176": "lbl_802FC348",
+        "firstBuffer": "backgroundStarFile",
+        "secondBuffer": "seasonalStarFile",
+        "@204": "lbl_802FC354"
+      },
+      "align": {
+        ".ctors": 4
+      }
+    },
+    "EraseState": {
+      "symbols": [
+        "lbl_803493F0"
+      ]
+    },
+    "StarBuffers": {
+      "symbols": [
+        "firstBuffer",
+        "secondBuffer"
+      ],
+      "exports": {
+        "firstBuffer": "backgroundStarFile",
+        "secondBuffer": "seasonalStarFile"
+      }
+    },
+    "EraseManagerData": {
+      "symbols": [
+        "@197",
+        "@198",
+        "__vt__12EraseManager"
+      ],
+      "exports": {
+        "@197": "lbl_802C3B10",
+        "@198": "lbl_802C3B24",
+        "__vt__12EraseManager": "lbl_802C3B34"
+      },
+      "imports": {
+        "__dt__12EraseManagerFv": "DestroyEraseManager",
+        "BeginUpdate__12EraseManagerFUl": "QueueEraseManagerUpdate",
+        "@24@__dt__12EraseManagerFv": "fn_801415F8",
+        "@48@__dt__12EraseManagerFv": "fn_80141608",
+        "@48@LateUpdate__12EraseManagerFUl": "fn_80141600",
+        "@72@__dt__12EraseManagerFv": "fn_80141610",
+        "LateUpdate__12EraseManagerFUl": "UpdateEraseView"
+      },
+      "align": {
+        ".data": 8,
+        "@198": 4,
+        "__vt__12EraseManager": 4
+      }
+    },
+    "Constants_8034B470": {
+      "symbols": [
+        "@199",
+        "@200",
+        "@201"
+      ],
+      "exports": {
+        "@199": "lbl_8034B470",
+        "@200": "lbl_8034B474",
+        "@201": "lbl_8034B478"
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "symbols": [
+    "Register__11TaskManagerFP4TaskUl",
+    "BeginUpdate__11TaskManagerFUl",
+    "Update__11TaskManagerFUl",
+    "EndUpdate__11TaskManagerFUl",
+    "IsBlocked__9SchedulerFUl",
+    "Group__9SchedulerFUl",
+    "Block__9SchedulerFUl",
+    "Register__9DrawQueueFP8DrawTaskUl",
+    "Clear__9DrawQueueFv",
+    "Draw__9DrawQueueFUl",
+    "Register__11UpdateQueueFP10UpdateTaskUl",
+    "Clear__11UpdateQueueFv",
+    "Update__11UpdateQueueFUl",
+    "@36",
+    "@44",
+    "@52",
+    "@86",
+    "@94",
+    "@106",
+    "@114",
+    "__vt__9Scheduler"
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "source": "game/methods/Logic80082B94.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80082B94": {
+      "symbols": [
+        "__ct__Q211SlotDisplay6ScreenFv"
+      ],
+      "exports": {
+        "__ct__Q211SlotDisplay6ScreenFv": "fn_80082B94"
+      },
+      "imports": {
+        "__vt__Q211SlotDisplay6Screen": "lbl_802AB828",
+        "__dt__Q211SlotDisplay6SpriteFv": "DestroyConsoleItem",
+        "__defctor__Q211SlotDisplay6SpriteFv": "ConstructDefaultConsoleItem",
+        "__ct__Q211SlotDisplay6SpriteFP3AgcUsUsUcPQ211SlotDisplay5Frame": "ConstructConsoleItem",
+        "__ct__Q211SlotDisplay5ClockFll": "fn_800E7204",
+        "Initialize__Q211SlotDisplay6ScreenFv": "fn_80082FE0"
+      }
+    },
+    "Logic_80082DEC": {
+      "symbols": [
+        "__dt__Q211SlotDisplay6ScreenFv"
+      ],
+      "exports": {
+        "__dt__Q211SlotDisplay6ScreenFv": "DestroyCommandSlotDisplay"
+      },
+      "imports": {
+        "__vt__Q211SlotDisplay6Screen": "lbl_802AB828",
+        "__dt__Q211SlotDisplay5ClockFv": "fn_800E76FC",
+        "__dt__Q211SlotDisplay6SpriteFv": "DestroyConsoleItem",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "Logic_80082FE0": {
+      "symbols": [
+        "Initialize__Q211SlotDisplay6ScreenFv"
+      ],
+      "exports": {
+        "Initialize__Q211SlotDisplay6ScreenFv": "fn_80082FE0"
+      },
+      "imports": {
+        "@69": "lbl_8024F688",
+        "__vt__Q211SlotDisplay4Node": "__vt__7AgcNode",
+        "ResetAlpha__Q211SlotDisplay4NodeFv": "ResetAlpha__7AgcNodeFv",
+        "__vt__Q211SlotDisplay7Element": "__vt__26AgcElement<12AgcFrameData>",
+        "__vt__Q211SlotDisplay5Frame": "__vt__8AgcFrame",
+        "Load__Q211SlotDisplay6SpriteFP3AgcUsUsUcPQ211SlotDisplay5Frame": "ConfigureConsoleItem",
+        "@183": "lbl_8034A5D8",
+        "SetFirst__Q211SlotDisplay5ClockFRCQ211SlotDisplay5Point": "SetClockPeriodPosition",
+        "SetSecond__Q211SlotDisplay5ClockFRCQ211SlotDisplay5Point": "SetClockHourPosition",
+        "SetThird__Q211SlotDisplay5ClockFRCQ211SlotDisplay5Point": "SetClockMinutePosition",
+        "@184": "lbl_8034A5DC",
+        "Refresh__Q211SlotDisplay6ScreenFv": "RefreshCommandSlotIcons",
+        "firstClockPosition": "lbl_8034A5C0",
+        "secondClockPosition": "lbl_8034A5C8",
+        "thirdClockPosition": "lbl_8034A5D0"
+      }
+    },
+    "PlayerCommandClock": {
+      "symbols": [
+        "firstClockPosition",
+        "secondClockPosition",
+        "thirdClockPosition",
+        "@183",
+        "@184"
+      ],
+      "exports": {
+        "firstClockPosition": "lbl_8034A5C0",
+        "secondClockPosition": "lbl_8034A5C8",
+        "thirdClockPosition": "lbl_8034A5D0",
+        "@183": "lbl_8034A5D8",
+        "@184": "lbl_8034A5DC"
+      }
+    },
+    "SlotDisplayVtable": {
+      "symbols": [
+        "__vt__Q211SlotDisplay6Screen"
+      ],
+      "exports": {
+        "__vt__Q211SlotDisplay6Screen": "lbl_802AB828"
+      },
+      "imports": {
+        "__dt__Q211SlotDisplay6ScreenFv": "DestroyCommandSlotDisplay",
+        "BeginUpdate__Q211SlotDisplay6ScreenFUl": "UpdateCommandSlotDisplay",
+        "EndUpdate__Q211SlotDisplay6ScreenFUl": "SkipCommandSlotEndUpdate",
+        "Tick__Q211SlotDisplay6ScreenFUl": "SkipCommandSlotTick",
+        "@24@__dt__Q211SlotDisplay6ScreenFv": "fn_80083A54",
+        "@24@Draw__Q211SlotDisplay6ScreenFUl": "fn_80083A4C",
+        "@48@__dt__Q211SlotDisplay6ScreenFv": "fn_80083A5C",
+        "@72@__dt__Q211SlotDisplay6ScreenFv": "fn_80083A64",
+        "Draw__Q211SlotDisplay6ScreenFUl": "SkipCommandSlotDraw"
+      }
+    }
+  }
+}

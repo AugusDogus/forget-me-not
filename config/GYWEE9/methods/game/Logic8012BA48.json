@@ -1,0 +1,19 @@
+{
+  "source": "game/methods/Logic8012BA48.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_8012BA48": {
+      "symbols": [
+        "BuildPlanarShadowMatrix"
+      ],
+      "imports": {
+        "@11": "lbl_8034B118",
+        "@12": "lbl_8034B110"
+      }
+    }
+  }
+}

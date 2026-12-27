@@ -1,0 +1,39 @@
+{
+  "source": "wlp2/methods/ListsLinked.cpp",
+  "units": {
+    "Lists_000015C4": {
+      "symbols": [
+        "Detach__25ListNode<13Item_803EFDC4>Fv",
+        "Detach__25ListNode<13Item_803EFDF8>Fv",
+        "Detach__25ListNode<13Item_803EFE2C>Fv",
+        "Detach__25ListNode<13Item_803EFE60>Fv",
+        "Detach__25ListNode<13Item_803EFE94>Fv",
+        "Detach__25ListNode<13Item_803EFEC8>Fv",
+        "Detach__25ListNode<13Item_803EFEFC>Fv"
+      ],
+      "exports": {
+        "Detach__25ListNode<13Item_803EFDC4>Fv": "DetachRoomModuleEntry",
+        "Detach__25ListNode<13Item_803EFDF8>Fv": "DetachRoomActorAreaLink",
+        "Detach__25ListNode<13Item_803EFE2C>Fv": "DetachRoomActorTypeLink",
+        "Detach__25ListNode<13Item_803EFE60>Fv": "DetachRoomActorIdLink",
+        "Detach__25ListNode<13Item_803EFE94>Fv": "DetachRoomUpdateTask",
+        "Detach__25ListNode<13Item_803EFEC8>Fv": "DetachRoomDrawTask",
+        "Detach__25ListNode<13Item_803EFEFC>Fv": "DetachRoomScheduledTask"
+      }
+    },
+    "Lists_0000641C": {
+      "symbols": [
+        "InsertAfter__25ListNode<13Item_803EFDC4>FP25ListNode<13Item_803EFDC4>"
+      ],
+      "imports": {
+        "Detach__25ListNode<13Item_803EFDC4>Fv": "DetachRoomModuleEntry"
+      },
+      "exports": {
+        "InsertAfter__25ListNode<13Item_803EFDC4>FP25ListNode<13Item_803EFDC4>": "fn_3_641C"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-inline noauto"
+  ]
+}

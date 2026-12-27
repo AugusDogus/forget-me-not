@@ -1,0 +1,14 @@
+{
+  "source": "game/methods/Effects800F1EA0.cpp",
+  "units": {
+    "Effects_800F1EA0": {
+      "symbols": [
+        "GetRucksackStaminaMotion"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O4,s -opt nopeephole"
+  ]
+}

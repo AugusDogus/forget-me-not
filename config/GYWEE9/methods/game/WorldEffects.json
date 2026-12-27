@@ -1,0 +1,25 @@
+{
+  "source": "game/WorldEffects.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "TimeSkipEvent": {
+      "symbols": [
+        "timeSkipEvent"
+      ],
+      "exports": {
+        "timeSkipEvent": "lbl_8034AFC8"
+      }
+    },
+    "ShadowFogGray": {
+      "symbols": [
+        "shadowFogColor"
+      ],
+      "exports": {
+        "shadowFogColor": "lbl_8034B128"
+      }
+    }
+  }
+}

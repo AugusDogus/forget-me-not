@@ -1,0 +1,25 @@
+{
+  "source": "game/methods/Leaf8019.cpp",
+  "units": {
+    "Leaf_801973E4": {
+      "symbols": [
+        "HasVisibilityMap"
+      ]
+    },
+    "Leaf_801978D0": {
+      "symbols": [
+        "SetOcclusionActive"
+      ]
+    },
+    "Leaf_8019B7A0": {
+      "symbols": [
+        "IsSkySampleReady"
+      ]
+    },
+    "Leaf_8019BD60": {
+      "symbols": [
+        "GetCameraFrustumCorners"
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "source": "wlp2/methods/Leaf0004.cpp",
+  "units": {
+    "Leaf_00020024": {
+      "symbols": [
+        "fn_3_20024"
+      ]
+    },
+    "Leaf_00020078": {
+      "symbols": [
+        "fn_3_20078",
+        "IgnoreRoomCharacterInteraction"
+      ]
+    },
+    "Leaf_00020FD4": {
+      "symbols": [
+        "GetRoomPropInteractionIds"
+      ]
+    },
+    "Leaf_0002101C": {
+      "symbols": [
+        "fn_3_2101C",
+        "fn_3_21024",
+        "fn_3_2102C",
+        "fn_3_21034",
+        "fn_3_21038",
+        "fn_3_21040",
+        "fn_3_21048"
+      ]
+    },
+    "Leaf_00021098": {
+      "symbols": [
+        "fn_3_21098"
+      ]
+    },
+    "Leaf_00021108": {
+      "symbols": [
+        "fn_3_21108",
+        "fn_3_21110",
+        "fn_3_21114",
+        "fn_3_2111C"
+      ]
+    },
+    "Leaf_000212BC": {
+      "symbols": [
+        "IgnoreRoomPropInteraction"
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/dvd/dvdFatal.c",
+  "units": {
+    "dvdFatal_801BDBF4": {
+      "symbols": [
+        "__DVDPrintFatalMessage"
+      ],
+      "imports": {
+        "FatalFunc": "lbl_80349740"
+      }
+    },
+    "dvdFatal_sbss_80349740": {
+      "symbols": [
+        "FatalFunc"
+      ],
+      "exports": {
+        "FatalFunc": "lbl_80349740"
+      }
+    }
+  }
+}

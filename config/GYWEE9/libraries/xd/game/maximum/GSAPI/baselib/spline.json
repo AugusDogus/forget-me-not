@@ -1,0 +1,78 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/baselib/spline.cpp",
+  "extra_cflags": [
+    "-lang=c"
+  ],
+  "units": {
+    "spline": {
+      "symbols": [
+        "splGetSplinePoint"
+      ],
+      "imports": {
+        "@106": "lbl_8034C408",
+        "@107": "lbl_8034C3FC",
+        "@108": "lbl_8034C400",
+        "@109": "lbl_8034C404",
+        "@111": "lbl_8034C410",
+        "@31": "lbl_8034C3F0",
+        "@32": "lbl_8034C3F4",
+        "@33": "lbl_8034C3F8"
+      }
+    },
+    "spline_2": {
+      "symbols": [
+        "splArcLengthGetParameter",
+        "splArcLengthPoint"
+      ],
+      "exports": {
+        "splArcLengthGetParameter": "splArcLengthGetParameter"
+      },
+      "imports": {
+        "@106": "lbl_8034C408",
+        "@111": "lbl_8034C410",
+        "@276": "lbl_8034C434",
+        "@277": "lbl_8034C438",
+        "@33": "lbl_8034C3F8",
+        "splArcLength": "splArcLength"
+      }
+    },
+    "spline_sdata2_8034C3F0": {
+      "symbols": [
+        "@31",
+        "@32",
+        "@33",
+        "@107",
+        "@108",
+        "@109",
+        "@106",
+        "@111"
+      ],
+      "exports": {
+        "@31": "lbl_8034C3F0",
+        "@32": "lbl_8034C3F4",
+        "@33": "lbl_8034C3F8",
+        "@107": "lbl_8034C3FC",
+        "@108": "lbl_8034C400",
+        "@109": "lbl_8034C404",
+        "@106": "lbl_8034C408",
+        "@111": "lbl_8034C410"
+      },
+      "align": {
+        "@111": 8
+      }
+    },
+    "spline_sdata2_8034C434": {
+      "symbols": [
+        "@276",
+        "@277"
+      ],
+      "exports": {
+        "@276": "lbl_8034C434",
+        "@277": "lbl_8034C438"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

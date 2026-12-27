@@ -1,0 +1,90 @@
+{
+  "source": "game/methods/Leaf8012.cpp",
+  "units": {
+    "Leaf_8012649C": {
+      "symbols": [
+        "OnChildDialogueTopicSelected"
+      ]
+    },
+    "Leaf_80126728": {
+      "symbols": [
+        "StorePurchaseMessageResult"
+      ]
+    },
+    "Leaf_80126808": {
+      "symbols": [
+        "RanchingSkill__12PlayerStatusCFv",
+        "FarmingSkill__12PlayerStatusCFv",
+        "GetPlayerSkillRank",
+        "CookingSkill__12PlayerStatusCFv",
+        "HasResidentStatTopic",
+        "GetResidentGiftItem"
+      ],
+      "exports": {
+        "RanchingSkill__12PlayerStatusCFv": "GetPlayerRanchingSkill",
+        "FarmingSkill__12PlayerStatusCFv": "GetPlayerFarmingSkill",
+        "CookingSkill__12PlayerStatusCFv": "GetPlayerCookingSkill"
+      }
+    },
+    "Leaf_80126880": {
+      "symbols": [
+        "GetResidentAffinity",
+        "GetDialogueItemTrait2",
+        "GetDialogueItemTrait1",
+        "GetFirstDialogueItemTrait",
+        "GetDialogueItemCategory"
+      ]
+    },
+    "Leaf_80126964": {
+      "symbols": [
+        "GetChildStats",
+        "GetSavedCatId",
+        "GetSavedDogId"
+      ]
+    },
+    "Leaf_80126A24": {
+      "symbols": [
+        "SetPendingOffer",
+        "HasPendingOffer"
+      ]
+    },
+    "Leaf_8012A3C4": {
+      "symbols": [
+        "OnSoundManagerShutdown"
+      ]
+    },
+    "Leaf_8012AF8C": {
+      "symbols": [
+        "IsShadowManagerInitialized"
+      ]
+    },
+    "Leaf_8012B9F0": {
+      "symbols": [
+        "GetShadowExtents",
+        "GetShadowLightViewMatrix",
+        "GetShadowRotationMatrix"
+      ],
+      "imports": {
+        "extents__12ShadowPasses": "shadowExtents",
+        "lightView__12ShadowPasses": "lbl_802FC020",
+        "rotation__12ShadowPasses": "lbl_802FC050"
+      }
+    },
+    "Leaf_8012D828": {
+      "symbols": [
+        "GetWaypointPathPosition"
+      ]
+    },
+    "Leaf_8012D854": {
+      "symbols": [
+        "GetWaypointPathSpeed",
+        "GetCurrentWaypointIndex"
+      ]
+    },
+    "Leaf_8012DE74": {
+      "symbols": [
+        "IgnoreStraightCursorSnap"
+      ]
+    }
+  }
+}

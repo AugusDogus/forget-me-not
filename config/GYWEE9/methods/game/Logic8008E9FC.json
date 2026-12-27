@@ -1,0 +1,125 @@
+{
+  "source": "game/methods/Logic8008E9FC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-inline noauto"
+  ],
+  "units": {
+    "Logic_8008E9FC": {
+      "symbols": [
+        "__ct__9CropActorFv"
+      ],
+      "exports": {
+        "__ct__9CropActorFv": "fn_8008E9FC"
+      },
+      "imports": {
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__ct__9PlotActorFv": "fn_80094344",
+        "__vt__9CropActor": "lbl_802ADD64",
+        "@60": "lbl_8024FA9C",
+        "__vt__10BitMask<1>": "__vt__10BitMask<3>",
+        "__vt__9CropFlags": "lbl_802ADE2C",
+        "__ct__11CropGraphicFv": "fn_800A0A78",
+        "__ct__11SoilGraphicFv": "fn_800A2618",
+        "@89": "lbl_8034A770"
+      }
+    },
+    "Logic_8008EBBC": {
+      "symbols": [
+        "__dt__9CropActorFv"
+      ],
+      "exports": {
+        "__dt__9CropActorFv": "DestroyCropActor"
+      },
+      "imports": {
+        "__vt__9CropActor": "lbl_802ADD64",
+        "__vt__11SoilGraphic": "lbl_802B2A0C",
+        "__vt__15CropGraphicBase": "lbl_802ADE1C",
+        "__vt__11CropGraphic": "lbl_802ADE0C",
+        "__vt__10CropLevels": "lbl_802ADE00",
+        "__vt__9LevelMask": "lbl_802ADDF4",
+        "__vt__12PackedLevels": "lbl_802ADDE8",
+        "__vt__16CropVisibleParts": "lbl_802ADDDC",
+        "__vt__14CropVisibility": "lbl_80297CD8",
+        "__vt__10BitMask<2>": "__vt__10BitMask<3>",
+        "__dt__13CropTransformFv": "fn_801513B8",
+        "__vt__9CropFlags": "lbl_802ADE2C",
+        "__vt__10BitMask<1>": "__vt__10BitMask<3>",
+        "__dt__9PlotActorFv": "DestroyPlotActor",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50"
+      }
+    },
+    "Logic_8008EE80": {
+      "symbols": [
+        "Receive__9CropActorFP11ItemMessage"
+      ],
+      "exports": {
+        "Receive__9CropActorFP11ItemMessage": "ReceiveCropActorMessage"
+      }
+    },
+    "Logic_8008EF0C": {
+      "symbols": [
+        "EnterCropActorState"
+      ]
+    },
+    "Logic_8008EFA0": {
+      "symbols": [
+        "CalculateSoilWaterLoss"
+      ]
+    },
+    "Logic_8008F018": {
+      "symbols": [
+        "DispatchFarmActionCompletion"
+      ]
+    },
+    "Logic_8008F0E0": {
+      "symbols": [
+        "TryOpenCropInspection"
+      ],
+      "imports": {
+        "GetCropSpecies": "Species__8CropItemCFv",
+        "__vc__9CropFlagsFUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "Constants_8034A770": {
+      "symbols": [
+        "@89"
+      ],
+      "exports": {
+        "@89": "lbl_8034A770"
+      }
+    },
+    "CropActorTable": {
+      "symbols": [
+        "__vt__9CropActor"
+      ],
+      "exports": {
+        "__vt__9CropActor": "lbl_802ADD64"
+      },
+      "imports": {
+        "__dt__9CropActorFv": "DestroyCropActor",
+        "@24@__dt__9CropActorFv": "fn_80093EBC",
+        "@48@__dt__9CropActorFv": "fn_80093F00",
+        "Receive__9CropActorFP11ItemMessage": "ReceiveCropActorMessage",
+        "GetTarget__9CropActorFP8TargetId": "GetCropActorTarget",
+        "@756@16@__dt__9CropActorFv": "fn_80093EEC",
+        "@756@16@Receive__9CropActorFP11ItemMessage": "fn_80093EC4",
+        "@756@16@GetTarget__9CropActorFP8TargetId": "fn_80093ED8"
+      }
+    },
+    "CropFlagTable": {
+      "symbols": [
+        "__vt__9CropFlags"
+      ],
+      "exports": {
+        "__vt__9CropFlags": "lbl_802ADE2C"
+      },
+      "imports": {
+        "__dt__9CropFlagsFv": "fn_800940B8"
+      }
+    }
+  }
+}

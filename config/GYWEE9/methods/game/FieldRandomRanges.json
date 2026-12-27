@@ -1,0 +1,77 @@
+{
+  "source": "game/FieldRandomRanges.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "AnimalMotionRanges": {
+      "symbols": [
+        "animalTargetIndexMax",
+        "animalHeadingMin",
+        "animalHeadingMax",
+        "animalHeadingRollMin",
+        "animalHeadingRollMax",
+        "animalTurnMin",
+        "animalTurnMax"
+      ]
+    },
+    "AnimalOrderRanges": {
+      "symbols": [
+        "deliveryColorRollMin",
+        "deliveryColorRollMax",
+        "deliveryVariantRollMin",
+        "deliveryVariantRollMax",
+        "breedingDispositionMin",
+        "breedingDispositionMax"
+      ],
+      "exports": {
+        "deliveryColorRollMin": "lbl_80348488",
+        "deliveryColorRollMax": "lbl_8034848C",
+        "deliveryVariantRollMin": "lbl_80348490",
+        "deliveryVariantRollMax": "lbl_80348494",
+        "breedingDispositionMin": "lbl_80348498",
+        "breedingDispositionMax": "lbl_8034849C"
+      }
+    },
+    "SnowAndScheduleRanges": {
+      "symbols": [
+        "snowDirectionMax",
+        "snowSwayMax",
+        "scheduleChoiceMin",
+        "scheduleChoiceMax",
+        "scheduleShuffleLast"
+      ],
+      "exports": {
+        "snowDirectionMax": "lbl_803484B0",
+        "snowSwayMax": "lbl_803484B4",
+        "scheduleChoiceMin": "lbl_803484B8",
+        "scheduleChoiceMax": "lbl_803484BC",
+        "scheduleShuffleLast": "lbl_803484C0"
+      }
+    },
+    "ChoiceAndWindRanges": {
+      "symbols": [
+        "weightedChoiceMin",
+        "weightedChoiceMax",
+        "profileChoiceMin",
+        "profileChoiceMax",
+        "windSpeedRollMin",
+        "windSpeedRollMax",
+        "windDirectionRollMin",
+        "windDirectionRollMax",
+        "windTurnRollMin",
+        "windTurnRollMax"
+      ],
+      "exports": {
+        "weightedChoiceMin": "lbl_803484C8",
+        "weightedChoiceMax": "lbl_803484CC",
+        "profileChoiceMin": "lbl_803484D0",
+        "profileChoiceMax": "lbl_803484D4",
+        "windSpeedRollMin": "lbl_803484D8",
+        "windSpeedRollMax": "lbl_803484DC",
+        "windDirectionRollMin": "lbl_803484E0",
+        "windDirectionRollMax": "lbl_803484E4",
+        "windTurnRollMin": "lbl_803484E8",
+        "windTurnRollMax": "lbl_803484EC"
+      }
+    }
+  }
+}

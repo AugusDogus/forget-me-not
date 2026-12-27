@@ -1,0 +1,32 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/baselib/pobj.cpp",
+  "extra_cflags": [
+    "-lang=c",
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "pobj_2_8020E0B8": {
+      "symbols": [
+        "PObjRelease"
+      ],
+      "exports": {
+        "PObjRelease": "fn_8020E0B8"
+      },
+      "imports": {
+        "hsdPObj": "lbl_802E6F98"
+      }
+    },
+    "pobj_2_8020DDD0": {
+      "symbols": [
+        "HSD_PObjDisp"
+      ],
+      "imports": {
+        "prev_vtxdesclist_array": "lbl_80349CEC",
+        "prev_vtxdesc": "lbl_80349CF0",
+        "@1914": "lbl_802E729C",
+        "@896": "lbl_80348DE0",
+        "drawShapeAnim": "drawShapeAnim"
+      }
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "source": "libs/kar/src/sysdolphin/tev.c",
+  "units": {
+    "tev": {
+      "symbols": [
+        "HSD_SetMaterialShininess",
+        "HSD_StateSetCullMode",
+        "HSD_StateSetBlendMode"
+      ],
+      "imports": {
+        "TevMaterialState": "lbl_80341350",
+        "TevStateBlendType": "lbl_80349C78",
+        "TevStateCullMode": "lbl_80349C7C",
+        "TevStateDstFactor": "lbl_80349C70",
+        "TevStateLogicOp": "lbl_80349C6C",
+        "TevStateSrcFactor": "lbl_80349C74"
+      }
+    },
+    "tev_2": {
+      "symbols": [
+        "HSD_StateSetAlphaCompare",
+        "HSD_StateSetColorUpdate",
+        "HSD_StateSetAlphaUpdate"
+      ],
+      "imports": {
+        "TevStateAlphaComp0": "lbl_80349C5C",
+        "TevStateAlphaComp1": "lbl_80349C50",
+        "TevStateAlphaOp": "lbl_80349C54",
+        "TevStateAlphaRef0": "lbl_80349C58",
+        "TevStateAlphaRef1": "lbl_80349C4E",
+        "TevStateAlphaUpdate": "lbl_80349C4C",
+        "TevStateColorUpdate": "lbl_80349C4D"
+      }
+    },
+    "tev_3": {
+      "symbols": [
+        "HSD_StateSetZCompLoc",
+        "HSD_StateSetDither",
+        "_HSD_StateInvalidatePrimitive",
+        "_HSD_StateInvalidateVtxAttr",
+        "_HSD_StateInvalidateRenderMode",
+        "HSD_StateInvalidate",
+        "HSD_SetupChannel"
+      ],
+      "imports": {
+        "TevInvalidateFuncs": "lbl_802E6AC0",
+        "TevPrevChannelCache": "lbl_802E6B30",
+        "TevStateAlphaComp0": "lbl_80349C5C",
+        "TevStateAlphaComp1": "lbl_80349C50",
+        "TevStateAlphaOp": "lbl_80349C54",
+        "TevStateAlphaRef0": "lbl_80349C58",
+        "TevStateAlphaRef1": "lbl_80349C4E",
+        "TevStateAlphaUpdate": "lbl_80349C4C",
+        "TevStateBeforeTex": "lbl_80349C49",
+        "TevStateBlendType": "lbl_80349C78",
+        "TevStateColorUpdate": "lbl_80349C4D",
+        "TevStateCullMode": "lbl_80349C7C",
+        "TevStateDither": "lbl_80349C48",
+        "TevStateDstAlpha": "lbl_80349C4A",
+        "TevStateDstFactor": "lbl_80349C70",
+        "TevStateEnableDstAlpha": "lbl_80349C4B",
+        "TevStateLineWidth": "lbl_80349C81",
+        "TevStateLogicOp": "lbl_80349C6C",
+        "TevStatePointSize": "lbl_80349C80",
+        "TevStatePrevAmbInvalid": "lbl_80349C98",
+        "TevStatePrevMatInvalid": "lbl_80349C90",
+        "TevStateSrcFactor": "lbl_80349C74",
+        "TevStateZEnable": "lbl_80349C68",
+        "TevStateZFunc": "lbl_80349C64",
+        "TevStateZUpdate": "lbl_80349C60"
+      }
+    },
+    "tev_4": {
+      "symbols": [
+        "HSD_StateSetNumChans"
+      ],
+      "imports": {
+        "TevStatePrevNumChans": "lbl_80349C8C"
+      }
+    },
+    "tev_5": {
+      "symbols": [
+        "HSD_StateSetNumTexGens",
+        "HSD_StateInitTev",
+        "HSD_StateGetNumTevStages"
+      ],
+      "imports": {
+        "TevStateCurrentTev": "lbl_80349CA0",
+        "TevStateNumTexGens": "lbl_80349C88"
+      }
+    },
+    "tev_6": {
+      "symbols": [
+        "HSD_StateSetNumTevStages"
+      ],
+      "imports": {
+        "TevStateCurrentTev": "lbl_80349CA0"
+      }
+    },
+    "tev_7": {
+      "symbols": [
+        "_HSD_StateInvalidateColorChannel"
+      ],
+      "imports": {
+        "TevInvalidPrevChannel": "lbl_802E6C30",
+        "TevPrevChannelCache": "lbl_802E6B30",
+        "TevStatePrevAmbInvalid": "lbl_80349C98",
+        "TevStatePrevMatInvalid": "lbl_80349C90",
+        "TevStatePrevNumChans": "lbl_80349C8C"
+      }
+    },
+    "tev_80207368": {
+      "symbols": [
+        "HSD_SetupRenderModeWithCustomPE"
+      ]
+    }
+  }
+}

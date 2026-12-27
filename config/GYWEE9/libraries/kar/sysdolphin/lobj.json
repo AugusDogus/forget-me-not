@@ -1,0 +1,30 @@
+{
+  "source": "libs/kar/src/sysdolphin/lobj.c",
+  "extra_cflags": [
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "lobj_80209FC4": {
+      "symbols": [
+        "HSD_LightID2Index"
+      ],
+      "imports": {
+        "@284": "lbl_80348DB8",
+        "@285": "lbl_80348DC0"
+      }
+    },
+    "lobj_sdata_80348DB8": {
+      "symbols": [
+        "@284",
+        "@285"
+      ],
+      "exports": {
+        "@284": "lbl_80348DB8",
+        "@285": "lbl_80348DC0"
+      },
+      "align": {
+        "@285": 4
+      }
+    }
+  }
+}

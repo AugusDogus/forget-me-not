@@ -1,0 +1,48 @@
+{
+  "source": "wlp1/methods/Logic000355C0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_000355C0": {
+      "symbols": [
+        "CountAssetsMenuFodder"
+      ]
+    },
+    "Logic_00035644": {
+      "symbols": [
+        "CountAssetsMenuFertilizer"
+      ]
+    },
+    "Logic_000356B0": {
+      "symbols": [
+        "OrderStatusIdsByTime"
+      ]
+    },
+    "Logic_0003577C": {
+      "symbols": [
+        "GetAnimalStatusIcon"
+      ],
+      "imports": {
+        "@108": "jumptable_2_data_3644"
+      }
+    },
+    "Logic_000358A0": {
+      "symbols": [
+        "ShowAssetsMenuHelp"
+      ]
+    },
+    "Logic_0003577CData": {
+      "symbols": [
+        "@108"
+      ],
+      "exports": {
+        "@108": "jumptable_2_data_3644"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

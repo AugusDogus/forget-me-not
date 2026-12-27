@@ -1,0 +1,26 @@
+{
+  "source": "shared/methods/Logic80389EC0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00016F24": {
+      "symbols": [
+        "FinishMiniSupplyInteraction"
+      ],
+      "exports": {
+        "FinishMiniSupplyInteraction": "FinishRoomSupplyInteraction"
+      },
+      "imports": {
+        "SendFacilityInteractionComplete": "fn_3_17324",
+        "facilitySupplySlotOrder": "lbl_3_rodata_1758",
+        "GetRoomPieceFlag": "GetRoomPieceFlagProxy",
+        "__vt__12FacilityFlag": "lbl_3_data_3508",
+        "lbl_1_rodata_1E80": "lbl_3_rodata_18D0",
+        "facilityInteractionConfigs": "lbl_3_rodata_175C",
+        "miniObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    }
+  }
+}

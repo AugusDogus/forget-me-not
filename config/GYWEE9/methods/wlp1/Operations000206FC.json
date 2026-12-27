@@ -1,0 +1,28 @@
+{
+  "source": "wlp1/methods/Operations000206FC.cpp",
+  "units": {
+    "Operations_000206FC": {
+      "symbols": [
+        "UpdateOrderMenu"
+      ],
+      "imports": {
+        "@34": "jumptable_2_data_21C0"
+      }
+    },
+    "Operations_000206FCData": {
+      "symbols": [
+        "@34"
+      ],
+      "exports": {
+        "@34": "jumptable_2_data_21C0"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

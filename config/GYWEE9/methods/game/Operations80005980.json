@@ -1,0 +1,51 @@
+{
+  "source": "game/methods/Operations80005980.cpp",
+  "units": {
+    "Operations_8000643C": {
+      "symbols": [
+        "__ct__18MapItemDataManagerFv"
+      ],
+      "exports": {
+        "__ct__18MapItemDataManagerFv": "ConstructMapItemDataManager"
+      },
+      "imports": {
+        "__vt__10SaveRecord": "saveRecordVTable",
+        "__vt__18MapItemDataManager": "lbl_80297208"
+      }
+    },
+    "Operations_8000771C": {
+      "symbols": [
+        "ReleaseMapItemModel",
+        "ReleaseMapDropModel"
+      ]
+    },
+    "Operations_8000ECDC": {
+      "symbols": [
+        "__ct__9SavedFlagFv"
+      ],
+      "exports": {
+        "__ct__9SavedFlagFv": "ConstructSavedFlag"
+      },
+      "imports": {
+        "__vt__10SaveRecord": "saveRecordVTable",
+        "__vt__9SavedFlag": "lbl_80297CE4"
+      }
+    },
+    "Operations_8000FBE4": {
+      "symbols": [
+        "IsFemaleAnimalKind",
+        "@220"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "@220": "jumptable_80297DB0"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

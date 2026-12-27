@@ -1,0 +1,96 @@
+{
+  "source": "game/methods/Logic800618B8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800618B8": {
+      "symbols": [
+        "ApplyDailyPartnerAffection"
+      ]
+    },
+    "Logic_80061964": {
+      "symbols": [
+        "CalculateSepiliaAffectionChange"
+      ]
+    },
+    "Logic_800619C8": {
+      "symbols": [
+        "CalculateMuumuuAffectionChange"
+      ]
+    },
+    "Logic_80061A2C": {
+      "symbols": [
+        "CalculateNamiAffectionChange"
+      ],
+      "imports": {
+        "@45": "lbl_8034A46C",
+        "@50": "lbl_8034A480",
+        "@46": "lbl_8034A470",
+        "@47": "lbl_8034A474",
+        "@48": "lbl_8034A478"
+      }
+    },
+    "Logic_80061C78": {
+      "symbols": [
+        "GetSepiliaAnimalAffectionBonus"
+      ],
+      "imports": {
+        "@45": "lbl_8034A46C",
+        "@65": "lbl_8034A494",
+        "@66": "lbl_8034A498"
+      }
+    },
+    "Logic_80061D04": {
+      "symbols": [
+        "GetSepiliaTalkPenalty"
+      ]
+    },
+    "Logic_80061DEC": {
+      "symbols": [
+        "GetMuumuuTalkBonus"
+      ]
+    },
+    "Logic_80061E88": {
+      "symbols": [
+        "GetMuumuuTalkPenaltyForGuratGroup"
+      ]
+    },
+    "Logic_80061F70": {
+      "symbols": [
+        "GetMuumuuTalkPenaltyForSepiliaGroup"
+      ]
+    },
+    "Constants_8034A46C": {
+      "symbols": [
+        "@45",
+        "@46",
+        "@47",
+        "@48"
+      ],
+      "exports": {
+        "@45": "lbl_8034A46C",
+        "@46": "lbl_8034A470",
+        "@47": "lbl_8034A474",
+        "@48": "lbl_8034A478"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Constants_8034A494": {
+      "symbols": [
+        "@65",
+        "@66"
+      ],
+      "exports": {
+        "@65": "lbl_8034A494",
+        "@66": "lbl_8034A498"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

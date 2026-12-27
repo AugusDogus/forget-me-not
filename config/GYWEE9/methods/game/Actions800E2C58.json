@@ -1,0 +1,45 @@
+{
+  "source": "game/methods/Actions800E2C58.cpp",
+  "units": {
+    "Actions_800E2C58": {
+      "symbols": [
+        "UpdateConsoleItemAnimation"
+      ]
+    },
+    "Actions_800E3574": {
+      "symbols": [
+        "DrawQueuedConsoleItem"
+      ]
+    },
+    "Actions_800E3858": {
+      "symbols": [
+        "SetMenuLabelDepth",
+        "SetMenuLabelText",
+        "CopyMenuLabelText"
+      ]
+    },
+    "Actions_800E3F74": {
+      "symbols": [
+        "GetClippedLabelWidth"
+      ]
+    },
+    "Actions_800E43EC": {
+      "symbols": [
+        "HideClippedLabel"
+      ]
+    },
+    "Actions_800E4630": {
+      "symbols": [
+        "DrawClippedLabelWindow"
+      ]
+    },
+    "Actions_800E4820": {
+      "symbols": [
+        "SetMenuCaptionName"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

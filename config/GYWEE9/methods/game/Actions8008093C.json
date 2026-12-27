@@ -1,0 +1,18 @@
+{
+  "source": "game/methods/Actions8008093C.c",
+  "units": {
+    "Actions_8008093C": {
+      "symbols": [
+        "IsEventActorActionFinished"
+      ]
+    },
+    "Actions_8008A040": {
+      "symbols": [
+        "OpenPetFoodDialogue"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

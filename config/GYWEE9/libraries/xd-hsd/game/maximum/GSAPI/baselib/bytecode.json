@@ -1,0 +1,88 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/baselib/bytecode.cpp",
+  "extra_cflags": [
+    "-lang=c",
+    "-inline deferred"
+  ],
+  "units": {
+    "bytecode_802198D4": {
+      "symbols": [
+        "HSD_ByteCodeEval"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E7AD8",
+        "@701": "lbl_8034C510",
+        "HSD_SListPrepend": "HSD_SListAllocAndPrepend",
+        "@705": "lbl_80348F30",
+        "@706": "lbl_80348F34",
+        "@719": "lbl_8034C540",
+        "@709": "lbl_8034C518",
+        "@710": "lbl_8034C520",
+        "atan": "atan",
+        "@711": "lbl_8034C528",
+        "@712": "lbl_8034C530",
+        "@714": "lbl_8034C538",
+        "@715": "lbl_8034C53C"
+      }
+    },
+    "bytecode_data_802E7AD8": {
+      "symbols": [
+        "@702",
+        "@703",
+        "@704",
+        "@707",
+        "@708",
+        "@713",
+        "@716"
+      ],
+      "exports": {
+        "@702": "lbl_802E7AD8"
+      },
+      "align": {
+        "@703": 4,
+        "@704": 4,
+        "@707": 4,
+        "@708": 4,
+        "@713": 4
+      }
+    },
+    "bytecode_sdata_80348F30": {
+      "symbols": [
+        "@705",
+        "@706"
+      ],
+      "exports": {
+        "@705": "lbl_80348F30",
+        "@706": "lbl_80348F34"
+      },
+      "align": {
+        "@706": 4
+      }
+    },
+    "bytecode_sdata2_8034C510": {
+      "symbols": [
+        "@701",
+        "@709",
+        "@710",
+        "@711",
+        "@712",
+        "@714",
+        "@715",
+        "@719"
+      ],
+      "exports": {
+        "@701": "lbl_8034C510",
+        "@709": "lbl_8034C518",
+        "@710": "lbl_8034C520",
+        "@711": "lbl_8034C528",
+        "@712": "lbl_8034C530",
+        "@714": "lbl_8034C538",
+        "@715": "lbl_8034C53C",
+        "@719": "lbl_8034C540"
+      },
+      "align": {
+        "@709": 8
+      }
+    }
+  }
+}

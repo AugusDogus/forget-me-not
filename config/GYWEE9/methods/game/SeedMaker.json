@@ -1,0 +1,62 @@
+{
+  "source": "game/SeedMaker.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "SeedMakerDestructor": {
+      "symbols": [
+        "__dt__9SeedMakerFv"
+      ],
+      "exports": {
+        "__dt__9SeedMakerFv": "__dt__9SeedMakerFv"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "SeedMaker": {
+      "symbols": [
+        "__ct__9SeedMakerFv",
+        "IsSeedMakerSlotEmpty",
+        "IsSeedMakerSlotReady",
+        "GetSeedMakerItem",
+        "GetSeedMakerTimeRemaining",
+        "GetSeedMakerProgressStage",
+        "StartSeedMakerSlot",
+        "SetSeedMakerOutput",
+        "ReadSeedMakerOutput",
+        "AdvanceSeedMaker",
+        "FinishAllSeedMakerSlots",
+        "ConvertSeedMakerCropToSeeds"
+      ],
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "SeedMakerTable": {
+      "symbols": [
+        "__vt__9SeedMaker"
+      ],
+      "exports": {
+        "__vt__9SeedMaker": "__vt__9SeedMaker"
+      }
+    },
+    "SeedMakerSave": {
+      "symbols": [
+        "Serialize__9SeedMakerFPv"
+      ]
+    },
+    "SeedMakerThunks": {
+      "symbols": [
+        "@80@4@Serialize__9SeedMakerFPv",
+        "@80@4@__dt__9SeedMakerFv"
+      ],
+      "exports": {
+        "@80@4@Serialize__9SeedMakerFPv": "@80@4@Serialize__9SeedMakerFPv",
+        "@80@4@__dt__9SeedMakerFv": "@80@4@__dt__9SeedMakerFv"
+      }
+    }
+  }
+}

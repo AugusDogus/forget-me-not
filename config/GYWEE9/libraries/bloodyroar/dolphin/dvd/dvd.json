@@ -1,0 +1,17 @@
+{
+  "source": "libs/bloodyroar/src/dolphin/dvd/dvd.c",
+  "compiler": "GC/1.2.5n",
+  "units": {
+    "dvd": {
+      "symbols": [
+        "DVDSeekAbsAsyncPrio"
+      ],
+      "imports": {
+        "PauseFlag": "PauseFlag",
+        "autoInvalidation": "autoInvalidation",
+        "executing": "executing",
+        "stateReady": "stateReady"
+      }
+    }
+  }
+}

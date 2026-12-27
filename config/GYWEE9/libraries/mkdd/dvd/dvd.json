@@ -1,0 +1,250 @@
+{
+  "source": "libs/mkdd/libs/dolphin/dvd/dvd.c",
+  "units": {
+    "dvd": {
+      "symbols": [
+        "DVDInit",
+        "stateReadingFST",
+        "cbForStateReadingFST",
+        "cbForStateError",
+        "stateTimeout",
+        "stateGettingError",
+        "CategorizeError",
+        "cbForStateGettingError",
+        "cbForUnrecoveredError",
+        "cbForUnrecoveredErrorRetry",
+        "stateGoToRetry",
+        "cbForStateGoToRetry",
+        "stateCheckID",
+        "stateCheckID3",
+        "stateCheckID2a",
+        "cbForStateCheckID2a",
+        "stateCheckID2",
+        "cbForStateCheckID1",
+        "cbForStateCheckID2",
+        "cbForStateCheckID3",
+        "AlarmHandler",
+        "stateCoverClosed",
+        "stateCoverClosed_CMD",
+        "cbForStateCoverClosed",
+        "stateMotorStopped",
+        "cbForStateMotorStopped",
+        "stateReady",
+        "stateBusy",
+        "cbForStateBusy",
+        "DVDReadAbsAsyncPrio"
+      ],
+      "exports": {
+        "stateReadingFST": "stateReadingFST",
+        "cbForStateReadingFST": "cbForStateReadingFST",
+        "stateTimeout": "stateTimeout",
+        "stateGettingError": "stateGettingError",
+        "CategorizeError": "CategorizeError",
+        "cbForStateGettingError": "cbForStateGettingError",
+        "cbForUnrecoveredError": "cbForUnrecoveredError",
+        "cbForUnrecoveredErrorRetry": "cbForUnrecoveredErrorRetry",
+        "stateGoToRetry": "stateGoToRetry",
+        "cbForStateGoToRetry": "cbForStateGoToRetry",
+        "stateCheckID": "stateCheckID",
+        "stateCheckID3": "stateCheckID3",
+        "stateCheckID2a": "stateCheckID2a",
+        "cbForStateCheckID2a": "cbForStateCheckID2a",
+        "stateCheckID2": "stateCheckID2",
+        "cbForStateCheckID1": "cbForStateCheckID1",
+        "cbForStateCheckID2": "cbForStateCheckID2",
+        "cbForStateCheckID3": "cbForStateCheckID3",
+        "stateCoverClosed": "stateCoverClosed",
+        "stateCoverClosed_CMD": "stateCoverClosed_CMD",
+        "cbForStateCoverClosed": "cbForStateCoverClosed",
+        "stateMotorStopped": "stateMotorStopped",
+        "cbForStateMotorStopped": "cbForStateMotorStopped",
+        "stateReady": "stateReady",
+        "cbForStateBusy": "cbForStateBusy",
+        "stateBusy": "stateBusy"
+      },
+      "imports": {
+        "...bss.0": "BB2",
+        "@14": "@18",
+        "@19": "lbl_80348BD4",
+        "@20": "lbl_802E0EA4",
+        "@329": "jumptable_802E0ED8",
+        "AutoFinishing": "AutoFinishing",
+        "BB2": "BB2",
+        "CancelCallback": "CancelCallback",
+        "CancelLastError": "CancelLastError",
+        "Canceling": "Canceling",
+        "CurrCommand": "CurrCommand",
+        "CurrDiskID": "CurrDiskID",
+        "DVDInitialized": "DVDInitialized",
+        "DmaCommand": "DmaCommand",
+        "DummyCommandBlock": "DummyCommandBlock",
+        "FatalErrorFlag": "FatalErrorFlag",
+        "FirstTimeInBootrom": "FirstTimeInBootrom",
+        "IDShouldBe": "IDShouldBe",
+        "ImmCommand": "ImmCommand",
+        "LastError": "LastError",
+        "LastState": "lbl_8034973C",
+        "NumInternalRetry": "NumInternalRetry",
+        "OSPanic": "GameDebugReport",
+        "PauseFlag": "PauseFlag",
+        "PausingFlag": "PausingFlag",
+        "ResetRequired": "ResetRequired",
+        "ResumeFromHere": "ResumeFromHere",
+        "autoInvalidation": "autoInvalidation",
+        "bootInfo": "bootInfo",
+        "checkOptionalCommand": "checkOptionalCommand",
+        "executing": "executing"
+      }
+    },
+    "dvd_2": {
+      "symbols": [
+        "DVDReadAbsAsyncForBS",
+        "DVDReadDiskID",
+        "DVDPrepareStreamAbsAsync",
+        "DVDCancelStreamAsync",
+        "DVDGetStreamErrorStatusAsync",
+        "DVDInquiryAsync",
+        "DVDReset",
+        "DVDGetCommandBlockStatus",
+        "DVDGetDriveStatus",
+        "DVDSetAutoInvalidation",
+        "DVDResume",
+        "DVDCancelAsync",
+        "DVDCancel",
+        "cbForCancelSync",
+        "DVDGetCurrentDiskID",
+        "DVDCheckDisk",
+        "__DVDPrepareResetAsync",
+        "__DVDTestAlarm"
+      ],
+      "exports": {
+        "cbForCancelSync": "cbForCancelSync"
+      },
+      "imports": {
+        "@696": "jumptable_802E0F68",
+        "@792": "jumptable_802E0F9C",
+        "CancelCallback": "CancelCallback",
+        "Canceling": "Canceling",
+        "DummyCommandBlock": "DummyCommandBlock",
+        "FatalErrorFlag": "FatalErrorFlag",
+        "PauseFlag": "PauseFlag",
+        "PausingFlag": "PausingFlag",
+        "ResetAlarm": "ResetAlarm",
+        "ResetRequired": "ResetRequired",
+        "ResumeFromHere": "ResumeFromHere",
+        "autoInvalidation": "autoInvalidation",
+        "cbForStateMotorStopped": "cbForStateMotorStopped",
+        "executing": "executing",
+        "stateReady": "stateReady"
+      }
+    },
+    "dvd_bss_80318620": {
+      "symbols": [
+        "BB2",
+        "CurrDiskID",
+        "DummyCommandBlock",
+        "ResetAlarm"
+      ],
+      "exports": {
+        "BB2": "BB2",
+        "CurrDiskID": "CurrDiskID",
+        "DummyCommandBlock": "DummyCommandBlock",
+        "ResetAlarm": "ResetAlarm"
+      }
+    },
+    "dvd_sdata_80348BC8": {
+      "symbols": [
+        "__DVDVersion",
+        "autoInvalidation",
+        "checkOptionalCommand",
+        "@19",
+        "DmaCommand"
+      ],
+      "exports": {
+        "autoInvalidation": "autoInvalidation",
+        "checkOptionalCommand": "checkOptionalCommand",
+        "@19": "lbl_80348BD4",
+        "DmaCommand": "DmaCommand"
+      },
+      "imports": {
+        "...data.0": "lbl_802E0E50",
+        "defaultOptionalCommandChecker": "defaultOptionalCommandChecker"
+      },
+      "align": {
+        "DmaCommand": 4
+      }
+    },
+    "dvd_sbss_803496F8": {
+      "symbols": [
+        "executing",
+        "IDShouldBe",
+        "bootInfo",
+        "PauseFlag",
+        "PausingFlag",
+        "AutoFinishing",
+        "FatalErrorFlag",
+        "CurrCommand",
+        "Canceling",
+        "CancelCallback",
+        "ResumeFromHere",
+        "CancelLastError",
+        "LastError",
+        "NumInternalRetry",
+        "ResetRequired",
+        "FirstTimeInBootrom",
+        "DVDInitialized",
+        "LastState"
+      ],
+      "exports": {
+        "executing": "executing",
+        "IDShouldBe": "IDShouldBe",
+        "bootInfo": "bootInfo",
+        "PauseFlag": "PauseFlag",
+        "PausingFlag": "PausingFlag",
+        "AutoFinishing": "AutoFinishing",
+        "FatalErrorFlag": "FatalErrorFlag",
+        "CurrCommand": "CurrCommand",
+        "Canceling": "Canceling",
+        "CancelCallback": "CancelCallback",
+        "ResumeFromHere": "ResumeFromHere",
+        "CancelLastError": "CancelLastError",
+        "LastError": "LastError",
+        "NumInternalRetry": "NumInternalRetry",
+        "ResetRequired": "ResetRequired",
+        "FirstTimeInBootrom": "FirstTimeInBootrom",
+        "DVDInitialized": "DVDInitialized",
+        "LastState": "lbl_8034973C"
+      }
+    },
+    "dvd_data_802E0E50": {
+      "symbols": [
+        "@3",
+        "@14",
+        "@20",
+        "@329",
+        "ImmCommand",
+        "string_DVDChangeDiskAsyncMsg",
+        "@696",
+        "@792"
+      ],
+      "exports": {
+        "@3": "lbl_802E0E50",
+        "@14": "@18",
+        "@20": "lbl_802E0EA4",
+        "@329": "jumptable_802E0ED8",
+        "ImmCommand": "ImmCommand",
+        "@696": "jumptable_802E0F68",
+        "@792": "jumptable_802E0F9C"
+      },
+      "align": {
+        ".data": 8,
+        "@20": 4,
+        "@696": 4,
+        "@14": 4
+      },
+      "imports": {
+        "stateBusy": "stateBusy"
+      }
+    }
+  }
+}

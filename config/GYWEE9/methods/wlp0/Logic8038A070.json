@@ -1,0 +1,13 @@
+{
+  "source": "shared/methods/Logic8038A070.cpp",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_000290D0": {
+      "symbols": [
+        "OpenMiniSupplyCapacityWarning"
+      ]
+    }
+  }
+}

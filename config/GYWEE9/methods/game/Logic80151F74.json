@@ -1,0 +1,29 @@
+{
+  "source": "game/methods/Logic80151F74.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80151F74": {
+      "symbols": [
+        "SetPartnerAffectionSlot"
+      ]
+    },
+    "Logic_80151FE0": {
+      "symbols": [
+        "AdjustPartnerAffection"
+      ]
+    },
+    "Logic_80152024": {
+      "symbols": [
+        "MeetsPartnerAffectionThreshold"
+      ]
+    },
+    "Logic_80153CA8": {
+      "symbols": [
+        "GetWildPlantModel"
+      ]
+    }
+  }
+}

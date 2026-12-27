@@ -1,0 +1,113 @@
+{
+  "source": "game/methods/Logic8015E818.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "VariantBounds": {
+      "symbols": [
+        "@109",
+        "@110"
+      ],
+      "exports": {
+        "@109": "lbl_80256300",
+        "@110": "lbl_8025630C"
+      }
+    },
+    "Logic_8015E818": {
+      "symbols": [
+        "__dt__11VariantTaskFv",
+        "__vt__11VariantTask"
+      ],
+      "exports": {
+        "__dt__11VariantTaskFv": "DestroyCatActor",
+        "__vt__11VariantTask": "lbl_802C6420"
+      },
+      "imports": {
+        "__dt__9ActorPathFv": "DestroyActorMotionPose",
+        "__vt__13PathCollision": "__vt__15LinkedMapObject",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "__dt__15PositionedActorFv": "DestroyPositionedActor",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50",
+        "@24@__dt__11VariantTaskFv": "fn_80160B68",
+        "@48@__dt__11VariantTaskFv": "fn_80160BAC",
+        "@112@__dt__11VariantTaskFv": "fn_80160BF4",
+        "@112@BeginUpdate__11VariantTaskFUl": "fn_80160BC4",
+        "@112@EndUpdate__11VariantTaskFUl": "fn_80160BBC",
+        "@112@Tick__11VariantTaskFUl": "fn_80160BB4",
+        "@136@__dt__11VariantTaskFv": "fn_80160BD4",
+        "@136@Draw__11VariantTaskFUl": "fn_80160BCC",
+        "@160@__dt__11VariantTaskFv": "fn_80160BE4",
+        "@160@LateUpdate__11VariantTaskFUl": "fn_80160BDC",
+        "@184@__dt__11VariantTaskFv": "fn_80160BEC",
+        "Tick__11VariantTaskFUl": "TickCatActor",
+        "BeginUpdate__11VariantTaskFUl": "BeginCatActorUpdate",
+        "EndUpdate__11VariantTaskFUl": "EndCatActorUpdate",
+        "LateUpdate__11VariantTaskFUl": "PrepareCatActorDraw",
+        "Draw__11VariantTaskFUl": "DrawCatActor",
+        "Describe__11VariantTaskFPv": "HandleCatActorEvent",
+        "OnEvent__11VariantTaskFPv": "DescribeCatInteraction",
+        "@520@16@__dt__11VariantTaskFv": "fn_80160B98",
+        "@520@16@Describe__11VariantTaskFPv": "fn_80160B70",
+        "@520@16@OnEvent__11VariantTaskFPv": "fn_80160B84"
+      }
+    },
+    "Logic_8015F148": {
+      "symbols": [
+        "PrepareCatActorDraw"
+      ],
+      "imports": {
+        "@109": "lbl_80256300",
+        "@110": "lbl_8025630C",
+        "@126": "lbl_8034B7B8"
+      }
+    },
+    "Logic_8015F258": {
+      "symbols": [
+        "CanPetContinueMotionNearPlayer"
+      ],
+      "imports": {
+        "@177": "lbl_8034B7C8",
+        "@126": "lbl_8034B7B8",
+        "@178": "lbl_8034B7D0",
+        "@179": "lbl_8034B7D8"
+      }
+    },
+    "Logic_8015F5B8": {
+      "symbols": [
+        "SetPetMotionState"
+      ]
+    },
+    "Logic_8015F6E0": {
+      "symbols": [
+        "ShowPetReaction"
+      ],
+      "imports": {
+        "@210": "lbl_8034B7BC"
+      }
+    },
+    "Constants_8034B7C8": {
+      "symbols": [
+        "@177"
+      ],
+      "exports": {
+        "@177": "lbl_8034B7C8"
+      }
+    },
+    "Constants_8034B7D0": {
+      "symbols": [
+        "@178",
+        "@179"
+      ],
+      "exports": {
+        "@178": "lbl_8034B7D0",
+        "@179": "lbl_8034B7D8"
+      }
+    }
+  }
+}

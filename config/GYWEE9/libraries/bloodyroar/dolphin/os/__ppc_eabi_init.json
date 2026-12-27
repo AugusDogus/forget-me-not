@@ -1,0 +1,16 @@
+{
+  "source": "libs/bloodyroar/src/dolphin/os/__ppc_eabi_init.c",
+  "compiler": "GC/1.2.5",
+  "units": {
+    "__ppc_eabi_init": {
+      "symbols": [
+        "__init_user",
+        "__init_cpp",
+        "_ExitProcess"
+      ],
+      "exports": {
+        "__init_cpp": "__init_cpp"
+      }
+    }
+  }
+}

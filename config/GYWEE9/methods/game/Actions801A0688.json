@@ -1,0 +1,89 @@
+{
+  "source": "game/methods/Actions801A0688.cpp",
+  "units": {
+    "Actions_801A5C44": {
+      "symbols": [
+        "ReleaseDisplayLight"
+      ],
+      "imports": {
+        "FreeDisplayMemory": "DisplayFree__FPv"
+      }
+    },
+    "Actions_801A69C4": {
+      "symbols": [
+        "UpdateMotionBlend"
+      ]
+    },
+    "Actions_801A6C28": {
+      "symbols": [
+        "SetMotionBlendRate",
+        "SetMotionBlendLoop",
+        "RewindMotionBlend"
+      ],
+      "imports": {
+        "SetPlaybackRate": "SetRate__8PlaybackFf",
+        "SetPlaybackLoop": "SetLoop__8PlaybackFUc",
+        "RewindPlayback": "Rewind__8PlaybackFv"
+      }
+    },
+    "Actions_801A7764": {
+      "symbols": [
+        "ResetTevKonstSelectors"
+      ]
+    },
+    "Actions_801A7800": {
+      "symbols": [
+        "ClearDisplayLights"
+      ]
+    },
+    "Actions_801A81D0": {
+      "symbols": [
+        "LoadFrameArchive",
+        "ReleaseFrameArchive"
+      ],
+      "imports": {
+        "LoadDisplayResourceFile": "LoadDisplayFile__FPCc",
+        "ReleaseDisplayResourceFile": "ReleaseDisplayFile__FPv"
+      }
+    },
+    "Actions_801A9C50": {
+      "symbols": [
+        "DestroyLinkPacket"
+      ]
+    },
+    "Actions_801AA28C": {
+      "symbols": [
+        "GetLocalLinkFlags",
+        "GetLocalLinkChildName",
+        "GetLocalLinkPlayerName",
+        "GetLocalLinkFarmName"
+      ],
+      "imports": {
+        "GetPackedArrayData": "Data__11PackedArrayFv"
+      }
+    },
+    "Actions_801AA358": {
+      "symbols": [
+        "GetLocalLinkId"
+      ]
+    },
+    "Actions_801AA42C": {
+      "symbols": [
+        "SetLinkPeerPetName",
+        "SetLinkPeerFarmName",
+        "SetLinkPeerName"
+      ]
+    },
+    "Actions_801AA548": {
+      "symbols": [
+        "StartGbaLinkWorker",
+        "@146",
+        "@145"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-Cpp_exceptions on"
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "source": "game/methods/Destroy8018.cpp",
+  "units": {
+    "Destroy_8018208C": {
+      "symbols": [
+        "__dt__14Class_802CA028Fv",
+        "__dt__14Class_802CA05CFv",
+        "__dt__14Class_802CA070Fv",
+        "__dt__14Class_802CA084Fv",
+        "__dt__14Class_802CA098Fv",
+        "__dt__14Class_802CA0ACFv"
+      ],
+      "imports": {
+        "__vt__14Class_802979B8": "__vt__19ListNode<8DrawTask>",
+        "__vt__14Class_802979A4": "__vt__8DrawTask",
+        "__vt__14Class_802CA028": "lbl_802CA028",
+        "__vt__14Class_802CA05C": "lbl_802CA05C",
+        "__vt__14Class_802CA070": "lbl_802CA070",
+        "__vt__14Class_802CA084": "lbl_802CA084",
+        "__vt__14Class_802CA098": "lbl_802CA098",
+        "__vt__14Class_802CA0AC": "lbl_802CA0AC"
+      },
+      "exports": {
+        "__dt__14Class_802CA028Fv": "fn_8018208C",
+        "__dt__14Class_802CA05CFv": "fn_80182108",
+        "__dt__14Class_802CA070Fv": "fn_80182184",
+        "__dt__14Class_802CA084Fv": "fn_80182200",
+        "__dt__14Class_802CA098Fv": "fn_8018227C",
+        "__dt__14Class_802CA0ACFv": "fn_801822F8"
+      }
+    },
+    "Destroy_801850D0": {
+      "symbols": [
+        "__dt__14Class_802CA1C0Fv",
+        "__dt__14Class_802CA0F8Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802BCC68": "__vt__7Message",
+        "__vt__14Class_802CA1C0": "lbl_802CA1C0",
+        "__vt__14Class_802CA0F8": "lbl_802CA0F8"
+      },
+      "exports": {
+        "__dt__14Class_802CA1C0Fv": "fn_801850D0",
+        "__dt__14Class_802CA0F8Fv": "fn_8018512C"
+      }
+    },
+    "Destroy_80185F5C": {
+      "symbols": [
+        "__dt__14Class_802CA3A8Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802CA3A8": "lbl_802CA3A8"
+      },
+      "exports": {
+        "__dt__14Class_802CA3A8Fv": "fn_80185F5C"
+      }
+    },
+    "Destroy_8018D508": {
+      "symbols": [
+        "__dt__14Class_802CAF3CFv",
+        "__dt__14Class_802CAF24Fv",
+        "__dt__14Class_802CAF00Fv",
+        "__dt__14Class_802CAEF4Fv",
+        "__dt__14Class_802CAF0CFv",
+        "__dt__14Class_802CAE88Fv",
+        "__dt__14Class_802CAE94Fv",
+        "__dt__14Class_802CAEA0Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802CAF3C": "lbl_802CAF3C",
+        "__vt__14Class_802CAF24": "lbl_802CAF24",
+        "__vt__14Class_802CAEF4": "lbl_802CAEF4",
+        "__vt__14Class_802CAF00": "lbl_802CAF00",
+        "__vt__14Class_802CAF0C": "lbl_802CAF0C",
+        "__vt__14Class_802CAE88": "lbl_802CAE88",
+        "__vt__14Class_802CAE94": "lbl_802CAE94",
+        "__vt__14Class_802CAEA0": "lbl_802CAEA0"
+      },
+      "exports": {
+        "__dt__14Class_802CAF3CFv": "fn_8018D508",
+        "__dt__14Class_802CAF24Fv": "fn_8018D564",
+        "__dt__14Class_802CAF00Fv": "fn_8018D5C0",
+        "__dt__14Class_802CAEF4Fv": "fn_8018D654",
+        "__dt__14Class_802CAF0CFv": "fn_8018D6B0",
+        "__dt__14Class_802CAE88Fv": "fn_8018D70C",
+        "__dt__14Class_802CAE94Fv": "fn_8018D7A0",
+        "__dt__14Class_802CAEA0Fv": "fn_8018D834"
+      }
+    },
+    "Destroy_8018F1B4": {
+      "symbols": [
+        "__dt__14Class_802CAFC0Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802CAFC0": "lbl_802CAFC0"
+      },
+      "exports": {
+        "__dt__14Class_802CAFC0Fv": "fn_8018F1B4"
+      }
+    }
+  }
+}

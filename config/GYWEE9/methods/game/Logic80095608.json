@@ -1,0 +1,256 @@
+{
+  "source": "game/methods/Logic80095608.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80095608": {
+      "symbols": [
+        "EnterRipeRootCrop"
+      ],
+      "imports": {
+        "__vt__10BitMask<2>": "__vt__10BitMask<3>",
+        "__vt__9LayerBits": "lbl_80297CD8",
+        "__vt__9LayerMask": "lbl_802ADDDC"
+      }
+    },
+    "Logic_80095788": {
+      "symbols": [
+        "EnterFinalRootCropStage"
+      ],
+      "imports": {
+        "__vt__10BitMask<2>": "__vt__10BitMask<3>",
+        "__vt__9LayerBits": "lbl_80297CD8",
+        "__vt__9LayerMask": "lbl_802ADDDC"
+      }
+    },
+    "Logic_800958AC": {
+      "symbols": [
+        "EnterTreeSeedStage"
+      ]
+    },
+    "Logic_800959BC": {
+      "symbols": [
+        "EnterTreeSproutStage"
+      ]
+    },
+    "Logic_80095AA8": {
+      "symbols": [
+        "EnterTreeGrowthStage2"
+      ]
+    },
+    "Logic_80095B20": {
+      "symbols": [
+        "EnterTreeGrowthStage3"
+      ]
+    },
+    "Logic_80095BB0": {
+      "symbols": [
+        "EnterOutOfSeasonTree"
+      ],
+      "imports": {
+        "__vt__10BitMask<2>": "__vt__10BitMask<3>",
+        "__vt__9LayerBits": "lbl_80297CD8",
+        "__vt__9LayerMask": "lbl_802ADDDC",
+        "__vt__10FruitArray": "lbl_802ADDE8",
+        "__vt__11FruitValues": "lbl_802ADDF4",
+        "__vt__9FruitMask": "lbl_802ADE00"
+      }
+    },
+    "Logic_80095D78": {
+      "symbols": [
+        "EnterFruitingTree"
+      ],
+      "imports": {
+        "__vt__9LayerMask": "lbl_802ADDDC",
+        "__vt__9LayerBits": "lbl_80297CD8",
+        "__vt__10BitMask<2>": "__vt__10BitMask<3>",
+        "__vt__9FruitMask": "lbl_802ADE00",
+        "__vt__11FruitValues": "lbl_802ADDF4",
+        "__vt__10FruitArray": "lbl_802ADDE8"
+      }
+    },
+    "Logic_80096214": {
+      "symbols": [
+        "TryFinishTreeGrowth"
+      ]
+    },
+    "Logic_800962D0": {
+      "symbols": [
+        "TryStartTreeFruitSeason"
+      ]
+    },
+    "Logic_80096378": {
+      "symbols": [
+        "UpdateFruitingTreeSeason"
+      ],
+      "imports": {
+        "__vt__9FruitMask": "lbl_802ADE00",
+        "__vt__11FruitValues": "lbl_802ADDF4",
+        "__vt__10FruitArray": "lbl_802ADDE8"
+      }
+    },
+    "Logic_800968D4": {
+      "symbols": [
+        "UpdateFruitingTreeLayersAndAge"
+      ],
+      "imports": {
+        "__vt__9LayerMask": "lbl_802ADDDC",
+        "__vt__9LayerBits": "lbl_80297CD8",
+        "__vt__10BitMask<2>": "__vt__10BitMask<3>"
+      }
+    },
+    "Logic_80096C58": {
+      "symbols": [
+        "DispatchOutOfSeasonTreeEvents"
+      ],
+      "imports": {
+        "__vt__9CropEvent": "lbl_802971C8",
+        "@140": "lbl_8034A7C0"
+      }
+    },
+    "Logic_80096DA4": {
+      "symbols": [
+        "DispatchFruitingTreeEvents"
+      ],
+      "imports": {
+        "__vt__9CropEvent": "lbl_802971C8",
+        "@140": "lbl_8034A7C0"
+      }
+    },
+    "Logic_80096EF8": {
+      "symbols": [
+        "HandleUntilledPlotRequest"
+      ]
+    },
+    "Logic_80096F90": {
+      "symbols": [
+        "HandleTilledPlotRequest"
+      ]
+    },
+    "Logic_8009703C": {
+      "symbols": [
+        "HandleFoliageCropSeedRequest"
+      ]
+    },
+    "Logic_8009709C": {
+      "symbols": [
+        "HandleFoliageCropSproutRequest"
+      ]
+    },
+    "Logic_80097118": {
+      "symbols": [
+        "HandleFoliageCropGrowthStage2Request"
+      ]
+    },
+    "Logic_80097194": {
+      "symbols": [
+        "HandleFoliageCropGrowthStage3Request"
+      ]
+    },
+    "Logic_80097210": {
+      "symbols": [
+        "HandleFoliageCropGrowthStage4Request"
+      ]
+    },
+    "Logic_8009728C": {
+      "symbols": [
+        "HandleUnripeFoliageCropRequest"
+      ]
+    },
+    "Logic_80097308": {
+      "symbols": [
+        "HandleRipeFoliageCropRequest"
+      ],
+      "imports": {
+        "GetCropProduceId": "ProduceId__8CropItemCFv",
+        "__vt__9CropEvent": "lbl_802971C8",
+        "@140": "lbl_8034A7C0"
+      }
+    },
+    "Logic_80097484": {
+      "symbols": [
+        "HandleLateFoliageCropRequest"
+      ],
+      "imports": {
+        "GetCropProduceId": "ProduceId__8CropItemCFv",
+        "__vt__9CropEvent": "lbl_802971C8",
+        "@140": "lbl_8034A7C0"
+      }
+    },
+    "Logic_80097600": {
+      "symbols": [
+        "HandleFinalFoliageCropRequest"
+      ]
+    },
+    "Logic_8009767C": {
+      "symbols": [
+        "HandleRootCropSeedRequest"
+      ]
+    },
+    "Logic_800976DC": {
+      "symbols": [
+        "HandleRootCropSproutRequest"
+      ]
+    },
+    "Logic_80097758": {
+      "symbols": [
+        "HandleRootCropGrowthStage2Request"
+      ]
+    },
+    "Logic_800977D4": {
+      "symbols": [
+        "HandleRootCropGrowthStage3Request"
+      ]
+    },
+    "Logic_80097850": {
+      "symbols": [
+        "HandleRootCropGrowthStage4Request"
+      ]
+    },
+    "Logic_800978CC": {
+      "symbols": [
+        "HandleRipeRootCropRequest"
+      ],
+      "imports": {
+        "GetCropProduceId": "ProduceId__8CropItemCFv",
+        "__vt__9CropEvent": "lbl_802971C8",
+        "@140": "lbl_8034A7C0"
+      }
+    },
+    "Logic_80097A70": {
+      "symbols": [
+        "HandleFinalRootCropRequest"
+      ],
+      "imports": {
+        "GetCropProduceId": "ProduceId__8CropItemCFv",
+        "__vt__9CropEvent": "lbl_802971C8",
+        "@140": "lbl_8034A7C0"
+      }
+    },
+    "Logic_80097C14": {
+      "symbols": [
+        "HandleTreeSeedRequest"
+      ]
+    },
+    "Logic_80097C74": {
+      "symbols": [
+        "HandleTreeSproutRequest"
+      ]
+    },
+    "Logic_80097CF0": {
+      "symbols": [
+        "HandleTreeGrowthStage2Request"
+      ]
+    },
+    "Constants_8034A7C0": {
+      "symbols": [
+        "@140"
+      ],
+      "exports": {
+        "@140": "lbl_8034A7C0"
+      }
+    }
+  }
+}

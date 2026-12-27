@@ -1,0 +1,68 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/OdemuExi2/DebuggerDriver.c",
+  "units": {
+    "DebuggerDriver": {
+      "symbols": [
+        "DBWrite",
+        "DBRead",
+        "DBQueryData",
+        "DBInitInterrupts",
+        "DBInitComm",
+        "DBGHandler",
+        "MWCallback",
+        "DBGReadStatus",
+        "DBGWrite",
+        "DBGRead",
+        "DBGReadMailbox",
+        "DBGEXIImm"
+      ],
+      "exports": {
+        "DBGHandler": "DBGHandler",
+        "MWCallback": "MWCallback",
+        "DBGReadStatus": "DBGReadStatus",
+        "DBGWrite": "DBGWrite",
+        "DBGRead": "DBGRead",
+        "DBGReadMailbox": "DBGReadMailbox",
+        "DBGEXIImm": "DBGEXIImm"
+      },
+      "imports": {
+        "DBGCallback": "DBGCallback",
+        "EXIInputFlag": "EXIInputFlag",
+        "MTRCallback": "MTRCallback",
+        "RecvDataLeng": "RecvDataLeng",
+        "SendCount": "SendCount",
+        "SendMailData": "SendMailData",
+        "pEXIInputFlag": "pEXIInputFlag"
+      }
+    },
+    "DebuggerDriver_sdata_80348D20": {
+      "symbols": [
+        "SendCount"
+      ],
+      "exports": {
+        "SendCount": "SendCount"
+      }
+    },
+    "DebuggerDriver_sbss_80349AF0": {
+      "symbols": [
+        "MTRCallback",
+        "DBGCallback",
+        "SendMailData",
+        "RecvDataLeng",
+        "pEXIInputFlag",
+        "EXIInputFlag"
+      ],
+      "exports": {
+        "MTRCallback": "MTRCallback",
+        "DBGCallback": "DBGCallback",
+        "SendMailData": "SendMailData",
+        "RecvDataLeng": "RecvDataLeng",
+        "pEXIInputFlag": "pEXIInputFlag",
+        "EXIInputFlag": "EXIInputFlag"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-inline deferred"
+  ]
+}

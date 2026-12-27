@@ -1,0 +1,43 @@
+{
+  "source": "wlp0/methods/Logic00000044.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00000044": {
+      "symbols": [
+        "ResumePausedMinigameDialogue"
+      ]
+    },
+    "Logic_000000B4": {
+      "symbols": [
+        "IsMinigameDialoguePaused"
+      ]
+    },
+    "Logic_00000D1C": {
+      "symbols": [
+        "ResetMinigameTimer"
+      ],
+      "imports": {
+        "@79": "lbl_1_rodata_50"
+      }
+    },
+    "Logic_000038B0": {
+      "symbols": [
+        "StartTombFadeIn",
+        "@83",
+        "@84",
+        "@100"
+      ],
+      "exports": {
+        "@83": "lbl_1_rodata_D4",
+        "@84": "lbl_1_rodata_D8",
+        "@100": "lbl_1_rodata_DC"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    }
+  }
+}

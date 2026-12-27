@@ -1,0 +1,121 @@
+{
+  "source": "game/methods/Updates801A2AD8.cpp",
+  "units": {
+    "Updates_801A5D20": {
+      "symbols": [
+        "TransformLightToView"
+      ]
+    },
+    "Updates_801AA37C": {
+      "symbols": [
+        "SetLinkPoints"
+      ]
+    },
+    "Updates_801AA4C8": {
+      "symbols": [
+        "SetLinkPeerId",
+        "InitializeGbaLinkWorker",
+        "@44",
+        "@43",
+        "linkWorker"
+      ],
+      "align": {
+        ".bss": 8
+      }
+    },
+    "Updates_801AC980": {
+      "symbols": [
+        "SetupGameLinkConnectDialog"
+      ]
+    },
+    "Updates_801ACA80": {
+      "symbols": [
+        "SetupGameLinkHeaderDialog"
+      ]
+    },
+    "Updates_801ACB78": {
+      "symbols": [
+        "SetupGameLinkReplyDialog"
+      ]
+    },
+    "Updates_801ACC70": {
+      "symbols": [
+        "SetupGameLinkConfirmDialog"
+      ]
+    },
+    "Updates_801ACD50": {
+      "symbols": [
+        "SetupGameLinkDecisionDialog"
+      ]
+    },
+    "Updates_801ACE50": {
+      "symbols": [
+        "SetupGameLinkDataDialog"
+      ]
+    },
+    "Updates_801ACF48": {
+      "symbols": [
+        "SetupGameLinkErrorDialog"
+      ]
+    },
+    "Updates_801AE264": {
+      "symbols": [
+        "ApplyFoamSurfaceShader"
+      ],
+      "imports": {
+        "SetDisplayMaterialCallback": "SetMaterialCallback__FPFP13MaterialState_v"
+      }
+    },
+    "Updates_801AFD2C": {
+      "symbols": [
+        "ApplyLampOverlayShader"
+      ],
+      "imports": {
+        "SetDisplayMaterialCallback": "SetMaterialCallback__FPFP13MaterialState_v"
+      }
+    },
+    "Updates_801AFFF8": {
+      "symbols": [
+        "InitializeEraseProjection"
+      ],
+      "imports": {
+        "@123": "lbl_8034BE68",
+        "@125": "lbl_8034BE70",
+        "BuildLightPerspectiveMatrix": "C_MTXLightPerspective"
+      }
+    },
+    "LinkGlobals": {
+      "symbols": [
+        "lbl_80349580",
+        "gGbaLinkWorker"
+      ]
+    },
+    "ProjectionScale": {
+      "symbols": [
+        "lbl_803495B0",
+        "lbl_803495B4"
+      ]
+    },
+    "Constants_8034BE68": {
+      "symbols": [
+        "@123"
+      ],
+      "exports": {
+        "@123": "lbl_8034BE68"
+      }
+    },
+    "Constants_8034BE70": {
+      "symbols": [
+        "@125"
+      ],
+      "exports": {
+        "@125": "lbl_8034BE70"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-Cpp_exceptions on"
+  ]
+}

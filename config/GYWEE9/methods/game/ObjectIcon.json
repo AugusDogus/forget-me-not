@@ -1,0 +1,180 @@
+{
+  "source": "game/ObjectIcon.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "ObjectIcon": {
+      "symbols": [
+        "__ct__11IconManagerFv",
+        "__dt__11IconManagerFv",
+        "Load__11IconManagerFv",
+        "Release__11IconManagerFv",
+        "Create__11IconManagerFlPC3Vecbff",
+        "Create__11IconManagerFllPC3Vecbff",
+        "__ct__10ObjectIconFlPC3Vecbff",
+        ".rodata",
+        "@151",
+        "@152",
+        "@187",
+        "__vt__10ObjectIcon",
+        "@304",
+        "@305",
+        "@306",
+        "@309"
+      ],
+      "align": {
+        "@152": 4,
+        "@187": 4,
+        "__vt__10ObjectIcon": 4,
+        "@309": 8
+      },
+      "imports": {
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__ct__15PositionedActorFlll": "fn_80010904",
+        "iconPool": "lbl_802FC230",
+        "Init__8IconPoolFPPUcUlUlPUc": "InitializeRingBuffer",
+        "iconIds": "lbl_803493E8",
+        "Release__8IconPoolFv": "ReleaseRingBufferStorage",
+        "__dt__15PositionedActorFv": "DestroyPositionedActor",
+        "Allocate__8IconPoolFPCcl": "AllocateRingBufferSlot",
+        "RegisterScheduledTask": "Register__11TaskManagerFP4TaskUl",
+        "__ct__10IconSpriteFv": "ConstructBillboard",
+        "SetBounds__10IconSpriteFffff": "SetBillboardBounds",
+        "GetTarget__7ActorIdFP8TargetId": "GetDefaultActorTarget"
+      },
+      "exports": {
+        "__ct__11IconManagerFv": "fn_80136990",
+        "Create__11IconManagerFlPC3Vecbff": "CreateCurrentRoomObjectIcon",
+        "Create__11IconManagerFllPC3Vecbff": "CreateObjectIconForRoom",
+        "@41": "lbl_80254950",
+        "iconSounds": "iconSounds",
+        "@151": "lbl_802C19D0",
+        "@152": "lbl_802C19DC",
+        "@187": "lbl_802C19E8",
+        "@304": "lbl_8034B240",
+        "@305": "lbl_8034B244",
+        "@306": "lbl_8034B248",
+        "@309": "lbl_8034B250"
+      }
+    },
+    "ObjectIcon_80137560": {
+      "symbols": [
+        "__dt__10ObjectIconFv",
+        "BeginUpdate__10ObjectIconFUl",
+        "Tick__10ObjectIconFUl",
+        "Draw__10ObjectIconFUl",
+        "__vt__8IconBase",
+        "__vt__11IconManager",
+        "__vt__8IconList",
+        "__vt__19ListNode<8IconBase>"
+      ],
+      "imports": {
+        "iconIds": "lbl_803493E8",
+        "__dt__10IconSpriteFv": "DestroyBillboard",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50",
+        "iconPool": "lbl_802FC230",
+        "Free__8IconPoolFPv": "FreeRingBufferSlot",
+        "@309": "lbl_8034B250",
+        "@305": "lbl_8034B244",
+        "SetBounds__10IconSpriteFffff": "SetBillboardBounds",
+        "View__6CameraCFv": "GetCameraView",
+        "Draw__10IconSpriteFPA4_Cf": "DrawIconBillboard",
+        "Category__11EventTargetFv": "ReceiveDefaultActorMessage",
+        "GetTarget__7ActorIdFP8TargetId": "GetDefaultActorTarget"
+      }
+    },
+    "ObjectIcon_80137AB0": {
+      "symbols": [
+        "__dt__8IconListFv",
+        "__dt__8IconBaseFv",
+        "Category__10ObjectIconFv",
+        "EndUpdate__10ObjectIconFUl"
+      ],
+      "imports": {
+        "__dt__15PositionedActorFv": "DestroyPositionedActor",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50"
+      }
+    },
+    "ObjectIcon_80137C6C": {
+      "symbols": [
+        "Category__11IconManagerFv",
+        "__dt__19ListNode<8IconBase>Fv",
+        "Detach__19ListNode<8IconBase>Fv",
+        "__sinit_ObjectIcon_cpp",
+        "Init__9IconStackFPUl",
+        "Release__9IconStackFv",
+        "Pop__9IconStackFv",
+        "Push__9IconStackFUl",
+        "__dt__9IconStackFv",
+        "@24@__dt__11IconManagerFv",
+        "@160@16@Category__11IconManagerFv",
+        "@160@16@__dt__11IconManagerFv",
+        "@48@__dt__11IconManagerFv",
+        "@24@__dt__8IconBaseFv",
+        "@132@16@__dt__8IconBaseFv",
+        "@48@__dt__8IconBaseFv",
+        "@112@__dt__8IconBaseFv",
+        "@24@__dt__10ObjectIconFv",
+        "@508@16@Category__10ObjectIconFv",
+        "@508@16@__dt__10ObjectIconFv",
+        "@48@__dt__10ObjectIconFv",
+        "@112@__dt__10ObjectIconFv",
+        "@132@Tick__10ObjectIconFUl",
+        "@132@EndUpdate__10ObjectIconFUl",
+        "@132@BeginUpdate__10ObjectIconFUl",
+        "@156@Draw__10ObjectIconFUl",
+        "@156@__dt__10ObjectIconFv",
+        "@180@__dt__10ObjectIconFv",
+        "@132@__dt__10ObjectIconFv",
+        ".ctors",
+        ".bss",
+        "@517"
+      ],
+      "align": {
+        ".ctors": 4
+      },
+      "imports": {
+        "iconIds": "lbl_803493E8",
+        "__ct__8IconPoolFv": "ConstructRingBuffer",
+        "__dt__8IconPoolFv": "DestroyObjectPool"
+      },
+      "exports": {
+        "__sinit_ObjectIcon_cpp": "__sinit_ObjectIcon_cpp",
+        "...bss.0": "lbl_802FC218",
+        "@78": "lbl_802FC224",
+        "iconPool": "lbl_802FC230",
+        "@517": "lbl_803484A0"
+      }
+    },
+    "ObjectIcon_Instance": {
+      "symbols": [
+        "gIconManager"
+      ],
+      "align": {
+        ".sbss": 4
+      },
+      "exports": {
+        "gIconManager": "gIconManager"
+      }
+    },
+    "ObjectIcon_Ids": {
+      "symbols": [
+        "iconIds"
+      ],
+      "align": {
+        ".sbss": 4
+      },
+      "exports": {
+        "iconIds": "lbl_803493E8"
+      }
+    }
+  }
+}

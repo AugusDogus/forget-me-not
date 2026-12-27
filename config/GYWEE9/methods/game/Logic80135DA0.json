@@ -1,0 +1,44 @@
+{
+  "source": "game/methods/Logic80135DA0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80135DA0": {
+      "symbols": [
+        "HasPendingAnimalSale"
+      ]
+    },
+    "Logic_80135E30": {
+      "symbols": [
+        "FlagUnshippableItems"
+      ]
+    },
+    "Logic_80135F28": {
+      "symbols": [
+        "GetAnimalIdForSaleOrder"
+      ]
+    },
+    "Logic_80135FBC": {
+      "symbols": [
+        "GetBreedingOrderAnimalId"
+      ]
+    },
+    "Logic_80136080": {
+      "symbols": [
+        "GetBreedingEventAnimalId"
+      ]
+    },
+    "Logic_80136154": {
+      "symbols": [
+        "IsAnimalSaleWindowOpen"
+      ]
+    },
+    "Logic_80136910": {
+      "symbols": [
+        "EncodeLinkNameCharacter"
+      ]
+    }
+  }
+}

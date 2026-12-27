@@ -1,0 +1,238 @@
+{
+  "source": "game/methods/Updates80140ADC.cpp",
+  "units": {
+    "Updates_80140ADC": {
+      "symbols": [
+        "LoadRoomPathResource"
+      ],
+      "imports": {
+        "roomPathFiles": "lbl_802C3A20"
+      }
+    },
+    "Updates_80145654": {
+      "symbols": [
+        "UpdateScheduleEvents"
+      ]
+    },
+    "Updates_80145C48": {
+      "symbols": [
+        "SelectSpouseScheduleRange__14ScheduleEventsFRC8GameTime"
+      ],
+      "imports": {
+        "chapterThresholds": "lbl_80255028"
+      },
+      "exports": {
+        "SelectSpouseScheduleRange__14ScheduleEventsFRC8GameTime": "SelectSpouseScheduleRange"
+      }
+    },
+    "Updates_801468F4": {
+      "symbols": [
+        "SelectResidentSchedule"
+      ],
+      "imports": {
+        "residentSchedules": "lbl_80294018"
+      }
+    },
+    "Updates_80147040": {
+      "symbols": [
+        "SelectResidentLocations"
+      ],
+      "imports": {
+        "residentHomes": "lbl_802C44E0",
+        "residentLocationLists": "lbl_80294140"
+      }
+    },
+    "Updates_801471E0": {
+      "symbols": [
+        "SelectResidentMotionSchedule"
+      ],
+      "imports": {
+        "residentMotion": "lbl_80295340"
+      }
+    },
+    "Updates_80148B38": {
+      "symbols": [
+        "SelectResidentTargetActions"
+      ],
+      "imports": {
+        "residentTargetActions": "lbl_80295890"
+      }
+    },
+    "Updates_8014C104": {
+      "symbols": [
+        "GetAnimationEventTrack"
+      ]
+    },
+    "RoomPathData": {
+      "symbols": [
+        "@1",
+        "@2",
+        "@3",
+        "@4",
+        "@5",
+        "@6",
+        "@7",
+        "@8",
+        "@9",
+        "@10",
+        "@11",
+        "@12",
+        "@13",
+        "@14",
+        "@15",
+        "@16",
+        "@17",
+        "@18",
+        "@19",
+        "@20",
+        "@21",
+        "@22",
+        "@23",
+        "@24",
+        "@25",
+        "@26",
+        "@27",
+        "@28",
+        "@29",
+        "@30",
+        "@31",
+        "@32",
+        "@33",
+        "@34",
+        "@35",
+        "@36",
+        "@37",
+        "@38",
+        "@39",
+        "@40",
+        "@41",
+        "@42",
+        "@43",
+        "@44",
+        "@45",
+        "@46",
+        "@47",
+        "@48",
+        "@49",
+        "@50",
+        "@51",
+        "@52",
+        "@53",
+        "@54",
+        "@55",
+        "roomPathFiles"
+      ],
+      "exports": {
+        "@1": "lbl_802C3530",
+        "@2": "lbl_802C3544",
+        "@3": "lbl_802C3554",
+        "@4": "lbl_802C356C",
+        "@5": "lbl_802C3588",
+        "@6": "lbl_802C35A4",
+        "@7": "lbl_802C35C0",
+        "@8": "lbl_802C35D8",
+        "@9": "lbl_802C35F0",
+        "@10": "lbl_802C3608",
+        "@11": "lbl_802C3620",
+        "@12": "lbl_802C363C",
+        "@13": "lbl_802C3650",
+        "@14": "lbl_802C3664",
+        "@15": "lbl_802C367C",
+        "@16": "lbl_802C368C",
+        "@17": "lbl_802C36A0",
+        "@18": "lbl_802C36B4",
+        "@19": "lbl_802C36C4",
+        "@20": "lbl_802C36DC",
+        "@21": "lbl_802C36F4",
+        "@22": "lbl_802C3710",
+        "@23": "lbl_802C3724",
+        "@24": "lbl_802C3738",
+        "@25": "lbl_802C374C",
+        "@26": "lbl_802C3764",
+        "@27": "lbl_802C377C",
+        "@28": "lbl_802C3794",
+        "@29": "lbl_802C37AC",
+        "@30": "lbl_802C37C4",
+        "@31": "lbl_802C37DC",
+        "@32": "lbl_802C37F8",
+        "@33": "lbl_802C3814",
+        "@34": "lbl_802C3828",
+        "@35": "lbl_802C383C",
+        "@36": "lbl_802C3850",
+        "@37": "lbl_802C3864",
+        "@38": "lbl_802C387C",
+        "@39": "lbl_802C388C",
+        "@40": "lbl_802C38A0",
+        "@41": "lbl_802C38B0",
+        "@42": "lbl_802C38C8",
+        "@43": "lbl_802C38E8",
+        "@44": "lbl_802C3900",
+        "@45": "lbl_802C391C",
+        "@46": "lbl_802C3938",
+        "@47": "lbl_802C3954",
+        "@48": "lbl_802C3970",
+        "@49": "lbl_802C3990",
+        "@50": "lbl_802C39A4",
+        "@51": "lbl_802C39BC",
+        "@52": "lbl_802C39D0",
+        "@53": "lbl_802C39E4",
+        "@54": "lbl_802C39F8",
+        "@55": "lbl_802C3A0C",
+        "roomPathFiles": "lbl_802C3A20"
+      },
+      "align": {
+        ".data": 8,
+        "@2": 4,
+        "@5": 4,
+        "@7": 4,
+        "@9": 4,
+        "@10": 4,
+        "@11": 4,
+        "@12": 4,
+        "@13": 4,
+        "@14": 4,
+        "@15": 4,
+        "@17": 4,
+        "@18": 4,
+        "@21": 4,
+        "@24": 4,
+        "@25": 4,
+        "@26": 4,
+        "@27": 4,
+        "@28": 4,
+        "@29": 4,
+        "@30": 4,
+        "@31": 4,
+        "@32": 4,
+        "@33": 4,
+        "@34": 4,
+        "@35": 4,
+        "@36": 4,
+        "@37": 4,
+        "@38": 4,
+        "@39": 4,
+        "@40": 4,
+        "@41": 4,
+        "@42": 4,
+        "@43": 4,
+        "@44": 4,
+        "@45": 4,
+        "@46": 4,
+        "@47": 4,
+        "@48": 4,
+        "@49": 4,
+        "@50": 4,
+        "@51": 4,
+        "@52": 4,
+        "@53": 4,
+        "@54": 4,
+        "@55": 4,
+        "roomPathFiles": 4
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

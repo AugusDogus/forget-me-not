@@ -1,0 +1,19 @@
+{
+  "source": "game/methods/Handlers800CBE78.cpp",
+  "units": {
+    "Handlers_800CBE78": {
+      "symbols": [
+        "IsCowLactationTimerUnset"
+      ]
+    },
+    "Handlers_800CE48C": {
+      "symbols": [
+        "TickCowIdle"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

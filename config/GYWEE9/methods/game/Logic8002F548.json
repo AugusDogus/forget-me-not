@@ -1,0 +1,58 @@
+{
+  "source": "game/methods/Logic8002F548.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8002F548": {
+      "symbols": [
+        "ApplyCharacterFaceTextures"
+      ]
+    },
+    "Logic_8002F7FC": {
+      "symbols": [
+        "SetLivestockEyeExpression"
+      ]
+    },
+    "Logic_8002F864": {
+      "symbols": [
+        "SetPoultryEyeExpression"
+      ]
+    },
+    "Logic_8002F2DC": {
+      "symbols": [
+        "LoadCommonFaceAnimations",
+        "characters",
+        "childSpouse3",
+        "childSpouse4",
+        "childDefault",
+        "lbl_8029FC08",
+        "lbl_8029FC78",
+        "lbl_8029FC8C",
+        "lbl_8029FCB4",
+        "eyesPath",
+        "mouthPath",
+        "animalEyesPath",
+        "animalMouthPath"
+      ],
+      "align": {
+        ".data": 8,
+        "mouthPath": 4,
+        "animalEyesPath": 2,
+        "animalMouthPath": 2
+      },
+      "exports": {
+        "characters": "lbl_8029F818"
+      }
+    },
+    "Logic_8002F748": {
+      "symbols": [
+        "GetCharacterExpressionTable"
+      ],
+      "imports": {
+        "...data.0": "lbl_8029F818"
+      }
+    }
+  }
+}

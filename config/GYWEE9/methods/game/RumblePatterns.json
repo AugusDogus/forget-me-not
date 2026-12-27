@@ -1,0 +1,24 @@
+{
+  "source": "game/RumblePatterns.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "RumblePatterns": {
+      "symbols": [
+        "longPulse",
+        "shortPulse",
+        "quickPulse",
+        "biteRumble"
+      ],
+      "exports": {
+        "longPulse": "lbl_80256B50",
+        "shortPulse": "lbl_80256B5C",
+        "quickPulse": "lbl_80256B68",
+        "biteRumble": "lbl_8034BA00"
+      },
+      "align": {
+        "shortPulse": 4,
+        "quickPulse": 4
+      }
+    }
+  }
+}

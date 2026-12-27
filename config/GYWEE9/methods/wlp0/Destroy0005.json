@@ -1,0 +1,22 @@
+{
+  "source": "wlp0/methods/Destroy0005.cpp",
+  "units": {
+    "Destroy_0002EE00": {
+      "symbols": [
+        "__dt__12Class_1_7AB8Fv",
+        "__dt__12Class_1_7AACFv",
+        "__vt__12Class_1_7AAC",
+        "__vt__12Class_1_7AB8"
+      ],
+      "exports": {
+        "__dt__12Class_1_7AB8Fv": "fn_1_2EE00",
+        "__dt__12Class_1_7AACFv": "fn_1_2EE48",
+        "__vt__12Class_1_7AAC": "lbl_1_data_7AAC",
+        "__vt__12Class_1_7AB8": "lbl_1_data_7AB8"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

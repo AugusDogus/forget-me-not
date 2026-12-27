@@ -1,0 +1,46 @@
+{
+  "source": "game/Storage.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "Storage": {
+      "symbols": [
+        "__dt__8QuantityFv",
+        "Read__5StockFPlPlUl",
+        "HasProducts__5StockFv",
+        "HasCrops__5StockFv",
+        ".data"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "Storage_80053DA8": {
+      "symbols": [
+        "Add__14AnimalSuppliesFll",
+        "Quantity__14AnimalSuppliesCFl",
+        "Item__14AnimalSuppliesCFUl",
+        "Find__14AnimalSuppliesCFl",
+        "Empty__14AnimalSuppliesCFv",
+        "Depleted__14AnimalSuppliesCFl",
+        "AnimalSupplyId__FUs",
+        "FarmToolId__FUs",
+        "FindAnimalSupply__Fl"
+      ]
+    },
+    "Storage_8005897C": {
+      "symbols": [
+        "__vc__10QuantitiesFUl"
+      ]
+    },
+    "Storage_801A8378": {
+      "symbols": [
+        "ProductId__FUs",
+        "CropId__FUs",
+        ".rodata"
+      ],
+      "align": {
+        ".rodata": 8
+      }
+    }
+  }
+}

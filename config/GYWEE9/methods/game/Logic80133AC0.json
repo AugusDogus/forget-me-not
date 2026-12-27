@@ -1,0 +1,55 @@
+{
+  "source": "game/methods/Logic80133AC0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80133AC0": {
+      "symbols": [
+        "GetActiveFarmOrder"
+      ]
+    },
+    "Logic_80133B3C": {
+      "symbols": [
+        "__ct__13OrderScheduleFv"
+      ],
+      "exports": {
+        "__ct__13OrderScheduleFv": "fn_80133B3C"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__13OrderSchedule": "lbl_802C1990"
+      }
+    },
+    "Logic_80133C44": {
+      "symbols": [
+        "__dt__13OrderScheduleFv"
+      ],
+      "exports": {
+        "__dt__13OrderScheduleFv": "DestroyOrderSchedule"
+      },
+      "imports": {
+        "__vt__13OrderSchedule": "lbl_802C1990",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "OrderScheduleVtable": {
+      "symbols": [
+        "__vt__13OrderSchedule"
+      ],
+      "exports": {
+        "__vt__13OrderSchedule": "lbl_802C1990"
+      },
+      "imports": {
+        "__dt__13OrderScheduleFv": "DestroyOrderSchedule",
+        "Serialize__13OrderScheduleFPv": "SerializeOrderSchedule",
+        "@72@4@__dt__13OrderScheduleFv": "fn_801368E4",
+        "@72@4@Serialize__13OrderScheduleFPv": "fn_801368D0"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

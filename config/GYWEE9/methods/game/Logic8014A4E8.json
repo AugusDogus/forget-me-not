@@ -1,0 +1,103 @@
+{
+  "source": "game/methods/Logic8014A4E8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8014A4E8": {
+      "symbols": [
+        "ResolveLocationTargetActor"
+      ],
+      "imports": {
+        "__vt__Q212AnimalLookup9Filter<0>": "lbl_802C4998",
+        "__vt__Q212AnimalLookup9Search<0>": "lbl_802C4988",
+        "__vt__Q212AnimalLookup16Selection<0,172>": "lbl_802C4978",
+        "Nearest__Q212AnimalLookup9Search<0>CFlPC3Vec": "fn_8014B384",
+        "__vt__Q212AnimalLookup16Selection<0,173>": "lbl_802C4968",
+        "__vt__Q212AnimalLookup16Selection<0,174>": "lbl_802C4958",
+        "__vt__Q212AnimalLookup16Selection<0,175>": "lbl_802C4948",
+        "__vt__Q212AnimalLookup16Selection<0,176>": "lbl_802C4938",
+        "__vt__Q212AnimalLookup16Selection<0,177>": "lbl_802C4928",
+        "__vt__Q212AnimalLookup9Filter<1>": "lbl_802C4918",
+        "__vt__Q212AnimalLookup9Search<1>": "lbl_802C4908",
+        "__vt__Q212AnimalLookup16Selection<1,178>": "lbl_802C48F8",
+        "Nearest__Q212AnimalLookup9Search<1>CFlPC3Vec": "fn_8014B554",
+        "__vt__Q212AnimalLookup16Selection<1,179>": "lbl_802C48E8",
+        "__vt__Q212AnimalLookup16Selection<1,180>": "lbl_802C48D8",
+        "__vt__Q212AnimalLookup16Selection<1,181>": "lbl_802C48C8"
+      }
+    },
+    "Logic_8014B16C": {
+      "symbols": [
+        "Matches__Q212AnimalLookup16Selection<0,174>CFl"
+      ],
+      "exports": {
+        "Matches__Q212AnimalLookup16Selection<0,174>CFl": "fn_8014B16C"
+      }
+    },
+    "AnimalLookupTables": {
+      "symbols": [
+        "__vt__Q212AnimalLookup16Selection<1,181>",
+        "__vt__Q212AnimalLookup16Selection<1,180>",
+        "__vt__Q212AnimalLookup16Selection<1,179>",
+        "__vt__Q212AnimalLookup16Selection<1,178>",
+        "__vt__Q212AnimalLookup9Search<1>",
+        "__vt__Q212AnimalLookup9Filter<1>",
+        "__vt__Q212AnimalLookup16Selection<0,177>",
+        "__vt__Q212AnimalLookup16Selection<0,176>",
+        "__vt__Q212AnimalLookup16Selection<0,175>",
+        "__vt__Q212AnimalLookup16Selection<0,174>",
+        "__vt__Q212AnimalLookup16Selection<0,173>",
+        "__vt__Q212AnimalLookup16Selection<0,172>",
+        "__vt__Q212AnimalLookup9Search<0>",
+        "__vt__Q212AnimalLookup9Filter<0>"
+      ],
+      "exports": {
+        "__vt__Q212AnimalLookup16Selection<1,181>": "lbl_802C48C8",
+        "__vt__Q212AnimalLookup16Selection<1,180>": "lbl_802C48D8",
+        "__vt__Q212AnimalLookup16Selection<1,179>": "lbl_802C48E8",
+        "__vt__Q212AnimalLookup16Selection<1,178>": "lbl_802C48F8",
+        "__vt__Q212AnimalLookup9Search<1>": "lbl_802C4908",
+        "__vt__Q212AnimalLookup9Filter<1>": "lbl_802C4918",
+        "__vt__Q212AnimalLookup16Selection<0,177>": "lbl_802C4928",
+        "__vt__Q212AnimalLookup16Selection<0,176>": "lbl_802C4938",
+        "__vt__Q212AnimalLookup16Selection<0,175>": "lbl_802C4948",
+        "__vt__Q212AnimalLookup16Selection<0,174>": "lbl_802C4958",
+        "__vt__Q212AnimalLookup16Selection<0,173>": "lbl_802C4968",
+        "__vt__Q212AnimalLookup16Selection<0,172>": "lbl_802C4978",
+        "__vt__Q212AnimalLookup9Search<0>": "lbl_802C4988",
+        "__vt__Q212AnimalLookup9Filter<0>": "lbl_802C4998"
+      },
+      "imports": {
+        "__dt__Q212AnimalLookup16Selection<1,181>Fv": "fn_8014A8F0",
+        "Matches__Q212AnimalLookup16Selection<1,181>CFl": "MatchesDucklingLocation",
+        "__dt__Q212AnimalLookup16Selection<1,180>Fv": "fn_8014A95C",
+        "Matches__Q212AnimalLookup16Selection<1,180>CFl": "MatchesDuckLocation",
+        "__dt__Q212AnimalLookup16Selection<1,179>Fv": "fn_8014A9C8",
+        "Matches__Q212AnimalLookup16Selection<1,179>CFl": "MatchesChickLocation",
+        "__dt__Q212AnimalLookup16Selection<1,178>Fv": "fn_8014AA34",
+        "Matches__Q212AnimalLookup16Selection<1,178>CFl": "MatchesAdultChickenLocation",
+        "__dt__Q212AnimalLookup9Search<1>Fv": "fn_8014AAA0",
+        "__dt__Q212AnimalLookup9Filter<1>Fv": "fn_8014AAFC",
+        "__dt__Q212AnimalLookup16Selection<0,177>Fv": "fn_8014AB44",
+        "Matches__Q212AnimalLookup16Selection<0,177>CFl": "MatchesHorseLocation",
+        "__dt__Q212AnimalLookup16Selection<0,176>Fv": "fn_8014ABB0",
+        "Matches__Q212AnimalLookup16Selection<0,176>CFl": "MatchesGoatLocation",
+        "__dt__Q212AnimalLookup16Selection<0,175>Fv": "fn_8014AC1C",
+        "Matches__Q212AnimalLookup16Selection<0,175>CFl": "MatchesSheepLocation",
+        "__dt__Q212AnimalLookup16Selection<0,174>Fv": "fn_8014AC88",
+        "Matches__Q212AnimalLookup16Selection<0,174>CFl": "fn_8014B16C",
+        "__dt__Q212AnimalLookup16Selection<0,173>Fv": "fn_8014ACF4",
+        "Matches__Q212AnimalLookup16Selection<0,173>CFl": "MatchesYoungCattleLocation",
+        "__dt__Q212AnimalLookup16Selection<0,172>Fv": "fn_8014AD60",
+        "Matches__Q212AnimalLookup16Selection<0,172>CFl": "MatchesCalfLocation",
+        "__dt__Q212AnimalLookup9Search<0>Fv": "fn_8014ADCC",
+        "__dt__Q212AnimalLookup9Filter<0>Fv": "fn_8014AE28"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

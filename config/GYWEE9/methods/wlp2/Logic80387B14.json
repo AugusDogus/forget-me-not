@@ -1,0 +1,33 @@
+{
+  "source": "shared/methods/Logic80387B14.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00014B78": {
+      "symbols": [
+        "HandleMiniRecordPlayChoice"
+      ],
+      "exports": {
+        "HandleMiniRecordPlayChoice": "HandleRoomRecordPlayChoice"
+      },
+      "imports": {
+        "miniObjectFacilityTable": "lbl_3_data_5CF0",
+        "applyChoice": "EnableRecordPlayback"
+      }
+    },
+    "Logic_00014CDC": {
+      "symbols": [
+        "HandleMiniRecordPlayChoice"
+      ],
+      "exports": {
+        "HandleMiniRecordPlayChoice": "HandleRoomRecordStopChoice"
+      },
+      "imports": {
+        "miniObjectFacilityTable": "lbl_3_data_5CF0",
+        "applyChoice": "DisableRecordPlayback"
+      }
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/baselib/pobj.cpp",
+  "extra_cflags": [
+    "-lang=c"
+  ],
+  "units": {
+    "pobj_8020CAC4": {
+      "symbols": [
+        "interpretShapeAnimDisplayList"
+      ],
+      "exports": {
+        "interpretShapeAnimDisplayList": "interpretShapeAnimDisplayList"
+      },
+      "imports": {
+        "@1376": "jumptable_802E7174",
+        "@1375": "lbl_802E7148"
+      }
+    },
+    "pobj_8020C6BC": {
+      "symbols": [
+        "get_shape_nbt_xyz"
+      ],
+      "exports": {
+        "get_shape_nbt_xyz": "get_shape_nbt_xyz"
+      },
+      "imports": {
+        "...data.0": "lbl_802E6F98",
+        "@896": "lbl_80348DE0",
+        "@1122": "lbl_8034C300",
+        "@1114": "lbl_8034C308"
+      }
+    },
+    "pobj_8020CDE8": {
+      "symbols": [
+        "drawShapeAnim"
+      ],
+      "exports": {
+        "drawShapeAnim": "drawShapeAnim"
+      },
+      "imports": {
+        "vertex_buffer_size": "lbl_80349CE4",
+        "...data.0": "lbl_802E6F98",
+        "HSD_Alloc": "HSD_MemAlloc",
+        "vertex_buffer": "lbl_80349CDC",
+        "@896": "lbl_80348DE0",
+        "normal_buffer_size": "lbl_80349CE8",
+        "normal_buffer": "lbl_80349CE0",
+        "@1114": "lbl_8034C308",
+        "@1585": "lbl_8034C310",
+        "@1586": "lbl_8034C318",
+        "get_shape_vertex_xyz": "get_shape_vertex_xyz",
+        "get_shape_nbt_xyz": "get_shape_nbt_xyz",
+        "get_shape_normal_xyz": "get_shape_normal_xyz",
+        "interpretShapeAnimDisplayList": "interpretShapeAnimDisplayList"
+      }
+    },
+    "pobj_8020BBD4": {
+      "symbols": [
+        "PObjLoad"
+      ],
+      "exports": {
+        "PObjLoad": "PObjLoad"
+      },
+      "imports": {
+        "...data.0": "lbl_802E6F98",
+        "@896": "lbl_80348DE0",
+        "HSD_Alloc": "HSD_MemAlloc",
+        "@897": "lbl_8034C2F8"
+      }
+    },
+    "pobj_data_802E6F98": {
+      "symbols": [
+        "hsdPObj",
+        "envelopeLabel",
+        "shapeSetLabel",
+        "@898",
+        "@907",
+        "@999",
+        "@1000",
+        "@1001",
+        "@1002",
+        "@1110",
+        "@1111",
+        "@1165",
+        "@1166",
+        "@1247",
+        "@1375",
+        "@1376"
+      ],
+      "exports": {
+        "hsdPObj": "lbl_802E6F98",
+        "@1110": "lbl_802E7088",
+        "@1111": "lbl_802E70B8",
+        "@1165": "lbl_802E70D4",
+        "@1166": "lbl_802E7104",
+        "@1375": "lbl_802E7148",
+        "@1376": "jumptable_802E7174"
+      },
+      "imports": {
+        "PObjInfoInit": "PObjInfoInit",
+        "interpretShapeAnimDisplayList": "interpretShapeAnimDisplayList"
+      },
+      "align": {
+        "shapeSetLabel": 4,
+        "@898": 4,
+        "@907": 4,
+        "@999": 4,
+        "@1000": 4,
+        "@1001": 4,
+        "@1002": 4,
+        "@1110": 4,
+        "@1111": 4,
+        "@1165": 4,
+        "@1166": 4,
+        "@1375": 4,
+        "@1376": 4
+      }
+    },
+    "pobj_sbss_80349CD8": {
+      "symbols": [
+        "default_class",
+        "vertex_buffer",
+        "normal_buffer",
+        "vertex_buffer_size",
+        "normal_buffer_size",
+        "prev_vtxdesclist_array",
+        "prev_vtxdesc"
+      ],
+      "exports": {
+        "default_class": "lbl_80349CD8",
+        "vertex_buffer": "lbl_80349CDC",
+        "normal_buffer": "lbl_80349CE0",
+        "vertex_buffer_size": "lbl_80349CE4",
+        "normal_buffer_size": "lbl_80349CE8",
+        "prev_vtxdesclist_array": "lbl_80349CEC",
+        "prev_vtxdesc": "lbl_80349CF0"
+      }
+    },
+    "pobj_sdata2_8034C2F8": {
+      "symbols": [
+        "@897",
+        "@1122",
+        "@1114",
+        "@1585",
+        "@1586"
+      ],
+      "exports": {
+        "@897": "lbl_8034C2F8",
+        "@1122": "lbl_8034C300",
+        "@1114": "lbl_8034C308",
+        "@1585": "lbl_8034C310",
+        "@1586": "lbl_8034C318"
+      },
+      "align": {
+        "@1122": 8
+      }
+    }
+  }
+}

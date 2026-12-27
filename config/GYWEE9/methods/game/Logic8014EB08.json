@@ -1,0 +1,21 @@
+{
+  "source": "game/methods/Logic8014EB08.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8014EB08": {
+      "symbols": [
+        "PopulateMapSoundBank"
+      ],
+      "imports": {
+        "__ct__15SoundTrackSetupFv": "ConstructMapSound",
+        "@70": "lbl_8034B580",
+        "__vt__15SoundTrackSetup": "lbl_802C54B4",
+        "__vt__27ListNode<15SoundTrackSetup>": "lbl_802C54C0",
+        "Detach__27ListNode<15SoundTrackSetup>Fv": "DetachMapSoundNode"
+      }
+    }
+  }
+}

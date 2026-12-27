@@ -1,0 +1,305 @@
+{
+  "source": "game/methods/Logic80109F20.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80109F20": {
+      "symbols": [
+        "__ct__12EventManagerFv"
+      ],
+      "exports": {
+        "__ct__12EventManagerFv": "fn_80109F20"
+      },
+      "imports": {
+        "__vt__12EventManager": "lbl_802BDC74",
+        "__ct__10ScriptTaskFv": "fn_80185B38",
+        "__vt__16EventInterpreter": "lbl_802BDD94",
+        "__ct__9EventViewFv": "fn_80129284",
+        "__vt__27IntrusiveList<10EventActor>": "lbl_802BDE2C",
+        "__vt__22ListNode<10EventActor>": "lbl_802AB6E0",
+        "InsertAfter__22ListNode<10EventActor>FP22ListNode<10EventActor>": "fn_8010B594",
+        "__vt__10BitMask<9>": "__vt__10BitMask<3>",
+        "__vt__12HiddenActors": "lbl_802BDDFC",
+        "@283": "lbl_802BDC5C"
+      }
+    },
+    "Logic_8010A278": {
+      "symbols": [
+        "__dt__12EventManagerFv"
+      ],
+      "exports": {
+        "__dt__12EventManagerFv": "DestroyEventManager"
+      },
+      "imports": {
+        "__vt__12EventManager": "lbl_802BDC74",
+        "Stop__10ScriptTaskFv": "StopScriptTask",
+        "Reset__9EventViewFv": "ResetEventCameraTask",
+        "Unload__12EventManagerFv": "UnloadChapterEventArchives",
+        "__vt__16EventInterpreter": "lbl_802BDD94",
+        "__vt__12HiddenActors": "lbl_802BDDFC",
+        "__vt__10BitMask<9>": "__vt__10BitMask<3>",
+        "__vt__27IntrusiveList<10EventActor>": "lbl_802BDE2C",
+        "ClearLinks__27IntrusiveList<10EventActor>Fv": "ClearEventActorLinks",
+        "__vt__22ListNode<10EventActor>": "lbl_802AB6E0",
+        "Detach__22ListNode<10EventActor>Fv": "DetachEventActorNode",
+        "__dt__9EventViewFv": "DestroyCameraTask",
+        "__dt__10ScriptTaskFv": "DestroyScriptTask",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "EventArchives": {
+      "symbols": [
+        "LoadChapterEventArchives",
+        "chapter1",
+        "conditions1",
+        "chapter2",
+        "conditions2",
+        "chapter3",
+        "conditions3",
+        "chapter4",
+        "conditions4",
+        "chapter5",
+        "conditions5",
+        "chapter6",
+        "conditions6",
+        "chapterPaths",
+        "dialogue1",
+        "dialogue2",
+        "dialogue3",
+        "dialogue4",
+        "dialogue5",
+        "dialogue6",
+        "dialoguePaths",
+        "source"
+      ],
+      "align": {
+        "conditions1": 4,
+        "chapter2": 4,
+        "conditions2": 4,
+        "chapter3": 4,
+        "conditions3": 4,
+        "chapter4": 4,
+        "conditions4": 4,
+        "chapter5": 4,
+        "conditions5": 4,
+        "chapter6": 4,
+        "conditions6": 4,
+        "chapterPaths": 4,
+        "dialogue2": 4,
+        "dialogue3": 4,
+        "dialogue4": 4,
+        "dialogue5": 4,
+        "dialogue6": 4,
+        "dialoguePaths": 4
+      },
+      "exports": {
+        "...data.0": "lbl_802BDA88",
+        "source": "lbl_802BDC50"
+      }
+    },
+    "CommonArchivePath": {
+      "symbols": [
+        "@283"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "@283": "lbl_802BDC5C"
+      }
+    },
+    "EventManagerTable": {
+      "symbols": [
+        "__vt__16EventGroupAction",
+        "__vt__12EventManager",
+        "__vt__4Task",
+        "__vt__11TaskControl",
+        "__vt__10UpdateTask",
+        "__vt__22ListNode<10UpdateTask>",
+        "__vt__8DrawTask",
+        "__vt__19ListNode<8DrawTask>",
+        "__vt__13ScheduledTask",
+        "__vt__25ListNode<13ScheduledTask>",
+        "__vt__11PriorityBit"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__12EventManager": "lbl_802BDC74"
+      },
+      "imports": {
+        "__dt__12EventManagerFv": "DestroyEventManager",
+        "BeginUpdate__12EventManagerFUl": "UpdateEventManager",
+        "@24@__dt__12EventManagerFv": "fn_8010B794",
+        "@48@__dt__12EventManagerFv": "fn_8010B79C",
+        "@72@__dt__12EventManagerFv": "fn_8010B7A4",
+        "__dt__16EventGroupActionFv": "fn_800063F4"
+      },
+      "pooled_data": true,
+      "weak_exports": {
+        "__vt__16EventGroupAction": "lbl_802971C8"
+      }
+    },
+    "HiddenActorsTable": {
+      "symbols": [
+        "__vt__12HiddenActors",
+        "__vt__10BitMask<9>",
+        "__vt__10PackedBits",
+        "__vt__22ListNode<10EventActor>"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__12HiddenActors": "lbl_802BDDFC"
+      },
+      "imports": {
+        "__dt__12HiddenActorsFv": "fn_80108CB8",
+        "__dt__10BitMask<9>Fv": "__dt__10BitMask<3>Fv",
+        "__dt__22ListNode<10EventActor>Fv": "fn_800824F8"
+      },
+      "pooled_data": true,
+      "weak_exports": {
+        "__vt__10BitMask<9>": "__vt__10BitMask<3>",
+        "__vt__22ListNode<10EventActor>": "lbl_802AB6E0"
+      }
+    },
+    "EventActorListTable": {
+      "symbols": [
+        "__vt__27IntrusiveList<10EventActor>"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__27IntrusiveList<10EventActor>": "lbl_802BDE2C"
+      },
+      "imports": {
+        "__dt__27IntrusiveList<10EventActor>Fv": "fn_8010B500"
+      }
+    },
+    "Logic_8010A9C0": {
+      "symbols": [
+        "TryStartMatchingEvent"
+      ],
+      "imports": {
+        "__ct__14EventDirectoryFPv": "fn_80126AB0",
+        "Find__14EventDirectoryFlllPb": "FindMatchingEventId",
+        "__vt__14EventDirectory": "__vt__17ResourceDirectory",
+        "__vc__14EventBits<128>FUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "Logic_8010AAC4": {
+      "symbols": [
+        "TryStartEventById"
+      ]
+    },
+    "Logic_8010ACF4": {
+      "symbols": [
+        "UpdateEventManager"
+      ],
+      "imports": {
+        "__vt__16EventGroupAction": "lbl_802971C8",
+        "@788": "lbl_8034AFCC",
+        "Send__16EventGroupActionFv": "SendActorMessage"
+      }
+    },
+    "Constants_8034AFCC": {
+      "symbols": [
+        "@788"
+      ],
+      "exports": {
+        "@788": "lbl_8034AFCC"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Logic_8010B7AC": {
+      "symbols": [
+        "__ct__10EventFlagsFv"
+      ],
+      "exports": {
+        "__ct__10EventFlagsFv": "fn_8010B7AC"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__10EventFlags": "lbl_802BDE80",
+        "__vt__11BitMask<16>": "__vt__10BitMask<3>",
+        "__vt__13EventBits<16>": "lbl_802BDEC0",
+        "__vt__12BitMask<128>": "__vt__10BitMask<3>",
+        "__vt__14EventBits<128>": "lbl_802BDEB4",
+        "__vt__11BitMask<64>": "__vt__10BitMask<3>",
+        "__vt__13EventBits<64>": "lbl_802BDEA8",
+        "__vt__10BitMask<8>": "__vt__10BitMask<3>",
+        "__vt__12EventBits<8>": "lbl_802BDE9C",
+        "__vt__10BitMask<4>": "__vt__10BitMask<3>",
+        "__vt__12EventBits<4>": "lbl_802BDE90",
+        "Clear__10EventFlagsFv": "ClearEventFlags"
+      }
+    },
+    "Logic_8010BBE8": {
+      "symbols": [
+        "__dt__10EventFlagsFv"
+      ],
+      "exports": {
+        "__dt__10EventFlagsFv": "fn_8010BBE8"
+      },
+      "imports": {
+        "__vt__10EventFlags": "lbl_802BDE80",
+        "__vt__12EventBits<4>": "lbl_802BDE90",
+        "__vt__10BitMask<4>": "__vt__10BitMask<3>",
+        "__vt__12EventBits<8>": "lbl_802BDE9C",
+        "__vt__10BitMask<8>": "__vt__10BitMask<3>",
+        "__vt__13EventBits<64>": "lbl_802BDEA8",
+        "__vt__11BitMask<64>": "__vt__10BitMask<3>",
+        "__vt__14EventBits<128>": "lbl_802BDEB4",
+        "__vt__12BitMask<128>": "__vt__10BitMask<3>",
+        "__vt__13EventBits<16>": "lbl_802BDEC0",
+        "__vt__11BitMask<16>": "__vt__10BitMask<3>",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "EventFlagTables": {
+      "symbols": [
+        "__vt__9SaveEntry",
+        "__vt__10EventFlags",
+        "__vt__12EventBits<4>",
+        "__vt__12EventBits<8>",
+        "__vt__13EventBits<64>",
+        "__vt__14EventBits<128>",
+        "__vt__13EventBits<16>"
+      ],
+      "align": {
+        ".data": 8
+      },
+      "exports": {
+        "__vt__10EventFlags": "lbl_802BDE80",
+        "__vt__12EventBits<4>": "lbl_802BDE90",
+        "__vt__12EventBits<8>": "lbl_802BDE9C",
+        "__vt__13EventBits<64>": "lbl_802BDEA8",
+        "__vt__14EventBits<128>": "lbl_802BDEB4",
+        "__vt__13EventBits<16>": "lbl_802BDEC0"
+      },
+      "imports": {
+        "__dt__10EventFlagsFv": "fn_8010BBE8",
+        "Serialize__10EventFlagsFPv": "SerializeEventFlags",
+        "__dt__12EventBits<4>Fv": "fn_8010B968",
+        "__dt__12EventBits<8>Fv": "fn_8010B9E8",
+        "__dt__13EventBits<64>Fv": "fn_8010BA68",
+        "__dt__14EventBits<128>Fv": "fn_8010BAE8",
+        "__dt__13EventBits<16>Fv": "fn_8010BB68",
+        "__dt__9SaveEntryFv": "fn_800063AC"
+      },
+      "pooled_data": true,
+      "weak_exports": {
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    }
+  }
+}

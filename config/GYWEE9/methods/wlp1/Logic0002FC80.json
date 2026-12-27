@@ -1,0 +1,29 @@
+{
+  "source": "wlp1/methods/Logic0002FC80.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0002FC80": {
+      "symbols": [
+        "UpdateCalendarInput"
+      ]
+    },
+    "Logic_0002FDDC": {
+      "symbols": [
+        "HandleCalendarNavigation"
+      ]
+    },
+    "Logic_0003009C": {
+      "symbols": [
+        "QueueCalendarDraw"
+      ]
+    },
+    "Logic_00030378": {
+      "symbols": [
+        "PopulateCalendarEvents"
+      ]
+    }
+  }
+}

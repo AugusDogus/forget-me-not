@@ -1,0 +1,332 @@
+{
+  "source": "game/methods/Logic800E5D3C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800E5D3C": {
+      "symbols": [
+        "SetMenuPageCount"
+      ],
+      "imports": {
+        "__ct__13MenuFormatterFv": "ConstructMessageFormatter",
+        "__ct__17TemporaryMenuTextFv": "ConstructTemporaryTextBuffer",
+        "__dt__17TemporaryMenuTextFv": "DestroyTemporaryTextBuffer",
+        "__vt__13MenuFormatter": "lbl_802ADC6C"
+      }
+    },
+    "Logic_800E5E4C": {
+      "symbols": [
+        "SetMenuPageNumber"
+      ],
+      "imports": {
+        "__ct__13MenuFormatterFv": "ConstructMessageFormatter",
+        "__ct__17TemporaryMenuTextFv": "ConstructTemporaryTextBuffer",
+        "__dt__17TemporaryMenuTextFv": "DestroyTemporaryTextBuffer",
+        "__vt__13MenuFormatter": "lbl_802ADC6C"
+      }
+    },
+    "Logic_800E5FC0": {
+      "symbols": [
+        "__ct__11IconElementFlP3AgcUsUsUcP8AgcFrame"
+      ],
+      "exports": {
+        "__ct__11IconElementFlP3AgcUsUsUcP8AgcFrame": "fn_800E5FC0"
+      },
+      "imports": {
+        "__vt__14ConsoleElement": "lbl_802BB15C",
+        "__vt__11IconElement": "lbl_802BAEF0",
+        "__ct__11ConsoleItemFP3AgcUsUsUcP8AgcFrame": "ConstructConsoleItem",
+        "__vt__29MenuDrawTask<11IconElement,0>": "lbl_802BAF28",
+        "@151": "lbl_8034ACE0"
+      }
+    },
+    "Logic_800E616C": {
+      "symbols": [
+        "__dt__11IconElementFv"
+      ],
+      "exports": {
+        "__dt__11IconElementFv": "fn_800E616C"
+      },
+      "imports": {
+        "__vt__11IconElement": "lbl_802BAEF0",
+        "__vt__29MenuDrawTask<11IconElement,0>": "lbl_802BAF28",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "__dt__11ConsoleItemFv": "DestroyConsoleItem"
+      }
+    },
+    "Logic_800E6214": {
+      "symbols": [
+        "ConfigureIconElement"
+      ],
+      "imports": {
+        "@186": "lbl_8034AD10",
+        "@181": "lbl_802514CC"
+      }
+    },
+    "Logic_800E663C": {
+      "symbols": [
+        "__ct__12MoneyCounterFlf"
+      ],
+      "exports": {
+        "__ct__12MoneyCounterFlf": "fn_800E663C"
+      },
+      "imports": {
+        "__vt__14ConsoleElement": "lbl_802BB15C",
+        "__vt__12MoneyCounter": "lbl_802BAE90",
+        "__ct__11ConsoleIconFlf": "ConstructMenuIcon",
+        "__ct__12MenuRendererFlUlUl": "ConstructMessageLayout",
+        "__vt__30MenuDrawTask<12MoneyCounter,0>": "lbl_802BAEDC",
+        "__vt__30MenuDrawTask<12MoneyCounter,1>": "lbl_802BAEC8"
+      }
+    },
+    "Logic_800E6874": {
+      "symbols": [
+        "SetMoneyCounterDigits"
+      ]
+    },
+    "Logic_800E6AD8": {
+      "symbols": [
+        "Draw__30MenuDrawTask<12MoneyCounter,1>FUl"
+      ],
+      "imports": {
+        "__ct__13MenuFormatterFv": "ConstructMessageFormatter",
+        "__ct__17TemporaryMenuTextFPCUc": "ConstructTemporaryTextBufferFromMessage",
+        "__ct__17TemporaryMenuTextFUl": "ConstructSizedTemporaryTextBuffer",
+        "__dt__17TemporaryMenuTextFv": "DestroyTemporaryTextBuffer",
+        "__vt__13MenuFormatter": "lbl_802ADC6C"
+      },
+      "exports": {
+        "Draw__30MenuDrawTask<12MoneyCounter,1>FUl": "fn_800E6AD8"
+      }
+    },
+    "Logic_800E6C2C": {
+      "symbols": [
+        "__ct__13NumberCounterFv"
+      ],
+      "exports": {
+        "__ct__13NumberCounterFv": "fn_800E6C2C"
+      },
+      "imports": {
+        "__vt__14ConsoleElement": "lbl_802BB15C",
+        "__vt__13NumberCounter": "lbl_802BAE30",
+        "__ct__12MenuRendererFlUlUl": "ConstructMessageLayout",
+        "__vt__31MenuDrawTask<13NumberCounter,0>": "lbl_802BAE7C",
+        "__vt__31MenuDrawTask<13NumberCounter,1>": "lbl_802BAE68",
+        "@151": "lbl_8034ACE0"
+      }
+    },
+    "Logic_800E6E1C": {
+      "symbols": [
+        "__dt__13NumberCounterFv"
+      ],
+      "exports": {
+        "__dt__13NumberCounterFv": "fn_800E6E1C"
+      },
+      "imports": {
+        "__vt__13NumberCounter": "lbl_802BAE30",
+        "__vt__31MenuDrawTask<13NumberCounter,1>": "lbl_802BAE68",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "__vt__31MenuDrawTask<13NumberCounter,0>": "lbl_802BAE7C",
+        "__vt__12MenuRenderer": "lbl_802CA288",
+        "__vt__16MenuRendererBase": "lbl_80297A6C"
+      }
+    },
+    "Logic_800E70E8": {
+      "symbols": [
+        "Draw__31MenuDrawTask<13NumberCounter,1>FUl"
+      ],
+      "imports": {
+        "__ct__13MenuFormatterFv": "ConstructMessageFormatter",
+        "__ct__17TemporaryMenuTextFPCUc": "ConstructTemporaryTextBufferFromMessage",
+        "__ct__17TemporaryMenuTextFUl": "ConstructSizedTemporaryTextBuffer",
+        "__dt__17TemporaryMenuTextFv": "DestroyTemporaryTextBuffer",
+        "__vt__13MenuFormatter": "lbl_802ADC6C"
+      },
+      "exports": {
+        "Draw__31MenuDrawTask<13NumberCounter,1>FUl": "fn_800E70E8"
+      }
+    },
+    "Logic_800E7204": {
+      "symbols": [
+        "__ct__10ClockLabelFll"
+      ],
+      "exports": {
+        "__ct__10ClockLabelFll": "fn_800E7204"
+      },
+      "imports": {
+        "__vt__14ConsoleElement": "lbl_802BB15C",
+        "__vt__10ClockLabel": "lbl_802BADE4",
+        "__vt__13MenuTextLabel": "lbl_802BB0B4",
+        "@151": "lbl_8034ACE0",
+        "__ct__14MenuTextBufferFv": "ConstructTextBuffer",
+        "__ct__12MenuRendererFlUlUl": "ConstructMessageLayout",
+        "__vt__31MenuDrawTask<13MenuTextLabel,0>": "lbl_802BB0F4",
+        "__vt__28MenuDrawTask<10ClockLabel,0>": "lbl_802BAE1C"
+      }
+    },
+    "Logic_800E76FC": {
+      "symbols": [
+        "__dt__10ClockLabelFv"
+      ],
+      "exports": {
+        "__dt__10ClockLabelFv": "fn_800E76FC"
+      },
+      "imports": {
+        "__vt__10ClockLabel": "lbl_802BADE4",
+        "__vt__28MenuDrawTask<10ClockLabel,0>": "lbl_802BAE1C",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "__vt__13MenuTextLabel": "lbl_802BB0B4",
+        "__vt__31MenuDrawTask<13MenuTextLabel,0>": "lbl_802BB0F4",
+        "__vt__12MenuRenderer": "lbl_802CA288",
+        "__vt__16MenuRendererBase": "lbl_80297A6C",
+        "__dt__14MenuTextBufferFv": "DestroyTextBuffer"
+      }
+    },
+    "Logic_800E60F0": {
+      "symbols": [
+        "__dt__29MenuDrawTask<11IconElement,0>Fv"
+      ],
+      "imports": {
+        "__vt__29MenuDrawTask<11IconElement,0>": "lbl_802BAF28",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask"
+      },
+      "exports": {
+        "__dt__29MenuDrawTask<11IconElement,0>Fv": "fn_800E60F0"
+      }
+    },
+    "Logic_800E677C": {
+      "symbols": [
+        "__dt__30MenuDrawTask<12MoneyCounter,1>Fv",
+        "__dt__30MenuDrawTask<12MoneyCounter,0>Fv"
+      ],
+      "imports": {
+        "__vt__30MenuDrawTask<12MoneyCounter,1>": "lbl_802BAEC8",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "__vt__30MenuDrawTask<12MoneyCounter,0>": "lbl_802BAEDC"
+      },
+      "exports": {
+        "__dt__30MenuDrawTask<12MoneyCounter,1>Fv": "fn_800E677C",
+        "__dt__30MenuDrawTask<12MoneyCounter,0>Fv": "fn_800E67F8"
+      }
+    },
+    "Logic_800E6D24": {
+      "symbols": [
+        "__dt__31MenuDrawTask<13NumberCounter,1>Fv",
+        "__dt__31MenuDrawTask<13NumberCounter,0>Fv"
+      ],
+      "imports": {
+        "__vt__31MenuDrawTask<13NumberCounter,1>": "lbl_802BAE68",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "__vt__31MenuDrawTask<13NumberCounter,0>": "lbl_802BAE7C"
+      },
+      "exports": {
+        "__dt__31MenuDrawTask<13NumberCounter,1>Fv": "fn_800E6D24",
+        "__dt__31MenuDrawTask<13NumberCounter,0>Fv": "fn_800E6DA0"
+      }
+    },
+    "Logic_800E7680": {
+      "symbols": [
+        "__dt__28MenuDrawTask<10ClockLabel,0>Fv"
+      ],
+      "imports": {
+        "__vt__28MenuDrawTask<10ClockLabel,0>": "lbl_802BAE1C",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask"
+      },
+      "exports": {
+        "__dt__28MenuDrawTask<10ClockLabel,0>Fv": "fn_800E7680"
+      }
+    },
+    "Logic_800F08E8": {
+      "symbols": [
+        "__dt__12MoneyCounterFv"
+      ],
+      "exports": {
+        "__dt__12MoneyCounterFv": "fn_800F08E8"
+      },
+      "imports": {
+        "__vt__12MoneyCounter": "lbl_802BAE90",
+        "__vt__30MenuDrawTask<12MoneyCounter,1>": "lbl_802BAEC8",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "__vt__30MenuDrawTask<12MoneyCounter,0>": "lbl_802BAEDC",
+        "__vt__12MenuRenderer": "lbl_802CA288",
+        "__vt__16MenuRendererBase": "lbl_80297A6C",
+        "__vt__11ConsoleIcon": "lbl_802BAA60"
+      }
+    },
+    "CounterAndIconTables": {
+      "symbols": [
+        "__vt__10ClockLabel",
+        "__vt__28MenuDrawTask<10ClockLabel,0>",
+        "__vt__13NumberCounter",
+        "__vt__31MenuDrawTask<13NumberCounter,1>",
+        "__vt__31MenuDrawTask<13NumberCounter,0>",
+        "__vt__12MoneyCounter",
+        "__vt__30MenuDrawTask<12MoneyCounter,1>",
+        "__vt__30MenuDrawTask<12MoneyCounter,0>",
+        "__vt__11IconElement",
+        "__vt__29MenuDrawTask<11IconElement,0>"
+      ],
+      "exports": {
+        "__vt__10ClockLabel": "lbl_802BADE4",
+        "__vt__28MenuDrawTask<10ClockLabel,0>": "lbl_802BAE1C",
+        "__vt__13NumberCounter": "lbl_802BAE30",
+        "__vt__31MenuDrawTask<13NumberCounter,1>": "lbl_802BAE68",
+        "__vt__31MenuDrawTask<13NumberCounter,0>": "lbl_802BAE7C",
+        "__vt__12MoneyCounter": "lbl_802BAE90",
+        "__vt__30MenuDrawTask<12MoneyCounter,1>": "lbl_802BAEC8",
+        "__vt__30MenuDrawTask<12MoneyCounter,0>": "lbl_802BAEDC",
+        "__vt__11IconElement": "lbl_802BAEF0",
+        "__vt__29MenuDrawTask<11IconElement,0>": "lbl_802BAF28"
+      },
+      "imports": {
+        "Draw__28MenuDrawTask<10ClockLabel,0>FUl": "DrawClockLabels",
+        "Draw__29MenuDrawTask<11IconElement,0>FUl": "DrawQueuedIconElement",
+        "Draw__30MenuDrawTask<12MoneyCounter,0>FUl": "DrawMoneyCounterIcon",
+        "Draw__30MenuDrawTask<12MoneyCounter,1>FUl": "fn_800E6AD8",
+        "Draw__31MenuDrawTask<13NumberCounter,0>FUl": "DrawQueuedNumberCounterIcon",
+        "Draw__31MenuDrawTask<13NumberCounter,1>FUl": "fn_800E70E8",
+        "FifthPass__14ConsoleElementFv": "fn_800F0760",
+        "FirstPass__14ConsoleElementFv": "fn_800F0740",
+        "FourthPass__14ConsoleElementFv": "fn_800F0758",
+        "FramePass__14ConsoleElementFv": "fn_800F0790",
+        "GetPosition__10ClockLabelFP5Point": "GetClockLabelPosition",
+        "GetPosition__11IconElementFP5Point": "GetIconElementPosition",
+        "GetPosition__12MoneyCounterFP5Point": "GetMoneyCounterPosition",
+        "GetPosition__13NumberCounterFP5Point": "GetNumberCounterPosition",
+        "MarkerPass__11IconElementFv": "GetIconElementMarkerPass",
+        "MarkerPass__12MoneyCounterFv": "GetMoneyCounterMarkerPass",
+        "MarkerPass__13NumberCounterFv": "GetNumberCounterMarkerPass",
+        "MarkerPass__14ConsoleElementFv": "fn_800F0748",
+        "Register__10ClockLabelFP11TaskManager": "QueueClockLabelDraw",
+        "Register__11IconElementFP11TaskManager": "QueueIconElementDraw",
+        "Register__12MoneyCounterFP11TaskManager": "QueueMoneyCounterDraw",
+        "Register__13NumberCounterFP11TaskManager": "QueueNumberCounterDraw",
+        "SetDepth__10ClockLabelFf": "SetClockLabelDepth",
+        "SetDepth__11IconElementFf": "SetIconElementDepth",
+        "SetDepth__12MoneyCounterFf": "SetMoneyCounterDepth",
+        "SetDepth__13NumberCounterFf": "SetNumberCounterDepth",
+        "SetPosition__10ClockLabelFPC5Point": "SetClockLabelPosition",
+        "SetPosition__11IconElementFPC5Point": "SetIconElementPosition",
+        "SetPosition__12MoneyCounterFPC5Point": "SetMoneyCounterPosition",
+        "SetPosition__13NumberCounterFPC5Point": "SetNumberCounterPosition",
+        "SetState__14ConsoleElementFl": "fn_800F073C",
+        "TextPass__10ClockLabelFv": "GetClockLabelTextPass",
+        "TextPass__12MoneyCounterFv": "GetMoneyCounterTextPass",
+        "TextPass__13NumberCounterFv": "GetNumberCounterTextPass",
+        "TextPass__14ConsoleElementFv": "fn_800F0750",
+        "__dt__10ClockLabelFv": "fn_800E76FC",
+        "__dt__11IconElementFv": "fn_800E616C",
+        "__dt__12MoneyCounterFv": "fn_800F08E8",
+        "__dt__13NumberCounterFv": "fn_800E6E1C",
+        "__dt__28MenuDrawTask<10ClockLabel,0>Fv": "fn_800E7680",
+        "__dt__29MenuDrawTask<11IconElement,0>Fv": "fn_800E60F0",
+        "__dt__30MenuDrawTask<12MoneyCounter,0>Fv": "fn_800E67F8",
+        "__dt__30MenuDrawTask<12MoneyCounter,1>Fv": "fn_800E677C",
+        "__dt__31MenuDrawTask<13NumberCounter,0>Fv": "fn_800E6DA0",
+        "__dt__31MenuDrawTask<13NumberCounter,1>Fv": "fn_800E6D24"
+      }
+    }
+  }
+}

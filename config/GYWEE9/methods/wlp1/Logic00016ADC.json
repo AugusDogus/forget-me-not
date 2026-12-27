@@ -1,0 +1,168 @@
+{
+  "source": "wlp1/methods/Logic00016ADC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00016ADC": {
+      "symbols": [
+        "__ct__8ShopMenuFv"
+      ],
+      "exports": {
+        "__ct__8ShopMenuFv": "fn_2_16ADC"
+      },
+      "imports": {
+        "__ct__10ShopDialogFv": "fn_800F121C",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_2_data_D3C",
+        "__vt__13ScheduledTask": "lbl_2_data_D20",
+        "__vt__8DrawTask": "lbl_2_data_634",
+        "__vt__4Task": "lbl_2_data_CA4",
+        "__vt__8ShopMenu": "lbl_2_data_1C78",
+        "__vt__22ListNode<10UpdateTask>": "lbl_2_data_D14",
+        "__vt__10UpdateTask": "lbl_2_data_D00",
+        "__vt__11TaskControl": "lbl_2_data_CF4",
+        "__ct__8MenuTextFv": "ConstructTextBuffer",
+        "__dt__8MenuTextFv": "DestroyTextBuffer",
+        "__vt__19ListNode<8DrawTask>": "lbl_2_data_628",
+        "__ct__11MenuPictureFP3AgclllPv": "ConstructConsoleItem",
+        "__ct__9MenuArrowFlP3AgclllPv": "fn_800E5FC0",
+        "@118": "lbl_2_rodata_123C",
+        "__ct__11MenuCounterFlf": "fn_800E663C",
+        "__ct__9MenuLabelFv": "ConstructNamedLabel",
+        "__ct__9MenuPanelFv": "fn_800ED7E0",
+        "__ct__10MenuCursorFv": "fn_800EC68C",
+        "__ct__11MenuCaptionFl": "ConstructMenuLabel",
+        "__ct__10MenuSeasonFl": "fn_800E48A4",
+        "__ct__7MenuDayFll": "fn_800E4D1C",
+        "__ct__8MenuIconFv": "ConstructDefaultConsoleIconPanel",
+        "__dt__8MenuIconFv": "fn_800EA820",
+        "__ct__7MenuTabFv": "fn_800EC138",
+        "__dt__7MenuTabFv": "DestroyConsoleMenuTab",
+        "__vt__15MenuTabSelector": "lbl_2_data_65C",
+        "__ct__13MenuInventoryFl": "ConstructDailyStatement",
+        "__ct__11MenuStorageFl": "fn_80055778"
+      }
+    },
+    "Logic_00016F0C": {
+      "symbols": [
+        "__dt__8ShopMenuFv"
+      ],
+      "exports": {
+        "__dt__8ShopMenuFv": "DestroyShopMenu"
+      },
+      "imports": {
+        "__vt__8ShopMenu": "lbl_2_data_1C78",
+        "__dt__8ShopItemFv": "DestroyRegisterRecord",
+        "__dt__11MenuStorageFv": "fn_80055914",
+        "__dt__13MenuInventoryFv": "DestroyDailyStatement",
+        "__vt__15MenuTabSelector": "lbl_2_data_65C",
+        "__dt__7MenuTabFv": "DestroyConsoleMenuTab",
+        "__dt__8MenuIconFv": "fn_800EA820",
+        "__dt__7MenuDayFv": "fn_800E4F28",
+        "__dt__10MenuSeasonFv": "fn_800E4A6C",
+        "__dt__11MenuCaptionFv": "DestroyMenuLabel",
+        "__dt__11MenuPictureFv": "DestroyConsoleItem",
+        "__dt__10MenuCursorFv": "fn_800EC9D8",
+        "__dt__9MenuPanelFv": "fn_800EDA48",
+        "__vt__9MenuLabel": "lbl_802BB018",
+        "__dt__8MenuTextFv": "DestroyTextBuffer",
+        "__vt__13MenuLabelBase": "lbl_802BB05C",
+        "__vt__11MenuDraw<2>": "lbl_2_data_C90",
+        "__vt__8DrawTask": "lbl_2_data_634",
+        "__vt__19ListNode<8DrawTask>": "lbl_2_data_628",
+        "Detach__19ListNode<8DrawTask>Fv": "DetachConsoleDrawTask",
+        "__vt__14MenuLabelStyle": "lbl_802CA0E4",
+        "__vt__11MenuCounter": "lbl_802BAE90",
+        "__vt__11MenuDraw<1>": "lbl_2_data_1D38",
+        "__vt__11MenuDraw<0>": "lbl_2_data_1D24",
+        "__vt__11CounterText": "lbl_802CA288",
+        "__vt__15CounterTextBase": "lbl_2_data_1BA8",
+        "__vt__17CounterBackground": "lbl_802BAA60",
+        "__vt__12AgcAnimation": "lbl_2_data_1D14",
+        "__vt__25AgcElement<11AgcRootData>": "lbl_2_data_1D04",
+        "__vt__7AgcNode": "consoleAgcNodeVtable",
+        "__vt__26AgcElement<12AgcGroupData>": "lbl_2_data_618",
+        "__dt__9MenuArrowFv": "fn_800E616C",
+        "__vt__4Task": "lbl_2_data_CA4",
+        "__vt__11TaskControl": "lbl_2_data_CF4",
+        "__vt__10UpdateTask": "lbl_2_data_D00",
+        "__vt__22ListNode<10UpdateTask>": "lbl_2_data_D14",
+        "Detach__22ListNode<10UpdateTask>Fv": "DetachConsoleUpdateTask",
+        "__vt__13ScheduledTask": "lbl_2_data_D20",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_2_data_D3C",
+        "Detach__25ListNode<13ScheduledTask>Fv": "DetachConsoleScheduledTask",
+        "__dt__10ShopDialogFv": "fn_800F1260"
+      }
+    },
+    "Logic_00016ADCConstants": {
+      "symbols": [
+        "@118"
+      ],
+      "exports": {
+        "@118": "lbl_2_rodata_123C"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "Logic_00016ADCVtable": {
+      "symbols": [
+        "__vt__8ShopMenu"
+      ],
+      "exports": {
+        "__vt__8ShopMenu": "lbl_2_data_1C78"
+      },
+      "imports": {
+        "Tick__13ScheduledTaskFUl": "SkipConsoleTaskTick",
+        "EndUpdate__13ScheduledTaskFUl": "SkipConsoleTaskEndUpdate",
+        "Unlink__13ScheduledTaskFv": "UnlinkConsoleScheduledTask",
+        "@24@__dt__8ShopMenuFv": "fn_2_1C26C",
+        "@24@Draw__8ShopMenuFUl": "fn_2_1C264",
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "@48@__dt__8ShopMenuFv": "fn_2_1C274",
+        "LateUpdate__10UpdateTaskFUl": "SkipConsoleTaskLateUpdate",
+        "Unlink__10UpdateTaskFv": "UnlinkConsoleUpdateTask",
+        "@72@__dt__8ShopMenuFv": "fn_2_1C27C",
+        "@31180@32@OnFinish__8ShopMenuFRCl": "fn_2_1C284",
+        "@31180@32@OnStart__8ShopMenuFRC11MenuRequest": "fn_2_1C298",
+        "@31180@32@Open__8ShopMenuFllll": "fn_2_1C2AC",
+        "@31180@32@HandleInput__8ShopMenuFUlUl": "fn_2_1C2C0",
+        "Dispatch__10ShopDialogFv": "fn_800F12C0",
+        "Close__10ShopDialogFv": "CancelMenuDialog",
+        "Queue__10ShopDialogFlll": "QueueMenuDialog",
+        "@31180@32@__dt__8ShopMenuFv": "fn_2_1C2D4",
+        "HandleInput__8ShopMenuFUlUl": "HandleShopMenuDialogInput",
+        "Open__8ShopMenuFllll": "OpenShopMenuDialog",
+        "OnFinish__8ShopMenuFRCl": "FinishShopMenuDialog",
+        "OnStart__8ShopMenuFRC11MenuRequest": "StartShopMenuDialog",
+        "Draw__8ShopMenuFUl": "OnShopMenuDraw",
+        "BeginUpdate__8ShopMenuFUl": "UpdateShopMenu",
+        "__dt__8ShopMenuFv": "DestroyShopMenu"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_00016F0CVtable": {
+      "symbols": [
+        "__vt__11MenuDraw<0>",
+        "__vt__11MenuDraw<1>"
+      ],
+      "exports": {
+        "__vt__11MenuDraw<0>": "lbl_2_data_1D24",
+        "__vt__11MenuDraw<1>": "lbl_2_data_1D38"
+      },
+      "imports": {
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "__dt__11MenuDraw<0>Fv": "fn_2_1C330",
+        "Draw__11MenuDraw<0>FUl": "DrawMoneyCounterIcon",
+        "__dt__11MenuDraw<1>Fv": "fn_2_1C3AC",
+        "Draw__11MenuDraw<1>FUl": "fn_800E6AD8"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "source": "game/ConsoleDefaults.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "ConsoleAnimationFlags": {
+      "symbols": [
+        "consoleMoveFlag",
+        "consoleFadeFlag",
+        "consoleScaleFlag",
+        "consoleSpinZFlag"
+      ],
+      "exports": {
+        "consoleMoveFlag": "lbl_8034AD18",
+        "consoleFadeFlag": "consoleFadeFlag",
+        "consoleScaleFlag": "lbl_8034AD20",
+        "consoleSpinZFlag": "lbl_8034AD24"
+      }
+    },
+    "ConsoleSpinYFlag": {
+      "symbols": [
+        "consoleSpinYFlag"
+      ],
+      "exports": {
+        "consoleSpinYFlag": "lbl_8034AD30"
+      }
+    },
+    "ClippedLabelOffset": {
+      "symbols": [
+        "clippedLabelOffset"
+      ],
+      "exports": {
+        "clippedLabelOffset": "lbl_8034AD3C"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "RucksackOpenBlack": {
+      "symbols": [
+        "rucksackOpenBlack"
+      ],
+      "exports": {
+        "rucksackOpenBlack": "lbl_8034ADD0"
+      }
+    },
+    "RucksackCloseBlack": {
+      "symbols": [
+        "rucksackCloseBlack"
+      ],
+      "exports": {
+        "rucksackCloseBlack": "lbl_8034ADD8"
+      }
+    },
+    "MapMenuCorner": {
+      "symbols": [
+        "mapMenuCorner"
+      ],
+      "exports": {
+        "mapMenuCorner": "lbl_8034AE2C"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "MapMenuOpenBlack": {
+      "symbols": [
+        "mapMenuOpenBlack"
+      ],
+      "exports": {
+        "mapMenuOpenBlack": "lbl_8034AE50"
+      }
+    },
+    "MapMenuCloseBlack": {
+      "symbols": [
+        "mapMenuCloseBlack"
+      ],
+      "exports": {
+        "mapMenuCloseBlack": "lbl_8034AE58"
+      }
+    },
+    "CancelledChoice": {
+      "symbols": [
+        "cancelledChoice"
+      ],
+      "exports": {
+        "cancelledChoice": "lbl_8034AF50"
+      }
+    },
+    "QuantitySelectorPosition": {
+      "symbols": [
+        "quantitySelectorX",
+        "quantitySelectorY"
+      ],
+      "exports": {
+        "quantitySelectorX": "lbl_8034AF5C",
+        "quantitySelectorY": "lbl_8034AF60"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "CancelledQuantity": {
+      "symbols": [
+        "cancelledQuantity"
+      ],
+      "exports": {
+        "cancelledQuantity": "lbl_8034AF70"
+      }
+    },
+    "FadeColors": {
+      "symbols": [
+        "fadeColors"
+      ],
+      "exports": {
+        "fadeColors": "lbl_8034AFB8"
+      }
+    },
+    "MenuTextColors": {
+      "symbols": [
+        "labelWhite",
+        "labelBlack",
+        "labelBlue",
+        "labelRed",
+        "labelTransparent",
+        "menuForeground",
+        "menuShadow",
+        "alternateMenuForeground",
+        "alternateMenuShadow"
+      ],
+      "exports": {
+        "labelWhite": "labelWhite",
+        "labelBlack": "labelBlack",
+        "labelBlue": "lbl_8034BBA8",
+        "labelRed": "labelRed",
+        "labelTransparent": "labelTransparent",
+        "menuForeground": "defaultDialogueTextColor",
+        "menuShadow": "defaultDialogueShadowColor",
+        "alternateMenuForeground": "lbl_8034BBBC",
+        "alternateMenuShadow": "lbl_8034BBC0"
+      }
+    }
+  }
+}

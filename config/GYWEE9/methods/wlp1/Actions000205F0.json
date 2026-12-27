@@ -1,0 +1,83 @@
+{
+  "source": "wlp1/methods/Actions000205F0.cpp",
+  "units": {
+    "Actions_000205F0": {
+      "symbols": [
+        "LoadOrderMenuResources"
+      ],
+      "imports": {
+        "@9": "lbl_2_data_21A8",
+        "@10": "lbl_2_data_21B4",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "gFilesAlias": "gFiles",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc"
+      }
+    },
+    "Actions_000207C4": {
+      "symbols": [
+        "GetOrderMenuResult"
+      ]
+    },
+    "Actions_00021754": {
+      "symbols": [
+        "UpdateOrderMenuCursor"
+      ]
+    },
+    "Actions_00023BE8": {
+      "symbols": [
+        "AcceptSupplyOrderQuantity",
+        "CancelSupplyOrderQuantity"
+      ]
+    },
+    "Actions_00024A7C": {
+      "symbols": [
+        "SwitchFromOrdersToRegister"
+      ]
+    },
+    "Actions_00026694": {
+      "symbols": [
+        "ShowCowsWithBreedingFees",
+        "ShowCowsForPairedBreeding",
+        "ShowBreedingPartnerBulls"
+      ]
+    },
+    "Actions_00027428": {
+      "symbols": [
+        "ShowChickenSaleList",
+        "ShowDuckSaleList"
+      ]
+    },
+    "Actions_00027AB8": {
+      "symbols": [
+        "ConstructOrderMenuAgc",
+        "init_fn_2_27AB8"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_00027B98": {
+      "symbols": [
+        "SelectSeed"
+      ]
+    },
+    "Actions_000205F0Data": {
+      "symbols": [
+        "@9",
+        "@10"
+      ],
+      "exports": {
+        "@9": "lbl_2_data_21A8",
+        "@10": "lbl_2_data_21B4"
+      },
+      "align": {
+        ".data": 4,
+        "@10": 4
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

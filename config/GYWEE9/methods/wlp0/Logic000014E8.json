@@ -1,0 +1,173 @@
+{
+  "source": "wlp0/methods/Logic000014E8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_000014E8": {
+      "symbols": [
+        "__ct__8WaitTaskFv"
+      ],
+      "exports": {
+        "__ct__8WaitTaskFv": "fn_1_14E8"
+      },
+      "imports": {
+        "__vt__25ListNode<13ScheduledTask>": "lbl_1_data_2FC",
+        "__vt__13ScheduledTask": "lbl_1_data_2E0",
+        "__vt__4Task": "lbl_1_data_244",
+        "__vt__8WaitTask": "lbl_1_data_1A0",
+        "__vt__22ListNode<10UpdateTask>": "lbl_1_data_2B4",
+        "__vt__10UpdateTask": "lbl_1_data_2A0",
+        "__vt__11TaskControl": "lbl_1_data_294",
+        "@46": "lbl_1_rodata_50",
+        "@47": "lbl_1_data_138",
+        "__vt__8DrawTask": "lbl_1_data_2C0",
+        "__vt__19ListNode<8DrawTask>": "lbl_1_data_2D4"
+      }
+    },
+    "Logic_000016D4": {
+      "symbols": [
+        "StartMinigameWait"
+      ],
+      "imports": {
+        "@133": "lbl_1_rodata_80"
+      }
+    },
+    "Logic_00001730": {
+      "symbols": [
+        "UpdateMinigameWait"
+      ],
+      "imports": {
+        "@133": "lbl_1_rodata_80",
+        "@46": "lbl_1_rodata_50",
+        "miniCommonTable1": "lbl_1_data_108"
+      }
+    },
+    "Logic_00001AF8": {
+      "symbols": [
+        "__dt__8WaitTaskFv"
+      ],
+      "exports": {
+        "__dt__8WaitTaskFv": "DestroyMinigameWaitTask"
+      },
+      "imports": {
+        "__vt__8WaitTask": "lbl_1_data_1A0",
+        "__vt__4Task": "lbl_1_data_244",
+        "__vt__11TaskControl": "lbl_1_data_294",
+        "__vt__10UpdateTask": "lbl_1_data_2A0",
+        "__vt__22ListNode<10UpdateTask>": "lbl_1_data_2B4",
+        "Detach__22ListNode<10UpdateTask>Fv": "DetachMinigameUpdateNode",
+        "__vt__8DrawTask": "lbl_1_data_2C0",
+        "__vt__19ListNode<8DrawTask>": "lbl_1_data_2D4",
+        "Detach__19ListNode<8DrawTask>Fv": "DetachMinigameDrawNode",
+        "__vt__13ScheduledTask": "lbl_1_data_2E0",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_1_data_2FC",
+        "Detach__25ListNode<13ScheduledTask>Fv": "DetachMinigameScheduledNode"
+      }
+    },
+    "Logic_000021B0": {
+      "symbols": [
+        "__dt__14MiniCameraTaskFv"
+      ],
+      "exports": {
+        "__dt__14MiniCameraTaskFv": "DestroyMinigameCameraTask"
+      },
+      "imports": {
+        "__vt__14MiniCameraTask": "lbl_1_data_38C",
+        "__vt__16CameraController": "lbl_802ABAB4",
+        "__vt__4Task": "lbl_1_data_244",
+        "__vt__11TaskControl": "lbl_1_data_294",
+        "__vt__10UpdateTask": "lbl_1_data_2A0",
+        "__vt__22ListNode<10UpdateTask>": "lbl_1_data_2B4",
+        "Detach__22ListNode<10UpdateTask>Fv": "DetachMinigameUpdateNode",
+        "__vt__8DrawTask": "lbl_1_data_2C0",
+        "__vt__19ListNode<8DrawTask>": "lbl_1_data_2D4",
+        "Detach__19ListNode<8DrawTask>Fv": "DetachMinigameDrawNode",
+        "__vt__13ScheduledTask": "lbl_1_data_2E0",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_1_data_2FC",
+        "Detach__25ListNode<13ScheduledTask>Fv": "DetachMinigameScheduledNode"
+      }
+    },
+    "Logic_00002388": {
+      "symbols": [
+        "__dt__8MiniTaskFv",
+        "__vt__8MiniTask",
+        "__vt__14MiniCameraTask"
+      ],
+      "exports": {
+        "__dt__8MiniTaskFv": "DestroyMinigameOverlayTask",
+        "__vt__8MiniTask": "lbl_1_data_338",
+        "__vt__14MiniCameraTask": "lbl_1_data_38C"
+      },
+      "imports": {
+        "__vt__4Task": "lbl_1_data_244",
+        "__vt__11TaskControl": "lbl_1_data_294",
+        "__vt__10UpdateTask": "lbl_1_data_2A0",
+        "__vt__22ListNode<10UpdateTask>": "lbl_1_data_2B4",
+        "Detach__22ListNode<10UpdateTask>Fv": "DetachMinigameUpdateNode",
+        "__vt__8DrawTask": "lbl_1_data_2C0",
+        "__vt__19ListNode<8DrawTask>": "lbl_1_data_2D4",
+        "Detach__19ListNode<8DrawTask>Fv": "DetachMinigameDrawNode",
+        "__vt__13ScheduledTask": "lbl_1_data_2E0",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_1_data_2FC",
+        "Detach__25ListNode<13ScheduledTask>Fv": "DetachMinigameScheduledNode",
+        "Unlink__13ScheduledTaskFv": "UnlinkMinigameScheduledTask",
+        "BeginUpdate__8MiniTaskFUl": "QueueMinigameOverlay",
+        "EndUpdate__13ScheduledTaskFUl": "DefaultMinigameEndUpdate",
+        "Tick__13ScheduledTaskFUl": "DefaultMinigameTaskTick",
+        "@24@__dt__8MiniTaskFv": "fn_1_20EC",
+        "Unlink__8DrawTaskFv": "UnlinkMinigameDrawTask",
+        "@24@Draw__8MiniTaskFUl": "fn_1_20E4",
+        "@48@__dt__8MiniTaskFv": "fn_1_20F4",
+        "Unlink__10UpdateTaskFv": "UnlinkMinigameUpdateTask",
+        "LateUpdate__10UpdateTaskFUl": "DefaultMinigameLateUpdate",
+        "@72@__dt__8MiniTaskFv": "fn_1_20FC",
+        "Draw__8MiniTaskFUl": "DrawMinigameOverlay",
+        "@180@__dt__14MiniCameraTaskFv": "fn_1_20DC",
+        "@180@BeginUpdate__14MiniCameraTaskFUl": "fn_1_20AC",
+        "@180@EndUpdate__14MiniCameraTaskFUl": "fn_1_20A4",
+        "@180@Tick__14MiniCameraTaskFUl": "fn_1_209C",
+        "@204@__dt__14MiniCameraTaskFv": "fn_1_20BC",
+        "@204@Draw__14MiniCameraTaskFUl": "fn_1_20B4",
+        "@228@__dt__14MiniCameraTaskFv": "fn_1_20CC",
+        "@228@LateUpdate__14MiniCameraTaskFUl": "fn_1_20C4",
+        "@252@__dt__14MiniCameraTaskFv": "fn_1_20D4",
+        "__dt__14MiniCameraTaskFv": "DestroyMinigameCameraTask",
+        "BeginUpdate__14MiniCameraTaskFUl": "BeginMinigameCameraUpdate",
+        "Tick__14MiniCameraTaskFUl": "TickMinigameCamera",
+        "EndUpdate__14MiniCameraTaskFUl": "EndMinigameCameraUpdate",
+        "LateUpdate__14MiniCameraTaskFUl": "ApplyMinigameCameraView",
+        "Draw__14MiniCameraTaskFUl": "DrawMinigameCamera"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "WaitTaskTable": {
+      "symbols": [
+        "__vt__8WaitTask"
+      ],
+      "exports": {
+        "__vt__8WaitTask": "lbl_1_data_1A0"
+      },
+      "imports": {
+        "__dt__8WaitTaskFv": "DestroyMinigameWaitTask",
+        "Unlink__13ScheduledTaskFv": "UnlinkMinigameScheduledTask",
+        "BeginUpdate__8WaitTaskFUl": "DispatchMinigameWaitEvent",
+        "EndUpdate__13ScheduledTaskFUl": "DefaultMinigameEndUpdate",
+        "Tick__13ScheduledTaskFUl": "DefaultMinigameTaskTick",
+        "@24@__dt__8WaitTaskFv": "fn_1_213C",
+        "Unlink__8DrawTaskFv": "UnlinkMinigameDrawTask",
+        "Draw__8DrawTaskFUl": "DefaultMinigameTaskDraw",
+        "@48@__dt__8WaitTaskFv": "fn_1_2144",
+        "Unlink__10UpdateTaskFv": "UnlinkMinigameUpdateTask",
+        "LateUpdate__10UpdateTaskFUl": "DefaultMinigameLateUpdate",
+        "@72@__dt__8WaitTaskFv": "fn_1_214C"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

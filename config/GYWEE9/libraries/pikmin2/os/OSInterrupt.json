@@ -1,0 +1,57 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/os/OSInterrupt.c",
+  "units": {
+    "OSInterrupt": {
+      "symbols": [
+        "OSDisableInterrupts",
+        "OSEnableInterrupts",
+        "OSRestoreInterrupts",
+        "__OSSetInterruptHandler",
+        "__OSGetInterruptHandler",
+        "__OSInterruptInit"
+      ],
+      "imports": {
+        "ExternalInterruptHandler": "ExternalInterruptHandler",
+        "InterruptHandlerTable": "InterruptHandlerTable"
+      }
+    },
+    "OSInterrupt_2": {
+      "symbols": [
+        "__OSMaskInterrupts",
+        "__OSUnmaskInterrupts",
+        "__OSDispatchInterrupt",
+        "ExternalInterruptHandler"
+      ],
+      "exports": {
+        "ExternalInterruptHandler": "ExternalInterruptHandler"
+      },
+      "imports": {
+        "InterruptHandlerTable": "InterruptHandlerTable",
+        "InterruptPrioTable": "InterruptPrioTable",
+        "SetInterruptMask": "SetInterruptMask"
+      }
+    },
+    "OSInterrupt_data_802E09D0": {
+      "symbols": [
+        "InterruptPrioTable"
+      ],
+      "exports": {
+        "InterruptPrioTable": "InterruptPrioTable"
+      }
+    },
+    "OSInterrupt_sbss_80349620": {
+      "symbols": [
+        "InterruptHandlerTable",
+        "__OSLastInterruptSrr0",
+        "__OSLastInterrupt",
+        "__OSLastInterruptTime"
+      ],
+      "exports": {
+        "InterruptHandlerTable": "InterruptHandlerTable"
+      },
+      "align": {
+        "__OSLastInterruptTime": 8
+      }
+    }
+  }
+}

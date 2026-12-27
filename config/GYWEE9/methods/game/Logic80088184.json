@@ -1,0 +1,105 @@
+{
+  "source": "game/methods/Logic80088184.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80088184": {
+      "symbols": [
+        "TryTakeBarnFeed",
+        "stallPlacements"
+      ],
+      "imports": {
+        "__vt__11ChangeEvent": "lbl_802971C8",
+        "@107": "lbl_8034A6B4"
+      },
+      "exports": {
+        "stallPlacements": "lbl_8024F830"
+      }
+    },
+    "Logic_800883B0": {
+      "symbols": [
+        "__dt__11AnimalActorFv"
+      ],
+      "exports": {
+        "__dt__11AnimalActorFv": "fn_800883B0"
+      },
+      "imports": {
+        "__vt__11AnimalActor": "lbl_802ABF0C",
+        "__vt__23ListNode<11AnimalActor>": "lbl_802ABF00",
+        "Detach__23ListNode<11AnimalActor>Fv": "fn_800884F8",
+        "__dt__14AnimalLocationFv": "DestroyPositionedActor",
+        "__vt__14AnimalIdentity": "lbl_80297A3C",
+        "__vt__19AnimalEventListener": "lbl_80297A50"
+      }
+    },
+    "Logic_80088558": {
+      "symbols": [
+        "DeleteAnimalActors"
+      ]
+    },
+    "Logic_80088B28": {
+      "symbols": [
+        "MoveAnimalToBarnStall",
+        "@115"
+      ],
+      "imports": {
+        "__vt__11ChangeEvent": "lbl_802971C8",
+        "@107": "lbl_8034A6F8",
+        "stallPlacements": "lbl_8024F830"
+      },
+      "exports": {
+        "@115": "lbl_8024F8F0"
+      }
+    },
+    "Logic_8008849C": {
+      "symbols": [
+        "__dt__23ListNode<11AnimalActor>Fv"
+      ],
+      "exports": {
+        "__dt__23ListNode<11AnimalActor>Fv": "fn_8008849C"
+      },
+      "imports": {
+        "__vt__23ListNode<11AnimalActor>": "lbl_802ABF00",
+        "Detach__23ListNode<11AnimalActor>Fv": "fn_800884F8"
+      }
+    },
+    "Logic_8008852C": {
+      "symbols": [
+        "@24@__dt__11AnimalActorFv",
+        "@136@16@__dt__11AnimalActorFv",
+        "@48@__dt__11AnimalActorFv",
+        "@112@__dt__11AnimalActorFv",
+        "__vt__23ListNode<11AnimalActor>",
+        "__vt__11AnimalActor"
+      ],
+      "exports": {
+        "@24@__dt__11AnimalActorFv": "fn_8008852C",
+        "@136@16@__dt__11AnimalActorFv": "fn_80088534",
+        "@48@__dt__11AnimalActorFv": "fn_80088548",
+        "@112@__dt__11AnimalActorFv": "fn_80088550",
+        "__vt__23ListNode<11AnimalActor>": "lbl_802ABF00",
+        "__vt__11AnimalActor": "lbl_802ABF0C"
+      },
+      "imports": {
+        "__dt__11AnimalActorFv": "fn_800883B0",
+        "__dt__23ListNode<11AnimalActor>Fv": "fn_8008849C",
+        "CheckPosition__11AnimalActorFlP3Vec": "CheckDefaultAnimalPosition",
+        "Dispatch__19AnimalEventListenerFP10StateEvent": "ReceiveDefaultActorMessage",
+        "Describe__14AnimalIdentityFPl": "GetDefaultActorTarget"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "Constants_8034A6F8": {
+      "symbols": [
+        "@107"
+      ],
+      "exports": {
+        "@107": "lbl_8034A6F8"
+      }
+    }
+  }
+}

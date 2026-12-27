@@ -1,0 +1,14 @@
+{
+  "source": "game/ScreenFadeDraw.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "ScreenFadeDraw": {
+      "symbols": [
+        "Draw__10ScreenFadeFUl"
+      ]
+    }
+  }
+}

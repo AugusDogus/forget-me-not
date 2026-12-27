@@ -1,0 +1,88 @@
+# The analyzer marks calls into the two Metrowerks GPR save/restore routines.
+# Their entry offset selects the first of r14..r31 stored below the frame top.
+:bl^REL_ABS addressLI is $(NOTVLE) & OP=18 & REL_ABS & addressLI & LK=1 & awlSave=1 & awlFirst & STMR31
+    [ lsmul=awlFirst; linkreg=0; globalset(inst_start,linkreg); ]
+{
+    LR = inst_next;
+    tea = r11 - (32 - awlFirst) * 4;
+    build STMR31;
+}
+
+:bl^REL_ABS addressLI is $(NOTVLE) & OP=18 & REL_ABS & addressLI & LK=1 & awlSave=2 & awlFirst & LDMR31
+    [ lsmul=awlFirst; linkreg=0; globalset(inst_start,linkreg); ]
+{
+    LR = inst_next;
+    tea = r11 - (32 - awlFirst) * 4;
+    build LDMR31;
+}
+
+# The SDK calls _savefpr_25 and _restfpr_25 in the argument reduction routine.
+:bl^REL_ABS addressLI is $(NOTVLE) & OP=18 & REL_ABS & addressLI & LK=1 & awlSave=3 & awlFirst=25
+    [ linkreg=0; globalset(inst_start,linkreg); ]
+{
+    LR = inst_next;
+    *:8(r11 - 56) = f25;
+    *:8(r11 - 48) = f26;
+    *:8(r11 - 40) = f27;
+    *:8(r11 - 32) = f28;
+    *:8(r11 - 24) = f29;
+    *:8(r11 - 16) = f30;
+    *:8(r11 - 8) = f31;
+}
+
+:bl^REL_ABS addressLI is $(NOTVLE) & OP=18 & REL_ABS & addressLI & LK=1 & awlSave=4 & awlFirst=25
+    [ linkreg=0; globalset(inst_start,linkreg); ]
+{
+    LR = inst_next;
+    f25 = *:8(r11 - 56);
+    f26 = *:8(r11 - 48);
+    f27 = *:8(r11 - 40);
+    f28 = *:8(r11 - 32);
+    f29 = *:8(r11 - 24);
+    f30 = *:8(r11 - 16);
+    f31 = *:8(r11 - 8);
+}
+
+# With GQR0 at its OS default the direct paired-single forms only transfer
+# floats. Exclude quantization branches even when retaining unreachable code.
+:psq_l fD,dPlusRaOrZeroAddressPS,W,"GQR0" is OP=56 & fD & W & I=0 & dPlusRaOrZeroAddressPS & ps0D & ps1D & awlQrZero=1
+{
+    EA:4 = dPlusRaOrZeroAddressPS;
+    ps0D = float2float(*:4(EA));
+    one:1 = 1;
+    ps1D = int2float(one);
+    wFlag:1 = W;
+    if (wFlag) goto inst_next;
+    ps1D = float2float(*:4(EA + 4));
+}
+
+:psq_lu fD,dPlusRaAddressPS,W,"GQR0" is OP=57 & fD & A & W & I=0 & dPlusRaAddressPS & ps0D & ps1D & awlQrZero=1
+{
+    EA:4 = dPlusRaAddressPS;
+    A = EA;
+    ps0D = float2float(*:4(EA));
+    one:1 = 1;
+    ps1D = int2float(one);
+    wFlag:1 = W;
+    if (wFlag) goto inst_next;
+    ps1D = float2float(*:4(EA + 4));
+}
+
+:psq_st fS,dPlusRaOrZeroAddressPS,W,"GQR0" is OP=60 & fS & W & I=0 & dPlusRaOrZeroAddressPS & ps0S & ps1S & awlQrZero=1
+{
+    EA:4 = dPlusRaOrZeroAddressPS;
+    *:4(EA) = float2float(ps0S);
+    wFlag:1 = W;
+    if (wFlag) goto inst_next;
+    *:4(EA + 4) = float2float(ps1S);
+}
+
+:psq_stu fS,dPlusRaAddressPS,W,"GQR0" is OP=61 & fS & A & W & I=0 & dPlusRaAddressPS & ps0S & ps1S & awlQrZero=1
+{
+    EA:4 = dPlusRaAddressPS;
+    A = EA;
+    *:4(EA) = float2float(ps0S);
+    wFlag:1 = W;
+    if (wFlag) goto inst_next;
+    *:4(EA + 4) = float2float(ps1S);
+}

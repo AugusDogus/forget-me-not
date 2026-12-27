@@ -1,0 +1,59 @@
+{
+  "source": "game/methods/Logic80045594.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80045594": {
+      "symbols": [
+        "__ct__13ActionChoicesFlPC3VecPC3Vecllll6ItemId"
+      ],
+      "exports": {
+        "__ct__13ActionChoicesFlPC3VecPC3Vecllll6ItemId": "ConstructItemActionChoices"
+      }
+    },
+    "Logic_8004567C": {
+      "symbols": [
+        "__ct__13ActionChoicesFlPC3VecPC3Vecllll7ActorId"
+      ],
+      "exports": {
+        "__ct__13ActionChoicesFlPC3VecPC3Vecllll7ActorId": "ConstructCarriedActorActionChoices"
+      }
+    },
+    "Logic_8004579C": {
+      "symbols": [
+        "__ct__11TargetEventFlllll"
+      ],
+      "exports": {
+        "__ct__11TargetEventFlllll": "fn_8004579C"
+      },
+      "imports": {
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@33": "lbl_8034A250"
+      }
+    },
+    "Directions_80046E0C": {
+      "symbols": [
+        "__sinit_Logic80045594_cpp",
+        ".ctors",
+        "directionNorth",
+        "directionSouth",
+        "directionWest",
+        "directionEast",
+        "__vt__11TargetEvent"
+      ],
+      "exports": {
+        "__sinit_Logic80045594_cpp": "__sinit_Directions_80046E0C_cpp",
+        "...data.0": "directions_802A7610"
+      },
+      "weak_exports": {
+        "__vt__11TargetEvent": "lbl_802971C8"
+      },
+      "imports": {
+        "__dt__11TargetEventFv": "fn_800063F4"
+      },
+      "pooled_data": true
+    }
+  }
+}

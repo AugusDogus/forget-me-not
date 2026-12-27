@@ -1,0 +1,158 @@
+{
+  "source": "game/methods/Actions800B0760.cpp",
+  "units": {
+    "Actions_800B1CFC": {
+      "symbols": [
+        "ChooseNextHorseDialogue"
+      ],
+      "imports": {
+        "NextRandomWord": "NextRandom__Fv"
+      }
+    },
+    "Actions_800B2C28": {
+      "symbols": [
+        "DrawCompanionActor"
+      ]
+    },
+    "Actions_800B31BC": {
+      "symbols": [
+        "CheckCompanionPosition"
+      ],
+      "imports": {
+        "MoveMapObject": "Move__13MapObjectBaseFP3VecPC3VecPC3Vec"
+      }
+    },
+    "Actions_800B4480": {
+      "symbols": [
+        "ResetSheepGoatInteractions",
+        "ApplySheepGoatIllnessTransition"
+      ]
+    },
+    "Actions_800B526C": {
+      "symbols": [
+        "GetSheepGoatLongTalkDelayLimit",
+        "GetSheepGoatShortTalkDelayLimit"
+      ]
+    },
+    "Actions_800B692C": {
+      "symbols": [
+        "IsSheepGoatCoatDirty",
+        "ResetSheepAfterShearing"
+      ]
+    },
+    "Actions_800B8958": {
+      "symbols": [
+        "UpdateCompanionIdleRest"
+      ]
+    },
+    "Actions_800B8C70": {
+      "symbols": [
+        "PlayCompanionFeedFallbackReaction"
+      ]
+    },
+    "Actions_800B9250": {
+      "symbols": [
+        "BeginCompanionTalkReaction"
+      ]
+    },
+    "Actions_800B92F0": {
+      "symbols": [
+        "RestoreCompanionAfterDialogue"
+      ]
+    },
+    "Actions_800B9328": {
+      "symbols": [
+        "BeginCompanionPetting"
+      ]
+    },
+    "Actions_800B94EC": {
+      "symbols": [
+        "BeginCompanionBrushing"
+      ]
+    },
+    "Actions_800B97C8": {
+      "symbols": [
+        "StartCompanionShownItemReaction"
+      ]
+    },
+    "Actions_800B9AA8": {
+      "symbols": [
+        "StartCompanionAnnoyance"
+      ]
+    },
+    "Actions_800B9AD8": {
+      "symbols": [
+        "PlayCompanionAnnoyanceReaction"
+      ]
+    },
+    "Actions_800BA010": {
+      "symbols": [
+        "FinishCompanionGuideDelay"
+      ]
+    },
+    "Actions_800BA254": {
+      "symbols": [
+        "FinishCompanionExitApproach"
+      ]
+    },
+    "Actions_800BADEC": {
+      "symbols": [
+        "ResumeCompanionOnSignal"
+      ]
+    },
+    "Actions_800BDA4C": {
+      "symbols": [
+        "DrawBirdActor"
+      ]
+    },
+    "Actions_800BE09C": {
+      "symbols": [
+        "IsBirdInFieldObstacles"
+      ],
+      "imports": {
+        "gMapWorldAlias": "gMapWorld",
+        "IsPointInFieldObstacles": "InFieldObstacles__8MapWorldFlPC3Vec"
+      }
+    },
+    "Actions_800BE120": {
+      "symbols": [
+        "CheckBirdPosition"
+      ],
+      "imports": {
+        "MoveMapObject": "Move__13MapObjectBaseFP3VecPC3VecPC3Vec"
+      }
+    },
+    "Actions_800BE8B0": {
+      "symbols": [
+        "UpdateBirdAtNoon"
+      ]
+    },
+    "Actions_800BEB80": {
+      "symbols": [
+        "BeginBirdRest"
+      ]
+    },
+    "Actions_800BEE70": {
+      "symbols": [
+        "CanHenLayEgg"
+      ]
+    },
+    "Actions_800BF690": {
+      "symbols": [
+        "GetBirdInteractionDelayLimit"
+      ]
+    },
+    "Actions_800BFC60": {
+      "symbols": [
+        "StartBirdIncubationTimer"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "AddGameTimeMinutes": "AddMinutes__8GameTimeFUl"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

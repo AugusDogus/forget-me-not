@@ -1,0 +1,35 @@
+{
+  "source": "wlp1/methods/Logic00027BB8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00027BB8": {
+      "symbols": [
+        "__ct__8SeedMenuFv"
+      ],
+      "exports": {
+        "__ct__8SeedMenuFv": "fn_2_27BB8"
+      },
+      "imports": {
+        "__ct__10SeedDialogFv": "fn_800F121C",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_2_data_D3C",
+        "__vt__13ScheduledTask": "lbl_2_data_D20",
+        "__vt__8DrawTask": "lbl_2_data_634",
+        "__vt__4Task": "lbl_2_data_CA4",
+        "__vt__8SeedMenu": "lbl_2_data_26E8",
+        "__vt__22ListNode<10UpdateTask>": "lbl_2_data_D14",
+        "__vt__10UpdateTask": "lbl_2_data_D00",
+        "__vt__11TaskControl": "lbl_2_data_CF4",
+        "__defctor__11SeedPictureFv": "ConstructDefaultMenuPicture",
+        "__dt__11SeedPictureFv": "DestroyConsoleItem",
+        "__vt__19ListNode<8DrawTask>": "lbl_2_data_628",
+        "__ct__11SeedPictureFP3AgclllPv": "ConstructConsoleItem",
+        "__ct__10SeedCursorFv": "ConstructNamedLabel",
+        "__ct__9SeedLabelFv": "ConstructSeedLabel",
+        "__dt__9SeedLabelFv": "fn_800E80A4"
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "source": "game/methods/Updates8007B404.cpp",
+  "units": {
+    "Updates_8007B404": {
+      "symbols": [
+        "InitializeResidentHeldItemSlot"
+      ]
+    },
+    "Updates_8007B53C": {
+      "symbols": [
+        "DestroyResidentHistory"
+      ],
+      "imports": {
+        "ClearResidentMapHistory": "Clear__9IdHistoryFv",
+        "DestroyIdRecord": "__dt__8IdRecordFv"
+      }
+    },
+    "Updates_8007BA3C": {
+      "symbols": [
+        "Release__12ResidentSlotFv"
+      ],
+      "exports": {
+        "Release__12ResidentSlotFv": "ReleaseResidentModelSlot"
+      }
+    },
+    "ResidentSlotTable": {
+      "symbols": [
+        "__vt__12ResidentSlot"
+      ],
+      "exports": {
+        "__vt__12ResidentSlot": "lbl_802AAC88"
+      },
+      "imports": {
+        "Release__12ResidentSlotFv": "ReleaseResidentModelSlot",
+        "Advance__12ResidentSlotFv": "AdvanceResidentModelAnimation",
+        "Update__12ResidentSlotFPC3VecPC3VecPC3VecPC3Vecf": "UpdateResidentModelPose"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

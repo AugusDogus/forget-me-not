@@ -1,0 +1,121 @@
+{
+  "source": "game/methods/Actions801806DC.cpp",
+  "units": {
+    "Actions_801806DC": {
+      "symbols": [
+        "IsParticleHandleFinished"
+      ]
+    },
+    "Actions_801809B0": {
+      "symbols": [
+        "ConstructParticleBank",
+        "DestroyParticleBank"
+      ]
+    },
+    "Actions_80180B68": {
+      "symbols": [
+        "ConfigureParticleCamera"
+      ],
+      "imports": {
+        "AllocateHsdCamera": "HSD_CObjAlloc",
+        "SetHsdCameraUpVector": "HSD_CObjSetUpVector"
+      }
+    },
+    "Actions_80180EF8": {
+      "symbols": [
+        "UpdateParticleSystem",
+        "DrawParticleSystem",
+        "@99",
+        "@100"
+      ],
+      "imports": {
+        "EndCurrentHsdCamera": "HSD_CObjEndCurrent",
+        "InterpretParticleCommands": "psInterpretParticles",
+        "RunParticleGenerators": "psRunGenerators",
+        "SetCurrentHsdCamera": "HSD_CObjSetCurrent",
+        "DrawParticlePass": "psDispParticles"
+      },
+      "exports": {
+        "@99": "lbl_803489A8",
+        "@100": "lbl_803489B0"
+      },
+      "align": {
+        "@100": 4
+      }
+    },
+    "Actions_80180FF0": {
+      "symbols": [
+        "AllocateKernelArray",
+        "FreeKernelArray",
+        "@105"
+      ]
+    },
+    "Actions_80181F6C": {
+      "symbols": [
+        "DisableDrawPassCulling",
+        "RestoreDrawPassCulling"
+      ]
+    },
+    "Actions_80182618": {
+      "symbols": [
+        "BeginOpeningAgcWindow",
+        "BeginClosingAgcWindow",
+        "OpenAgcWindowImmediately",
+        "CloseAgcWindowImmediately"
+      ]
+    },
+    "Actions_801848E0": {
+      "symbols": [
+        "InitializeWindowTimer"
+      ]
+    },
+    "Actions_80184A18": {
+      "symbols": [
+        "AdvanceWindowTimer"
+      ],
+      "imports": {
+        "GetFrameClockMilliseconds": "GetFrameTime__Fv"
+      }
+    },
+    "Actions_80184E8C": {
+      "symbols": [
+        "AdvanceTextLineCounter",
+        "AdvanceTextLinePosition"
+      ]
+    },
+    "Actions_80185298": {
+      "symbols": [
+        "MarkMessageProbeEnd",
+        "MarkMessageProbeLineBreak"
+      ]
+    },
+    "Actions_80185414": {
+      "symbols": [
+        "SetMessageTextBlack",
+        "SetMessageTextBlue",
+        "SetMessageTextGreen",
+        "SetMessageTextRed",
+        "SetMessageTextWhite",
+        "SetMessageTextDarkYellow",
+        "SetMessageTextColorFromToken",
+        "RestoreMessageTextColor"
+      ],
+      "imports": {
+        "GetMessageTokenArgument": "Argument__7MessageCFPCUcl"
+      }
+    },
+    "Actions_80185DBC": {
+      "symbols": [
+        "LoadScriptTask"
+      ]
+    },
+    "Actions_80185E1C": {
+      "symbols": [
+        "PauseScriptTask"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

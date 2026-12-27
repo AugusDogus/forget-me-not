@@ -1,0 +1,50 @@
+{
+  "source": "game/PetMotionRanges.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "PetMotionRanges": {
+      "symbols": [
+        ".sdata"
+      ],
+      "exports": {
+        "petInitialAngleMin": "lbl_803488A0",
+        "petInitialAngleMax": "lbl_803488A4",
+        "petVariantMin": "lbl_803488A8",
+        "petVariantMax": "lbl_803488AC",
+        "petRetreatFieldStepsMax": "lbl_803488B0",
+        "petRetreatRoomStepsMax": "lbl_803488B4",
+        "petRetreatAngleMax": "lbl_803488B8",
+        "petWalkAngleMax": "lbl_803488BC",
+        "petWalkFieldStepsMax": "lbl_803488C0",
+        "petWalkRoomStepsMax": "lbl_803488C4",
+        "petMotionRollMax": "lbl_803488C8",
+        "motionFarmAngleMax": "lbl_803488CC",
+        "motionClipRowMin": "lbl_803488D0",
+        "motionClipRowMax": "lbl_803488D4",
+        "motionInitialDelayMax": "lbl_803488D8",
+        "motionInitialIntervalMax": "lbl_803488DC",
+        "motionChoiceMin": "lbl_803488E0",
+        "motionChoiceMax": "lbl_803488E4",
+        "motionResetDelayMax": "lbl_803488E8",
+        "motionResetIntervalMax": "lbl_803488EC",
+        "motionChapterDelayMax": "lbl_803488F0",
+        "motionChapterIntervalMax": "lbl_803488F4",
+        "simpleMotionStateRollMax": "lbl_803488F8",
+        "simpleMotionRetreatFieldStepsMax": "lbl_803488FC",
+        "simpleMotionRetreatRoomStepsMax": "lbl_80348900",
+        "simpleMotionRetreatAngleMax": "lbl_80348904",
+        "simpleMotionRepeatMin": "lbl_80348908",
+        "simpleMotionRepeatMax": "lbl_8034890C",
+        "simpleMotionRunFieldStepsMax": "lbl_80348910",
+        "simpleMotionRunRoomStepsMax": "lbl_80348914",
+        "simpleMotionAffinityRollMax": "lbl_80348918",
+        "simpleMotionChoiceRollMax": "lbl_8034891C",
+        "simpleMotionBranchRollMax": "lbl_80348920",
+        "simpleMotionFarmAngleMax": "lbl_80348924"
+      }
+    }
+  }
+}

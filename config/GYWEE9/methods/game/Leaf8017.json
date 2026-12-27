@@ -1,0 +1,168 @@
+{
+  "source": "game/methods/Leaf8017.cpp",
+  "units": {
+    "Leaf_80170670": {
+      "symbols": [
+        "GetFishingTaskTargetId"
+      ]
+    },
+    "Leaf_80170C7C": {
+      "symbols": [
+        "EnterFishingActorIdleState",
+        "fn_80170C88",
+        "fn_80170C90",
+        "fn_80170C98"
+      ]
+    },
+    "Leaf_80170F40": {
+      "symbols": [
+        "fn_80170F40"
+      ]
+    },
+    "Leaf_8017108C": {
+      "symbols": [
+        "fn_8017108C",
+        "BeginFishingBobberDrift"
+      ]
+    },
+    "Leaf_80171234": {
+      "symbols": [
+        "fn_80171234",
+        "fn_8017123C"
+      ]
+    },
+    "Leaf_80171380": {
+      "symbols": [
+        "fn_80171380"
+      ]
+    },
+    "Leaf_801715F8": {
+      "symbols": [
+        "fn_801715F8"
+      ]
+    },
+    "Leaf_801718EC": {
+      "symbols": [
+        "fn_801718EC",
+        "fn_801718F4"
+      ]
+    },
+    "Leaf_80171AA8": {
+      "symbols": [
+        "fn_80171AA8",
+        "fn_80171AB0"
+      ]
+    },
+    "Leaf_80171C64": {
+      "symbols": [
+        "fn_80171C64",
+        "fn_80171C6C",
+        "EnterFishingActorHiddenState",
+        "fn_80171C80",
+        "fn_80171C88",
+        "fn_80171C90"
+      ]
+    },
+    "Leaf_801723AC": {
+      "symbols": [
+        "GetFishingCastDistance"
+      ]
+    },
+    "Leaf_80173958": {
+      "symbols": [
+        "SetFishingCatchView"
+      ]
+    },
+    "Leaf_80173994": {
+      "symbols": [
+        "SetFishingReelView"
+      ]
+    },
+    "Leaf_8017401C": {
+      "symbols": [
+        "ActivateFishingSession"
+      ]
+    },
+    "Leaf_80174288": {
+      "symbols": [
+        "fn_80174288"
+      ]
+    },
+    "Leaf_801745E8": {
+      "symbols": [
+        "fn_801745E8",
+        "fn_801745F0"
+      ]
+    },
+    "Leaf_80174714": {
+      "symbols": [
+        "fn_80174714",
+        "fn_80174718",
+        "fn_80174720"
+      ]
+    },
+    "Leaf_80174810": {
+      "symbols": [
+        "fn_80174810"
+      ]
+    },
+    "Leaf_801749EC": {
+      "symbols": [
+        "fn_801749EC"
+      ]
+    },
+    "Leaf_80174EA4": {
+      "symbols": [
+        "GetPreloadedWaterBumpTexture"
+      ]
+    },
+    "Leaf_80178018": {
+      "symbols": [
+        "ClearSceneTaskRestriction"
+      ]
+    },
+    "Leaf_80178200": {
+      "symbols": [
+        "IgnoreSceneTaskUnlink"
+      ]
+    },
+    "Leaf_801782E4": {
+      "symbols": [
+        "TickSceneController",
+        "EndSceneControllerUpdate"
+      ]
+    },
+    "Leaf_80178884": {
+      "symbols": [
+        "GetArenaBlockAddress"
+      ]
+    },
+    "Leaf_8017B82C": {
+      "symbols": [
+        "SetOrbitCameraBoundsEnabled"
+      ]
+    },
+    "Leaf_8017BB9C": {
+      "symbols": [
+        "GetOrbitCameraView",
+        "GetOrbitCameraPosition"
+      ]
+    },
+    "Leaf_8017D7EC": {
+      "symbols": [
+        "IsCurrentMotionFinished",
+        "RequiresMotionCompletion"
+      ]
+    },
+    "Leaf_8017DA44": {
+      "symbols": [
+        "SetMotionSequenceCycleLimit"
+      ]
+    },
+    "Leaf_8017DAF4": {
+      "symbols": [
+        "GetMotionStepAction"
+      ]
+    }
+  }
+}

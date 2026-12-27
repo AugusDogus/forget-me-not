@@ -1,0 +1,145 @@
+{
+  "source": "wlp2/methods/Destroy0000.cpp",
+  "units": {
+    "Destroy_00000D24": {
+      "symbols": [
+        "__dt__11Class_3_A2CFv"
+      ],
+      "imports": {
+        "__vt__11Class_3_A2C": "lbl_3_data_A2C"
+      },
+      "exports": {
+        "__dt__11Class_3_A2CFv": "fn_3_D24"
+      }
+    },
+    "Destroy_00001200": {
+      "symbols": [
+        "__dt__11Class_3_93CFv"
+      ],
+      "imports": {
+        "__vt__11Class_3_92C": "lbl_3_data_92C",
+        "__vt__11Class_3_93C": "lbl_3_data_93C"
+      },
+      "exports": {
+        "__dt__11Class_3_93CFv": "fn_3_1200"
+      }
+    },
+    "Destroy_00001340": {
+      "symbols": [
+        "__dt__11Class_3_7E8Fv",
+        "__dt__11Class_3_838Fv",
+        "__dt__11Class_3_864Fv",
+        "__dt__11Class_3_890Fv",
+        "__dt__11Class_3_950Fv",
+        "__dt__11Class_3_978Fv",
+        "__dt__11Class_3_998Fv"
+      ],
+      "imports": {
+        "__vt__11Class_3_7E8": "lbl_3_data_7E8",
+        "__vt__11Class_3_838": "lbl_3_data_838",
+        "__vt__11Class_3_864": "lbl_3_data_864",
+        "__vt__11Class_3_890": "lbl_3_data_890",
+        "__vt__11Class_3_950": "lbl_3_data_950",
+        "__vt__11Class_3_978": "lbl_3_data_978",
+        "__vt__11Class_3_998": "lbl_3_data_998"
+      },
+      "exports": {
+        "__dt__11Class_3_7E8Fv": "fn_3_1340",
+        "__dt__11Class_3_838Fv": "fn_3_139C",
+        "__dt__11Class_3_864Fv": "fn_3_13F8",
+        "__dt__11Class_3_890Fv": "fn_3_1454",
+        "__dt__11Class_3_950Fv": "fn_3_14B0",
+        "__dt__11Class_3_978Fv": "fn_3_150C",
+        "__dt__11Class_3_998Fv": "fn_3_1568"
+      }
+    },
+    "Destroy_000018C8": {
+      "symbols": [
+        "__dt__11Class_3_92CFv",
+        "__dt__11Class_3_95CFv"
+      ],
+      "imports": {
+        "__vt__11Class_3_92C": "lbl_3_data_92C",
+        "__vt__11Class_3_950": "lbl_3_data_950",
+        "__vt__11Class_3_95C": "lbl_3_data_95C"
+      },
+      "exports": {
+        "__dt__11Class_3_92CFv": "fn_3_18C8",
+        "__dt__11Class_3_95CFv": "fn_3_1910"
+      }
+    },
+    "Destroy_000019AC": {
+      "symbols": [
+        "__dt__11Class_3_984Fv"
+      ],
+      "imports": {
+        "__vt__11Class_3_978": "lbl_3_data_978",
+        "__vt__11Class_3_984": "lbl_3_data_984"
+      },
+      "exports": {
+        "__dt__11Class_3_984Fv": "fn_3_19AC"
+      }
+    },
+    "Destroy_00001A40": {
+      "symbols": [
+        "__dt__11Class_3_9A4Fv"
+      ],
+      "imports": {
+        "__vt__11Class_3_998": "lbl_3_data_998",
+        "__vt__11Class_3_9A4": "lbl_3_data_9A4"
+      },
+      "exports": {
+        "__dt__11Class_3_9A4Fv": "fn_3_1A40"
+      }
+    },
+    "Destroy_00001BE4": {
+      "symbols": [
+        "__dt__11Class_3_9B8Fv"
+      ],
+      "imports": {
+        "__vt__11Class_3_9B8": "lbl_3_data_9B8"
+      },
+      "exports": {
+        "__dt__11Class_3_9B8Fv": "fn_3_1BE4"
+      }
+    },
+    "Destroy_0000353C": {
+      "symbols": [
+        "__dt__12Class_3_3508Fv"
+      ],
+      "imports": {
+        "__vt__12Class_3_3508": "lbl_3_data_3508",
+        "DestroyPackedValue": "__dt__11PackedValueFv"
+      },
+      "exports": {
+        "__dt__12Class_3_3508Fv": "fn_3_353C"
+      }
+    },
+    "Destroy_000062E4": {
+      "symbols": [
+        "__dt__12Class_3_34F0Fv",
+        "__dt__12Class_3_34FCFv"
+      ],
+      "imports": {
+        "__vt__11Class_3_7E8": "lbl_3_data_7E8",
+        "__vt__12Class_3_34FC": "lbl_3_data_34FC",
+        "__vt__12Class_3_34F0": "lbl_3_data_34F0"
+      },
+      "exports": {
+        "__dt__12Class_3_34F0Fv": "fn_3_62E4",
+        "__dt__12Class_3_34FCFv": "fn_3_6388"
+      }
+    },
+    "Destroy_00006B88": {
+      "symbols": [
+        "__dt__12Class_3_3490Fv"
+      ],
+      "imports": {
+        "__vt__12Class_3_3490": "lbl_3_data_3490"
+      },
+      "exports": {
+        "__dt__12Class_3_3490Fv": "fn_3_6B88"
+      }
+    }
+  }
+}

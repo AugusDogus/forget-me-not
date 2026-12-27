@@ -1,0 +1,15 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/OdemuExi2/DebuggerDriver.c",
+  "units": {
+    "DebuggerDriver_801FAF10": {
+      "symbols": [
+        "DBClose"
+      ]
+    },
+    "DebuggerDriver_801FAF14": {
+      "symbols": [
+        "DBOpen"
+      ]
+    }
+  }
+}

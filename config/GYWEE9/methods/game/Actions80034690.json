@@ -1,0 +1,30 @@
+{
+  "source": "game/methods/Actions80034690.cpp",
+  "units": {
+    "Actions_80034690": {
+      "symbols": [
+        "BeginPlayerStaminaRest"
+      ]
+    },
+    "Actions_800383FC": {
+      "symbols": [
+        "ReturnPlayerToIdleOnCompletion"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_8003872C": {
+      "symbols": [
+        "HandlePlayerStateRequest",
+        "ResumeCarryingChildOnCompletion"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

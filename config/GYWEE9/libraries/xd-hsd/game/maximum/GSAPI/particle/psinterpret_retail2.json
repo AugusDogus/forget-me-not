@@ -1,0 +1,18 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/particle/psinterpret.cpp",
+  "extra_cflags": [
+    "-lang=c",
+    "-inline deferred"
+  ],
+  "units": {
+    "psinterpret_retail2_80227144": {
+      "symbols": [
+        "psInterpretParticles"
+      ],
+      "imports": {
+        "@1101": "lbl_802E843C",
+        "@1102": "lbl_80348FA0"
+      }
+    }
+  }
+}

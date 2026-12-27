@@ -1,0 +1,10 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/mtx/mtxvec.c",
+  "units": {
+    "mtxvec_801B87B4": {
+      "symbols": [
+        "PSMTXMultVecArray"
+      ]
+    }
+  }
+}

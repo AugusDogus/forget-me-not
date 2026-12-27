@@ -1,0 +1,76 @@
+{
+  "source": "game/DayTimer.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "DayTimer": {
+      "symbols": [
+        "Seconds__8DayTimerFv",
+        "RandomStart__8DayTimerFlf",
+        "Progress__8DayTimerFll",
+        "SunAngle__8DayTimerFv"
+      ],
+      "exports": {
+        "RandomStart__8DayTimerFlf": "RandomizeDayTimerStart",
+        "Progress__8DayTimerFll": "GetDayTimerProgress"
+      },
+      "imports": {
+        "@14": "lbl_8034B1E8",
+        "startRange": "startRange",
+        "@36": "lbl_8034B1F4",
+        "@35": "lbl_8034B1F0",
+        "@37": "lbl_8034B1F8",
+        "@38": "lbl_8034B1FC"
+      }
+    },
+    "DayTimerInstance": {
+      "symbols": [
+        "gDayTimer"
+      ],
+      "align": {
+        ".sbss": 4
+      }
+    },
+    "DayTimerConstants": {
+      "symbols": [
+        "@14",
+        "@35",
+        "@36",
+        "@37",
+        "@38"
+      ],
+      "align": {
+        ".sdata2": 8
+      },
+      "exports": {
+        "@14": "lbl_8034B1E8",
+        "@36": "lbl_8034B1F4",
+        "@35": "lbl_8034B1F0",
+        "@37": "lbl_8034B1F8",
+        "@38": "lbl_8034B1FC"
+      }
+    },
+    "DayTimerRange": {
+      "symbols": [
+        "startRange"
+      ],
+      "align": {
+        ".sdata": 4
+      },
+      "exports": {
+        "startRange": "startRange"
+      }
+    },
+    "SkyOrbitOffset": {
+      "symbols": [
+        "CalculateSkyOrbitOffset"
+      ],
+      "imports": {
+        "@44": "lbl_8034B204",
+        "@45": "lbl_8034B1E0"
+      }
+    }
+  }
+}

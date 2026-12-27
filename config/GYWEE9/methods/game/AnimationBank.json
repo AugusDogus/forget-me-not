@@ -1,0 +1,25 @@
+{
+  "source": "game/AnimationBank.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "AnimationBank": {
+      "symbols": [
+        "LoadAnimation__FPP13AnimationBankPCc",
+        "CloseAnimation__FPP13AnimationBank",
+        "Unpack__13AnimationBankFv",
+        "EntryCount__FPv",
+        "Child__FPvUl",
+        "Clip__13AnimationBankFUlUs",
+        "Find__13AnimationClipFUs"
+      ],
+      "exports": {
+        "Unpack__13AnimationBankFv": "UnpackAnimationBank",
+        "EntryCount__FPv": "AnimationEntryCount",
+        "Child__FPvUl": "AnimationEntry"
+      }
+    }
+  }
+}

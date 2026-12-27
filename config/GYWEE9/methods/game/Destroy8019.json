@@ -1,0 +1,19 @@
+{
+  "source": "game/methods/Destroy8019.cpp",
+  "units": {
+    "Destroy_8019B9C0": {
+      "symbols": [
+        "__dt__14Class_802CB308Fv",
+        "__dt__14Class_802CB2ECFv"
+      ],
+      "imports": {
+        "__vt__14Class_802CB308": "lbl_802CB308",
+        "__vt__14Class_802CB2EC": "lbl_802CB2EC"
+      },
+      "exports": {
+        "__dt__14Class_802CB308Fv": "fn_8019B9C0",
+        "__dt__14Class_802CB2ECFv": "fn_8019BA1C"
+      }
+    }
+  }
+}

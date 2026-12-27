@@ -1,0 +1,43 @@
+{
+  "source": "shared/methods/Logic8038A7DC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00017840": {
+      "symbols": [
+        "HandleMiniObjectBoxEvent"
+      ],
+      "exports": {
+        "HandleMiniObjectBoxEvent": "HandleRoomObjectBoxEvent"
+      },
+      "imports": {
+        "miniObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "Logic_00017F90": {
+      "symbols": [
+        "HandleMiniStallFeedEvent"
+      ],
+      "exports": {
+        "HandleMiniStallFeedEvent": "HandleRoomStallFeedEvent"
+      },
+      "imports": {
+        "miniObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "Logic_00018BE0": {
+      "symbols": [
+        "OpenMiniFacilityTreeDialogue"
+      ],
+      "exports": {
+        "OpenMiniFacilityTreeDialogue": "OpenRoomFacilityTreeDialogue"
+      },
+      "imports": {
+        "facilityMenuTree": "lbl_3_rodata_1964",
+        "PrepareFacilityDialogue": "fn_3_115F4"
+      }
+    }
+  }
+}

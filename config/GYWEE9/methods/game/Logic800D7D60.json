@@ -1,0 +1,93 @@
+{
+  "source": "game/methods/Logic800D7D60.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800D7D60": {
+      "symbols": [
+        "__ct__7SunTaskFv",
+        "__dt__8SkyDepthFv"
+      ],
+      "imports": {
+        "@134": "lbl_802BA0B8",
+        "__ct__9SkySampleFv": "fn_8019B6C0",
+        "__dt__9SkySampleFv": "fn_8019B6F4"
+      },
+      "exports": {
+        "__ct__7SunTaskFv": "fn_800D7D60"
+      }
+    },
+    "Logic_800D8374": {
+      "symbols": [
+        "__dt__8MoonGlowFv",
+        "__dt__8SunGlareFv",
+        "__dt__8SunFlareFv",
+        "__dt__7SunRaysFv",
+        "__dt__13EndSkyOverlayFv",
+        "__dt__15BeginSkyOverlayFv"
+      ],
+      "imports": {
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask"
+      }
+    },
+    "Logic_800DA1D4": {
+      "symbols": [
+        "Read__8SkyDepthFv"
+      ]
+    },
+    "SkyOverlays": {
+      "symbols": [
+        "beginOverlay",
+        "endOverlay",
+        "sunRays",
+        "sunFlare",
+        "sunGlare",
+        "moonGlow"
+      ],
+      "align": {
+        ".sbss": 8
+      }
+    },
+    "SunSourceFile": {
+      "symbols": [
+        "@134"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "@134": "lbl_802BA0B8"
+      }
+    },
+    "MoonGlowTable": {
+      "symbols": [
+        "__vt__8MoonGlow"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "SunPassTables": {
+      "symbols": [
+        "__vt__8SunGlare",
+        "__vt__8SunFlare",
+        "__vt__7SunRays"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "SkyOverlayTables": {
+      "symbols": [
+        "__vt__13EndSkyOverlay",
+        "__vt__15BeginSkyOverlay",
+        "__vt__8SkyDepth"
+      ],
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

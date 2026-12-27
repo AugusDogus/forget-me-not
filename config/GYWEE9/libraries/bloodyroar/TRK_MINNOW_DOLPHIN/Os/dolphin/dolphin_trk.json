@@ -1,0 +1,53 @@
+{
+  "source": "libs/bloodyroar/src/TRK_MINNOW_DOLPHIN/Os/dolphin/dolphin_trk.c",
+  "extra_cflags": [
+    "-rostr",
+    "-common off",
+    "-char signed",
+    "-pool off",
+    "-sdata 0",
+    "-sdata2 0",
+    "-use_lmw_stmw on",
+    "-inline deferred"
+  ],
+  "units": {
+    "dolphin_trk": {
+      "symbols": [
+        "InitMetroTRK"
+      ]
+    },
+    "dolphin_trk_2": {
+      "symbols": [
+        "TRKTargetTranslate"
+      ],
+      "imports": {
+        "lc_base": "lbl_80344368"
+      }
+    },
+    "dolphin_trk_800053E0": {
+      "symbols": [
+        "__TRK_reset"
+      ],
+      "imports": {
+        "lc_base": "lbl_80344368",
+        "TRK_ISR_OFFSETS": "lbl_802E8708"
+      }
+    },
+    "dolphin_trk_data_802E8708": {
+      "symbols": [
+        "TRK_ISR_OFFSETS"
+      ],
+      "exports": {
+        "TRK_ISR_OFFSETS": "lbl_802E8708"
+      }
+    },
+    "dolphin_trk_bss_80344368": {
+      "symbols": [
+        "lc_base"
+      ],
+      "exports": {
+        "lc_base": "lbl_80344368"
+      }
+    }
+  }
+}

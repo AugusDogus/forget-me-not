@@ -1,0 +1,43 @@
+{
+  "source": "game/ObjectBoxStorage.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "ObjectBoxStorage": {
+      "symbols": [
+        "Capacity__16ObjectBoxStorageCFv"
+      ]
+    },
+    "ObjectBoxStorage_8005141C": {
+      "symbols": [
+        "Clear__16ObjectBoxStorageFv",
+        "Empty__16ObjectBoxStorageCFv",
+        "HasSpace__16ObjectBoxStorageCFv",
+        "CanChange__16ObjectBoxStorageCFll",
+        "HasItem__16ObjectBoxStorageCFl",
+        "Count__16ObjectBoxStorageCFv",
+        "Quantity__16ObjectBoxStorageCFl",
+        "Change__16ObjectBoxStorageFlll",
+        "Read__16ObjectBoxStorageCFPlPlUl",
+        "Swap__16ObjectBoxStorageFUlUl",
+        "Find__16ObjectBoxStorageCFl",
+        "FindSlot__16ObjectBoxStorageCFl",
+        "OccupiedSlot__16ObjectBoxStorageCFl"
+      ]
+    },
+    "ObjectBoxStorage_80051B68": {
+      "symbols": [
+        "TakeRandom__16ObjectBoxStorageFv"
+      ]
+    },
+    "ObjectBoxStorage_80058318": {
+      "symbols": [
+        "Limit__16ObjectBoxStorageCFv"
+      ]
+    },
+    "ObjectBoxStorage_800F8808": {
+      "symbols": [
+        "Transfer__16ObjectBoxStorageFP9BoxStream"
+      ]
+    }
+  }
+}

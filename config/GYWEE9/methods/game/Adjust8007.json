@@ -1,0 +1,22 @@
+{
+  "source": "game/methods/Adjust8007.cpp",
+  "units": {
+    "Adjust_8007EE14": {
+      "symbols": [
+        "@24@Dispatch__14Entry_8007EE14Fv",
+        "@48@Dispatch__14Entry_8007EE1CFv",
+        "@72@Dispatch__14Entry_8007EE24Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_8007EE14Fv": "DestroyResidentModelManager",
+        "Dispatch__14Entry_8007EE1CFv": "DestroyResidentModelManager",
+        "Dispatch__14Entry_8007EE24Fv": "DestroyResidentModelManager"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_8007EE14Fv": "fn_8007EE14",
+        "@48@Dispatch__14Entry_8007EE1CFv": "fn_8007EE1C",
+        "@72@Dispatch__14Entry_8007EE24Fv": "fn_8007EE24"
+      }
+    }
+  }
+}

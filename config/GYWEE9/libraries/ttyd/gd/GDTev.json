@@ -1,0 +1,31 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/gd/GDTev.c",
+  "units": {
+    "GDTev_801F94F0": {
+      "symbols": [
+        "GDSetTevColorCalc"
+      ]
+    },
+    "GDTev_801F973C": {
+      "symbols": [
+        "GDSetTevAlphaCalcAndSwap"
+      ]
+    },
+    "GDTev_801F99B0": {
+      "symbols": [
+        "GDSetTevOrder"
+      ],
+      "imports": {
+        "c2r$381": "lbl_802E6320"
+      }
+    },
+    "GDTev_data_802E6320": {
+      "symbols": [
+        "c2r$381"
+      ],
+      "exports": {
+        "c2r$381": "lbl_802E6320"
+      }
+    }
+  }
+}

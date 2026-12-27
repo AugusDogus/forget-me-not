@@ -1,0 +1,28 @@
+{
+  "source": "game/methods/Actions801AA98C.cpp",
+  "units": {
+    "Actions_801AA98C": {
+      "symbols": [
+        "CancelGbaLinkTransfer",
+        "@11",
+        "@10"
+      ]
+    },
+    "Actions_801AD14C": {
+      "symbols": [
+        "IsCableLinkReady"
+      ]
+    },
+    "Actions_801AD444": {
+      "symbols": [
+        "GetLinkPeerName",
+        "GetLinkPeerFarmName",
+        "GetLinkPeerPetName"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-Cpp_exceptions on"
+  ]
+}

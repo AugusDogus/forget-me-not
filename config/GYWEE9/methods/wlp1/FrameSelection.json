@@ -1,0 +1,149 @@
+{
+  "source": "wlp1/FrameSelection.cpp",
+  "units": {
+    "FrameSelection_00003FDC": {
+      "symbols": [
+        "SelectFrame_Wlp1_03FDC__FP12AgcFrameSlotUl",
+        "frameKeys_Wlp1_02F0"
+      ],
+      "align": {
+        ".data": 8
+      }
+    },
+    "FrameSelection_000064CC": {
+      "symbols": [
+        "SelectFrame_Wlp1_064CC__FP12AgcFrameSlotUl",
+        "frameKeys_Wlp1_0478"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "FrameSelection_0000821C": {
+      "symbols": [
+        "SelectFrame_Wlp1_0821C__FP12AgcFrameSlotUl",
+        "frameKeys_Wlp1_0668"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "FrameSelection_0000A41C": {
+      "symbols": [
+        "SelectFrame_Wlp1_0A41C__FP12AgcFrameSlotUl",
+        "frameKeys_Wlp1_0800"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "FrameSelection_0000C408": {
+      "symbols": [
+        "SelectFrame_Wlp1_0C408__FP12AgcFrameSlotUl",
+        "frameKeys_Wlp1_09B0"
+      ],
+      "align": {
+        ".data": 8
+      }
+    },
+    "FrameSelection_00010DA4": {
+      "symbols": [
+        "SelectFrame_Wlp1_10DA4__FP12AgcFrameSlotUl",
+        "frameKeys_Wlp1_01D0"
+      ],
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "FrameSelection_00016868": {
+      "symbols": [
+        "SelectFrame_Wlp1_16868__FP12AgcFrameSlotUl",
+        "frameKeys_Wlp1_1AD0"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "FrameSelection_0001BFD0": {
+      "symbols": [
+        "SelectFrame_Wlp1_1BFD0__FP12AgcFrameSlotUl",
+        "frameKeys_Wlp1_11DC"
+      ],
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "FrameSelection_0001FC28": {
+      "symbols": [
+        "SelectFrame_Wlp1_1FC28__FP12AgcFrameSlotUl",
+        "frameKeys_Wlp1_2030"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "FrameSelection_000297F0": {
+      "symbols": [
+        "SelectFrame_Wlp1_297F0__FP12AgcFrameSlotUl",
+        "frameKeys_Wlp1_2658"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "FrameSelection_0002BD74": {
+      "symbols": [
+        "SelectFrame_Wlp1_2BD74__FP12AgcFrameSlotUl",
+        "frameKeys_Wlp1_2C78"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "FrameSelection_0002D458": {
+      "symbols": [
+        "SelectFrame_Wlp1_2D458__FP12AgcFrameSlotUl",
+        "frameKeys_Wlp1_3048"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "FrameSelection_0002EFDC": {
+      "symbols": [
+        "SelectFrame_Wlp1_2EFDC__FP12AgcFrameSlotUl",
+        "frameKeys_Wlp1_3170"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "FrameSelection_00030CB0": {
+      "symbols": [
+        "SelectFrame_Wlp1_30CB0__FP12AgcFrameSlotUl",
+        "frameKeys_Wlp1_3280"
+      ],
+      "align": {
+        ".data": 8
+      }
+    },
+    "FrameSelection_000359EC": {
+      "symbols": [
+        "SelectFrame_Wlp1_359EC__FP12AgcFrameSlotUl",
+        "frameKeys_Wlp1_34E8"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "FrameSelection_0003C7E8": {
+      "symbols": [
+        "SelectFrame_Wlp1_3C7E8__FP12AgcFrameSlotUl",
+        "frameKeys_Wlp1_3748"
+      ],
+      "align": {
+        ".data": 8
+      }
+    }
+  }
+}

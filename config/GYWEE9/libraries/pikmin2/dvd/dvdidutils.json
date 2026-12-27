@@ -1,0 +1,10 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/dvd/dvdidutils.c",
+  "units": {
+    "dvdidutils": {
+      "symbols": [
+        "DVDCompareDiskID"
+      ]
+    }
+  }
+}

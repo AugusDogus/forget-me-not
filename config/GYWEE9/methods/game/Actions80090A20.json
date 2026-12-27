@@ -1,0 +1,63 @@
+{
+  "source": "game/methods/Actions80090A20.cpp",
+  "units": {
+    "Actions_80090A20": {
+      "symbols": [
+        "ConstructCropGroup"
+      ]
+    },
+    "Actions_80093D78": {
+      "symbols": [
+        "HasVisibleSmallCropPlots",
+        "HasVisibleCropRowPlots",
+        "HasVisibleFarmTiles"
+      ],
+      "imports": {
+        "GetPackedArrayValue": "Get__11PackedArrayCFUl"
+      }
+    },
+    "Actions_80095EFC": {
+      "symbols": [
+        "TrySproutFoliageCrop",
+        "TryAdvanceFoliageCropSprout",
+        "TryAdvanceFoliageCropGrowthStage2",
+        "TryAdvanceFoliageCropGrowthStage3",
+        "TryAdvanceFoliageCropGrowthStage4",
+        "TryRipenFoliageCrop",
+        "TryAdvanceRipeFoliageCrop",
+        "TryAdvanceLateFoliageCrop",
+        "TryExpireFoliageCrop",
+        "TrySproutRootCrop",
+        "TryAdvanceRootCropSprout",
+        "TryAdvanceRootCropGrowthStage2",
+        "TryAdvanceRootCropGrowthStage3",
+        "TryAdvanceRootCropGrowthStage4",
+        "TryAdvanceRipeRootCrop",
+        "TryExpireRootCrop",
+        "TrySproutTreeSeed",
+        "TryAdvanceTreeSprout"
+      ]
+    },
+    "Actions_80096544": {
+      "symbols": [
+        "UpdateTilledPlotSoil",
+        "UpdateFoliageCropSeedGrowth",
+        "UpdateFoliageCropSproutGrowth",
+        "UpdateFoliageCropGrowthStage2",
+        "UpdateFoliageCropGrowthStage3",
+        "UpdateFoliageCropGrowthStage4",
+        "UpdateUnripeFoliageCropGrowth",
+        "UpdateRipeFoliageCropGrowth",
+        "UpdateLateFoliageCropGrowth",
+        "UpdateFinalFoliageCropGrowth",
+        "UpdateRootCropSeedGrowth",
+        "UpdateRootCropSproutGrowth",
+        "UpdateRootCropGrowthStage2",
+        "UpdateRootCropGrowthStage3"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

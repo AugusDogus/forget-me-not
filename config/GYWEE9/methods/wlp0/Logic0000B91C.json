@@ -1,0 +1,98 @@
+{
+  "source": "wlp0/methods/Logic0000B91C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_0000B91C": {
+      "symbols": [
+        "BuildTombPlayerPath",
+        "@90",
+        "@42",
+        "@43",
+        "@44",
+        "@58",
+        "@122",
+        "@154",
+        "@179"
+      ],
+      "imports": {
+        "@40": "lbl_1_rodata_30C",
+        "@41": "lbl_1_data_F00"
+      },
+      "exports": {
+        "@90": "lbl_1_rodata_318",
+        "@42": "lbl_1_rodata_320",
+        "@43": "lbl_1_rodata_328",
+        "@44": "lbl_1_rodata_330",
+        "@58": "lbl_1_rodata_334",
+        "@122": "lbl_1_rodata_338",
+        "@154": "lbl_1_rodata_33C",
+        "@179": "lbl_1_rodata_340"
+      }
+    },
+    "Logic_0000BAE0": {
+      "symbols": [
+        "UpdateTombPlayerResume"
+      ],
+      "imports": {
+        "@58": "lbl_1_rodata_334",
+        "objectSyoMiniTable0": "lbl_1_data_E70"
+      }
+    },
+    "Logic_0000BBB8": {
+      "symbols": [
+        "EnterTombPlayerReady"
+      ],
+      "imports": {
+        "@90": "lbl_1_rodata_318",
+        "@40": "lbl_1_rodata_30C"
+      }
+    },
+    "Logic_0000BDE4": {
+      "symbols": [
+        "BeginTombPlayerStep"
+      ],
+      "imports": {
+        "@58": "lbl_1_rodata_334",
+        "@90": "lbl_1_rodata_318",
+        "@40": "lbl_1_rodata_30C",
+        "@122": "lbl_1_rodata_338"
+      }
+    },
+    "Logic_0000BFF8": {
+      "symbols": [
+        "UpdateTombPlayerStep"
+      ],
+      "imports": {
+        "@58": "lbl_1_rodata_334",
+        "objectSyoMiniTable0": "lbl_1_data_E70"
+      }
+    },
+    "Logic_0000C07C": {
+      "symbols": [
+        "BeginTombPlayerStepBack"
+      ],
+      "imports": {
+        "@40": "lbl_1_rodata_30C",
+        "@42": "lbl_1_rodata_320",
+        "@43": "lbl_1_rodata_328",
+        "@154": "lbl_1_rodata_33C"
+      }
+    },
+    "Logic_0000C210": {
+      "symbols": [
+        "UpdateTombPlayerStepBack"
+      ],
+      "imports": {
+        "@40": "lbl_1_rodata_30C",
+        "@42": "lbl_1_rodata_320",
+        "@43": "lbl_1_rodata_328",
+        "@179": "lbl_1_rodata_340",
+        "objectSyoMiniTable0": "lbl_1_data_E70"
+      }
+    }
+  }
+}

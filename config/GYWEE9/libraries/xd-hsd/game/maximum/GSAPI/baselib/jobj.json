@@ -1,0 +1,106 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/baselib/jobj.cpp",
+  "extra_cflags": [
+    "-lang=c"
+  ],
+  "units": {
+    "jobj_8020F4E8": {
+      "symbols": [
+        "HSD_JObjSetFlagsAll"
+      ],
+      "imports": {
+        "@659": "lbl_80348E08",
+        "@660": "lbl_80348E10",
+        "HSD_JObjSetMtxDirty": "fn_8020E3A0",
+        "HSD_JObjMtxIsDirty": "HSD_JObjMtxIsDirty"
+      }
+    },
+    "jobj_8020F85C": {
+      "symbols": [
+        "HSD_JObjClearFlagsAll"
+      ],
+      "imports": {
+        "@659": "lbl_80348E08",
+        "@660": "lbl_80348E10",
+        "HSD_JObjSetMtxDirty": "fn_8020E3A0",
+        "HSD_JObjMtxIsDirty": "HSD_JObjMtxIsDirty"
+      }
+    },
+    "jobj_8020FD24": {
+      "symbols": [
+        "HSD_JObjGetCurrent"
+      ],
+      "imports": {
+        "current_jobj": "lbl_80349D0C"
+      }
+    },
+    "jobj_80210CF0": {
+      "symbols": [
+        "HSD_JObjSetMtxDirtySub"
+      ],
+      "imports": {
+        "@659": "lbl_80348E08",
+        "@660": "lbl_80348E10",
+        "HSD_JObjMtxIsDirty": "HSD_JObjMtxIsDirty"
+      }
+    },
+    "jobj_80211024": {
+      "symbols": [
+        "HSD_JObjSetDPtclCallback"
+      ],
+      "exports": {
+        "HSD_JObjSetDPtclCallback": "SetJointAnimationParticleCallback"
+      },
+      "imports": {
+        "dptcl_callback": "lbl_80349D00"
+      }
+    },
+    "jobj_8021102C": {
+      "symbols": [
+        "HSD_JObjSetPtclTargetCallback"
+      ],
+      "exports": {
+        "HSD_JObjSetPtclTargetCallback": "SetJointParticleTargetCallback"
+      },
+      "imports": {
+        "ptcltgt_callback": "lbl_80349D08"
+      }
+    },
+    "jobj_80211668": {
+      "symbols": [
+        "JObjInfoInit"
+      ],
+      "exports": {
+        "JObjInfoInit": "fn_80211668"
+      },
+      "imports": {
+        "...data.0": "lbl_802E72D8",
+        "hsdObj": "lbl_802E7A80",
+        "JObjLoad": "JObjLoad",
+        "JObjReleaseChild": "JObjReleaseChild",
+        "JObjInit": "JObjInit",
+        "JObjRelease": "JObjRelease",
+        "JObjAmnesia": "JObjAmnesia",
+        "JObjUpdateFunc": "JObjUpdateFunc"
+      }
+    },
+    "jobj_sbss_80349CF8": {
+      "symbols": [
+        "default_class",
+        "ufc_callbacks",
+        "dptcl_callback",
+        "jsound_callback",
+        "ptcltgt_callback",
+        "current_jobj"
+      ],
+      "exports": {
+        "default_class": "lbl_80349CF8",
+        "ufc_callbacks": "lbl_80349CFC",
+        "dptcl_callback": "lbl_80349D00",
+        "jsound_callback": "lbl_80349D04",
+        "ptcltgt_callback": "lbl_80349D08",
+        "current_jobj": "lbl_80349D0C"
+      }
+    }
+  }
+}

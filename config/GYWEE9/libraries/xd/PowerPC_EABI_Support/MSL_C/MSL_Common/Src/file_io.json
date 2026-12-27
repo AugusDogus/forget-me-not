@@ -1,0 +1,20 @@
+{
+  "source": "libs/xd/src/PowerPC_EABI_Support/MSL_C/MSL_Common/Src/file_io.c",
+  "extra_cflags": [
+    "-str reuse,pool,readonly",
+    "-gccinc",
+    "-common off",
+    "-use_lmw_stmw on",
+    "-inline noauto"
+  ],
+  "units": {
+    "file_io": {
+      "symbols": [
+        "fclose"
+      ],
+      "imports": {
+        "free": "FreeKernelArray"
+      }
+    }
+  }
+}

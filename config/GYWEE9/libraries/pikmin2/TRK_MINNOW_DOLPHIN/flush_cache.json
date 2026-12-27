@@ -1,0 +1,17 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/TRK_MINNOW_DOLPHIN/flush_cache.c",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-str reuse,readonly",
+    "-inline deferred",
+    "-sdata 0",
+    "-sdata2 0"
+  ],
+  "units": {
+    "flush_cache": {
+      "symbols": [
+        "TRK_flush_cache"
+      ]
+    }
+  }
+}

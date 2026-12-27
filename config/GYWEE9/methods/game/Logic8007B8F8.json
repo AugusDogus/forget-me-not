@@ -1,0 +1,23 @@
+{
+  "source": "game/methods/Logic8007B8F8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8007B8F8": {
+      "symbols": [
+        "InitializeActorDisplay",
+        ".bss"
+      ],
+      "align": {
+        ".bss": 8
+      }
+    },
+    "Logic_8007BACC": {
+      "symbols": [
+        "CheckActorDisplayVisibility"
+      ]
+    }
+  }
+}

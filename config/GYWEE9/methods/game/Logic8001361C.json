@@ -1,0 +1,63 @@
+{
+  "source": "game/methods/Logic8001361C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8001361C": {
+      "symbols": [
+        "InitializeFirstChapterSave",
+        "chapterInitializers"
+      ],
+      "imports": {
+        "AssignBarnStall": "Assign__4BarnFUll",
+        "ActivateToolRackItem": "ActivateItem__8ToolRackFl",
+        "__vc__12EventBits<8>FUl": "__vc__12PriorityMaskFUl"
+      },
+      "exports": {
+        "chapterInitializers": "lbl_802981B0"
+      }
+    },
+    "Logic_80013838": {
+      "symbols": [
+        "InitializeSecondChapterSave"
+      ],
+      "imports": {
+        "__vc__12EventBits<8>FUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "Logic_80013990": {
+      "symbols": [
+        "InitializeThirdChapterSave"
+      ],
+      "imports": {
+        "__vc__12EventBits<8>FUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "Logic_800139E4": {
+      "symbols": [
+        "InitializeFourthChapterSave"
+      ],
+      "imports": {
+        "__vc__12EventBits<8>FUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "Logic_80013A38": {
+      "symbols": [
+        "InitializeFifthChapterSave"
+      ],
+      "imports": {
+        "__vc__12EventBits<8>FUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "Logic_80013A8C": {
+      "symbols": [
+        "InitializeSixthChapterSave"
+      ],
+      "imports": {
+        "__vc__12EventBits<8>FUl": "__vc__12PriorityMaskFUl"
+      }
+    }
+  }
+}

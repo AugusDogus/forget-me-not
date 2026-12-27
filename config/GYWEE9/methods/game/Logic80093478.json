@@ -1,0 +1,91 @@
+{
+  "source": "game/methods/Logic80093478.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_80093478": {
+      "symbols": [
+        "DrawPlots__11PlotGrid<8>FPC11PackedArrayPC11PackedArrayUlPA4_CfP12CropRendererP12PlotRendererfff",
+        "@157",
+        "@161"
+      ],
+      "exports": {
+        "DrawPlots__11PlotGrid<8>FPC11PackedArrayPC11PackedArrayUlPA4_CfP12CropRendererP12PlotRendererfff": "DrawSmallCropGrid",
+        "@157": "lbl_8024FC50",
+        "@161": "lbl_8024FC5C"
+      },
+      "imports": {
+        "@186": "lbl_8034A7AC",
+        "@87": "lbl_8034A7B0",
+        "@84": "lbl_8034A788",
+        "@187": "lbl_8034A778"
+      }
+    },
+    "Logic_800936F4": {
+      "symbols": [
+        "DrawPlots__12PlotGrid<36>FPC11PackedArrayPC11PackedArrayUlPA4_CfP12CropRendererP12PlotRendererfff",
+        "@149",
+        "@153"
+      ],
+      "exports": {
+        "DrawPlots__12PlotGrid<36>FPC11PackedArrayPC11PackedArrayUlPA4_CfP12CropRendererP12PlotRendererfff": "DrawCropRowGrid",
+        "@149": "lbl_8024FC68",
+        "@153": "lbl_8024FC74"
+      },
+      "imports": {
+        "@186": "lbl_8034A7AC",
+        "@87": "lbl_8034A7B0",
+        "@84": "lbl_8034A788",
+        "@187": "lbl_8034A778"
+      }
+    },
+    "Logic_80093970": {
+      "symbols": [
+        "CheckPlots__11PlotGrid<8>FP8PlotMaskP8PlotMaskUlPA4_Cffff"
+      ],
+      "exports": {
+        "CheckPlots__11PlotGrid<8>FP8PlotMaskP8PlotMaskUlPA4_Cffff": "CheckSmallCropGridVisibility"
+      },
+      "imports": {
+        "@83": "lbl_8034A7B8",
+        "@87": "lbl_8034A7B0",
+        "@84": "lbl_8034A788",
+        "@85": "lbl_8034A78C",
+        "__vc__8PlotMaskFUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "Logic_80093B74": {
+      "symbols": [
+        "CheckPlots__12PlotGrid<36>FP8PlotMaskP8PlotMaskUlPA4_Cffff"
+      ],
+      "exports": {
+        "CheckPlots__12PlotGrid<36>FP8PlotMaskP8PlotMaskUlPA4_Cffff": "CheckCropRowGridVisibility"
+      },
+      "imports": {
+        "@83": "lbl_8034A7B8",
+        "@87": "lbl_8034A7B0",
+        "@84": "lbl_8034A788",
+        "@85": "lbl_8034A78C",
+        "__vc__8PlotMaskFUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "Constants_8034A7AC": {
+      "symbols": [
+        "@186",
+        "@87",
+        "@83"
+      ],
+      "exports": {
+        "@186": "lbl_8034A7AC",
+        "@87": "lbl_8034A7B0",
+        "@83": "lbl_8034A7B8"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

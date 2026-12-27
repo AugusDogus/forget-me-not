@@ -1,0 +1,106 @@
+{
+  "source": "wlp0/methods/Actions000088D4.cpp",
+  "units": {
+    "Actions_000088D4": {
+      "symbols": [
+        "GetMinigameAgcGroup"
+      ],
+      "imports": {
+        "ConstructAgcGroup": "__ct__8AgcGroupFR12AgcAnimationUl"
+      }
+    },
+    "Actions_00008960": {
+      "symbols": [
+        "FreeBoardHistoryStack"
+      ]
+    },
+    "Actions_00009F78": {
+      "symbols": [
+        "StartDrinkRound"
+      ]
+    },
+    "Actions_0000A3B8": {
+      "symbols": [
+        "BeginDrinkResultsDelay"
+      ]
+    },
+    "Actions_0000A498": {
+      "symbols": [
+        "BeginDrinkResults"
+      ]
+    },
+    "Actions_0000BAB8": {
+      "symbols": [
+        "PauseTombPlayer"
+      ]
+    },
+    "Actions_0000BDA8": {
+      "symbols": [
+        "UpdateTombPlayerReady"
+      ]
+    },
+    "Actions_0000E39C": {
+      "symbols": [
+        "UpdateBoardPlayerDefaultAnimation"
+      ]
+    },
+    "Actions_0000E434": {
+      "symbols": [
+        "UpdateBoardPlayerDialogueAnimation"
+      ]
+    },
+    "Actions_0000EB64": {
+      "symbols": [
+        "ResetDrinkPlayerAngleStep"
+      ],
+      "imports": {
+        "@100": "lbl_1_rodata_460"
+      }
+    },
+    "Actions_0000EDB8": {
+      "symbols": [
+        "StartDrinkPlayerIdle",
+        "UpdateDrinkPlayerIdle",
+        "PauseDrinkPlayer"
+      ]
+    },
+    "Actions_0000EE64": {
+      "symbols": [
+        "ResumeDrinkPlayer"
+      ]
+    },
+    "Actions_0000F0CC": {
+      "symbols": [
+        "StartDrinkPlayerHold"
+      ]
+    },
+    "Actions_0000F2E8": {
+      "symbols": [
+        "StartDrinkPlayerReturnToIdle",
+        "@150"
+      ],
+      "exports": {
+        "@150": "lbl_1_rodata_484"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "Actions_0000F5D4": {
+      "symbols": [
+        "StartDrinkPlayerReturnToHold"
+      ],
+      "imports": {
+        "@150": "lbl_1_rodata_484"
+      }
+    },
+    "Actions_0000F8C0": {
+      "symbols": [
+        "StartDrinkPlayerFinalTilt"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

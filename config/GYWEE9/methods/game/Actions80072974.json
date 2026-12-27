@@ -1,0 +1,119 @@
+{
+  "source": "game/methods/Actions80072974.cpp",
+  "units": {
+    "Actions_80072974": {
+      "symbols": [
+        "QueryEmptyResidentActionTarget",
+        "QueryResidentPartnerDialogueTarget",
+        "QueryResidentRoomPartnerSearchTarget"
+      ]
+    },
+    "Actions_80072A78": {
+      "symbols": [
+        "QueryResidentRoomEntryTarget",
+        "QueryResidentRoomExitTarget"
+      ]
+    },
+    "Actions_80072B28": {
+      "symbols": [
+        "QueryResidentWaypointWalkTarget",
+        "QueryResidentRouteSearchTarget"
+      ]
+    },
+    "Actions_80072CD4": {
+      "symbols": [
+        "QueryResidentSequenceExitTarget",
+        "QueryResidentSequenceMotionTarget",
+        "QueryResidentSequenceTurnTarget"
+      ]
+    },
+    "Actions_80072ED4": {
+      "symbols": [
+        "QueryResidentSequenceSelectionTarget"
+      ]
+    },
+    "Actions_8007302C": {
+      "symbols": [
+        "QueryResidentScriptActionTarget",
+        "QueryResidentSpeechTarget",
+        "QueryResidentFacingTarget",
+        "QueryResidentInteractionCheckTarget"
+      ]
+    },
+    "Actions_80073278": {
+      "symbols": [
+        "QueryResidentTemporaryMotionTarget"
+      ]
+    },
+    "Actions_800732DC": {
+      "symbols": [
+        "QueryResidentPriorityOverrideTarget"
+      ]
+    },
+    "Actions_80073348": {
+      "symbols": [
+        "QueryResidentReadyTransitionTarget"
+      ]
+    },
+    "Actions_800733AC": {
+      "symbols": [
+        "QueryResidentCompletionTransitionTarget"
+      ]
+    },
+    "Actions_80073408": {
+      "symbols": [
+        "QueryResidentIdleActionTarget"
+      ]
+    },
+    "Actions_80074644": {
+      "symbols": [
+        "HasResidentActionTimerExpired",
+        "HasResidentActionMinimumElapsed"
+      ]
+    },
+    "Actions_80078174": {
+      "symbols": [
+        "ChangeResidentValue",
+        "SetResidentEnergy",
+        "SetResidentMood"
+      ]
+    },
+    "Actions_800782A0": {
+      "symbols": [
+        "ResetResidentActionTimer"
+      ]
+    },
+    "Actions_800782D8": {
+      "symbols": [
+        "SetResidentLocation",
+        "SetPreviousResidentLocation"
+      ]
+    },
+    "Actions_800783C8": {
+      "symbols": [
+        "IncrementResidentTalkCount"
+      ]
+    },
+    "Actions_80078448": {
+      "symbols": [
+        "SetResidentReceivedItem"
+      ]
+    },
+    "Actions_800793E8": {
+      "symbols": [
+        "SetDailyChildInteractionCount"
+      ]
+    },
+    "Actions_800796BC": {
+      "symbols": [
+        "__ct__10ChildSkillFv"
+      ],
+      "exports": {
+        "__ct__10ChildSkillFv": "ConstructResidentProgressEntry"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

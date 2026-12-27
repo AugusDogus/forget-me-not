@@ -1,0 +1,33 @@
+{
+  "source": "libs/kero/src/TRK_MINNOW_DOLPHIN/ppc/Generic/targimpl.c",
+  "units": {
+    "targimpl_802339C8": {
+      "symbols": [
+        "TRKTargetSupportRequest"
+      ]
+    },
+    "targimpl_80233D74": {
+      "symbols": [
+        "TRKTargetAddStopInfo"
+      ]
+    },
+    "targimpl_802341B8": {
+      "symbols": [
+        "TRKTargetVersions"
+      ]
+    },
+    "targimpl_80233738": {
+      "symbols": [
+        "TRKPPCAccessFPRegister",
+        "@305"
+      ],
+      "imports": {
+        "TRKvalue128_temp": "lbl_80344354",
+        "@291": "lbl_80296B50"
+      },
+      "align": {
+        ".rodata": 8
+      }
+    }
+  }
+}

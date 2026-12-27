@@ -1,0 +1,74 @@
+{
+  "source": "wlp0/methods/Logic000108C0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_000108C0": {
+      "symbols": [
+        "__ct__12ConsoleBoardFPC10BoardEntryf",
+        "@54",
+        "@68",
+        "@69"
+      ],
+      "exports": {
+        "__ct__12ConsoleBoardFPC10BoardEntryf": "ConstructBoardSprite",
+        "@54": "lbl_1_rodata_4C8",
+        "@68": "lbl_1_rodata_4D4",
+        "@69": "lbl_1_rodata_4E0"
+      },
+      "imports": {
+        "__vt__9BoardNode": "lbl_1_data_9E4",
+        "ResetAlpha__9BoardNodeFv": "ResetAlpha__7AgcNodeFv",
+        "__vt__28BoardElement<12AgcGroupData>": "lbl_1_data_9D4",
+        "__vt__10BoardGroup": "__vt__8AgcGroup",
+        "__vt__27BoardElement<11AgcRootData>": "lbl_1_data_9F4",
+        "__vt__14BoardAnimation": "lbl_1_data_A04",
+        "Select__10BoardGroupFUlUl": "Select__8AgcGroupFUlUl",
+        "Select__14BoardAnimationFUl": "Select__12AgcAnimationFUl"
+      }
+    },
+    "Logic_00010B38": {
+      "symbols": [
+        "LoadBoardGraphics",
+        "boardAgcBuffer",
+        "boardTexturePalette",
+        "@120",
+        "@121",
+        "@122",
+        "lbl_1_data_1764",
+        "lbl_1_data_176C",
+        "lbl_1_data_1774"
+      ],
+      "exports": {
+        "@120": "lbl_1_data_1738",
+        "@121": "lbl_1_data_1744",
+        "@122": "lbl_1_data_1758"
+      },
+      "align": {
+        "@121": 4,
+        "@122": 4,
+        "lbl_1_data_1764": 4,
+        "lbl_1_data_176C": 4,
+        "lbl_1_data_1774": 4
+      }
+    },
+    "Logic_00010C40": {
+      "symbols": [
+        "ConstructBoardScoreboard"
+      ],
+      "imports": {
+        "@144": "lbl_1_rodata_520"
+      }
+    },
+    "BoardScoreDepth": {
+      "symbols": [
+        "@144"
+      ],
+      "exports": {
+        "@144": "lbl_1_rodata_520"
+      }
+    }
+  }
+}

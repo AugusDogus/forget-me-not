@@ -1,0 +1,66 @@
+{
+  "source": "libs/mkdd/libs/dolphin/ai/ai.c",
+  "units": {
+    "ai": {
+      "symbols": [
+        "__AI_set_stream_sample_rate"
+      ]
+    },
+    "ai_2": {
+      "symbols": [
+        "__AISHandler",
+        "__AIDHandler",
+        "__AICallbackStackSwitch",
+        "__AI_SRC_INIT"
+      ],
+      "imports": {
+        "__AID_Active": "__AID_Active",
+        "__AID_Callback": "__AID_Callback",
+        "__AIS_Callback": "__AIS_Callback",
+        "__CallbackStack": "__CallbackStack",
+        "__OldStack": "__OldStack",
+        "bound_32KHz": "bound_32KHz",
+        "bound_48KHz": "bound_48KHz",
+        "buffer": "buffer",
+        "max_wait": "max_wait",
+        "min_wait": "min_wait"
+      }
+    },
+    "ai_data_802E14B0": {
+      "symbols": [
+        "@3"
+      ],
+      "exports": {
+        "@3": "lbl_802E14B0"
+      }
+    },
+    "ai_sbss_803497E8": {
+      "symbols": [
+        "__AIS_Callback",
+        "__AID_Callback",
+        "__CallbackStack",
+        "__OldStack",
+        "__AI_init_flag",
+        "__AID_Active",
+        "bound_32KHz",
+        "bound_48KHz",
+        "min_wait",
+        "max_wait",
+        "buffer"
+      ],
+      "exports": {
+        "__AIS_Callback": "__AIS_Callback",
+        "__AID_Callback": "__AID_Callback",
+        "__CallbackStack": "__CallbackStack",
+        "__OldStack": "__OldStack",
+        "__AI_init_flag": "__AI_init_flag",
+        "__AID_Active": "__AID_Active",
+        "bound_32KHz": "bound_32KHz",
+        "bound_48KHz": "bound_48KHz",
+        "min_wait": "min_wait",
+        "max_wait": "max_wait",
+        "buffer": "buffer"
+      }
+    }
+  }
+}

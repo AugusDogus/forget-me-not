@@ -1,0 +1,19 @@
+{
+  "source": "shared/methods/Logic8038A070.cpp",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_000170D4": {
+      "symbols": [
+        "OpenMiniSupplyCapacityWarning"
+      ],
+      "exports": {
+        "OpenMiniSupplyCapacityWarning": "OpenRoomSupplyCapacityWarning"
+      },
+      "imports": {
+        "facilitySupplySlotOrder": "lbl_3_rodata_1758"
+      }
+    }
+  }
+}

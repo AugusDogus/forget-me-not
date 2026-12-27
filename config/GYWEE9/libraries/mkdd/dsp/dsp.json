@@ -1,0 +1,60 @@
+{
+  "source": "libs/mkdd/libs/dolphin/dsp/dsp.c",
+  "units": {
+    "dsp": {
+      "symbols": [
+        "DSPCheckMailToDSP",
+        "DSPCheckMailFromDSP",
+        "DSPReadMailFromDSP",
+        "DSPSendMailToDSP",
+        "DSPInit",
+        "DSPReset",
+        "DSPHalt",
+        "DSPGetDMAStatus",
+        "DSPAddTask"
+      ],
+      "exports": {
+        "DSPAddTask": "DSPAddTask"
+      },
+      "imports": {
+        "...data.0": "lbl_802E1588",
+        "__DSPVersion": "__DSPVersion",
+        "__DSP_init_flag": "__DSP_init_flag"
+      }
+    },
+    "dsp_data_802E1588": {
+      "symbols": [
+        "@3",
+        "@17",
+        "@18",
+        "@19"
+      ],
+      "exports": {
+        "@3": "lbl_802E1588"
+      },
+      "align": {
+        "@17": 4,
+        "@18": 4
+      }
+    },
+    "dsp_sdata_80348C38": {
+      "symbols": [
+        "__DSPVersion"
+      ],
+      "exports": {
+        "__DSPVersion": "__DSPVersion"
+      },
+      "imports": {
+        "...data.0": "lbl_802E1588"
+      }
+    },
+    "dsp_sbss_80349870": {
+      "symbols": [
+        "__DSP_init_flag"
+      ],
+      "exports": {
+        "__DSP_init_flag": "__DSP_init_flag"
+      }
+    }
+  }
+}

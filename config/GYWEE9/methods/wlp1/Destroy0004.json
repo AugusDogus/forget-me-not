@@ -1,0 +1,16 @@
+{
+  "source": "wlp1/methods/Destroy0004.cpp",
+  "units": {
+    "Destroy_00027AF4": {
+      "symbols": [
+        "__dt__12Class_2_23A8Fv"
+      ],
+      "imports": {
+        "__vt__12Class_2_23A8": "lbl_2_data_23A8"
+      },
+      "exports": {
+        "__dt__12Class_2_23A8Fv": "fn_2_27AF4"
+      }
+    }
+  }
+}

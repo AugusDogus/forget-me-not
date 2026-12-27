@@ -1,0 +1,117 @@
+{
+  "source": "libs/kar/src/sysdolphin/mobj.c",
+  "units": {
+    "mobj": {
+      "symbols": [
+        "MObjUpdateFunc",
+        "MObjLoad",
+        "HSD_MObjLoadDesc",
+        "MObjMakeTExp",
+        "HSD_MObjCompileTev",
+        "MObjSetupTev",
+        "HSD_MObjSetup",
+        "HSD_MObjUnset",
+        "HSD_MObjRemove",
+        "HSD_MObjAlloc",
+        "HSD_MaterialAlloc",
+        "MObjRelease",
+        "MObjAmnesia",
+        "MObjInfoInit"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E6CF0",
+        "@166": "lbl_8034C288",
+        "@167": "lbl_8034C28C",
+        "@168": "lbl_8034C290",
+        "@169": "jumptable_802E6D44",
+        "@214": "lbl_80348DA0",
+        "@290": "lbl_802E6DA0",
+        "@356": "lbl_80348DB0",
+        "MObjAssertList": "lbl_80348DA8",
+        "MObjDefaultClass": "lbl_80349CA8",
+        "MObjShadowTObjList": "lbl_80349CB4",
+        "MObjTEInputSentinel": "lbl_80348DA5",
+        "MObjToonTObj": "lbl_80349CB0",
+        "hsdClass": "lbl_802E7B78",
+        "hsdMObj": "lbl_802E6CF0",
+        "kar_srcfile_mobj_c": "lbl_80348D98"
+      }
+    },
+    "mobj_data_802E6CF0": {
+      "symbols": [
+        "hsdMObj",
+        "@169",
+        "@191",
+        "@290",
+        "unused1",
+        "unused2",
+        "unused3",
+        "@419",
+        "@420"
+      ],
+      "exports": {
+        "hsdMObj": "lbl_802E6CF0",
+        "@169": "jumptable_802E6D44",
+        "@191": "lbl_802E6D7C",
+        "@290": "lbl_802E6DA0"
+      },
+      "imports": {
+        "MObjInfoInit": "MObjInfoInit",
+        "MObjUpdateFunc": "MObjUpdateFunc"
+      },
+      "align": {
+        "@290": 4,
+        "unused1": 4,
+        "unused3": 4,
+        "@419": 4
+      }
+    },
+    "mobj_sdata_80348D98": {
+      "symbols": [
+        "kar_srcfile_mobj_c",
+        "@214",
+        "MObjTEInputSentinel",
+        "MObjAssertList",
+        "@356"
+      ],
+      "exports": {
+        "kar_srcfile_mobj_c": "lbl_80348D98",
+        "@214": "lbl_80348DA0",
+        "MObjTEInputSentinel": "lbl_80348DA5",
+        "MObjAssertList": "lbl_80348DA8",
+        "@356": "lbl_80348DB0"
+      },
+      "align": {
+        "@214": 4,
+        "MObjAssertList": 4,
+        "@356": 4
+      }
+    },
+    "mobj_sbss_80349CA8": {
+      "symbols": [
+        "MObjDefaultClass",
+        "TevStateRegisterInvalidateMask",
+        "MObjToonTObj",
+        "MObjShadowTObjList"
+      ],
+      "exports": {
+        "MObjDefaultClass": "lbl_80349CA8",
+        "TevStateRegisterInvalidateMask": "lbl_80349CAC",
+        "MObjToonTObj": "lbl_80349CB0",
+        "MObjShadowTObjList": "lbl_80349CB4"
+      }
+    },
+    "mobj_sdata2_8034C288": {
+      "symbols": [
+        "@166",
+        "@167",
+        "@168"
+      ],
+      "exports": {
+        "@166": "lbl_8034C288",
+        "@167": "lbl_8034C28C",
+        "@168": "lbl_8034C290"
+      }
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "source": "game/methods/Actions801223BC.cpp",
+  "units": {
+    "Actions_801223BC": {
+      "symbols": [
+        "HasChildPreferredResident"
+      ],
+      "imports": {
+        "FindSavedResident": "SavedResident__FPvl"
+      }
+    },
+    "Actions_8012285C": {
+      "symbols": [
+        "HasHighChildAbility",
+        "HasHighChildInterest"
+      ]
+    },
+    "Actions_80122D3C": {
+      "symbols": [
+        "MatchesDialogueChapterMask",
+        "MatchesDialogueTimeWindow"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "GetGameTimeChapter": "Chapter__8GameTimeCFv",
+        "GetGameTimeHour": "Hour__8GameTimeCFv",
+        "GetGameTimeMinute": "Minute__8GameTimeCFv"
+      }
+    },
+    "Actions_801267F0": {
+      "symbols": [
+        "GetPlayerSkillRemainder"
+      ]
+    },
+    "Actions_80126838": {
+      "symbols": [
+        "ScholarshipAbility__10ChildStatsCFv",
+        "FarmingInterest__10ChildStatsCFv"
+      ],
+      "exports": {
+        "ScholarshipAbility__10ChildStatsCFv": "GetChildScholarshipAbility",
+        "FarmingInterest__10ChildStatsCFv": "GetChildFarmingInterest"
+      }
+    },
+    "Actions_80126908": {
+      "symbols": [
+        "HasPendingTopic",
+        "IsDialogueResponseCountBelow",
+        "GetDialogueResponseCounter"
+      ],
+      "imports": {
+        "GetPackedArrayValue": "Get__11PackedArrayCFUl"
+      }
+    },
+    "Actions_80127F40": {
+      "symbols": [
+        "MatchesEventSeasonMask",
+        "MatchesEventDayMask"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "GetGameTimeSeason": "Season__8GameTimeCFv",
+        "GetGameTimeDay": "Day__8GameTimeCFv"
+      }
+    },
+    "Actions_8012816C": {
+      "symbols": [
+        "MatchesEventProperty"
+      ]
+    },
+    "Actions_801281F0": {
+      "symbols": [
+        "MatchesEventPlayerFlagRestriction"
+      ]
+    },
+    "Actions_8012922C": {
+      "symbols": [
+        "IsWeatherGroupInMask"
+      ]
+    },
+    "Actions_8012952C": {
+      "symbols": [
+        "ActivateCameraTask"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterScheduledTask": "Register__11TaskManagerFP4TaskUl"
+      }
+    },
+    "Actions_8012974C": {
+      "symbols": [
+        "QueueCameraTaskPasses"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterUpdateTask": "Register__11UpdateQueueFP10UpdateTaskUl",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Actions_80129858": {
+      "symbols": [
+        "ApplyCameraTaskView"
+      ],
+      "imports": {
+        "gCameraAlias": "gCamera"
+      }
+    },
+    "Actions_801298B8": {
+      "symbols": [
+        "OnDiscStreamPrepared",
+        "OnDiscStreamStatus"
+      ],
+      "imports": {
+        "GetFrameClockMilliseconds": "GetFrameTime__Fv"
+      }
+    },
+    "Actions_8012A398": {
+      "symbols": [
+        "LoadStreamHeaderArchive",
+        "@210"
+      ],
+      "imports": {
+        "LoadResourceArchive": "Load__15ResourceArchiveFPCc"
+      },
+      "exports": {
+        "@210": "lbl_802C1078"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Actions_8012A500": {
+      "symbols": [
+        "UpdateSoundManagerListener",
+        "PlaySoundEffect",
+        "PlaySoundSequence"
+      ]
+    },
+    "Actions_8012A6C4": {
+      "symbols": [
+        "PlaySoundStream"
+      ]
+    },
+    "Actions_8012A788": {
+      "symbols": [
+        "PlayPositionalSoundEffect",
+        "StopMatchingSoundEffect",
+        "StopMatchingSoundSequence"
+      ]
+    },
+    "Actions_8012AAA8": {
+      "symbols": [
+        "RegisterSceneSoundListener",
+        "ResetSceneSoundListener"
+      ]
+    },
+    "Actions_8012AFDC": {
+      "symbols": [
+        "SetShadowWorldBounds",
+        "EnableShadowFog"
+      ]
+    },
+    "Actions_8012B6F8": {
+      "symbols": [
+        "EnableShadowAlphaBlending"
+      ]
+    },
+    "Actions_8012BA14": {
+      "symbols": [
+        "RegisterActorShadowDraw"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

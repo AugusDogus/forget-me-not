@@ -1,0 +1,68 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/gx/GXMisc.c",
+  "units": {
+    "GXMisc": {
+      "symbols": [
+        "GXSetMisc",
+        "GXFlush",
+        "__GXAbort",
+        "GXAbortFrame",
+        "GXSetDrawSync"
+      ]
+    },
+    "GXMisc_2": {
+      "symbols": [
+        "GXDrawDone",
+        "GXPixModeSync",
+        "GXPokeAlphaMode",
+        "GXPokeAlphaRead",
+        "GXPokeAlphaUpdate",
+        "GXPokeBlendMode",
+        "GXPokeColorUpdate",
+        "GXPokeDstAlpha",
+        "GXPokeDither",
+        "GXPokeZMode"
+      ],
+      "imports": {
+        "DrawDone": "DrawDone",
+        "FinishQueue": "FinishQueue"
+      }
+    },
+    "GXMisc_3": {
+      "symbols": [
+        "GXSetDrawSyncCallback",
+        "GXTokenInterruptHandler",
+        "GXSetDrawDoneCallback",
+        "GXFinishInterruptHandler",
+        "__GXPEInit"
+      ],
+      "exports": {
+        "GXTokenInterruptHandler": "GXTokenInterruptHandler",
+        "GXFinishInterruptHandler": "GXFinishInterruptHandler"
+      },
+      "imports": {
+        "DrawDone": "DrawDone",
+        "DrawDoneCB": "DrawDoneCB",
+        "FinishQueue": "FinishQueue",
+        "TokenCB": "TokenCB"
+      }
+    },
+    "GXMisc_sbss_803498E0": {
+      "symbols": [
+        "TokenCB",
+        "DrawDoneCB",
+        "DrawDone",
+        "FinishQueue"
+      ],
+      "exports": {
+        "TokenCB": "TokenCB",
+        "DrawDoneCB": "DrawDoneCB",
+        "DrawDone": "DrawDone",
+        "FinishQueue": "FinishQueue"
+      },
+      "align": {
+        "FinishQueue": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "source": "shared/methods/Logic803697E4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0001C148": {
+      "symbols": [
+        "Draw__12AgcAnimationFv"
+      ],
+      "exports": {
+        "Draw__12AgcAnimationFv": "fn_2_1C148"
+      },
+      "imports": {
+        "CurrentGroup__12AgcAnimationFv": "fn_2_1C1A8",
+        "__vt__26AgcElement<12AgcGroupData>": "lbl_2_data_618",
+        "__vt__7AgcNode": "consoleAgcNodeVtable"
+      }
+    },
+    "Logic_0001C1A8": {
+      "symbols": [
+        "CurrentGroup__12AgcAnimationFv"
+      ],
+      "exports": {
+        "CurrentGroup__12AgcAnimationFv": "fn_2_1C1A8"
+      },
+      "imports": {
+        "GetGroup__12AgcAnimationFUl": "GetConsoleAgcAnimationGroup"
+      }
+    },
+    "Logic_0001C148Vtable": {
+      "symbols": [
+        "__vt__7AgcNode"
+      ],
+      "exports": {
+        "__vt__7AgcNode": "consoleAgcNodeVtable"
+      },
+      "imports": {
+        "__dt__7AgcNodeFv": "fn_2_4068"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_0001C148Vtable_0618": {
+      "symbols": [
+        "__vt__26AgcElement<12AgcGroupData>"
+      ],
+      "exports": {
+        "__vt__26AgcElement<12AgcGroupData>": "lbl_2_data_618"
+      },
+      "imports": {
+        "__dt__26AgcElement<12AgcGroupData>Fv": "fn_2_65CC"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_0001C148Vtable_1D04": {
+      "symbols": [
+        "__vt__25AgcElement<11AgcRootData>",
+        "__vt__12AgcAnimation"
+      ],
+      "exports": {
+        "__vt__25AgcElement<11AgcRootData>": "lbl_2_data_1D04",
+        "__vt__12AgcAnimation": "lbl_2_data_1D14"
+      },
+      "imports": {
+        "__dt__25AgcElement<11AgcRootData>Fv": "fn_2_1C07C",
+        "Draw__12AgcAnimationFv": "fn_2_1C148",
+        "__dt__12AgcAnimationFv": "fn_2_1C1F8"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

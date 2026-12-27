@@ -1,0 +1,40 @@
+{
+  "source": "libs/kero/src/TRK_MINNOW_DOLPHIN/Portable/dispatch.c",
+  "units": {
+    "dispatch_8022FFF4": {
+      "symbols": [
+        "TRKDispatchMessage"
+      ],
+      "imports": {
+        "gTRKDispatchTableSize": "lbl_80343DD8",
+        "gTRKDispatchTable": "lbl_802E8618"
+      }
+    },
+    "dispatch_data_802E8618": {
+      "symbols": [
+        "gTRKDispatchTable"
+      ],
+      "exports": {
+        "gTRKDispatchTable": "lbl_802E8618"
+      },
+      "imports": {
+        "TRKDoUnsupported": "TRKDoUnsupported",
+        "TRKDoStop": "TRKDoStop",
+        "TRKDoStep": "TRKDoStep",
+        "TRKDoContinue": "TRKDoContinue",
+        "TRKDoSetOption": "TRKDoSetOption",
+        "TRKDoFlushCache": "TRKDoFlushCache",
+        "TRKDoWriteRegisters": "TRKDoWriteRegisters",
+        "TRKDoReadRegisters": "TRKDoReadRegisters",
+        "TRKDoWriteMemory": "TRKDoWriteMemory",
+        "TRKDoReadMemory": "TRKDoReadMemory",
+        "TRKDoCPUType": "TRKDoCPUType",
+        "TRKDoSupportMask": "TRKDoSupportMask",
+        "TRKDoVersions": "TRKDoVersions",
+        "TRKDoReset": "TRKDoReset",
+        "TRKDoDisconnect": "TRKDoDisconnect",
+        "TRKDoConnect": "TRKDoConnect"
+      }
+    }
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "source": "wlp2/methods/Leaf0001.cpp",
+  "units": {
+    "Leaf_0000856C": {
+      "symbols": [
+        "IsHybridPlantTurnComplete"
+      ]
+    },
+    "Leaf_0000BCAC": {
+      "symbols": [
+        "ClearHybridDialogueSelection"
+      ]
+    },
+    "Leaf_0000BD44": {
+      "symbols": [
+        "IgnoreHybridPlantInteraction"
+      ]
+    },
+    "Leaf_0000BE84": {
+      "symbols": [
+        "fn_3_BE84"
+      ]
+    },
+    "Leaf_0000BFD0": {
+      "symbols": [
+        "fn_3_BFD0"
+      ]
+    },
+    "Leaf_0000C024": {
+      "symbols": [
+        "fn_3_C024"
+      ]
+    },
+    "Leaf_0000C154": {
+      "symbols": [
+        "fn_3_C154"
+      ]
+    },
+    "Leaf_0000C1F0": {
+      "symbols": [
+        "fn_3_C1F0"
+      ]
+    },
+    "Leaf_0000C23C": {
+      "symbols": [
+        "fn_3_C23C"
+      ]
+    },
+    "Leaf_0000C294": {
+      "symbols": [
+        "fn_3_C294"
+      ]
+    },
+    "Leaf_0000C344": {
+      "symbols": [
+        "fn_3_C344",
+        "fn_3_C34C",
+        "fn_3_C354",
+        "fn_3_C35C"
+      ]
+    },
+    "Leaf_0000C3D0": {
+      "symbols": [
+        "fn_3_C3D0"
+      ]
+    },
+    "Leaf_0000C470": {
+      "symbols": [
+        "fn_3_C470"
+      ]
+    },
+    "Leaf_0000C500": {
+      "symbols": [
+        "fn_3_C500"
+      ]
+    },
+    "Leaf_0000C5E4": {
+      "symbols": [
+        "fn_3_C5E4"
+      ]
+    },
+    "Leaf_0000C680": {
+      "symbols": [
+        "fn_3_C680"
+      ]
+    },
+    "Leaf_0000C710": {
+      "symbols": [
+        "fn_3_C710",
+        "fn_3_C718"
+      ]
+    },
+    "Leaf_0000C86C": {
+      "symbols": [
+        "fn_3_C86C",
+        "fn_3_C874"
+      ]
+    },
+    "Leaf_0000CA50": {
+      "symbols": [
+        "fn_3_CA50"
+      ]
+    },
+    "Leaf_0000CB54": {
+      "symbols": [
+        "fn_3_CB54"
+      ]
+    },
+    "Leaf_0000CBF4": {
+      "symbols": [
+        "fn_3_CBF4"
+      ]
+    },
+    "Leaf_0000CC24": {
+      "symbols": [
+        "fn_3_CC24"
+      ]
+    },
+    "Leaf_0000CC80": {
+      "symbols": [
+        "fn_3_CC80"
+      ]
+    },
+    "Leaf_0000CD20": {
+      "symbols": [
+        "fn_3_CD20"
+      ]
+    },
+    "Leaf_0000CDA4": {
+      "symbols": [
+        "fn_3_CDA4"
+      ]
+    },
+    "Leaf_0000CE60": {
+      "symbols": [
+        "fn_3_CE60"
+      ]
+    },
+    "Leaf_0000CEF4": {
+      "symbols": [
+        "fn_3_CEF4"
+      ]
+    },
+    "Leaf_0000CF58": {
+      "symbols": [
+        "fn_3_CF58"
+      ]
+    },
+    "Leaf_0000CFC8": {
+      "symbols": [
+        "fn_3_CFC8"
+      ]
+    },
+    "Leaf_0000D074": {
+      "symbols": [
+        "fn_3_D074"
+      ]
+    },
+    "Leaf_0000D0F0": {
+      "symbols": [
+        "fn_3_D0F0"
+      ]
+    },
+    "Leaf_0000D34C": {
+      "symbols": [
+        "fn_3_D34C"
+      ]
+    },
+    "Leaf_0000D3C4": {
+      "symbols": [
+        "fn_3_D3C4"
+      ]
+    },
+    "Leaf_0000D460": {
+      "symbols": [
+        "fn_3_D460"
+      ]
+    },
+    "Leaf_0000D4BC": {
+      "symbols": [
+        "fn_3_D4BC"
+      ]
+    },
+    "Leaf_0000D5A8": {
+      "symbols": [
+        "fn_3_D5A8"
+      ]
+    },
+    "Leaf_0000D638": {
+      "symbols": [
+        "fn_3_D638"
+      ]
+    },
+    "Leaf_0000D684": {
+      "symbols": [
+        "fn_3_D684"
+      ]
+    },
+    "Leaf_0000D6E4": {
+      "symbols": [
+        "fn_3_D6E4"
+      ]
+    },
+    "Leaf_0000D764": {
+      "symbols": [
+        "fn_3_D764"
+      ]
+    },
+    "Leaf_0000D854": {
+      "symbols": [
+        "fn_3_D854"
+      ]
+    },
+    "Leaf_0000D958": {
+      "symbols": [
+        "fn_3_D958"
+      ]
+    },
+    "Leaf_0000D9A8": {
+      "symbols": [
+        "fn_3_D9A8"
+      ]
+    },
+    "Leaf_0000DA54": {
+      "symbols": [
+        "fn_3_DA54"
+      ]
+    },
+    "Leaf_0000DAA4": {
+      "symbols": [
+        "fn_3_DAA4"
+      ]
+    },
+    "Leaf_0000DB08": {
+      "symbols": [
+        "fn_3_DB08"
+      ]
+    },
+    "Leaf_0000DBA8": {
+      "symbols": [
+        "fn_3_DBA8"
+      ]
+    },
+    "Leaf_0000DC24": {
+      "symbols": [
+        "fn_3_DC24"
+      ]
+    },
+    "Leaf_0000DC94": {
+      "symbols": [
+        "fn_3_DC94"
+      ]
+    },
+    "Leaf_0000DCE0": {
+      "symbols": [
+        "fn_3_DCE0"
+      ]
+    },
+    "Leaf_0000DD58": {
+      "symbols": [
+        "fn_3_DD58"
+      ]
+    },
+    "Leaf_0000DE14": {
+      "symbols": [
+        "fn_3_DE14"
+      ]
+    },
+    "Leaf_0000DE74": {
+      "symbols": [
+        "fn_3_DE74"
+      ]
+    },
+    "Leaf_0000DEF4": {
+      "symbols": [
+        "fn_3_DEF4"
+      ]
+    },
+    "Leaf_0000F800": {
+      "symbols": [
+        "ClearHybridMaskList"
+      ]
+    }
+  }
+}

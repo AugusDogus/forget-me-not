@@ -1,0 +1,28 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/synth_adsr.c",
+  "units": {
+    "synth_adsr": {
+      "symbols": [
+        "adsrConvertTimeCents",
+        "salChangeADSRState",
+        "adsrSetup",
+        "adsrStartRelease",
+        "adsrRelease",
+        "adsrHandle",
+        "adsrHandleLowPrecision",
+        "@19",
+        "@20",
+        "@21",
+        "@23",
+        "@84",
+        "@87"
+      ],
+      "exports": {
+        "salChangeADSRState": "salChangeADSRState"
+      },
+      "align": {
+        "@87": 8
+      }
+    }
+  }
+}

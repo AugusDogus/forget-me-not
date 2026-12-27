@@ -1,0 +1,347 @@
+{
+  "source": "game/methods/Leaf800B.cpp",
+  "units": {
+    "Leaf_800B0554": {
+      "symbols": [
+        "ShouldResumeHorseMovement"
+      ]
+    },
+    "Leaf_800B1418": {
+      "symbols": [
+        "GetHorseControlPercent"
+      ]
+    },
+    "Leaf_800B45A0": {
+      "symbols": [
+        "MarkGoatMilked"
+      ]
+    },
+    "Leaf_800B48F0": {
+      "symbols": [
+        "AfterCompanionFeedFallback"
+      ]
+    },
+    "Leaf_800B67A0": {
+      "symbols": [
+        "MarkSheepWoolReady"
+      ]
+    },
+    "Leaf_800B7B80": {
+      "symbols": [
+        "IsSheepWoolReady"
+      ]
+    },
+    "Leaf_800B7FD8": {
+      "symbols": [
+        "GetSheepGoatAffection"
+      ]
+    },
+    "Leaf_800B8488": {
+      "symbols": [
+        "fn_800B8488"
+      ]
+    },
+    "Leaf_800B84EC": {
+      "symbols": [
+        "fn_800B84EC"
+      ]
+    },
+    "Leaf_800B8538": {
+      "symbols": [
+        "fn_800B8538"
+      ]
+    },
+    "Leaf_800B85AC": {
+      "symbols": [
+        "fn_800B85AC"
+      ]
+    },
+    "Leaf_800B8658": {
+      "symbols": [
+        "fn_800B8658"
+      ]
+    },
+    "Leaf_800B86CC": {
+      "symbols": [
+        "fn_800B86CC"
+      ]
+    },
+    "Leaf_800B87B8": {
+      "symbols": [
+        "fn_800B87B8"
+      ]
+    },
+    "Leaf_800B88E0": {
+      "symbols": [
+        "fn_800B88E0"
+      ]
+    },
+    "Leaf_800B8954": {
+      "symbols": [
+        "fn_800B8954"
+      ]
+    },
+    "Leaf_800B8994": {
+      "symbols": [
+        "fn_800B8994"
+      ]
+    },
+    "Leaf_800B8BA8": {
+      "symbols": [
+        "fn_800B8BA8"
+      ]
+    },
+    "Leaf_800B8C24": {
+      "symbols": [
+        "fn_800B8C24"
+      ]
+    },
+    "Leaf_800B8C6C": {
+      "symbols": [
+        "fn_800B8C6C"
+      ]
+    },
+    "Leaf_800B8CB4": {
+      "symbols": [
+        "fn_800B8CB4"
+      ]
+    },
+    "Leaf_800B8D14": {
+      "symbols": [
+        "fn_800B8D14"
+      ]
+    },
+    "Leaf_800B9004": {
+      "symbols": [
+        "fn_800B9004"
+      ]
+    },
+    "Leaf_800B9050": {
+      "symbols": [
+        "fn_800B9050",
+        "fn_800B9054",
+        "fn_800B9058",
+        "fn_800B905C",
+        "fn_800B9060"
+      ]
+    },
+    "Leaf_800B9088": {
+      "symbols": [
+        "fn_800B9088"
+      ]
+    },
+    "Leaf_800B90D4": {
+      "symbols": [
+        "fn_800B90D4",
+        "ResetCompanionDialoguePhase",
+        "fn_800B90E4",
+        "fn_800B90E8",
+        "fn_800B90EC"
+      ]
+    },
+    "Leaf_800B9174": {
+      "symbols": [
+        "fn_800B9174"
+      ]
+    },
+    "Leaf_800B924C": {
+      "symbols": [
+        "fn_800B924C"
+      ]
+    },
+    "Leaf_800B9298": {
+      "symbols": [
+        "fn_800B9298"
+      ]
+    },
+    "Leaf_800B92E4": {
+      "symbols": [
+        "fn_800B92E4",
+        "fn_800B92E8",
+        "fn_800B92EC"
+      ]
+    },
+    "Leaf_800B9314": {
+      "symbols": [
+        "fn_800B9314",
+        "fn_800B9318",
+        "fn_800B931C",
+        "fn_800B9320",
+        "fn_800B9324"
+      ]
+    },
+    "Leaf_800B9370": {
+      "symbols": [
+        "fn_800B9370"
+      ]
+    },
+    "Leaf_800B93BC": {
+      "symbols": [
+        "fn_800B93BC",
+        "fn_800B93C0",
+        "fn_800B93C4",
+        "fn_800B93C8",
+        "fn_800B93CC"
+      ]
+    },
+    "Leaf_800B948C": {
+      "symbols": [
+        "fn_800B948C"
+      ]
+    },
+    "Leaf_800B94D8": {
+      "symbols": [
+        "fn_800B94D8",
+        "fn_800B94DC",
+        "fn_800B94E0",
+        "fn_800B94E4",
+        "fn_800B94E8"
+      ]
+    },
+    "Leaf_800B952C": {
+      "symbols": [
+        "fn_800B952C"
+      ]
+    },
+    "Leaf_800B9578": {
+      "symbols": [
+        "fn_800B9578",
+        "fn_800B957C",
+        "fn_800B9580",
+        "fn_800B9584",
+        "fn_800B9588"
+      ]
+    },
+    "Leaf_800B95E8": {
+      "symbols": [
+        "fn_800B95E8",
+        "fn_800B95EC"
+      ]
+    },
+    "Leaf_800B96D0": {
+      "symbols": [
+        "fn_800B96D0",
+        "fn_800B96D4",
+        "fn_800B96D8",
+        "fn_800B96DC",
+        "fn_800B96E0",
+        "fn_800B96E4",
+        "fn_800B96E8",
+        "fn_800B96EC",
+        "fn_800B96F0",
+        "fn_800B96F4"
+      ]
+    },
+    "Leaf_800B97A4": {
+      "symbols": [
+        "fn_800B97A4",
+        "fn_800B97A8",
+        "fn_800B97AC",
+        "fn_800B97B0",
+        "fn_800B97B4",
+        "fn_800B97B8",
+        "fn_800B97BC",
+        "fn_800B97C0",
+        "fn_800B97C4"
+      ]
+    },
+    "Leaf_800B980C": {
+      "symbols": [
+        "fn_800B980C",
+        "fn_800B9810"
+      ]
+    },
+    "Leaf_800B9954": {
+      "symbols": [
+        "fn_800B9954",
+        "fn_800B9958",
+        "fn_800B995C",
+        "fn_800B9960",
+        "fn_800B9964",
+        "fn_800B9968"
+      ]
+    },
+    "Leaf_800B9ACC": {
+      "symbols": [
+        "fn_800B9ACC",
+        "fn_800B9AD0",
+        "fn_800B9AD4"
+      ]
+    },
+    "Leaf_800B9B1C": {
+      "symbols": [
+        "fn_800B9B1C"
+      ]
+    },
+    "Leaf_800B9B68": {
+      "symbols": [
+        "fn_800B9B68",
+        "fn_800B9B6C",
+        "fn_800B9B70",
+        "fn_800B9B74",
+        "fn_800B9B78"
+      ]
+    },
+    "Leaf_800B9C5C": {
+      "symbols": [
+        "fn_800B9C5C"
+      ]
+    },
+    "Leaf_800B9C84": {
+      "symbols": [
+        "fn_800B9C84",
+        "fn_800B9C88",
+        "fn_800B9C8C",
+        "fn_800B9C90",
+        "fn_800B9C94"
+      ]
+    },
+    "Leaf_800B9CBC": {
+      "symbols": [
+        "fn_800B9CBC",
+        "fn_800B9CC0"
+      ]
+    },
+    "Leaf_800B9DAC": {
+      "symbols": [
+        "fn_800B9DAC"
+      ]
+    },
+    "Leaf_800B9DF8": {
+      "symbols": [
+        "fn_800B9DF8"
+      ]
+    },
+    "Leaf_800B9EE4": {
+      "symbols": [
+        "fn_800B9EE4"
+      ]
+    },
+    "Leaf_800BA000": {
+      "symbols": [
+        "CountCompanionGuideDelay"
+      ]
+    },
+    "Leaf_800BA03C": {
+      "symbols": [
+        "fn_800BA03C"
+      ]
+    },
+    "Leaf_800BA138": {
+      "symbols": [
+        "fn_800BA138"
+      ]
+    },
+    "Leaf_800BA284": {
+      "symbols": [
+        "fn_800BA284"
+      ]
+    },
+    "Leaf_800BA5DC": {
+      "symbols": [
+        "fn_800BA5DC",
+        "IgnoreCompanionActionEvents"
+      ]
+    }
+  }
+}

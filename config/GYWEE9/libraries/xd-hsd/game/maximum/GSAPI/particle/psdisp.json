@@ -1,0 +1,307 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/particle/psdisp.cpp",
+  "extra_cflags": [
+    "-lang=c"
+  ],
+  "units": {
+    "psdisp_8022D234": {
+      "symbols": [
+        "setupTevReg"
+      ],
+      "exports": {
+        "setupTevReg": "fn_8022D234"
+      },
+      "imports": {
+        "prevColorPrim": "lbl_80349DB0",
+        "prevColorEnv": "lbl_80349DAC",
+        "prevColorMat": "lbl_80349DA8"
+      }
+    },
+    "psdisp_8022D650": {
+      "symbols": [
+        "setupChanReg"
+      ],
+      "exports": {
+        "setupChanReg": "fn_8022D650"
+      },
+      "imports": {
+        "prevChanMat": "lbl_80349DB8",
+        "prevChanAmb": "lbl_80349DB4"
+      }
+    },
+    "psdisp_80229BA4": {
+      "symbols": [
+        "psDispParticles"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E8520",
+        "...bss.0": "lbl_80342240",
+        "psFrameNum": "lbl_80348FC0",
+        "@1350": "lbl_8034C63C",
+        "prevPointSize": "lbl_80349DE0",
+        "prevLineWidth": "lbl_80349DDC",
+        "prevChanCtrl": "lbl_80349DBC",
+        "psSetupTevInvalidState": "fn_8022D9F4",
+        "HSD_FogSet": "HSD_FogSet",
+        "prevChanMat": "lbl_80349DB8",
+        "prevChanAmb": "lbl_80349DB4",
+        "prevColorPrim": "lbl_80349DB0",
+        "prevColorEnv": "lbl_80349DAC",
+        "prevColorMat": "lbl_80349DA8",
+        "prevBlendMode": "lbl_80349DC0",
+        "@1351": "lbl_8034C638",
+        "rx0": "lbl_80349DD8",
+        "rx1": "lbl_80349DD4",
+        "ry0": "lbl_80349DD0",
+        "ry1": "lbl_80349DCC",
+        "rz0": "lbl_80349DC8",
+        "rz1": "lbl_80349DC4",
+        "@1039": "lbl_80296AD0",
+        "currentMtx": "lbl_80349DA4",
+        "HSD_MtxGetRotationMtx": "fn_802157CC",
+        "setupChanReg": "fn_8022D650",
+        "setupTevReg": "fn_8022D234",
+        "particleFog": "lbl_80349DA0",
+        "psFormGroupArray": "lbl_80341F20",
+        "@1353": "lbl_8034C640",
+        "@1354": "lbl_8034C644",
+        "psTexGroupArray": "lbl_80341E20",
+        "@1356": "lbl_80348FC4",
+        "@1359": "lbl_8034C650",
+        "@1357": "lbl_8034C648",
+        "@1358": "lbl_8034C64C"
+      }
+    },
+    "psdisp_8022A9E8": {
+      "symbols": [
+        "psDispSub"
+      ],
+      "exports": {
+        "psDispSub": "psDispSub"
+      },
+      "imports": {
+        "...bss.0": "lbl_80342240",
+        "rx0": "lbl_80349DD8",
+        "rx1": "lbl_80349DD4",
+        "ry0": "lbl_80349DD0",
+        "ry1": "lbl_80349DCC",
+        "rz0": "lbl_80349DC8",
+        "rz1": "lbl_80349DC4",
+        "@1351": "lbl_8034C638",
+        "@1501": "lbl_8034C658",
+        "@1502": "lbl_8034C660",
+        "@1503": "lbl_8034C668",
+        "@1504": "lbl_8034C66C",
+        "@1505": "lbl_8034C670"
+      }
+    },
+    "psdisp_8022B0D4": {
+      "symbols": [
+        "psDispSubMakePolygon"
+      ],
+      "exports": {
+        "psDispSubMakePolygon": "psDispSubMakePolygon"
+      },
+      "imports": {
+        "currentMtx": "lbl_80349DA4",
+        "@1351": "lbl_8034C638",
+        "@1832": "lbl_8034C690",
+        "@1354": "lbl_8034C644",
+        "@1357": "lbl_8034C648",
+        "@1828": "lbl_8034C678",
+        "@1829": "lbl_8034C680",
+        "@1502": "lbl_8034C660",
+        "@1353": "lbl_8034C640",
+        "@1830": "lbl_8034C688"
+      }
+    },
+    "psdisp_8022BCB4": {
+      "symbols": [
+        "psDispSubAppSRT"
+      ],
+      "exports": {
+        "psDispSubAppSRT": "psDispSubAppSRT"
+      },
+      "imports": {
+        "...bss.0": "lbl_80342240",
+        "psFrameNum": "lbl_80348FC0",
+        "@1354": "lbl_8034C644",
+        "@1351": "lbl_8034C638",
+        "@1501": "lbl_8034C658",
+        "@1502": "lbl_8034C660",
+        "@1503": "lbl_8034C668",
+        "@1504": "lbl_8034C66C",
+        "@1505": "lbl_8034C670"
+      }
+    },
+    "psdisp_8022C6DC": {
+      "symbols": [
+        "psDispSubPointTrail"
+      ],
+      "exports": {
+        "psDispSubPointTrail": "psDispSubPointTrail"
+      },
+      "imports": {
+        "currentMtx": "lbl_80349DA4",
+        "@1359": "lbl_8034C650",
+        "@1357": "lbl_8034C648",
+        "@1358": "lbl_8034C64C",
+        "prevLineWidth": "lbl_80349DDC",
+        "@1351": "lbl_8034C638",
+        "@1832": "lbl_8034C690"
+      }
+    },
+    "psdisp_8022CB40": {
+      "symbols": [
+        "psDispSubAPPSRTPoint"
+      ],
+      "exports": {
+        "psDispSubAPPSRTPoint": "psDispSubAPPSRTPoint"
+      },
+      "imports": {
+        "currentMtx": "lbl_80349DA4",
+        "psFrameNum": "lbl_80348FC0",
+        "rvmtxRot": "lbl_803422EC",
+        "@1351": "lbl_8034C638",
+        "@1359": "lbl_8034C650",
+        "@1357": "lbl_8034C648",
+        "@1358": "lbl_8034C64C",
+        "prevLineWidth": "lbl_80349DDC",
+        "@1832": "lbl_8034C690",
+        "prevPointSize": "lbl_80349DE0"
+      }
+    },
+    "psdisp_rodata_80296AD0": {
+      "symbols": [
+        "@1039"
+      ],
+      "exports": {
+        "@1039": "lbl_80296AD0"
+      }
+    },
+    "psdisp_data_802E8520": {
+      "symbols": [
+        "@609",
+        "@610",
+        "billboard_tex0_u8",
+        "@1352",
+        "@1355"
+      ],
+      "exports": {
+        "@609": "lbl_802E8520"
+      },
+      "align": {
+        "@610": 4,
+        "billboard_tex0_u8": 32
+      }
+    },
+    "psdisp_bss_80342240": {
+      "symbols": [
+        "vmtx",
+        "prj",
+        "pvmtx",
+        "rvmtx",
+        "rvmtxRot"
+      ],
+      "exports": {
+        "vmtx": "lbl_80342240",
+        "rvmtxRot": "lbl_803422EC"
+      }
+    },
+    "psdisp_sdata_80348FC0": {
+      "symbols": [
+        "psFrameNum",
+        "@1356"
+      ],
+      "exports": {
+        "psFrameNum": "lbl_80348FC0",
+        "@1356": "lbl_80348FC4"
+      },
+      "align": {
+        "@1356": 4
+      }
+    },
+    "psdisp_sbss_80349DA0": {
+      "symbols": [
+        "particleFog",
+        "currentMtx",
+        "prevColorMat",
+        "prevColorEnv",
+        "prevColorPrim",
+        "prevChanAmb",
+        "prevChanMat",
+        "prevChanCtrl",
+        "prevBlendMode",
+        "rz1",
+        "rz0",
+        "ry1",
+        "ry0",
+        "rx1",
+        "rx0",
+        "prevLineWidth",
+        "prevPointSize"
+      ],
+      "exports": {
+        "particleFog": "lbl_80349DA0",
+        "currentMtx": "lbl_80349DA4",
+        "prevColorMat": "lbl_80349DA8",
+        "prevColorEnv": "lbl_80349DAC",
+        "prevColorPrim": "lbl_80349DB0",
+        "prevChanAmb": "lbl_80349DB4",
+        "prevChanMat": "lbl_80349DB8",
+        "prevChanCtrl": "lbl_80349DBC",
+        "prevBlendMode": "lbl_80349DC0",
+        "rz1": "lbl_80349DC4",
+        "rz0": "lbl_80349DC8",
+        "ry1": "lbl_80349DCC",
+        "ry0": "lbl_80349DD0",
+        "rx1": "lbl_80349DD4",
+        "rx0": "lbl_80349DD8",
+        "prevLineWidth": "lbl_80349DDC",
+        "prevPointSize": "lbl_80349DE0"
+      }
+    },
+    "psdisp_sdata2_8034C638": {
+      "symbols": [
+        "@1351",
+        "@1350",
+        "@1353",
+        "@1354",
+        "@1357",
+        "@1358",
+        "@1359",
+        "@1501",
+        "@1502",
+        "@1503",
+        "@1504",
+        "@1505",
+        "@1828",
+        "@1829",
+        "@1830",
+        "@1832"
+      ],
+      "exports": {
+        "@1351": "lbl_8034C638",
+        "@1350": "lbl_8034C63C",
+        "@1353": "lbl_8034C640",
+        "@1354": "lbl_8034C644",
+        "@1357": "lbl_8034C648",
+        "@1358": "lbl_8034C64C",
+        "@1359": "lbl_8034C650",
+        "@1501": "lbl_8034C658",
+        "@1502": "lbl_8034C660",
+        "@1503": "lbl_8034C668",
+        "@1504": "lbl_8034C66C",
+        "@1505": "lbl_8034C670",
+        "@1828": "lbl_8034C678",
+        "@1829": "lbl_8034C680",
+        "@1830": "lbl_8034C688",
+        "@1832": "lbl_8034C690"
+      },
+      "align": {
+        "@1502": 8,
+        "@1832": 8
+      }
+    }
+  }
+}

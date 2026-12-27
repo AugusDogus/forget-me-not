@@ -1,0 +1,62 @@
+{
+  "source": "game/methods/Logic8017E6D0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8017E6D0": {
+      "symbols": [
+        "RelocateFogData"
+      ]
+    },
+    "Logic_8017E750": {
+      "symbols": [
+        "SampleFogAnimation"
+      ]
+    },
+    "Logic_8017E850": {
+      "symbols": [
+        "RelocateLightTable"
+      ]
+    },
+    "Logic_8017EC2C": {
+      "symbols": [
+        "ApplyLightAnimation"
+      ]
+    },
+    "Logic_8017EDD4": {
+      "symbols": [
+        "ApplyLightAttenuation"
+      ],
+      "imports": {
+        "@119": "lbl_8034BB04",
+        "@118": "lbl_8034BB00",
+        "@120": "lbl_8034BB08",
+        "@121": "lbl_8034BB0C",
+        "@122": "lbl_8034BB10"
+      }
+    },
+    "Logic_8017EFB8": {
+      "symbols": [
+        "RelocateAmbientLightData"
+      ]
+    },
+    "Constants_8034BB00": {
+      "symbols": [
+        "@118",
+        "@119",
+        "@120",
+        "@121",
+        "@122"
+      ],
+      "exports": {
+        "@118": "lbl_8034BB00",
+        "@119": "lbl_8034BB04",
+        "@120": "lbl_8034BB08",
+        "@121": "lbl_8034BB0C",
+        "@122": "lbl_8034BB10"
+      }
+    }
+  }
+}

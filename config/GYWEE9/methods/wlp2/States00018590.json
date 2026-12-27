@@ -1,0 +1,51 @@
+{
+  "source": "wlp2/methods/States00018590.cpp",
+  "units": {
+    "States_00018590": {
+      "symbols": [
+        "StartRoomFacilityQuarterTurn"
+      ],
+      "imports": {
+        "roomObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "States_000185FC": {
+      "symbols": [
+        "AdvanceRoomFacilityOnCompletion",
+        "AdvanceRoomFacilityAfterItemAction"
+      ],
+      "imports": {
+        "roomObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "States_00018C4C": {
+      "symbols": [
+        "PollRoomFacilityTreeDialogue"
+      ],
+      "imports": {
+        "roomObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "States_0001EDA8": {
+      "symbols": [
+        "TickRoomCharacter",
+        "EndRoomCharacterUpdate"
+      ],
+      "imports": {
+        "roomStates8040E9F8Table": "lbl_3_data_795C"
+      }
+    },
+    "States_0001EF68": {
+      "symbols": [
+        "AdvanceRoomCharacterState"
+      ],
+      "imports": {
+        "roomStates8040E9F8Table": "lbl_3_data_795C"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

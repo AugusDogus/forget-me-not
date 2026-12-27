@@ -1,0 +1,108 @@
+{
+  "source": "game/methods/Logic800D4FF4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800D4FF4": {
+      "symbols": [
+        "SpawnBirdActor",
+        "managerFileName",
+        "birdSpawns"
+      ],
+      "imports": {
+        "__ct__9BirdActorFP8BirdData": "fn_800BCFBC"
+      },
+      "exports": {
+        "managerFileName": "lbl_802B9E90",
+        "birdSpawns": "lbl_802B9EB0"
+      }
+    },
+    "Logic_800D50F4": {
+      "symbols": [
+        "PlaceBirdAtCoopSpawn"
+      ],
+      "imports": {
+        "@136": "lbl_80251088",
+        "@137": "lbl_802510A8",
+        "__vt__13AnimalMessage": "lbl_802971C8",
+        "@149": "lbl_8034AB20",
+        "birdSpawns": "lbl_802B9EB0"
+      }
+    },
+    "Logic_800D5254": {
+      "symbols": [
+        "HatchBirdActor"
+      ],
+      "imports": {
+        "__ct__9BirdActorFP8BirdData": "fn_800BCFBC",
+        "@136": "lbl_80251088",
+        "@137": "lbl_802510A8",
+        "__vt__13AnimalMessage": "lbl_802971C8",
+        "@149": "lbl_8034AB20",
+        "managerFileName": "lbl_802B9E90",
+        "birdSpawns": "lbl_802B9EB0"
+      }
+    },
+    "Logic_800D54A0": {
+      "symbols": [
+        "SpawnLivestockActor"
+      ],
+      "imports": {
+        "__ct__11LargeAnimalFP9Livestock": "fn_800C5360",
+        "__ct__14CompanionActorFP13CompanionData": "fn_800B21CC",
+        "__ct__10HorseActorFP5Horse": "fn_800A5D5C",
+        "managerFileName": "lbl_802B9E90"
+      }
+    },
+    "Logic_800D5720": {
+      "symbols": [
+        "SpawnCalfActor"
+      ],
+      "imports": {
+        "__ct__11LargeAnimalFP9Livestock": "fn_800C5360",
+        "managerFileName": "lbl_802B9E90"
+      }
+    },
+    "Logic_800D586C": {
+      "symbols": [
+        "RestoreAnimalActors"
+      ],
+      "imports": {
+        "__ct__9BirdActorFP8BirdData": "fn_800BCFBC",
+        "__ct__14CompanionActorFP13CompanionData": "fn_800B21CC",
+        "__ct__10HorseActorFP5Horse": "fn_800A5D5C",
+        "__ct__11LargeAnimalFP9Livestock": "fn_800C5360",
+        "managerFileName": "lbl_802B9E90"
+      }
+    },
+    "Logic_800D5B78": {
+      "symbols": [
+        "DestroyAllAnimalActors"
+      ],
+      "imports": {
+        "__vt__13AnimalMessage": "lbl_802971C8",
+        "@149": "lbl_8034AB20"
+      }
+    },
+    "BirdSpawnDefaults": {
+      "symbols": [
+        "@136",
+        "@137"
+      ],
+      "exports": {
+        "@136": "lbl_80251088",
+        "@137": "lbl_802510A8"
+      }
+    },
+    "Constants_8034AB20": {
+      "symbols": [
+        "@149"
+      ],
+      "exports": {
+        "@149": "lbl_8034AB20"
+      }
+    }
+  }
+}

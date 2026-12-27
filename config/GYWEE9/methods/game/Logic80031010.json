@@ -1,0 +1,149 @@
+{
+  "source": "game/methods/Logic80031010.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80031010": {
+      "symbols": [
+        "RefreshPlayerHeldItemModel"
+      ]
+    },
+    "Logic_800310A4": {
+      "symbols": [
+        "StopPlayerMovement"
+      ],
+      "imports": {
+        "@536": "lbl_8034A158",
+        "@537": "lbl_8034A1A0",
+        "@538": "lbl_8034A1A4"
+      }
+    },
+    "Logic_800316F8": {
+      "symbols": [
+        "DrawPlayerActor"
+      ],
+      "imports": {
+        "View__6CameraCFv": "GetCameraView"
+      }
+    },
+    "Logic_80031FBC": {
+      "symbols": [
+        "GetPlayerActorTarget"
+      ]
+    },
+    "Logic_80031FF0": {
+      "symbols": [
+        "PlayPlayerConditionAction"
+      ]
+    },
+    "Logic_80034010": {
+      "symbols": [
+        "OpenPlayerShortcutMenu"
+      ],
+      "imports": {
+        "@136": "lbl_802A7360"
+      }
+    },
+    "Logic_800344F0": {
+      "symbols": [
+        "FinishPlayerConditionMotion"
+      ]
+    },
+    "Logic_80034548": {
+      "symbols": [
+        "BeginPlayerShortRest"
+      ]
+    },
+    "Logic_800349A4": {
+      "symbols": [
+        "BeginPlayerSceneEntry"
+      ]
+    },
+    "Logic_80034CAC": {
+      "symbols": [
+        "OpenPlayerActionMessage"
+      ]
+    },
+    "Logic_80034E54": {
+      "symbols": [
+        "BeginPlayerAnimalCall"
+      ],
+      "imports": {
+        "@267": "lbl_8034A218"
+      }
+    },
+    "Logic_80035380": {
+      "symbols": [
+        "BeginPlayerCallInPlace"
+      ]
+    },
+    "Logic_80035C6C": {
+      "symbols": [
+        "BeginPlayerTargetCheck"
+      ]
+    },
+    "Logic_80035DB8": {
+      "symbols": [
+        "BeginPlayerOffer"
+      ]
+    },
+    "Logic_80035EF8": {
+      "symbols": [
+        "BeginPlayerActorPickup"
+      ]
+    },
+    "Logic_8003611C": {
+      "symbols": [
+        "BeginPlayerPutDown"
+      ]
+    },
+    "Logic_800363D4": {
+      "symbols": [
+        "BeginPlayerPetting"
+      ]
+    },
+    "Logic_80036508": {
+      "symbols": [
+        "BeginPlayerAnimalWash"
+      ]
+    },
+    "Logic_80036670": {
+      "symbols": [
+        "BeginPlayerBirdThrow"
+      ]
+    },
+    "Logic_80036778": {
+      "symbols": [
+        "ReplayPlayerBirdThrowMotion"
+      ]
+    },
+    "Logic_800367C4": {
+      "symbols": [
+        "FinishPlayerBirdThrow"
+      ]
+    },
+    "PlayerStatePath": {
+      "symbols": [
+        "@136"
+      ],
+      "exports": {
+        "@136": "lbl_802A7360"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Constants_8034A1A0": {
+      "symbols": [
+        "@537",
+        "@538"
+      ],
+      "exports": {
+        "@537": "lbl_8034A1A0",
+        "@538": "lbl_8034A1A4"
+      }
+    }
+  }
+}

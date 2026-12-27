@@ -1,0 +1,170 @@
+{
+  "source": "game/OcclusionManager.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "VisibilityPlanes": {
+      "symbols": [
+        ".bss"
+      ]
+    },
+    "Logic_80197150": {
+      "symbols": [
+        "__ct__16OcclusionManagerFv"
+      ],
+      "imports": {
+        "__vt__16OcclusionManager": "lbl_802CB128"
+      }
+    },
+    "Logic_80197294": {
+      "symbols": [
+        "__dt__16OcclusionManagerFv"
+      ],
+      "exports": {
+        "__dt__16OcclusionManagerFv": "DestroyOcclusionManager"
+      },
+      "imports": {
+        "__vt__16OcclusionManager": "lbl_802CB128",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "Logic_801973F4": {
+      "symbols": [
+        "BuildOcclusionFrustum"
+      ],
+      "imports": {
+        "@156": "lbl_8034BC94",
+        "@157": "lbl_8034BC90",
+        "@158": "lbl_8034BC88",
+        "@159": "lbl_8034BC98",
+        "@160": "lbl_8034BC8C"
+      }
+    },
+    "Logic_80197568": {
+      "symbols": [
+        "AreBoundsInFrustum"
+      ]
+    },
+    "Logic_80197614": {
+      "symbols": [
+        "IsSphereInShadowView"
+      ]
+    },
+    "Logic_801976C8": {
+      "symbols": [
+        "LoadDefaultVisibilityMap"
+      ]
+    },
+    "Logic_801976F0": {
+      "symbols": [
+        "LoadVisibilityMap",
+        "@223",
+        "__vt__16OcclusionManager"
+      ],
+      "exports": {
+        "@223": "lbl_802CB118",
+        "__vt__16OcclusionManager": "lbl_802CB128"
+      },
+      "imports": {
+        "@24@__dt__16OcclusionManagerFv": "fn_8019873C",
+        "@24@Draw__16OcclusionManagerFUl": "fn_80198734",
+        "@48@__dt__16OcclusionManagerFv": "fn_8019874C",
+        "@48@LateUpdate__16OcclusionManagerFUl": "fn_80198744",
+        "@72@__dt__16OcclusionManagerFv": "fn_80198754",
+        "Draw__16OcclusionManagerFUl": "SetOcclusionDrawDepthMode",
+        "LateUpdate__16OcclusionManagerFUl": "UpdateCameraVisibilityCell",
+        "BeginUpdate__16OcclusionManagerFUl": "QueueOcclusionLateUpdate",
+        "__dt__16OcclusionManagerFv": "DestroyOcclusionManager"
+      },
+      "align": {
+        ".data": 8,
+        "__vt__16OcclusionManager": 4
+      }
+    },
+    "Logic_801977E8": {
+      "symbols": [
+        "IsVisibilityCellVisible"
+      ],
+      "imports": {
+        "@158": "lbl_8034BC88",
+        "@253": "lbl_8034BCB8",
+        "@251": "lbl_8034BCB0"
+      }
+    },
+    "Logic_801978D8": {
+      "symbols": [
+        "AreBoundsVisible"
+      ],
+      "imports": {
+        "@158": "lbl_8034BC88",
+        "@253": "lbl_8034BCB8",
+        "@251": "lbl_8034BCB0"
+      }
+    },
+    "Logic_80197AB0": {
+      "symbols": [
+        "BuildVisibilityCellEdges"
+      ],
+      "imports": {
+        "@320": "lbl_8034BC9C",
+        "@323": "lbl_8034BCA8"
+      }
+    },
+    "Logic_80197C2C": {
+      "symbols": [
+        "FindVisibilityCell"
+      ],
+      "imports": {
+        "@323": "lbl_8034BCA8",
+        "@251": "lbl_8034BCB0",
+        "@158": "lbl_8034BC88"
+      }
+    },
+    "VisibilityGlobals": {
+      "symbols": [
+        "visibilityMap",
+        "cameraVisibilityCell"
+      ]
+    },
+    "Constants_8034BC88": {
+      "symbols": [
+        "@158",
+        "@160",
+        "@157",
+        "@156",
+        "@159",
+        "@320"
+      ],
+      "exports": {
+        "@158": "lbl_8034BC88",
+        "@160": "lbl_8034BC8C",
+        "@157": "lbl_8034BC90",
+        "@156": "lbl_8034BC94",
+        "@159": "lbl_8034BC98",
+        "@320": "lbl_8034BC9C"
+      }
+    },
+    "Constants_8034BCA8": {
+      "symbols": [
+        "@323",
+        "@251"
+      ],
+      "exports": {
+        "@323": "lbl_8034BCA8",
+        "@251": "lbl_8034BCB0"
+      }
+    },
+    "Constants_8034BCB8": {
+      "symbols": [
+        "@253"
+      ],
+      "exports": {
+        "@253": "lbl_8034BCB8"
+      }
+    }
+  }
+}

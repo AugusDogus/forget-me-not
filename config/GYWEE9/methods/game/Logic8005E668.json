@@ -1,0 +1,129 @@
+{
+  "source": "game/methods/Logic8005E668.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8005E668": {
+      "symbols": [
+        "SetResidentPresetRouteActive"
+      ]
+    },
+    "Logic_8005E714": {
+      "symbols": [
+        "StartResidentLookAt"
+      ]
+    },
+    "Logic_8005E7E0": {
+      "symbols": [
+        "ResetResidentLookAt"
+      ],
+      "imports": {
+        "@122": "lbl_8034A3D8",
+        "@123": "lbl_8034A408"
+      }
+    },
+    "Logic_8005E86C": {
+      "symbols": [
+        "GetResidentModelPosition"
+      ],
+      "imports": {
+        "@131": "lbl_8024F020"
+      }
+    },
+    "Logic_8005E9FC": {
+      "symbols": [
+        "CopyResidentMotionMode"
+      ]
+    },
+    "Logic_8005EA20": {
+      "symbols": [
+        "ConstructResidentMotionModeCopy"
+      ]
+    },
+    "Logic_8005EA44": {
+      "symbols": [
+        "MakeResidentStateMotion"
+      ],
+      "imports": {
+        "@167": "lbl_8024F03C"
+      }
+    },
+    "Logic_8005EA90": {
+      "symbols": [
+        "MakeIndexedResidentMotion"
+      ],
+      "imports": {
+        "@173": "lbl_8024F04C"
+      }
+    },
+    "Logic_8005EB00": {
+      "symbols": [
+        "BuildResidentStateMotionMode"
+      ],
+      "imports": {
+        "@179": "lbl_8024F07C"
+      }
+    },
+    "Logic_8005EB9C": {
+      "symbols": [
+        "BuildResidentIndexedMotionMode"
+      ],
+      "imports": {
+        "@186": "lbl_8024F08C"
+      }
+    },
+    "Logic_8005EC38": {
+      "symbols": [
+        "BuildResidentModeWithSpeed"
+      ],
+      "imports": {
+        "@193": "lbl_8024F09C"
+      }
+    },
+    "Logic_8005ECE0": {
+      "symbols": [
+        "BuildResidentModeWithExpression"
+      ],
+      "imports": {
+        "@200": "lbl_8024F0AC"
+      }
+    },
+    "Logic_8005ED44": {
+      "symbols": [
+        "SelectResidentPlaybackMode"
+      ]
+    },
+    "ResidentModelOrigin": {
+      "symbols": [
+        "@131"
+      ],
+      "exports": {
+        "@131": "lbl_8024F020"
+      }
+    },
+    "ResidentModeDefaults": {
+      "symbols": [
+        "@167",
+        "@173",
+        "timedModeDefaults",
+        "@179",
+        "@186",
+        "@193",
+        "@200"
+      ],
+      "exports": {
+        "@167": "lbl_8024F03C",
+        "@173": "lbl_8024F04C",
+        "@179": "lbl_8024F07C",
+        "@186": "lbl_8024F08C",
+        "@193": "lbl_8024F09C",
+        "@200": "lbl_8024F0AC"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    }
+  }
+}

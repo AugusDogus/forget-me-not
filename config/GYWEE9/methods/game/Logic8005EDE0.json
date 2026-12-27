@@ -1,0 +1,106 @@
+{
+  "source": "game/methods/Logic8005EDE0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8005EDE0": {
+      "symbols": [
+        "GetResidentMovementResponse"
+      ]
+    },
+    "Logic_8005EE30": {
+      "symbols": [
+        "GetResidentMotionEnergyDelta"
+      ]
+    },
+    "Logic_8005EE80": {
+      "symbols": [
+        "GetResidentMotionMoodDelta"
+      ]
+    },
+    "Logic_8005EED0": {
+      "symbols": [
+        "CanMoveDuringResidentMotion"
+      ]
+    },
+    "Logic_8005EF2C": {
+      "symbols": [
+        "UsesChildMotionTimer"
+      ]
+    },
+    "Logic_8005EF88": {
+      "symbols": [
+        "GetChildMotionStatAmount"
+      ],
+      "imports": {
+        "@52": "lbl_8034A3D8",
+        "@56": "lbl_8034A418",
+        "@53": "lbl_8034A440"
+      }
+    },
+    "Logic_8005F070": {
+      "symbols": [
+        "IsLastResidentLeavingHomeRoom"
+      ]
+    },
+    "Logic_8005F704": {
+      "symbols": [
+        "Sort__18LocationScores<32>FUlUlb"
+      ],
+      "exports": {
+        "Sort__18LocationScores<32>FUlUlb": "SortResidentLocationScoreRange"
+      }
+    },
+    "Logic_8005F93C": {
+      "symbols": [
+        "Sort__18LocationScores<16>FUlUlb"
+      ],
+      "exports": {
+        "Sort__18LocationScores<16>FUlUlb": "SortNearbyLocationScoreRange"
+      }
+    },
+    "Logic_8005FCF4": {
+      "symbols": [
+        "__dt__14Class_802A90A8Fv"
+      ],
+      "exports": {
+        "__dt__14Class_802A90A8Fv": "fn_8005FCF4"
+      },
+      "imports": {
+        "__vt__14Class_802A90A8": "lbl_802A90A8"
+      }
+    },
+    "Logic_8005FEEC": {
+      "symbols": [
+        "__dt__14Class_802A908CFv"
+      ],
+      "exports": {
+        "__dt__14Class_802A908CFv": "fn_8005FEEC"
+      },
+      "imports": {
+        "__vt__14Class_802A908C": "lbl_802A908C",
+        "__vt__14Class_802A90A8": "lbl_802A90A8"
+      }
+    },
+    "ResidentTaskBaseTables": {
+      "symbols": [
+        "__vt__14Class_802A908C",
+        "__vt__14Class_802A90A8"
+      ],
+      "exports": {
+        "__vt__14Class_802A908C": "lbl_802A908C",
+        "__vt__14Class_802A90A8": "lbl_802A90A8"
+      },
+      "imports": {
+        "__dt__14Class_802A908CFv": "fn_8005FEEC",
+        "Update__14Class_802A90A8FUl": "UpdateResidentTask",
+        "Finish__14Class_802A90A8FUl": "FinishResidentTask",
+        "Interrupt__14Class_802A90A8FUl": "InterruptResidentTask",
+        "Event__14Class_802A90A8FPv": "HandleResidentTaskEvent",
+        "__dt__14Class_802A90A8Fv": "fn_8005FCF4"
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "source": "libs/kar/src/sysdolphin/tobj.c",
+  "extra_cflags": [
+    "-inline deferred"
+  ],
+  "units": {
+    "tobj_retail2_80205460": {
+      "symbols": [
+        "MakeColorGenTExp"
+      ],
+      "imports": {
+        "@1123": "jumptable_802E6724",
+        "@734": "lbl_80348D50",
+        "@776": "lbl_80348D68"
+      }
+    },
+    "tobj_retail2_80205D28": {
+      "symbols": [
+        "TObjMakeTExp"
+      ],
+      "imports": {
+        "@734": "lbl_80348D50",
+        "@776": "lbl_80348D68"
+      }
+    },
+    "tobj_retail2_data_802E6724": {
+      "symbols": [
+        "@1123"
+      ],
+      "exports": {
+        "@1123": "jumptable_802E6724"
+      },
+      "imports": {
+        "MakeColorGenTExp": "MakeColorGenTExp"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

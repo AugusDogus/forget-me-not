@@ -1,0 +1,29 @@
+{
+  "source": "wlp2/methods/Actions00020088.cpp",
+  "units": {
+    "Actions_00020088": {
+      "symbols": [
+        "HandleRoomCharacterInteraction",
+        "FinishRoomCharacterInteractionWait"
+      ]
+    },
+    "Actions_00020F04": {
+      "symbols": [
+        "DrawRoomProp"
+      ]
+    },
+    "Actions_00020FE8": {
+      "symbols": [
+        "PlayRoomPropIdleMotion"
+      ]
+    },
+    "Actions_00021050": {
+      "symbols": [
+        "OpenRoomPropDialogue"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

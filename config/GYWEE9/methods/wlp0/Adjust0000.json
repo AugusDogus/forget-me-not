@@ -1,0 +1,102 @@
+{
+  "source": "wlp0/methods/Adjust0000.cpp",
+  "units": {
+    "Adjust_0000209C": {
+      "symbols": [
+        "@180@Dispatch__12Entry_1_209CFv",
+        "@180@Dispatch__12Entry_1_20A4Fv",
+        "@180@Dispatch__12Entry_1_20ACFv",
+        "@204@Dispatch__12Entry_1_20B4Fv",
+        "@204@Dispatch__12Entry_1_20BCFv",
+        "@228@Dispatch__12Entry_1_20C4Fv",
+        "@228@Dispatch__12Entry_1_20CCFv",
+        "@252@Dispatch__12Entry_1_20D4Fv",
+        "@180@Dispatch__12Entry_1_20DCFv",
+        "@24@Dispatch__12Entry_1_20E4Fv",
+        "@24@Dispatch__12Entry_1_20ECFv",
+        "@48@Dispatch__12Entry_1_20F4Fv",
+        "@72@Dispatch__12Entry_1_20FCFv",
+        "@24@Dispatch__12Entry_1_2104Fv",
+        "@48@Dispatch__12Entry_1_210CFv",
+        "@72@Dispatch__12Entry_1_2114Fv",
+        "@24@Dispatch__12Entry_1_211CFv",
+        "@24@Dispatch__12Entry_1_2124Fv",
+        "@48@Dispatch__12Entry_1_212CFv",
+        "@72@Dispatch__12Entry_1_2134Fv",
+        "@24@Dispatch__12Entry_1_213CFv",
+        "@48@Dispatch__12Entry_1_2144Fv",
+        "@72@Dispatch__12Entry_1_214CFv"
+      ],
+      "imports": {
+        "Dispatch__12Entry_1_209CFv": "TickMinigameCamera",
+        "Dispatch__12Entry_1_20A4Fv": "EndMinigameCameraUpdate",
+        "Dispatch__12Entry_1_20ACFv": "BeginMinigameCameraUpdate",
+        "Dispatch__12Entry_1_20B4Fv": "DrawMinigameCamera",
+        "Dispatch__12Entry_1_20BCFv": "DestroyMinigameCameraTask",
+        "Dispatch__12Entry_1_20C4Fv": "ApplyMinigameCameraView",
+        "Dispatch__12Entry_1_20CCFv": "DestroyMinigameCameraTask",
+        "Dispatch__12Entry_1_20D4Fv": "DestroyMinigameCameraTask",
+        "Dispatch__12Entry_1_20DCFv": "DestroyMinigameCameraTask",
+        "Dispatch__12Entry_1_20E4Fv": "DrawMinigameOverlay",
+        "Dispatch__12Entry_1_20ECFv": "DestroyMinigameOverlayTask",
+        "Dispatch__12Entry_1_20F4Fv": "DestroyMinigameOverlayTask",
+        "Dispatch__12Entry_1_20FCFv": "DestroyMinigameOverlayTask",
+        "Dispatch__12Entry_1_2104Fv": "DestroyMinigameTaskBase",
+        "Dispatch__12Entry_1_210CFv": "DestroyMinigameTaskBase",
+        "Dispatch__12Entry_1_2114Fv": "DestroyMinigameTaskBase",
+        "Dispatch__12Entry_1_211CFv": "DrawMinigameTimer",
+        "Dispatch__12Entry_1_2124Fv": "DestroyMinigameTimerTask",
+        "Dispatch__12Entry_1_212CFv": "DestroyMinigameTimerTask",
+        "Dispatch__12Entry_1_2134Fv": "DestroyMinigameTimerTask",
+        "Dispatch__12Entry_1_213CFv": "DestroyMinigameWaitTask",
+        "Dispatch__12Entry_1_2144Fv": "DestroyMinigameWaitTask",
+        "Dispatch__12Entry_1_214CFv": "DestroyMinigameWaitTask"
+      },
+      "exports": {
+        "@180@Dispatch__12Entry_1_209CFv": "fn_1_209C",
+        "@180@Dispatch__12Entry_1_20A4Fv": "fn_1_20A4",
+        "@180@Dispatch__12Entry_1_20ACFv": "fn_1_20AC",
+        "@204@Dispatch__12Entry_1_20B4Fv": "fn_1_20B4",
+        "@204@Dispatch__12Entry_1_20BCFv": "fn_1_20BC",
+        "@228@Dispatch__12Entry_1_20C4Fv": "fn_1_20C4",
+        "@228@Dispatch__12Entry_1_20CCFv": "fn_1_20CC",
+        "@252@Dispatch__12Entry_1_20D4Fv": "fn_1_20D4",
+        "@180@Dispatch__12Entry_1_20DCFv": "fn_1_20DC",
+        "@24@Dispatch__12Entry_1_20E4Fv": "fn_1_20E4",
+        "@24@Dispatch__12Entry_1_20ECFv": "fn_1_20EC",
+        "@48@Dispatch__12Entry_1_20F4Fv": "fn_1_20F4",
+        "@72@Dispatch__12Entry_1_20FCFv": "fn_1_20FC",
+        "@24@Dispatch__12Entry_1_2104Fv": "fn_1_2104",
+        "@48@Dispatch__12Entry_1_210CFv": "fn_1_210C",
+        "@72@Dispatch__12Entry_1_2114Fv": "fn_1_2114",
+        "@24@Dispatch__12Entry_1_211CFv": "fn_1_211C",
+        "@24@Dispatch__12Entry_1_2124Fv": "fn_1_2124",
+        "@48@Dispatch__12Entry_1_212CFv": "fn_1_212C",
+        "@72@Dispatch__12Entry_1_2134Fv": "fn_1_2134",
+        "@24@Dispatch__12Entry_1_213CFv": "fn_1_213C",
+        "@48@Dispatch__12Entry_1_2144Fv": "fn_1_2144",
+        "@72@Dispatch__12Entry_1_214CFv": "fn_1_214C"
+      }
+    },
+    "Adjust_00007490": {
+      "symbols": [
+        "@24@Dispatch__12Entry_1_7490Fv",
+        "@24@Dispatch__12Entry_1_7498Fv",
+        "@48@Dispatch__12Entry_1_74A0Fv",
+        "@72@Dispatch__12Entry_1_74A8Fv"
+      ],
+      "imports": {
+        "Dispatch__12Entry_1_7490Fv": "DrawBoardOverlay",
+        "Dispatch__12Entry_1_7498Fv": "DestroyBoardOverlay",
+        "Dispatch__12Entry_1_74A0Fv": "DestroyBoardOverlay",
+        "Dispatch__12Entry_1_74A8Fv": "DestroyBoardOverlay"
+      },
+      "exports": {
+        "@24@Dispatch__12Entry_1_7490Fv": "fn_1_7490",
+        "@24@Dispatch__12Entry_1_7498Fv": "fn_1_7498",
+        "@48@Dispatch__12Entry_1_74A0Fv": "fn_1_74A0",
+        "@72@Dispatch__12Entry_1_74A8Fv": "fn_1_74A8"
+      }
+    }
+  }
+}

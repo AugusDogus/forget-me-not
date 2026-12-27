@@ -1,0 +1,176 @@
+{
+  "source": "game/methods/Logic80089094.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80089094": {
+      "symbols": [
+        "__ct__14FieldActor<77>Fv",
+        "@49"
+      ],
+      "exports": {
+        "__ct__14FieldActor<77>Fv": "fn_80089094",
+        "@49": "lbl_8024F910"
+      },
+      "imports": {
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__ct__15PositionedActorFlll": "fn_80010904",
+        "__vt__29ListNode<17InteractableActor>": "lbl_802982A4",
+        "__vt__17InteractableActor": "lbl_802982B0",
+        "__vt__14FieldActor<77>": "lbl_802AC1EC",
+        "SetLocation__11ItemGroup59FlP3Vec": "SetActorLocation",
+        "@192": "lbl_8034A700"
+      }
+    },
+    "Logic_80089654": {
+      "symbols": [
+        "HandleWaterSourceInteraction"
+      ],
+      "imports": {
+        "states8008932CTable": "lbl_802AC0B4"
+      }
+    },
+    "Logic_80089BCC": {
+      "symbols": [
+        "__ct__14FieldActor<78>Fv",
+        "@55"
+      ],
+      "exports": {
+        "__ct__14FieldActor<78>Fv": "fn_80089BCC",
+        "@55": "lbl_8024F920"
+      },
+      "imports": {
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__ct__15PositionedActorFlll": "fn_80010904",
+        "__vt__29ListNode<17InteractableActor>": "lbl_802982A4",
+        "__vt__17InteractableActor": "lbl_802982B0",
+        "__vt__14FieldActor<78>": "lbl_802AC7A4",
+        "SetLocation__11ItemGroup59FlP3Vec": "SetActorLocation",
+        "@225": "lbl_8034A710",
+        "@226": "lbl_8034A718"
+      }
+    },
+    "Logic_80089E54": {
+      "symbols": [
+        "TickPetFoodActor"
+      ],
+      "imports": {
+        "states8008A3D8Table": "lbl_802AC630"
+      }
+    },
+    "Logic_8008A89C": {
+      "symbols": [
+        "__ct__14FieldActor<79>Fv",
+        "@61"
+      ],
+      "exports": {
+        "__ct__14FieldActor<79>Fv": "fn_8008A89C",
+        "@61": "lbl_8024F930"
+      },
+      "imports": {
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__ct__15PositionedActorFlll": "fn_80010904",
+        "__vt__29ListNode<17InteractableActor>": "lbl_802982A4",
+        "__vt__17InteractableActor": "lbl_802982B0",
+        "__vt__14FieldActor<79>": "lbl_802ACCE4",
+        "SetLocation__11ItemGroup59FlP3Vec": "SetActorLocation",
+        "@192": "lbl_8034A728"
+      }
+    },
+    "Logic_8008AB1C": {
+      "symbols": [
+        "TickCalfFeedActor"
+      ],
+      "imports": {
+        "states8008B098Table": "lbl_802ACBAC"
+      }
+    },
+    "Logic_8008ACF4": {
+      "symbols": [
+        "OpenCalfFeedDialogue"
+      ]
+    },
+    "Logic_8008B46C": {
+      "symbols": [
+        "__ct__12FieldActor80F3VecRC3Vecff"
+      ],
+      "exports": {
+        "__ct__12FieldActor80F3VecRC3Vecff": "fn_8008B46C"
+      },
+      "imports": {
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__ct__15PositionedActorFlll": "fn_80010904",
+        "__vt__29ListNode<17InteractableActor>": "lbl_802982A4",
+        "__vt__17InteractableActor": "lbl_802982B0",
+        "__vt__12FieldActor80": "lbl_802AD38C",
+        "SetLocation__11ItemGroup59FlP3Vec": "SetActorLocation",
+        "@113": "lbl_8034A738"
+      }
+    },
+    "Logic_8008B9C0": {
+      "symbols": [
+        "StartLivestockTransferFadeOut"
+      ],
+      "imports": {
+        "@340": "lbl_8034A740",
+        "@318": "lbl_8034A73C"
+      }
+    },
+    "Constants_8034A700": {
+      "symbols": [
+        "@192",
+        "@113"
+      ],
+      "exports": {
+        "@192": "lbl_8034A700",
+        "@113": "lbl_8034A708"
+      }
+    },
+    "Constants_8034A710": {
+      "symbols": [
+        "@225"
+      ],
+      "exports": {
+        "@225": "lbl_8034A710"
+      }
+    },
+    "Constants_8034A718": {
+      "symbols": [
+        "@226",
+        "@113"
+      ],
+      "exports": {
+        "@226": "lbl_8034A718",
+        "@113": "lbl_8034A720"
+      }
+    },
+    "Constants_8034A728": {
+      "symbols": [
+        "@192",
+        "@113"
+      ],
+      "exports": {
+        "@192": "lbl_8034A728",
+        "@113": "lbl_8034A730"
+      }
+    },
+    "Constants_8034A738": {
+      "symbols": [
+        "@113",
+        "@318",
+        "@340"
+      ],
+      "exports": {
+        "@113": "lbl_8034A738",
+        "@318": "lbl_8034A73C",
+        "@340": "lbl_8034A740"
+      }
+    }
+  }
+}

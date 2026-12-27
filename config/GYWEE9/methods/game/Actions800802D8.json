@@ -1,0 +1,141 @@
+{
+  "source": "game/methods/Actions800802D8.cpp",
+  "units": {
+    "Actions_800802D8": {
+      "symbols": [
+        "SetEventActorMotionDuration",
+        "SetEventActorMotionCycles",
+        "SelectEventActorModelVariant",
+        "PlayEventActorStateMotion"
+      ]
+    },
+    "Actions_800803C8": {
+      "symbols": [
+        "PlayDefaultEventHorseMotion"
+      ]
+    },
+    "Actions_8008047C": {
+      "symbols": [
+        "PlayDefaultEventCatMotion",
+        "PlayEventActor38Motion",
+        "PlayEventActor37DefaultMotion"
+      ]
+    },
+    "Actions_800808D4": {
+      "symbols": [
+        "CountRemainingEventActorWaypoints",
+        "IsEventActorTurnComplete"
+      ],
+      "imports": {
+        "@115": "lbl_8034A5A8"
+      }
+    },
+    "Actions_80080CDC": {
+      "symbols": [
+        "PlayEventPlayerMotion"
+      ]
+    },
+    "Actions_800816AC": {
+      "symbols": [
+        "PlayEventLivestockStateMotion",
+        "PlayEventHorseMotion",
+        "PlayEventCowMotion",
+        "PlayEventSheepAction",
+        "PlayEventBirdStateMotion",
+        "PlayEventBirdAction",
+        "PlayEventDogStateMotion"
+      ],
+      "imports": {
+        "gMapWorldAlias": "gMapWorld",
+        "IsPointInFieldObstacles": "InFieldObstacles__8MapWorldFlPC3Vec"
+      }
+    },
+    "Actions_800819D8": {
+      "symbols": [
+        "PlayEventCatStateMotion",
+        "PlayEventCatActionOverride"
+      ]
+    },
+    "Actions_80081B3C": {
+      "symbols": [
+        "SetEventLivestockTextureFrame",
+        "SetEventBirdTextureFrame",
+        "SetEventDogTextureFrame",
+        "SetEventCatTextureFrame"
+      ]
+    },
+    "Actions_80081DB4": {
+      "symbols": [
+        "DrawEventActor"
+      ]
+    },
+    "Actions_80081EA8": {
+      "symbols": [
+        "QueueEventActorIdleUpdate"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterUpdateTask": "Register__11UpdateQueueFP10UpdateTaskUl"
+      }
+    },
+    "Actions_80082DB8": {
+      "symbols": [
+        "ConstructDefaultConsoleItem"
+      ]
+    },
+    "Actions_80082F94": {
+      "symbols": [
+        "UpdateCommandSlotDisplay"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_80084B08": {
+      "symbols": [
+        "UpdateShortcutCategoryName",
+        "UpdateShortcutItemName"
+      ]
+    },
+    "Actions_80084BDC": {
+      "symbols": [
+        "AnimateShortcutArrows"
+      ]
+    },
+    "Actions_80084D70": {
+      "symbols": [
+        "QueueShortcutDraw"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Actions_80084DD8": {
+      "symbols": [
+        "SetShortcutArrowHighlights"
+      ]
+    },
+    "Actions_8008511C": {
+      "symbols": [
+        "SetShortcutPage"
+      ]
+    },
+    "Actions_80085768": {
+      "symbols": [
+        "ApplyFieldCameraView"
+      ],
+      "imports": {
+        "gCameraAlias": "gCamera"
+      }
+    },
+    "Actions_80085E3C": {
+      "symbols": [
+        "SaveFieldCameraSnapshot"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

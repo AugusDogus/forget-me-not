@@ -1,0 +1,95 @@
+{
+  "source": "game/methods/Logic800E0BE4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800E0BE4": {
+      "symbols": [
+        "SetConsoleIconPosition"
+      ]
+    },
+    "Logic_800E0E8C": {
+      "symbols": [
+        "GetConsoleIconGroupIndex"
+      ]
+    },
+    "Logic_800E0EA8": {
+      "symbols": [
+        "SetUniformConsoleIconScale"
+      ]
+    },
+    "Logic_800E12A0": {
+      "symbols": [
+        "ReleaseMenuShadows"
+      ]
+    },
+    "Logic_800E13FC": {
+      "symbols": [
+        "PopMenuSoundGroups"
+      ]
+    },
+    "Logic_800E21BC": {
+      "symbols": [
+        "SetConsoleItemDepth"
+      ],
+      "imports": {
+        "@133": "lbl_8034ACFC",
+        "@134": "lbl_8034AD00"
+      }
+    },
+    "Logic_800E3834": {
+      "symbols": [
+        "SetMenuLabelPosition"
+      ]
+    },
+    "Logic_800E3958": {
+      "symbols": [
+        "DrawMenuLabel"
+      ]
+    },
+    "Logic_800E3EA4": {
+      "symbols": [
+        "SetClippedLabelDepth"
+      ],
+      "imports": {
+        "@133": "lbl_8034ACFC",
+        "@134": "lbl_8034AD00"
+      }
+    },
+    "Logic_800E4C30": {
+      "symbols": [
+        "SetMenuSeasonLabelPosition"
+      ]
+    },
+    "Logic_800E6314": {
+      "symbols": [
+        "SetIconElementPosition"
+      ]
+    },
+    "Logic_800E6924": {
+      "symbols": [
+        "SetMoneyCounterPosition"
+      ]
+    },
+    "Logic_800E6F48": {
+      "symbols": [
+        "SetNumberCounterPosition"
+      ]
+    },
+    "Constants_8034ACFC": {
+      "symbols": [
+        "@133",
+        "@134"
+      ],
+      "exports": {
+        "@133": "lbl_8034ACFC",
+        "@134": "lbl_8034AD00"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

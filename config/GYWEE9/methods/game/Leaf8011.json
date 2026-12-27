@@ -1,0 +1,181 @@
+{
+  "source": "game/methods/Leaf8011.cpp",
+  "units": {
+    "Leaf_80112CD4": {
+      "symbols": [
+        "GetEventTriggerType"
+      ]
+    },
+    "Leaf_80112F08": {
+      "symbols": [
+        "EventMessageBank",
+        "EventTasks",
+        "EventRoomObjects",
+        "EventIconManager",
+        "EventEffectManager",
+        "EventWorld"
+      ],
+      "imports": {
+        "gMapWorldAlias": "gMapWorld"
+      }
+    },
+    "Leaf_80112F54": {
+      "symbols": [
+        "EventClock",
+        "EventMapSoundListener",
+        "EventSound",
+        "EventWeather",
+        "EventEraseManager",
+        "EventScreenProjection",
+        "EventFieldView",
+        "EventScreenFade",
+        "EventManagerInstance",
+        "EventMessages",
+        "EventCropField",
+        "EventRoomActors",
+        "EventMapItemObjects",
+        "EventAnimalActors",
+        "EventOrderManager",
+        "EventScenes",
+        "EventRuntimeState",
+        "EventSaveGame",
+        "GetUnlockedRecordCount",
+        "GetResidentScheduleIndex",
+        "GetEventFacilityInventory",
+        "GetEventMoneyAccount"
+      ],
+      "imports": {
+        "roomActorsAlias": "roomActors",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Leaf_80113078": {
+      "symbols": [
+        "GetSavedEventFlags"
+      ]
+    },
+    "Leaf_8011309C": {
+      "symbols": [
+        "GetEventSpouseId"
+      ]
+    },
+    "Leaf_801130BC": {
+      "symbols": [
+        "GetEventRucksack",
+        "GetEventPlayerData",
+        "GetEventDairyStorage",
+        "GetEventCropStorage",
+        "GetEventShelfStorage",
+        "GetEventFoodStock"
+      ]
+    },
+    "Leaf_80113128": {
+      "symbols": [
+        "GetEventToolRack"
+      ]
+    },
+    "Leaf_80113148": {
+      "symbols": [
+        "GetEventDigRecord",
+        "GetEventUpgradeOrder"
+      ]
+    },
+    "Leaf_80113178": {
+      "symbols": [
+        "GetEventBarn",
+        "GetEventMapItemRecords",
+        "GetEventIncubator",
+        "GetEventAnimalData",
+        "GetEventAnimalSaleFlags"
+      ]
+    },
+    "Leaf_8011322C": {
+      "symbols": [
+        "GetEventMoneyBalance"
+      ]
+    },
+    "Leaf_801132AC": {
+      "symbols": [
+        "GetEventCarriedModel",
+        "GetEventFishingData",
+        "IsEventFishingActive",
+        "SetEventCabinetRequest",
+        "GetEventCabinetRequest",
+        "SetEventNameSlot",
+        "GetEventNameSlot",
+        "SetNameEntryEventMode"
+      ]
+    },
+    "Leaf_801132F8": {
+      "symbols": [
+        "SetEventChapterLoadBypass",
+        "GetEventSceneMode",
+        "GetEventSceneId"
+      ]
+    },
+    "Leaf_8011331C": {
+      "symbols": [
+        "GetEventLinkRank",
+        "GetEventLinkResult",
+        "IsEventLinkFinished",
+        "IsRoomObjectAnimationFinished"
+      ]
+    },
+    "Leaf_801133D0": {
+      "symbols": [
+        "GetEventAnimalSex",
+        "GetEventAnimalVariant",
+        "GetEventAnimalKind",
+        "GetEventAffectionPoints",
+        "SetEventActorAnimationCheck",
+        "SetEventActorId",
+        "GetEventActorId"
+      ]
+    },
+    "Leaf_8011342C": {
+      "symbols": [
+        "GetEventActorDirection",
+        "GetEventActorPosition"
+      ]
+    },
+    "Leaf_80113450": {
+      "symbols": [
+        "GetEventMapChangePosition",
+        "GetEventCarriedActor",
+        "GetEventHeldItem"
+      ]
+    },
+    "Leaf_801135B0": {
+      "symbols": [
+        "IsEventDiscStreamPlaying"
+      ]
+    },
+    "Leaf_80113624": {
+      "symbols": [
+        "GetEventDiscStream"
+      ]
+    },
+    "Leaf_80113790": {
+      "symbols": [
+        "GetEventCameraDistance"
+      ]
+    },
+    "Leaf_801137EC": {
+      "symbols": [
+        "SetEventCameraFlags",
+        "GetEventFishingActor"
+      ]
+    },
+    "Leaf_8011384C": {
+      "symbols": [
+        "GetEventMessageAnswer",
+        "IsEventMessageFinished"
+      ]
+    },
+    "Leaf_801138CC": {
+      "symbols": [
+        "GetBirdEggItemId"
+      ]
+    }
+  }
+}

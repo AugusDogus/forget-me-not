@@ -1,0 +1,25 @@
+{
+  "source": "game/ItemGroups.cpp",
+  "units": {
+    "ItemGroups_80053F48": {
+      "symbols": [
+        "IsAnimalSupply__Fl",
+        "IsFarmTool__Fl",
+        "AnimalSupplyIds",
+        "FarmToolIds"
+      ],
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "ItemGroups_801A8CC4": {
+      "symbols": [
+        "IsDish__Fl",
+        "DishIds"
+      ],
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/odenotstub/odenotstub.c",
+  "units": {
+    "odenotstub_801FAF08": {
+      "symbols": [
+        "Hu_IsStub"
+      ],
+      "exports": {
+        "Hu_IsStub": "Hu_IsStub"
+      }
+    }
+  }
+}

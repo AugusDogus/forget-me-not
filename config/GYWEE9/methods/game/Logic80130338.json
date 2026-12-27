@@ -1,0 +1,31 @@
+{
+  "source": "game/methods/Logic80130338.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80130338": {
+      "symbols": [
+        "SetEnvironmentShadeColor"
+      ]
+    },
+    "Logic_8013080C": {
+      "symbols": [
+        "SetEnvironmentAmbientColor"
+      ]
+    },
+    "DayLighting": {
+      "symbols": [
+        "lbl_803493D8",
+        "brightness",
+        "environmentAmbientColor",
+        "sunlight"
+      ],
+      "exports": {
+        "brightness": "lbl_803493DC",
+        "sunlight": "environmentSunlightColor"
+      }
+    }
+  }
+}

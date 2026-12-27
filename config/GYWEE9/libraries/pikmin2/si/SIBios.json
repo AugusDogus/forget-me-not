@@ -1,0 +1,125 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/si/SIBios.c",
+  "units": {
+    "SIBios": {
+      "symbols": [
+        "SIBusy",
+        "SIIsChanBusy",
+        "CompleteTransfer",
+        "SIInterruptHandler",
+        "SIEnablePollingInterrupt",
+        "SIRegisterPollingHandler",
+        "SIUnregisterPollingHandler",
+        "SIInit",
+        "__SITransfer",
+        "SIGetStatus",
+        "SISetCommand",
+        "SITransferCommands",
+        "SISetXY",
+        "SIEnablePolling",
+        "SIDisablePolling",
+        "SIGetResponseRaw",
+        "SIGetResponse",
+        "AlarmHandler",
+        "SITransfer",
+        "GetTypeCallback",
+        "SIGetType",
+        "SIGetTypeAsync"
+      ],
+      "exports": {
+        "CompleteTransfer": "CompleteTransfer",
+        "SIEnablePollingInterrupt": "SIEnablePollingInterrupt",
+        "__SITransfer": "__SITransfer",
+        "SIGetResponseRaw": "SIGetResponseRaw",
+        "AlarmHandler": "AlarmHandler_801F5960"
+      },
+      "imports": {
+        "...bss.0": "Packet",
+        "...data.0": "lbl_802E5FA0",
+        "Alarm": "Alarm",
+        "Packet": "Packet",
+        "RDSTHandler": "RDSTHandler",
+        "Si": "Si",
+        "Type": "Type",
+        "TypeCallback": "TypeCallback",
+        "TypeTime": "TypeTime",
+        "XferTime": "XferTime",
+        "cmdTypeAndStatus$372": "cmdTypeAndStatus$371",
+        "cmdTypeAndStatus$78": "lbl_80349AB8"
+      }
+    },
+    "SIBios_data_802E5FA0": {
+      "symbols": [
+        "@3",
+        "Si",
+        "Type",
+        "@454",
+        "@455",
+        "@456",
+        "@457",
+        "@458",
+        "@459",
+        "@460",
+        "@461",
+        "@462",
+        "@463",
+        "@464"
+      ],
+      "exports": {
+        "@3": "lbl_802E5FA0",
+        "Si": "Si",
+        "Type": "Type",
+        "@454": "lbl_802E6008"
+      },
+      "align": {
+        "@456": 4,
+        "@457": 4,
+        "@458": 4,
+        "@459": 4,
+        "@462": 4,
+        "@464": 4
+      }
+    },
+    "SIBios_bss_80340A60": {
+      "symbols": [
+        "Packet",
+        "Alarm",
+        "TypeTime",
+        "XferTime",
+        "TypeCallback",
+        "RDSTHandler",
+        "InputBufferValid",
+        "InputBuffer",
+        "InputBufferVcount",
+        "cmdFixDevice$327"
+      ],
+      "exports": {
+        "Packet": "Packet",
+        "Alarm": "Alarm",
+        "TypeTime": "TypeTime",
+        "XferTime": "XferTime",
+        "TypeCallback": "TypeCallback",
+        "RDSTHandler": "RDSTHandler"
+      }
+    },
+    "SIBios_sdata_80348CD8": {
+      "symbols": [
+        "__SIVersion"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E5FA0"
+      }
+    },
+    "SIBios_sbss_80349AB8": {
+      "symbols": [
+        "cmdTypeAndStatus$78",
+        "cmdTypeAndStatus$372",
+        "__PADFixBits"
+      ],
+      "exports": {
+        "cmdTypeAndStatus$78": "lbl_80349AB8",
+        "cmdTypeAndStatus$372": "cmdTypeAndStatus$371"
+      }
+    }
+  }
+}

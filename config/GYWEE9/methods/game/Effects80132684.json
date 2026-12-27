@@ -1,0 +1,14 @@
+{
+  "source": "game/methods/Effects80132684.cpp",
+  "units": {
+    "Effects_80132684": {
+      "symbols": [
+        "RecordAnimalSaleNotice"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O4,s -opt nopeephole"
+  ]
+}

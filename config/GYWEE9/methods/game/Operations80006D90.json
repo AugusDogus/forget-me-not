@@ -1,0 +1,14 @@
+{
+  "source": "game/methods/Operations80006D90.cpp",
+  "units": {
+    "Operations_80006D90": {
+      "symbols": [
+        "ReleaseMapDropRecord"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

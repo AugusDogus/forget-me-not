@@ -1,0 +1,32 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/particle/psinterpret.cpp",
+  "extra_cflags": [
+    "-lang=c"
+  ],
+  "units": {
+    "psinterpret_2_80226F90": {
+      "symbols": [
+        "tanf"
+      ],
+      "exports": {
+        "tanf": "fn_80226F90"
+      }
+    },
+    "psinterpret_2_80226FB4": {
+      "symbols": [
+        "cosf"
+      ],
+      "exports": {
+        "cosf": "fn_80226FB4"
+      }
+    },
+    "psinterpret_2_80226FD8": {
+      "symbols": [
+        "sinf"
+      ],
+      "exports": {
+        "sinf": "fn_80226FD8"
+      }
+    }
+  }
+}

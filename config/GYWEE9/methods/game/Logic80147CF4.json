@@ -1,0 +1,155 @@
+{
+  "source": "game/methods/Logic80147CF4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80147CF4": {
+      "symbols": [
+        "UnpackMotionPosition"
+      ],
+      "imports": {
+        "@4": "lbl_802551C8",
+        "@8": "lbl_8034B518",
+        "@6": "lbl_8034B510"
+      }
+    },
+    "Logic_80147DA4": {
+      "symbols": [
+        "__ct__Q27Choices5GroupFUlPCQ27Choices4Data"
+      ],
+      "exports": {
+        "__ct__Q27Choices5GroupFUlPCQ27Choices4Data": "fn_80147DA4"
+      },
+      "imports": {
+        "__vt__Q27Choices5Group": "lbl_802A977C"
+      }
+    },
+    "Logic_80147E24": {
+      "symbols": [
+        "GetMotionGroupActionId"
+      ]
+    },
+    "Logic_80147F00": {
+      "symbols": [
+        "__ct__Q27Choices7WeightsFUlUlPCQ27Choices4Data"
+      ],
+      "exports": {
+        "__ct__Q27Choices7WeightsFUlUlPCQ27Choices4Data": "ConstructMotionWeights"
+      },
+      "imports": {
+        "__vt__Q27Choices7Weights": "lbl_802A9854"
+      }
+    },
+    "Logic_80147F60": {
+      "symbols": [
+        "SelectWeightedMotionIndex"
+      ]
+    },
+    "Destroy_80148138": {
+      "symbols": [
+        "__dt__Q27Choices6ReaderFv",
+        "__dt__Q27Choices13DefaultReaderFv",
+        "__dt__Q27Choices14PositionReaderFv",
+        "__dt__Q27Choices12WeightReaderFv",
+        "__dt__Q27Choices11GroupReaderFv"
+      ],
+      "exports": {
+        "__dt__Q27Choices6ReaderFv": "fn_80148138",
+        "__dt__Q27Choices13DefaultReaderFv": "fn_80148180",
+        "__dt__Q27Choices14PositionReaderFv": "fn_801481DC",
+        "__dt__Q27Choices12WeightReaderFv": "fn_80148238",
+        "__dt__Q27Choices11GroupReaderFv": "fn_80148294"
+      },
+      "imports": {
+        "__vt__Q27Choices13DefaultReader": "lbl_802C4558",
+        "__vt__Q27Choices14PositionReader": "lbl_802C4580",
+        "__vt__Q27Choices12WeightReader": "lbl_802C45A8",
+        "__vt__Q27Choices11GroupReader": "lbl_802C45D0",
+        "__vt__Q27Choices6Reader": "lbl_802C45F8"
+      }
+    },
+    "ChoiceReaderTables": {
+      "symbols": [
+        "__vt__Q27Choices13DefaultReader",
+        "__vt__Q27Choices14PositionReader",
+        "__vt__Q27Choices12WeightReader",
+        "__vt__Q27Choices11GroupReader",
+        "__vt__Q27Choices6Reader"
+      ],
+      "exports": {
+        "__vt__Q27Choices13DefaultReader": "lbl_802C4558",
+        "__vt__Q27Choices14PositionReader": "lbl_802C4580",
+        "__vt__Q27Choices12WeightReader": "lbl_802C45A8",
+        "__vt__Q27Choices11GroupReader": "lbl_802C45D0",
+        "__vt__Q27Choices6Reader": "lbl_802C45F8"
+      },
+      "imports": {
+        "__dt__Q27Choices13DefaultReaderFv": "fn_80148180",
+        "First__Q27Choices6ReaderCFv": "GetDefaultMotionMinDuration",
+        "Second__Q27Choices6ReaderCFv": "GetDefaultMotionMaxDuration",
+        "Third__Q27Choices6ReaderCFv": "GetDefaultMotionInterval",
+        "Id__Q27Choices6ReaderCFl": "GetDefaultMotionActionId",
+        "Position__Q27Choices6ReaderCFv": "GetDefaultMotionDestination",
+        "GetWeights__Q27Choices6ReaderCFv": "GetDefaultMotionWeights",
+        "GetGroup__Q27Choices6ReaderCFv": "GetDefaultMotionActionGroup",
+        "__dt__Q27Choices14PositionReaderFv": "fn_801481DC",
+        "Id__Q27Choices14PositionReaderCFl": "ReadTargetCommandActionId",
+        "Position__Q27Choices14PositionReaderCFv": "ReadTargetCommandDestination",
+        "GetWeights__Q27Choices14PositionReaderCFv": "ReadTargetCommandWeights",
+        "__dt__Q27Choices12WeightReaderFv": "fn_80148238",
+        "GetWeights__Q27Choices12WeightReaderCFv": "ReadBranchCommandWeights",
+        "__dt__Q27Choices11GroupReaderFv": "fn_80148294",
+        "First__Q27Choices11GroupReaderCFv": "ReadMoveCommandMinDuration",
+        "Second__Q27Choices11GroupReaderCFv": "ReadMoveCommandMaxDuration",
+        "Third__Q27Choices11GroupReaderCFv": "ReadMoveCommandInterval",
+        "Id__Q27Choices11GroupReaderCFl": "ReadMoveCommandActionId",
+        "Position__Q27Choices11GroupReaderCFv": "ReadMoveCommandDestination",
+        "GetWeights__Q27Choices11GroupReaderCFv": "ReadMoveCommandWeights",
+        "GetGroup__Q27Choices11GroupReaderCFv": "ReadMoveCommandActionGroup",
+        "__dt__Q27Choices6ReaderFv": "fn_80148138"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "Logic_8014801C": {
+      "symbols": [
+        "ConstructMotionCommandReader"
+      ],
+      "imports": {
+        "__nw__FUlPv": "PlacementNew",
+        "__vt__Q27Choices6Reader": "lbl_802C45F8",
+        "__vt__Q27Choices11GroupReader": "lbl_802C45D0",
+        "__vt__Q27Choices12WeightReader": "lbl_802C45A8",
+        "__vt__Q27Choices14PositionReader": "lbl_802C4580",
+        "__vt__Q27Choices13DefaultReader": "lbl_802C4558"
+      }
+    },
+    "ChoicePoint": {
+      "symbols": [
+        "@4"
+      ],
+      "exports": {
+        "@4": "lbl_802551C8"
+      }
+    },
+    "Constants_8034B510": {
+      "symbols": [
+        "@6"
+      ],
+      "exports": {
+        "@6": "lbl_8034B510"
+      }
+    },
+    "Constants_8034B518": {
+      "symbols": [
+        "@8"
+      ],
+      "exports": {
+        "@8": "lbl_8034B518"
+      }
+    }
+  }
+}

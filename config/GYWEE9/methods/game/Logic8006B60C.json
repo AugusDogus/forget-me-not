@@ -1,0 +1,52 @@
+{
+  "source": "game/methods/Logic8006B60C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8006B60C": {
+      "symbols": [
+        "UpdateResidentPlayerLookTarget"
+      ],
+      "imports": {
+        "@45": "lbl_8034A4D8",
+        "@46": "lbl_8034A518",
+        "@47": "lbl_8034A51C",
+        "@48": "lbl_8034A520"
+      }
+    },
+    "Logic_8006DE0C": {
+      "symbols": [
+        "IsPlayerNearResident"
+      ],
+      "imports": {
+        "@45": "lbl_8034A4D8",
+        "@58": "lbl_8034A534"
+      }
+    },
+    "Constants_8034A518": {
+      "symbols": [
+        "@46",
+        "@47",
+        "@48"
+      ],
+      "exports": {
+        "@46": "lbl_8034A518",
+        "@47": "lbl_8034A51C",
+        "@48": "lbl_8034A520"
+      }
+    },
+    "Constants_8034A534": {
+      "symbols": [
+        "@58"
+      ],
+      "exports": {
+        "@58": "lbl_8034A534"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

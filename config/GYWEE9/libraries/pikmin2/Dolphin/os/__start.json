@@ -1,0 +1,58 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/os/__start.c",
+  "units": {
+    "__start_80003100": {
+      "symbols": [
+        "__check_pad3"
+      ]
+    },
+    "__start_80003140": {
+      "symbols": [
+        "__set_debug_bba"
+      ],
+      "imports": {
+        "Debug_BBA": "Debug_BBA_80349688"
+      }
+    },
+    "__start_8000314C": {
+      "symbols": [
+        "__get_debug_bba"
+      ],
+      "imports": {
+        "Debug_BBA": "Debug_BBA_80349688"
+      }
+    },
+    "__start_80003154": {
+      "symbols": [
+        "__start"
+      ],
+      "exports": {
+        "__start": "__start"
+      },
+      "imports": {
+        "__init_registers": "__init_registers"
+      }
+    },
+    "__start_800032B0": {
+      "symbols": [
+        "__init_registers"
+      ],
+      "exports": {
+        "__init_registers": "__init_registers"
+      }
+    },
+    "__start_80003340": {
+      "symbols": [
+        "__init_data"
+      ]
+    },
+    "__start_sbss_80349688": {
+      "symbols": [
+        "Debug_BBA"
+      ],
+      "exports": {
+        "Debug_BBA": "Debug_BBA_80349688"
+      }
+    }
+  }
+}

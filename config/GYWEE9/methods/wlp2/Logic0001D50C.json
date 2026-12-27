@@ -1,0 +1,88 @@
+{
+  "source": "wlp2/methods/Logic0001D50C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0001D50C": {
+      "symbols": [
+        "StartRoomTelevisionFadeIn"
+      ],
+      "imports": {
+        "@52": "lbl_3_rodata_19DC"
+      }
+    },
+    "Logic_00020B00": {
+      "symbols": [
+        "__dt__14RoomObjectTaskFv"
+      ],
+      "exports": {
+        "__dt__14RoomObjectTaskFv": "DestroyRoomPropTask"
+      },
+      "imports": {
+        "__vt__14RoomObjectTask": "lbl_3_data_7D60",
+        "__vt__4Task": "lbl_3_data_9C4",
+        "__vt__11TaskControl": "lbl_3_data_9B8",
+        "__vt__10UpdateTask": "lbl_3_data_9A4",
+        "__vt__22ListNode<10UpdateTask>": "lbl_3_data_998",
+        "Detach__22ListNode<10UpdateTask>Fv": "DetachRoomUpdateTask",
+        "__vt__8DrawTask": "lbl_3_data_984",
+        "__vt__19ListNode<8DrawTask>": "lbl_3_data_978",
+        "Detach__19ListNode<8DrawTask>Fv": "DetachRoomDrawTask",
+        "__vt__13ScheduledTask": "lbl_3_data_95C",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_3_data_950",
+        "Detach__25ListNode<13ScheduledTask>Fv": "DetachRoomScheduledTask",
+        "__dt__13RoomMapObjectFv": "DestroyRoomMapObject",
+        "__vt__18RoomInteractionIds": "lbl_3_data_93C",
+        "__vt__15RoomInteraction": "lbl_3_data_92C"
+      }
+    },
+    "Vtables_00007D60": {
+      "symbols": [
+        "__vt__14RoomObjectTask"
+      ],
+      "exports": {
+        "__vt__14RoomObjectTask": "lbl_3_data_7D60"
+      },
+      "imports": {
+        "__dt__14RoomObjectTaskFv": "DestroyRoomPropTask",
+        "@24@__dt__14RoomObjectTaskFv": "fn_3_2165C",
+        "@48@__dt__14RoomObjectTaskFv": "fn_3_216A0",
+        "@112@__dt__14RoomObjectTaskFv": "fn_3_216E8",
+        "Unlink__13ScheduledTaskFv": "fn_3_197C",
+        "@112@BeginUpdate__14RoomObjectTaskFUl": "fn_3_216B8",
+        "@112@EndUpdate__14RoomObjectTaskFUl": "fn_3_216B0",
+        "@112@Tick__14RoomObjectTaskFUl": "fn_3_216A8",
+        "@136@__dt__14RoomObjectTaskFv": "fn_3_216C8",
+        "Unlink__8DrawTaskFv": "fn_3_1A18",
+        "@136@Draw__14RoomObjectTaskFUl": "fn_3_216C0",
+        "@160@__dt__14RoomObjectTaskFv": "fn_3_216D8",
+        "Unlink__10UpdateTaskFv": "fn_3_1AAC",
+        "@160@LateUpdate__14RoomObjectTaskFUl": "fn_3_216D0",
+        "@184@__dt__14RoomObjectTaskFv": "fn_3_216E0",
+        "GetIds__14RoomObjectTaskFPl": "GetRoomPropInteractionIds",
+        "BeginUpdate__14RoomObjectTaskFUl": "BeginRoomPropUpdate",
+        "Tick__14RoomObjectTaskFUl": "TickRoomProp",
+        "EndUpdate__14RoomObjectTaskFUl": "EndRoomPropUpdate",
+        "LateUpdate__14RoomObjectTaskFUl": "QueueVisibleRoomPropDraw",
+        "Draw__14RoomObjectTaskFUl": "DrawRoomProp",
+        "Interact__14RoomObjectTaskFUl": "DispatchRoomPropInteraction",
+        "@252@16@__dt__14RoomObjectTaskFv": "fn_3_2168C",
+        "@252@16@Interact__14RoomObjectTaskFUl": "fn_3_21664",
+        "@252@16@GetIds__14RoomObjectTaskFPl": "fn_3_21678"
+      }
+    },
+    "Constants_000019DC": {
+      "symbols": [
+        "@52"
+      ],
+      "exports": {
+        "@52": "lbl_3_rodata_19DC"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    }
+  }
+}

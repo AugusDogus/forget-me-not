@@ -1,0 +1,48 @@
+{
+  "source": "wlp1/methods/Handlers00040A38.cpp",
+  "units": {
+    "Handlers_00040A38": {
+      "symbols": [
+        "UpdateConsoleMovie"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Handlers_00040E38": {
+      "symbols": [
+        "PollConsoleMovieFadeIn"
+      ],
+      "imports": {
+        "IsScreenFading": "IsFading__10ScreenFadeCFv",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Handlers_00040EB0": {
+      "symbols": [
+        "BeginConsoleMovieFadeOut",
+        "PollConsoleMovieFadeOut"
+      ],
+      "imports": {
+        "@29": "lbl_2_rodata_17A8",
+        "StartScreenFadeBetweenColors": "Start__10ScreenFadeF8_GXColor8_GXColorfbb",
+        "IsScreenFading": "IsFading__10ScreenFadeCFv",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Handlers_0004136C": {
+      "symbols": [
+        "PollStaffRollMovieFadeOut"
+      ],
+      "imports": {
+        "IsScreenFading": "IsFading__10ScreenFadeCFv",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

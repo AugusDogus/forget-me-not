@@ -1,0 +1,19 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/card/CARDRead.c",
+  "units": {
+    "CARDRead": {
+      "symbols": [
+        "__CARDSeek",
+        "ReadCallback",
+        "CARDReadAsync",
+        "CARDRead"
+      ],
+      "exports": {
+        "ReadCallback": "ReadCallback"
+      },
+      "imports": {
+        "__CARDBlock": "lbl_803188E0"
+      }
+    }
+  }
+}

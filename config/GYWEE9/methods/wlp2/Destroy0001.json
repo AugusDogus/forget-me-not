@@ -1,0 +1,49 @@
+{
+  "source": "wlp2/methods/Destroy0001.cpp",
+  "units": {
+    "Destroy_0000BCC0": {
+      "symbols": [
+        "__dt__12Class_3_4308Fv"
+      ],
+      "imports": {
+        "__vt__12Class_3_4308": "lbl_3_data_4308"
+      },
+      "exports": {
+        "__dt__12Class_3_4308Fv": "fn_3_BCC0"
+      }
+    },
+    "Destroy_0000DEFC": {
+      "symbols": [
+        "__dt__12Class_3_44E8Fv"
+      ],
+      "imports": {
+        "__vt__12Class_3_44E8": "lbl_3_data_44E8"
+      },
+      "exports": {
+        "__dt__12Class_3_44E8Fv": "fn_3_DEFC"
+      }
+    },
+    "Destroy_0000F7B8": {
+      "symbols": [
+        "__dt__12Class_3_46A0Fv"
+      ],
+      "imports": {
+        "__vt__12Class_3_46A0": "lbl_3_data_46A0"
+      },
+      "exports": {
+        "__dt__12Class_3_46A0Fv": "fn_3_F7B8"
+      }
+    },
+    "Destroy_0000FA78": {
+      "symbols": [
+        "__dt__12Class_3_4694Fv"
+      ],
+      "imports": {
+        "__vt__12Class_3_4694": "lbl_3_data_4694"
+      },
+      "exports": {
+        "__dt__12Class_3_4694Fv": "fn_3_FA78"
+      }
+    }
+  }
+}

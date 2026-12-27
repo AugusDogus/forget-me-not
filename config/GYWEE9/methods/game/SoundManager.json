@@ -1,0 +1,146 @@
+{
+  "source": "game/SoundManager.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "PendingStream": {
+      "symbols": [
+        ".bss"
+      ]
+    },
+    "StreamDirectory": {
+      "symbols": [
+        "soundDirectory"
+      ],
+      "exports": {
+        "soundDirectory": "lbl_80348450"
+      }
+    },
+    "StreamNames": {
+      "symbols": [
+        "@65"
+      ],
+      "exports": {
+        "@65": "lbl_8034CF38"
+      }
+    },
+    "Logic_80129928": {
+      "symbols": [
+        "RequestDiscStreamPlayback"
+      ],
+      "imports": {
+        "soundDirectory": "lbl_80348450",
+        "@65": "lbl_8034CF38"
+      }
+    },
+    "Logic_80129B1C": {
+      "symbols": [
+        "SetDiscStreamVolume"
+      ]
+    },
+    "Logic_80129C44": {
+      "symbols": [
+        "IsDiscStreamVolumeFading"
+      ]
+    },
+    "Logic_80129D28": {
+      "symbols": [
+        "__ct__12SoundManagerFv",
+        "@181"
+      ],
+      "imports": {
+        "__vt__12SoundManager": "lbl_802C1090",
+        "__ct__11SoundStudioFUl": "ConstructSoundStudio",
+        "__ct__13SoundArchivesFv": "fn_8018A24C",
+        "__ct__12SoundControlFv": "fn_8018C764",
+        "@183": "lbl_8034B0F8",
+        "@184": "lbl_8034B0FC",
+        "@182": "lbl_8034B0F4",
+        "@185": "lbl_8034B100"
+      },
+      "exports": {
+        "@181": "lbl_802C1064"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_8012A0C0": {
+      "symbols": [
+        "__dt__12SoundManagerFv"
+      ],
+      "exports": {
+        "__dt__12SoundManagerFv": "DestroySoundManager"
+      },
+      "imports": {
+        "__vt__12SoundManager": "lbl_802C1090",
+        "__dt__12SoundControlFv": "fn_8018C968",
+        "__dt__13SoundArchivesFv": "fn_8018A358",
+        "__dt__11SoundStudioFv": "DestroySoundStudio",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "Logic_8012A3C8": {
+      "symbols": [
+        "BeginUpdate__12SoundManagerFUl",
+        "__vt__12SoundManager"
+      ],
+      "exports": {
+        "BeginUpdate__12SoundManagerFUl": "fn_8012A3C8",
+        "__vt__12SoundManager": "lbl_802C1090"
+      },
+      "imports": {
+        "@24@__dt__12SoundManagerFv": "fn_8012AB18",
+        "@48@__dt__12SoundManagerFv": "fn_8012AB28",
+        "@48@LateUpdate__12SoundManagerFUl": "fn_8012AB20",
+        "@72@__dt__12SoundManagerFv": "fn_8012AB30",
+        "LateUpdate__12SoundManagerFUl": "UpdateSoundManagerListener",
+        "__dt__12SoundManagerFv": "DestroySoundManager"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "Logic_8012A5D8": {
+      "symbols": [
+        "PlaySoundSequenceWithVolume"
+      ]
+    },
+    "Logic_8012A6F0": {
+      "symbols": [
+        "StartBufferedSoundStream"
+      ]
+    },
+    "Logic_8012A8E4": {
+      "symbols": [
+        "StopManagedDiscStream"
+      ]
+    },
+    "Constants_8034B0F4": {
+      "symbols": [
+        "@182",
+        "@183",
+        "@184",
+        "@185"
+      ],
+      "exports": {
+        "@182": "lbl_8034B0F4",
+        "@183": "lbl_8034B0F8",
+        "@184": "lbl_8034B0FC",
+        "@185": "lbl_8034B100"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "DiscStreamCancel": {
+      "symbols": [
+        "CancelDiscStreamPlayback"
+      ]
+    }
+  }
+}

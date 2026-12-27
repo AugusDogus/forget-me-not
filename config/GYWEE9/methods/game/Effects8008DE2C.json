@@ -1,0 +1,19 @@
+{
+  "source": "game/methods/Effects8008DE2C.cpp",
+  "units": {
+    "Effects_8008DE2C": {
+      "symbols": [
+        "GetCurrentBroadcastSlot"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "GetGameTimeDay": "Day__8GameTimeCFv",
+        "GetGameTimeHour": "Hour__8GameTimeCFv"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O4,s -opt noprop"
+  ]
+}

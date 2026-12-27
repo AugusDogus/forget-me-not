@@ -1,0 +1,45 @@
+{
+  "source": "game/methods/Logic80147464.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80147464": {
+      "symbols": [
+        "__ct__13MotionCommandFlllP11CommandData"
+      ],
+      "exports": {
+        "__ct__13MotionCommandFlllP11CommandData": "ConstructMotionCommand"
+      },
+      "imports": {
+        "__vt__13MotionCommand": "lbl_802C4620"
+      }
+    },
+    "Logic_8014757C": {
+      "symbols": [
+        "__dt__13MotionCommandFv"
+      ],
+      "exports": {
+        "__dt__13MotionCommandFv": "fn_8014757C"
+      },
+      "imports": {
+        "__vt__13MotionCommand": "lbl_802C4620"
+      }
+    },
+    "MotionCommandTable": {
+      "symbols": [
+        "__vt__13MotionCommand"
+      ],
+      "exports": {
+        "__vt__13MotionCommand": "lbl_802C4620"
+      },
+      "imports": {
+        "__dt__13MotionCommandFv": "fn_8014757C"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

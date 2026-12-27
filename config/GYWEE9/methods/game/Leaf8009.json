@@ -1,0 +1,36 @@
+{
+  "source": "game/methods/Leaf8009.cpp",
+  "units": {
+    "Leaf_80095EAC": {
+      "symbols": [
+        "fn_80095EAC",
+        "fn_80095EB0"
+      ]
+    },
+    "Leaf_800964EC": {
+      "symbols": [
+        "fn_800964EC"
+      ]
+    },
+    "Leaf_80096994": {
+      "symbols": [
+        "fn_80096994"
+      ]
+    },
+    "Leaf_80096EF0": {
+      "symbols": [
+        "fn_80096EF0"
+      ]
+    },
+    "Leaf_8009EB88": {
+      "symbols": [
+        "RefillCropWater"
+      ]
+    },
+    "Leaf_8009F88C": {
+      "symbols": [
+        "GetTilledPlotDays"
+      ]
+    }
+  }
+}

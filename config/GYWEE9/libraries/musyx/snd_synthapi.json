@@ -1,0 +1,27 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/snd_synthapi.c",
+  "units": {
+    "snd_synthapi": {
+      "symbols": [
+        "sndFXCtrl",
+        "sndFXKeyOff",
+        "sndFXStartEx",
+        "sndFXCheck",
+        "sndSilence",
+        "sndFXAssignVolGroup2FXId",
+        "sndVolume",
+        "sndMasterVolume",
+        "sndOutputMode",
+        "sndSetAuxProcessingCallbacks",
+        "synthActivateStudio",
+        "synthDeactivateStudio",
+        "synthAddStudioInput",
+        "synthRemoveStudioInput"
+      ],
+      "imports": {
+        "synthFlags": "lbl_80349954",
+        "synthVoice": "lbl_80349958"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/MSL_C/MSL_Common_Embedded/ansi_fp.c",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-str reuse,readonly",
+    "-inline deferred"
+  ],
+  "units": {
+    "ansi_fp": {
+      "symbols": [
+        "__num2dec"
+      ]
+    },
+    "ansi_fp_2": {
+      "symbols": [
+        "__ull2dec",
+        "__count_trailing_zerol"
+      ],
+      "exports": {
+        "__count_trailing_zerol": "__count_trailing_zerol"
+      }
+    }
+  }
+}

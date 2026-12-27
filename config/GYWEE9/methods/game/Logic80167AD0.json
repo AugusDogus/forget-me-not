@@ -1,0 +1,42 @@
+{
+  "source": "game/methods/Logic80167AD0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80167AD0": {
+      "symbols": [
+        "CanHideDog"
+      ]
+    },
+    "Logic_801680C0": {
+      "symbols": [
+        "BeginTimedDogMotion"
+      ],
+      "imports": {
+        "simpleMotionStatesTable": "lbl_802C80C0"
+      }
+    },
+    "Logic_80168578": {
+      "symbols": [
+        "TryStartDogReaction"
+      ],
+      "imports": {
+        "@111": "lbl_8034B8B4",
+        "simpleMotionStatesTable": "lbl_802C80C0"
+      }
+    },
+    "Constants_8034B8B4": {
+      "symbols": [
+        "@111"
+      ],
+      "exports": {
+        "@111": "lbl_8034B8B4"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

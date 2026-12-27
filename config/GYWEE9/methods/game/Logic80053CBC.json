@@ -1,0 +1,136 @@
+{
+  "source": "game/methods/Logic80053CBC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80053CBC": {
+      "symbols": [
+        "__ct__11SupplyStockFv"
+      ],
+      "exports": {
+        "__ct__11SupplyStockFv": "fn_80053CBC"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__11SupplyStock": "lbl_802A7EC8"
+      }
+    },
+    "Logic_80053D24": {
+      "symbols": [
+        "__dt__11SupplyStockFv"
+      ],
+      "exports": {
+        "__dt__11SupplyStockFv": "DestroySupplyStock"
+      },
+      "imports": {
+        "__vt__11SupplyStock": "lbl_802A7EC8",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Logic_80053FB8": {
+      "symbols": [
+        "__ct__9OrderListFv"
+      ],
+      "exports": {
+        "__ct__9OrderListFv": "fn_80053FB8"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__9OrderList": "lbl_802A7EA4"
+      }
+    },
+    "Logic_8005403C": {
+      "symbols": [
+        "__dt__9OrderListFv"
+      ],
+      "exports": {
+        "__dt__9OrderListFv": "DestroyOrderList"
+      },
+      "imports": {
+        "__vt__9OrderList": "lbl_802A7EA4",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Logic_800540D0": {
+      "symbols": [
+        "SetAnimalBreedingOrder"
+      ]
+    },
+    "Logic_8005412C": {
+      "symbols": [
+        "AddAnimalSupplyOrder"
+      ]
+    },
+    "Logic_80054170": {
+      "symbols": [
+        "AddFarmToolOrder"
+      ]
+    },
+    "Logic_800541D0": {
+      "symbols": [
+        "SetLivestockSaleOrder"
+      ]
+    },
+    "Logic_80054290": {
+      "symbols": [
+        "RemoveFarmToolOrder"
+      ]
+    },
+    "Logic_800542D8": {
+      "symbols": [
+        "RemoveAnimalSupplyOrder"
+      ]
+    },
+    "Logic_80054388": {
+      "symbols": [
+        "HasAnimalSupplyOrders"
+      ]
+    },
+    "Logic_800543BC": {
+      "symbols": [
+        "IsAnimalSupplyOrdered"
+      ]
+    },
+    "Logic_8005440C": {
+      "symbols": [
+        "IsFarmToolOrdered"
+      ]
+    },
+    "Logic_80054460": {
+      "symbols": [
+        "CountFarmOrderEntries"
+      ]
+    },
+    "Logic_80054724": {
+      "symbols": [
+        "MergeFarmOrders"
+      ]
+    },
+    "OrderStockTables": {
+      "symbols": [
+        "__vt__9OrderList",
+        "__vt__11SupplyStock"
+      ],
+      "exports": {
+        "__vt__9OrderList": "lbl_802A7EA4",
+        "__vt__11SupplyStock": "lbl_802A7EC8"
+      },
+      "imports": {
+        "__dt__9OrderListFv": "DestroyOrderList",
+        "Clear__9OrderListFv": "ClearFarmOrderList",
+        "Serialize__9OrderListFPv": "SerializeOrderList",
+        "@60@4@__dt__9OrderListFv": "fn_80058780",
+        "@60@4@Serialize__9OrderListFPv": "fn_8005876C",
+        "__dt__11SupplyStockFv": "DestroySupplyStock",
+        "Serialize__11SupplyStockFPv": "SerializeSupplyStock",
+        "@12@4@__dt__11SupplyStockFv": "fn_80058758",
+        "@12@4@Serialize__11SupplyStockFPv": "fn_80058744"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

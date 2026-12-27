@@ -1,0 +1,116 @@
+{
+  "source": "game/methods/Logic8015F97C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "ActorGroupRanges": {
+      "symbols": [
+        "@178"
+      ],
+      "exports": {
+        "@178": "lbl_80256318"
+      }
+    },
+    "Logic_8015F97C": {
+      "symbols": [
+        "SetActorPathHeading"
+      ],
+      "imports": {
+        "@45": "lbl_8034B7F0",
+        "@43": "lbl_8034B7E8"
+      }
+    },
+    "Logic_8015FA40": {
+      "symbols": [
+        "SetActorPathTargetHeading"
+      ],
+      "imports": {
+        "@45": "lbl_8034B7F0",
+        "@43": "lbl_8034B7E8"
+      }
+    },
+    "Logic_8015FB04": {
+      "symbols": [
+        "ResetActorPath"
+      ],
+      "imports": {
+        "@73": "lbl_8034B7B0"
+      }
+    },
+    "Logic_8015FBF0": {
+      "symbols": [
+        "SetActorPathTargetByHeading"
+      ],
+      "imports": {
+        "@45": "lbl_8034B7F0",
+        "@43": "lbl_8034B7E8"
+      }
+    },
+    "Logic_8015FCD4": {
+      "symbols": [
+        "SetActorPathDestination"
+      ]
+    },
+    "Logic_801601A0": {
+      "symbols": [
+        "TurnActorPathTowardTarget"
+      ],
+      "imports": {
+        "@45": "lbl_8034B7F0",
+        "@43": "lbl_8034B7E8"
+      }
+    },
+    "Logic_80160458": {
+      "symbols": [
+        "IsWithinActorPathHorizontalRadius"
+      ]
+    },
+    "Logic_801604C4": {
+      "symbols": [
+        "IsActorPathBearingInRange"
+      ]
+    },
+    "Logic_8016055C": {
+      "symbols": [
+        "CalculateActorPathHeading"
+      ],
+      "imports": {
+        "@172": "lbl_8034B818"
+      }
+    },
+    "Logic_801605D8": {
+      "symbols": [
+        "FindNearestActorByGroup"
+      ],
+      "imports": {
+        "@178": "lbl_80256318"
+      }
+    },
+    "Constants_8034B7E8": {
+      "symbols": [
+        "@43"
+      ],
+      "exports": {
+        "@43": "lbl_8034B7E8"
+      }
+    },
+    "Constants_8034B7F0": {
+      "symbols": [
+        "@45"
+      ],
+      "exports": {
+        "@45": "lbl_8034B7F0"
+      }
+    },
+    "Constants_8034B818": {
+      "symbols": [
+        "@172"
+      ],
+      "exports": {
+        "@172": "lbl_8034B818"
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "source": "game/MapChangePoint.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "MapChangePoint": {
+      "symbols": [
+        "__ct__14MapChangePointFl",
+        "ObjectId__14MapChangePointCFv",
+        "Room__14MapChangePointCFv",
+        "Check__14MapChangePointCFlPlPl",
+        "MayEnter__14MapChangePointCFl",
+        "Available__14MapChangePointCFl",
+        "GroupPresent__14MapChangePointCFl",
+        "GroupAvailable__14MapChangePointCFl",
+        "ActorPresent__14MapChangePointCFl",
+        "Message__14MapChangePointCFPlPl",
+        "Alternate__14MapChangePointCFPlPl",
+        "__sinit_MapChangePoint_cpp",
+        "__dt__9RoomGroupFv",
+        ".ctors",
+        "changeNorth",
+        "changeSouth",
+        "changeWest",
+        "changeEast",
+        "mapChangeRecords",
+        "__vt__9RoomGroup",
+        "__vt__8RoomInfo"
+      ],
+      "exports": {
+        "__sinit_MapChangePoint_cpp": "__sinit_MapChangePoint_cpp"
+      },
+      "pooled_data": true
+    }
+  }
+}

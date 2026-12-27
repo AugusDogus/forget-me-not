@@ -1,0 +1,153 @@
+{
+  "source": "game/ScheduleController.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "Schedule_80144E34": {
+      "symbols": [
+        "__ct__18ScheduleControllerFv"
+      ],
+      "exports": {
+        "__ct__18ScheduleControllerFv": "fn_80144E34"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__18ScheduleController": "lbl_802C4154",
+        "__ct__14ScheduleEventsFv": "fn_801454BC"
+      }
+    },
+    "Schedule_80144EC0": {
+      "symbols": [
+        "__dt__18ScheduleControllerFv"
+      ],
+      "exports": {
+        "__dt__18ScheduleControllerFv": "fn_80144EC0"
+      },
+      "imports": {
+        "__vt__18ScheduleController": "lbl_802C4154",
+        "__dt__14ScheduleEventsFv": "fn_80145584",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Schedule_80144FFC": {
+      "symbols": [
+        "SelectSeasonalChildChoices"
+      ],
+      "imports": {
+        "childRankThresholds": "lbl_80255010",
+        "childInterestReaders": "lbl_802C4058",
+        "childAbilityReaders": "lbl_802C3FC8",
+        "scheduleChoiceMin": "lbl_803484B8",
+        "scheduleChoiceMax": "lbl_803484BC",
+        "scheduleShuffleLast": "lbl_803484C0"
+      }
+    },
+    "Schedule_801454BC": {
+      "symbols": [
+        "__ct__14ScheduleEventsFv"
+      ],
+      "exports": {
+        "__ct__14ScheduleEventsFv": "fn_801454BC"
+      },
+      "imports": {
+        "__vt__9Timestamp": "lbl_80297E90",
+        "__vt__10BitMask<2>": "__vt__10BitMask<3>",
+        "__vt__12ScheduleMask": "lbl_80297CD8"
+      }
+    },
+    "Schedule_80145584": {
+      "symbols": [
+        "__dt__14ScheduleEventsFv"
+      ],
+      "exports": {
+        "__dt__14ScheduleEventsFv": "fn_80145584"
+      },
+      "imports": {
+        "__vt__12ScheduleMask": "lbl_80297CD8",
+        "__vt__10BitMask<2>": "__vt__10BitMask<3>",
+        "__vt__9Timestamp": "lbl_80297E90"
+      }
+    },
+    "Schedule_8014570C": {
+      "symbols": [
+        "ChooseHalfSeasonEvent",
+        ".rodata",
+        ".sdata2"
+      ],
+      "exports": {
+        "scheduleRanges": "lbl_80255058",
+        "scheduleEvents": "lbl_802550F8",
+        "@212": "lbl_80255128",
+        "scheduleStages": "lbl_8034B508"
+      },
+      "imports": {
+        "...data.0": "lbl_802C3F80"
+      },
+      "align": {
+        ".rodata": 4,
+        ".sdata2": 4
+      }
+    },
+    "Schedule_801458FC": {
+      "symbols": [
+        "ResolveActiveScheduleEvent"
+      ],
+      "imports": {
+        "scheduleEvents": "lbl_802550F8",
+        "__vc__12ScheduleMaskFUl": "__vc__12PriorityMaskFUl",
+        "scheduleStages": "lbl_8034B508"
+      }
+    },
+    "ScheduleController": {
+      "symbols": [
+        "__sinit_ScheduleController_cpp",
+        ".ctors",
+        ".data"
+      ],
+      "exports": {
+        "__sinit_ScheduleController_cpp": "__sinit_ScheduleController_cpp",
+        "childAbilityReaders": "lbl_802C3FC8",
+        "childInterestReaders": "lbl_802C4058",
+        "playerSkillReaders": "lbl_802C40C4",
+        "...data.0": "lbl_802C3F80",
+        "@207": "lbl_802C40E8",
+        "__vt__18ScheduleController": "lbl_802C4154"
+      },
+      "imports": {
+        "AthleticsAbility__10ChildStatsCFv": "GetChildAthleticsAbility",
+        "MusicAbility__10ChildStatsCFv": "GetChildMusicAbility",
+        "ArtAbility__10ChildStatsCFv": "GetChildArtAbility",
+        "RanchingAbility__10ChildStatsCFv": "GetChildRanchingAbility",
+        "FarmingAbility__10ChildStatsCFv": "GetChildFarmingAbility",
+        "ScholarshipAbility__10ChildStatsCFv": "GetChildScholarshipAbility",
+        "AthleticsInterest__10ChildStatsCFv": "GetChildAthleticsInterest",
+        "MusicInterest__10ChildStatsCFv": "GetChildMusicInterest",
+        "ArtInterest__10ChildStatsCFv": "GetChildArtInterest",
+        "RanchingInterest__10ChildStatsCFv": "GetChildRanchingInterest",
+        "FarmingInterest__10ChildStatsCFv": "GetChildFarmingInterest",
+        "ScholarshipInterest__10ChildStatsCFv": "GetChildScholarshipInterest",
+        "RanchingSkill__12PlayerStatusCFv": "GetPlayerRanchingSkill",
+        "FarmingSkill__12PlayerStatusCFv": "GetPlayerFarmingSkill",
+        "CookingSkill__12PlayerStatusCFv": "GetPlayerCookingSkill",
+        "SelectChildAbilityRange__14ScheduleEventsFRC8GameTime": "SelectChildAbilityRange",
+        "SelectChildInterestRange__14ScheduleEventsFRC8GameTime": "SelectChildInterestRange",
+        "SelectWealthOrSkillRange__14ScheduleEventsFRC8GameTime": "SelectWealthOrSkillRange",
+        "SelectSpouseScheduleRange__14ScheduleEventsFRC8GameTime": "SelectSpouseScheduleRange",
+        "GetFallbackScheduleRange__14ScheduleEventsFRC8GameTime": "GetFallbackScheduleRange",
+        "__dt__12ScheduleMaskFv": "fn_8000F6A8",
+        "__dt__10BitMask<2>Fv": "__dt__10BitMask<3>Fv",
+        "__dt__9SaveEntryFv": "fn_800063AC",
+        "__dt__18ScheduleControllerFv": "fn_80144EC0",
+        "Serialize__18ScheduleControllerFPv": "SerializeScheduleController"
+      },
+      "align": {
+        ".data": 4
+      },
+      "pooled_data": true,
+      "weak_exports": {
+        "__vt__10BitMask<2>": "__vt__10BitMask<3>",
+        "__vt__12ScheduleMask": "lbl_80297CD8",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    }
+  }
+}

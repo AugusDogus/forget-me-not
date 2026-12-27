@@ -1,0 +1,24 @@
+{
+  "source": "game/methods/Logic80127D4C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80127D4C": {
+      "symbols": [
+        "IsEventGroupEnabled"
+      ]
+    },
+    "Logic_80127D88": {
+      "symbols": [
+        "MatchesEventTriggerPair"
+      ]
+    },
+    "Logic_801281B0": {
+      "symbols": [
+        "MatchesEventCarryRestriction"
+      ]
+    }
+  }
+}

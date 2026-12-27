@@ -1,0 +1,58 @@
+{
+  "source": "shared/methods/Logic8037FFBC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00004BCC": {
+      "symbols": [
+        "ReleaseRoomResources"
+      ],
+      "exports": {
+        "ReleaseRoomResources": "ReleaseRoomObjectResources"
+      },
+      "imports": {
+        "Release__11MapLightingFv": "fn_3_102E8",
+        "Release__12RoomLightingFv": "fn_3_FBF0",
+        "DeleteRoomEntries": "DeleteRoomObjectEntries",
+        "lbl_1_rodata_1C70": "lbl_3_rodata_15C8"
+      }
+    },
+    "Logic_00006058": {
+      "symbols": [
+        "BeginUpdate__10RoomObjectFUl"
+      ],
+      "exports": {
+        "BeginUpdate__10RoomObjectFUl": "fn_3_6058"
+      },
+      "imports": {
+        "@99": "lbl_3_rodata_1624",
+        "__vc__14RoomPieceFlagsFUl": "GetRoomPieceFlagProxy",
+        "__vt__13RoomPieceFlag": "lbl_3_data_3508"
+      }
+    },
+    "Vtables_00003508": {
+      "symbols": [
+        "__vt__13RoomPieceFlag"
+      ],
+      "exports": {
+        "__vt__13RoomPieceFlag": "lbl_3_data_3508"
+      },
+      "imports": {
+        "__dt__13RoomPieceFlagFv": "fn_3_353C"
+      }
+    },
+    "Constants_00001624": {
+      "symbols": [
+        "@99"
+      ],
+      "exports": {
+        "@99": "lbl_3_rodata_1624"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    }
+  }
+}

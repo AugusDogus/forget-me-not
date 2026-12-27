@@ -1,0 +1,28 @@
+{
+  "source": "wlp1/methods/Logic0000831C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0000831C": {
+      "symbols": [
+        "__ct__Q213RucksackPages7CookingFv"
+      ],
+      "exports": {
+        "__ct__Q213RucksackPages7CookingFv": "fn_2_831C"
+      },
+      "imports": {
+        "__ct__Q213RucksackPages6DialogFv": "fn_800F121C",
+        "__ct__Q213RucksackPages4MenuFv": "fn_800F1610",
+        "__vt__Q213RucksackPages7Cooking": "lbl_2_data_894",
+        "__defctor__Q213RucksackPages5LabelFv": "ConstructDefaultRucksackLabel",
+        "__dt__Q213RucksackPages5LabelFv": "DestroyMenuLabel",
+        "__ct__Q213RucksackPages4TextFv": "ConstructTextBuffer",
+        "__dt__Q213RucksackPages4TextFv": "DestroyTextBuffer",
+        "__defctor__Q213RucksackPages4IconFv": "ConstructDefaultConsoleIconPanel",
+        "__dt__Q213RucksackPages4IconFv": "fn_800EA820"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "source": "game/methods/Logic800EC4A0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800EC4A0": {
+      "symbols": [
+        "SetMenuTabPosition"
+      ]
+    },
+    "Logic_800EC4D4": {
+      "symbols": [
+        "DrawSelectableMenuIcon"
+      ]
+    },
+    "Logic_800EC5A4": {
+      "symbols": [
+        "DrawMenuTab"
+      ]
+    },
+    "Logic_800EDEA8": {
+      "symbols": [
+        "HandleSpinnerInput"
+      ]
+    },
+    "Logic_800EE108": {
+      "symbols": [
+        "DrawSpinnerSelection"
+      ]
+    },
+    "Logic_800EEFF8": {
+      "symbols": [
+        "HandleListMenuInput"
+      ]
+    }
+  }
+}

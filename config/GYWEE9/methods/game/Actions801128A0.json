@@ -1,0 +1,124 @@
+{
+  "source": "game/methods/Actions801128A0.cpp",
+  "units": {
+    "Actions_801128A0": {
+      "symbols": [
+        "TestGreetingAndLinkFlag"
+      ],
+      "imports": {
+        "GetPackedArrayValue": "Get__11PackedArrayCFUl"
+      }
+    },
+    "Actions_80112970": {
+      "symbols": [
+        "IsEventCompleted",
+        "TestActiveEventFlag"
+      ],
+      "imports": {
+        "GetPackedArrayValue": "Get__11PackedArrayCFUl"
+      }
+    },
+    "Actions_80112A90": {
+      "symbols": [
+        "ResetManagedEventScript"
+      ]
+    },
+    "Actions_80112BC0": {
+      "symbols": [
+        "GetEventStepPerFrame",
+        ".sdata2"
+      ],
+      "align": {
+        ".sdata2": 8
+      }
+    },
+    "Actions_80112F38": {
+      "symbols": [
+        "CopyEventVector"
+      ]
+    },
+    "Actions_80113130": {
+      "symbols": [
+        "SetSavedCatId",
+        "SetSavedDogId"
+      ]
+    },
+    "Actions_80113160": {
+      "symbols": [
+        "SetCalfFeedPending",
+        "SetCalfAreaActive"
+      ]
+    },
+    "Actions_801131B4": {
+      "symbols": [
+        "GetDialogueItemPrice",
+        "GetEventItemPrice"
+      ]
+    },
+    "Actions_801131EC": {
+      "symbols": [
+        "TestEventItemGroup"
+      ]
+    },
+    "Actions_8011328C": {
+      "symbols": [
+        "IsResidentAction27Active",
+        "IsResidentAction22Active"
+      ]
+    },
+    "Actions_801133A0": {
+      "symbols": [
+        "TestEventRoomObjectFlag"
+      ],
+      "imports": {
+        "GetPackedArrayValue": "Get__11PackedArrayCFUl"
+      }
+    },
+    "Actions_8011346C": {
+      "symbols": [
+        "SwapEventBounds",
+        "SetEventSoundGroupVolume"
+      ]
+    },
+    "Actions_8011358C": {
+      "symbols": [
+        "SetEventMasterVolume"
+      ]
+    },
+    "Actions_801135B8": {
+      "symbols": [
+        "FindEventStreamGroup",
+        "FindEventSoundSequence",
+        "FindEventSoundEffect"
+      ]
+    },
+    "Actions_8011362C": {
+      "symbols": [
+        "LoadEventSoundGroup",
+        "GetEventSoundGroupPath",
+        "PopEventSoundGroup",
+        "IsEventSoundGroupLoaded",
+        "IsEventSequenceValid",
+        "IsEventEffectPlaying",
+        "StopEventSoundEffect",
+        "ReadEventDvdFile",
+        "AdjustEventCameraDistance"
+      ]
+    },
+    "Actions_80113798": {
+      "symbols": [
+        "SetEventCameraOffset",
+        "SetEventCameraEye"
+      ]
+    },
+    "Actions_80113864": {
+      "symbols": [
+        "StartEventMessage",
+        "ClearBirdEggTimer"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

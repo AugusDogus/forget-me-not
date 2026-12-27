@@ -1,0 +1,84 @@
+{
+  "source": "game/TaskManager.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "TaskManager": {
+      "symbols": [
+        "__ct__11TaskManagerFv",
+        "__dt__11UpdateQueueFv",
+        "__dt__22TaskList<10UpdateTask>Fv",
+        "__dt__9DrawQueueFv",
+        "__dt__19TaskList<8DrawTask>Fv",
+        "__dt__9SchedulerFv",
+        "__dt__12PriorityMaskFv",
+        "__dt__10BitMask<3>Fv",
+        "__dt__10PackedBitsFv",
+        "__dt__25TaskList<13ScheduledTask>Fv",
+        "__dt__11TaskManagerFv"
+      ],
+      "imports": {
+        "ClearLinks__27IntrusiveList<10UpdateTask>Fv": "ClearLinks_UpdateTask",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "ClearLinks__24IntrusiveList<8DrawTask>Fv": "ClearLinks_DrawTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "ClearLinks__30IntrusiveList<13ScheduledTask>Fv": "ClearLinks_ScheduledTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "TaskManager_8000BEE4": {
+      "symbols": [
+        "IsBlocked__22TaskList<10UpdateTask>FUl",
+        "IsBlocked__19TaskList<8DrawTask>FUl",
+        "IsBlocked__25TaskList<13ScheduledTask>FUl"
+      ]
+    },
+    "TaskManager_8000C100": {
+      "symbols": [
+        "__dt__27IntrusiveList<10UpdateTask>Fv",
+        "__dt__24IntrusiveList<8DrawTask>Fv",
+        "__dt__30IntrusiveList<13ScheduledTask>Fv"
+      ],
+      "imports": {
+        "ClearLinks__27IntrusiveList<10UpdateTask>Fv": "ClearLinks_UpdateTask",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "ClearLinks__24IntrusiveList<8DrawTask>Fv": "ClearLinks_DrawTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "ClearLinks__30IntrusiveList<13ScheduledTask>Fv": "ClearLinks_ScheduledTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "TaskManager_8000C70C": {
+      "symbols": [
+        "@72@__dt__11TaskManagerFv",
+        "@116@__dt__11TaskManagerFv"
+      ]
+    },
+    "TaskManager_Instance": {
+      "symbols": [
+        "gTasks"
+      ],
+      "align": {
+        ".sbss": 4
+      }
+    },
+    "TaskManagerTables": {
+      "symbols": [
+        "__vt__11TaskManager",
+        "__vt__11UpdateQueue",
+        "__vt__22TaskList<10UpdateTask>",
+        "__vt__27IntrusiveList<10UpdateTask>",
+        "__vt__9DrawQueue",
+        "__vt__19TaskList<8DrawTask>",
+        "__vt__24IntrusiveList<8DrawTask>",
+        "__vt__12PriorityMask",
+        "__vt__10BitMask<3>",
+        "__vt__10PackedBits",
+        "__vt__25TaskList<13ScheduledTask>",
+        "__vt__30IntrusiveList<13ScheduledTask>"
+      ],
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "source": "wlp2/methods/Actions0000838C.cpp",
+  "units": {
+    "Actions_0000838C": {
+      "symbols": [
+        "IsHybridPlantMotionComplete"
+      ]
+    },
+    "Actions_00008574": {
+      "symbols": [
+        "InitializeHybridDialogue"
+      ]
+    },
+    "Actions_00008E7C": {
+      "symbols": [
+        "ShowHybridDialogueMessage",
+        "ShowHybridCropMessage"
+      ]
+    },
+    "Actions_000097D8": {
+      "symbols": [
+        "AddHybridDialogueScore"
+      ]
+    },
+    "Actions_00009B98": {
+      "symbols": [
+        "SetHybridDialogueMessage",
+        "SetHybridDialogueEntry"
+      ]
+    },
+    "Actions_0000A214": {
+      "symbols": [
+        "PrepareHybridCrossingFailureMessage",
+        "MarkHybridInspectionBelowThreshold"
+      ]
+    },
+    "Actions_0000BDF0": {
+      "symbols": [
+        "HandleHybridPlantTurnRequest"
+      ]
+    },
+    "Actions_0000BFD8": {
+      "symbols": [
+        "EnterHybridPlantIdle"
+      ]
+    },
+    "Actions_0000C15C": {
+      "symbols": [
+        "StartHybridPlantSway",
+        "AdvanceHybridPlantSway"
+      ]
+    },
+    "Actions_0000C1F8": {
+      "symbols": [
+        "PlayAlternateHybridIdle"
+      ]
+    },
+    "Actions_0000C360": {
+      "symbols": [
+        "TurnHybridPlantTowardPlayer"
+      ]
+    },
+    "Actions_0000C508": {
+      "symbols": [
+        "ShowHybridHeldItemPrompt"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_0000C688": {
+      "symbols": [
+        "ShowHybridHeldItemClosing"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_0000CB5C": {
+      "symbols": [
+        "ResolveHybridCrossing"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_0000CBFC": {
+      "symbols": [
+        "BeginHybridParentEvents"
+      ]
+    },
+    "Actions_0000CD28": {
+      "symbols": [
+        "StartSecondHybridParentEvent"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_0000CE68": {
+      "symbols": [
+        "StartHybridCrossingResultEvent"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_0000D5B0": {
+      "symbols": [
+        "ShowHybridRucksackFullMessage"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_0000EBFC": {
+      "symbols": [
+        "MatchesHybridSpecies20"
+      ]
+    },
+    "Actions_0000EDB8": {
+      "symbols": [
+        "MatchesHybridSpecies54"
+      ]
+    },
+    "Actions_0000EEC8": {
+      "symbols": [
+        "MatchesHybridSpecies26"
+      ]
+    },
+    "Actions_0000F180": {
+      "symbols": [
+        "MatchesHybridSpecies77"
+      ]
+    },
+    "Actions_0000F294": {
+      "symbols": [
+        "MatchesHybridSpecies80",
+        "MatchesHybridSpecies81",
+        "MatchesHybridSpecies82"
+      ]
+    },
+    "Actions_0000F334": {
+      "symbols": [
+        "MatchesHybridSpecies84"
+      ]
+    },
+    "Actions_0000F830": {
+      "symbols": [
+        "SortHybridMasks"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

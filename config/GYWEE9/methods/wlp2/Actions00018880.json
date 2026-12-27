@@ -1,0 +1,136 @@
+{
+  "source": "wlp2/methods/Actions00018880.cpp",
+  "units": {
+    "Actions_00018880": {
+      "symbols": [
+        "UpdateRoomFacilityTreeMenu"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Actions_00018BA8": {
+      "symbols": [
+        "DrawRoomFacilityTreeMenu"
+      ]
+    },
+    "Actions_0001D278": {
+      "symbols": [
+        "LoadRoomTelevisionResources",
+        "ReleaseRoomTelevisionResources",
+        "UpdateRoomTelevision"
+      ],
+      "imports": {
+        "@31": "lbl_3_data_74DC",
+        "@32": "lbl_3_data_74EC",
+        "@55": "jumptable_3_data_74FC",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "gFilesAlias": "gFiles",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    },
+    "Actions_0001D4CC": {
+      "symbols": [
+        "PollRoomTelevisionResult"
+      ]
+    },
+    "Actions_0001D944": {
+      "symbols": [
+        "RollTelevisionForecastRegion",
+        "HandleTelevisionChannelInput"
+      ],
+      "imports": {
+        "NextRandomWord": "NextRandom__Fv"
+      }
+    },
+    "Actions_0001E31C": {
+      "symbols": [
+        "DestroyRoomChannelIcon"
+      ],
+      "imports": {
+        "lbl_802CA018": "__vt__8AgcGroup"
+      }
+    },
+    "Actions_0001E508": {
+      "symbols": [
+        "ConstructRoomTelevisionLayer"
+      ]
+    },
+    "Actions_0001EF40": {
+      "symbols": [
+        "DrawRoomCharacter"
+      ]
+    },
+    "Actions_0001F9A0": {
+      "symbols": [
+        "BeginRoomCharacterDefaultIdle"
+      ]
+    },
+    "Actions_0001FA54": {
+      "symbols": [
+        "BeginRoomCharacterInteractionWait"
+      ]
+    },
+    "Actions_0001FB90": {
+      "symbols": [
+        "TurnRoomCharacterTowardPlayer",
+        "StartRoomDialogueWhenFacingPlayer"
+      ]
+    },
+    "Actions_0001FCC8": {
+      "symbols": [
+        "BeginRoomCharacterReturnTurn",
+        "TurnRoomCharacterToSavedHeading",
+        "FinishRoomCharacterReturnTurn"
+      ]
+    },
+    "Actions_0001FDB0": {
+      "symbols": [
+        "BeginRoomCharacterIdleMotion8"
+      ]
+    },
+    "Actions_0001FE64": {
+      "symbols": [
+        "BeginRoomCharacterIdleMotion12"
+      ]
+    },
+    "Actions_0001FF18": {
+      "symbols": [
+        "BeginRoomCharacterIdleMotion15"
+      ]
+    },
+    "Actions_0001FFCC": {
+      "symbols": [
+        "BeginRoomCharacterIdleMotion7"
+      ]
+    },
+    "Actions_0001E65C": {
+      "symbols": [
+        "LoadRoomCharacterModel",
+        "ReleaseRoomCharacterModel"
+      ]
+    },
+    "Data_000074DC": {
+      "symbols": [
+        "@31",
+        "@32",
+        "@55"
+      ],
+      "exports": {
+        "@31": "lbl_3_data_74DC",
+        "@32": "lbl_3_data_74EC",
+        "@55": "jumptable_3_data_74FC"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

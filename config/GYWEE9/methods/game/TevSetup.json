@@ -1,0 +1,41 @@
+{
+  "source": "game/TevSetup.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "TevSetup": {
+      "symbols": [
+        "__ct__8TevSetupFb",
+        "Append__8TevSetupF13_GXTexCoordID11_GXTexMapID12_GXChannelID",
+        "Stage__8TevSetupCFv",
+        "SetStage__8TevSetupFUl",
+        "Coord__8TevSetupFv",
+        "Texture__8TevSetupFv",
+        "Matrix__8TevSetupFv",
+        "Register__8TevSetupFv",
+        "Color__8TevSetupFv",
+        "Apply__8TevSetupFv"
+      ],
+      "exports": {
+        "Apply__8TevSetupFv": "ApplyTevSetup"
+      }
+    },
+    "TevSetup_801A6E8C": {
+      "symbols": [
+        "Init__13MaterialStageF13_GXTevStageIDi",
+        "SetMaterialStage__F13_GXTevStageIDi",
+        "AddMaterial__8TevSetupFP13MaterialState",
+        "ResetTexCoordScales__Fv",
+        "SetTexCoordScale__F13_GXTexCoordIDUsUs",
+        "RestoreTexCoordScales__Fv",
+        ".rodata",
+        "manualScales"
+      ],
+      "align": {
+        ".sbss": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "source": "game/methods/Actions801900C0.cpp",
+  "units": {
+    "Actions_801911F4": {
+      "symbols": [
+        "ReleaseTextureRenderer",
+        "QueueTextureRenderer"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Actions_80197788": {
+      "symbols": [
+        "ReleaseVisibilityMap",
+        "GetWorldVisibilityCell"
+      ]
+    },
+    "Actions_80197F58": {
+      "symbols": [
+        "QueueOcclusionLateUpdate"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterUpdateTask": "Register__11UpdateQueueFP10UpdateTaskUl"
+      }
+    },
+    "Actions_8019824C": {
+      "symbols": [
+        "SetOcclusionDrawDepthMode",
+        "ConstructVisibilityObject",
+        "DestroyVisibilityObject"
+      ],
+      "imports": {
+        "@72": "lbl_8034BC8C"
+      }
+    },
+    "Actions_8019AE04": {
+      "symbols": [
+        "PollDvdDriveStatus"
+      ]
+    },
+    "Actions_8019B76C": {
+      "symbols": [
+        "SubmitSkySample"
+      ],
+      "imports": {
+        "gScreenAlias": "gScreen"
+      }
+    },
+    "Actions_8019B8D4": {
+      "symbols": [
+        "ClearScreenRequestQueue"
+      ],
+      "exports": {
+        "ClearScreenRequestQueue": "ClearScreenQueue"
+      }
+    },
+    "Actions_8019BFA4": {
+      "symbols": [
+        "InitializeGameGraphics"
+      ],
+      "exports": {
+        "InitializeGameGraphics": "InitializeGraphics__Fv"
+      },
+      "imports": {
+        "DisableDisplayFileCache": "DisableDisplayCache__Fv",
+        "ResetManualTexCoordScales": "ResetTexCoordScales__Fv",
+        "InitializeDisplayState": "InitializeDisplay__Fv"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-Cpp_exceptions on"
+  ]
+}

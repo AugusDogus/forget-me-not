@@ -1,0 +1,109 @@
+{
+  "source": "libs/kero/src/TRK_MINNOW_DOLPHIN/Portable/msghndlr.c",
+  "units": {
+    "msghndlr_80230090": {
+      "symbols": [
+        "TRKDoSetOption"
+      ]
+    },
+    "msghndlr_80230234": {
+      "symbols": [
+        "TRKDoStop"
+      ]
+    },
+    "msghndlr_80230334": {
+      "symbols": [
+        "TRKDoStep"
+      ]
+    },
+    "msghndlr_80230864": {
+      "symbols": [
+        "TRKDoContinue"
+      ]
+    },
+    "msghndlr_802309B8": {
+      "symbols": [
+        "TRKDoFlushCache"
+      ]
+    },
+    "msghndlr_80230CB0": {
+      "symbols": [
+        "TRKDoWriteRegisters"
+      ]
+    },
+    "msghndlr_80231078": {
+      "symbols": [
+        "TRKDoReadRegisters"
+      ]
+    },
+    "msghndlr_80231444": {
+      "symbols": [
+        "TRKDoWriteMemory",
+        "@884"
+      ]
+    },
+    "msghndlr_80231864": {
+      "symbols": [
+        "TRKDoReadMemory",
+        "@983"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "msghndlr_80231C74": {
+      "symbols": [
+        "TRKDoCPUType"
+      ]
+    },
+    "msghndlr_8023200C": {
+      "symbols": [
+        "TRKDoSupportMask"
+      ]
+    },
+    "msghndlr_8023223C": {
+      "symbols": [
+        "TRKDoVersions"
+      ]
+    },
+    "msghndlr_80232514": {
+      "symbols": [
+        "TRKDoReset"
+      ]
+    },
+    "msghndlr_802325CC": {
+      "symbols": [
+        "TRKDoDisconnect"
+      ],
+      "imports": {
+        "IsTRKConnected": "lbl_80343DE0"
+      }
+    },
+    "msghndlr_802326B0": {
+      "symbols": [
+        "TRKDoConnect"
+      ],
+      "imports": {
+        "IsTRKConnected": "lbl_80343DE0"
+      }
+    },
+    "msghndlr_8023276C": {
+      "symbols": [
+        "TRKDoUnsupported"
+      ]
+    },
+    "msghndlr_8023281C": {
+      "symbols": [
+        "TRKStandardACK"
+      ]
+    },
+    "msghndlr_bss_80343DE0": {
+      "symbols": [
+        "IsTRKConnected"
+      ],
+      "exports": {
+        "IsTRKConnected": "lbl_80343DE0"
+      }
+    }
+  }
+}

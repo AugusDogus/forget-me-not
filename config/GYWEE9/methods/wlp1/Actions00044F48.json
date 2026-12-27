@@ -1,0 +1,44 @@
+{
+  "source": "wlp1/methods/Actions00044F48.cpp",
+  "units": {
+    "Actions_00044F48": {
+      "symbols": [
+        "PopFreeMovieReadBuffer"
+      ]
+    },
+    "Actions_00044FAC": {
+      "symbols": [
+        "PopMovieReadBufferAfterAudio"
+      ]
+    },
+    "Actions_000454B0": {
+      "symbols": [
+        "PopFreeMovieFrame"
+      ]
+    },
+    "Actions_00045674": {
+      "symbols": [
+        "StartMovieAudioThread"
+      ]
+    },
+    "Actions_000456F0": {
+      "symbols": [
+        "DecodeStreamedMovieAudio"
+      ]
+    },
+    "Actions_00045890": {
+      "symbols": [
+        "PopFreeMovieAudioBuffer",
+        "PushFreeMovieAudioBuffer"
+      ]
+    },
+    "Actions_00045938": {
+      "symbols": [
+        "PushDecodedMovieAudioBuffer"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

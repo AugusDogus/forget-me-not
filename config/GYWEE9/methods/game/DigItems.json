@@ -1,0 +1,16 @@
+{
+  "source": "game/DigItems.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "DigItems": {
+      "symbols": [
+        "digItems",
+        "digTablets"
+      ],
+      "exports": {
+        "digItems": "lbl_802928C8",
+        "digTablets": "lbl_802929A0"
+      }
+    }
+  }
+}

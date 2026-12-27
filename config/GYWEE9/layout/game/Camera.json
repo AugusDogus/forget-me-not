@@ -1,0 +1,23 @@
+{
+  "symbols": [
+    "__ct__6CameraFv",
+    "__dt__6CameraFv",
+    "SetView__6CameraFPA4_f",
+    "Reset__6CameraFv",
+    "View__6CameraCFv",
+    "Position__6CameraFv",
+    "Direction__6CameraFv",
+    "Depth__6CameraCFPC3Vec",
+    "__vt__6Camera",
+    "@22"
+  ],
+  "imports": {
+    "@8": "lbl_8034BA68"
+  },
+  "exports": {
+    "SetView__6CameraFPA4_f": "SetCameraView",
+    "View__6CameraCFv": "GetCameraView",
+    "Position__6CameraFv": "GetCameraPosition",
+    "@22": "lbl_8026AA40"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "source": "game/methods/Logic800E15C4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800E15C4": {
+      "symbols": [
+        "FormatMenuItemName"
+      ],
+      "imports": {
+        "__ct__13MenuFormatterFv": "ConstructMessageFormatter",
+        "GetCropSpecies": "Species__8CropItemCFv",
+        "__ct__8MenuTextFUl": "ConstructSizedTemporaryTextBuffer",
+        "__dt__8MenuTextFv": "DestroyTemporaryTextBuffer",
+        "__vt__13MenuFormatter": "lbl_802ADC6C"
+      }
+    },
+    "Logic_800E17F8": {
+      "symbols": [
+        "GetMenuSlotName"
+      ]
+    }
+  }
+}

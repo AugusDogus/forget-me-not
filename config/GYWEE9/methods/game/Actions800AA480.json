@@ -1,0 +1,21 @@
+{
+  "source": "game/methods/Actions800AA480.cpp",
+  "units": {
+    "Actions_800AA480": {
+      "symbols": [
+        "AdvanceHorseTalkOrItemAction",
+        "AdvanceHorseCareAction",
+        "FinishHorseMount",
+        "FinishHorseDismount"
+      ]
+    },
+    "Actions_800AD964": {
+      "symbols": [
+        "StartMountedHorseReaction"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

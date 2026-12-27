@@ -1,0 +1,32 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/gx/GXBump.c",
+  "units": {
+    "GXBump": {
+      "symbols": [
+        "GXSetTevIndirect",
+        "GXSetIndTexMtx",
+        "GXSetIndTexCoordScale",
+        "GXSetIndTexOrder",
+        "GXSetNumIndStages",
+        "GXSetTevDirect"
+      ],
+      "imports": {
+        "@58": "lbl_8034BFA8"
+      }
+    },
+    "GXBump_2": {
+      "symbols": [
+        "__GXSetIndirectMask",
+        "__GXFlushTextureState"
+      ]
+    },
+    "GXBump_sdata2_8034BFA8": {
+      "symbols": [
+        "@58"
+      ],
+      "exports": {
+        "@58": "lbl_8034BFA8"
+      }
+    }
+  }
+}

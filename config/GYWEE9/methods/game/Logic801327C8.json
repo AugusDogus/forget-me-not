@@ -1,0 +1,14 @@
+{
+  "source": "game/methods/Logic801327C8.cpp",
+  "compiler": "GC/1.3",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_801327C8": {
+      "symbols": [
+        "FormatFarmOrderNotice"
+      ]
+    }
+  }
+}

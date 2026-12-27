@@ -1,0 +1,44 @@
+{
+  "source": "game/methods/Logic80031144.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80031144": {
+      "symbols": [
+        "BeginPlayerActorUpdate"
+      ],
+      "imports": {
+        "__vt__9ItemEvent": "lbl_802971C8",
+        "@202": "lbl_8034A158",
+        "@203": "lbl_8034A1A0",
+        "@204": "lbl_8034A1A4"
+      }
+    },
+    "Logic_80031484": {
+      "symbols": [
+        "TickPlayerActor"
+      ]
+    },
+    "Logic_80031504": {
+      "symbols": [
+        "EndPlayerActorUpdate"
+      ]
+    },
+    "Logic_80031584": {
+      "symbols": [
+        "LateUpdatePlayerActor",
+        "@262",
+        "@263"
+      ],
+      "imports": {
+        "@202": "lbl_8034A158"
+      },
+      "exports": {
+        "@262": "lbl_8024EC58",
+        "@263": "lbl_8024EC64"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "libs/kar/src/sysdolphin/fog.c",
+  "extra_cflags": [
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "fog_802194DC": {
+      "symbols": [
+        "HSD_FogAdjGetFlags"
+      ]
+    }
+  }
+}

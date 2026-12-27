@@ -1,0 +1,57 @@
+{
+  "source": "shared/methods/Logic803697E4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00008844": {
+      "symbols": [
+        "Draw__12AgcAnimationFv"
+      ],
+      "exports": {
+        "Draw__12AgcAnimationFv": "fn_1_8844"
+      },
+      "imports": {
+        "CurrentGroup__12AgcAnimationFv": "fn_1_88A4",
+        "__vt__26AgcElement<12AgcGroupData>": "lbl_1_data_9D4",
+        "__vt__7AgcNode": "lbl_1_data_9E4"
+      }
+    },
+    "Logic_000088A4": {
+      "symbols": [
+        "CurrentGroup__12AgcAnimationFv"
+      ],
+      "exports": {
+        "CurrentGroup__12AgcAnimationFv": "fn_1_88A4"
+      },
+      "imports": {
+        "GetGroup__12AgcAnimationFUl": "GetMinigameAgcGroup"
+      }
+    },
+    "BoardAnimationTables": {
+      "symbols": [
+        "__vt__26AgcElement<12AgcGroupData>",
+        "__vt__7AgcNode",
+        "__vt__25AgcElement<11AgcRootData>",
+        "__vt__12AgcAnimation"
+      ],
+      "exports": {
+        "__vt__26AgcElement<12AgcGroupData>": "lbl_1_data_9D4",
+        "__vt__7AgcNode": "lbl_1_data_9E4",
+        "__vt__25AgcElement<11AgcRootData>": "lbl_1_data_9F4",
+        "__vt__12AgcAnimation": "lbl_1_data_A04"
+      },
+      "imports": {
+        "__dt__26AgcElement<12AgcGroupData>Fv": "fn_1_8744",
+        "__dt__7AgcNodeFv": "fn_1_87A0",
+        "__dt__25AgcElement<11AgcRootData>Fv": "fn_1_87E8",
+        "__dt__12AgcAnimationFv": "fn_1_88F4",
+        "Draw__12AgcAnimationFv": "fn_1_8844"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

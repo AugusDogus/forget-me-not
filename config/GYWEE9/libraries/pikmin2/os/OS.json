@@ -1,0 +1,143 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/os/OS.c",
+  "units": {
+    "OS": {
+      "symbols": [
+        "__OSFPRInit",
+        "OSGetConsoleType",
+        "ClearArena",
+        "InquiryCallback",
+        "OSInit",
+        "OSExceptionInit",
+        "__OSDBIntegrator",
+        "__OSDBJump",
+        "__OSSetExceptionHandler",
+        "__OSGetExceptionHandler",
+        "OSExceptionVector",
+        "OSDefaultExceptionHandler",
+        "__OSPSInit",
+        "__OSGetDIConfig",
+        "OSRegisterVersion"
+      ],
+      "exports": {
+        "__OSDBJump": "__OSDBJump"
+      },
+      "imports": {
+        "...bss.0": "DriveInfo",
+        "...data.0": "@1",
+        "@138": "lbl_80348B8C",
+        "@91": "@97",
+        "AreWeInitialized": "AreWeInitialized",
+        "BI2DebugFlag": "BI2DebugFlag",
+        "BI2DebugFlagHolder": "BI2DebugFlagHolder",
+        "BootInfo": "BootInfo_803495C0",
+        "DriveInfo": "DriveInfo",
+        "OSExceptionTable": "OSExceptionTable",
+        "ZeroF": "ZeroF",
+        "ZeroPS": "ZeroPS"
+      }
+    },
+    "OS_bss_80317A40": {
+      "symbols": [
+        "DriveInfo",
+        "DriveBlock"
+      ],
+      "exports": {
+        "DriveInfo": "DriveInfo"
+      }
+    },
+    "OS_sdata_80348B80": {
+      "symbols": [
+        "__OSVersion",
+        "@91",
+        "@138"
+      ],
+      "exports": {
+        "@91": "@97",
+        "@138": "lbl_80348B8C"
+      },
+      "imports": {
+        "...data.0": "@1"
+      },
+      "align": {
+        "@138": 4
+      }
+    },
+    "OS_sbss_803495C0": {
+      "symbols": [
+        "BootInfo",
+        "BI2DebugFlag",
+        "BI2DebugFlagHolder",
+        "__OSIsGcam",
+        "ZeroF",
+        "ZeroPS",
+        "AreWeInitialized",
+        "OSExceptionTable",
+        "__OSSavedRegionEnd",
+        "__OSSavedRegionStart",
+        "__OSInIPL",
+        "__OSStartTime"
+      ],
+      "exports": {
+        "BootInfo": "BootInfo_803495C0",
+        "BI2DebugFlag": "BI2DebugFlag",
+        "BI2DebugFlagHolder": "BI2DebugFlagHolder",
+        "ZeroF": "ZeroF",
+        "ZeroPS": "ZeroPS",
+        "AreWeInitialized": "AreWeInitialized",
+        "OSExceptionTable": "OSExceptionTable"
+      },
+      "align": {
+        "__OSStartTime": 8
+      }
+    },
+    "OS_data_802DFC88": {
+      "symbols": [
+        "@3",
+        "@80",
+        "@81",
+        "@82",
+        "@83",
+        "@84",
+        "@85",
+        "@86",
+        "@87",
+        "@88",
+        "@89",
+        "@90",
+        "@92",
+        "@93",
+        "__OSExceptionLocations",
+        "@127",
+        "@128",
+        "@129",
+        "@130"
+      ],
+      "exports": {
+        "@3": "@1",
+        "@80": "lbl_802DFCCC"
+      },
+      "align": {
+        ".data": 8,
+        "@80": 4,
+        "@81": 4,
+        "@82": 4,
+        "@83": 4,
+        "@84": 4,
+        "@85": 4,
+        "@86": 4,
+        "@87": 4,
+        "@88": 4,
+        "@89": 4,
+        "@90": 4,
+        "@92": 4,
+        "@93": 4,
+        "__OSExceptionLocations": 4,
+        "@127": 4,
+        "@128": 4,
+        "@129": 4,
+        "@130": 4
+      }
+    }
+  }
+}

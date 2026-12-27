@@ -1,0 +1,39 @@
+{
+  "source": "libs/kar/src/sysdolphin/random.c",
+  "units": {
+    "random": {
+      "symbols": [
+        "HSD_Randf",
+        "HSD_Randi"
+      ],
+      "imports": {
+        "@11": "lbl_8034C500",
+        "@13": "lbl_8034C508",
+        "HSD_RandSeedPtr": "lbl_80348F2C"
+      }
+    },
+    "random_sdata2_8034C500": {
+      "symbols": [
+        "@11",
+        "@13"
+      ],
+      "exports": {
+        "@11": "lbl_8034C500",
+        "@13": "lbl_8034C508"
+      },
+      "align": {
+        "@13": 8
+      }
+    },
+    "random_sdata_80348F28": {
+      "symbols": [
+        "HSD_RandDefaultSeed",
+        "HSD_RandSeedPtr"
+      ],
+      "exports": {
+        "HSD_RandDefaultSeed": "lbl_80348F28",
+        "HSD_RandSeedPtr": "lbl_80348F2C"
+      }
+    }
+  }
+}

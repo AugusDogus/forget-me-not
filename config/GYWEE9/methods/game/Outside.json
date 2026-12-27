@@ -1,0 +1,17 @@
+{
+  "source": "game/Outside.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "Outside": {
+      "symbols": [
+        "InMap2__FPvlPC3Vec"
+      ],
+      "imports": {
+        "@15": "lbl_80349FA0",
+        "@16": "lbl_80349FC0",
+        "@17": "lbl_80349FC4",
+        "@18": "lbl_80349FC8"
+      }
+    }
+  }
+}

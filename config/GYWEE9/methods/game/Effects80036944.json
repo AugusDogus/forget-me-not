@@ -1,0 +1,14 @@
+{
+  "source": "game/methods/Effects80036944.cpp",
+  "units": {
+    "Effects_80036944": {
+      "symbols": [
+        "DetachDroppedActorFromPlayer"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O4,s -opt noschedule"
+  ]
+}

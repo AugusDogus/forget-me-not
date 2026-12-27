@@ -1,0 +1,165 @@
+{
+  "source": "game/methods/Logic8014A038.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "WindState": {
+      "symbols": [
+        ".bss"
+      ],
+      "exports": {
+        "@103": "lbl_802FC3C8",
+        "wind": "plantWindSway",
+        "@104": "lbl_802FC41C",
+        "gust": "grassWindSway"
+      }
+    },
+    "Logic_8014A038": {
+      "symbols": [
+        "__ct__8WindTaskFv"
+      ],
+      "exports": {
+        "__ct__8WindTaskFv": "fn_8014A038"
+      },
+      "imports": {
+        "__vt__8WindTask": "lbl_802C4770"
+      }
+    },
+    "Logic_8014A148": {
+      "symbols": [
+        "__dt__8WindTaskFv"
+      ],
+      "exports": {
+        "__dt__8WindTaskFv": "DestroyWindTask"
+      },
+      "imports": {
+        "__vt__8WindTask": "lbl_802C4770",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "Logic_8014A2B0": {
+      "symbols": [
+        "__sinit_Logic8014A038_cpp",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_Logic8014A038_cpp": "fn_8014A2B0"
+      },
+      "imports": {
+        "...data.0": "lbl_802C46C0",
+        "...bss.0": "lbl_802FC3C8",
+        "__ct__10WindEffectFv": "ConstructWindSway",
+        "__dt__10WindEffectFv": "fn_801513B8"
+      },
+      "align": {
+        ".ctors": 4
+      }
+    },
+    "Logic_8014A3F4": {
+      "symbols": [
+        "TestResidentLocationFlag"
+      ],
+      "imports": {
+        "__vt__11BitMask<16>": "__vt__10BitMask<3>",
+        "__vt__13ResidentFlags": "lbl_802C49A8",
+        "__vc__13ResidentFlagsFUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "WindDirections": {
+      "symbols": [
+        "windNorth",
+        "windSouth",
+        "windWest",
+        "windEast"
+      ],
+      "exports": {
+        "windNorth": "lbl_802C46C0"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "WindTaskTable": {
+      "symbols": [
+        "__vt__8WindTask",
+        "__vt__4Task",
+        "__vt__11TaskControl",
+        "__vt__10UpdateTask",
+        "__vt__22ListNode<10UpdateTask>",
+        "__vt__8DrawTask",
+        "__vt__19ListNode<8DrawTask>",
+        "__vt__13ScheduledTask",
+        "__vt__25ListNode<13ScheduledTask>"
+      ],
+      "exports": {
+        "__vt__8WindTask": "lbl_802C4770"
+      },
+      "imports": {
+        "__dt__8WindTaskFv": "DestroyWindTask",
+        "BeginUpdate__8WindTaskFUl": "BeginWindTaskUpdate",
+        "@24@__dt__8WindTaskFv": "fn_8014A3A0",
+        "@24@Draw__8WindTaskFUl": "fn_8014A398",
+        "@48@__dt__8WindTaskFv": "fn_8014A3A8",
+        "@72@__dt__8WindTaskFv": "fn_8014A3B0",
+        "Draw__8WindTaskFUl": "SkipWindTaskDraw"
+      },
+      "align": {
+        ".data": 4
+      },
+      "pooled_data": true
+    },
+    "ResidentFlagsTable": {
+      "symbols": [
+        "__vt__13ResidentFlags"
+      ],
+      "exports": {
+        "__vt__13ResidentFlags": "lbl_802C49A8"
+      },
+      "imports": {
+        "__dt__13ResidentFlagsFv": "fn_8014B70C"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_801490B8": {
+      "symbols": [
+        "__dt__Q24Wind7ManagerFv"
+      ],
+      "exports": {
+        "__dt__Q24Wind7ManagerFv": "fn_801490B8"
+      },
+      "imports": {
+        "__vt__Q24Wind7Manager": "lbl_802C48A8",
+        "__vt__Q24Wind9Direction": "lbl_802C4888",
+        "__vt__10SaveRecord": "saveRecordVTable",
+        "__vt__Q24Wind5Speed": "lbl_802C4898"
+      }
+    },
+    "WindManagerTable": {
+      "symbols": [
+        "__vt__Q24Wind7Manager",
+        "__vt__10SaveRecord"
+      ],
+      "exports": {
+        "__vt__Q24Wind7Manager": "lbl_802C48A8"
+      },
+      "imports": {
+        "__dt__Q24Wind7ManagerFv": "fn_801490B8",
+        "Transfer__Q24Wind7ManagerFPv": "TransferWindState",
+        "__dt__10SaveRecordFv": "fn_800063AC"
+      },
+      "align": {
+        ".data": 4
+      },
+      "pooled_data": true,
+      "weak_exports": {
+        "__vt__10SaveRecord": "saveRecordVTable"
+      }
+    }
+  }
+}

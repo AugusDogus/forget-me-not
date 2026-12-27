@@ -1,0 +1,121 @@
+{
+  "source": "game/methods/Logic8019ADAC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "VisibilityFrustum": {
+      "symbols": [
+        "lbl_80315768"
+      ]
+    },
+    "CharacterValues": {
+      "symbols": [
+        "lbl_803158C8"
+      ]
+    },
+    "Logic_8019ADAC": {
+      "symbols": [
+        "__dt__14DvdErrorScreenFv"
+      ],
+      "exports": {
+        "__dt__14DvdErrorScreenFv": "fn_8019ADAC"
+      },
+      "imports": {
+        "__vt__14DvdErrorScreen": "lbl_802CB2D4"
+      }
+    },
+    "Logic_8019B560": {
+      "symbols": [
+        "CheckDvdErrors"
+      ]
+    },
+    "Logic_8019BC00": {
+      "symbols": [
+        "BuildCameraFrustum"
+      ],
+      "imports": {
+        "@295": "lbl_8034BCF4",
+        "@294": "lbl_8034BCF0",
+        "@296": "lbl_8034BCF8",
+        "@211": "lbl_8034BCFC",
+        "@210": "lbl_8034BD00"
+      }
+    },
+    "Logic_8019BD64": {
+      "symbols": [
+        "GetCameraFrustumWorldBounds"
+      ],
+      "imports": {
+        "View__6CameraCFv": "GetCameraView"
+      }
+    },
+    "Logic_8019BF40": {
+      "symbols": [
+        "SetAsciiKeyFlag"
+      ]
+    },
+    "Logic_8019AE34": {
+      "symbols": [
+        "DrawDvdErrorScreen",
+        "@212",
+        "__vt__14DvdErrorScreen"
+      ],
+      "imports": {
+        "@210": "lbl_8034BCD0",
+        "@214": "lbl_8034BCD8",
+        "@211": "lbl_8034BCD4",
+        "@84": "lbl_8034BCE8",
+        "Apply__8TevSetupFv": "ApplyTevSetup",
+        "@217": "lbl_8034BCE0",
+        "@100": "lbl_8034BCEC",
+        "__dt__14DvdErrorScreenFv": "fn_8019ADAC"
+      },
+      "exports": {
+        "@212": "jumptable_802CB2A0",
+        "__vt__14DvdErrorScreen": "lbl_802CB2D4"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "Constants_8034BCD0": {
+      "symbols": [
+        "@210",
+        "@211",
+        "@214",
+        "@217",
+        "@84",
+        "@100",
+        "@294",
+        "@295",
+        "@296"
+      ],
+      "exports": {
+        "@210": "lbl_8034BCD0",
+        "@211": "lbl_8034BCD4",
+        "@214": "lbl_8034BCD8",
+        "@217": "lbl_8034BCE0",
+        "@84": "lbl_8034BCE8",
+        "@100": "lbl_8034BCEC",
+        "@294": "lbl_8034BCF0",
+        "@295": "lbl_8034BCF4",
+        "@296": "lbl_8034BCF8"
+      }
+    },
+    "Constants_8034BCFC": {
+      "symbols": [
+        "@211",
+        "@210"
+      ],
+      "exports": {
+        "@211": "lbl_8034BCFC",
+        "@210": "lbl_8034BD00"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

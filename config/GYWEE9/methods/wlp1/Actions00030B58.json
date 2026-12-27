@@ -1,0 +1,243 @@
+{
+  "source": "wlp1/methods/Actions00030B58.cpp",
+  "units": {
+    "Actions_00030B58": {
+      "symbols": [
+        "ConstructCalendarCell"
+      ]
+    },
+    "Actions_00030C2C": {
+      "symbols": [
+        "__ct__10MenuAnchorFv",
+        "GetPosition__10MenuAnchorFR9MenuPoint"
+      ],
+      "exports": {
+        "__ct__10MenuAnchorFv": "fn_2_30C2C",
+        "GetPosition__10MenuAnchorFR9MenuPoint": "fn_2_30C48"
+      },
+      "imports": {
+        "__vt__10MenuWidget": "lbl_2_data_33DC",
+        "__vt__10MenuAnchor": "lbl_2_data_3410"
+      }
+    },
+    "Actions_00030C64": {
+      "symbols": [
+        "SetPosition__10MenuAnchorFR9MenuPoint"
+      ],
+      "exports": {
+        "SetPosition__10MenuAnchorFR9MenuPoint": "fn_2_30C64"
+      }
+    },
+    "Actions_00030D00": {
+      "symbols": [
+        "InitializeCalendarAgc",
+        "init_fn_2_30D00"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_00031088": {
+      "symbols": [
+        "LoadRecordsScreenGraphics"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "@23": "lbl_2_data_3448",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "@24": "lbl_2_data_3454",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "@25": "lbl_2_data_3460"
+      }
+    },
+    "Actions_00031248": {
+      "symbols": [
+        "DrawDiaryPage",
+        "GetRecordsScreenResult"
+      ]
+    },
+    "Actions_00031A54": {
+      "symbols": [
+        "InitializeRecordsScreenAgc",
+        "init_fn_2_31A54"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_00031AB0": {
+      "symbols": [
+        "__ct__Q26Assets3RowFv",
+        "__dt__Q26Assets3RowFv"
+      ],
+      "exports": {
+        "__ct__Q26Assets3RowFv": "fn_2_31AB0",
+        "__dt__Q26Assets3RowFv": "fn_2_31B30"
+      },
+      "imports": {
+        "__vt__Q26Assets3Row": "lbl_2_data_3738",
+        "__ct__Q26Assets6SpriteFP3AgcUsUsUcPv": "ConstructConsoleItem",
+        "__ct__Q26Assets5LabelFl": "ConstructMenuLabel",
+        "__dt__Q26Assets6SpriteFv": "DestroyConsoleItem",
+        "__dt__Q26Assets5LabelFv": "DestroyMenuLabel"
+      }
+    },
+    "Actions_00032228": {
+      "symbols": [
+        "LoadAssetsMenuGraphics"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "@63": "lbl_2_data_35F4",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "@64": "lbl_2_data_3600",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette"
+      }
+    },
+    "Actions_00032C40": {
+      "symbols": [
+        "GetAssetsMenuResult"
+      ]
+    },
+    "Actions_00035128": {
+      "symbols": [
+        "ChangeAssetsMenuTab"
+      ]
+    },
+    "Actions_00035A3C": {
+      "symbols": [
+        "InitializeAssetsMenuAgc",
+        "init_fn_2_35A3C"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_000360EC": {
+      "symbols": [
+        "LoadCardMenuGraphics"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "@102": "lbl_2_data_3798",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "@103": "lbl_2_data_37A8",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette"
+      }
+    },
+    "Actions_000362B8": {
+      "symbols": [
+        "GetCardMenuResult"
+      ]
+    },
+    "Actions_00036E68": {
+      "symbols": [
+        "UpdateCardMenuCursor"
+      ]
+    },
+    "Actions_000370B4": {
+      "symbols": [
+        "BeginCardMenuSelection"
+      ]
+    },
+    "Actions_00037388": {
+      "symbols": [
+        "ShowCardMenuChannels"
+      ]
+    },
+    "Actions_00037668": {
+      "symbols": [
+        "RecordCardMenuMountResult"
+      ]
+    },
+    "Actions_00031088Data": {
+      "symbols": [
+        "@23",
+        "@24",
+        "@25"
+      ],
+      "exports": {
+        "@23": "lbl_2_data_3448",
+        "@24": "lbl_2_data_3454",
+        "@25": "lbl_2_data_3460"
+      },
+      "align": {
+        ".data": 4,
+        "@24": 4,
+        "@25": 4
+      }
+    },
+    "Actions_00032228Data": {
+      "symbols": [
+        "@63",
+        "@64"
+      ],
+      "exports": {
+        "@63": "lbl_2_data_35F4",
+        "@64": "lbl_2_data_3600"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Actions_000360ECData": {
+      "symbols": [
+        "@102",
+        "@103"
+      ],
+      "exports": {
+        "@102": "lbl_2_data_3798",
+        "@103": "lbl_2_data_37A8"
+      },
+      "align": {
+        ".data": 4,
+        "@103": 4
+      }
+    },
+    "Actions_00030C2CVtable": {
+      "symbols": [
+        "__vt__10MenuAnchor"
+      ],
+      "exports": {
+        "__vt__10MenuAnchor": "lbl_2_data_3410"
+      },
+      "imports": {
+        "GetPass5__10MenuWidgetFv": "fn_2_30CA8",
+        "GetPass4__10MenuWidgetFv": "fn_2_30CA0",
+        "GetPass3__10MenuWidgetFv": "fn_2_30C98",
+        "GetPass2__10MenuWidgetFv": "fn_2_30C90",
+        "GetPass1__10MenuWidgetFv": "fn_2_30C88",
+        "GetPass0__10MenuWidgetFv": "fn_2_30C80",
+        "Update__10MenuWidgetFP11TaskManager": "fn_2_30C78",
+        "SetMode__10MenuWidgetFl": "fn_2_10D98",
+        "__dt__10MenuAnchorFv": "fn_2_30BE4",
+        "SetDepth__10MenuAnchorFf": "fn_2_30C5C",
+        "GetPosition__10MenuAnchorFR9MenuPoint": "fn_2_30C48",
+        "SetPosition__10MenuAnchorFR9MenuPoint": "fn_2_30C64"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Actions_00031AB0Vtable": {
+      "symbols": [
+        "__vt__Q26Assets3Row"
+      ],
+      "exports": {
+        "__vt__Q26Assets3Row": "lbl_2_data_3738"
+      },
+      "imports": {
+        "__dt__Q26Assets3RowFv": "fn_2_31B30"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

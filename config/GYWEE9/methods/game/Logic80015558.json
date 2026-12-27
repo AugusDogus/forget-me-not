@@ -1,0 +1,225 @@
+{
+  "source": "game/methods/Logic80015558.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80015558": {
+      "symbols": [
+        "__dt__7WeatherFv"
+      ],
+      "exports": {
+        "__dt__7WeatherFv": "fn_80015558"
+      },
+      "imports": {
+        "__vt__7Weather": "lbl_80298670",
+        "__vt__9Timestamp": "lbl_80297E90",
+        "__vt__10SaveRecord": "saveRecordVTable"
+      }
+    },
+    "Logic_80015648": {
+      "symbols": [
+        "GetWeatherTransition"
+      ],
+      "imports": {
+        "@51": "lbl_80349F50",
+        "@55": "lbl_80349F60",
+        "@53": "lbl_80349F58",
+        "@52": "lbl_80349F54"
+      }
+    },
+    "Logic_80015864": {
+      "symbols": [
+        "ScheduleWeatherChanges"
+      ]
+    },
+    "Logic_80015BC8": {
+      "symbols": [
+        "RollWeatherChoice"
+      ]
+    },
+    "Logic_80015ACC": {
+      "symbols": [
+        "GetSeasonalWeatherChoices",
+        "springToSummer",
+        "summerToFall",
+        "fallToWinter",
+        "winterToSpring",
+        "spring",
+        "summer",
+        "fall",
+        "winter",
+        "@76",
+        "springToSummer0",
+        "springToSummer1",
+        "springToSummer2",
+        "springToSummer3",
+        "springToSummer5",
+        "summerToFall0",
+        "summerToFall1",
+        "summerToFall2",
+        "summerToFall3",
+        "summerToFall5",
+        "fallToWinter0",
+        "fallToWinter1",
+        "fallToWinter2",
+        "fallToWinter3",
+        "fallToWinter4",
+        "fallToWinter5",
+        "winterToSpring0",
+        "winterToSpring1",
+        "winterToSpring2",
+        "winterToSpring3",
+        "winterToSpring4",
+        "winterToSpring5",
+        "spring0",
+        "spring1",
+        "spring2",
+        "spring3",
+        "spring4",
+        "spring5",
+        "summer0",
+        "summer1",
+        "summer2",
+        "summer3",
+        "summer5",
+        "fall0",
+        "fall1",
+        "fall2",
+        "fall3",
+        "fall5",
+        "winter0",
+        "winter1",
+        "winter2",
+        "winter3",
+        "winter4",
+        "lbl_8023E6D4"
+      ],
+      "align": {
+        ".data": 4,
+        "springToSummer1": 4,
+        "springToSummer3": 4,
+        "summerToFall0": 4,
+        "summerToFall1": 4,
+        "summerToFall3": 4,
+        "fallToWinter0": 4,
+        "fallToWinter1": 4,
+        "fallToWinter2": 4,
+        "fallToWinter4": 4,
+        "fallToWinter5": 4,
+        "winterToSpring1": 4,
+        "winterToSpring2": 4,
+        "winterToSpring4": 4,
+        "winterToSpring5": 4,
+        "spring1": 4,
+        "spring3": 4,
+        "spring5": 4,
+        "summer0": 4,
+        "summer1": 4,
+        "summer3": 4,
+        "fall0": 4,
+        "fall1": 4,
+        "fall3": 4,
+        "winter0": 4,
+        "winter1": 4,
+        "winter2": 4,
+        "winter4": 4,
+        "lbl_8023E6D4": 4
+      },
+      "exports": {
+        "springToSummer": "lbl_80298500",
+        "@76": "jumptable_802985C0",
+        "springToSummer0": "lbl_8023E3E0",
+        "springToSummer1": "lbl_8023E3EC",
+        "springToSummer2": "lbl_8023E3FC",
+        "springToSummer3": "lbl_8023E410",
+        "springToSummer5": "lbl_8023E420",
+        "summerToFall0": "lbl_8023E42C",
+        "summerToFall1": "lbl_8023E438",
+        "summerToFall2": "lbl_8023E448",
+        "summerToFall3": "lbl_8023E45C",
+        "summerToFall5": "lbl_8023E46C",
+        "fallToWinter0": "lbl_8023E478",
+        "fallToWinter1": "lbl_8023E484",
+        "fallToWinter2": "lbl_8023E498",
+        "fallToWinter3": "lbl_8023E4B4",
+        "fallToWinter4": "lbl_8023E4D0",
+        "fallToWinter5": "lbl_8023E4E8",
+        "winterToSpring0": "lbl_8023E4F4",
+        "winterToSpring1": "lbl_8023E500",
+        "winterToSpring2": "lbl_8023E514",
+        "winterToSpring3": "lbl_8023E530",
+        "winterToSpring4": "lbl_8023E54C",
+        "winterToSpring5": "lbl_8023E564",
+        "spring0": "lbl_8023E570",
+        "spring1": "lbl_8023E57C",
+        "spring2": "lbl_8023E58C",
+        "spring3": "lbl_8023E5A0",
+        "spring4": "lbl_8023E5B0",
+        "spring5": "lbl_8023E5C0",
+        "summer0": "lbl_8023E5CC",
+        "summer1": "lbl_8023E5D8",
+        "summer2": "lbl_8023E5E8",
+        "summer3": "lbl_8023E5FC",
+        "summer5": "lbl_8023E60C",
+        "fall0": "lbl_8023E618",
+        "fall1": "lbl_8023E624",
+        "fall2": "lbl_8023E634",
+        "fall3": "lbl_8023E648",
+        "fall5": "lbl_8023E658",
+        "winter0": "lbl_8023E664",
+        "winter1": "lbl_8023E670",
+        "winter2": "lbl_8023E684",
+        "winter3": "lbl_8023E6A0",
+        "winter4": "lbl_8023E6BC"
+      },
+      "imports": {
+        "springToSummerState4": "lbl_80349F38",
+        "summerToFallState4": "lbl_80349F3C",
+        "summerState4": "lbl_80349F40",
+        "fallState4": "lbl_80349F44",
+        "winterState5": "lbl_80349F48"
+      }
+    },
+    "WeatherTable": {
+      "symbols": [
+        "__vt__7Weather",
+        "__vt__10SaveRecord",
+        "__vt__8GameTime"
+      ],
+      "exports": {
+        "__vt__7Weather": "lbl_80298670"
+      },
+      "imports": {
+        "__dt__7WeatherFv": "fn_80015558",
+        "Transfer__7WeatherFPv": "TransferWeatherRecord",
+        "__dt__10SaveRecordFv": "fn_800063AC"
+      },
+      "pooled_data": true,
+      "weak_exports": {
+        "__vt__10SaveRecord": "saveRecordVTable"
+      }
+    },
+    "Constants_80349F50": {
+      "symbols": [
+        "@51",
+        "@52",
+        "@53"
+      ],
+      "exports": {
+        "@51": "lbl_80349F50",
+        "@52": "lbl_80349F54",
+        "@53": "lbl_80349F58"
+      }
+    },
+    "Constants_80349F60": {
+      "symbols": [
+        "@55"
+      ],
+      "exports": {
+        "@55": "lbl_80349F60"
+      }
+    }
+  }
+}

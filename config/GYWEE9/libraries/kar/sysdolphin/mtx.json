@@ -1,0 +1,43 @@
+{
+  "source": "libs/kar/src/sysdolphin/mtx.c",
+  "units": {
+    "mtx": {
+      "symbols": [
+        "HSD_MtxGetTranslate",
+        "HSD_MtxGetScale"
+      ],
+      "imports": {
+        "HSDMtxDoubleHalf": "lbl_8034C448",
+        "HSDMtxDoubleNegOne": "lbl_8034C478",
+        "HSDMtxDoubleThree": "lbl_8034C450",
+        "HSDMtxDoubleZero": "lbl_8034C470",
+        "HSDMtxFloatEps": "lbl_8034C468",
+        "HSDMtxFloatOne": "lbl_8034C444",
+        "HSDMtxFloatZero": "lbl_8034C440",
+        "PSVECScale": "PSVECScale",
+        "PSVECSquareMag": "PSVECSquareMag"
+      }
+    },
+    "mtx_2": {
+      "symbols": [
+        "HSD_MtxScaledAdd"
+      ]
+    },
+    "mtx_3": {
+      "symbols": [
+        "HSD_VecFree"
+      ],
+      "imports": {
+        "HSD_VecAllocData": "lbl_803416B8"
+      }
+    },
+    "mtx_4": {
+      "symbols": [
+        "HSD_MtxFree"
+      ],
+      "imports": {
+        "HSD_MtxAllocData": "lbl_803416E4"
+      }
+    }
+  }
+}

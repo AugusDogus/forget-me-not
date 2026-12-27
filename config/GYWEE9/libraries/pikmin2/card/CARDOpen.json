@@ -1,0 +1,15 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/card/CARDOpen.c",
+  "units": {
+    "CARDOpen": {
+      "symbols": [
+        "__CARDCompareFileName",
+        "__CARDAccess",
+        "__CARDIsWritable",
+        "__CARDIsReadable",
+        "CARDOpen",
+        "CARDClose"
+      ]
+    }
+  }
+}

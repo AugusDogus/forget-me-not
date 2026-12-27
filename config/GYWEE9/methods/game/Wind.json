@@ -1,0 +1,139 @@
+{
+  "source": "game/Wind.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_801491C0": {
+      "symbols": [
+        "UpdateWindEffects"
+      ],
+      "imports": {
+        "@26": "lbl_8034B530",
+        "@27": "lbl_8034B534",
+        "@28": "lbl_8034B538",
+        "@17": "lbl_80255650",
+        "@29": "lbl_8034B53C"
+      }
+    },
+    "Logic_80149434": {
+      "symbols": [
+        "UpdateWindSpeed"
+      ],
+      "imports": {
+        "@89": "lbl_8034B528",
+        "@213": "lbl_8034B520",
+        "windHours": "lbl_80255440",
+        "windChances": "lbl_80255450",
+        "windSpeedRollMin": "lbl_803484D8",
+        "windSpeedRollMax": "lbl_803484DC"
+      }
+    },
+    "Logic_80149688": {
+      "symbols": [
+        "GetInterpolatedWindSpeed"
+      ],
+      "imports": {
+        "@89": "lbl_8034B528"
+      }
+    },
+    "Logic_80149864": {
+      "symbols": [
+        "UpdateWindDirection"
+      ],
+      "imports": {
+        "windDirectionWeights": "lbl_802C46F0",
+        "windDirectionRollMin": "lbl_803484E0",
+        "windDirectionRollMax": "lbl_803484E4",
+        "windTurnRollMin": "lbl_803484E8",
+        "windTurnRollMax": "lbl_803484EC"
+      }
+    },
+    "Logic_80149B88": {
+      "symbols": [
+        "GetWindDirectionAngle"
+      ],
+      "imports": {
+        "@89": "lbl_8034B528",
+        "@248": "lbl_8034B540",
+        "@249": "lbl_8034B544"
+      }
+    },
+    "Logic_80149CC0": {
+      "symbols": [
+        "GetWindDirectionVector"
+      ],
+      "imports": {
+        "@89": "lbl_8034B528",
+        "@248": "lbl_8034B540",
+        "@249": "lbl_8034B544",
+        "@286": "lbl_8034B548"
+      }
+    },
+    "Logic_80149E44": {
+      "symbols": [
+        "GetWindDirectionBlend"
+      ],
+      "imports": {
+        "@89": "lbl_8034B528",
+        "@248": "lbl_8034B540",
+        "@249": "lbl_8034B544",
+        "@286": "lbl_8034B548"
+      }
+    },
+    "WindSchedule": {
+      "symbols": [
+        "windHours",
+        "windChances",
+        "@17"
+      ],
+      "exports": {
+        "windHours": "lbl_80255440",
+        "windChances": "lbl_80255450",
+        "@17": "lbl_80255650"
+      }
+    },
+    "WindDirectionWeights": {
+      "symbols": [
+        "windDirectionWeights"
+      ],
+      "exports": {
+        "windDirectionWeights": "lbl_802C46F0"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Constants_8034B520": {
+      "symbols": [
+        "@213"
+      ],
+      "exports": {
+        "@213": "lbl_8034B520"
+      }
+    },
+    "Constants_8034B528": {
+      "symbols": [
+        "@89",
+        "@26",
+        "@27",
+        "@28",
+        "@29",
+        "@248",
+        "@249",
+        "@286"
+      ],
+      "exports": {
+        "@89": "lbl_8034B528",
+        "@26": "lbl_8034B530",
+        "@27": "lbl_8034B534",
+        "@28": "lbl_8034B538",
+        "@29": "lbl_8034B53C",
+        "@248": "lbl_8034B540",
+        "@249": "lbl_8034B544",
+        "@286": "lbl_8034B548"
+      }
+    }
+  }
+}

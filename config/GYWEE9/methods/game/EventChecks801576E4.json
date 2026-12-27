@@ -1,0 +1,53 @@
+{
+  "source": "game/methods/EventChecks801576E4.cpp",
+  "units": {
+    "EventChecks_801576E4": {
+      "symbols": [
+        "DrawBlackoutOverlay"
+      ],
+      "imports": {
+        "gScreenAlias": "gScreen",
+        "@7": "lbl_8034B6F0",
+        "@8": "lbl_8034B6F4",
+        "@9": "lbl_8034B6F8",
+        "@10": "lbl_8034B6FC",
+        "BuildOrthographicMatrix": "C_MTXOrtho",
+        "@11": "lbl_8034B700",
+        "ConstructTevSetup": "__ct__8TevSetupFb",
+        "ReserveTevColorChannel": "Color__8TevSetupFv",
+        "GetTevStageIndex": "Stage__8TevSetupCFv",
+        "AppendTevStageOrder": "Append__8TevSetupF13_GXTexCoordID11_GXTexMapID12_GXChannelID",
+        "ConfigureMaterialTevStage": "SetMaterialStage__F13_GXTevStageIDi",
+        "fadeOverlay": "lbl_80349470"
+      }
+    },
+    "FadeOverlay": {
+      "symbols": [
+        "fadeOverlay"
+      ],
+      "exports": {
+        "fadeOverlay": "lbl_80349470"
+      }
+    },
+    "Constants_8034B6F0": {
+      "symbols": [
+        "@7",
+        "@8",
+        "@9",
+        "@10",
+        "@11"
+      ],
+      "exports": {
+        "@7": "lbl_8034B6F0",
+        "@8": "lbl_8034B6F4",
+        "@9": "lbl_8034B6F8",
+        "@10": "lbl_8034B6FC",
+        "@11": "lbl_8034B700"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

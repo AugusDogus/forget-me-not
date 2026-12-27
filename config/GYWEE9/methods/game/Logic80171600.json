@@ -1,0 +1,34 @@
+{
+  "source": "game/methods/Logic80171600.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80171600": {
+      "symbols": [
+        "BeginHookedFishMotion"
+      ]
+    },
+    "Logic_80173C70": {
+      "symbols": [
+        "RemoveFishingSessionActor"
+      ]
+    },
+    "Logic_80174170": {
+      "symbols": [
+        "RestoreFishingSessionCamera"
+      ]
+    },
+    "Logic_80174E8C": {
+      "symbols": [
+        "GetPreloadedTexture"
+      ]
+    },
+    "Logic_80176430": {
+      "symbols": [
+        "ResetTaskQueues"
+      ]
+    }
+  }
+}

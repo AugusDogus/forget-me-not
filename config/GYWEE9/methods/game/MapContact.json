@@ -1,0 +1,28 @@
+{
+  "source": "game/MapContact.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "MapContact": {
+      "symbols": [
+        "__ct__10MapContactFv",
+        "__dt__10MapContactFv",
+        "Remove__10MapContactFv",
+        "Check__10MapContactFlPC3VeclPC13ContactTarget",
+        "Attached__10MapContactCFv",
+        "__vt__10MapContact",
+        "__vt__22ListNode<10MapContact>"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "imports": {
+        "Check__11MapContactsFP10MapContactlPC3VeclPC13ContactTarget": "fn_80176B64"
+      }
+    },
+    "MapContact_80176D50": {
+      "symbols": [
+        "__dt__22ListNode<10MapContact>Fv"
+      ]
+    }
+  }
+}

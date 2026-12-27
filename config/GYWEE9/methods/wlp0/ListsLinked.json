@@ -1,0 +1,84 @@
+{
+  "source": "wlp0/methods/ListsLinked.cpp",
+  "units": {
+    "Lists_00001D8C": {
+      "symbols": [
+        "Detach__25ListNode<13Item_80362D2C>Fv",
+        "Detach__25ListNode<13Item_80362D60>Fv",
+        "Detach__25ListNode<13Item_80362D94>Fv"
+      ],
+      "exports": {
+        "Detach__25ListNode<13Item_80362D2C>Fv": "DetachMinigameUpdateNode",
+        "Detach__25ListNode<13Item_80362D60>Fv": "DetachMinigameDrawNode",
+        "Detach__25ListNode<13Item_80362D94>Fv": "DetachMinigameScheduledNode"
+      }
+    },
+    "Lists_00006E88": {
+      "symbols": [
+        "Detach__25ListNode<13Item_80367E28>Fv",
+        "Detach__25ListNode<13Item_80367E5C>Fv",
+        "Detach__25ListNode<13Item_80367E90>Fv",
+        "Detach__25ListNode<13Item_80367EC4>Fv"
+      ],
+      "exports": {
+        "Detach__25ListNode<13Item_80367E28>Fv": "DetachBoardPairNode",
+        "Detach__25ListNode<13Item_80367E5C>Fv": "DetachBoardMoveNode",
+        "Detach__25ListNode<13Item_80367E90>Fv": "DetachBoardBorderLink",
+        "Detach__25ListNode<13Item_80367EC4>Fv": "DetachBoardEdgeLink"
+      }
+    },
+    "Lists_0000D168": {
+      "symbols": [
+        "Detach__25ListNode<13Item_8036E108>Fv",
+        "Detach__25ListNode<13Item_8036E13C>Fv",
+        "Detach__25ListNode<13Item_8036E170>Fv"
+      ],
+      "exports": {
+        "Detach__25ListNode<13Item_8036E108>Fv": "DetachMiniActorAreaLink",
+        "Detach__25ListNode<13Item_8036E13C>Fv": "DetachMiniActorTypeLink",
+        "Detach__25ListNode<13Item_8036E170>Fv": "DetachMiniActorIdLink"
+      }
+    },
+    "Lists_00017E40": {
+      "symbols": [
+        "InsertAfter__25ListNode<13Item_80367E90>FP25ListNode<13Item_80367E90>",
+        "InsertAfter__25ListNode<13Item_80367EC4>FP25ListNode<13Item_80367EC4>"
+      ],
+      "imports": {
+        "Detach__25ListNode<13Item_80367E90>Fv": "DetachBoardBorderLink",
+        "Detach__25ListNode<13Item_80367EC4>Fv": "DetachBoardEdgeLink"
+      },
+      "exports": {
+        "InsertAfter__25ListNode<13Item_80367E90>FP25ListNode<13Item_80367E90>": "fn_1_17E40",
+        "InsertAfter__25ListNode<13Item_80367EC4>FP25ListNode<13Item_80367EC4>": "fn_1_17EA8"
+      }
+    },
+    "Lists_0001D178": {
+      "symbols": [
+        "InsertAfter__25ListNode<13Item_80367E28>FP25ListNode<13Item_80367E28>",
+        "InsertAfter__25ListNode<13Item_80367E5C>FP25ListNode<13Item_80367E5C>"
+      ],
+      "imports": {
+        "Detach__25ListNode<13Item_80367E28>Fv": "DetachBoardPairNode",
+        "Detach__25ListNode<13Item_80367E5C>Fv": "DetachBoardMoveNode"
+      },
+      "exports": {
+        "InsertAfter__25ListNode<13Item_80367E28>FP25ListNode<13Item_80367E28>": "fn_1_1D178",
+        "InsertAfter__25ListNode<13Item_80367E5C>FP25ListNode<13Item_80367E5C>": "fn_1_1D1E0"
+      }
+    },
+    "Lists_00020874": {
+      "symbols": [
+        "InsertAfter__25ListNode<13Item_8038187C>FP25ListNode<13Item_8038187C>",
+        "Detach__25ListNode<13Item_8038187C>Fv"
+      ],
+      "exports": {
+        "InsertAfter__25ListNode<13Item_8038187C>FP25ListNode<13Item_8038187C>": "fn_1_20874",
+        "Detach__25ListNode<13Item_8038187C>Fv": "DetachRoomEntry"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-inline noauto"
+  ]
+}

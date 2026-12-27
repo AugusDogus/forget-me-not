@@ -1,0 +1,14 @@
+{
+  "source": "game/methods/Updates8008F810.cpp",
+  "units": {
+    "Updates_8008F810": {
+      "symbols": [
+        "ApplySoilFertilizer"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

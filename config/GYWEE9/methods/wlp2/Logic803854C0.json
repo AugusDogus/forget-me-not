@@ -1,0 +1,137 @@
+{
+  "source": "shared/methods/Logic803854C0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00012524": {
+      "symbols": [
+        "HandleMiniLivingMenuChoice"
+      ],
+      "exports": {
+        "HandleMiniLivingMenuChoice": "HandleRoomLivingMenuChoice"
+      },
+      "imports": {
+        "miniObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "Logic_000128E8": {
+      "symbols": [
+        "BeginMiniSleepDialogue"
+      ],
+      "exports": {
+        "BeginMiniSleepDialogue": "BeginRoomSleepDialogue"
+      },
+      "imports": {
+        "@49": "lbl_3_rodata_18D0",
+        "GetRoomPieceFlag": "GetRoomPieceFlagProxy",
+        "lbl_1_data_DC0": "lbl_3_data_3508",
+        "DestroyPackedValue": "__dt__11PackedValueFv",
+        "facilityInteractionConfigs": "lbl_3_rodata_175C",
+        "miniObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "Logic_00013284": {
+      "symbols": [
+        "FinishMiniTelevisionSession"
+      ],
+      "exports": {
+        "FinishMiniTelevisionSession": "FinishRoomTelevisionSession"
+      },
+      "imports": {
+        "SendFacilityInteractionComplete": "fn_3_17324",
+        "gClockAlias": "gClock",
+        "@49": "lbl_3_rodata_18D0",
+        "GetRoomPieceFlag": "GetRoomPieceFlagProxy",
+        "lbl_1_data_DC0": "lbl_3_data_3508",
+        "DestroyPackedValue": "__dt__11PackedValueFv",
+        "facilityInteractionConfigs": "lbl_3_rodata_175C",
+        "miniObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "Logic_00013564": {
+      "symbols": [
+        "HandleMiniFacilityOption"
+      ],
+      "exports": {
+        "HandleMiniFacilityOption": "HandleRoomFacilityOption"
+      },
+      "imports": {
+        "facilityInteractionConfigs": "lbl_3_rodata_175C",
+        "miniObjectFacilityTable": "lbl_3_data_5CF0",
+        "PrepareFacilityDialogue": "fn_3_115F4"
+      }
+    },
+    "Logic_00013A18": {
+      "symbols": [
+        "CloseMiniFacilityOptionsMenu"
+      ],
+      "exports": {
+        "CloseMiniFacilityOptionsMenu": "CloseRoomFacilityOptionsMenu"
+      },
+      "imports": {
+        "SendFacilityInteractionComplete": "fn_3_17324",
+        "@49": "lbl_3_rodata_18D0",
+        "GetRoomPieceFlag": "GetRoomPieceFlagProxy",
+        "lbl_1_data_DC0": "lbl_3_data_3508",
+        "DestroyPackedValue": "__dt__11PackedValueFv",
+        "facilityInteractionConfigs": "lbl_3_rodata_175C",
+        "miniObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "Logic_00014114": {
+      "symbols": [
+        "ResolveMiniItemBoxSelection"
+      ],
+      "exports": {
+        "ResolveMiniItemBoxSelection": "ResolveRoomItemBoxSelection"
+      },
+      "imports": {
+        "SendFacilityEvent": "SendRoomFacilityEvent",
+        "@49": "lbl_3_rodata_18D0",
+        "GetRoomPieceFlag": "GetRoomPieceFlagProxy",
+        "lbl_1_data_DC0": "lbl_3_data_3508",
+        "DestroyPackedValue": "__dt__11PackedValueFv",
+        "facilityInteractionConfigs": "lbl_3_rodata_175C",
+        "miniObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "Logic_000143D4": {
+      "symbols": [
+        "HandleMiniItemWithdrawalChoice"
+      ],
+      "exports": {
+        "HandleMiniItemWithdrawalChoice": "HandleRoomItemWithdrawalChoice"
+      },
+      "imports": {
+        "miniObjectFacilityTable": "lbl_3_data_5CF0",
+        "SendFacilityInteractionComplete": "fn_3_17324",
+        "SendFacilityEvent": "SendRoomFacilityEvent",
+        "@49": "lbl_3_rodata_18D0",
+        "GetRoomPieceFlag": "GetRoomPieceFlagProxy",
+        "lbl_1_data_DC0": "lbl_3_data_3508",
+        "DestroyPackedValue": "__dt__11PackedValueFv",
+        "facilityInteractionConfigs": "lbl_3_rodata_175C"
+      }
+    },
+    "Logic_0001451C": {
+      "symbols": [
+        "WithdrawMiniItemBoxSelection"
+      ],
+      "exports": {
+        "WithdrawMiniItemBoxSelection": "WithdrawRoomItemBoxSelection"
+      },
+      "imports": {
+        "facilityItemBoxChoices": "lbl_3_rodata_1748",
+        "SendFacilityItemReply": "fn_3_173C0",
+        "@49": "lbl_3_rodata_18D0",
+        "GetRoomPieceFlag": "GetRoomPieceFlagProxy",
+        "lbl_1_data_DC0": "lbl_3_data_3508",
+        "DestroyPackedValue": "__dt__11PackedValueFv",
+        "facilityInteractionConfigs": "lbl_3_rodata_175C",
+        "miniObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    }
+  }
+}

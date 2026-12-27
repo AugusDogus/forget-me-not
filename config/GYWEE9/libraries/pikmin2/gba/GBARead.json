@@ -1,0 +1,11 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/gba/GBARead.c",
+  "units": {
+    "GBARead": {
+      "symbols": [
+        "ReadProc",
+        "GBARead"
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/dvd/dvdfs.c",
+  "units": {
+    "dvdfs_801BAC08": {
+      "symbols": [
+        "DVDSeekAsyncPrio"
+      ],
+      "imports": {
+        "@272": "lbl_802E0BC4",
+        "@119": "lbl_80348BC0",
+        "OSPanic": "GameDebugReport",
+        "cbForSeekAsync": "cbForSeekAsync"
+      }
+    },
+    "dvdfs_801BACD0": {
+      "symbols": [
+        "DVDPrepareStreamAsync"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E0A60",
+        "@119": "lbl_80348BC0",
+        "OSPanic": "GameDebugReport",
+        "cbForPrepareStreamAsync": "cbForPrepareStreamAsync"
+      }
+    },
+    "dvdfs_data_802E0BC4": {
+      "symbols": [
+        "@272",
+        "@312",
+        "@344",
+        "@345",
+        "@346",
+        "@375",
+        "@376",
+        "@377"
+      ],
+      "exports": {
+        "@272": "lbl_802E0BC4"
+      },
+      "align": {
+        ".data": 4,
+        "@312": 4,
+        "@344": 4,
+        "@345": 4,
+        "@346": 4,
+        "@376": 4
+      }
+    }
+  }
+}

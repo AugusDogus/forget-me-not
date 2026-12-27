@@ -1,0 +1,103 @@
+{
+  "source": "game/methods/Logic8008C5BC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-inline noauto"
+  ],
+  "units": {
+    "Logic_8008C5BC": {
+      "symbols": [
+        "__ct__9DoorActorFlP3VecPC3Vecl"
+      ],
+      "exports": {
+        "__ct__9DoorActorFlP3VecPC3Vecl": "fn_8008C5BC"
+      },
+      "imports": {
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__ct__15PositionedActorFlll": "fn_80010904",
+        "__vt__29ListNode<17InteractableActor>": "lbl_802982A4",
+        "__vt__17InteractableActor": "lbl_802982B0",
+        "__vt__9DoorActor": "lbl_802AD96C",
+        "@84": "lbl_8034A748",
+        "SetLocation__11ItemGroup59FlP3Vec": "SetActorLocation",
+        "@85": "lbl_8034A750"
+      }
+    },
+    "Logic_8008C838": {
+      "symbols": [
+        "BeginUpdate__9DoorActorFUl"
+      ],
+      "exports": {
+        "BeginUpdate__9DoorActorFUl": "fn_8008C838"
+      },
+      "imports": {
+        "SetLocation__11ItemGroup59FlP3Vec": "SetActorLocation"
+      }
+    },
+    "Logic_8008C9F8": {
+      "symbols": [
+        "GetTarget__9DoorActorFP8TargetId"
+      ],
+      "exports": {
+        "GetTarget__9DoorActorFP8TargetId": "fn_8008C9F8"
+      }
+    },
+    "Logic_8008CAA0": {
+      "symbols": [
+        "StartDoorSwing"
+      ],
+      "imports": {
+        "@188": "lbl_8034A758",
+        "@84": "lbl_8034A748",
+        "@189": "lbl_8034A75C",
+        "@190": "lbl_8034A760",
+        "@191": "lbl_8034A764"
+      }
+    },
+    "Logic_8008CD08": {
+      "symbols": [
+        "ShowDoorAccessDialogue"
+      ]
+    },
+    "Logic_8008CF28": {
+      "symbols": [
+        "RequestDoorDestination"
+      ]
+    },
+    "Logic_8008D018": {
+      "symbols": [
+        "UpdateDoorSwing"
+      ],
+      "imports": {
+        "@84": "lbl_8034A748",
+        "@191": "lbl_8034A764"
+      }
+    },
+    "Constants_8034A748": {
+      "symbols": [
+        "@84"
+      ],
+      "exports": {
+        "@84": "lbl_8034A748"
+      }
+    },
+    "Constants_8034A750": {
+      "symbols": [
+        "@85",
+        "@188",
+        "@189",
+        "@190",
+        "@191"
+      ],
+      "exports": {
+        "@85": "lbl_8034A750",
+        "@188": "lbl_8034A758",
+        "@189": "lbl_8034A75C",
+        "@190": "lbl_8034A760",
+        "@191": "lbl_8034A764"
+      }
+    }
+  }
+}

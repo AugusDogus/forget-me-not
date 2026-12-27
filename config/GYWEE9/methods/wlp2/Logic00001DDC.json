@@ -1,0 +1,163 @@
+{
+  "source": "wlp2/methods/Logic00001DDC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00001DDC": {
+      "symbols": [
+        "__ct__7DigTileFv"
+      ],
+      "exports": {
+        "__ct__7DigTileFv": "fn_3_1DDC"
+      },
+      "imports": {
+        "__vt__14DigInteraction": "lbl_3_data_92C",
+        "__vt__17DigInteractionIds": "lbl_3_data_93C",
+        "__ct__15DigGroundObjectFv": "fn_3_28E0",
+        "__vt__7DigTile": "lbl_3_data_AE8",
+        "@26": "lbl_3_rodata_40",
+        "@27": "lbl_3_rodata_48"
+      }
+    },
+    "Logic_00001EC4": {
+      "symbols": [
+        "__dt__7DigTileFv"
+      ],
+      "exports": {
+        "__dt__7DigTileFv": "DestroyDigTile"
+      },
+      "imports": {
+        "__vt__7DigTile": "lbl_3_data_AE8",
+        "__dt__15DigGroundObjectFv": "fn_3_2824",
+        "__vt__17DigInteractionIds": "lbl_3_data_93C",
+        "__vt__14DigInteraction": "lbl_3_data_92C"
+      }
+    },
+    "Logic_00001F80": {
+      "symbols": [
+        "InitializeDigTile"
+      ],
+      "imports": {
+        "@88": "lbl_3_rodata_4C"
+      }
+    },
+    "Logic_00002154": {
+      "symbols": [
+        "ResolveDigAttempt"
+      ]
+    },
+    "Logic_0000235C": {
+      "symbols": [
+        "RollDigSuccess"
+      ],
+      "imports": {
+        "@155": "lbl_3_rodata_38",
+        "@153": "lbl_3_rodata_50"
+      }
+    },
+    "Logic_0000245C": {
+      "symbols": [
+        "RollDigTabletChance"
+      ]
+    },
+    "Logic_00002510": {
+      "symbols": [
+        "HasAvailableDigTablet"
+      ]
+    },
+    "Logic_000025B8": {
+      "symbols": [
+        "FindAvailableDigTablet"
+      ]
+    },
+    "Logic_00002660": {
+      "symbols": [
+        "RollDigItemIndex"
+      ],
+      "imports": {
+        "@88": "lbl_3_rodata_4C",
+        "@217": "lbl_3_rodata_34",
+        "totalDigChance": "lbl_3_bss_48",
+        "digChances": "lbl_3_bss_0",
+        "@218": "lbl_3_rodata_30",
+        "@155": "lbl_3_rodata_38"
+      }
+    },
+    "Logic_00002824": {
+      "symbols": [
+        "__dt__15DigGroundObjectFv"
+      ],
+      "exports": {
+        "__dt__15DigGroundObjectFv": "fn_3_2824"
+      },
+      "imports": {
+        "__vt__15DigGroundObject": "lbl_3_data_B28",
+        "__dt__12DigMapObjectFv": "DestroyDigMapObject",
+        "__vt__17DigInteractionIds": "lbl_3_data_93C",
+        "__vt__14DigInteraction": "lbl_3_data_92C"
+      }
+    },
+    "Logic_000028E0": {
+      "symbols": [
+        "__ct__15DigGroundObjectFv"
+      ],
+      "exports": {
+        "__ct__15DigGroundObjectFv": "fn_3_28E0"
+      },
+      "imports": {
+        "__vt__14DigInteraction": "lbl_3_data_92C",
+        "__vt__17DigInteractionIds": "lbl_3_data_93C",
+        "__ct__12DigMapObjectFlll": "fn_3_299C",
+        "__vt__15DigGroundObject": "lbl_3_data_B28"
+      }
+    },
+    "Logic_00002C84": {
+      "symbols": [
+        "@24@__dt__15DigGroundObjectFv",
+        "@112@16@__dt__15DigGroundObjectFv",
+        "@48@__dt__15DigGroundObjectFv",
+        "@24@__dt__7DigTileFv",
+        "@140@16@Interact__7DigTileFP10StateEvent",
+        "@140@16@GetIds__7DigTileFPl",
+        "@140@16@__dt__7DigTileFv",
+        "@48@__dt__7DigTileFv",
+        "GetIds__7DigTileFPl",
+        "__vt__7DigTile",
+        "__vt__15DigGroundObject"
+      ],
+      "exports": {
+        "__vt__7DigTile": "lbl_3_data_AE8",
+        "__vt__15DigGroundObject": "lbl_3_data_B28"
+      },
+      "imports": {
+        "__dt__15DigGroundObjectFv": "fn_3_2824",
+        "__dt__7DigTileFv": "DestroyDigTile",
+        "Interact__7DigTileFP10StateEvent": "DispatchDigTileInteraction",
+        "Interact__14DigInteractionFP10StateEvent": "IgnoreRoomObjectInteraction",
+        "GetIds__17DigInteractionIdsFPl": "GetDefaultRoomInteractionIds"
+      }
+    },
+    "Constants_00000030": {
+      "symbols": [
+        "@218",
+        "@217",
+        "@155",
+        "@26",
+        "@27",
+        "@88",
+        "@153"
+      ],
+      "exports": {
+        "@218": "lbl_3_rodata_30",
+        "@217": "lbl_3_rodata_34",
+        "@155": "lbl_3_rodata_38",
+        "@26": "lbl_3_rodata_40",
+        "@27": "lbl_3_rodata_48",
+        "@88": "lbl_3_rodata_4C",
+        "@153": "lbl_3_rodata_50"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "source": "game/methods/Logic800E8568.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800E8568": {
+      "symbols": [
+        "LoadLargeAnimalPreview"
+      ],
+      "imports": {
+        "@76": "lbl_802BAAC8",
+        "__ct__12PreviewModelFv": "ConstructCharacterModelSlot",
+        "__vt__16LargeAnimalModel": "lbl_802AAC74",
+        "@77": "lbl_8034ACDC",
+        "@78": "lbl_8034ACE4"
+      }
+    }
+  }
+}

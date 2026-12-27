@@ -1,0 +1,30 @@
+{
+  "source": "game/FishingRanges.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "FishingRanges": {
+      "symbols": [
+        ".sdata"
+      ],
+      "exports": {
+        "fishInitialIntervalMin": "lbl_80348928",
+        "fishInitialIntervalMax": "lbl_8034892C",
+        "fishInitialTurnRollMax": "lbl_80348930",
+        "fishPositiveTurnMin": "lbl_80348934",
+        "fishPositiveTurnMax": "lbl_80348938",
+        "fishNegativeTurnMin": "lbl_8034893C",
+        "fishNegativeTurnMax": "lbl_80348940",
+        "fishIntervalMin": "lbl_80348944",
+        "fishIntervalMax": "lbl_80348948",
+        "fishTurnRollMax": "lbl_8034894C",
+        "fishSpeciesRollMin": "lbl_80348950",
+        "fishSpeciesRollMax": "lbl_80348954",
+        "fishSizeRollMin": "lbl_80348958",
+        "fishSizeRollMax": "lbl_8034895C"
+      }
+    }
+  }
+}

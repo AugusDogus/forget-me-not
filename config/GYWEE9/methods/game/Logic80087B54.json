@@ -1,0 +1,47 @@
+{
+  "source": "game/methods/Logic80087B54.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_80087B54": {
+      "symbols": [
+        "AdvanceLivestockGuide"
+      ],
+      "imports": {
+        "@44": "lbl_8034A6B0",
+        "@45": "lbl_8034A6B4",
+        "@46": "lbl_8034A6B8",
+        "@47": "lbl_8034A6C0",
+        "@48": "lbl_8034A6C8",
+        "@52": "lbl_8034A6D0"
+      }
+    },
+    "Constants_8034A6B0": {
+      "symbols": [
+        "@44",
+        "@45",
+        "@46",
+        "@47",
+        "@48"
+      ],
+      "exports": {
+        "@44": "lbl_8034A6B0",
+        "@45": "lbl_8034A6B4",
+        "@46": "lbl_8034A6B8",
+        "@47": "lbl_8034A6C0",
+        "@48": "lbl_8034A6C8"
+      }
+    },
+    "Constants_8034A6D0": {
+      "symbols": [
+        "@52"
+      ],
+      "exports": {
+        "@52": "lbl_8034A6D0"
+      }
+    }
+  }
+}

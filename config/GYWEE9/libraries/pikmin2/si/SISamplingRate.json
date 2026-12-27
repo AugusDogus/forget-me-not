@@ -1,0 +1,34 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/si/SISamplingRate.c",
+  "units": {
+    "SISamplingRate": {
+      "symbols": [
+        "SISetSamplingRate",
+        "SIRefreshSamplingRate"
+      ],
+      "imports": {
+        "...data.0": "XYNTSC",
+        "SamplingRate": "SamplingRate"
+      }
+    },
+    "SISamplingRate_data_802E60B8": {
+      "symbols": [
+        "XYNTSC",
+        "XYPAL",
+        "@18"
+      ],
+      "exports": {
+        "XYNTSC": "XYNTSC",
+        "XYPAL": "lbl_802E60E8"
+      }
+    },
+    "SISamplingRate_sbss_80349AC8": {
+      "symbols": [
+        "SamplingRate"
+      ],
+      "exports": {
+        "SamplingRate": "SamplingRate"
+      }
+    }
+  }
+}

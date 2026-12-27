@@ -1,0 +1,163 @@
+{
+  "source": "wlp1/methods/Destroy0000.cpp",
+  "units": {
+    "Destroy_00000810": {
+      "symbols": [
+        "__dt__10Class_2_38Fv"
+      ],
+      "imports": {
+        "__vt__10Class_2_38": "lbl_2_data_38"
+      },
+      "exports": {
+        "__dt__10Class_2_38Fv": "fn_2_810"
+      }
+    },
+    "Destroy_00003F80": {
+      "symbols": [
+        "__dt__11Class_2_334Fv"
+      ],
+      "imports": {
+        "__vt__11Class_2_344": "consoleAgcNodeVtable",
+        "__vt__11Class_2_334": "consoleStorageElementVtable"
+      },
+      "exports": {
+        "__dt__11Class_2_334Fv": "fn_2_3F80"
+      }
+    },
+    "Destroy_00004068": {
+      "symbols": [
+        "__dt__11Class_2_344Fv",
+        "__dt__11Class_2_46CFv"
+      ],
+      "imports": {
+        "__vt__11Class_2_344": "consoleAgcNodeVtable",
+        "__vt__11Class_2_46C": "lbl_2_data_46C"
+      },
+      "exports": {
+        "__dt__11Class_2_344Fv": "fn_2_4068",
+        "__dt__11Class_2_46CFv": "DestroyConsoleAgc"
+      }
+    },
+    "Destroy_000063AC": {
+      "symbols": [
+        "__dt__11Class_2_65CFv"
+      ],
+      "imports": {
+        "__vt__11Class_2_65C": "lbl_2_data_65C"
+      },
+      "exports": {
+        "__dt__11Class_2_65CFv": "fn_2_63AC"
+      }
+    },
+    "Destroy_000065CC": {
+      "symbols": [
+        "__dt__11Class_2_618Fv",
+        "__dt__11Class_2_634Fv"
+      ],
+      "imports": {
+        "__vt__11Class_2_344": "consoleAgcNodeVtable",
+        "__vt__11Class_2_618": "lbl_2_data_618",
+        "__vt__11Class_2_628": "lbl_2_data_628",
+        "__vt__11Class_2_634": "lbl_2_data_634"
+      },
+      "exports": {
+        "__dt__11Class_2_618Fv": "fn_2_65CC",
+        "__dt__11Class_2_634Fv": "fn_2_6628"
+      }
+    },
+    "Destroy_0000669C": {
+      "symbols": [
+        "__dt__11Class_2_648Fv",
+        "__dt__11Class_2_628Fv"
+      ],
+      "imports": {
+        "__vt__11Class_2_628": "lbl_2_data_628",
+        "__vt__11Class_2_634": "lbl_2_data_634",
+        "__vt__11Class_2_648": "lbl_2_data_648"
+      },
+      "exports": {
+        "__dt__11Class_2_648Fv": "fn_2_669C",
+        "__dt__11Class_2_628Fv": "fn_2_6718"
+      }
+    },
+    "Destroy_00004068Vtable": {
+      "symbols": [
+        "__vt__11Class_2_46C"
+      ],
+      "exports": {
+        "__vt__11Class_2_46C": "lbl_2_data_46C"
+      },
+      "imports": {
+        "__dt__11Class_2_46CFv": "DestroyConsoleAgc"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Destroy_0000669CVtable": {
+      "symbols": [
+        "__vt__11Class_2_628"
+      ],
+      "exports": {
+        "__vt__11Class_2_628": "lbl_2_data_628"
+      },
+      "imports": {
+        "__dt__11Class_2_628Fv": "fn_2_6718"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Destroy_000063ACVtable": {
+      "symbols": [
+        "__vt__11Class_2_65C"
+      ],
+      "exports": {
+        "__vt__11Class_2_65C": "lbl_2_data_65C"
+      },
+      "imports": {
+        "__dt__11Class_2_65CFv": "fn_2_63AC"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Destroy_00000810Vtable": {
+      "symbols": [
+        "__vt__10Class_2_38"
+      ],
+      "exports": {
+        "__vt__10Class_2_38": "lbl_2_data_38"
+      },
+      "imports": {
+        "EndFrame__10Class_2_38FUl": "DefaultConsoleEndFrame",
+        "BeginFrame__10Class_2_38FUl": "DefaultConsoleBeginFrame",
+        "Leave__10Class_2_38Fv": "DefaultConsoleSceneLeave",
+        "__dt__10Class_2_38Fv": "fn_2_810"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Destroy_000065CCVtable": {
+      "symbols": [
+        "__vt__11Class_2_634",
+        "__vt__11Class_2_648"
+      ],
+      "exports": {
+        "__vt__11Class_2_634": "lbl_2_data_634",
+        "__vt__11Class_2_648": "lbl_2_data_648"
+      },
+      "imports": {
+        "Draw__11Class_2_634FUl": "SkipConsoleTaskDraw",
+        "Unlink__11Class_2_634Fv": "UnlinkConsoleDrawTask",
+        "__dt__11Class_2_634Fv": "fn_2_6628",
+        "Draw__11Class_2_648FUl": "DrawMenuTab",
+        "__dt__11Class_2_648Fv": "fn_2_669C"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

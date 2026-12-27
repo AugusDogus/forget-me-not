@@ -1,0 +1,102 @@
+{
+  "source": "game/methods/Leaf8000.cpp",
+  "units": {
+    "Leaf_800083A4": {
+      "symbols": [
+        "fn_800083A4"
+      ]
+    },
+    "Leaf_8000847C": {
+      "symbols": [
+        "fn_8000847C"
+      ]
+    },
+    "Leaf_80008500": {
+      "symbols": [
+        "fn_80008500",
+        "fn_80008504"
+      ]
+    },
+    "Leaf_8000856C": {
+      "symbols": [
+        "BeginMapItemBlink"
+      ]
+    },
+    "Leaf_80008618": {
+      "symbols": [
+        "fn_80008618",
+        "fn_8000861C",
+        "fn_80008620",
+        "fn_80008628",
+        "fn_8000862C",
+        "fn_80008630",
+        "fn_80008638",
+        "fn_8000863C"
+      ]
+    },
+    "Leaf_800086A0": {
+      "symbols": [
+        "fn_800086A0",
+        "fn_800086A8"
+      ]
+    },
+    "Leaf_80008F88": {
+      "symbols": [
+        "fn_80008F88",
+        "fn_80008F8C",
+        "fn_80008F90",
+        "fn_80008F94",
+        "fn_80008F98",
+        "fn_80008F9C",
+        "fn_80008FA0",
+        "fn_80008FA4",
+        "fn_80008FA8",
+        "fn_80008FAC"
+      ]
+    },
+    "Leaf_80009010": {
+      "symbols": [
+        "fn_80009010",
+        "fn_80009014"
+      ]
+    },
+    "Leaf_80009274": {
+      "symbols": [
+        "fn_80009274",
+        "fn_80009278",
+        "GetStoredItemTarget"
+      ]
+    },
+    "Leaf_8000A560": {
+      "symbols": [
+        "GetDefaultActorTarget"
+      ]
+    },
+    "Leaf_8000A7E0": {
+      "symbols": [
+        "ReceiveDefaultActorMessage"
+      ]
+    },
+    "Leaf_8000B0CC": {
+      "symbols": [
+        "ResetBaseScene"
+      ]
+    },
+    "Leaf_8000CC90": {
+      "symbols": [
+        "HandleDefaultTextNewLine"
+      ]
+    },
+    "Leaf_8000D214": {
+      "symbols": [
+        "BlockSystemReset",
+        "UnblockSystemReset"
+      ]
+    },
+    "Leaf_8000DC18": {
+      "symbols": [
+        "GetSaveLinkId"
+      ]
+    }
+  }
+}

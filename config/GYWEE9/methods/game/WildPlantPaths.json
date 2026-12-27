@@ -1,0 +1,19 @@
+{
+  "source": "game/WildPlantPaths.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "WildPlantPaths": {
+      "symbols": [
+        ".sdata"
+      ],
+      "exports": {
+        "wildPlantArchiveName": "lbl_80348800",
+        "wildPlantModelName": "lbl_80348804"
+      },
+      "imports": {
+        "wildPlantTreePath": "lbl_802C5778",
+        "wildPlantModelPath": "lbl_802C578C"
+      }
+    }
+  }
+}

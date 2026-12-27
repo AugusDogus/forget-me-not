@@ -1,0 +1,64 @@
+{
+  "source": "game/ResidentLocationMaps.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "ResidentHomes": {
+      "symbols": [
+        "residentHomes"
+      ],
+      "exports": {
+        "residentHomes": "lbl_802C44E0"
+      }
+    },
+    "ResidentLocationTargets": {
+      "symbols": [
+        "residentLocationTargets"
+      ],
+      "exports": {
+        "residentLocationTargets": "lbl_80255660"
+      }
+    },
+    "ResidentTraitSlots": {
+      "symbols": [
+        "residentTraitSlots"
+      ],
+      "exports": {
+        "residentTraitSlots": "lbl_802551D8"
+      }
+    },
+    "ResidentPreferences": {
+      "symbols": [
+        "nearbyResidentTargets",
+        "childLocationPreferences",
+        "childStatFactors"
+      ],
+      "exports": {
+        "nearbyResidentTargets": "lbl_8024EF3C",
+        "childLocationPreferences": "lbl_8024EFA8",
+        "childStatFactors": "lbl_8024EFC8"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "ResidentStatOrder": {
+      "symbols": [
+        "childStatOrder"
+      ],
+      "exports": {
+        "childStatOrder": "lbl_8034A420"
+      }
+    },
+    "ResidentChapterPercent": {
+      "symbols": [
+        "childChapterPercent"
+      ],
+      "exports": {
+        "childChapterPercent": "lbl_8034A438"
+      }
+    }
+  }
+}

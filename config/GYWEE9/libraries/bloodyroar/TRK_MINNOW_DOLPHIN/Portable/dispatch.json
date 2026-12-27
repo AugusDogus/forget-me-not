@@ -1,0 +1,29 @@
+{
+  "source": "libs/bloodyroar/src/TRK_MINNOW_DOLPHIN/Portable/dispatch.c",
+  "extra_cflags": [
+    "-rostr",
+    "-common off",
+    "-char signed",
+    "-pool off",
+    "-sdata 0",
+    "-sdata2 0"
+  ],
+  "units": {
+    "dispatch": {
+      "symbols": [
+        "TRKInitializeDispatcher"
+      ],
+      "imports": {
+        "gTRKDispatchTableSize": "lbl_80343DD8"
+      }
+    },
+    "dispatch_bss_80343DD8": {
+      "symbols": [
+        "gTRKDispatchTableSize"
+      ],
+      "exports": {
+        "gTRKDispatchTableSize": "lbl_80343DD8"
+      }
+    }
+  }
+}

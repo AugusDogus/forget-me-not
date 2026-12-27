@@ -1,0 +1,20 @@
+{
+  "source": "game/methods/Logic80059BF8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80059BF8": {
+      "symbols": [
+        "PlaceResidentAtLocation"
+      ],
+      "imports": {
+        "__vt__11MapResource": "lbl_802A8EB4",
+        "__vt__12MapSelection": "lbl_802A8EA8",
+        "SelectResidentMapKey": "Select__15IdMapControllerCFlPC9IdHistory",
+        "NodeAt__12MapSelectionCFUl": "NodeAt__15IdMapControllerCFUl"
+      }
+    }
+  }
+}

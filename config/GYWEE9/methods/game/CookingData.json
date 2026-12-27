@@ -1,0 +1,60 @@
+{
+  "source": "game/CookingData.cpp",
+  "compiler": "GC/1.3",
+  "units": {
+    "CookingData_800F73B8": {
+      "symbols": [
+        "__ct__14IngredientSlotFv",
+        "__dt__14IngredientSlotFv",
+        "Clear__14IngredientSlotFv",
+        "Accepts__14IngredientSlotCFlP15IngredientMatch",
+        "__ct__6RecipeFv",
+        "__dt__6RecipeFv",
+        "Read__6RecipeFPCUc",
+        "cookingSource",
+        "@103"
+      ],
+      "align": {
+        ".data": 8
+      }
+    },
+    "CookingData_800F7A28": {
+      "symbols": [
+        "Clear__6RecipeFv",
+        "Matches__6RecipeCFlll",
+        "Different__6RecipeCFll",
+        "__ct__11CookingDataFv",
+        "__dt__11CookingDataFv",
+        "Load__11CookingDataFv",
+        "Clear__11CookingDataFv",
+        "Read__11CookingDataFPCUc",
+        "InitFailures__11CookingDataFv",
+        "ClearFailures__11CookingDataFv",
+        "Choose__11CookingDataFllll",
+        "Result__11CookingDataCFv",
+        "Experience__11CookingDataCFv",
+        "NextStep__11CookingDataFPl",
+        "ResetSteps__11CookingDataFv",
+        "@239",
+        "@394",
+        "@395",
+        "cookingFile",
+        "@554",
+        "__vt__12FailedRecipe",
+        "__vt__11CookingData",
+        "__vt__6Recipe"
+      ],
+      "align": {
+        ".rodata": 4,
+        ".data": 4
+      }
+    },
+    "CookingData_800F8544": {
+      "symbols": [
+        "__ct__14IngredientRuleFv",
+        "__dt__12FailedRecipeFv",
+        "__ct__12FailedRecipeFv"
+      ]
+    }
+  }
+}

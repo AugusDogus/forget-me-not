@@ -1,0 +1,76 @@
+{
+  "source": "game/methods/Actions80096760.cpp",
+  "units": {
+    "Actions_80096760": {
+      "symbols": [
+        "UpdateRootCropGrowthStage4",
+        "UpdateRipeRootCropGrowth",
+        "UpdateFinalRootCropGrowth",
+        "UpdateTreeSeedGrowth",
+        "UpdateTreeSproutGrowth",
+        "UpdateTreeGrowthStage2",
+        "UpdateTreeGrowthStage3",
+        "UpdateOutOfSeasonTreeQuality"
+      ]
+    },
+    "Actions_80096998": {
+      "symbols": [
+        "DispatchUntilledPlotEvents",
+        "DispatchTilledPlotEvents",
+        "DispatchFoliageCropSeedEvents",
+        "DispatchFoliageCropSproutEvents",
+        "DispatchFoliageCropGrowthStage2Events",
+        "DispatchFoliageCropGrowthStage3Events",
+        "DispatchFoliageCropGrowthStage4Events",
+        "DispatchUnripeFoliageCropEvents",
+        "DispatchRipeFoliageCropEvents",
+        "DispatchLateFoliageCropEvents",
+        "DispatchFinalFoliageCropEvents",
+        "DispatchRootCropSeedEvents",
+        "DispatchRootCropSproutEvents",
+        "DispatchRootCropGrowthStage2Events",
+        "DispatchRootCropGrowthStage3Events",
+        "DispatchRootCropGrowthStage4Events",
+        "DispatchRipeRootCropEvents",
+        "DispatchFinalRootCropEvents",
+        "DispatchTreeSeedEvents",
+        "DispatchTreeSproutEvents",
+        "DispatchTreeGrowthStage2Events",
+        "DispatchTreeGrowthStage3Events"
+      ]
+    },
+    "Actions_8009EC10": {
+      "symbols": [
+        "AddCropFertilizer"
+      ]
+    },
+    "Actions_8009EC58": {
+      "symbols": [
+        "IsCropFertilizerFull"
+      ]
+    },
+    "Actions_8009F4FC": {
+      "symbols": [
+        "HasCropDriedOut"
+      ],
+      "imports": {
+        "ConstructCropItem": "__ct__8CropItemFl",
+        "GetCropDrynessLimit": "Value1A__8CropItemCFv",
+        "GetPackedArrayValue": "Get__11PackedArrayCFUl"
+      }
+    },
+    "Actions_8009F894": {
+      "symbols": [
+        "SetTilledPlotDays",
+        "HasTilledPlotExpired",
+        "ResetTreeLayerCycle"
+      ],
+      "imports": {
+        "ClearPackedArray": "Clear__11PackedArrayFv"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

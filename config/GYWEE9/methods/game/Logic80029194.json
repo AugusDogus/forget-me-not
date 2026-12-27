@@ -1,0 +1,63 @@
+{
+  "source": "game/methods/Logic80029194.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80029194": {
+      "symbols": [
+        "GetPlayerCarryMotionColumn"
+      ]
+    },
+    "Logic_8002923C": {
+      "symbols": [
+        "GetPlayerItemMotionColumn"
+      ]
+    },
+    "Logic_8002939C": {
+      "symbols": [
+        "SelectHorseActionMotion"
+      ]
+    },
+    "Logic_80029498": {
+      "symbols": [
+        "SelectCowActionMotion",
+        "@74"
+      ],
+      "exports": {
+        "@74": "jumptable_8029E694"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_80029580": {
+      "symbols": [
+        "SelectSheepGoatActionMotion"
+      ]
+    },
+    "Logic_80029788": {
+      "symbols": [
+        "SelectPoultryActionMotion"
+      ]
+    },
+    "Logic_8002986C": {
+      "symbols": [
+        "SelectDogMotionForState"
+      ]
+    },
+    "Logic_800298B4": {
+      "symbols": [
+        "SelectDogActionMotion",
+        "@162"
+      ],
+      "exports": {
+        "@162": "jumptable_8029E6E4"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "source": "wlp1/methods/Logic00042F24.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00042F24": {
+      "symbols": [
+        "OpenMovieFile"
+      ],
+      "imports": {
+        "movieReadScratch": "lbl_2_bss_A40",
+        "@49": "lbl_2_data_4680",
+        "@50": "lbl_2_rodata_17E0"
+      }
+    },
+    "Logic_0004326C": {
+      "symbols": [
+        "CalculateMovieBufferSize"
+      ]
+    },
+    "Logic_0004331C": {
+      "symbols": [
+        "SetMovieBuffer"
+      ]
+    },
+    "Logic_000434CC": {
+      "symbols": [
+        "PrepareMoviePlayback"
+      ],
+      "imports": {
+        "movieReadScratch": "lbl_2_bss_A40",
+        "movieReadyQueue": "lbl_2_bss_A80",
+        "movieReadyMessages": "lbl_2_bss_AC0",
+        "previousRetrace": "lbl_2_bss_AD0"
+      }
+    },
+    "Logic_00043918": {
+      "symbols": [
+        "HandleMovieRetrace"
+      ],
+      "imports": {
+        "previousRetrace": "lbl_2_bss_AD0"
+      }
+    },
+    "Logic_00043C38": {
+      "symbols": [
+        "IsNextMovieFrameDue"
+      ],
+      "imports": {
+        "@274": "lbl_2_rodata_17E4"
+      }
+    },
+    "Logic_00043D7C": {
+      "symbols": [
+        "DrawCurrentMovieFrame"
+      ]
+    },
+    "Logic_00042F24Data": {
+      "symbols": [
+        "@49"
+      ],
+      "exports": {
+        "@49": "lbl_2_data_4680"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_00042F24Constants": {
+      "symbols": [
+        "@50",
+        "@274"
+      ],
+      "exports": {
+        "@50": "lbl_2_rodata_17E0",
+        "@274": "lbl_2_rodata_17E4"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    }
+  }
+}

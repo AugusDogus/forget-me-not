@@ -1,0 +1,25 @@
+{
+  "source": "wlp1/methods/Leaf0007.cpp",
+  "units": {
+    "Leaf_00038700": {
+      "symbols": [
+        "AwaitCardMenuVerification"
+      ]
+    },
+    "Leaf_0003D2E8": {
+      "symbols": [
+        "DrawTitleScreenTask"
+      ]
+    },
+    "Leaf_0003E708": {
+      "symbols": [
+        "DrawLogoScreenTask"
+      ]
+    },
+    "Leaf_0003E7FC": {
+      "symbols": [
+        "BeforeLogoUpdate"
+      ]
+    }
+  }
+}

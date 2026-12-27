@@ -1,0 +1,156 @@
+{
+  "source": "game/methods/Logic80036F40.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Handlers_80034B44": {
+      "symbols": [
+        "FinishPlayerSceneEntry"
+      ],
+      "imports": {
+        "@116": "jumptable_802A7378"
+      }
+    },
+    "Logic_80036F40": {
+      "symbols": [
+        "SignalFailedPlayerMilking"
+      ],
+      "imports": {
+        "__vt__18SyosakuActionEvent": "lbl_802971C8",
+        "@142": "lbl_8034A1E0"
+      }
+    },
+    "Logic_800370A0": {
+      "symbols": [
+        "TryStartLivestockGuide"
+      ],
+      "imports": {
+        "@142": "lbl_8034A1E0",
+        "@394": "lbl_8034A240",
+        "@395": "lbl_8034A248",
+        "__vt__18SyosakuActionEvent": "lbl_802971C8"
+      }
+    },
+    "Logic_800372D8": {
+      "symbols": [
+        "UpdatePlayerGuidingPosition"
+      ],
+      "imports": {
+        "@142": "lbl_8034A1E0",
+        "@394": "lbl_8034A240",
+        "@395": "lbl_8034A248"
+      }
+    },
+    "Logic_80037564": {
+      "symbols": [
+        "SendLivestockGuidePose"
+      ],
+      "imports": {
+        "__vt__18SyosakuActionEvent": "lbl_802971C8",
+        "@142": "lbl_8034A1E0"
+      }
+    },
+    "Logic_8003796C": {
+      "symbols": [
+        "SignalPlayerItemLanding"
+      ],
+      "imports": {
+        "@190": "lbl_8034A1F8",
+        "__vt__18SyosakuActionEvent": "lbl_802971C8",
+        "@142": "lbl_8034A1E0"
+      }
+    },
+    "Logic_80037BD8": {
+      "symbols": [
+        "RequestPlayerRecordChange"
+      ],
+      "imports": {
+        "__vt__18SyosakuActionEvent": "lbl_802971C8",
+        "@142": "lbl_8034A1E0"
+      }
+    },
+    "Logic_80037CDC": {
+      "symbols": [
+        "InsertHeldMusicRecord"
+      ],
+      "imports": {
+        "__vt__18SyosakuActionEvent": "lbl_802971C8",
+        "@142": "lbl_8034A1E0"
+      }
+    },
+    "Logic_80037E34": {
+      "symbols": [
+        "FinishPlayerRecordReturn"
+      ],
+      "imports": {
+        "__vt__18SyosakuActionEvent": "lbl_802971C8",
+        "@142": "lbl_8034A1E0"
+      }
+    },
+    "Logic_80037F04": {
+      "symbols": [
+        "CompletePlayerCropToolAction"
+      ],
+      "imports": {
+        "__vt__18SyosakuActionEvent": "lbl_802971C8",
+        "@142": "lbl_8034A1E0"
+      }
+    },
+    "Logic_80037FE4": {
+      "symbols": [
+        "RequestPlayerBoxItem"
+      ],
+      "imports": {
+        "__vt__18SyosakuActionEvent": "lbl_802971C8",
+        "@142": "lbl_8034A1E0"
+      }
+    },
+    "Logic_800380FC": {
+      "symbols": [
+        "FinishEmptyHandedPickup"
+      ],
+      "imports": {
+        "__vt__18SyosakuActionEvent": "lbl_802971C8",
+        "@142": "lbl_8034A1E0"
+      }
+    },
+    "Logic_80038214": {
+      "symbols": [
+        "FinishMountedPlayerIdle"
+      ],
+      "imports": {
+        "__vt__18SyosakuActionEvent": "lbl_802971C8",
+        "@142": "lbl_8034A1E0"
+      }
+    },
+    "PlayerStateSwitch": {
+      "symbols": [
+        "@116",
+        "__vt__18SyosakuActionEvent"
+      ],
+      "exports": {
+        "@116": "jumptable_802A7378"
+      },
+      "weak_exports": {
+        "__vt__18SyosakuActionEvent": "lbl_802971C8"
+      },
+      "imports": {
+        "__dt__18SyosakuActionEventFv": "fn_800063F4"
+      },
+      "pooled_data": true
+    },
+    "Constants_8034A240": {
+      "symbols": [
+        "@394",
+        "@395"
+      ],
+      "exports": {
+        "@394": "lbl_8034A240",
+        "@395": "lbl_8034A248"
+      }
+    }
+  }
+}

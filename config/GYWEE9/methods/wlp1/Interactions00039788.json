@@ -1,0 +1,27 @@
+{
+  "source": "wlp1/methods/Interactions00039788.cpp",
+  "units": {
+    "Interactions_00039788": {
+      "symbols": [
+        "SelectCardChannel"
+      ]
+    },
+    "Interactions_00039C5C": {
+      "symbols": [
+        "SelectCardSaveSlot"
+      ]
+    },
+    "Interactions_0003DF0C": {
+      "symbols": [
+        "QueueTitleScreenDraw"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

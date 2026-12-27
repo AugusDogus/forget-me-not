@@ -1,0 +1,66 @@
+{
+  "source": "game/RenderState.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "EraseViewState": {
+      "symbols": [
+        "lastErasePosition",
+        "lastEraseDirection"
+      ],
+      "exports": {
+        "lastErasePosition": "lbl_802FC258",
+        "lastEraseDirection": "lbl_802FC264"
+      }
+    },
+    "StarColors": {
+      "symbols": [
+        "starColors"
+      ],
+      "exports": {
+        "starColors": "starDrawColors"
+      }
+    },
+    "BillboardRotation": {
+      "symbols": [
+        "billboardRotation"
+      ],
+      "exports": {
+        "billboardRotation": "plantBillboardRotation"
+      }
+    },
+    "SavedProjection": {
+      "symbols": [
+        "savedProjection"
+      ],
+      "exports": {
+        "savedProjection": "lbl_80315600"
+      }
+    },
+    "MaterialBindings": {
+      "symbols": [
+        "materialTextures",
+        "materialMatrices",
+        "materialColors",
+        "materialTexCoordSources"
+      ],
+      "exports": {
+        "materialTextures": "materialTextureSlots",
+        "materialMatrices": "materialTextureMatrices",
+        "materialColors": "materialTevColors",
+        "materialTexCoordSources": "materialShaderOptions"
+      }
+    },
+    "ProjectionShaderState": {
+      "symbols": [
+        "eraseProjection",
+        "eraseTextureMatrix",
+        "tileEdgeTexture"
+      ],
+      "exports": {
+        "eraseProjection": "lbl_803179C0",
+        "eraseTextureMatrix": "lbl_803179F0",
+        "tileEdgeTexture": "lbl_80317A20"
+      }
+    }
+  }
+}

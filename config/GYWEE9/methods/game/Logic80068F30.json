@@ -1,0 +1,88 @@
+{
+  "source": "game/methods/Logic80068F30.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80068F30": {
+      "symbols": [
+        "HandleResidentSequenceMotionEvent"
+      ]
+    },
+    "Logic_800694C4": {
+      "symbols": [
+        "__ct__14Class_802AAAF4FRC14Class_802AAAF4"
+      ],
+      "exports": {
+        "__ct__14Class_802AAAF4FRC14Class_802AAAF4": "fn_800694C4"
+      },
+      "imports": {
+        "__vt__14Class_802971E0": "saveRecordVTable",
+        "__vt__14Class_802AAAF4": "lbl_802AAAF4",
+        "__vt__14Class_80297B2C": "__vt__10BitMask<3>",
+        "__vt__14Class_802A973C": "lbl_802A973C",
+        "__vt__14Class_802A9730": "lbl_802A9730"
+      }
+    },
+    "Logic_800697AC": {
+      "symbols": [
+        "__dt__14Class_802A96F8Fv"
+      ],
+      "exports": {
+        "__dt__14Class_802A96F8Fv": "fn_800697AC"
+      },
+      "imports": {
+        "__vt__14Class_802A96F8": "lbl_802A96F8",
+        "__vt__14ResidentAction": "lbl_802A9AC4"
+      }
+    },
+    "ResidentAction13Table": {
+      "symbols": [
+        "__vt__14Class_802A96F8"
+      ],
+      "exports": {
+        "__vt__14Class_802A96F8": "lbl_802A96F8"
+      },
+      "imports": {
+        "__dt__14Class_802A96F8Fv": "fn_800697AC",
+        "Finished__14ResidentActionFv": "IsDefaultResidentActionFinished",
+        "Handle__14Class_802A96F8FUl": "HandleResidentSequenceExitOverride",
+        "Change__14Class_802A96F8FUl": "TryFinishResidentSequenceExit",
+        "Interrupt__14ResidentActionFUl": "InterruptDefaultResidentAction",
+        "Advance__14ResidentActionFb": "AdvanceDefaultResidentAction",
+        "Update__14ResidentActionFv": "DefaultResidentActionUpdate",
+        "Event__14ResidentActionFPv": "HandleDefaultResidentActionEvent",
+        "Test__14ResidentActionFv": "TestDefaultResidentAction",
+        "Ready__14ResidentActionFv": "IsDefaultResidentActionReady",
+        "Busy__14ResidentActionFv": "IsDefaultResidentActionBusy",
+        "Query__14Class_802A96F8FPv": "QueryResidentSequenceExitTarget"
+      }
+    },
+    "ResidentBitTables": {
+      "symbols": [
+        "__vt__14Class_802A9730",
+        "__vt__14Class_802A973C",
+        "__vt__14Class_80297B2C",
+        "__vt__10PackedBits",
+        "__vt__8GameTime",
+        "__vt__14Class_802971E0"
+      ],
+      "exports": {
+        "__vt__14Class_802A9730": "lbl_802A9730",
+        "__vt__14Class_802A973C": "lbl_802A973C"
+      },
+      "imports": {
+        "__dt__14Class_802A9730Fv": "fn_800696AC",
+        "__dt__14Class_802A973CFv": "fn_8006972C",
+        "__dt__14Class_80297B2CFv": "__dt__10BitMask<3>Fv",
+        "__dt__14Class_802971E0Fv": "fn_800063AC"
+      },
+      "weak_exports": {
+        "__vt__14Class_80297B2C": "__vt__10BitMask<3>",
+        "__vt__14Class_802971E0": "saveRecordVTable"
+      },
+      "pooled_data": true
+    }
+  }
+}

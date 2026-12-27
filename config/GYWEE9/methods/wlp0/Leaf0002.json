@@ -1,0 +1,25 @@
+{
+  "source": "wlp0/methods/Leaf0002.cpp",
+  "units": {
+    "Leaf_00010C38": {
+      "symbols": [
+        "SetBoardSpriteEnabled"
+      ]
+    },
+    "Leaf_00012438": {
+      "symbols": [
+        "fn_1_12438"
+      ]
+    },
+    "Leaf_00012570": {
+      "symbols": [
+        "fn_1_12570"
+      ]
+    },
+    "Leaf_0001280C": {
+      "symbols": [
+        "BeginBoardCaptureReveal"
+      ]
+    }
+  }
+}

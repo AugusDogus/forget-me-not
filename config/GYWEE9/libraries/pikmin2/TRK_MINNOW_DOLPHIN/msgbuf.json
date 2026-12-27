@@ -1,0 +1,65 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/TRK_MINNOW_DOLPHIN/msgbuf.c",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-str reuse,readonly",
+    "-inline deferred",
+    "-sdata 0",
+    "-sdata2 0"
+  ],
+  "units": {
+    "msgbuf": {
+      "symbols": [
+        "TRKReadBuffer_ui32",
+        "TRKReadBuffer_ui8",
+        "TRKReadBuffer1_ui64",
+        "TRKReadBuffer1_ui32"
+      ]
+    },
+    "msgbuf_2": {
+      "symbols": [
+        "TRKReadBuffer1_ui8"
+      ]
+    },
+    "msgbuf_3": {
+      "symbols": [
+        "TRKAppendBuffer_ui8"
+      ]
+    },
+    "msgbuf_4": {
+      "symbols": [
+        "TRKReadBuffer",
+        "TRKAppendBuffer",
+        "TRKSetBufferPosition"
+      ]
+    },
+    "msgbuf_5": {
+      "symbols": [
+        "TRKReleaseBuffer",
+        "TRKGetBuffer",
+        "TRKGetFreeBuffer",
+        "TRKInitializeMessageBuffers"
+      ],
+      "imports": {
+        "@362": "lbl_80296B20",
+        "gTRKMsgBufs": "lbl_80342410"
+      }
+    },
+    "msgbuf_rodata_80296B20": {
+      "symbols": [
+        "@362"
+      ],
+      "exports": {
+        "@362": "lbl_80296B20"
+      }
+    },
+    "msgbuf_bss_80342410": {
+      "symbols": [
+        "gTRKMsgBufs"
+      ],
+      "exports": {
+        "gTRKMsgBufs": "lbl_80342410"
+      }
+    }
+  }
+}

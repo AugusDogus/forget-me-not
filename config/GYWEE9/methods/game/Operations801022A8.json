@@ -1,0 +1,83 @@
+{
+  "source": "game/methods/Operations801022A8.cpp",
+  "units": {
+    "Operations_801022A8": {
+      "symbols": [
+        "CloseDialogueWindow"
+      ]
+    },
+    "Operations_80102684": {
+      "symbols": [
+        "ConstructStandardMessagePanel",
+        "ConstructAlternateMessagePanel"
+      ],
+      "imports": {
+        "@27": "lbl_8034AECC",
+        "@28": "lbl_8034AEC8",
+        "@29": "lbl_8034AEE0",
+        "@30": "lbl_8034AEE4",
+        "@31": "lbl_8034AEE8"
+      }
+    },
+    "Operations_80105414": {
+      "symbols": [
+        "UpdateChoiceMenuOpening"
+      ]
+    },
+    "Operations_8010575C": {
+      "symbols": [
+        "ConstructPagedItemMenu"
+      ]
+    },
+    "Operations_80108578": {
+      "symbols": [
+        "StepOrbitCameraPitch"
+      ]
+    },
+    "Operations_80108F3C": {
+      "symbols": [
+        "UpdateEventScene",
+        "SetEventMoneyPanelVisible"
+      ],
+      "imports": {
+        "ClearPackedArray": "Clear__11PackedArrayFv",
+        "SetGameFrameCallback": "SetFrameCallback__FPFv_v",
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl",
+        "@131": "lbl_8034AFC0",
+        "@132": "lbl_8034AFC4"
+      }
+    },
+    "Operations_8010B438": {
+      "symbols": [
+        "DrawEventMoneyPanel"
+      ]
+    },
+    "Constants_8034AEE0": {
+      "symbols": [
+        "@29",
+        "@30",
+        "@31"
+      ],
+      "exports": {
+        "@29": "lbl_8034AEE0",
+        "@30": "lbl_8034AEE4",
+        "@31": "lbl_8034AEE8"
+      }
+    },
+    "Constants_8034AFC0": {
+      "symbols": [
+        "@131",
+        "@132"
+      ],
+      "exports": {
+        "@131": "lbl_8034AFC0",
+        "@132": "lbl_8034AFC4"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

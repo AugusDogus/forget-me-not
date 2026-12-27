@@ -1,0 +1,10 @@
+{
+  "source": "libs/mkdd/libs/dolphin/ar/arq.c",
+  "units": {
+    "arq_801C3A58": {
+      "symbols": [
+        "__ARQCallbackHack"
+      ]
+    }
+  }
+}

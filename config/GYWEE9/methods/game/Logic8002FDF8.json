@@ -1,0 +1,190 @@
+{
+  "source": "game/methods/Logic8002FDF8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8002FDF8": {
+      "symbols": [
+        "__ct__11PlayerActorFv",
+        "@80"
+      ],
+      "exports": {
+        "__ct__11PlayerActorFv": "fn_8002FDF8",
+        "@80": "lbl_8024EC4C"
+      },
+      "imports": {
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__ct__15PositionedActorFlll": "fn_80010904",
+        "__vt__11PlayerActor": "lbl_8029FF18",
+        "@307": "lbl_8034A158",
+        "__ct__18PlayerActorOverlayFv": "fn_80082B94",
+        "__ct__12PlayerEffectFv": "ConstructWaypointPath",
+        "__vt__10PlayerPath": "lbl_802A00C8",
+        "@308": "lbl_8034A15C",
+        "__vt__15PlayerMapObject": "__vt__15LinkedMapObject",
+        "@309": "lbl_8034A160",
+        "__vt__11ItemMessage": "lbl_802971C8"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "Logic_800305A4": {
+      "symbols": [
+        "__dt__11PlayerActorFv"
+      ],
+      "exports": {
+        "__dt__11PlayerActorFv": "DestroyPlayerActor"
+      },
+      "imports": {
+        "__vt__11PlayerActor": "lbl_8029FF18",
+        "__vt__15PlayerMapObject": "__vt__15LinkedMapObject",
+        "__vt__10PlayerPath": "lbl_802A00C8",
+        "__dt__12PlayerEffectFv": "fn_8012D564",
+        "__dt__18PlayerActorOverlayFv": "DestroyCommandSlotDisplay",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "__dt__15PositionedActorFv": "DestroyPositionedActor",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50"
+      }
+    },
+    "Directions_80032E38": {
+      "symbols": [
+        "__sinit_Logic8002FDF8_cpp",
+        "playerNorth",
+        "playerSouth",
+        "playerWest",
+        "playerEast",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_Logic8002FDF8_cpp": "__sinit_Directions_80032E38_cpp",
+        "...data.0": "directions_8029FDE0"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "PlayerActorVtable": {
+      "symbols": [
+        "__vt__11PlayerActor",
+        "__vt__20ListNode<9ItemGroup>",
+        "__vt__9ItemGroup",
+        "__vt__23ListNode<11ItemGroup14>",
+        "__vt__11ItemGroup14",
+        "__vt__23ListNode<11ItemGroup59>",
+        "__vt__11ItemGroup59",
+        "__vt__11LinkedActor",
+        "__vt__15PositionedActor",
+        "__vt__11ItemMessage",
+        "__vt__9RoomGroup"
+      ],
+      "pooled_data": true,
+      "exports": {
+        "__vt__11PlayerActor": "lbl_8029FF18"
+      },
+      "weak_exports": {
+        "__vt__20ListNode<9ItemGroup>": "lbl_8029784C",
+        "__vt__9ItemGroup": "lbl_80297858",
+        "__vt__23ListNode<11ItemGroup14>": "lbl_80297878",
+        "__vt__11ItemGroup14": "lbl_80297884",
+        "__vt__23ListNode<11ItemGroup59>": "lbl_802978A4",
+        "__vt__11ItemGroup59": "lbl_802978B0",
+        "__vt__11LinkedActor": "lbl_802978D0",
+        "__vt__15PositionedActor": "lbl_80297908",
+        "__vt__11ItemMessage": "lbl_802971C8"
+      },
+      "imports": {
+        "__dt__11PlayerActorFv": "DestroyPlayerActor",
+        "@24@__dt__11PlayerActorFv": "fn_80032EE8",
+        "@48@__dt__11PlayerActorFv": "fn_80032F2C",
+        "@112@__dt__11PlayerActorFv": "fn_80032F74",
+        "@112@BeginUpdate__11PlayerActorFUl": "fn_80032F44",
+        "@112@EndUpdate__11PlayerActorFUl": "fn_80032F3C",
+        "@112@Tick__11PlayerActorFUl": "fn_80032F34",
+        "@136@__dt__11PlayerActorFv": "fn_80032F54",
+        "@136@Draw__11PlayerActorFUl": "fn_80032F4C",
+        "@160@__dt__11PlayerActorFv": "fn_80032F64",
+        "@160@LateUpdate__11PlayerActorFUl": "fn_80032F5C",
+        "@184@__dt__11PlayerActorFv": "fn_80032F6C",
+        "Tick__11PlayerActorFUl": "TickPlayerActor",
+        "BeginUpdate__11PlayerActorFUl": "BeginPlayerActorUpdate",
+        "EndUpdate__11PlayerActorFUl": "EndPlayerActorUpdate",
+        "LateUpdate__11PlayerActorFUl": "LateUpdatePlayerActor",
+        "Draw__11PlayerActorFUl": "DrawPlayerActor",
+        "Receive__11PlayerActorFP11ItemMessage": "ReceivePlayerActorMessage",
+        "GetTarget__11PlayerActorFP8TargetId": "GetPlayerActorTarget",
+        "@5560@16@__dt__11PlayerActorFv": "fn_80032F18",
+        "@5560@16@Receive__11PlayerActorFP11ItemMessage": "fn_80032EF0",
+        "@5560@16@GetTarget__11PlayerActorFP8TargetId": "fn_80032F04",
+        "__dt__20ListNode<9ItemGroup>Fv": "fn_800096B8",
+        "__dt__9ItemGroupFv": "DestroyActorIdLink",
+        "@24@16@__dt__9ItemGroupFv": "fn_8000A098",
+        "Receive__11EventTargetFP11ItemMessage": "ReceiveDefaultActorMessage",
+        "GetTarget__7ActorIdFP8TargetId": "GetDefaultActorTarget",
+        "__dt__23ListNode<11ItemGroup14>Fv": "fn_80009714",
+        "__dt__11ItemGroup14Fv": "DestroyActorTypeLink",
+        "@24@16@__dt__11ItemGroup14Fv": "fn_8000A084",
+        "__dt__23ListNode<11ItemGroup59>Fv": "fn_80009770",
+        "__dt__11ItemGroup59Fv": "DestroyActorAreaLink",
+        "@64@16@__dt__11ItemGroup59Fv": "fn_8000A070",
+        "__dt__11LinkedActorFv": "DestroyLinkedActor",
+        "@24@__dt__11LinkedActorFv": "fn_8000A04C",
+        "@48@__dt__11LinkedActorFv": "fn_8000A068",
+        "@112@16@__dt__11LinkedActorFv": "fn_8000A054",
+        "__dt__15PositionedActorFv": "DestroyPositionedActor",
+        "@24@__dt__15PositionedActorFv": "fn_8000A028",
+        "@48@__dt__15PositionedActorFv": "fn_8000A044",
+        "@112@16@__dt__15PositionedActorFv": "fn_8000A030",
+        "__dt__11ItemMessageFv": "fn_800063F4"
+      }
+    },
+    "PlayerPathVtable": {
+      "symbols": [
+        "__vt__10PlayerPath",
+        "__vt__4Task",
+        "__vt__11TaskControl",
+        "__vt__10UpdateTask",
+        "__vt__22ListNode<10UpdateTask>",
+        "__vt__8DrawTask",
+        "__vt__19ListNode<8DrawTask>",
+        "__vt__13ScheduledTask",
+        "__vt__25ListNode<13ScheduledTask>",
+        "__vt__7ActorId",
+        "__vt__11EventTarget"
+      ],
+      "pooled_data": true,
+      "exports": {
+        "__vt__10PlayerPath": "lbl_802A00C8"
+      },
+      "weak_exports": {
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50"
+      },
+      "imports": {
+        "__dt__10PlayerPathFv": "fn_80032DF0",
+        "__dt__7ActorIdFv": "fn_8000A504",
+        "Receive__11EventTargetFP11ItemMessage": "ReceiveDefaultActorMessage",
+        "GetTarget__7ActorIdFP8TargetId": "GetDefaultActorTarget",
+        "__dt__11EventTargetFv": "fn_8000A798"
+      }
+    },
+    "Constants_8034A158": {
+      "symbols": [
+        "@307",
+        "@308",
+        "@309"
+      ],
+      "exports": {
+        "@307": "lbl_8034A158",
+        "@308": "lbl_8034A15C",
+        "@309": "lbl_8034A160"
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "source": "game/methods/Actions801525C8.cpp",
+  "units": {
+    "Actions_8015C858": {
+      "symbols": [
+        "QueueActorShadowDraw"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Actions_8015DA1C": {
+      "symbols": [
+        "LoadScenePetTextures",
+        "IsTemporaryPetRoom",
+        "ReleaseScenePetTextures",
+        "HasSavedPet"
+      ]
+    },
+    "Actions_8015F120": {
+      "symbols": [
+        "DrawCatActor"
+      ]
+    },
+    "Actions_8015F544": {
+      "symbols": [
+        "ResetPetMotionForHiding"
+      ]
+    },
+    "Actions_8015F940": {
+      "symbols": [
+        "DestroyActorMotionPose"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "source": "libs/kero/src/MSL/uart_console_io.c",
+  "units": {
+    "uart_console_io_8023A474": {
+      "symbols": [
+        "__write_console"
+      ],
+      "imports": {
+        "initialized$31": "lbl_80349E20"
+      }
+    },
+    "uart_console_io_sbss_80349E20": {
+      "symbols": [
+        "initialized$31"
+      ],
+      "exports": {
+        "initialized$31": "lbl_80349E20"
+      }
+    }
+  }
+}

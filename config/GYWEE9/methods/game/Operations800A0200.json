@@ -1,0 +1,52 @@
+{
+  "source": "game/methods/Operations800A0200.cpp",
+  "units": {
+    "Operations_800A0200": {
+      "symbols": [
+        "ConstructCropSlot"
+      ]
+    },
+    "Operations_800A6A48": {
+      "symbols": [
+        "UpdateHorseReverseSpeed"
+      ],
+      "imports": {
+        "@44": "lbl_8034A88C",
+        "@45": "lbl_8034A898"
+      }
+    },
+    "Operations_800AD910": {
+      "symbols": [
+        "UpdateHorseBraking"
+      ],
+      "imports": {
+        "@51": "lbl_8034A95C"
+      }
+    },
+    "Operations_800AFCA0": {
+      "symbols": [
+        "ApplyHorseTalkInteraction"
+      ]
+    },
+    "Operations_800AFE50": {
+      "symbols": [
+        "ApplyHorsePetInteraction"
+      ]
+    },
+    "Constants_8034A95C": {
+      "symbols": [
+        "@51"
+      ],
+      "exports": {
+        "@51": "lbl_8034A95C"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

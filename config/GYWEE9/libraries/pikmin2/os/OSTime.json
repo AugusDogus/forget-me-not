@@ -1,0 +1,12 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/os/OSTime.c",
+  "units": {
+    "OSTime": {
+      "symbols": [
+        "OSGetTime",
+        "OSGetTick",
+        "__OSGetSystemTime"
+      ]
+    }
+  }
+}

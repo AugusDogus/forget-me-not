@@ -1,0 +1,31 @@
+{
+  "source": "game/methods/Handlers801912A8.cpp",
+  "units": {
+    "Handlers_801912A8": {
+      "symbols": [
+        "BeginTextureRender"
+      ],
+      "imports": {
+        "@17": "lbl_8034BC48",
+        "@20": "lbl_8034BC50",
+        "@18": "lbl_8034BC4C"
+      }
+    },
+    "Constants_8034BC48": {
+      "symbols": [
+        "@17",
+        "@18",
+        "@20"
+      ],
+      "exports": {
+        "@17": "lbl_8034BC48",
+        "@18": "lbl_8034BC4C",
+        "@20": "lbl_8034BC50"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

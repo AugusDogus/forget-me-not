@@ -1,0 +1,77 @@
+{
+  "source": "game/methods/Logic801A781C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_801A781C": {
+      "symbols": [
+        "AddDiffuseLight",
+        "lightCount",
+        "diffuseLightMask",
+        "specularLightMask",
+        "alphaLightMask",
+        "lbl_80349558",
+        "ambientLight",
+        "lightingEnabled",
+        "alphaLightMode",
+        "specularOverride",
+        "specularIntensity",
+        "specularAmount",
+        "@13",
+        "@33",
+        "@82"
+      ],
+      "exports": {
+        "@13": "lbl_8034BDD0",
+        "@33": "lbl_8034BDD4",
+        "@82": "lbl_8034BDD8"
+      },
+      "align": {
+        ".sbss": 4,
+        "alphaLightMode": 4,
+        "specularAmount": 4,
+        ".sdata2": 4
+      }
+    },
+    "Logic_801A78FC": {
+      "symbols": [
+        "AddSpecularLight",
+        "specularLights"
+      ],
+      "align": {
+        ".bss": 4
+      }
+    },
+    "Logic_801A7A38": {
+      "symbols": [
+        "AddAlphaLight"
+      ],
+      "imports": {
+        "@13": "lbl_8034BDD0",
+        "@33": "lbl_8034BDD4"
+      }
+    },
+    "Logic_801A7AFC": {
+      "symbols": [
+        "SetAmbientLighting"
+      ]
+    },
+    "Logic_801A7BA4": {
+      "symbols": [
+        "ConfigureDisplayLightChannels"
+      ]
+    },
+    "Logic_801A7CB4": {
+      "symbols": [
+        "ApplySpecularLighting"
+      ],
+      "imports": {
+        "@82": "lbl_8034BDD8",
+        "@13": "lbl_8034BDD0",
+        "@33": "lbl_8034BDD4"
+      }
+    }
+  }
+}

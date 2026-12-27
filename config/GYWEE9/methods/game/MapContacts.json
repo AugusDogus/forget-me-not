@@ -1,0 +1,57 @@
+{
+  "source": "game/MapContacts.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "MapContacts": {
+      "symbols": [
+        "__dt__11MapContactsFv",
+        "Clear__11MapContactsFv",
+        "gMapContacts",
+        "@9",
+        "mapContacts"
+      ],
+      "align": {
+        ".sbss": 4,
+        ".bss": 4
+      },
+      "exports": {
+        "@9": "lbl_802FC880"
+      }
+    },
+    "MapContacts_80176DAC": {
+      "symbols": [
+        "Detach__22ListNode<10MapContact>Fv"
+      ]
+    },
+    "MapContacts_80176E0C": {
+      "symbols": [
+        "ClearLinks__27IntrusiveList<10MapContact>Fv",
+        "InsertAfter__22ListNode<10MapContact>FP22ListNode<10MapContact>",
+        "__sinit_MapContacts_cpp",
+        "__dt__27IntrusiveList<10MapContact>Fv",
+        ".ctors",
+        "__vt__27IntrusiveList<10MapContact>"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__sinit_MapContacts_cpp": "__sinit_MapContacts_cpp"
+      },
+      "imports": {
+        "@9": "lbl_802FC880"
+      }
+    },
+    "MapContactsVtable": {
+      "symbols": [
+        "__vt__11MapContacts"
+      ],
+      "align": {
+        ".data": 8
+      }
+    }
+  }
+}

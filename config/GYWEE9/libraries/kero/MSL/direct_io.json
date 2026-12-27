@@ -1,0 +1,10 @@
+{
+  "source": "libs/kero/src/MSL/direct_io.c",
+  "units": {
+    "direct_io_802377E0": {
+      "symbols": [
+        "fwrite"
+      ]
+    }
+  }
+}

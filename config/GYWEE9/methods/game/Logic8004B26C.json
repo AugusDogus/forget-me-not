@@ -1,0 +1,43 @@
+{
+  "source": "game/methods/Logic8004B26C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8004B26C": {
+      "symbols": [
+        "__ct__12PlayerStatusFv"
+      ],
+      "exports": {
+        "__ct__12PlayerStatusFv": "fn_8004B26C"
+      },
+      "imports": {
+        "__vt__10SaveRecord": "saveRecordVTable",
+        "__vt__12PlayerStatus": "lbl_802A7AC8",
+        "__ct__8Gauge<s>Fv": "ConstructShortGauge",
+        "__vt__9Timestamp": "lbl_80297E90"
+      }
+    },
+    "Logic_8004BACC": {
+      "symbols": [
+        "ApplyPlayerShortRest"
+      ]
+    },
+    "Logic_8004BD54": {
+      "symbols": [
+        "UpdatePlayerRestRecovery"
+      ]
+    },
+    "Logic_8004BFA4": {
+      "symbols": [
+        "ApplyItemMoodEffect"
+      ]
+    },
+    "Logic_8004C0FC": {
+      "symbols": [
+        "ScheduleTimedPlayerSleep"
+      ]
+    }
+  }
+}

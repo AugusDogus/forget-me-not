@@ -1,0 +1,31 @@
+{
+  "source": "wlp0/methods/Logic00005E74.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00005E74": {
+      "symbols": [
+        "UpdateBoardTurn<1>__FP10SceneBoardP10StateEvent"
+      ],
+      "exports": {
+        "UpdateBoardTurn<1>__FP10SceneBoardP10StateEvent": "UpdateRedBoardTurn"
+      },
+      "imports": {
+        "sceneBoardTable": "lbl_1_data_814"
+      }
+    },
+    "Logic_0000648C": {
+      "symbols": [
+        "UpdateBoardTurn<0>__FP10SceneBoardP10StateEvent"
+      ],
+      "exports": {
+        "UpdateBoardTurn<0>__FP10SceneBoardP10StateEvent": "UpdateBlueBoardTurn"
+      },
+      "imports": {
+        "sceneBoardTable": "lbl_1_data_814"
+      }
+    }
+  }
+}

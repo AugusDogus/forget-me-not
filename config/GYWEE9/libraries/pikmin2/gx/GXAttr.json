@@ -1,0 +1,58 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/gx/GXAttr.c",
+  "units": {
+    "GXAttr": {
+      "symbols": [
+        "GXSetVtxDesc",
+        "__GXSetVCD",
+        "__GXCalculateVLim",
+        "GXClearVtxDesc",
+        "GXSetVtxAttrFmt",
+        "GXSetVtxAttrFmtv",
+        "__GXSetVAT",
+        "GXSetArray",
+        "GXInvalidateVtxCache",
+        "GXSetTexCoordGen2",
+        "GXSetNumTexGens"
+      ],
+      "imports": {
+        "@125": "jumptable_802E1BE8",
+        "@153": "jumptable_802E1C2C",
+        "@236": "jumptable_802E1C8C",
+        "@237": "jumptable_802E1C70",
+        "@62": "jumptable_802E1B80",
+        "tbl1$76": "lbl_80348C60",
+        "tbl2$77": "lbl_80348C64",
+        "tbl3$78": "lbl_80348C68"
+      }
+    },
+    "GXAttr_data_802E1B80": {
+      "symbols": [
+        "@62",
+        "@125",
+        "@153",
+        "@237",
+        "@236"
+      ],
+      "exports": {
+        "@62": "jumptable_802E1B80",
+        "@125": "jumptable_802E1BE8",
+        "@153": "jumptable_802E1C2C",
+        "@237": "jumptable_802E1C70",
+        "@236": "jumptable_802E1C8C"
+      }
+    },
+    "GXAttr_sdata_80348C60": {
+      "symbols": [
+        "tbl1$76",
+        "tbl2$77",
+        "tbl3$78"
+      ],
+      "exports": {
+        "tbl1$76": "lbl_80348C60",
+        "tbl2$77": "lbl_80348C64",
+        "tbl3$78": "lbl_80348C68"
+      }
+    }
+  }
+}

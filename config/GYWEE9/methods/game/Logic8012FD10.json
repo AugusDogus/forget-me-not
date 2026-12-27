@@ -1,0 +1,181 @@
+{
+  "source": "game/methods/Logic8012FD10.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_8012FD10": {
+      "symbols": [
+        "CalculateSunLightAngle"
+      ],
+      "imports": {
+        "@62": "lbl_8034B1E8",
+        "@58": "lbl_8034B1E0",
+        "@59": "lbl_8034B1FC",
+        "@60": "lbl_8034B200",
+        "sunAngles__8DayLight": "lbl_802C1264"
+      }
+    },
+    "Logic_8012FE30": {
+      "symbols": [
+        "CalculateMoonLightAngle"
+      ],
+      "imports": {
+        "@62": "lbl_8034B1E8",
+        "@58": "lbl_8034B1E0",
+        "@59": "lbl_8034B1FC",
+        "@60": "lbl_8034B200",
+        "moonAngles__8DayLight": "lbl_802C12B4"
+      }
+    },
+    "Logic_8012FFFC": {
+      "symbols": [
+        "CalculateSkyOrbitPosition"
+      ],
+      "imports": {
+        "@96": "lbl_8034B204",
+        "@58": "lbl_8034B1E0"
+      }
+    },
+    "Logic_80130120": {
+      "symbols": [
+        "CalculateWeatherBrightness"
+      ],
+      "imports": {
+        "@58": "lbl_8034B1E0",
+        "@106": "lbl_8034B208",
+        "weatherBrightness": "lbl_802548F8"
+      }
+    },
+    "Logic_80130194": {
+      "symbols": [
+        "CalculateWeatherFog"
+      ],
+      "imports": {
+        "@58": "lbl_8034B1E0",
+        "@106": "lbl_8034B208",
+        "weatherFog": "lbl_80254910"
+      }
+    },
+    "Logic_80130208": {
+      "symbols": [
+        "CalculateDaylightStrength"
+      ],
+      "imports": {
+        "@139": "lbl_8034B210",
+        "@137": "lbl_8034B20C",
+        "@106": "lbl_8034B208",
+        "@58": "lbl_8034B1E0",
+        "weatherBrightness": "lbl_802548F8"
+      }
+    },
+    "Logic_80130378": {
+      "symbols": [
+        "CalculateMoonLightAlpha"
+      ],
+      "imports": {
+        "@62": "lbl_8034B1E8",
+        "@58": "lbl_8034B1E0",
+        "@106": "lbl_8034B208",
+        "weatherBrightness": "lbl_802548F8",
+        "moonAlpha__8DayLight": "lbl_802C12E4"
+      }
+    },
+    "Logic_801304FC": {
+      "symbols": [
+        "CalculateStarVisibility"
+      ],
+      "imports": {
+        "@62": "lbl_8034B1E8",
+        "@196": "lbl_8034B1F4",
+        "@195": "lbl_8034B1F0",
+        "@197": "lbl_8034B1F8",
+        "@59": "lbl_8034B1FC",
+        "@58": "lbl_8034B1E0",
+        "@198": "lbl_8034B218",
+        "@199": "lbl_8034B21C",
+        "@106": "lbl_8034B208"
+      }
+    },
+    "Logic_801305F0": {
+      "symbols": [
+        "CalculateSunFlareFalloff"
+      ],
+      "imports": {
+        "@62": "lbl_8034B1E8",
+        "@58": "lbl_8034B1E0",
+        "@218": "lbl_8034B220",
+        "@219": "lbl_8034B228",
+        "@220": "lbl_8034B230",
+        "@106": "lbl_8034B208"
+      }
+    },
+    "Logic_80130798": {
+      "symbols": [
+        "CalculateWeatherShade"
+      ],
+      "imports": {
+        "@58": "lbl_8034B1E0",
+        "@106": "lbl_8034B208",
+        "weatherShade": "lbl_80254928"
+      }
+    },
+    "WeatherLighting": {
+      "symbols": [
+        "weatherBrightness",
+        "weatherFog",
+        "weatherShade"
+      ],
+      "exports": {
+        "weatherBrightness": "lbl_802548F8",
+        "weatherFog": "lbl_80254910",
+        "weatherShade": "lbl_80254928"
+      }
+    },
+    "DayLightCurves": {
+      "symbols": [
+        "sunAngles__8DayLight",
+        "moonAngles__8DayLight",
+        "moonAlpha__8DayLight",
+        "dayAngles__8DayLight"
+      ],
+      "exports": {
+        "sunAngles__8DayLight": "lbl_802C1264",
+        "moonAngles__8DayLight": "lbl_802C12B4",
+        "moonAlpha__8DayLight": "lbl_802C12E4",
+        "dayAngles__8DayLight": "dayAngles"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Constants_8034B200": {
+      "symbols": [
+        "@60",
+        "@96",
+        "@106",
+        "@137",
+        "@139",
+        "@198",
+        "@199",
+        "@218",
+        "@219",
+        "@220"
+      ],
+      "exports": {
+        "@60": "lbl_8034B200",
+        "@96": "lbl_8034B204",
+        "@106": "lbl_8034B208",
+        "@137": "lbl_8034B20C",
+        "@139": "lbl_8034B210",
+        "@198": "lbl_8034B218",
+        "@199": "lbl_8034B21C",
+        "@218": "lbl_8034B220",
+        "@219": "lbl_8034B228",
+        "@220": "lbl_8034B230"
+      }
+    }
+  }
+}

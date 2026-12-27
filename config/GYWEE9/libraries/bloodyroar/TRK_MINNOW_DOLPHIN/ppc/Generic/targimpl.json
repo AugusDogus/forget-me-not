@@ -1,0 +1,43 @@
+{
+  "source": "libs/bloodyroar/src/TRK_MINNOW_DOLPHIN/ppc/Generic/targimpl.c",
+  "extra_cflags": [
+    "-rostr",
+    "-common off",
+    "-char signed",
+    "-pool off",
+    "-sdata 0",
+    "-sdata2 0",
+    "-use_lmw_stmw on",
+    "-inline deferred"
+  ],
+  "units": {
+    "targimpl": {
+      "symbols": [
+        "TRKTargetFlushCache"
+      ]
+    },
+    "targimpl_2": {
+      "symbols": [
+        "TRKTargetStepOutOfRange",
+        "TRKTargetSingleStep"
+      ],
+      "imports": {
+        "gTRKStepStatus": "lbl_802E86F4"
+      }
+    },
+    "targimpl_3": {
+      "symbols": [
+        "TRKTargetInterrupt"
+      ],
+      "imports": {
+        "gTRKStepStatus": "lbl_802E86F4"
+      }
+    },
+    "targimpl_4": {
+      "symbols": [
+        "TRKTargetCPUType",
+        "TRKTargetSupportMask"
+      ]
+    }
+  }
+}

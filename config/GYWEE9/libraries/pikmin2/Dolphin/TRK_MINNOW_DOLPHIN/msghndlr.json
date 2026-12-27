@@ -1,0 +1,29 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/TRK_MINNOW_DOLPHIN/msghndlr.c",
+  "extra_cflags": [
+    "-rostr",
+    "-common off",
+    "-char signed",
+    "-pool off",
+    "-sdata 0",
+    "-sdata2 0"
+  ],
+  "units": {
+    "msghndlr_802328D4": {
+      "symbols": [
+        "SetTRKConnected"
+      ],
+      "imports": {
+        "IsTRKConnected": "lbl_80343DE0"
+      }
+    },
+    "msghndlr_802328E0": {
+      "symbols": [
+        "GetTRKConnected"
+      ],
+      "imports": {
+        "IsTRKConnected": "lbl_80343DE0"
+      }
+    }
+  }
+}

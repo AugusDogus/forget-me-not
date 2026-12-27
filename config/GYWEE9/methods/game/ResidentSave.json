@@ -1,0 +1,11 @@
+{
+  "source": "game/ResidentSave.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "ResidentSave": {
+      "symbols": [
+        "SavedResident__FPvl"
+      ]
+    }
+  }
+}

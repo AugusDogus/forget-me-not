@@ -1,0 +1,197 @@
+{
+  "source": "game/methods/Logic80142394.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_80142394": {
+      "symbols": [
+        "__ct__8StarTaskFv"
+      ],
+      "exports": {
+        "__ct__8StarTaskFv": "fn_80142394"
+      },
+      "imports": {
+        "__vt__8StarTask": "lbl_802C3CB0",
+        "Load__8StarTaskFv": "fn_801425F8"
+      }
+    },
+    "Logic_801424B8": {
+      "symbols": [
+        "__dt__8StarTaskFv"
+      ],
+      "exports": {
+        "__dt__8StarTaskFv": "DestroyStarTask"
+      },
+      "imports": {
+        "__vt__8StarTask": "lbl_802C3CB0",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "Logic_801425F8": {
+      "symbols": [
+        "Load__8StarTaskFv"
+      ],
+      "exports": {
+        "Load__8StarTaskFv": "fn_801425F8"
+      },
+      "imports": {
+        "...data.0": "lbl_802C3BF0",
+        "__ct__8StarTreeFPv": "fn_801396E0",
+        "@179": "lbl_8034B4D8",
+        "@177": "lbl_8034B4D0",
+        "@176": "lbl_8034B4CC"
+      }
+    },
+    "Logic_8014290C": {
+      "symbols": [
+        "Draw__8StarTaskFUl"
+      ],
+      "exports": {
+        "Draw__8StarTaskFUl": "DrawStarField"
+      },
+      "imports": {
+        "@210": "lbl_8034B4C8",
+        "Apply__8TevSetupFv": "ApplyTevSetup",
+        "@211": "lbl_8034B4E0",
+        "@218": "lbl_8034B4F8",
+        "@212": "lbl_8034B4E4",
+        "@179": "lbl_8034B4D8",
+        "@213": "lbl_8034B4E8",
+        "@216": "lbl_8034B4F4",
+        "@214": "lbl_8034B4EC",
+        "@215": "lbl_8034B4F0"
+      }
+    },
+    "StarGlobals": {
+      "symbols": [
+        "backgroundStarTree",
+        "lbl_8034941C",
+        "starTexturePalette",
+        "starTextures",
+        "starPointSizes",
+        "starTwinkleFrame"
+      ]
+    },
+    "StarResources": {
+      "symbols": [
+        "@52",
+        "@53",
+        "@54",
+        "@55",
+        "seasonal",
+        "@56",
+        "@57",
+        "@58",
+        "@59",
+        "background",
+        "@174",
+        "@175",
+        "@225",
+        "__vt__8StarTree",
+        "__vt__10ObjectTree"
+      ],
+      "exports": {
+        "@52": "lbl_802C3BF0",
+        "@53": "lbl_802C3BFC",
+        "@54": "lbl_802C3C08",
+        "@55": "lbl_802C3C14",
+        "seasonal": "starSeasonalFiles",
+        "@56": "lbl_802C3C30",
+        "@57": "lbl_802C3C3C",
+        "@58": "lbl_802C3C48",
+        "@59": "lbl_802C3C54",
+        "background": "starBackgroundFiles",
+        "@174": "starSource",
+        "@175": "starPaletteFile",
+        "@225": "starTreeSource"
+      },
+      "align": {
+        ".data": 8,
+        "@53": 4,
+        "@54": 4,
+        "@55": 4,
+        "seasonal": 4,
+        "@175": 4,
+        "@225": 4,
+        "__vt__8StarTree": 4
+      },
+      "pooled_data": true,
+      "weak_exports": {
+        "__vt__8StarTree": "lbl_802C1D04"
+      },
+      "imports": {
+        "__dt__8StarTreeFv": "fn_80139738"
+      }
+    },
+    "StarTaskTable": {
+      "symbols": [
+        "__vt__8StarTask",
+        "__vt__4Task",
+        "__vt__11TaskControl",
+        "__vt__10UpdateTask",
+        "__vt__22ListNode<10UpdateTask>",
+        "__vt__8DrawTask",
+        "__vt__19ListNode<8DrawTask>",
+        "__vt__13ScheduledTask",
+        "__vt__25ListNode<13ScheduledTask>"
+      ],
+      "exports": {
+        "__vt__8StarTask": "lbl_802C3CB0"
+      },
+      "imports": {
+        "__dt__8StarTaskFv": "DestroyStarTask",
+        "BeginUpdate__8StarTaskFUl": "QueueStarDraw",
+        "EndUpdate__8StarTaskFUl": "EndStarTaskUpdate",
+        "Tick__8StarTaskFUl": "TickStarTask",
+        "@24@__dt__8StarTaskFv": "fn_801436DC",
+        "@24@Draw__8StarTaskFUl": "fn_801436D4",
+        "@48@__dt__8StarTaskFv": "fn_801436E4",
+        "@72@__dt__8StarTaskFv": "fn_801436EC",
+        "Draw__8StarTaskFUl": "DrawStarField"
+      },
+      "align": {
+        ".data": 4
+      },
+      "pooled_data": true
+    },
+    "Constants_8034B4C8": {
+      "symbols": [
+        "@210",
+        "@176",
+        "@177"
+      ],
+      "exports": {
+        "@210": "lbl_8034B4C8",
+        "@176": "lbl_8034B4CC",
+        "@177": "lbl_8034B4D0"
+      }
+    },
+    "Constants_8034B4D8": {
+      "symbols": [
+        "@179",
+        "@211",
+        "@212",
+        "@213",
+        "@214",
+        "@215",
+        "@216",
+        "@218"
+      ],
+      "exports": {
+        "@179": "lbl_8034B4D8",
+        "@211": "lbl_8034B4E0",
+        "@212": "lbl_8034B4E4",
+        "@213": "lbl_8034B4E8",
+        "@214": "lbl_8034B4EC",
+        "@215": "lbl_8034B4F0",
+        "@216": "lbl_8034B4F4",
+        "@218": "lbl_8034B4F8"
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "units": {
+    "GameTimeVtable": [
+      "__dt__8GameTimeFv",
+      "__vt__8GameTime"
+    ],
+    "GameTime": [
+      "Set__8GameTimeFUlUlUlUlUlUlUl",
+      "AbsoluteYear__8GameTimeCFUlUl",
+      "Chapter__8GameTimeCFv",
+      "PastLastChapter__8GameTimeCFv",
+      "Year__8GameTimeCFv",
+      "YearInChapter__8GameTimeCFv",
+      "Season__8GameTimeCFv",
+      "HalfSeason__8GameTimeCFv",
+      "Day__8GameTimeCFv",
+      "Hour__8GameTimeCFv",
+      "Minute__8GameTimeCFv",
+      "Second__8GameTimeCFv",
+      "SeasonPhase__8GameTimeCFv",
+      "TotalMinutes__8GameTimeCFv",
+      "TotalDays__8GameTimeCFv",
+      "RoundUpMinute__8GameTimeFv",
+      "AddYears__8GameTimeFUl",
+      "AddDays__8GameTimeFUl",
+      "AddHours__8GameTimeFUl",
+      "AddMinutes__8GameTimeFUl",
+      "AddSeconds__8GameTimeFUl",
+      "__gt__8GameTimeCFRC8GameTime",
+      "__ge__8GameTimeCFRC8GameTime",
+      "__lt__8GameTimeCFRC8GameTime",
+      "__le__8GameTimeCFRC8GameTime",
+      "__mi__8GameTimeCFRC8GameTime",
+      "chapterYears"
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "source": "game/methods/Handlers800B2C50.cpp",
+  "units": {
+    "Handlers_800B2C50": {
+      "symbols": [
+        "PauseCompanionMovementAnimation"
+      ]
+    },
+    "Handlers_800B7C04": {
+      "symbols": [
+        "IsGoatMilkAvailable"
+      ]
+    },
+    "Handlers_800B848C": {
+      "symbols": [
+        "PlayCompanionWalkInterruption"
+      ]
+    },
+    "Handlers_800B84F0": {
+      "symbols": [
+        "ResumeCompanionWalkWhenReady"
+      ]
+    },
+    "Handlers_800B853C": {
+      "symbols": [
+        "BeginCompanionStanding"
+      ]
+    },
+    "Handlers_800B865C": {
+      "symbols": [
+        "BeginCompanionPostRest"
+      ]
+    },
+    "Handlers_800B87BC": {
+      "symbols": [
+        "BeginCompanionTimedRest"
+      ]
+    },
+    "Handlers_800B8850": {
+      "symbols": [
+        "CheckCompanionRestDeadline"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAfter": "__gt__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_800B88E4": {
+      "symbols": [
+        "BeginCompanionIdleRest"
+      ]
+    },
+    "Handlers_800B8998": {
+      "symbols": [
+        "BeginCompanionAutoFeeding"
+      ]
+    },
+    "Handlers_800B8C28": {
+      "symbols": [
+        "AdvanceCompanionFeedFallback"
+      ]
+    },
+    "Handlers_800B8CB8": {
+      "symbols": [
+        "FinishCompanionFeedFallback"
+      ]
+    },
+    "Handlers_800B9008": {
+      "symbols": [
+        "FinishCompanionArrivalAction"
+      ]
+    },
+    "Handlers_800B908C": {
+      "symbols": [
+        "FinishCompanionMedicineReaction"
+      ]
+    },
+    "Handlers_800B929C": {
+      "symbols": [
+        "FinishCompanionTalkReaction"
+      ]
+    },
+    "Handlers_800B9374": {
+      "symbols": [
+        "FinishCompanionPetting"
+      ]
+    },
+    "Handlers_800B9490": {
+      "symbols": [
+        "FinishCompanionWashing"
+      ]
+    },
+    "Handlers_800B9530": {
+      "symbols": [
+        "FinishCompanionBrushing"
+      ]
+    },
+    "Handlers_800B958C": {
+      "symbols": [
+        "StartGoatMilking"
+      ]
+    },
+    "Handlers_800B98D8": {
+      "symbols": [
+        "StartCompanionHandFeeding"
+      ]
+    },
+    "Handlers_800B9B20": {
+      "symbols": [
+        "FinishCompanionAnnoyanceReaction"
+      ]
+    },
+    "Handlers_800B9DB0": {
+      "symbols": [
+        "FinishCompanionWashingRefusal"
+      ]
+    },
+    "Handlers_800B9F88": {
+      "symbols": [
+        "StartCompanionGuideDelay"
+      ]
+    },
+    "Handlers_800BA040": {
+      "symbols": [
+        "StartCompanionGuideTurn"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

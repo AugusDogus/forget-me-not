@@ -1,0 +1,55 @@
+{
+  "source": "game/methods/Operations80181EFC.cpp",
+  "units": {
+    "Operations_80181EFC": {
+      "symbols": [
+        "RestoreDrawPassProjection"
+      ]
+    },
+    "Operations_80182578": {
+      "symbols": [
+        "ConstructAgcWindow"
+      ]
+    },
+    "Operations_801847D8": {
+      "symbols": [
+        "ConstructWindowAtlas"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv",
+        "gFilesAlias": "gFiles",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc"
+      }
+    },
+    "Operations_80185F00": {
+      "symbols": [
+        "ConstructScriptState"
+      ]
+    },
+    "Operations_8018E168": {
+      "symbols": [
+        "ConstructRouteSearch"
+      ]
+    },
+    "Operations_8018E244": {
+      "symbols": [
+        "SetRouteSearchStart",
+        "SetRouteSearchGoal"
+      ]
+    },
+    "Operations_8018F8D4": {
+      "symbols": [
+        "ConstructPathRecord"
+      ],
+      "imports": {
+        "@124": "lbl_8034BC40"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

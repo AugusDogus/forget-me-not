@@ -1,0 +1,22 @@
+{
+  "source": "shared/methods/Logic80389800.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00016864": {
+      "symbols": [
+        "OpenMiniSupplyQuantityMenu"
+      ],
+      "exports": {
+        "OpenMiniSupplyQuantityMenu": "OpenRoomSupplyQuantityMenu"
+      },
+      "imports": {
+        "facilitySupplySlotOrder": "lbl_3_rodata_1758",
+        "lbl_1_data_7A28": "lbl_3_data_7328",
+        "__ct__16QuantitySelectorFv": "fn_80106504"
+      }
+    }
+  }
+}

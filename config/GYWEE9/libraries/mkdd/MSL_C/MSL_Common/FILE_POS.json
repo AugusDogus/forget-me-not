@@ -1,0 +1,25 @@
+{
+  "source": "libs/mkdd/libs/PowerPC_EABI_Support/src/MSL_C/MSL_Common/FILE_POS.C",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp hardware",
+    "-fp_contract on",
+    "-str readonly",
+    "-gccinc",
+    "-inline auto,deferred"
+  ],
+  "units": {
+    "FILE_POS": {
+      "symbols": [
+        "_fseek",
+        "_ftell"
+      ],
+      "exports": {
+        "_ftell": "ftell"
+      },
+      "imports": {
+        "errno": "lbl_80349E18"
+      }
+    }
+  }
+}

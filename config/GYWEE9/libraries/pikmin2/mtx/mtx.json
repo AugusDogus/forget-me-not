@@ -1,0 +1,40 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/mtx/mtx.c",
+  "units": {
+    "mtx": {
+      "symbols": [
+        "PSMTXIdentity",
+        "PSMTXCopy",
+        "PSMTXConcat"
+      ],
+      "imports": {
+        "@35": "lbl_8034BE90",
+        "@36": "lbl_8034BE94",
+        "Unit01": "Unit01"
+      }
+    },
+    "mtx_2": {
+      "symbols": [
+        "PSMTXInverse"
+      ]
+    },
+    "mtx_3": {
+      "symbols": [
+        "PSMTXTransApply"
+      ]
+    },
+    "mtx_4": {
+      "symbols": [
+        "PSMTXScaleApply"
+      ]
+    },
+    "mtx_sdata_80348BB0": {
+      "symbols": [
+        "Unit01"
+      ],
+      "exports": {
+        "Unit01": "Unit01"
+      }
+    }
+  }
+}

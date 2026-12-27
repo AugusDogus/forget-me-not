@@ -1,0 +1,38 @@
+{
+  "source": "game/Animation.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "Animation": {
+      "symbols": [
+        "CreatePlayback__FPP8Playback",
+        "DestroyPlayback__FPP8Playback",
+        "Reset__8PlaybackFv",
+        "SetClip__8PlaybackFP13AnimationClipf",
+        "HasClip__8PlaybackCFv",
+        "SetFraction__8PlaybackFf",
+        "Rewind__8PlaybackFv",
+        "SetRate__8PlaybackFf",
+        "SetLoop__8PlaybackFUc",
+        "Looping__8PlaybackCFv",
+        "CopyTo__8PlaybackCFP8Playback",
+        "Advance__8PlaybackFv",
+        "BlendNode__8PlaybackFUlP13AnimationPosef",
+        "Sample__8PlaybackFUlP13AnimationPose",
+        "SampleNode__8PlaybackFUlP13AnimationPose",
+        "Link__8PlaybackFP8Playbackf",
+        "Unlink__8PlaybackFv",
+        "playbackName",
+        "@17",
+        "@18",
+        "@39"
+      ],
+      "align": {
+        ".data": 8,
+        ".sdata2": 8
+      }
+    }
+  }
+}

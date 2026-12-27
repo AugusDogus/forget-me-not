@@ -1,0 +1,42 @@
+{
+  "source": "game/methods/Logic8018A01C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_8018A01C": {
+      "symbols": [
+        "InitVolumeFade"
+      ]
+    },
+    "Logic_8018A08C": {
+      "symbols": [
+        "StartVolumeFade"
+      ]
+    },
+    "Logic_8018A0FC": {
+      "symbols": [
+        "GetFadedVolume"
+      ],
+      "imports": {
+        "@25": "lbl_8034BC20",
+        "@27": "lbl_8034BC28",
+        "@29": "lbl_8034BC30"
+      }
+    },
+    "Constants_8034BC20": {
+      "symbols": [
+        "@25",
+        "@27",
+        "@29"
+      ],
+      "exports": {
+        "@25": "lbl_8034BC20",
+        "@27": "lbl_8034BC28",
+        "@29": "lbl_8034BC30"
+      }
+    }
+  }
+}

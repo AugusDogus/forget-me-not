@@ -1,0 +1,60 @@
+{
+  "source": "game/methods/Logic800808AC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800808AC": {
+      "symbols": [
+        "CanStartEventActorMovement"
+      ]
+    },
+    "Logic_80081E4C": {
+      "symbols": [
+        "EnterEventActorIdle"
+      ],
+      "imports": {
+        "@39": "lbl_8034A5AC"
+      }
+    },
+    "Logic_80082190": {
+      "symbols": [
+        "EnterEventActorTurn"
+      ],
+      "imports": {
+        "@39": "lbl_8034A5AC"
+      }
+    },
+    "Logic_80083310": {
+      "symbols": [
+        "RefreshCommandSlotIcons"
+      ]
+    },
+    "Logic_800849D0": {
+      "symbols": [
+        "TryOpenShortcutMenu"
+      ],
+      "imports": {
+        "@77": "lbl_8034A618",
+        "@78": "lbl_8034A61C"
+      }
+    },
+    "Logic_80087B20": {
+      "symbols": [
+        "SelectLivestockGuideMotion"
+      ]
+    },
+    "Constants_8034A61C": {
+      "symbols": [
+        "@78"
+      ],
+      "exports": {
+        "@78": "lbl_8034A61C"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

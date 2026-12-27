@@ -1,0 +1,10 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/os/OSMutex.c",
+  "units": {
+    "OSMutex": {
+      "symbols": [
+        "__OSUnlockAllMutex"
+      ]
+    }
+  }
+}

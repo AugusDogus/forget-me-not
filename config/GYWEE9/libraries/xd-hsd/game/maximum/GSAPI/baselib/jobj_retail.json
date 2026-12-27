@@ -1,0 +1,22 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/baselib/jobj.cpp",
+  "extra_cflags": [
+    "-lang=c",
+    "-DHSD_PARTICLE_BUILD",
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "jobj_retail_80226F20": {
+      "symbols": [
+        "HSD_JObjSetupMatrix"
+      ],
+      "exports": {
+        "HSD_JObjSetupMatrix": "HSD_JObjSetupMatrix"
+      },
+      "imports": {
+        "@659": "lbl_80348F90",
+        "@660": "lbl_80348F98"
+      }
+    }
+  }
+}

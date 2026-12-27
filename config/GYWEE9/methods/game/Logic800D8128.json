@@ -1,0 +1,195 @@
+{
+  "source": "game/methods/Logic800D8128.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800D8128": {
+      "symbols": [
+        "__dt__7SunTaskFv"
+      ],
+      "imports": {
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "__dt__9SkySampleFv": "fn_8019B6F4"
+      }
+    },
+    "Logic_800D865C": {
+      "symbols": [
+        "BeginUpdate__7SunTaskFUl",
+        "Draw__7SunTaskFUl",
+        "DrawSun__7SunTaskFP3Vecf",
+        "skyDistance"
+      ],
+      "align": {
+        ".sdata": 8
+      },
+      "imports": {
+        "@170": "lbl_8034AB88",
+        "@171": "lbl_8034AB8C",
+        "@173": "lbl_8034AB90",
+        "@202": "lbl_8034AB98",
+        "@203": "lbl_8034ABA0",
+        "@204": "lbl_8034ABA4",
+        "@206": "lbl_8034ABA8",
+        "@220": "lbl_8034ABB0",
+        "Draw__9SkySpriteFPA4_fPv": "DrawPreloadedBillboard",
+        "Ready__9SkySampleFv": "IsSkySampleReady",
+        "SetRect__9SkySpriteFffff": "SetBillboardBounds",
+        "Submit__9SkySampleFll": "SubmitSkySample",
+        "View__6CameraCFv": "GetCameraView",
+        "skySprite": "skySprite",
+        "sunRadius": "lbl_8034ABA0"
+      }
+    },
+    "Logic_800D9728": {
+      "symbols": [
+        "__ct__8MoonTaskFv",
+        "__dt__8MoonTaskFv",
+        "BeginUpdate__8MoonTaskFUl",
+        "Draw__8MoonTaskFUl",
+        "DrawMoon__8MoonTaskFP3Vec"
+      ],
+      "imports": {
+        "@170": "lbl_8034AB88",
+        "@171": "lbl_8034AB8C",
+        "@173": "lbl_8034AB90",
+        "@202": "lbl_8034AB98",
+        "@206": "lbl_8034ABA8",
+        "@345": "lbl_8034ABE0",
+        "@346": "lbl_8034ABE4",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "Draw__9SkySpriteFPA4_fPv": "DrawPreloadedBillboard",
+        "Ready__9SkySampleFv": "IsSkySampleReady",
+        "SetRect__9SkySpriteFffff": "SetBillboardBounds",
+        "Submit__9SkySampleFll": "SubmitSkySample",
+        "View__6CameraCFv": "GetCameraView",
+        "__ct__9SkySampleFv": "fn_8019B6C0",
+        "__dt__9SkySampleFv": "fn_8019B6F4",
+        "moonRadius": "lbl_8034ABE8",
+        "skySprite": "skySprite"
+      },
+      "exports": {
+        "__ct__8MoonTaskFv": "fn_800D9728"
+      }
+    },
+    "Logic_800DA010": {
+      "symbols": [
+        "Draw__13EndSkyOverlayFUl",
+        "Draw__15BeginSkyOverlayFUl",
+        "__sinit_Logic800D8128_cpp",
+        "__dt__9SkySpriteFv",
+        "@24@Draw__7SunTaskFUl",
+        "@24@__dt__7SunTaskFv",
+        "@48@__dt__7SunTaskFv",
+        "@72@__dt__7SunTaskFv",
+        "@24@Draw__8MoonTaskFUl",
+        "@24@__dt__8MoonTaskFv",
+        "@48@__dt__8MoonTaskFv",
+        "@72@__dt__8MoonTaskFv",
+        ".ctors",
+        "@72",
+        "skySprite"
+      ],
+      "align": {
+        ".ctors": 4,
+        ".bss": 8
+      },
+      "imports": {
+        "@206": "lbl_8034ABA8",
+        "@365": "lbl_8034ABC0",
+        "@366": "lbl_8034ABF0",
+        "__ct__9BillboardFv": "ConstructBillboard",
+        "__dt__9BillboardFv": "DestroyBillboard"
+      },
+      "exports": {
+        "__sinit_Logic800D8128_cpp": "__sinit_Logic800D8128_cpp",
+        "__dt__9SkySpriteFv": "fn_800DA140",
+        "skySprite": "skySprite"
+      }
+    },
+    "Logic_800DA204": {
+      "symbols": [
+        "__ct__9CloudTaskFv"
+      ],
+      "imports": {
+        "@399": "lbl_802BA208",
+        "Append__24IntrusiveList<8Particle>FP19ListNode<8Particle>": "AppendWeatherParticleNode",
+        "ClearLinks__24IntrusiveList<8Particle>Fv": "fn_800DB72C",
+        "__ct__12ParticleListFv": "fn_800DCCEC"
+      },
+      "exports": {
+        "__ct__9CloudTaskFv": "fn_800DA204"
+      }
+    },
+    "MoonTaskTable": {
+      "symbols": [
+        "__vt__8MoonTask"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "SunTaskTable": {
+      "symbols": [
+        "__vt__7SunTask"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "CloudSourceFile": {
+      "symbols": [
+        "@399"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "@399": "lbl_802BA208"
+      }
+    },
+    "SunConstants": {
+      "symbols": [
+        "@170",
+        "@171",
+        "@173",
+        "@202",
+        "@203",
+        "@204",
+        "@206",
+        "@220"
+      ],
+      "align": {
+        ".sdata2": 8
+      },
+      "exports": {
+        "@170": "lbl_8034AB88",
+        "@171": "lbl_8034AB8C",
+        "@173": "lbl_8034AB90",
+        "@202": "lbl_8034AB98",
+        "@203": "lbl_8034ABA0",
+        "@204": "lbl_8034ABA4",
+        "@206": "lbl_8034ABA8",
+        "@220": "lbl_8034ABB0"
+      }
+    },
+    "MoonConstants": {
+      "symbols": [
+        "@345",
+        "@346"
+      ],
+      "align": {
+        ".sdata2": 4
+      },
+      "exports": {
+        "@345": "lbl_8034ABE0",
+        "@346": "lbl_8034ABE4"
+      }
+    }
+  }
+}

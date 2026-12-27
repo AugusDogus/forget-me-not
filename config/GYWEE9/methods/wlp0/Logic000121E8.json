@@ -1,0 +1,45 @@
+{
+  "source": "wlp0/methods/Logic000121E8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_000121E8": {
+      "symbols": [
+        "SetBoardCursorPosition"
+      ]
+    },
+    "Logic_00012284": {
+      "symbols": [
+        "SetBoardPlayerTime"
+      ]
+    },
+    "Logic_000122C0": {
+      "symbols": [
+        "GetBoardPlayerTime"
+      ]
+    },
+    "Logic_000122D8": {
+      "symbols": [
+        "GetBoardPlayerScore"
+      ]
+    },
+    "Logic_00012578": {
+      "symbols": [
+        "ShowBoardStartOverlay",
+        "boardOverlayKeys"
+      ]
+    },
+    "Logic_00012654": {
+      "symbols": [
+        "ShowBoardTimeoutOverlay"
+      ]
+    },
+    "Logic_00012730": {
+      "symbols": [
+        "ShowBoardCompletionOverlay"
+      ]
+    }
+  }
+}

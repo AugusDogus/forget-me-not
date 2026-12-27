@@ -1,0 +1,21 @@
+{
+  "source": "game/methods/Actions801A02F0.cpp",
+  "units": {
+    "Actions_801A5C7C": {
+      "symbols": [
+        "SetLightAttenuation",
+        "SetLightSpotParameters",
+        "SetLightDistanceAttenuation"
+      ]
+    },
+    "Actions_801A5CFC": {
+      "symbols": [
+        "SetLightColor"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-Cpp_exceptions on"
+  ]
+}

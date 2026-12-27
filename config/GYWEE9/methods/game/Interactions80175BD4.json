@@ -1,0 +1,33 @@
+{
+  "source": "game/methods/Interactions80175BD4.cpp",
+  "units": {
+    "Interactions_8017E934": {
+      "symbols": [
+        "GetLightTableEntry"
+      ]
+    },
+    "Interactions_8017F1DC": {
+      "symbols": [
+        "ConstructBillboard"
+      ],
+      "imports": {
+        "@38": "lbl_8034BB30",
+        "@39": "lbl_8034BB34"
+      }
+    },
+    "Constants_8034BB30": {
+      "symbols": [
+        "@38",
+        "@39"
+      ],
+      "exports": {
+        "@38": "lbl_8034BB30",
+        "@39": "lbl_8034BB34"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "source": "wlp1/methods/Updates00010900.cpp",
+  "units": {
+    "Updates_00010900": {
+      "symbols": [
+        "HideStorageRequest"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

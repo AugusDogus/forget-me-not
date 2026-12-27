@@ -1,0 +1,128 @@
+{
+  "source": "wlp0/methods/States00009258.cpp",
+  "units": {
+    "States_00009258": {
+      "symbols": [
+        "EnterDrinkSceneState"
+      ],
+      "imports": {
+        "sceneDrinkTable": "lbl_1_data_C98"
+      }
+    },
+    "States_00009C38": {
+      "symbols": [
+        "UpdateDrinkIntro"
+      ],
+      "imports": {
+        "@94": "jumptable_1_data_D8C",
+        "sceneDrinkTable": "lbl_1_data_C98"
+      }
+    },
+    "States_00009E88": {
+      "symbols": [
+        "HandleDrinkPauseInput"
+      ],
+      "imports": {
+        "sceneDrinkTable": "lbl_1_data_C98"
+      }
+    },
+    "States_0000A40C": {
+      "symbols": [
+        "PollDrinkResultsDelay"
+      ],
+      "imports": {
+        "sceneDrinkTable": "lbl_1_data_C98"
+      }
+    },
+    "States_0000A7C0": {
+      "symbols": [
+        "ExitAfterDrinkWin"
+      ],
+      "imports": {
+        "sceneDrinkTable": "lbl_1_data_C98"
+      }
+    },
+    "States_0000A81C": {
+      "symbols": [
+        "ExitAfterDrinkLoss"
+      ],
+      "imports": {
+        "sceneDrinkTable": "lbl_1_data_C98"
+      }
+    },
+    "States_0000B858": {
+      "symbols": [
+        "EnterTombPlayerState",
+        "UpdateTombPlayer"
+      ],
+      "imports": {
+        "objectSyoMiniTable0": "lbl_1_data_E70",
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "States_0000CE10": {
+      "symbols": [
+        "EnterTombActionState",
+        "UpdateTombGhost"
+      ],
+      "imports": {
+        "objectSyoMiniTable1": "lbl_1_data_F8C",
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "States_0000CF00": {
+      "symbols": [
+        "UpdateTombGhostFadeIn"
+      ],
+      "imports": {
+        "objectSyoMiniTable1": "lbl_1_data_F8C"
+      }
+    },
+    "States_0000CFA0": {
+      "symbols": [
+        "UpdateTombGhostFadeOut"
+      ],
+      "imports": {
+        "objectSyoMiniTable1": "lbl_1_data_F8C"
+      }
+    },
+    "States_0000E28C": {
+      "symbols": [
+        "EnterBoardPlayerState",
+        "UpdateBoardPlayer"
+      ],
+      "imports": {
+        "miniStates8036F410Table": "lbl_1_data_1300",
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "States_0000ED38": {
+      "symbols": [
+        "UpdateDrinkPlayer"
+      ],
+      "imports": {
+        "objectSyoDrinkTable0": "lbl_1_data_14E0",
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "DrinkSceneJumps": {
+      "symbols": [
+        "@94"
+      ],
+      "exports": {
+        "@94": "jumptable_1_data_D8C"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

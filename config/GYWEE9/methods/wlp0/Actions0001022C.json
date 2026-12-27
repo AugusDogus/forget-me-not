@@ -1,0 +1,36 @@
+{
+  "source": "wlp0/methods/Actions0001022C.cpp",
+  "units": {
+    "Actions_0001022C": {
+      "symbols": [
+        "StartDrinkGuideStandingMotion",
+        "UpdateDrinkGuideStandingMotion"
+      ]
+    },
+    "Actions_00011460": {
+      "symbols": [
+        "ConstructBoardGrid"
+      ]
+    },
+    "Actions_0001220C": {
+      "symbols": [
+        "GetBoardCursorPosition",
+        "SetSelectedBoardEdge"
+      ]
+    },
+    "Actions_00012424": {
+      "symbols": [
+        "EnterBoardDisplayIdle"
+      ]
+    },
+    "Actions_00013F54": {
+      "symbols": [
+        "ClearBoardPlayData",
+        "InitializeBoardGraph"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "source": "wlp0/methods/Logic00000598.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00000598": {
+      "symbols": [
+        "__ct__9TimerTaskFUll",
+        "@64"
+      ],
+      "exports": {
+        "__ct__9TimerTaskFUll": "fn_1_598",
+        "@64": "lbl_1_rodata_78"
+      },
+      "imports": {
+        "__vt__25ListNode<13ScheduledTask>": "lbl_1_data_2FC",
+        "__vt__13ScheduledTask": "lbl_1_data_2E0",
+        "__vt__19ListNode<8DrawTask>": "lbl_1_data_2D4",
+        "__vt__10UpdateTask": "lbl_1_data_2A0",
+        "__vt__11TaskControl": "lbl_1_data_294",
+        "__vt__4Task": "lbl_1_data_244",
+        "__vt__9TimerTask": "lbl_1_data_1F0",
+        "@61": "lbl_1_rodata_50",
+        "__vt__8DrawTask": "lbl_1_data_2C0",
+        "__vt__22ListNode<10UpdateTask>": "lbl_1_data_2B4",
+        "@62": "lbl_1_data_C0",
+        "@63": "lbl_1_data_C8",
+        "__ct__10DisplayBoxFfffffUlUlllb": "ConstructAgcWindow",
+        "__vt__12TimerDisplay": "lbl_1_data_328"
+      }
+    }
+  }
+}

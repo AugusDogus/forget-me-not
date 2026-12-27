@@ -1,0 +1,14 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/os/OSSync.c",
+  "units": {
+    "OSSync": {
+      "symbols": [
+        "SystemCallVector",
+        "__OSInitSystemCall"
+      ],
+      "exports": {
+        "SystemCallVector": "SystemCallVector"
+      }
+    }
+  }
+}

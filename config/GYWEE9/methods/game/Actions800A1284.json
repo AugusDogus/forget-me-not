@@ -1,0 +1,158 @@
+{
+  "source": "game/methods/Actions800A1284.cpp",
+  "units": {
+    "Actions_800A1284": {
+      "symbols": [
+        "SetFoliageCropItem"
+      ]
+    },
+    "Actions_800A1330": {
+      "symbols": [
+        "SetFoliageCropCondition"
+      ]
+    },
+    "Actions_800A1380": {
+      "symbols": [
+        "SetFoliageCropLayers"
+      ]
+    },
+    "Actions_800A1904": {
+      "symbols": [
+        "GetFoliageCropAnimation"
+      ]
+    },
+    "Actions_800A19C4": {
+      "symbols": [
+        "SetRootCropItem"
+      ]
+    },
+    "Actions_800A1A70": {
+      "symbols": [
+        "SetRootCropCondition"
+      ]
+    },
+    "Actions_800A1AC0": {
+      "symbols": [
+        "SetRootCropLayers"
+      ]
+    },
+    "Actions_800A1E2C": {
+      "symbols": [
+        "SetTreeAItem",
+        "SetTreeAStage"
+      ],
+      "imports": {
+        "AssignCropItem": "__as__8CropItemFRC8CropItem"
+      }
+    },
+    "Actions_800A1E78": {
+      "symbols": [
+        "SetTreeASeason",
+        "SetTreeALayers"
+      ],
+      "imports": {
+        "GetTexturePaletteEntry": "Entry__14TexturePaletteFUl",
+        "SetGplInstanceTexture": "SetTexture__11GplInstanceFUlP12TextureEntry"
+      }
+    },
+    "Actions_800A21CC": {
+      "symbols": [
+        "DrawTreeA",
+        "SetTreeBItem",
+        "SetTreeBStage"
+      ],
+      "imports": {
+        "SetDisplayMatrixSlot": "SetDisplayMatrix__FUlPA4_Cf",
+        "DrawActorModelNodes": "DrawNodes__10ActorModelFv",
+        "AssignCropItem": "__as__8CropItemFRC8CropItem"
+      }
+    },
+    "Actions_800A22B4": {
+      "symbols": [
+        "SetTreeBLayers"
+      ]
+    },
+    "Actions_800A24A4": {
+      "symbols": [
+        "DrawTreeB"
+      ],
+      "imports": {
+        "SetDisplayMatrixSlot": "SetDisplayMatrix__FUlPA4_Cf",
+        "DrawActorModelNodes": "DrawNodes__10ActorModelFv"
+      }
+    },
+    "Actions_800A2654": {
+      "symbols": [
+        "ConfigurePlotGraphic",
+        "SetPlotGraphicEdges"
+      ]
+    },
+    "Actions_800A2888": {
+      "symbols": [
+        "GetPlotMeshIndex"
+      ]
+    },
+    "Actions_800A535C": {
+      "symbols": [
+        "ResetSpringGrassVariants"
+      ]
+    },
+    "Actions_800A5A04": {
+      "symbols": [
+        "SetGrassGrowth"
+      ]
+    },
+    "Actions_800A79D8": {
+      "symbols": [
+        "StopMountedMovement",
+        "IsHorseBeingRidden"
+      ],
+      "imports": {
+        "@166": "lbl_8034A88C"
+      }
+    },
+    "Actions_800A7A8C": {
+      "symbols": [
+        "ShouldPauseRidingForScene"
+      ]
+    },
+    "Actions_800A821C": {
+      "symbols": [
+        "UpdateRestingHorseIllness"
+      ]
+    },
+    "Actions_800A83F8": {
+      "symbols": [
+        "UpdateHorseStaminaRest"
+      ]
+    },
+    "Actions_800A8870": {
+      "symbols": [
+        "FinishHorsePlayerApproach"
+      ]
+    },
+    "Actions_800A88A8": {
+      "symbols": [
+        "PlayHorseArrivalAction"
+      ]
+    },
+    "Actions_800A8C68": {
+      "symbols": [
+        "ResumeHorseAfterRestDialogue"
+      ]
+    },
+    "Actions_800A9644": {
+      "symbols": [
+        "PlayHorseFeedOfferReaction"
+      ]
+    },
+    "Actions_800A97E4": {
+      "symbols": [
+        "PlayHorseMedicineReaction"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "source": "wlp1/methods/Logic000406E4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_000406E4": {
+      "symbols": [
+        "__ct__Q212ConsoleMovie5MovieFv"
+      ],
+      "exports": {
+        "__ct__Q212ConsoleMovie5MovieFv": "fn_2_406E4"
+      },
+      "imports": {
+        "__vt__25ListNode<13ScheduledTask>": "lbl_2_data_D3C",
+        "__vt__13ScheduledTask": "lbl_2_data_D20",
+        "__vt__19ListNode<8DrawTask>": "lbl_2_data_628",
+        "__vt__8DrawTask": "lbl_2_data_634",
+        "__vt__22ListNode<10UpdateTask>": "lbl_2_data_D14",
+        "__vt__10UpdateTask": "lbl_2_data_D00",
+        "__vt__11TaskControl": "lbl_2_data_CF4",
+        "__vt__4Task": "lbl_2_data_CA4",
+        "__vt__Q212ConsoleMovie5Movie": "lbl_2_data_4220"
+      }
+    },
+    "Logic_000408F4": {
+      "symbols": [
+        "__dt__Q212ConsoleMovie5MovieFv"
+      ],
+      "exports": {
+        "__dt__Q212ConsoleMovie5MovieFv": "DestroyConsoleMovie"
+      },
+      "imports": {
+        "__vt__Q212ConsoleMovie5Movie": "lbl_2_data_4220",
+        "__vt__4Task": "lbl_2_data_CA4",
+        "__vt__11TaskControl": "lbl_2_data_CF4",
+        "__vt__10UpdateTask": "lbl_2_data_D00",
+        "__vt__22ListNode<10UpdateTask>": "lbl_2_data_D14",
+        "Detach__22ListNode<10UpdateTask>Fv": "DetachConsoleUpdateTask",
+        "__vt__8DrawTask": "lbl_2_data_634",
+        "__vt__19ListNode<8DrawTask>": "lbl_2_data_628",
+        "Detach__19ListNode<8DrawTask>Fv": "DetachConsoleDrawTask",
+        "__vt__13ScheduledTask": "lbl_2_data_D20",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_2_data_D3C",
+        "Detach__25ListNode<13ScheduledTask>Fv": "DetachConsoleScheduledTask"
+      }
+    },
+    "Logic_00040B0C": {
+      "symbols": [
+        "PrepareConsoleMovie"
+      ],
+      "imports": {
+        "@155": "lbl_2_data_41EC"
+      }
+    },
+    "Logic_000413D8": {
+      "symbols": [
+        "FinishStaffRollMovie"
+      ]
+    },
+    "Logic_00041484": {
+      "symbols": [
+        "__ct__Q212ConsoleMovie5DreamFv"
+      ],
+      "exports": {
+        "__ct__Q212ConsoleMovie5DreamFv": "fn_2_41484"
+      },
+      "imports": {
+        "__ct__Q212ConsoleMovie5MovieFv": "fn_2_406E4",
+        "__vt__Q212ConsoleMovie5Dream": "lbl_2_data_43D4",
+        "@142": "lbl_2_data_4398",
+        "@143": "lbl_2_data_43AC",
+        "@144": "lbl_2_data_43C0"
+      }
+    },
+    "Logic_00040B0CData": {
+      "symbols": [
+        "@155"
+      ],
+      "exports": {
+        "@155": "lbl_2_data_41EC"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_00041484Data": {
+      "symbols": [
+        "@142",
+        "@143",
+        "@144"
+      ],
+      "exports": {
+        "@142": "lbl_2_data_4398",
+        "@143": "lbl_2_data_43AC",
+        "@144": "lbl_2_data_43C0"
+      },
+      "align": {
+        ".data": 4,
+        "@144": 4
+      }
+    },
+    "Logic_000406E4Vtable": {
+      "symbols": [
+        "__vt__Q212ConsoleMovie5Movie"
+      ],
+      "exports": {
+        "__vt__Q212ConsoleMovie5Movie": "lbl_2_data_4220"
+      },
+      "imports": {
+        "Tick__13ScheduledTaskFUl": "SkipConsoleTaskTick",
+        "EndUpdate__13ScheduledTaskFUl": "SkipConsoleTaskEndUpdate",
+        "Unlink__13ScheduledTaskFv": "UnlinkConsoleScheduledTask",
+        "@24@__dt__Q212ConsoleMovie5MovieFv": "fn_2_40F94",
+        "@24@Draw__Q212ConsoleMovie5MovieFUl": "fn_2_40F8C",
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "@48@__dt__Q212ConsoleMovie5MovieFv": "fn_2_40F9C",
+        "LateUpdate__10UpdateTaskFUl": "SkipConsoleTaskLateUpdate",
+        "Unlink__10UpdateTaskFv": "UnlinkConsoleUpdateTask",
+        "@72@__dt__Q212ConsoleMovie5MovieFv": "fn_2_40FA4",
+        "Finish__Q212ConsoleMovie5MovieFv": "FinishConsoleMovie",
+        "WaitFadeOut__Q212ConsoleMovie5MovieFv": "PollConsoleMovieFadeOut",
+        "BeginFadeOut__Q212ConsoleMovie5MovieFv": "BeginConsoleMovieFadeOut",
+        "WaitPlayback__Q212ConsoleMovie5MovieFv": "PollConsoleMoviePlayback",
+        "BeginPlayback__Q212ConsoleMovie5MovieFv": "BeginConsoleMoviePlaybackWait",
+        "WaitFadeIn__Q212ConsoleMovie5MovieFv": "PollConsoleMovieFadeIn",
+        "StartPlayback__Q212ConsoleMovie5MovieFv": "StartConsoleMoviePlayback",
+        "BeginFadeIn__Q212ConsoleMovie5MovieFv": "BeginConsoleMovieFadeIn",
+        "Draw__Q212ConsoleMovie5MovieFUl": "DrawConsoleMovieTask",
+        "BeginUpdate__Q212ConsoleMovie5MovieFUl": "UpdateConsoleMovie",
+        "__dt__Q212ConsoleMovie5MovieFv": "DestroyConsoleMovie"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

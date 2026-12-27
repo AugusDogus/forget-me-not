@@ -1,0 +1,139 @@
+{
+  "source": "game/methods/Leaf801A.cpp",
+  "units": {
+    "Leaf_801A5CDC": {
+      "symbols": [
+        "SetLightPosition",
+        "SetLightDirection"
+      ]
+    },
+    "Leaf_801A7630": {
+      "symbols": [
+        "ClearTevSwapMask"
+      ],
+      "imports": {
+        "lbl_80349544": "swappedStages"
+      }
+    },
+    "Leaf_801A7AF4": {
+      "symbols": [
+        "SetAlphaLightMode"
+      ]
+    },
+    "Leaf_801A7B98": {
+      "symbols": [
+        "DisableDisplayLighting"
+      ]
+    },
+    "Leaf_801A7CAC": {
+      "symbols": [
+        "GetSpecularLightMask"
+      ]
+    },
+    "Leaf_801A8CBC": {
+      "symbols": [
+        "HasReservedChildItemReply"
+      ]
+    },
+    "Leaf_801A8F00": {
+      "symbols": [
+        "IsLinkProtocolDone",
+        "GetLinkProtocolResult"
+      ]
+    },
+    "Leaf_801A9244": {
+      "symbols": [
+        "EnterLinkConfirmation"
+      ]
+    },
+    "Leaf_801A9590": {
+      "symbols": [
+        "UpdateLinkFinishedStage",
+        "EnterLinkErrorStage"
+      ]
+    },
+    "Leaf_801A95D4": {
+      "symbols": [
+        "GetLinkPeerResponse",
+        "SetupLinkConnectStage",
+        "PollLinkConnectStage",
+        "DrawLinkConnectStage",
+        "SetupLinkHeaderExchange",
+        "PollLinkHeaderExchange",
+        "DrawLinkHeaderExchange",
+        "SetupLinkReplyCheck",
+        "PollLinkReplyCheck",
+        "DrawLinkReplyCheck",
+        "SetupLinkConfirmation",
+        "PollLinkConfirmation",
+        "DrawLinkConfirmation",
+        "SetupLinkDecisionStage",
+        "PollLinkDecisionStage",
+        "DrawLinkDecisionStage",
+        "SetupLinkDataExchange",
+        "PollLinkDataExchange",
+        "DrawLinkDataExchange",
+        "SetupLinkFinishedStage",
+        "PollLinkFinishedStage",
+        "DrawLinkFinishedStage",
+        "SetupLinkErrorStage",
+        "PollLinkErrorStage",
+        "DrawLinkErrorStage"
+      ]
+    },
+    "Leaf_801A9CAC": {
+      "symbols": [
+        "GetLocalLinkGameCode",
+        "GetFirstRemoteLinkGameCode",
+        "GetSecondRemoteLinkGameCode",
+        "GetLinkPacketHeader",
+        "GetOutgoingLinkBuffer",
+        "GetOutgoingLinkSize",
+        "GetIncomingLinkBuffer",
+        "GetIncomingLinkSize"
+      ]
+    },
+    "Leaf_801AA544": {
+      "symbols": [
+        "FinalizeGbaLinkWorker"
+      ]
+    },
+    "Leaf_801AA9C4": {
+      "symbols": [
+        "GetGbaLinkError"
+      ]
+    },
+    "Leaf_801AB8BC": {
+      "symbols": [
+        "RequestLinkWorkerCancellation"
+      ]
+    },
+    "Leaf_801AE260": {
+      "symbols": [
+        "UpdateFoamSurface"
+      ]
+    },
+    "Leaf_801AE6E0": {
+      "symbols": [
+        "SetWaveLayerMode"
+      ]
+    },
+    "Leaf_801AE85C": {
+      "symbols": [
+        "DefaultShaderEffectUpdate"
+      ]
+    },
+    "Leaf_801AE8DC": {
+      "symbols": [
+        "SetFoamLayerPhase"
+      ]
+    },
+    "Leaf_801AEE84": {
+      "symbols": [
+        "KeepDualChannelShadowMaterial",
+        "KeepTexturedShadowMaterial",
+        "KeepRedChannelShadowMaterial"
+      ]
+    }
+  }
+}

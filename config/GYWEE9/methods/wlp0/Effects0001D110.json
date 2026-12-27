@@ -1,0 +1,15 @@
+{
+  "source": "wlp0/methods/Effects0001D110.cpp",
+  "units": {
+    "Effects_0001D110": {
+      "symbols": [
+        "ConstructBoardMove",
+        "ConstructBoardPair"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O2,s -schedule on"
+  ]
+}

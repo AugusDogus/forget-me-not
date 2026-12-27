@@ -1,0 +1,26 @@
+{
+  "source": "wlp1/methods/Logic000330E8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_000330E8": {
+      "symbols": [
+        "BuildFamilyStatusRows"
+      ],
+      "imports": {
+        "__ct__Q211StatusLists6BufferFPCUc": "ConstructTemporaryTextBufferFromMessage",
+        "__ct__Q211StatusLists6BufferFv": "ConstructTemporaryTextBuffer",
+        "__ct__Q211StatusLists9FormatterFv": "ConstructMessageFormatter",
+        "@45": "lbl_2_rodata_15F8",
+        "__vt__Q211StatusLists4Node": "consoleAgcNodeVtable",
+        "ResetAlpha__Q211StatusLists4NodeFv": "ResetAlpha__7AgcNodeFv",
+        "__vt__Q211StatusLists7Element": "consoleStorageElementVtable",
+        "__vt__Q211StatusLists5Frame": "__vt__8AgcFrame",
+        "__vt__Q211StatusLists9Formatter": "consoleMessageFormatterVtable",
+        "__dt__Q211StatusLists6BufferFv": "DestroyTemporaryTextBuffer"
+      }
+    }
+  }
+}

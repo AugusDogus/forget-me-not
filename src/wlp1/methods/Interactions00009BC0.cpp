@@ -1,0 +1,48 @@
+#include "game/Field.h"
+
+extern "C" {
+void ChangeRucksackItem(s32, s32, s32, s32);
+void SetMenuIconItem(void*, s32);
+void SetMenuIconOverlayVisible(void*, s32);
+extern u8 itemTableBytes[];
+
+void BeginThirdCookingIngredient(u8* self) {
+    s32 value;
+    s32 value3;
+    s32 value2;
+
+    value2 = 0;
+    value3 = 0;
+    do {
+        SetMenuIconOverlayVisible((self + 0x57E8) + value3, 0);
+        value2 += 1;
+        value3 += 0x250;
+    } while (value2 < 3);
+    value = Field<s32>(self, 0x5E70);
+    if ((value != 0) && (Field<s32>((itemTableBytes + (value * 0x24)), 0x1C) & 0x10)) {
+        ChangeRucksackItem(Field<s32>(self, 0x547C), value, 1, -1);
+    }
+    SetMenuIconOverlayVisible(self + 0x5C88, 1);
+    SetMenuIconItem(self + 0x5C88, 0);
+}
+
+void BeginSecondBreedingInput(u8* self) {
+    s32 value;
+    s32 value3;
+    s32 value2;
+
+    value2 = 0;
+    value3 = 0;
+    do {
+        SetMenuIconOverlayVisible((self + 0x54B4) + value3, 0);
+        value2 += 1;
+        value3 += 0x250;
+    } while (value2 < 2);
+    value = Field<s32>(self, 0x58EC);
+    if (value != 0) {
+        ChangeRucksackItem(Field<s32>(self, 0x547C), value, 1, -1);
+    }
+    SetMenuIconItem(self + 0x5704, 0);
+    SetMenuIconOverlayVisible(self + 0x5704, 1);
+}
+}

@@ -1,0 +1,123 @@
+{
+  "source": "wlp0/methods/MiniGameData.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "TimerLayout": {
+      "symbols": [
+        "timerBounds",
+        "timerTextX",
+        "timerTextY",
+        "timerDigits"
+      ],
+      "exports": {
+        "timerBounds": "lbl_1_rodata_0",
+        "timerTextX": "lbl_1_rodata_20",
+        "timerTextY": "lbl_1_rodata_28",
+        "timerDigits": "minigameTimerDigitCodes"
+      }
+    },
+    "TombCameraVectors": {
+      "symbols": [
+        "tombCameraEye",
+        "tombCameraTarget",
+        "tombSoundPosition",
+        "tombCameraUp"
+      ],
+      "exports": {
+        "tombCameraEye": "lbl_1_rodata_88",
+        "tombCameraTarget": "lbl_1_rodata_94",
+        "tombSoundPosition": "lbl_1_rodata_A0",
+        "tombCameraUp": "lbl_1_rodata_AC"
+      }
+    },
+    "DrinkSceneLayout": {
+      "symbols": [
+        "drinkPlayerPosition",
+        "drinkPartnerPosition",
+        "drinkHostPosition",
+        "drinkHostTarget",
+        "drinkStageThresholds"
+      ],
+      "exports": {
+        "drinkPlayerPosition": "drinkPlayerPosition",
+        "drinkPartnerPosition": "lbl_1_rodata_15C",
+        "drinkHostPosition": "drinkHostPosition",
+        "drinkHostTarget": "lbl_1_rodata_174",
+        "drinkStageThresholds": "lbl_1_rodata_180"
+      }
+    },
+    "MiniActorPositions": {
+      "symbols": [
+        "miniPlayerPosition",
+        "miniPlayerHeading",
+        "miniOpponentPosition",
+        "miniGuidePosition",
+        "miniGhostPosition",
+        "miniPlayerPath"
+      ],
+      "exports": {
+        "miniPlayerPosition": "lbl_1_rodata_264",
+        "miniPlayerHeading": "lbl_1_rodata_270",
+        "miniOpponentPosition": "lbl_1_rodata_27C",
+        "miniGuidePosition": "lbl_1_rodata_288",
+        "miniGhostPosition": "lbl_1_rodata_294",
+        "miniPlayerPath": "tombPlayerPath"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "DrinkActorIds": {
+      "symbols": [
+        "drinkActorIds"
+      ],
+      "exports": {
+        "drinkActorIds": "lbl_1_rodata_450"
+      }
+    },
+    "DrinkGuideVectors": {
+      "symbols": [
+        "drinkGuidePosition",
+        "drinkGuideTarget",
+        "drinkGuideHeading"
+      ],
+      "exports": {
+        "drinkGuidePosition": "lbl_1_rodata_488",
+        "drinkGuideTarget": "lbl_1_rodata_494",
+        "drinkGuideHeading": "lbl_1_rodata_4A0"
+      }
+    },
+    "BoardCamera": {
+      "symbols": [
+        "boardCamera"
+      ],
+      "exports": {
+        "boardCamera": "lbl_1_data_680"
+      }
+    },
+    "DrinkChoiceRange": {
+      "symbols": [
+        "drinkChoiceFirst",
+        "drinkChoiceLast"
+      ],
+      "exports": {
+        "drinkChoiceFirst": "lbl_1_data_D88",
+        "drinkChoiceLast": "lbl_1_data_D89"
+      }
+    },
+    "FacilityPromptDefaults": {
+      "symbols": [
+        "emptySupplyCount"
+      ],
+      "exports": {
+        "emptySupplyCount": "lbl_1_data_79BC"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

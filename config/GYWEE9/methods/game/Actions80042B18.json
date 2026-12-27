@@ -1,0 +1,173 @@
+{
+  "source": "game/methods/Actions80042B18.cpp",
+  "units": {
+    "Actions_80042B18": {
+      "symbols": [
+        "RestorePlayerHeldDisplay",
+        "UpdatePlayerDisplayExpression"
+      ]
+    },
+    "Actions_80042C5C": {
+      "symbols": [
+        "DispatchIdlePlayerCommands",
+        "EnterPlayerMovement"
+      ]
+    },
+    "Actions_80044BB4": {
+      "symbols": [
+        "PlayPlayerLandingMotion"
+      ]
+    },
+    "Actions_80044D6C": {
+      "symbols": [
+        "PlayPlayerMountSound"
+      ]
+    },
+    "Actions_80044E7C": {
+      "symbols": [
+        "EnterPlayerRiding"
+      ]
+    },
+    "Actions_80045260": {
+      "symbols": [
+        "BeginPlayerDismountRight",
+        "BeginPreferredPlayerDismount",
+        "UpdatePlayerDismountSound"
+      ]
+    },
+    "Actions_80045F10": {
+      "symbols": [
+        "BeginBlockedDoorCheck"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_80045FC8": {
+      "symbols": [
+        "BeginBlockedExitPath"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_800461CC": {
+      "symbols": [
+        "FinishPlayerPassageWalk"
+      ]
+    },
+    "Actions_80046508": {
+      "symbols": [
+        "BeginEatingWelcomush"
+      ]
+    },
+    "Actions_800465B8": {
+      "symbols": [
+        "StartWelcomushEffect"
+      ],
+      "imports": {
+        "gScreenEffectsAlias": "gScreenEffects",
+        "StartScreenEffect": "Start__16ScreenEffectTaskFi"
+      }
+    },
+    "Actions_80046604": {
+      "symbols": [
+        "FinishWelcomushEffectDelay"
+      ]
+    },
+    "Actions_80046D54": {
+      "symbols": [
+        "TryStartKitchenDoor34Event"
+      ]
+    },
+    "Actions_80046D88": {
+      "symbols": [
+        "AwaitKitchenDoor34Event"
+      ]
+    },
+    "Actions_80046DB0": {
+      "symbols": [
+        "TryStartPlayerBathEvent"
+      ]
+    },
+    "Actions_80046DE4": {
+      "symbols": [
+        "AwaitPlayerBathEvent"
+      ]
+    },
+    "Actions_800470EC": {
+      "symbols": [
+        "EquipPlayerDigTool",
+        "FinishEquippingDigTool"
+      ]
+    },
+    "Actions_80047850": {
+      "symbols": [
+        "PlayPlayerDigMotion",
+        "UpdatePlayerDigPosition"
+      ],
+      "imports": {
+        "MoveMapObject": "Move__13MapObjectBaseFP3VecPC3VecPC3Vec"
+      }
+    },
+    "Actions_800479DC": {
+      "symbols": [
+        "ShowPlayerDigFind",
+        "UpdateDigRevealPosition"
+      ],
+      "imports": {
+        "MoveMapObject": "Move__13MapObjectBaseFP3VecPC3VecPC3Vec"
+      }
+    },
+    "Actions_80047B48": {
+      "symbols": [
+        "FinishDigFindDialogue"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_80047B8C": {
+      "symbols": [
+        "PlayDigFindStorageMotion",
+        "UpdateDigStoragePosition"
+      ],
+      "imports": {
+        "MoveMapObject": "Move__13MapObjectBaseFP3VecPC3VecPC3Vec"
+      }
+    },
+    "Actions_80047CCC": {
+      "symbols": [
+        "UpdateEmptyDigPosition",
+        "FinishEmptyDig"
+      ],
+      "imports": {
+        "MoveMapObject": "Move__13MapObjectBaseFP3VecPC3VecPC3Vec"
+      }
+    },
+    "Actions_80047DDC": {
+      "symbols": [
+        "CheckDigsiteReportRoom"
+      ]
+    },
+    "Actions_80047E44": {
+      "symbols": [
+        "PreparePlayerFishingCast",
+        "AdvanceToPlayerFishingCast"
+      ]
+    },
+    "Actions_80047EE8": {
+      "symbols": [
+        "StartPlayerFishingCast"
+      ]
+    },
+    "Actions_80047F58": {
+      "symbols": [
+        "FinishRejectedFishingCast"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

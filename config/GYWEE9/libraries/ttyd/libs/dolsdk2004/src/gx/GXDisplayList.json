@@ -1,0 +1,40 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/gx/GXDisplayList.c",
+  "units": {
+    "GXDisplayList_801D2170": {
+      "symbols": [
+        "GXBeginDisplayList"
+      ],
+      "imports": {
+        "...bss.0": "lbl_80319150",
+        "OldCPUFifo": "lbl_803498F8"
+      }
+    },
+    "GXDisplayList_801D2238": {
+      "symbols": [
+        "GXEndDisplayList"
+      ],
+      "imports": {
+        "...bss.0": "lbl_80319150",
+        "OldCPUFifo": "lbl_803498F8"
+      }
+    },
+    "GXDisplayList_bss_80319150": {
+      "symbols": [
+        "DisplayListFifo",
+        "__savedGXdata"
+      ],
+      "exports": {
+        "DisplayListFifo": "lbl_80319150"
+      }
+    },
+    "GXDisplayList_sbss_803498F8": {
+      "symbols": [
+        "OldCPUFifo"
+      ],
+      "exports": {
+        "OldCPUFifo": "lbl_803498F8"
+      }
+    }
+  }
+}

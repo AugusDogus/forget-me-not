@@ -1,0 +1,17 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/particle/psinterpret.cpp",
+  "extra_cflags": [
+    "-lang=c"
+  ],
+  "units": {
+    "psinterpret_80223604": {
+      "symbols": [
+        "getTime"
+      ],
+      "exports": {
+        "getTime": "fn_80223604"
+      }
+    }
+  },
+  "compiler": "GC/1.2.5"
+}

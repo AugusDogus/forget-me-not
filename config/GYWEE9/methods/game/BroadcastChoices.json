@@ -1,0 +1,20 @@
+{
+  "source": "game/BroadcastChoices.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "BroadcastChoices": {
+      "symbols": [
+        ".sdata"
+      ],
+      "exports": {
+        "broadcastChoiceMin": "lbl_80346EC8",
+        "broadcastChoiceMax": "lbl_80346ECA",
+        "nightProgramMin": "lbl_80346ECC",
+        "nightProgramMax": "lbl_80346ECE"
+      }
+    }
+  }
+}

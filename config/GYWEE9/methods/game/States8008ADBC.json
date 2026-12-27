@@ -1,0 +1,122 @@
+{
+  "source": "game/methods/States8008ADBC.cpp",
+  "units": {
+    "States_8008ADBC": {
+      "symbols": [
+        "AwaitCalfFeedDialogue"
+      ],
+      "imports": {
+        "states8008B098Table": "lbl_802ACBAC"
+      }
+    },
+    "States_8008AF40": {
+      "symbols": [
+        "HandleCalfAreaInteraction",
+        "AwaitCalfFeedDialogueTrigger",
+        "FinishCalfFeedPlacement"
+      ],
+      "imports": {
+        "states8008B098Table": "lbl_802ACBAC"
+      }
+    },
+    "States_8008B734": {
+      "symbols": [
+        "BeginLivestockTransferUpdate",
+        "TickLivestockTransfer",
+        "EndLivestockTransferUpdate",
+        "EnterFieldActor80State",
+        "ReceiveLivestockTransferMessage"
+      ],
+      "imports": {
+        "states8008BFF0Table": "lbl_802AD1A0"
+      }
+    },
+    "States_8008B924": {
+      "symbols": [
+        "ResolveLivestockTransferPrompt"
+      ],
+      "imports": {
+        "states8008BFF0Table": "lbl_802AD1A0"
+      }
+    },
+    "States_8008BA74": {
+      "symbols": [
+        "PollLivestockTransferFadeOut"
+      ],
+      "imports": {
+        "states8008BFF0Table": "lbl_802AD1A0",
+        "IsScreenFading": "IsFading__10ScreenFadeCFv",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "States_8008BB30": {
+      "symbols": [
+        "PollLivestockSoundDelay"
+      ],
+      "imports": {
+        "GetFrameClockMilliseconds": "GetFrameTime__Fv",
+        "states8008BFF0Table": "lbl_802AD1A0"
+      }
+    },
+    "States_8008BDDC": {
+      "symbols": [
+        "PollLivestockTransferFadeIn"
+      ],
+      "imports": {
+        "states8008BFF0Table": "lbl_802AD1A0",
+        "IsScreenFading": "IsFading__10ScreenFadeCFv",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "States_8008BF38": {
+      "symbols": [
+        "BeginLivestockTransferCheck",
+        "HandleLivestockCheckSignal"
+      ],
+      "imports": {
+        "states8008BFF0Table": "lbl_802AD1A0"
+      }
+    },
+    "States_8008C908": {
+      "symbols": [
+        "TickDoorActor",
+        "EndDoorActorUpdate"
+      ],
+      "imports": {
+        "states8008D5F8Table": "lbl_802AD7F8"
+      }
+    },
+    "States_8008C988": {
+      "symbols": [
+        "ReceiveDoorActorMessage"
+      ],
+      "imports": {
+        "states8008D5F8Table": "lbl_802AD7F8"
+      }
+    },
+    "States_8008D214": {
+      "symbols": [
+        "HandleIdleDoorEvent",
+        "AdvanceDoorInteraction"
+      ],
+      "imports": {
+        "states8008D5F8Table": "lbl_802AD7F8",
+        "@186": "lbl_8034A75C",
+        "@187": "lbl_80349EB8",
+        "@188": "lbl_8034A748"
+      }
+    },
+    "Constants_80349EB8": {
+      "symbols": [
+        "@187"
+      ],
+      "exports": {
+        "@187": "lbl_80349EB8"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

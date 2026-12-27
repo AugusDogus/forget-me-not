@@ -1,0 +1,29 @@
+{
+  "source": "game/methods/Logic8011E65C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8011E65C": {
+      "symbols": [
+        "SelectChildConversationTopic",
+        ".sdata"
+      ],
+      "imports": {
+        "__ct__15DialogueProfileFl": "fn_801482F0",
+        "Chance__15DialogueProfileCFv": "ReadSecondResidentTraitScore",
+        "OtherChance__15DialogueProfileCFv": "ReadFirstResidentTraitScore",
+        "__vt__15DialogueProfile": "lbl_802A8E0C",
+        "childDialogueBlocked": "lbl_8034934B",
+        "conversation": "gRuntimeState",
+        "GreetingChance": "ReadThirdResidentTraitScore",
+        "HasPreferredResident": "HasChildPreferredResident",
+        "PickPreferredResident": "PickChildPreferredResident"
+      },
+      "align": {
+        ".sdata": 4
+      }
+    }
+  }
+}

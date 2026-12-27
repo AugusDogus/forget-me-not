@@ -1,0 +1,81 @@
+{
+  "source": "game/methods/Actions80123D4C.cpp",
+  "units": {
+    "Actions_80123D4C": {
+      "symbols": [
+        "GetChildRanchingAbilityPercent",
+        "GetChildFarmingAbilityPercent",
+        "GetChildAthleticsAbilityPercent",
+        "GetChildMusicAbilityPercent",
+        "GetChildArtAbilityPercent",
+        "GetChildScholarshipAbilityPercent",
+        "GetChildRanchingInterestPercent",
+        "GetChildFarmingInterestPercent",
+        "GetChildAthleticsInterestPercent",
+        "GetChildMusicInterestPercent",
+        "GetChildArtInterestPercent",
+        "GetChildScholarshipInterestPercent"
+      ]
+    },
+    "Actions_801266A0": {
+      "symbols": [
+        "AdjustResidentAffinity"
+      ],
+      "imports": {
+        "FindSavedResident": "SavedResident__FPvl"
+      }
+    },
+    "Actions_80129210": {
+      "symbols": [
+        "MatchesEventCalendarMask"
+      ]
+    },
+    "Actions_8012D624": {
+      "symbols": [
+        "SetWaypointPathData"
+      ],
+      "imports": {
+        "@276": "lbl_8034B1A4"
+      }
+    },
+    "Actions_8012D71C": {
+      "symbols": [
+        "SetWaypointPathRoom"
+      ]
+    },
+    "Actions_8012D7C8": {
+      "symbols": [
+        "HasWaypointData"
+      ]
+    },
+    "Actions_8012D830": {
+      "symbols": [
+        "GetWaypointPathHeading"
+      ]
+    },
+    "Actions_8012F39C": {
+      "symbols": [
+        "WrapWeatherCoordinate"
+      ]
+    },
+    "Actions_8012FFDC": {
+      "symbols": [
+        "GetSunAndMoonLightCenter"
+      ]
+    },
+    "Constants_8034B1A4": {
+      "symbols": [
+        "@276"
+      ],
+      "exports": {
+        "@276": "lbl_8034B1A4"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

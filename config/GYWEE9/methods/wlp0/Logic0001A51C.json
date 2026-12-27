@@ -1,0 +1,85 @@
+{
+  "source": "wlp0/methods/Logic0001A51C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0001A51C": {
+      "symbols": [
+        "SearchMoves<1>__FP11BoardSearchP10StateEvent",
+        "@204",
+        "@206"
+      ],
+      "exports": {
+        "SearchMoves<1>__FP11BoardSearchP10StateEvent": "UpdateOpponentBoardMoveSearch",
+        "@204": "lbl_1_rodata_710",
+        "@206": "lbl_1_rodata_718"
+      },
+      "imports": {
+        "Detach__20ListNode<9BoardMove>Fv": "DetachBoardMoveNode",
+        "Append__25IntrusiveList<9BoardMove>FP20ListNode<9BoardMove>": "AppendBoardMove",
+        "ClearLinks__25IntrusiveList<9BoardMove>Fv": "ClearBoardMoveList"
+      },
+      "align": {
+        "@206": 8
+      }
+    },
+    "Logic_0001A8F8": {
+      "symbols": [
+        "SearchPairs<1>__FP11BoardSearchP10StateEvent"
+      ],
+      "exports": {
+        "SearchPairs<1>__FP11BoardSearchP10StateEvent": "UpdateOpponentBoardPairSearch"
+      },
+      "imports": {
+        "Detach__20ListNode<9BoardPair>Fv": "DetachBoardPairNode",
+        "Append__25IntrusiveList<9BoardPair>FP20ListNode<9BoardPair>": "fn_1_1D248",
+        "ClearLinks__25IntrusiveList<9BoardMove>Fv": "ClearBoardMoveList",
+        "Detach__20ListNode<9BoardMove>Fv": "DetachBoardMoveNode",
+        "@206": "lbl_1_rodata_718",
+        "@204": "lbl_1_rodata_710"
+      }
+    },
+    "Logic_0001ADBC": {
+      "symbols": [
+        "SearchMoves<0>__FP11BoardSearchP10StateEvent"
+      ],
+      "exports": {
+        "SearchMoves<0>__FP11BoardSearchP10StateEvent": "UpdateOwnBoardMoveSearch"
+      },
+      "imports": {
+        "@206": "lbl_1_rodata_718",
+        "@204": "lbl_1_rodata_710",
+        "Detach__20ListNode<9BoardMove>Fv": "DetachBoardMoveNode",
+        "Append__25IntrusiveList<9BoardMove>FP20ListNode<9BoardMove>": "AppendBoardMove",
+        "ClearLinks__25IntrusiveList<9BoardMove>Fv": "ClearBoardMoveList"
+      }
+    },
+    "Logic_0001B16C": {
+      "symbols": [
+        "SearchPairs<0>__FP11BoardSearchP10StateEvent"
+      ],
+      "exports": {
+        "SearchPairs<0>__FP11BoardSearchP10StateEvent": "UpdateOwnBoardPairSearch"
+      },
+      "imports": {
+        "Detach__20ListNode<9BoardPair>Fv": "DetachBoardPairNode",
+        "Append__25IntrusiveList<9BoardPair>FP20ListNode<9BoardPair>": "fn_1_1D248",
+        "ClearLinks__25IntrusiveList<9BoardMove>Fv": "ClearBoardMoveList",
+        "Detach__20ListNode<9BoardMove>Fv": "DetachBoardMoveNode",
+        "@206": "lbl_1_rodata_718",
+        "@204": "lbl_1_rodata_710"
+      }
+    },
+    "Logic_0001B52C": {
+      "symbols": [
+        "ScanOpponentBoardEdges"
+      ],
+      "imports": {
+        "@206": "lbl_1_rodata_718",
+        "@204": "lbl_1_rodata_710"
+      }
+    }
+  }
+}

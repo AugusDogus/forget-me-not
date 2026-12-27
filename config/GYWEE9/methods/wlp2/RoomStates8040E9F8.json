@@ -1,0 +1,53 @@
+{
+  "source": "wlp2/states/RoomStates8040E9F8.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "RoomStates8040E9F8": {
+      "exports": {
+        "__sinit_RoomStates8040E9F8_cpp": "__sinit_RoomStates8040E9F8_cpp",
+        "roomStates8040E9F8Table": "lbl_3_data_795C"
+      },
+      "imports": {
+        "BeginRoomCharacterDefaultIdle__18RoomStates8040E9F8Fv": "BeginRoomCharacterDefaultIdle",
+        "fn_3_1F9F8__18RoomStates8040E9F8FP10StateEvent": "fn_3_1F9F8",
+        "CheckRoomCharacterDefaultIdleDeadline__18RoomStates8040E9F8FP10StateEvent": "CheckRoomCharacterDefaultIdleDeadline",
+        "fn_3_1FA4C__18RoomStates8040E9F8FP10StateEvent": "fn_3_1FA4C",
+        "HandleRoomCharacterInteraction__18RoomStates8040E9F8FP10StateEvent": "HandleRoomCharacterInteraction",
+        "BeginRoomCharacterInteractionWait__18RoomStates8040E9F8Fv": "BeginRoomCharacterInteractionWait",
+        "fn_3_1FAAC__18RoomStates8040E9F8FP10StateEvent": "fn_3_1FAAC",
+        "fn_3_1FAB4__18RoomStates8040E9F8FP10StateEvent": "fn_3_1FAB4",
+        "fn_3_1FABC__18RoomStates8040E9F8FP10StateEvent": "fn_3_1FABC",
+        "FinishRoomCharacterInteractionWait__18RoomStates8040E9F8FP10StateEvent": "FinishRoomCharacterInteractionWait",
+        "BeginRoomCharacterTurnToPlayer__18RoomStates8040E9F8Fv": "BeginRoomCharacterTurnToPlayer",
+        "TurnRoomCharacterTowardPlayer__18RoomStates8040E9F8FP10StateEvent": "TurnRoomCharacterTowardPlayer",
+        "StartRoomDialogueWhenFacingPlayer__18RoomStates8040E9F8FP10StateEvent": "StartRoomDialogueWhenFacingPlayer",
+        "fn_3_1FBF4__18RoomStates8040E9F8FP10StateEvent": "fn_3_1FBF4",
+        "IgnoreRoomCharacterInteraction__18RoomStates8040E9F8FP10StateEvent": "IgnoreRoomCharacterInteraction",
+        "ShowRoomCharacterDialogue__18RoomStates8040E9F8Fv": "ShowRoomCharacterDialogue",
+        "fn_3_1FC74__18RoomStates8040E9F8FP10StateEvent": "fn_3_1FC74",
+        "fn_3_1FC7C__18RoomStates8040E9F8FP10StateEvent": "fn_3_1FC7C",
+        "FinishRoomCharacterDialogue__18RoomStates8040E9F8FP10StateEvent": "FinishRoomCharacterDialogue",
+        "BeginRoomCharacterReturnTurn__18RoomStates8040E9F8Fv": "BeginRoomCharacterReturnTurn",
+        "TurnRoomCharacterToSavedHeading__18RoomStates8040E9F8FP10StateEvent": "TurnRoomCharacterToSavedHeading",
+        "FinishRoomCharacterReturnTurn__18RoomStates8040E9F8FP10StateEvent": "FinishRoomCharacterReturnTurn",
+        "fn_3_1FDA8__18RoomStates8040E9F8FP10StateEvent": "fn_3_1FDA8",
+        "BeginRoomCharacterIdleMotion8__18RoomStates8040E9F8Fv": "BeginRoomCharacterIdleMotion8",
+        "fn_3_1FE08__18RoomStates8040E9F8FP10StateEvent": "fn_3_1FE08",
+        "CheckRoomCharacterIdleMotion8Deadline__18RoomStates8040E9F8FP10StateEvent": "CheckRoomCharacterIdleMotion8Deadline",
+        "fn_3_1FE5C__18RoomStates8040E9F8FP10StateEvent": "fn_3_1FE5C",
+        "BeginRoomCharacterIdleMotion12__18RoomStates8040E9F8Fv": "BeginRoomCharacterIdleMotion12",
+        "fn_3_1FEBC__18RoomStates8040E9F8FP10StateEvent": "fn_3_1FEBC",
+        "CheckRoomCharacterIdleMotion12Deadline__18RoomStates8040E9F8FP10StateEvent": "CheckRoomCharacterIdleMotion12Deadline",
+        "fn_3_1FF10__18RoomStates8040E9F8FP10StateEvent": "fn_3_1FF10",
+        "BeginRoomCharacterIdleMotion15__18RoomStates8040E9F8Fv": "BeginRoomCharacterIdleMotion15",
+        "fn_3_1FF70__18RoomStates8040E9F8FP10StateEvent": "fn_3_1FF70",
+        "CheckRoomCharacterIdleMotion15Deadline__18RoomStates8040E9F8FP10StateEvent": "CheckRoomCharacterIdleMotion15Deadline",
+        "fn_3_1FFC4__18RoomStates8040E9F8FP10StateEvent": "fn_3_1FFC4",
+        "BeginRoomCharacterIdleMotion7__18RoomStates8040E9F8Fv": "BeginRoomCharacterIdleMotion7",
+        "fn_3_20024__18RoomStates8040E9F8FP10StateEvent": "fn_3_20024",
+        "CheckRoomCharacterIdleMotion7Deadline__18RoomStates8040E9F8FP10StateEvent": "CheckRoomCharacterIdleMotion7Deadline",
+        "fn_3_20078__18RoomStates8040E9F8FP10StateEvent": "fn_3_20078"
+      }
+    }
+  }
+}

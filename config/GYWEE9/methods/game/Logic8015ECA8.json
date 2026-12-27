@@ -1,0 +1,53 @@
+{
+  "source": "game/methods/Logic8015ECA8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8015ECA8": {
+      "symbols": [
+        "BeginCatActorUpdate"
+      ],
+      "imports": {
+        "Restore__11VariantTaskFv": "Restore__13VariantMotionFv",
+        "SetLocation__12ActorLink<2>FlP3Vec": "SetActorLocation"
+      }
+    },
+    "Logic_8015FB94": {
+      "symbols": [
+        "TrackActorPathTarget"
+      ]
+    },
+    "Logic_8015FD94": {
+      "symbols": [
+        "AdvanceActorPath"
+      ],
+      "imports": {
+        "@205": "lbl_8034B7BC",
+        "@206": "lbl_8034B7B8",
+        "@207": "lbl_8034B7F8",
+        "@208": "lbl_8034B7FC",
+        "@209": "lbl_8034B800",
+        "@210": "lbl_8034B804",
+        "@211": "lbl_8034B808"
+      }
+    },
+    "Constants_8034B7F8": {
+      "symbols": [
+        "@207",
+        "@208",
+        "@209",
+        "@210",
+        "@211"
+      ],
+      "exports": {
+        "@207": "lbl_8034B7F8",
+        "@208": "lbl_8034B7FC",
+        "@209": "lbl_8034B800",
+        "@210": "lbl_8034B804",
+        "@211": "lbl_8034B808"
+      }
+    }
+  }
+}

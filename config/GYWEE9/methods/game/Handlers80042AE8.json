@@ -1,0 +1,175 @@
+{
+  "source": "game/methods/Handlers80042AE8.cpp",
+  "units": {
+    "Handlers_80042AE8": {
+      "symbols": [
+        "ChangeOwnedBoxItem"
+      ]
+    },
+    "Handlers_80044910": {
+      "symbols": [
+        "BeginPlayerJumpWindup"
+      ],
+      "imports": {
+        "@23": "lbl_8034A264"
+      }
+    },
+    "Handlers_80044970": {
+      "symbols": [
+        "FinishPlayerJumpWindup"
+      ]
+    },
+    "Handlers_80044B44": {
+      "symbols": [
+        "FinishPlayerJump"
+      ]
+    },
+    "Handlers_80044BF0": {
+      "symbols": [
+        "FinishPlayerLanding"
+      ]
+    },
+    "Handlers_80045E78": {
+      "symbols": [
+        "FinishPlayerDoorKnock"
+      ]
+    },
+    "Handlers_80045ECC": {
+      "symbols": [
+        "FinishStowingItemAtDoor"
+      ]
+    },
+    "Handlers_800464C0": {
+      "symbols": [
+        "FinishWelcomushPickup"
+      ]
+    },
+    "Handlers_80046564": {
+      "symbols": [
+        "FinishEatingWelcomush"
+      ]
+    },
+    "Handlers_80046634": {
+      "symbols": [
+        "BeginWelcomushFade"
+      ],
+      "imports": {
+        "@23": "lbl_8034A2E0",
+        "StartScreenFadeBetweenColors": "Start__10ScreenFadeF8_GXColor8_GXColorfbb",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Handlers_80047AA4": {
+      "symbols": [
+        "AdvanceDigFindToDialogue"
+      ]
+    },
+    "Handlers_80047D94": {
+      "symbols": [
+        "RequestDigsiteMenu"
+      ],
+      "imports": {
+        "RequestSceneChange": "Request__15SceneControllerFib",
+        "IsScreenFading": "IsFading__10ScreenFadeCFv",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Handlers_80047FF4": {
+      "symbols": [
+        "UpdatePlayerFishingWait"
+      ]
+    },
+    "Handlers_800480CC": {
+      "symbols": [
+        "FinishMissedFishReel"
+      ]
+    },
+    "Handlers_800481E0": {
+      "symbols": [
+        "AdvanceFishingCatchToFade"
+      ]
+    },
+    "Handlers_8004822C": {
+      "symbols": [
+        "BeginFishingCatchFade"
+      ],
+      "imports": {
+        "@122": "lbl_8034A328",
+        "StartScreenFadeBetweenColors": "Start__10ScreenFadeF8_GXColor8_GXColorfbb",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Handlers_80049BB4": {
+      "symbols": [
+        "StartFishingReturnFadeOut"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "@141": "lbl_8034A31C",
+        "StartScreenFadeBetweenColors": "Start__10ScreenFadeF8_GXColor8_GXColorfbb",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Handlers_8004B078": {
+      "symbols": [
+        "StartPlayerRoomExitFade"
+      ],
+      "imports": {
+        "@141": "lbl_8034A35C",
+        "StartScreenFadeBetweenColors": "Start__10ScreenFadeF8_GXColor8_GXColorfbb",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Handlers_8004C098": {
+      "symbols": [
+        "SchedulePlayerSleep"
+      ]
+    },
+    "Handlers_8004C254": {
+      "symbols": [
+        "ApplyPlayerSleep"
+      ]
+    },
+    "Handlers_8004E640": {
+      "symbols": [
+        "TransferPlayerStatus"
+      ]
+    },
+    "Handlers_8004F9B8": {
+      "symbols": [
+        "CanChangeOwnedBoxItem"
+      ]
+    },
+    "Constants_8034A2E0": {
+      "symbols": [
+        "@23"
+      ],
+      "exports": {
+        "@23": "lbl_8034A2E0"
+      }
+    },
+    "Constants_8034A328": {
+      "symbols": [
+        "@122"
+      ],
+      "exports": {
+        "@122": "lbl_8034A328"
+      }
+    },
+    "Constants_8034A35C": {
+      "symbols": [
+        "@141"
+      ],
+      "exports": {
+        "@141": "lbl_8034A35C"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

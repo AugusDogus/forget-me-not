@@ -1,0 +1,23 @@
+{
+  "source": "game/methods/Logic80113B80.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80113B80": {
+      "symbols": [
+        "SelectResidentOpeningDialogue",
+        ".sdata"
+      ],
+      "align": {
+        ".sdata": 4
+      }
+    },
+    "Logic_80117740": {
+      "symbols": [
+        "ResolveThirdDialogueReply"
+      ]
+    }
+  }
+}

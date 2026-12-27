@@ -1,0 +1,276 @@
+{
+  "source": "game/methods/Destroy8000.cpp",
+  "units": {
+    "Destroy_800070B8": {
+      "symbols": [
+        "__dt__14Class_80297218Fv",
+        "__vt__14Class_80297218"
+      ],
+      "exports": {
+        "__dt__14Class_80297218Fv": "DestroyObjectPool",
+        "__vt__14Class_80297218": "lbl_80297218"
+      }
+    },
+    "Destroy_8000965C": {
+      "symbols": [
+        "__dt__14Class_80297A30Fv",
+        "__dt__14Class_8029784CFv",
+        "__dt__14Class_80297878Fv",
+        "__dt__14Class_802978A4Fv"
+      ],
+      "imports": {
+        "__vt__14Class_80297A30": "lbl_80297A30",
+        "__vt__14Class_8029784C": "lbl_8029784C",
+        "__vt__14Class_80297878": "lbl_80297878",
+        "__vt__14Class_802978A4": "lbl_802978A4"
+      },
+      "exports": {
+        "__dt__14Class_80297A30Fv": "fn_8000965C",
+        "__dt__14Class_8029784CFv": "fn_800096B8",
+        "__dt__14Class_80297878Fv": "fn_80009714",
+        "__dt__14Class_802978A4Fv": "fn_80009770"
+      }
+    },
+    "Destroy_8000A504": {
+      "symbols": [
+        "__dt__14Class_80297A3CFv",
+        "__vt__14Class_80297A3C"
+      ],
+      "imports": {
+        "__vt__14Class_80297A50": "lbl_80297A50",
+        "Receive__14Class_80297A50FP11ItemMessage": "ReceiveDefaultActorMessage",
+        "GetTarget__14Class_80297A3CFP8TargetId": "GetDefaultActorTarget"
+      },
+      "exports": {
+        "__dt__14Class_80297A3CFv": "fn_8000A504",
+        "__vt__14Class_80297A3C": "lbl_80297A3C"
+      }
+    },
+    "Destroy_8000A798": {
+      "symbols": [
+        "__dt__14Class_80297A50Fv",
+        "__vt__14Class_80297A50"
+      ],
+      "imports": {
+        "Receive__14Class_80297A50FP11ItemMessage": "ReceiveDefaultActorMessage"
+      },
+      "exports": {
+        "__dt__14Class_80297A50Fv": "fn_8000A798",
+        "__vt__14Class_80297A50": "lbl_80297A50"
+      }
+    },
+    "Destroy_8000BF44": {
+      "symbols": [
+        "__dt__14Class_80297B78Fv",
+        "__dt__14Class_80297B60Fv",
+        "__dt__14Class_80297C1CFv"
+      ],
+      "imports": {
+        "__vt__14Class_80297B78": "lbl_80297B78",
+        "__vt__14Class_802978A4": "lbl_802978A4",
+        "__vt__14Class_80297B60": "lbl_80297B60",
+        "__vt__14Class_80297878": "lbl_80297878",
+        "__vt__14Class_80297C1C": "lbl_80297C1C",
+        "__vt__14Class_8029784C": "lbl_8029784C"
+      },
+      "exports": {
+        "__dt__14Class_80297B78Fv": "fn_8000BF44",
+        "__dt__14Class_80297B60Fv": "fn_8000BFD8",
+        "__dt__14Class_80297C1CFv": "fn_8000C06C"
+      }
+    },
+    "MessageLayoutTable": {
+      "symbols": [
+        "__vt__14Class_802CA288"
+      ],
+      "exports": {
+        "__vt__14Class_802CA288": "lbl_802CA288"
+      },
+      "imports": {
+        "__dt__14Class_802CA288Fv": "fn_8000CBEC",
+        "Begin__14Class_802CA288Fv": "BeginMessageLayout",
+        "Next__14Class_802CA288FPPCUc": "StepMessageLayout",
+        "HasBreak__14Class_802CA288FPCUc": "HasMessageLineBreakAhead",
+        "AtEnd__14Class_802CA288FPCUc": "IsMessageEndAhead",
+        "NewLine__14Class_802CA288Fv": "ResetMessageLineAdvance"
+      }
+    },
+    "Destroy_8000C788": {
+      "symbols": [
+        "__dt__14Class_80297B84Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802978A4": "lbl_802978A4",
+        "__vt__14Class_80297B78": "lbl_80297B78",
+        "__vt__14Class_80297B84": "lbl_80297B84"
+      },
+      "exports": {
+        "__dt__14Class_80297B84Fv": "fn_8000C788"
+      }
+    },
+    "Destroy_8000C920": {
+      "symbols": [
+        "__dt__14Class_80297B6CFv"
+      ],
+      "imports": {
+        "__vt__14Class_80297878": "lbl_80297878",
+        "__vt__14Class_80297B60": "lbl_80297B60",
+        "__vt__14Class_80297B6C": "lbl_80297B6C"
+      },
+      "exports": {
+        "__dt__14Class_80297B6CFv": "fn_8000C920"
+      }
+    },
+    "Destroy_8000CB00": {
+      "symbols": [
+        "__dt__14Class_80297C10Fv",
+        "__dt__14Class_80297A8CFv",
+        "__dt__14Class_802CA288Fv",
+        "__dt__14Class_80297A6CFv"
+      ],
+      "imports": {
+        "__vt__14Class_8029784C": "lbl_8029784C",
+        "__vt__14Class_80297C1C": "lbl_80297C1C",
+        "__vt__14Class_80297C10": "lbl_80297C10",
+        "__vt__14Class_80297A8C": "lbl_80297A8C",
+        "__vt__14Class_80297A6C": "lbl_80297A6C",
+        "__vt__14Class_802CA288": "lbl_802CA288"
+      },
+      "exports": {
+        "__dt__14Class_80297C10Fv": "fn_8000CB00",
+        "__dt__14Class_80297A8CFv": "fn_8000CBA4",
+        "__dt__14Class_802CA288Fv": "fn_8000CBEC",
+        "__dt__14Class_80297A6CFv": "fn_8000CC48"
+      }
+    },
+    "Destroy_8000DBBC": {
+      "symbols": [
+        "__dt__14Class_80297CE4Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802971E0": "saveRecordVTable",
+        "__vt__14Class_80297CE4": "lbl_80297CE4"
+      },
+      "exports": {
+        "__dt__14Class_80297CE4Fv": "fn_8000DBBC"
+      }
+    },
+    "Destroy_8000ED3C": {
+      "symbols": [
+        "__dt__14Class_80297E90Fv",
+        "__dt__14Class_802ABF78Fv",
+        "__dt__14Class_802ABF58Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802971D4": "__vt__8GameTime",
+        "__vt__14Class_80297E90": "lbl_80297E90",
+        "__vt__14Class_802971E0": "saveRecordVTable",
+        "__vt__14Class_802ABF78": "lbl_802ABF78",
+        "__vt__14Class_802ABF58": "lbl_802ABF58"
+      },
+      "exports": {
+        "__dt__14Class_80297E90Fv": "fn_8000ED3C",
+        "__dt__14Class_802ABF78Fv": "fn_8000ED98",
+        "__dt__14Class_802ABF58Fv": "fn_8000EDF4"
+      }
+    },
+    "Destroy_8000F080": {
+      "symbols": [
+        "__dt__14Class_802B9E68Fv",
+        "__dt__14Class_802C4194Fv",
+        "__dt__14Class_80297EA0Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802971E0": "saveRecordVTable",
+        "__vt__14Class_802B9E68": "lbl_802B9E68",
+        "__vt__14Class_802C4194": "lbl_802C4194",
+        "__vt__14Class_80297EA0": "lbl_80297EA0"
+      },
+      "exports": {
+        "__dt__14Class_802B9E68Fv": "fn_8000F080",
+        "__dt__14Class_802C4194Fv": "fn_8000F0DC",
+        "__dt__14Class_80297EA0Fv": "fn_8000F138"
+      }
+    },
+    "Destroy_8000F2A8": {
+      "symbols": [
+        "__dt__14Class_80297CCCFv"
+      ],
+      "imports": {
+        "__vt__14Class_80297CCC": "lbl_80297CCC"
+      },
+      "exports": {
+        "__dt__14Class_80297CCCFv": "fn_8000F2A8"
+      }
+    },
+    "Destroy_8000F628": {
+      "symbols": [
+        "__dt__14Class_80297CC0Fv",
+        "__dt__14Class_80297CD8Fv"
+      ],
+      "imports": {
+        "__vt__14Class_80297B38": "__vt__10PackedBits",
+        "__vt__14Class_80297B2C": "__vt__10BitMask<3>",
+        "__vt__14Class_80297CC0": "lbl_80297CC0",
+        "__vt__14Class_80297CD8": "lbl_80297CD8",
+        "DestroyPackedArray": "__dt__11PackedArrayFv"
+      },
+      "exports": {
+        "__dt__14Class_80297CC0Fv": "fn_8000F628",
+        "__dt__14Class_80297CD8Fv": "fn_8000F6A8"
+      }
+    },
+    "TextRendererTables": {
+      "symbols": [
+        "__vt__14Class_80297A6C",
+        "__vt__14Class_80297A8C"
+      ],
+      "exports": {
+        "__vt__14Class_80297A6C": "lbl_80297A6C",
+        "__vt__14Class_80297A8C": "lbl_80297A8C"
+      },
+      "imports": {
+        "__dt__14Class_80297A6CFv": "fn_8000CC48",
+        "NewLine__14Class_80297A6CFv": "HandleDefaultTextNewLine",
+        "__dt__14Class_80297A8CFv": "fn_8000CBA4"
+      }
+    },
+    "SaveFlagTables": {
+      "symbols": [
+        "__vt__14Class_80297CC0",
+        "__vt__14Class_80297CCC",
+        "__vt__14Class_80297CD8",
+        "__vt__14Class_80297CE4"
+      ],
+      "exports": {
+        "__vt__14Class_80297CC0": "lbl_80297CC0",
+        "__vt__14Class_80297CCC": "lbl_80297CCC",
+        "__vt__14Class_80297CD8": "lbl_80297CD8",
+        "__vt__14Class_80297CE4": "lbl_80297CE4"
+      },
+      "imports": {
+        "__dt__14Class_80297CC0Fv": "fn_8000F628",
+        "__dt__14Class_80297CCCFv": "fn_8000F2A8",
+        "__dt__14Class_80297CD8Fv": "fn_8000F6A8",
+        "__dt__14Class_80297CE4Fv": "fn_8000DBBC",
+        "Transfer__14Class_80297CE4FPv": "TransferSavedFlag"
+      }
+    },
+    "CalendarTables": {
+      "symbols": [
+        "__vt__14Class_80297E90",
+        "__vt__14Class_80297EA0"
+      ],
+      "exports": {
+        "__vt__14Class_80297E90": "lbl_80297E90",
+        "__vt__14Class_80297EA0": "lbl_80297EA0"
+      },
+      "imports": {
+        "__dt__14Class_80297E90Fv": "fn_8000ED3C",
+        "DaysUntil__14Class_80297E90FPC14Class_802971D4": "GetElapsedGameDays",
+        "__dt__14Class_80297EA0Fv": "fn_8000F138",
+        "Transfer__14Class_80297EA0FPv": "TransferAlarmSettings"
+      }
+    }
+  }
+}

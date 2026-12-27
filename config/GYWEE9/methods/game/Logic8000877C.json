@@ -1,0 +1,77 @@
+{
+  "source": "game/methods/Logic8000877C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8000877C": {
+      "symbols": [
+        "__ct__10StoredItemFP14StoredItemData"
+      ],
+      "exports": {
+        "__ct__10StoredItemFP14StoredItemData": "ConstructStoredItem"
+      },
+      "imports": {
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__ct__15PositionedActorFlll": "fn_80010904",
+        "__vt__24ListNode<12MapItemActor>": "lbl_80297A30",
+        "__vt__12MapItemActor": "lbl_802979EC",
+        "__vt__10StoredItem": "lbl_802976F8",
+        "SetLocation__11ItemGroup59FlP3Vec": "SetActorLocation",
+        "@85": "lbl_80349E58",
+        "@86": "lbl_80349E60"
+      }
+    },
+    "Logic_80008A20": {
+      "symbols": [
+        "__dt__10StoredItemFv"
+      ],
+      "exports": {
+        "__dt__10StoredItemFv": "DestroyStoredItem"
+      },
+      "imports": {
+        "__vt__10StoredItem": "lbl_802976F8",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "__dt__12MapItemActorFv": "DestroyMapItemActor",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50"
+      }
+    },
+    "StoredItemTable": {
+      "symbols": [
+        "__vt__10StoredItem"
+      ],
+      "exports": {
+        "__vt__10StoredItem": "lbl_802976F8"
+      },
+      "imports": {
+        "__dt__10StoredItemFv": "DestroyStoredItem",
+        "@24@__dt__10StoredItemFv": "fn_8000A140",
+        "@48@__dt__10StoredItemFv": "fn_8000A184",
+        "@112@__dt__10StoredItemFv": "fn_8000A18C",
+        "@136@__dt__10StoredItemFv": "fn_8000A1CC",
+        "@136@BeginUpdate__10StoredItemFUl": "fn_8000A1A4",
+        "@136@EndUpdate__10StoredItemFUl": "fn_8000A19C",
+        "@136@Tick__10StoredItemFUl": "fn_8000A194",
+        "@160@__dt__10StoredItemFv": "fn_8000A1B4",
+        "@160@Draw__10StoredItemFUl": "fn_8000A1AC",
+        "@184@__dt__10StoredItemFv": "fn_8000A1C4",
+        "@184@LateUpdate__10StoredItemFUl": "fn_8000A1BC",
+        "LateUpdate__10StoredItemFUl": "QueueStoredItemDraw",
+        "Draw__10StoredItemFUl": "DrawStoredItem",
+        "BeginUpdate__10StoredItemFUl": "BeginStoredItemUpdate",
+        "Tick__10StoredItemFUl": "TickStoredItem",
+        "EndUpdate__10StoredItemFUl": "EndStoredItemUpdate",
+        "GetTarget__10StoredItemFP8TargetId": "GetStoredItemTarget",
+        "Receive__10StoredItemFP11ItemMessage": "ReceiveStoredItemMessage",
+        "@220@16@__dt__10StoredItemFv": "fn_8000A170",
+        "@220@16@Receive__10StoredItemFP11ItemMessage": "fn_8000A148",
+        "@220@16@GetTarget__10StoredItemFP8TargetId": "fn_8000A15C"
+      }
+    }
+  }
+}

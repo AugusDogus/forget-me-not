@@ -1,0 +1,26 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/gd/GDGeometry.c",
+  "units": {
+    "GDGeometry_801F8AF0": {
+      "symbols": [
+        "GDSetTexCoordGen"
+      ],
+      "imports": {
+        "@398": "jumptable_802E62C8"
+      }
+    },
+    "GDGeometry_801F8F24": {
+      "symbols": [
+        "GDSetGenMode"
+      ]
+    },
+    "GDGeometry_data_802E62C8": {
+      "symbols": [
+        "@398"
+      ],
+      "exports": {
+        "@398": "jumptable_802E62C8"
+      }
+    }
+  }
+}

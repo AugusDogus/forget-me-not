@@ -1,0 +1,49 @@
+{
+  "source": "game/methods/Updates8018103C.cpp",
+  "units": {
+    "Updates_8018103C": {
+      "symbols": [
+        "BeginAgcDrawPass"
+      ]
+    },
+    "Updates_80181E7C": {
+      "symbols": [
+        "BeginPerspectiveDrawPass"
+      ],
+      "imports": {
+        "@11": "lbl_8034BB60",
+        "@12": "lbl_8034BB64",
+        "@13": "lbl_8034BB68",
+        "@14": "lbl_8034BB6C",
+        "BuildPerspectiveMatrix": "C_MTXPerspective"
+      }
+    },
+    "Updates_80188C48": {
+      "symbols": [
+        "BeginScreenFade"
+      ],
+      "imports": {
+        "GetFrameClockMilliseconds": "GetFrameTime__Fv",
+        "@56": "lbl_8034BC00"
+      }
+    },
+    "Constants_8034BB60": {
+      "symbols": [
+        "@11",
+        "@12",
+        "@13",
+        "@14"
+      ],
+      "exports": {
+        "@11": "lbl_8034BB60",
+        "@12": "lbl_8034BB64",
+        "@13": "lbl_8034BB68",
+        "@14": "lbl_8034BB6C"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

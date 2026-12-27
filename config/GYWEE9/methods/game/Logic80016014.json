@@ -1,0 +1,34 @@
+{
+  "source": "game/methods/Logic80016014.cpp",
+  "compiler": "GC/1.3",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80016014": {
+      "symbols": [
+        "DrawFieldObject"
+      ]
+    },
+    "Logic_8001630C": {
+      "symbols": [
+        "InitializeFieldObjectVisibility"
+      ]
+    },
+    "Logic_80016770": {
+      "symbols": [
+        "DrawFieldObjectTree"
+      ]
+    },
+    "Logic_80016BE8": {
+      "symbols": [
+        "DrawFieldObjectShadows"
+      ]
+    },
+    "FieldSectionBounds": {
+      "symbols": [
+        ".bss"
+      ]
+    }
+  }
+}

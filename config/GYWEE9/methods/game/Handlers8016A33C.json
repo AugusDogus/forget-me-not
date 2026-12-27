@@ -1,0 +1,24 @@
+{
+  "source": "game/methods/Handlers8016A33C.cpp",
+  "units": {
+    "Handlers_8016A33C": {
+      "symbols": [
+        "AdvanceDogRetreat"
+      ]
+    },
+    "Handlers_8016A758": {
+      "symbols": [
+        "AdvanceDogReactionRun"
+      ]
+    },
+    "Handlers_8016AF20": {
+      "symbols": [
+        "FinishDogPlacement"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

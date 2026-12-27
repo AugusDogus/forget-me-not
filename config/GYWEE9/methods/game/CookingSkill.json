@@ -1,0 +1,24 @@
+{
+  "source": "game/CookingSkill.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "CookingSkill_8004DA2C": {
+      "symbols": [
+        "AddExperience__12CookingSkillFUl"
+      ],
+      "imports": {
+        "roomActorsAlias": "roomActors"
+      }
+    },
+    "CookingSkill_800F7304": {
+      "symbols": [
+        "__ct__11DishHistoryFv",
+        "Register__11DishHistoryFl",
+        "trackedDishes"
+      ],
+      "align": {
+        ".rodata": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "source": "wlp1/methods/Handlers00010A3C.cpp",
+  "units": {
+    "Handlers_00010A3C": {
+      "symbols": [
+        "SetStorageIconFocus",
+        "ShowPreviousStoragePage",
+        "ShowNextStoragePage"
+      ]
+    },
+    "Handlers_00010C5C": {
+      "symbols": [
+        "CancelStorageSelection",
+        "ConfirmStorageSelection"
+      ]
+    },
+    "Handlers_000122D4": {
+      "symbols": [
+        "SelectShelfPageTab"
+      ]
+    },
+    "Handlers_00012CAC": {
+      "symbols": [
+        "GetDairyShipmentCapacity",
+        "GetDairyShipmentPageCount"
+      ]
+    },
+    "Handlers_0001390C": {
+      "symbols": [
+        "GetCropShipmentCapacity",
+        "GetCropShipmentPageCount",
+        "SelectCropPageTab"
+      ]
+    },
+    "Handlers_00015158": {
+      "symbols": [
+        "PollNameEntryFadeIn"
+      ],
+      "imports": {
+        "IsScreenFading": "IsFading__10ScreenFadeCFv",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Handlers_00015308": {
+      "symbols": [
+        "PollNameEntryFadeOut"
+      ],
+      "imports": {
+        "IsScreenFading": "IsFading__10ScreenFadeCFv",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

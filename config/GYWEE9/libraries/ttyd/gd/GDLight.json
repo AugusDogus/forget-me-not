@@ -1,0 +1,10 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/gd/GDLight.c",
+  "units": {
+    "GDLight_801F9358": {
+      "symbols": [
+        "GDSetChanMatColor"
+      ]
+    }
+  }
+}

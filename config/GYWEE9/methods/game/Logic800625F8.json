@@ -1,0 +1,29 @@
+{
+  "source": "game/methods/Logic800625F8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800625F8": {
+      "symbols": [
+        "ScheduleResidentDeparture"
+      ],
+      "imports": {
+        "__ct__14Class_802A8E84Fl": "ConstructResidentScheduleList",
+        "Get__14Class_802A8E84CFUl": "GetResidentScheduleDay",
+        "__ct__14Class_802A8E90FRC14Class_802A8E90": "CopyResidentScheduleDay",
+        "__vt__14Class_802A8E90": "lbl_802A8E90",
+        "__vt__14Class_802A8E84": "lbl_802A8E84",
+        "__vt__12ScheduleTime": "__vt__8GameTime",
+        "Empty__14Class_802A8E90CFv": "IsResidentScheduleEmpty",
+        "Count__14Class_802A8E90CFv": "GetResidentVisitCount",
+        "AddMinutes__12ScheduleTimeFUl": "AddMinutes__8GameTimeFUl",
+        "Entry__14Class_802A8E90CFUl": "GetResidentScheduleVisit",
+        "At__14Class_802A8E78CFRC12ScheduleTime": "GetResidentVisitEnd",
+        "__vt__14Class_802A8E78": "lbl_802A8E78",
+        "__lt__12ScheduleTimeCFRC12ScheduleTime": "__lt__8GameTimeCFRC8GameTime"
+      }
+    }
+  }
+}

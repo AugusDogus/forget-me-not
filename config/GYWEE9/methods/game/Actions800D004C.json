@@ -1,0 +1,149 @@
+{
+  "source": "game/methods/Actions800D004C.cpp",
+  "units": {
+    "Actions_800D004C": {
+      "symbols": [
+        "PlayCowCareResponse"
+      ]
+    },
+    "Actions_800D02DC": {
+      "symbols": [
+        "CheckCowGuideTurnDelay"
+      ]
+    },
+    "Actions_800D04C4": {
+      "symbols": [
+        "AdvanceCalfOfferOnArrival"
+      ]
+    },
+    "Actions_800D0CD4": {
+      "symbols": [
+        "EndCowMilkingOnCue"
+      ]
+    },
+    "Actions_800D372C": {
+      "symbols": [
+        "HasFreeBirdSlot",
+        "HasFreeLivestockSlot"
+      ]
+    },
+    "Actions_800D39CC": {
+      "symbols": [
+        "HasRooster"
+      ]
+    },
+    "Actions_800D3BE8": {
+      "symbols": [
+        "FindBirdRecordById"
+      ]
+    },
+    "Actions_800D3CC0": {
+      "symbols": [
+        "FindLivestockRecordById",
+        "FindHorseRecord",
+        "FindHorseRecordById",
+        "GetCowRecordByIndex",
+        "FindCowRecordById"
+      ]
+    },
+    "Actions_800D4410": {
+      "symbols": [
+        "HasSickLivestock",
+        "HasSickBird"
+      ]
+    },
+    "Actions_800D459C": {
+      "symbols": [
+        "Transfer__10AnimalDataFPv"
+      ],
+      "exports": {
+        "Transfer__10AnimalDataFPv": "TransferAnimalRecords"
+      }
+    },
+    "Actions_800D5D14": {
+      "symbols": [
+        "BindAnimalToActorLink"
+      ]
+    },
+    "Actions_800D62E0": {
+      "symbols": [
+        "BeginCropLedgerUpdate"
+      ]
+    },
+    "Actions_800D6B28": {
+      "symbols": [
+        "ResetDailyDigTileCounts"
+      ]
+    },
+    "Actions_800D6B6C": {
+      "symbols": [
+        "ClearDigItemResult"
+      ]
+    },
+    "Actions_800DFD24": {
+      "symbols": [
+        "StartItemMotion"
+      ],
+      "imports": {
+        "@202": "lbl_8034ACA8"
+      }
+    },
+    "Actions_800DB2F0": {
+      "symbols": [
+        "GetCloudBaseSize"
+      ],
+      "imports": {
+        "@173": "lbl_8034AC14",
+        "@174": "lbl_8034AC54",
+        "@175": "lbl_8034AC34"
+      }
+    },
+    "Actions_800DB700": {
+      "symbols": [
+        "AppendWeatherParticleNode"
+      ]
+    },
+    "Actions_800DCCC0": {
+      "symbols": [
+        "TryAcquireDropDisplayList"
+      ]
+    },
+    "Actions_800DD030": {
+      "symbols": [
+        "SetWeatherParticlePhase"
+      ],
+      "imports": {
+        "lbl_80349214": "gDayTimer"
+      }
+    },
+    "CloudLayerHeight": {
+      "symbols": [
+        "@174"
+      ],
+      "align": {
+        ".sdata2": 4
+      },
+      "exports": {
+        "@174": "lbl_8034AC54"
+      }
+    },
+    "AnimalDataVtable": {
+      "symbols": [
+        "__vt__10AnimalData"
+      ],
+      "exports": {
+        "__vt__10AnimalData": "lbl_802B9E68"
+      },
+      "imports": {
+        "__dt__10AnimalDataFv": "fn_8000F080",
+        "Transfer__10AnimalDataFPv": "TransferAnimalRecords"
+      },
+      "align": {
+        ".data": 8
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "source": "game/RenderDefaults.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "UnitScale": {
+      "symbols": [
+        "unitScale"
+      ],
+      "exports": {
+        "unitScale": "unitScaleVector"
+      }
+    },
+    "GlyphSizes": {
+      "symbols": [
+        "glyphSizes"
+      ],
+      "exports": {
+        "glyphSizes": "fontGlyphSizes"
+      }
+    },
+    "FrustumCorners": {
+      "symbols": [
+        "frustumPlaneCorners"
+      ],
+      "exports": {
+        "frustumPlaneCorners": "lbl_8026AB88"
+      }
+    },
+    "ShaderTextureBlocks": {
+      "symbols": [
+        "depthMaskBlock",
+        "tileEdgeBlock"
+      ],
+      "exports": {
+        "depthMaskBlock": "lbl_80296720",
+        "tileEdgeBlock": "lbl_80296738"
+      },
+      "align": {
+        "tileEdgeBlock": 8
+      }
+    }
+  }
+}

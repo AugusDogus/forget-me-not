@@ -1,0 +1,35 @@
+{
+  "source": "game/methods/Actions801B00F0.cpp",
+  "units": {
+    "Actions_801B00F0": {
+      "symbols": [
+        "ResetEraseShader"
+      ]
+    },
+    "Actions_801B0460": {
+      "symbols": [
+        "ResetSolidColorShader",
+        "SetSolidPassColor"
+      ]
+    },
+    "Actions_801B05FC": {
+      "symbols": [
+        "ResetWaterTintShader",
+        "SetWaterTintColor"
+      ]
+    },
+    "Actions_801B08F8": {
+      "symbols": [
+        "ReleaseTileEdgeTexture"
+      ]
+    },
+    "Actions_801B0928": {
+      "symbols": [
+        "ResetTileEdgeShader"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

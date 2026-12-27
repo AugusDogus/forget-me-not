@@ -1,0 +1,66 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/snd3d.c",
+  "units": {
+    "snd3d": {
+      "symbols": [
+        "CheckRoomStatus",
+        "CalcEmitter",
+        "AddEmitter",
+        "sndAddEmitterEx",
+        "s3dKillAllEmitter",
+        "s3dKillEmitterByFXID",
+        "sndUpdateListener",
+        "sndAddListenerEx",
+        "sndRemoveListener",
+        "AddStartingEmitter",
+        "StartContinousEmitters",
+        "s3dHandle",
+        "s3dInit",
+        "s3dExit",
+        "tmp_em$478",
+        "startGroup",
+        "runList",
+        "startListNum",
+        "runListNum",
+        "startListNumnum",
+        "startGroupNum",
+        "s3dUseMaxVoices",
+        "snd_max_studios",
+        "snd_base_studio",
+        "snd_used_studios",
+        "s3dDoorRoot",
+        "s3dRoomRoot",
+        "s3dListenerRoot",
+        "s3dEmitterRoot",
+        "s3dCallCnt",
+        "@36",
+        "@38",
+        "@154",
+        "@155",
+        "@156",
+        "@216",
+        "@370",
+        "@371",
+        "@372",
+        "@429",
+        "@430",
+        "@541",
+        "@917",
+        "@918",
+        "@1103"
+      ],
+      "exports": {
+        "AddEmitter": "AddEmitter",
+        "AddStartingEmitter": "AddStartingEmitter",
+        "CalcEmitter": "CalcEmitter",
+        "CheckRoomStatus": "CheckRoomStatus",
+        "StartContinousEmitters": "StartContinousEmitters",
+        "tmp_em$478": "lbl_80336A98"
+      },
+      "align": {
+        "@38": 8,
+        "snd_used_studios": 4
+      }
+    }
+  }
+}

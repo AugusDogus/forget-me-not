@@ -1,0 +1,10 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/psappsrt.c",
+  "units": {
+    "psappsrt": {
+      "symbols": [
+        "psAttachGeneratorAppSRT"
+      ]
+    }
+  }
+}

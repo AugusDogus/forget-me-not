@@ -1,0 +1,77 @@
+{
+  "source": "game/methods/Logic80033130.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80033130": {
+      "symbols": [
+        "FinishPlayerItemUse"
+      ],
+      "imports": {
+        "__vt__11PlayerEvent": "lbl_802971C8",
+        "@119": "lbl_8034A1E0"
+      }
+    },
+    "Logic_80033400": {
+      "symbols": [
+        "FinishPlayerWateringCanRefill"
+      ],
+      "imports": {
+        "__vt__11PlayerEvent": "lbl_802971C8",
+        "@119": "lbl_8034A1E0"
+      }
+    },
+    "Logic_800334D4": {
+      "symbols": [
+        "BeginPlayerItemPickup"
+      ]
+    },
+    "Logic_800335A8": {
+      "symbols": [
+        "AttachPlayerPickupItem"
+      ],
+      "imports": {
+        "__vt__11PlayerEvent": "lbl_802971C8",
+        "@119": "lbl_8034A1E0"
+      }
+    },
+    "Logic_800337C4": {
+      "symbols": [
+        "FinishPlayerItemHandoff"
+      ],
+      "imports": {
+        "__vt__11PlayerEvent": "lbl_802971C8",
+        "@119": "lbl_8034A1E0"
+      }
+    },
+    "Logic_800338A8": {
+      "symbols": [
+        "FinishPlayerEggPlacement"
+      ],
+      "imports": {
+        "__vt__11PlayerEvent": "lbl_802971C8",
+        "@119": "lbl_8034A1E0"
+      }
+    },
+    "Logic_800339F8": {
+      "symbols": [
+        "TriggerPlayerTreeShake"
+      ],
+      "imports": {
+        "__vt__11PlayerEvent": "lbl_802971C8",
+        "@119": "lbl_8034A1E0"
+      }
+    },
+    "Logic_80033AE0": {
+      "symbols": [
+        "HandlePlayerTreeShakeRetry"
+      ],
+      "imports": {
+        "__vt__11PlayerEvent": "lbl_802971C8",
+        "@119": "lbl_8034A1E0"
+      }
+    }
+  }
+}

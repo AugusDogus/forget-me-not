@@ -1,0 +1,18 @@
+{
+  "source": "game/states/AnimalDirections.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "AnimalDirections": {
+      "exports": {
+        "__sinit_AnimalDirections_cpp": "__sinit_AnimalDirections_cpp",
+        "directions": "lbl_802B9FD8"
+      },
+      "imports": {
+        "animalConstants": "lbl_802510C8"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

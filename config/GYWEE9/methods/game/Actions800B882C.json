@@ -1,0 +1,44 @@
+{
+  "source": "game/methods/Actions800B882C.cpp",
+  "units": {
+    "Actions_800B882C": {
+      "symbols": [
+        "UpdateCompanionRestIllness"
+      ]
+    },
+    "Actions_800B8FE0": {
+      "symbols": [
+        "PlayCompanionArrivalAction"
+      ]
+    },
+    "Actions_800B9064": {
+      "symbols": [
+        "PlayCompanionMedicineReaction"
+      ]
+    },
+    "Actions_800B9C60": {
+      "symbols": [
+        "FinishSheepShearing"
+      ]
+    },
+    "Actions_800B9C98": {
+      "symbols": [
+        "PlayCompanionRefusalReaction"
+      ]
+    },
+    "Actions_800B9D88": {
+      "symbols": [
+        "PlayCompanionWashingRefusal"
+      ]
+    },
+    "Actions_800BAD7C": {
+      "symbols": [
+        "AdvanceCompanionInteractionOnSignal",
+        "AdvanceCompanionCareOnSignal"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

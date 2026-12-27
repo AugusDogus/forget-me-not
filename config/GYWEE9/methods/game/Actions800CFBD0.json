@@ -1,0 +1,18 @@
+{
+  "source": "game/methods/Actions800CFBD0.cpp",
+  "units": {
+    "Actions_800CFBD0": {
+      "symbols": [
+        "BeginCowItemReaction"
+      ]
+    },
+    "Actions_800CFEAC": {
+      "symbols": [
+        "BeginCowAnnoyanceReaction"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

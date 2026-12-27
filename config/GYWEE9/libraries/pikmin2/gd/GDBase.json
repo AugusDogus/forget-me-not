@@ -1,0 +1,18 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/gd/GDBase.c",
+  "units": {
+    "GDBase": {
+      "symbols": [
+        "GDInitGDLObj",
+        "GDPadCurr32",
+        "GDOverflowed"
+      ]
+    },
+    "GDBase_sbss_80349AE8": {
+      "symbols": [
+        "__GDCurrentDL",
+        "overflowcb"
+      ]
+    }
+  }
+}

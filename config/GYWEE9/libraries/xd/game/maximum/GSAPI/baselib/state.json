@@ -1,0 +1,154 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/baselib/state.cpp",
+  "extra_cflags": [
+    "-lang=c"
+  ],
+  "units": {
+    "state": {
+      "symbols": [
+        "HSD_SetupChannelMode"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E69A0",
+        "dark_matter$32": "lbl_80348D80",
+        "matstate": "lbl_80341350"
+      }
+    },
+    "state_2": {
+      "symbols": [
+        "HSD_SetMaterialColor"
+      ],
+      "imports": {
+        "@146": "lbl_8034C278",
+        "@147": "lbl_8034C27C",
+        "@148": "lbl_8034C280",
+        "matstate": "lbl_80341350"
+      }
+    },
+    "state_3": {
+      "symbols": [
+        "HSD_StateSetZMode"
+      ],
+      "imports": {
+        "state_z_enable": "lbl_80349C68",
+        "state_z_func": "lbl_80349C64",
+        "state_z_update": "lbl_80349C60"
+      }
+    },
+    "state_4": {
+      "symbols": [
+        "HSD_StateSetDstAlpha"
+      ],
+      "imports": {
+        "state_dst_alpha": "lbl_80349C4A",
+        "state_enable_dst_alpha": "lbl_80349C4B"
+      }
+    },
+    "state_data_802E69A0": {
+      "symbols": [
+        "ch$18",
+        "ch$29",
+        "ch_a$30",
+        "ch_vtx_a$31",
+        "ch$48",
+        "ch_a$49",
+        "invalidate_funcs$269"
+      ],
+      "exports": {
+        "ch$18": "lbl_802E69A0",
+        "invalidate_funcs$269": "lbl_802E6AC0"
+      },
+      "imports": {
+        "_HSD_StateInvalidateRenderMode": "_HSD_StateInvalidateRenderMode",
+        "_HSD_StateInvalidateTexCoordGen": "_HSD_StateInvalidateTexCoordGen",
+        "_HSD_StateInvalidateTevRegister": "_HSD_StateInvalidateTevRegister",
+        "_HSD_StateInvalidateTevStage": "_HSD_StateInvalidateTevStage",
+        "_HSD_StateInvalidateColorChannel": "_HSD_StateInvalidateColorChannel",
+        "_HSD_StateInvalidateVtxAttr": "_HSD_StateInvalidateVtxAttr",
+        "_HSD_StateInvalidatePrimitive": "_HSD_StateInvalidatePrimitive"
+      }
+    },
+    "state_bss_80341350": {
+      "symbols": [
+        "matstate"
+      ],
+      "exports": {
+        "matstate": "lbl_80341350"
+      }
+    },
+    "state_sdata_80348D80": {
+      "symbols": [
+        "dark_matter$32"
+      ],
+      "exports": {
+        "dark_matter$32": "lbl_80348D80"
+      }
+    },
+    "state_sbss_80349C48": {
+      "symbols": [
+        "state_dither",
+        "state_before_tex",
+        "state_dst_alpha",
+        "state_enable_dst_alpha",
+        "state_alpha_update",
+        "state_color_update",
+        "state_alpha_ref1",
+        "state_alpha_comp1",
+        "state_alpha_op",
+        "state_alpha_ref0",
+        "state_alpha_comp0",
+        "state_z_update",
+        "state_z_func",
+        "state_z_enable",
+        "state_logic_op",
+        "state_dst_factor",
+        "state_src_factor",
+        "state_blend_type",
+        "state_cull_mode",
+        "state_point_size",
+        "state_line_width"
+      ],
+      "exports": {
+        "state_dither": "lbl_80349C48",
+        "state_before_tex": "lbl_80349C49",
+        "state_dst_alpha": "lbl_80349C4A",
+        "state_enable_dst_alpha": "lbl_80349C4B",
+        "state_alpha_update": "lbl_80349C4C",
+        "state_color_update": "lbl_80349C4D",
+        "state_alpha_ref1": "lbl_80349C4E",
+        "state_alpha_comp1": "lbl_80349C50",
+        "state_alpha_op": "lbl_80349C54",
+        "state_alpha_ref0": "lbl_80349C58",
+        "state_alpha_comp0": "lbl_80349C5C",
+        "state_z_update": "lbl_80349C60",
+        "state_z_func": "lbl_80349C64",
+        "state_z_enable": "lbl_80349C68",
+        "state_logic_op": "lbl_80349C6C",
+        "state_dst_factor": "lbl_80349C70",
+        "state_src_factor": "lbl_80349C74",
+        "state_blend_type": "lbl_80349C78",
+        "state_cull_mode": "lbl_80349C7C",
+        "state_point_size": "lbl_80349C80",
+        "state_line_width": "lbl_80349C81"
+      },
+      "align": {
+        "state_alpha_comp1": 4,
+        "state_alpha_comp0": 4,
+        "state_z_func": 4,
+        "state_logic_op": 4
+      }
+    },
+    "state_sdata2_8034C278": {
+      "symbols": [
+        "@146",
+        "@147",
+        "@148"
+      ],
+      "exports": {
+        "@146": "lbl_8034C278",
+        "@147": "lbl_8034C27C",
+        "@148": "lbl_8034C280"
+      }
+    }
+  }
+}

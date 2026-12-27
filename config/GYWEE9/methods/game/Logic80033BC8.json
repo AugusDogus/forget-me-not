@@ -1,0 +1,75 @@
+{
+  "source": "game/methods/Logic80033BC8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80033BC8": {
+      "symbols": [
+        "EnterPlayerLookMode",
+        "@20",
+        "@21"
+      ],
+      "imports": {
+        "@63": "lbl_8034A1E4",
+        "@64": "lbl_8034A1E0"
+      },
+      "exports": {
+        "@20": "lbl_8024EC80",
+        "@21": "lbl_8024EC8C"
+      }
+    },
+    "Logic_80033D60": {
+      "symbols": [
+        "UpdatePlayerLookCamera",
+        "@73"
+      ],
+      "imports": {
+        "@113": "lbl_8034A1F8",
+        "@109": "lbl_8034A1E8",
+        "@64": "lbl_8034A1E0",
+        "@110": "lbl_8034A1EC",
+        "@111": "lbl_8034A1F0",
+        "@63": "lbl_8034A1E4"
+      },
+      "exports": {
+        "@73": "lbl_8024EC98"
+      }
+    },
+    "Logic_80033F24": {
+      "symbols": [
+        "ExitPlayerLookModeOnInput"
+      ],
+      "imports": {
+        "@133": "lbl_8034A200"
+      }
+    },
+    "Constants_8034A1E0": {
+      "symbols": [
+        "@64",
+        "@63",
+        "@109",
+        "@110",
+        "@111"
+      ],
+      "exports": {
+        "@64": "lbl_8034A1E0",
+        "@63": "lbl_8034A1E4",
+        "@109": "lbl_8034A1E8",
+        "@110": "lbl_8034A1EC",
+        "@111": "lbl_8034A1F0"
+      }
+    },
+    "Constants_8034A1F8": {
+      "symbols": [
+        "@113",
+        "@133"
+      ],
+      "exports": {
+        "@113": "lbl_8034A1F8",
+        "@133": "lbl_8034A200"
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "source": "game/methods/Logic800D696C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800D696C": {
+      "symbols": [
+        "__ct__12ReportRecordFv"
+      ],
+      "exports": {
+        "__ct__12ReportRecordFv": "fn_800D696C"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Logic_800D69E4": {
+      "symbols": [
+        "__dt__12ReportRecordFv"
+      ],
+      "exports": {
+        "__dt__12ReportRecordFv": "fn_800D69E4"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Logic_800D6A68": {
+      "symbols": [
+        "ResetReportRecord"
+      ]
+    },
+    "Logic_800D6B48": {
+      "symbols": [
+        "ClearReportCounts"
+      ]
+    },
+    "Logic_800D6B8C": {
+      "symbols": [
+        "BeginReportSession"
+      ],
+      "imports": {
+        "__vt__11ReportEvent": "lbl_802971C8",
+        "@113": "lbl_8034AB50"
+      }
+    },
+    "Logic_800D6C98": {
+      "symbols": [
+        "SetReportResult"
+      ]
+    },
+    "Logic_800D6EA8": {
+      "symbols": [
+        "__sinit_Logic800D696C_cpp",
+        "@324@4@Serialize__12ReportRecordFPv",
+        "@324@4@__dt__12ReportRecordFv",
+        ".ctors",
+        ".data"
+      ],
+      "exports": {
+        "__sinit_Logic800D696C_cpp": "__sinit_Directions_800D6EA8_cpp",
+        "...data.0": "directions_802B9F60"
+      },
+      "imports": {
+        "Serialize__12ReportRecordFPv": "SerializeReportRecord",
+        "__dt__12ReportRecordFv": "fn_800D69E4",
+        "__dt__11ReportEventFv": "fn_800063F4",
+        "__dt__9SaveEntryFv": "fn_800063AC"
+      },
+      "weak_exports": {
+        "__vt__11ReportEvent": "lbl_802971C8",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      },
+      "pooled_data": true
+    },
+    "Constants_8034AB50": {
+      "symbols": [
+        "@113"
+      ],
+      "exports": {
+        "@113": "lbl_8034AB50"
+      }
+    }
+  }
+}

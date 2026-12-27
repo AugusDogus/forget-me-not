@@ -1,0 +1,75 @@
+{
+  "source": "game/FarmSave.cpp",
+  "units": {
+    "StockSave": {
+      "symbols": [
+        "SerializeShipmentStock",
+        "SerializeOwnedItemBox",
+        "SerializeSupplyStock",
+        "Serialize__9OrderListFPv"
+      ],
+      "exports": {
+        "Serialize__9OrderListFPv": "SerializeOrderList"
+      }
+    },
+    "FarmSave": {
+      "symbols": [
+        "SerializeToolRackFlags",
+        "SerializeCollectionBox",
+        "Serialize__12ProductQueueFPv",
+        "Serialize__17BroadcastScheduleFPv",
+        "Serialize__12UpgradeOrderFPv",
+        "Serialize__12AnimalOrdersFPv",
+        "Serialize__12PendingOrderFPv",
+        "Serialize__13OrderScheduleFPv",
+        "Serialize__10CropLedgerFPv",
+        "Serialize__12ReportRecordFPv",
+        "SerializeDigAttempts",
+        "SerializeSavedDishes"
+      ],
+      "exports": {
+        "Serialize__12ProductQueueFPv": "SerializeItemStorage",
+        "Serialize__17BroadcastScheduleFPv": "SerializeBroadcastSchedule",
+        "Serialize__12UpgradeOrderFPv": "SerializeUpgradeOrder",
+        "Serialize__12AnimalOrdersFPv": "SerializeAnimalOrders",
+        "Serialize__12PendingOrderFPv": "SerializePendingAnimalOrder",
+        "Serialize__13OrderScheduleFPv": "SerializeOrderSchedule",
+        "Serialize__10CropLedgerFPv": "SerializeCropLedger",
+        "Serialize__12ReportRecordFPv": "SerializeReportRecord"
+      }
+    },
+    "ProductQueueDestructor": {
+      "symbols": [
+        "__dt__12ProductQueueFv"
+      ],
+      "exports": {
+        "__dt__12ProductQueueFv": "DestroyItemStorage"
+      },
+      "imports": {
+        "__vt__12ProductQueue": "lbl_802BBFF0",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "ProductQueueTable": {
+      "symbols": [
+        "__vt__12ProductQueue"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__12ProductQueue": "lbl_802BBFF0"
+      },
+      "imports": {
+        "__dt__12ProductQueueFv": "DestroyItemStorage",
+        "Serialize__12ProductQueueFPv": "SerializeItemStorage",
+        "@172@4@__dt__12ProductQueueFv": "fn_800F9648",
+        "@172@4@Serialize__12ProductQueueFPv": "fn_800F9634"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "source": "game/methods/Logic80090F5C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-inline noauto"
+  ],
+  "units": {
+    "Logic_80090F5C": {
+      "symbols": [
+        "__ct__9CropFieldFv"
+      ],
+      "exports": {
+        "__ct__9CropFieldFv": "fn_80090F5C"
+      },
+      "imports": {
+        "__vt__9CropField": "lbl_802ADCE8",
+        "__vt__9FieldMask": "__vt__10BitMask<3>",
+        "__vt__12CropPlotMask": "lbl_802ADD58",
+        "__ct__11CropRowMaskFv": "fn_80094400",
+        "__dt__11CropRowMaskFv": "fn_800941C0",
+        "__vt__13CropSmallMask": "lbl_8029BE28",
+        "__vt__13CropResources": "lbl_802ADD40",
+        "__ct__10CropBufferFv": "ConstructRingBuffer",
+        "__ct__9CropPlantFv": "fn_800A0A78",
+        "__dt__9CropPlantFv": "fn_80093F98",
+        "__ct__10CropGroundFv": "fn_800A2618",
+        "RegisterScheduledTask": "Register__11TaskManagerFP4TaskUl",
+        "farmSource": "lbl_802ADCB8"
+      }
+    },
+    "Logic_8009124C": {
+      "symbols": [
+        "__dt__9CropFieldFv"
+      ],
+      "exports": {
+        "__dt__9CropFieldFv": "DestroyCropField"
+      },
+      "imports": {
+        "__vt__9CropField": "lbl_802ADCE8",
+        "__vt__10CropGround": "lbl_802B2A0C",
+        "__vt__12CropDrawable": "lbl_802ADE1C",
+        "__dt__9CropPlantFv": "fn_80093F98",
+        "__vt__13CropResources": "lbl_802ADD40",
+        "__vt__10CropBuffer": "lbl_80297218",
+        "__vt__13CropSmallMask": "lbl_8029BE28",
+        "__vt__9FieldMask": "__vt__10BitMask<3>",
+        "__dt__11CropRowMaskFv": "fn_800941C0",
+        "__vt__12CropPlotMask": "lbl_802ADD58",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "Logic_80091574": {
+      "symbols": [
+        "InitializeCropField",
+        "heightBlock",
+        "normalBlock",
+        "colorBlock",
+        "indexBlock",
+        "defaultPosition",
+        "initialLocation",
+        "seasonRates",
+        "hourRates",
+        "stageMessages",
+        "labelGroups",
+        "labelIndices",
+        "defaultRotation",
+        "firstFieldOrigin",
+        "secondFieldOrigin",
+        "thirdFieldOrigin"
+      ],
+      "imports": {
+        "__ct__9CropGroupFv": "ConstructCropGroup",
+        "__ct__8CropTileFv": "fn_8008E9FC",
+        "__dt__8CropTileFv": "DestroyCropActor",
+        "farmSource": "lbl_802ADCB8"
+      },
+      "exports": {
+        "...rodata.0": "lbl_8024FA40",
+        "initialLocation": "lbl_8024FA9C",
+        "seasonRates": "lbl_8024FAAC",
+        "hourRates": "lbl_8024FABC",
+        "stageMessages": "lbl_8024FACC",
+        "labelGroups": "lbl_8024FB30",
+        "labelIndices": "lbl_8024FB64",
+        "defaultRotation": "lbl_8024FB98"
+      },
+      "align": {
+        "labelIndices": 4,
+        "defaultRotation": 4
+      }
+    },
+    "Logic_800917CC": {
+      "symbols": [
+        "ResetCropFieldRecords"
+      ]
+    },
+    "Logic_80091910": {
+      "symbols": [
+        "BeginUpdate__9CropFieldFUl"
+      ],
+      "exports": {
+        "BeginUpdate__9CropFieldFUl": "fn_80091910"
+      },
+      "imports": {
+        "GetCropSpecies": "Species__8CropItemCFv"
+      }
+    },
+    "Logic_80091AA4": {
+      "symbols": [
+        "Tick__9CropFieldFUl"
+      ],
+      "exports": {
+        "Tick__9CropFieldFUl": "fn_80091AA4"
+      }
+    },
+    "Logic_80091B80": {
+      "symbols": [
+        "EndUpdate__9CropFieldFUl"
+      ],
+      "exports": {
+        "EndUpdate__9CropFieldFUl": "fn_80091B80"
+      }
+    },
+    "Logic_80091C38": {
+      "symbols": [
+        "LateUpdate__9CropFieldFUl"
+      ],
+      "exports": {
+        "LateUpdate__9CropFieldFUl": "UpdateCropFieldVisibility"
+      },
+      "imports": {
+        "@861": "lbl_8034A788",
+        "@862": "lbl_8034A78C",
+        "@863": "lbl_8034A790",
+        "__vc__9FieldMaskFUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "Logic_80092118": {
+      "symbols": [
+        "Draw__9CropFieldFUl"
+      ],
+      "exports": {
+        "Draw__9CropFieldFUl": "DrawCropField"
+      },
+      "imports": {
+        "__vc__9FieldMaskFUl": "__vc__12PriorityMaskFUl",
+        "@333": "lbl_8034A778"
+      }
+    },
+    "Logic_80092360": {
+      "symbols": [
+        "RegisterCropTiles"
+      ]
+    },
+    "Logic_80092404": {
+      "symbols": [
+        "InitializeCropGroup",
+        "@655",
+        "@659"
+      ],
+      "imports": {
+        "@750": "lbl_8034A7A0",
+        "__vt__9FieldMask": "__vt__10BitMask<3>",
+        "__vt__11LayerValues": "lbl_80297CD8",
+        "__vt__9LayerMask": "lbl_802ADDDC",
+        "__vt__11PackedPairs": "lbl_802ADDE8",
+        "__vt__11FruitValues": "lbl_802ADDF4",
+        "__vt__9FruitMask": "lbl_802ADE00",
+        "@333": "lbl_8034A778",
+        "@747": "lbl_8034A798",
+        "@651": "lbl_8034A77C",
+        "farmSource": "lbl_802ADCB8"
+      },
+      "exports": {
+        "@655": "lbl_8024FC10",
+        "@659": "lbl_8024FC1C"
+      }
+    },
+    "Logic_80092C30": {
+      "symbols": [
+        "ClearTreeFromPlot"
+      ]
+    },
+    "Logic_80092D64": {
+      "symbols": [
+        "UpdateCropDisplayRowVisibility"
+      ],
+      "imports": {
+        "@509": "lbl_80346ED8",
+        "@510": "lbl_80346EE8",
+        "@511": "lbl_80346EDC",
+        "@512": "lbl_80346EEC",
+        "@513": "lbl_80346EE0",
+        "@514": "lbl_80346EF0"
+      }
+    },
+    "Logic_8009300C": {
+      "symbols": [
+        "InitializeCropDisplayModels"
+      ],
+      "imports": {
+        "__vt__9FieldMask": "__vt__10BitMask<3>",
+        "__vt__11LayerValues": "lbl_80297CD8",
+        "__vt__9LayerMask": "lbl_802ADDDC",
+        "__vt__11PackedPairs": "lbl_802ADDE8",
+        "__vt__11FruitValues": "lbl_802ADDF4",
+        "__vt__9FruitMask": "lbl_802ADE00",
+        "@651": "lbl_8034A77C"
+      }
+    },
+    "Logic_800931C8": {
+      "symbols": [
+        "UpdateSeasonalCropDisplay",
+        "plantStages"
+      ],
+      "imports": {
+        "__vt__9FieldMask": "__vt__10BitMask<3>",
+        "__vt__11LayerValues": "lbl_80297CD8",
+        "__vt__9LayerMask": "lbl_802ADDDC",
+        "__vt__11PackedPairs": "lbl_802ADDE8",
+        "__vt__11FruitValues": "lbl_802ADDF4",
+        "__vt__9FruitMask": "lbl_802ADE00",
+        "displaySeeds": "lbl_802ADCC8"
+      },
+      "exports": {
+        "plantStages": "lbl_8024FC28"
+      }
+    },
+    "Constants_8034A778": {
+      "symbols": [
+        "@333",
+        "@651"
+      ],
+      "exports": {
+        "@333": "lbl_8034A778",
+        "@651": "lbl_8034A77C"
+      }
+    },
+    "Constants_8034A788": {
+      "symbols": [
+        "@861",
+        "@862",
+        "@863"
+      ],
+      "exports": {
+        "@861": "lbl_8034A788",
+        "@862": "lbl_8034A78C",
+        "@863": "lbl_8034A790"
+      }
+    },
+    "Constants_8034A798": {
+      "symbols": [
+        "@747"
+      ],
+      "exports": {
+        "@747": "lbl_8034A798"
+      }
+    },
+    "Constants_8034A7A0": {
+      "symbols": [
+        "@750"
+      ],
+      "exports": {
+        "@750": "lbl_8034A7A0"
+      }
+    },
+    "CropFieldData": {
+      "symbols": [
+        "farmSource",
+        "displaySeeds",
+        "__vt__9CropField"
+      ],
+      "align": {
+        "displaySeeds": 2
+      },
+      "exports": {
+        "farmSource": "lbl_802ADCB8",
+        "displaySeeds": "lbl_802ADCC8",
+        "__vt__9CropField": "lbl_802ADCE8"
+      },
+      "imports": {
+        "__dt__9CropFieldFv": "DestroyCropField",
+        "BeginUpdate__9CropFieldFUl": "fn_80091910",
+        "EndUpdate__9CropFieldFUl": "fn_80091B80",
+        "Tick__9CropFieldFUl": "fn_80091AA4",
+        "@24@__dt__9CropFieldFv": "fn_80093F10",
+        "@24@Draw__9CropFieldFUl": "fn_80093F08",
+        "@48@__dt__9CropFieldFv": "fn_80093F20",
+        "@48@LateUpdate__9CropFieldFUl": "fn_80093F18",
+        "LateUpdate__9CropFieldFUl": "UpdateCropFieldVisibility",
+        "Draw__9CropFieldFUl": "DrawCropField"
+      }
+    },
+    "CropResourcesTable": {
+      "symbols": [
+        "__vt__13CropResources"
+      ],
+      "exports": {
+        "__vt__13CropResources": "lbl_802ADD40"
+      },
+      "imports": {
+        "__dt__13CropResourcesFv": "fn_800944FC"
+      }
+    },
+    "CropPlotMaskTable": {
+      "symbols": [
+        "__vt__12CropPlotMask"
+      ],
+      "exports": {
+        "__vt__12CropPlotMask": "lbl_802ADD58"
+      },
+      "imports": {
+        "__dt__12CropPlotMaskFv": "fn_8009447C"
+      }
+    }
+  }
+}

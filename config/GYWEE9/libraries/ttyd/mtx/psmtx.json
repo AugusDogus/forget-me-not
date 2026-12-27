@@ -1,0 +1,10 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/mtx/psmtx.c",
+  "units": {
+    "psmtx_801B9478": {
+      "symbols": [
+        "PSMTXReorder"
+      ]
+    }
+  }
+}

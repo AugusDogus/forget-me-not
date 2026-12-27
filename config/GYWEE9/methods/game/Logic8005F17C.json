@@ -1,0 +1,13 @@
+{
+  "source": "game/methods/Logic8005F17C.cpp",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8005F17C": {
+      "symbols": [
+        "IsLastResidentLeavingHomeGroup"
+      ]
+    }
+  }
+}

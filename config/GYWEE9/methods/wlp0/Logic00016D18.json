@@ -1,0 +1,39 @@
+{
+  "source": "wlp0/methods/Logic00016D18.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00016D18": {
+      "symbols": [
+        "BoardEdgesShareQRange"
+      ]
+    },
+    "Logic_00016DB0": {
+      "symbols": [
+        "BoardEdgesShareRRange"
+      ]
+    },
+    "Logic_00016E48": {
+      "symbols": [
+        "BoardEdgesShareSRange"
+      ]
+    },
+    "Logic_00016EE0": {
+      "symbols": [
+        "FindMatchingBoardEndpointByQ"
+      ]
+    },
+    "Logic_00016F70": {
+      "symbols": [
+        "FindMatchingBoardEndpointByR"
+      ]
+    },
+    "Logic_00017000": {
+      "symbols": [
+        "FindMatchingBoardEndpointByS"
+      ]
+    }
+  }
+}

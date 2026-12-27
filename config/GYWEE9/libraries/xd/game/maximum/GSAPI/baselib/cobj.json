@@ -1,0 +1,117 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/baselib/cobj.cpp",
+  "extra_cflags": [
+    "-lang=c"
+  ],
+  "units": {
+    "cobj": {
+      "symbols": [
+        "CObjUpdateFunc",
+        "HSD_CObjSetupViewingMtx"
+      ],
+      "exports": {
+        "CObjUpdateFunc": "CObjUpdateFunc"
+      },
+      "imports": {
+        "@143": "jumptable_802E6EC4",
+        "@179": "lbl_8034C2B8",
+        "@180": "lbl_8034C2BC",
+        "C_MTXLookAt": "C_MTXLookAt",
+        "HSD_CObjClearFlags": "HSD_CObjClearFlags",
+        "HSD_CObjMtxIsDirty": "HSD_CObjMtxIsDirty",
+        "HSD_CObjSetFlags": "HSD_CObjSetFlags"
+      }
+    },
+    "cobj_2": {
+      "symbols": [
+        "HSD_CObjGetUpVector"
+      ],
+      "imports": {
+        "roll2upvec": "roll2upvec"
+      }
+    },
+    "cobj_3": {
+      "symbols": [
+        "HSD_CObjSetMtxDirty",
+        "HSD_CObjMtxIsDirty",
+        "HSD_CObjGetViewingMtx",
+        "HSD_CObjGetInvViewingMtxPtrDirect",
+        "HSD_CObjGetViewingMtxPtr"
+      ],
+      "exports": {
+        "HSD_CObjMtxIsDirty": "HSD_CObjMtxIsDirty"
+      },
+      "imports": {
+        "HSD_CObjClearFlags": "HSD_CObjClearFlags"
+      }
+    },
+    "cobj_4": {
+      "symbols": [
+        "HSD_CObjSetFov",
+        "HSD_CObjGetNear",
+        "HSD_CObjSetNear",
+        "HSD_CObjGetFar",
+        "HSD_CObjSetFar",
+        "HSD_CObjSetFlags",
+        "HSD_CObjClearFlags",
+        "HSD_CObjGetCurrent"
+      ],
+      "exports": {
+        "HSD_CObjSetFlags": "HSD_CObjSetFlags",
+        "HSD_CObjClearFlags": "HSD_CObjClearFlags"
+      },
+      "imports": {
+        "@179": "lbl_8034C2B8",
+        "current": "lbl_80349CD4"
+      }
+    },
+    "cobj_5": {
+      "symbols": [
+        "CObjInit"
+      ],
+      "exports": {
+        "CObjInit": "CObjInit"
+      },
+      "imports": {
+        "hsdCObj": "lbl_802E6E60"
+      }
+    },
+    "cobj_6": {
+      "symbols": [
+        "CObjAmnesia"
+      ],
+      "exports": {
+        "CObjAmnesia": "CObjAmnesia"
+      },
+      "imports": {
+        "current": "lbl_80349CD4",
+        "default_class": "lbl_80349CD0",
+        "hsdCObj": "lbl_802E6E60"
+      }
+    },
+    "cobj_data_802E6EC4": {
+      "symbols": [
+        "@143"
+      ],
+      "exports": {
+        "@143": "jumptable_802E6EC4"
+      },
+      "imports": {
+        "CObjUpdateFunc": "CObjUpdateFunc"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "cobj_sbss_80349CD0": {
+      "symbols": [
+        "default_class",
+        "current"
+      ],
+      "exports": {
+        "default_class": "lbl_80349CD0",
+        "current": "lbl_80349CD4"
+      }
+    }
+  }
+}

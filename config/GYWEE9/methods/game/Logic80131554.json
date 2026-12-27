@@ -1,0 +1,13 @@
+{
+  "source": "game/methods/Logic80130C70.cpp",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80131554": {
+      "symbols": [
+        "HasAnimalsForSale"
+      ]
+    }
+  }
+}

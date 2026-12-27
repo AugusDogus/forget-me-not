@@ -1,0 +1,18 @@
+{
+  "source": "game/methods/Logic8005D7E4.cpp",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8005D7E4": {
+      "symbols": [
+        "ChooseResidentTargetIndex"
+      ],
+      "imports": {
+        "__ct__12LocationInfoFl": "ConstructResidentLocationInfo",
+        "HasFlag__12LocationInfoCFRCUl": "TestResidentLocationFlag",
+        "__vt__12LocationInfo": "lbl_802A8E9C"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "source": "game/methods/Logic80014D28.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80014D28": {
+      "symbols": [
+        "__dt__17InteractableActorFv"
+      ],
+      "exports": {
+        "__dt__17InteractableActorFv": "fn_80014D28"
+      },
+      "imports": {
+        "__vt__17InteractableActor": "lbl_802982B0",
+        "__vt__29ListNode<17InteractableActor>": "lbl_802982A4",
+        "Detach__29ListNode<17InteractableActor>Fv": "DetachInteractableActor",
+        "__dt__15PositionedActorFv": "DestroyPositionedActor",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50"
+      }
+    },
+    "Logic_80015474": {
+      "symbols": [
+        "@24@__dt__17InteractableActorFv",
+        "@132@16@__dt__17InteractableActorFv",
+        "@48@__dt__17InteractableActorFv",
+        "@112@__dt__17InteractableActorFv"
+      ],
+      "imports": {
+        "__dt__17InteractableActorFv": "fn_80014D28"
+      }
+    }
+  }
+}

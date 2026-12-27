@@ -1,0 +1,405 @@
+{
+  "source": "game/states/AnimalStates800BAF24.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800B815C": {
+      "symbols": [
+        "UpdateCompanionWalkGoals"
+      ],
+      "imports": {
+        "@419": "jumptable_802B6730",
+        "@417": "lbl_8034AA08",
+        "@281": "lbl_8034AA0C",
+        "@418": "lbl_8034AA10",
+        "__vt__11AnimalEvent": "lbl_802971C8"
+      }
+    },
+    "Logic_800B8A1C": {
+      "symbols": [
+        "NotifyCompanionFeedTarget"
+      ],
+      "imports": {
+        "__vt__11AnimalEvent": "lbl_802971C8",
+        "@281": "lbl_8034AA0C"
+      }
+    },
+    "Logic_800B8AE4": {
+      "symbols": [
+        "FinishCompanionAutoFeeding"
+      ],
+      "imports": {
+        "__vt__11AnimalEvent": "lbl_802971C8",
+        "@281": "lbl_8034AA0C"
+      }
+    },
+    "Logic_800B8EDC": {
+      "symbols": [
+        "BroadcastCompanionChaseTarget"
+      ],
+      "imports": {
+        "__vt__11AnimalEvent": "lbl_802971C8",
+        "@316": "lbl_8034AA14"
+      }
+    },
+    "Logic_800B9178": {
+      "symbols": [
+        "AdvanceCompanionDialogue"
+      ],
+      "imports": {
+        "__vt__11AnimalEvent": "lbl_802971C8",
+        "@281": "lbl_8034AA0C"
+      }
+    },
+    "Logic_800B95F0": {
+      "symbols": [
+        "FinishGoatMilking"
+      ],
+      "imports": {
+        "__vt__11AnimalEvent": "lbl_802971C8",
+        "@281": "lbl_8034AA0C"
+      }
+    },
+    "Logic_800B96F8": {
+      "symbols": [
+        "NotifyCompanionTargetAndAdvance"
+      ],
+      "imports": {
+        "__vt__11AnimalEvent": "lbl_802971C8",
+        "@281": "lbl_8034AA0C"
+      }
+    },
+    "Logic_800B9814": {
+      "symbols": [
+        "FinishCompanionShownItemReaction"
+      ],
+      "imports": {
+        "__vt__11AnimalEvent": "lbl_802971C8",
+        "@281": "lbl_8034AA0C"
+      }
+    },
+    "Logic_800B996C": {
+      "symbols": [
+        "FinishCompanionHandFeeding"
+      ],
+      "imports": {
+        "__vt__11AnimalEvent": "lbl_802971C8",
+        "@281": "lbl_8034AA0C"
+      }
+    },
+    "Logic_800B9B7C": {
+      "symbols": [
+        "ShearSheep"
+      ]
+    },
+    "Logic_800B9CC4": {
+      "symbols": [
+        "FinishCompanionRefusalReaction"
+      ],
+      "imports": {
+        "__vt__11AnimalEvent": "lbl_802971C8",
+        "@281": "lbl_8034AA0C"
+      }
+    },
+    "Logic_800B9E7C": {
+      "symbols": [
+        "UpdateCompanionGuide"
+      ]
+    },
+    "Logic_800B9EE8": {
+      "symbols": [
+        "FindCompanionGuideExit"
+      ]
+    },
+    "Logic_800BA0A4": {
+      "symbols": [
+        "TurnGuidedCompanion"
+      ]
+    },
+    "Logic_800BA13C": {
+      "symbols": [
+        "StartCompanionExitApproach"
+      ],
+      "imports": {
+        "__vt__11AnimalEvent": "lbl_802971C8",
+        "@281": "lbl_8034AA0C"
+      }
+    },
+    "Logic_800BA378": {
+      "symbols": [
+        "FinishCompanionRoomChange"
+      ],
+      "imports": {
+        "__vt__11AnimalEvent": "lbl_802971C8",
+        "@281": "lbl_8034AA0C",
+        "@591": "lbl_8034AA18",
+        "@592": "lbl_8034AA1C",
+        "@593": "lbl_8034AA04"
+      }
+    },
+    "Logic_800BA5E8": {
+      "symbols": [
+        "HandleCompanionInteraction"
+      ],
+      "imports": {
+        "@718": "jumptable_802B6784"
+      }
+    },
+    "Logic_800BACAC": {
+      "symbols": [
+        "HandleCompanionGroupMovementEvent"
+      ],
+      "imports": {
+        "@742": "lbl_8034AA20",
+        "@743": "lbl_8034AA00"
+      }
+    },
+    "Logic_800BAE28": {
+      "symbols": [
+        "HandleCompanionGuideEvent"
+      ]
+    },
+    "Logic_800BAEA0": {
+      "symbols": [
+        "HandleCompanionGuideTurnEvent"
+      ]
+    },
+    "Constants_8034AA08": {
+      "symbols": [
+        "@417",
+        "@281",
+        "@418",
+        "@316"
+      ],
+      "exports": {
+        "@417": "lbl_8034AA08",
+        "@281": "lbl_8034AA0C",
+        "@418": "lbl_8034AA10",
+        "@316": "lbl_8034AA14"
+      }
+    },
+    "Constants_8034AA18": {
+      "symbols": [
+        "@591",
+        "@592",
+        "@742"
+      ],
+      "exports": {
+        "@591": "lbl_8034AA18",
+        "@592": "lbl_8034AA1C",
+        "@742": "lbl_8034AA20"
+      }
+    },
+    "AnimalStates800BAF24": {
+      "exports": {
+        "__sinit_AnimalStates800BAF24_cpp": "__sinit_AnimalStates800BAF24_cpp",
+        "animalStates800BAF24Table": "companionStateTable",
+        "...data.0": "lbl_802B5080",
+        "@419": "jumptable_802B6730",
+        "@718": "jumptable_802B6784"
+      },
+      "imports": {
+        "BeginCompanionWalk__20AnimalStates800BAF24Fl": "BeginCompanionWalk",
+        "AdvanceCompanionWalk__20AnimalStates800BAF24FP10StateEvent": "AdvanceCompanionWalk",
+        "UpdateCompanionWalkGoals__20AnimalStates800BAF24FP10StateEvent": "UpdateCompanionWalkGoals",
+        "fn_800B8488__20AnimalStates800BAF24Fv": "fn_800B8488",
+        "HandleCompanionGroupMovementEvent__20AnimalStates800BAF24FP10StateEvent": "HandleCompanionGroupMovementEvent",
+        "PlayCompanionWalkInterruption__20AnimalStates800BAF24Fl": "PlayCompanionWalkInterruption",
+        "fn_800B84EC__20AnimalStates800BAF24FP10StateEvent": "fn_800B84EC",
+        "ResumeCompanionWalkWhenReady__20AnimalStates800BAF24FP10StateEvent": "ResumeCompanionWalkWhenReady",
+        "fn_800B8538__20AnimalStates800BAF24Fv": "fn_800B8538",
+        "BeginCompanionTimedRest__20AnimalStates800BAF24Fl": "BeginCompanionTimedRest",
+        "UpdateCompanionRestIllness__20AnimalStates800BAF24FP10StateEvent": "UpdateCompanionRestIllness",
+        "CheckCompanionRestDeadline__20AnimalStates800BAF24FP10StateEvent": "CheckCompanionRestDeadline",
+        "fn_800B88E0__20AnimalStates800BAF24Fv": "fn_800B88E0",
+        "HandleCompanionInteraction__20AnimalStates800BAF24FP10StateEvent": "HandleCompanionInteraction",
+        "BeginCompanionIdleRest__20AnimalStates800BAF24Fl": "BeginCompanionIdleRest",
+        "fn_800B8954__20AnimalStates800BAF24FP10StateEvent": "fn_800B8954",
+        "UpdateCompanionIdleRest__20AnimalStates800BAF24FP10StateEvent": "UpdateCompanionIdleRest",
+        "fn_800B8994__20AnimalStates800BAF24Fv": "fn_800B8994",
+        "BeginCompanionPostRest__20AnimalStates800BAF24Fl": "BeginCompanionPostRest",
+        "fn_800B86CC__20AnimalStates800BAF24FP10StateEvent": "fn_800B86CC",
+        "UpdateCompanionPostRest__20AnimalStates800BAF24FP10StateEvent": "UpdateCompanionPostRest",
+        "fn_800B87B8__20AnimalStates800BAF24Fv": "fn_800B87B8",
+        "BeginCompanionStanding__20AnimalStates800BAF24Fl": "BeginCompanionStanding",
+        "fn_800B85AC__20AnimalStates800BAF24FP10StateEvent": "fn_800B85AC",
+        "UpdateCompanionStanding__20AnimalStates800BAF24FP10StateEvent": "UpdateCompanionStanding",
+        "fn_800B8658__20AnimalStates800BAF24Fv": "fn_800B8658",
+        "BeginCompanionAutoFeeding__20AnimalStates800BAF24Fl": "BeginCompanionAutoFeeding",
+        "NotifyCompanionFeedTarget__20AnimalStates800BAF24FP10StateEvent": "NotifyCompanionFeedTarget",
+        "FinishCompanionAutoFeeding__20AnimalStates800BAF24FP10StateEvent": "FinishCompanionAutoFeeding",
+        "fn_800B8BA8__20AnimalStates800BAF24Fv": "fn_800B8BA8",
+        "BeginCompanionFeedFallback__20AnimalStates800BAF24Fl": "BeginCompanionFeedFallback",
+        "fn_800B8C24__20AnimalStates800BAF24FP10StateEvent": "fn_800B8C24",
+        "AdvanceCompanionFeedFallback__20AnimalStates800BAF24FP10StateEvent": "AdvanceCompanionFeedFallback",
+        "fn_800B8C6C__20AnimalStates800BAF24Fv": "fn_800B8C6C",
+        "PlayCompanionFeedFallbackReaction__20AnimalStates800BAF24Fl": "PlayCompanionFeedFallbackReaction",
+        "fn_800B8CB4__20AnimalStates800BAF24FP10StateEvent": "fn_800B8CB4",
+        "FinishCompanionFeedFallback__20AnimalStates800BAF24FP10StateEvent": "FinishCompanionFeedFallback",
+        "fn_800B8D14__20AnimalStates800BAF24Fv": "fn_800B8D14",
+        "BeginCompanionChase__20AnimalStates800BAF24Fl": "BeginCompanionChase",
+        "AdvanceCompanionChase__20AnimalStates800BAF24FP10StateEvent": "AdvanceCompanionChase",
+        "FinishCompanionChase__20AnimalStates800BAF24FP10StateEvent": "FinishCompanionChase",
+        "BroadcastCompanionChaseTarget__20AnimalStates800BAF24Fv": "BroadcastCompanionChaseTarget",
+        "PlayCompanionArrivalAction__20AnimalStates800BAF24Fl": "PlayCompanionArrivalAction",
+        "fn_800B9004__20AnimalStates800BAF24FP10StateEvent": "fn_800B9004",
+        "FinishCompanionArrivalAction__20AnimalStates800BAF24FP10StateEvent": "FinishCompanionArrivalAction",
+        "fn_800B9050__20AnimalStates800BAF24Fv": "fn_800B9050",
+        "AdvanceCompanionInteractionOnSignal__20AnimalStates800BAF24FP10StateEvent": "AdvanceCompanionInteractionOnSignal",
+        "fn_800B9054__20AnimalStates800BAF24Fl": "fn_800B9054",
+        "fn_800B9058__20AnimalStates800BAF24FP10StateEvent": "fn_800B9058",
+        "fn_800B905C__20AnimalStates800BAF24FP10StateEvent": "fn_800B905C",
+        "fn_800B9060__20AnimalStates800BAF24Fv": "fn_800B9060",
+        "AdvanceCompanionCareOnSignal__20AnimalStates800BAF24FP10StateEvent": "AdvanceCompanionCareOnSignal",
+        "PlayCompanionMedicineReaction__20AnimalStates800BAF24Fl": "PlayCompanionMedicineReaction",
+        "fn_800B9088__20AnimalStates800BAF24FP10StateEvent": "fn_800B9088",
+        "FinishCompanionMedicineReaction__20AnimalStates800BAF24FP10StateEvent": "FinishCompanionMedicineReaction",
+        "fn_800B90D4__20AnimalStates800BAF24Fv": "fn_800B90D4",
+        "IgnoreCompanionActionEvents__20AnimalStates800BAF24FP10StateEvent": "IgnoreCompanionActionEvents",
+        "ResetCompanionDialoguePhase__20AnimalStates800BAF24Fl": "ResetCompanionDialoguePhase",
+        "fn_800B90E4__20AnimalStates800BAF24FP10StateEvent": "fn_800B90E4",
+        "fn_800B90E8__20AnimalStates800BAF24FP10StateEvent": "fn_800B90E8",
+        "fn_800B90EC__20AnimalStates800BAF24Fv": "fn_800B90EC",
+        "OpenCompanionDialogueMessage__20AnimalStates800BAF24Fl": "OpenCompanionDialogueMessage",
+        "fn_800B9174__20AnimalStates800BAF24FP10StateEvent": "fn_800B9174",
+        "AdvanceCompanionDialogue__20AnimalStates800BAF24FP10StateEvent": "AdvanceCompanionDialogue",
+        "fn_800B924C__20AnimalStates800BAF24Fv": "fn_800B924C",
+        "BeginCompanionTalkReaction__20AnimalStates800BAF24Fl": "BeginCompanionTalkReaction",
+        "fn_800B9298__20AnimalStates800BAF24FP10StateEvent": "fn_800B9298",
+        "FinishCompanionTalkReaction__20AnimalStates800BAF24FP10StateEvent": "FinishCompanionTalkReaction",
+        "fn_800B92E4__20AnimalStates800BAF24Fv": "fn_800B92E4",
+        "fn_800B92E8__20AnimalStates800BAF24Fl": "fn_800B92E8",
+        "fn_800B92EC__20AnimalStates800BAF24FP10StateEvent": "fn_800B92EC",
+        "RestoreCompanionAfterDialogue__20AnimalStates800BAF24FP10StateEvent": "RestoreCompanionAfterDialogue",
+        "fn_800B9314__20AnimalStates800BAF24Fv": "fn_800B9314",
+        "fn_800B9318__20AnimalStates800BAF24Fl": "fn_800B9318",
+        "fn_800B931C__20AnimalStates800BAF24FP10StateEvent": "fn_800B931C",
+        "fn_800B9320__20AnimalStates800BAF24FP10StateEvent": "fn_800B9320",
+        "fn_800B9324__20AnimalStates800BAF24Fv": "fn_800B9324",
+        "BeginCompanionPetting__20AnimalStates800BAF24Fl": "BeginCompanionPetting",
+        "fn_800B9370__20AnimalStates800BAF24FP10StateEvent": "fn_800B9370",
+        "FinishCompanionPetting__20AnimalStates800BAF24FP10StateEvent": "FinishCompanionPetting",
+        "fn_800B93BC__20AnimalStates800BAF24Fv": "fn_800B93BC",
+        "fn_800B93C0__20AnimalStates800BAF24Fl": "fn_800B93C0",
+        "fn_800B93C4__20AnimalStates800BAF24FP10StateEvent": "fn_800B93C4",
+        "fn_800B93C8__20AnimalStates800BAF24FP10StateEvent": "fn_800B93C8",
+        "fn_800B93CC__20AnimalStates800BAF24Fv": "fn_800B93CC",
+        "BeginCompanionWashing__20AnimalStates800BAF24Fl": "BeginCompanionWashing",
+        "fn_800B948C__20AnimalStates800BAF24FP10StateEvent": "fn_800B948C",
+        "FinishCompanionWashing__20AnimalStates800BAF24FP10StateEvent": "FinishCompanionWashing",
+        "fn_800B94D8__20AnimalStates800BAF24Fv": "fn_800B94D8",
+        "fn_800B94DC__20AnimalStates800BAF24Fl": "fn_800B94DC",
+        "fn_800B94E0__20AnimalStates800BAF24FP10StateEvent": "fn_800B94E0",
+        "fn_800B94E4__20AnimalStates800BAF24FP10StateEvent": "fn_800B94E4",
+        "fn_800B94E8__20AnimalStates800BAF24Fv": "fn_800B94E8",
+        "BeginCompanionBrushing__20AnimalStates800BAF24Fl": "BeginCompanionBrushing",
+        "fn_800B952C__20AnimalStates800BAF24FP10StateEvent": "fn_800B952C",
+        "FinishCompanionBrushing__20AnimalStates800BAF24FP10StateEvent": "FinishCompanionBrushing",
+        "fn_800B9578__20AnimalStates800BAF24Fv": "fn_800B9578",
+        "fn_800B957C__20AnimalStates800BAF24Fl": "fn_800B957C",
+        "fn_800B9580__20AnimalStates800BAF24FP10StateEvent": "fn_800B9580",
+        "fn_800B9584__20AnimalStates800BAF24FP10StateEvent": "fn_800B9584",
+        "fn_800B9588__20AnimalStates800BAF24Fv": "fn_800B9588",
+        "StartGoatMilking__20AnimalStates800BAF24Fl": "StartGoatMilking",
+        "fn_800B95E8__20AnimalStates800BAF24FP10StateEvent": "fn_800B95E8",
+        "fn_800B95EC__20AnimalStates800BAF24FP10StateEvent": "fn_800B95EC",
+        "FinishGoatMilking__20AnimalStates800BAF24Fv": "FinishGoatMilking",
+        "fn_800B96D0__20AnimalStates800BAF24Fl": "fn_800B96D0",
+        "fn_800B96D4__20AnimalStates800BAF24FP10StateEvent": "fn_800B96D4",
+        "fn_800B96D8__20AnimalStates800BAF24FP10StateEvent": "fn_800B96D8",
+        "fn_800B96DC__20AnimalStates800BAF24Fv": "fn_800B96DC",
+        "ResumeCompanionOnSignal__20AnimalStates800BAF24FP10StateEvent": "ResumeCompanionOnSignal",
+        "fn_800B96E0__20AnimalStates800BAF24Fl": "fn_800B96E0",
+        "fn_800B96E4__20AnimalStates800BAF24FP10StateEvent": "fn_800B96E4",
+        "fn_800B96E8__20AnimalStates800BAF24FP10StateEvent": "fn_800B96E8",
+        "fn_800B96EC__20AnimalStates800BAF24Fv": "fn_800B96EC",
+        "fn_800B96F0__20AnimalStates800BAF24Fl": "fn_800B96F0",
+        "fn_800B96F4__20AnimalStates800BAF24FP10StateEvent": "fn_800B96F4",
+        "NotifyCompanionTargetAndAdvance__20AnimalStates800BAF24FP10StateEvent": "NotifyCompanionTargetAndAdvance",
+        "fn_800B97A4__20AnimalStates800BAF24Fv": "fn_800B97A4",
+        "fn_800B97A8__20AnimalStates800BAF24Fl": "fn_800B97A8",
+        "fn_800B97AC__20AnimalStates800BAF24FP10StateEvent": "fn_800B97AC",
+        "fn_800B97B0__20AnimalStates800BAF24FP10StateEvent": "fn_800B97B0",
+        "fn_800B97B4__20AnimalStates800BAF24Fv": "fn_800B97B4",
+        "fn_800B97B8__20AnimalStates800BAF24Fl": "fn_800B97B8",
+        "fn_800B97BC__20AnimalStates800BAF24FP10StateEvent": "fn_800B97BC",
+        "fn_800B97C0__20AnimalStates800BAF24FP10StateEvent": "fn_800B97C0",
+        "fn_800B97C4__20AnimalStates800BAF24Fv": "fn_800B97C4",
+        "StartCompanionShownItemReaction__20AnimalStates800BAF24Fl": "StartCompanionShownItemReaction",
+        "fn_800B980C__20AnimalStates800BAF24FP10StateEvent": "fn_800B980C",
+        "fn_800B9810__20AnimalStates800BAF24FP10StateEvent": "fn_800B9810",
+        "FinishCompanionShownItemReaction__20AnimalStates800BAF24Fv": "FinishCompanionShownItemReaction",
+        "StartCompanionHandFeeding__20AnimalStates800BAF24Fl": "StartCompanionHandFeeding",
+        "fn_800B9954__20AnimalStates800BAF24FP10StateEvent": "fn_800B9954",
+        "fn_800B9958__20AnimalStates800BAF24FP10StateEvent": "fn_800B9958",
+        "fn_800B995C__20AnimalStates800BAF24Fv": "fn_800B995C",
+        "fn_800B9960__20AnimalStates800BAF24Fl": "fn_800B9960",
+        "fn_800B9964__20AnimalStates800BAF24FP10StateEvent": "fn_800B9964",
+        "fn_800B9968__20AnimalStates800BAF24FP10StateEvent": "fn_800B9968",
+        "FinishCompanionHandFeeding__20AnimalStates800BAF24Fv": "FinishCompanionHandFeeding",
+        "StartCompanionAnnoyance__20AnimalStates800BAF24Fl": "StartCompanionAnnoyance",
+        "fn_800B9ACC__20AnimalStates800BAF24FP10StateEvent": "fn_800B9ACC",
+        "fn_800B9AD0__20AnimalStates800BAF24FP10StateEvent": "fn_800B9AD0",
+        "fn_800B9AD4__20AnimalStates800BAF24Fv": "fn_800B9AD4",
+        "PlayCompanionAnnoyanceReaction__20AnimalStates800BAF24Fl": "PlayCompanionAnnoyanceReaction",
+        "fn_800B9B1C__20AnimalStates800BAF24FP10StateEvent": "fn_800B9B1C",
+        "FinishCompanionAnnoyanceReaction__20AnimalStates800BAF24FP10StateEvent": "FinishCompanionAnnoyanceReaction",
+        "fn_800B9B68__20AnimalStates800BAF24Fv": "fn_800B9B68",
+        "fn_800B9B6C__20AnimalStates800BAF24Fl": "fn_800B9B6C",
+        "fn_800B9B70__20AnimalStates800BAF24FP10StateEvent": "fn_800B9B70",
+        "fn_800B9B74__20AnimalStates800BAF24FP10StateEvent": "fn_800B9B74",
+        "fn_800B9B78__20AnimalStates800BAF24Fv": "fn_800B9B78",
+        "ShearSheep__20AnimalStates800BAF24Fl": "ShearSheep",
+        "fn_800B9C5C__20AnimalStates800BAF24FP10StateEvent": "fn_800B9C5C",
+        "FinishSheepShearing__20AnimalStates800BAF24FP10StateEvent": "FinishSheepShearing",
+        "fn_800B9C84__20AnimalStates800BAF24Fv": "fn_800B9C84",
+        "fn_800B9C88__20AnimalStates800BAF24Fl": "fn_800B9C88",
+        "fn_800B9C8C__20AnimalStates800BAF24FP10StateEvent": "fn_800B9C8C",
+        "fn_800B9C90__20AnimalStates800BAF24FP10StateEvent": "fn_800B9C90",
+        "fn_800B9C94__20AnimalStates800BAF24Fv": "fn_800B9C94",
+        "PlayCompanionRefusalReaction__20AnimalStates800BAF24Fl": "PlayCompanionRefusalReaction",
+        "fn_800B9CBC__20AnimalStates800BAF24FP10StateEvent": "fn_800B9CBC",
+        "fn_800B9CC0__20AnimalStates800BAF24FP10StateEvent": "fn_800B9CC0",
+        "FinishCompanionRefusalReaction__20AnimalStates800BAF24Fv": "FinishCompanionRefusalReaction",
+        "PlayCompanionWashingRefusal__20AnimalStates800BAF24Fl": "PlayCompanionWashingRefusal",
+        "fn_800B9DAC__20AnimalStates800BAF24FP10StateEvent": "fn_800B9DAC",
+        "FinishCompanionWashingRefusal__20AnimalStates800BAF24FP10StateEvent": "FinishCompanionWashingRefusal",
+        "fn_800B9DF8__20AnimalStates800BAF24Fv": "fn_800B9DF8",
+        "StartCompanionGuide__20AnimalStates800BAF24Fl": "StartCompanionGuide",
+        "UpdateCompanionGuide__20AnimalStates800BAF24FP10StateEvent": "UpdateCompanionGuide",
+        "fn_800B9EE4__20AnimalStates800BAF24FP10StateEvent": "fn_800B9EE4",
+        "FindCompanionGuideExit__20AnimalStates800BAF24Fv": "FindCompanionGuideExit",
+        "HandleCompanionGuideEvent__20AnimalStates800BAF24FP10StateEvent": "HandleCompanionGuideEvent",
+        "StartCompanionGuideDelay__20AnimalStates800BAF24Fl": "StartCompanionGuideDelay",
+        "CountCompanionGuideDelay__20AnimalStates800BAF24FP10StateEvent": "CountCompanionGuideDelay",
+        "FinishCompanionGuideDelay__20AnimalStates800BAF24FP10StateEvent": "FinishCompanionGuideDelay",
+        "fn_800BA03C__20AnimalStates800BAF24Fv": "fn_800BA03C",
+        "StartCompanionGuideTurn__20AnimalStates800BAF24Fl": "StartCompanionGuideTurn",
+        "TurnGuidedCompanion__20AnimalStates800BAF24FP10StateEvent": "TurnGuidedCompanion",
+        "CheckCompanionGuideTimeout__20AnimalStates800BAF24FP10StateEvent": "CheckCompanionGuideTimeout",
+        "fn_800BA138__20AnimalStates800BAF24Fv": "fn_800BA138",
+        "HandleCompanionGuideTurnEvent__20AnimalStates800BAF24FP10StateEvent": "HandleCompanionGuideTurnEvent",
+        "StartCompanionExitApproach__20AnimalStates800BAF24Fl": "StartCompanionExitApproach",
+        "UpdateCompanionExitApproach__20AnimalStates800BAF24FP10StateEvent": "UpdateCompanionExitApproach",
+        "FinishCompanionExitApproach__20AnimalStates800BAF24FP10StateEvent": "FinishCompanionExitApproach",
+        "fn_800BA284__20AnimalStates800BAF24Fv": "fn_800BA284",
+        "StartCompanionExitCrossing__20AnimalStates800BAF24Fl": "StartCompanionExitCrossing",
+        "UpdateCompanionExitCrossing__20AnimalStates800BAF24FP10StateEvent": "UpdateCompanionExitCrossing",
+        "FinishCompanionRoomChange__20AnimalStates800BAF24FP10StateEvent": "FinishCompanionRoomChange",
+        "fn_800BA5DC__20AnimalStates800BAF24Fv": "fn_800BA5DC",
+        "__dt__11AnimalEventFv": "fn_800063F4"
+      },
+      "symbols": [
+        "__sinit_AnimalStates800BAF24_cpp",
+        ".data",
+        ".ctors"
+      ],
+      "weak_exports": {
+        "__vt__11AnimalEvent": "lbl_802971C8"
+      },
+      "pooled_data": true
+    }
+  }
+}

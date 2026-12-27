@@ -1,0 +1,432 @@
+{
+  "source": "game/ResidentRecord.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80073DE8": {
+      "symbols": [
+        "__ct__14ResidentRecordFv"
+      ],
+      "exports": {
+        "__ct__14ResidentRecordFv": "fn_80073DE8"
+      },
+      "imports": {
+        "__vt__10SaveRecord": "saveRecordVTable",
+        "__vt__14ResidentRecord": "lbl_802AAAF4",
+        "__vt__10RecordBits": "__vt__10BitMask<3>",
+        "__vt__17ResidentBits<154>": "lbl_802A973C",
+        "__vt__15ResidentBits<1>": "lbl_802A9730"
+      }
+    },
+    "Logic_80073F90": {
+      "symbols": [
+        "__dt__14ResidentRecordFv"
+      ],
+      "exports": {
+        "__dt__14ResidentRecordFv": "fn_80073F90"
+      },
+      "imports": {
+        "__vt__14ResidentRecord": "lbl_802AAAF4",
+        "__vt__15ResidentBits<1>": "lbl_802A9730",
+        "__vt__10RecordBits": "__vt__10BitMask<3>",
+        "__vt__17ResidentBits<154>": "lbl_802A973C",
+        "__vt__10SaveRecord": "saveRecordVTable"
+      }
+    },
+    "Logic_80074134": {
+      "symbols": [
+        "Reset__14ResidentRecordFUl"
+      ],
+      "exports": {
+        "Reset__14ResidentRecordFUl": "ResetChapterResidentRecord"
+      },
+      "imports": {
+        "@163": "jumptable_802A9B88"
+      }
+    },
+    "Logic_800745E8": {
+      "symbols": [
+        "HasLocation__14ResidentRecordCFl"
+      ],
+      "exports": {
+        "HasLocation__14ResidentRecordCFl": "HasResidentLocation"
+      }
+    },
+    "Logic_80074674": {
+      "symbols": [
+        "HasResidentSeenTopicLine"
+      ],
+      "imports": {
+        "__vc__10RecordBitsFUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "Logic_800746D8": {
+      "symbols": [
+        "HasChildSeenTopicLine"
+      ],
+      "imports": {
+        "__vc__10RecordBitsFUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "Logic_80074744": {
+      "symbols": [
+        "HasResidentSeenGreeting"
+      ],
+      "imports": {
+        "__vc__10RecordBitsFUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "Logic_800747A4": {
+      "symbols": [
+        "GetResidentLocationScore"
+      ],
+      "imports": {
+        "init$282": "lbl_80349108",
+        "...data.0": "jumptable_802A9B88",
+        "__ct__Q215ResidentQueries6FilterFl": "ConstructResidentLocationInfo",
+        "__vt__Q215ResidentQueries6Filter": "lbl_802A8E9C"
+      }
+    },
+    "Logic_80077798": {
+      "symbols": [
+        "ResidentProfileValue"
+      ],
+      "imports": {
+        "init$454": "lbl_80349109",
+        "...data.0": "jumptable_802A9B88"
+      }
+    },
+    "ResidentQueryTables": {
+      "symbols": [
+        "@163",
+        "@212",
+        "@213",
+        "@214",
+        "@215",
+        "@216",
+        "@217",
+        "@218",
+        "@219",
+        "@220",
+        "@221",
+        "@222",
+        "@223",
+        "@224",
+        "@225",
+        "@226",
+        "@227",
+        "@228",
+        "@229",
+        "@230",
+        "@231",
+        "@232",
+        "@233",
+        "@234",
+        "@235",
+        "@236",
+        "@237",
+        "@238",
+        "@239",
+        "@240",
+        "@241",
+        "@242",
+        "@243",
+        "@244",
+        "@245",
+        "@246",
+        "@247",
+        "@248",
+        "@249",
+        "@250",
+        "@251",
+        "@252",
+        "@253",
+        "@254",
+        "@255",
+        "@256",
+        "@257",
+        "@258",
+        "@259",
+        "@260",
+        "@261",
+        "@262",
+        "@263",
+        "@264",
+        "@265",
+        "@266",
+        "@267",
+        "@268",
+        "@269",
+        "@270",
+        "@271",
+        "@272",
+        "@273",
+        "@274",
+        "@275",
+        "@276",
+        "@277",
+        "@278",
+        "@279",
+        "@280",
+        "@281",
+        "entries$211",
+        "@391",
+        "@392",
+        "@393",
+        "@394",
+        "@395",
+        "@396",
+        "@397",
+        "@398",
+        "@399",
+        "@400",
+        "@401",
+        "@402",
+        "@403",
+        "@404",
+        "@405",
+        "@406",
+        "@407",
+        "@408",
+        "@409",
+        "@410",
+        "@411",
+        "@412",
+        "@413",
+        "@414",
+        "@415",
+        "@416",
+        "@417",
+        "@418",
+        "@419",
+        "@420",
+        "@421",
+        "@422",
+        "@423",
+        "@424",
+        "@425",
+        "@426",
+        "@427",
+        "@428",
+        "@429",
+        "@430",
+        "@431",
+        "@432",
+        "@433",
+        "@434",
+        "@435",
+        "@436",
+        "@437",
+        "@438",
+        "@439",
+        "@440",
+        "@441",
+        "@442",
+        "@443",
+        "@444",
+        "@445",
+        "@446",
+        "@447",
+        "@448",
+        "@449",
+        "@450",
+        "@451",
+        "@452",
+        "@453",
+        "entries$390",
+        ".sbss"
+      ],
+      "exports": {
+        "@163": "jumptable_802A9B88",
+        "@212": "lbl_802A9BD4",
+        "init$282": "lbl_80349108",
+        "init$454": "lbl_80349109"
+      },
+      "imports": {
+        "Reset__14ResidentRecordFUl": "ResetChapterResidentRecord",
+        "GetSavedProfileValue__14ResidentRecordCFv": "GetSavedProfileValue",
+        "ProfileValue1__14ResidentRecordCFv": "ProfileValue1__FPC12ProfileOwner",
+        "ProfileValue30__14ResidentRecordCFv": "ProfileValue30__FPC12ProfileOwner",
+        "ProfileValue25__14ResidentRecordCFv": "ProfileValue25__FPC12ProfileOwner",
+        "ProfileValue22__14ResidentRecordCFv": "ProfileValue22__FPC12ProfileOwner",
+        "ProfileValue19__14ResidentRecordCFv": "ProfileValue19__FPC12ProfileOwner",
+        "ProfileValue26__14ResidentRecordCFv": "ProfileValue26__FPC12ProfileOwner",
+        "ProfileValue2__14ResidentRecordCFv": "ProfileValue2__FPC12ProfileOwner",
+        "ProfileValue3__14ResidentRecordCFv": "ProfileValue3__FPC12ProfileOwner",
+        "ProfileValue4__14ResidentRecordCFv": "ProfileValue4__FPC12ProfileOwner",
+        "ProfileValue5__14ResidentRecordCFv": "ProfileValue5__FPC12ProfileOwner",
+        "ProfileValue6__14ResidentRecordCFv": "ProfileValue6__FPC12ProfileOwner",
+        "ProfileValue7__14ResidentRecordCFv": "ProfileValue7__FPC12ProfileOwner",
+        "ProfileValue8__14ResidentRecordCFv": "ProfileValue8__FPC12ProfileOwner",
+        "ProfileValue9__14ResidentRecordCFv": "ProfileValue9__FPC12ProfileOwner",
+        "ProfileValue10__14ResidentRecordCFv": "ProfileValue10__FPC12ProfileOwner",
+        "ProfileValue11__14ResidentRecordCFv": "ProfileValue11__FPC12ProfileOwner",
+        "ProfileValue12__14ResidentRecordCFv": "ProfileValue12__FPC12ProfileOwner",
+        "ProfileValue13__14ResidentRecordCFv": "ProfileValue13__FPC12ProfileOwner",
+        "ProfileValue14__14ResidentRecordCFv": "ProfileValue14__FPC12ProfileOwner",
+        "ProfileValue15__14ResidentRecordCFv": "ProfileValue15__FPC12ProfileOwner",
+        "ProfileValue16__14ResidentRecordCFv": "ProfileValue16__FPC12ProfileOwner",
+        "ProfileValue17__14ResidentRecordCFv": "ProfileValue17__FPC12ProfileOwner",
+        "ProfileValue18__14ResidentRecordCFv": "ProfileValue18__FPC12ProfileOwner",
+        "ProfileValue20__14ResidentRecordCFv": "ProfileValue20__FPC12ProfileOwner",
+        "ProfileValue21__14ResidentRecordCFv": "ProfileValue21__FPC12ProfileOwner",
+        "ProfileValue23__14ResidentRecordCFv": "ProfileValue23__FPC12ProfileOwner",
+        "ProfileValue24__14ResidentRecordCFv": "ProfileValue24__FPC12ProfileOwner",
+        "ProfileValue27__14ResidentRecordCFv": "ProfileValue27__FPC12ProfileOwner",
+        "ProfileValue28__14ResidentRecordCFv": "ProfileValue28__FPC12ProfileOwner",
+        "ProfileValue29__14ResidentRecordCFv": "ProfileValue29__FPC12ProfileOwner",
+        "ProfileValue31__14ResidentRecordCFv": "ProfileValue31__FPC12ProfileOwner",
+        "ProfileValue32__14ResidentRecordCFv": "ProfileValue32__FPC12ProfileOwner",
+        "ProfileValue33__14ResidentRecordCFv": "ProfileValue33__FPC12ProfileOwner",
+        "ProfileValue34__14ResidentRecordCFv": "ProfileValue34__FPC12ProfileOwner",
+        "ProfileValue35__14ResidentRecordCFv": "ProfileValue35__FPC12ProfileOwner",
+        "ProfileValue36__14ResidentRecordCFv": "ProfileValue36__FPC12ProfileOwner",
+        "ProfileValue37__14ResidentRecordCFv": "ProfileValue37__FPC12ProfileOwner",
+        "ProfileValue38__14ResidentRecordCFv": "ProfileValue38__FPC12ProfileOwner",
+        "ProfileValue39__14ResidentRecordCFv": "ProfileValue39__FPC12ProfileOwner",
+        "ProfileValue40__14ResidentRecordCFv": "ProfileValue40__FPC12ProfileOwner",
+        "ProfileValue41__14ResidentRecordCFv": "ProfileValue41__FPC12ProfileOwner",
+        "ProfileValue42__14ResidentRecordCFv": "ProfileValue42__FPC12ProfileOwner",
+        "ProfileValue43__14ResidentRecordCFv": "ProfileValue43__FPC12ProfileOwner",
+        "ProfileValue44__14ResidentRecordCFv": "ProfileValue44__FPC12ProfileOwner",
+        "ProfileValue45__14ResidentRecordCFv": "ProfileValue45__FPC12ProfileOwner",
+        "ProfileValue46__14ResidentRecordCFv": "ProfileValue46__FPC12ProfileOwner",
+        "ProfileValue47__14ResidentRecordCFv": "ProfileValue47__FPC12ProfileOwner",
+        "ProfileValue48__14ResidentRecordCFv": "ProfileValue48__FPC12ProfileOwner",
+        "ProfileValue49__14ResidentRecordCFv": "ProfileValue49__FPC12ProfileOwner",
+        "ProfileValue50__14ResidentRecordCFv": "ProfileValue50__FPC12ProfileOwner",
+        "ProfileValue51__14ResidentRecordCFv": "ProfileValue51__FPC12ProfileOwner",
+        "ProfileValue52__14ResidentRecordCFv": "ProfileValue52__FPC12ProfileOwner",
+        "ProfileValue53__14ResidentRecordCFv": "ProfileValue53__FPC12ProfileOwner",
+        "ProfileValue54__14ResidentRecordCFv": "ProfileValue54__FPC12ProfileOwner",
+        "ProfileValue55__14ResidentRecordCFv": "ProfileValue55__FPC12ProfileOwner",
+        "ProfileValue56__14ResidentRecordCFv": "ProfileValue56__FPC12ProfileOwner",
+        "ProfileValue57__14ResidentRecordCFv": "ProfileValue57__FPC12ProfileOwner",
+        "ActorProfileValue__14ResidentRecordCFv": "ActorProfileValue__FPC12ProfileOwner",
+        "GetSecondResidentTraitScore__14ResidentRecordCFv": "GetSecondResidentTraitScore",
+        "ConditionalProfileValue__14ResidentRecordCFv": "ConditionalProfileValue__FPC12ProfileOwner",
+        "ActorDefaultA__14ResidentRecordCFv": "ActorDefaultA__Fv",
+        "ActorDefaultB__14ResidentRecordCFv": "ActorDefaultB__Fv",
+        "ProfileBonus60__14ResidentRecordCFv": "ProfileBonus60__FPC12ProfileOwner",
+        "ProfileBonus50__14ResidentRecordCFv": "ProfileBonus50__FPC12ProfileOwner",
+        "FirstChapterValue12__14ResidentRecordCFv": "FirstChapterValue12__FPC12ProfileOwner",
+        "FirstChapterValue13__14ResidentRecordCFv": "FirstChapterValue13__FPC12ProfileOwner",
+        "ProfileExcept2__14ResidentRecordCFv": "ProfileExcept2__FPC12ProfileOwner",
+        "ProfileExcept3__14ResidentRecordCFv": "ProfileExcept3__FPC12ProfileOwner",
+        "ProfileExcept4__14ResidentRecordCFv": "ProfileExcept4__FPC12ProfileOwner",
+        "RecordValue49__14ResidentRecordCFv": "RecordValue49__FPC12ProfileOwner",
+        "RecordValue50__14ResidentRecordCFv": "RecordValue50__FPC12ProfileOwner",
+        "RecordValue51__14ResidentRecordCFv": "RecordValue51__FPC12ProfileOwner",
+        "RecordValue52__14ResidentRecordCFv": "RecordValue52__FPC12ProfileOwner",
+        "RecordValue53__14ResidentRecordCFv": "RecordValue53__FPC12ProfileOwner",
+        "RecordValue54__14ResidentRecordCFv": "RecordValue54__FPC12ProfileOwner",
+        "RecordValue55__14ResidentRecordCFv": "RecordValue55__FPC12ProfileOwner",
+        "RecordValue56__14ResidentRecordCFv": "RecordValue56__FPC12ProfileOwner",
+        "RecordValue57__14ResidentRecordCFv": "RecordValue57__FPC12ProfileOwner",
+        "RecordValue58__14ResidentRecordCFv": "RecordValue58__FPC12ProfileOwner",
+        "RecordValue59__14ResidentRecordCFv": "RecordValue59__FPC12ProfileOwner",
+        "RecordValue60__14ResidentRecordCFv": "RecordValue60__FPC12ProfileOwner",
+        "RecordValue61__14ResidentRecordCFv": "RecordValue61__FPC12ProfileOwner",
+        "RecordValue62__14ResidentRecordCFv": "RecordValue62__FPC12ProfileOwner",
+        "RecordValue63__14ResidentRecordCFv": "RecordValue63__FPC12ProfileOwner",
+        "RecordValue64__14ResidentRecordCFv": "RecordValue64__FPC12ProfileOwner"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "ResidentRecordVtable": {
+      "symbols": [
+        "__vt__14ResidentRecord",
+        "__vt__15ResidentBits<1>",
+        "__vt__17ResidentBits<154>",
+        "__vt__10RecordBits",
+        "__vt__10PackedBits",
+        "__vt__8GameTime",
+        "__vt__10SaveRecord"
+      ],
+      "exports": {
+        "__vt__14ResidentRecord": "lbl_802AAAF4"
+      },
+      "imports": {
+        "__dt__14ResidentRecordFv": "fn_80073F90",
+        "Transfer__14ResidentRecordFPv": "SerializeResidentRecord",
+        "__dt__15ResidentBits<1>Fv": "fn_800696AC",
+        "__dt__17ResidentBits<154>Fv": "fn_8006972C",
+        "__dt__10RecordBitsFv": "__dt__10BitMask<3>Fv",
+        "__dt__10SaveRecordFv": "fn_800063AC"
+      },
+      "weak_exports": {
+        "__vt__15ResidentBits<1>": "lbl_802A9730",
+        "__vt__17ResidentBits<154>": "lbl_802A973C",
+        "__vt__10RecordBits": "__vt__10BitMask<3>",
+        "__vt__10SaveRecord": "saveRecordVTable"
+      },
+      "pooled_data": true
+    },
+    "Logic_80076378": {
+      "symbols": [
+        "GetSecondResidentTraitScore__14ResidentRecordCFv"
+      ],
+      "exports": {
+        "GetSecondResidentTraitScore__14ResidentRecordCFv": "GetSecondResidentTraitScore"
+      },
+      "imports": {
+        "__ct__14ResidentTraitsFl": "fn_801482F0",
+        "Second__14ResidentTraitsCFv": "ReadSecondResidentTraitScore",
+        "__vt__14ResidentTraits": "lbl_802A8E0C"
+      }
+    },
+    "Logic_800784AC": {
+      "symbols": [
+        "__ct__10ChildStatsFv"
+      ],
+      "exports": {
+        "__ct__10ChildStatsFv": "fn_800784AC"
+      },
+      "imports": {
+        "__vt__10SaveRecord": "saveRecordVTable",
+        "__ct__10ChildSkillFv": "ConstructResidentProgressEntry",
+        "__vt__10ChildStats": "lbl_802AAAA8",
+        "__vt__10RecordBits": "__vt__10BitMask<3>",
+        "__vt__10ChildFlags": "lbl_80297CC0"
+      }
+    },
+    "ResidentFlagsVtable": {
+      "symbols": [
+        "__vt__10ChildStats",
+        "__vt__10ChildFlags",
+        "__vt__14ResidentTraits",
+        "__vt__16CharacterProfile",
+        "__vt__Q215ResidentQueries6Filter",
+        "__vt__11PriorityBit"
+      ],
+      "exports": {
+        "__vt__10ChildStats": "lbl_802AAAA8"
+      },
+      "imports": {
+        "__dt__10ChildStatsFv": "fn_8000F2F0",
+        "Transfer__10ChildStatsFPv": "SerializeResidentProgressStats",
+        "__dt__10ChildFlagsFv": "fn_8000F628",
+        "__dt__14ResidentTraitsFv": "fn_8005FC50",
+        "__dt__Q215ResidentQueries6FilterFv": "fn_8005F384"
+      },
+      "weak_exports": {
+        "__vt__10ChildFlags": "lbl_80297CC0",
+        "__vt__14ResidentTraits": "lbl_802A8E0C",
+        "__vt__Q215ResidentQueries6Filter": "lbl_802A8E9C"
+      },
+      "pooled_data": true
+    },
+    "CharacterProfile_800740DC": {
+      "symbols": [
+        "AssignProfile__14ResidentRecordFl"
+      ],
+      "exports": {
+        "AssignProfile__14ResidentRecordFl": "AssignProfile__FP12ProfileOwnerl"
+      }
+    }
+  }
+}

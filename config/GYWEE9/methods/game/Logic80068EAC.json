@@ -1,0 +1,23 @@
+{
+  "source": "game/methods/Logic80068EAC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80068EAC": {
+      "symbols": [
+        "AdvanceResidentSequenceMotion"
+      ]
+    },
+    "Logic_800693BC": {
+      "symbols": [
+        "TryTakeFamilyBoxItem"
+      ],
+      "imports": {
+        "__ct__14Class_802AAAF4FRC14Class_802AAAF4": "fn_800694C4",
+        "__dt__14Class_802AAAF4Fv": "fn_80073F90"
+      }
+    }
+  }
+}

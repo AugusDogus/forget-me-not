@@ -1,0 +1,23 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/pad.c",
+  "units": {
+    "pad_80213CE4": {
+      "symbols": [
+        "HSD_PadRenewStatus"
+      ]
+    },
+    "pad_80213D0C": {
+      "symbols": [
+        "HSD_PadReset"
+      ]
+    },
+    "pad_80214010": {
+      "symbols": [
+        "HSD_PadRumbleOffN"
+      ],
+      "imports": {
+        "padRumbleLists": "lbl_80341688"
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/hw_aramdma.c",
+  "units": {
+    "hw_aramdma": {
+      "symbols": [
+        "aramQueueCallback",
+        "aramUploadData",
+        "aramSyncTransferQueue",
+        "aramInit",
+        "aramExit",
+        "aramGetZeroBuffer",
+        "aramSetUploadCallback",
+        "aramStoreData",
+        "aramRemoveData",
+        "InitStreamBuffers",
+        "aramAllocateStreamBuffer",
+        "aramGetStreamBufferAddress",
+        "aramFreeStreamBuffer",
+        "aramQueueLo",
+        "aramQueueHi",
+        "aramStreamBuffers",
+        "aramIdleStreamBuffers",
+        "aramFreeStreamBuffers",
+        "aramUsedStreamBuffers",
+        "aramUploadChunkSize",
+        "aramUploadCallback",
+        "aramStream",
+        "aramWrite",
+        "aramTop"
+      ],
+      "exports": {
+        "InitStreamBuffers": "InitStreamBuffers",
+        "aramQueueCallback": "aramQueueCallback"
+      }
+    }
+  }
+}

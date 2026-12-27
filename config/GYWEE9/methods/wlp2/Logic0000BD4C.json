@@ -1,0 +1,94 @@
+{
+  "source": "wlp2/methods/Logic0000BD4C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0000BD4C": {
+      "symbols": [
+        "HandleHybridPlantInteraction"
+      ]
+    },
+    "Logic_0000C1A8": {
+      "symbols": [
+        "FinishHybridPlantSway"
+      ]
+    },
+    "Logic_0000C29C": {
+      "symbols": [
+        "PrepareHybridPlantDialogue"
+      ]
+    },
+    "Logic_0000C388": {
+      "symbols": [
+        "FinishHybridPlantTurn"
+      ]
+    },
+    "Logic_0000C97C": {
+      "symbols": [
+        "PrepareHybridCrossingSelection"
+      ],
+      "imports": {
+        "@124": "lbl_3_rodata_1694",
+        "@123": "lbl_3_rodata_1690",
+        "@148": "lbl_3_rodata_1698"
+      }
+    },
+    "Logic_0000CC88": {
+      "symbols": [
+        "CheckFirstHybridParent"
+      ]
+    },
+    "Logic_0000CDAC": {
+      "symbols": [
+        "CheckSecondHybridParent"
+      ]
+    },
+    "Logic_0000CEFC": {
+      "symbols": [
+        "FinishHybridCrossingResultEvent"
+      ]
+    },
+    "Logic_0000D4C4": {
+      "symbols": [
+        "AdvanceHybridParentReturn"
+      ]
+    },
+    "Logic_0000D9B0": {
+      "symbols": [
+        "CheckHybridInspectionItem"
+      ]
+    },
+    "Logic_0000DAAC": {
+      "symbols": [
+        "FinishHybridCropAppraisalEvent"
+      ]
+    },
+    "Logic_0000DBB0": {
+      "symbols": [
+        "FinishHybridInspectionResult"
+      ]
+    },
+    "Logic_0000DD60": {
+      "symbols": [
+        "FinishHybridInspectionItemReturn"
+      ]
+    },
+    "Constants_00001690": {
+      "symbols": [
+        "@123",
+        "@124",
+        "@148"
+      ],
+      "exports": {
+        "@123": "lbl_3_rodata_1690",
+        "@124": "lbl_3_rodata_1694",
+        "@148": "lbl_3_rodata_1698"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    }
+  }
+}

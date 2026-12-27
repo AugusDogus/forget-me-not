@@ -1,0 +1,97 @@
+{
+  "source": "game/methods/Handlers800C2994.cpp",
+  "units": {
+    "Handlers_800C2994": {
+      "symbols": [
+        "FinishBirdPickup"
+      ]
+    },
+    "Handlers_800C2CC8": {
+      "symbols": [
+        "FinishBirdPlacement"
+      ]
+    },
+    "Handlers_800CAB80": {
+      "symbols": [
+        "IsCowMilkingWindowOpen"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAfter": "__gt__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_800CE1E8": {
+      "symbols": [
+        "TickAlternateCowIdle"
+      ]
+    },
+    "Handlers_800CE2D8": {
+      "symbols": [
+        "CheckCowWakeTime"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAfter": "__gt__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_800CE7E4": {
+      "symbols": [
+        "FinishCowMissingFeedReaction"
+      ]
+    },
+    "Handlers_800CE858": {
+      "symbols": [
+        "FinishCowArrivalReaction"
+      ]
+    },
+    "Handlers_800CEFB0": {
+      "symbols": [
+        "CheckCowMilkingQueueArrival"
+      ]
+    },
+    "Handlers_800CF2E0": {
+      "symbols": [
+        "EnterCowMilkingQueueIdle"
+      ]
+    },
+    "Handlers_800CF590": {
+      "symbols": [
+        "FinishCowTalkReaction"
+      ]
+    },
+    "Handlers_800CF66C": {
+      "symbols": [
+        "FinishCowPettingReaction"
+      ]
+    },
+    "Handlers_800CF760": {
+      "symbols": [
+        "FinishCowWashReaction"
+      ]
+    },
+    "Handlers_800CF800": {
+      "symbols": [
+        "FinishCowBrushReaction"
+      ]
+    },
+    "Handlers_800CF87C": {
+      "symbols": [
+        "PlayCowMilkingMotion"
+      ]
+    },
+    "Handlers_800CFCF0": {
+      "symbols": [
+        "BeginCowHandFeeding"
+      ]
+    },
+    "Handlers_800CFEF0": {
+      "symbols": [
+        "FinishCowAnnoyanceReaction"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/gx/GXFifo.c",
+  "units": {
+    "GXFifo": {
+      "symbols": [
+        "GXCPInterruptHandler",
+        "GXInitFifoBase",
+        "GXInitFifoPtrs",
+        "GXInitFifoLimits",
+        "GXSetCPUFifo",
+        "GXSetGPFifo"
+      ],
+      "imports": {
+        "BreakPointCB": "BreakPointCB",
+        "CPGPLinked": "CPGPLinked",
+        "CPUFifo": "CPUFifo",
+        "GPFifo": "GPFifo",
+        "GXOverflowSuspendInProgress": "GXOverflowSuspendInProgress",
+        "__GXCurrentThread": "__GXCurrentThread",
+        "__GXOverflowCount": "__GXOverflowCount"
+      }
+    },
+    "GXFifo_2": {
+      "symbols": [
+        "GXSetBreakPtCallback",
+        "__GXFifoInit",
+        "__GXFifoReadEnable",
+        "__GXFifoReadDisable",
+        "__GXFifoLink",
+        "__GXWriteFifoIntEnable",
+        "__GXWriteFifoIntReset",
+        "__GXCleanGPFifo",
+        "GXGetCPUFifo",
+        "GXGetGPFifo"
+      ],
+      "imports": {
+        "BreakPointCB": "BreakPointCB",
+        "CPUFifo": "CPUFifo",
+        "GPFifo": "GPFifo",
+        "GXOverflowSuspendInProgress": "GXOverflowSuspendInProgress",
+        "__GXCurrentThread": "__GXCurrentThread"
+      }
+    },
+    "GXFifo_sbss_803498C0": {
+      "symbols": [
+        "CPUFifo",
+        "GPFifo",
+        "__GXCurrentThread",
+        "CPGPLinked",
+        "GXOverflowSuspendInProgress",
+        "BreakPointCB",
+        "__GXOverflowCount"
+      ],
+      "exports": {
+        "CPUFifo": "CPUFifo",
+        "GPFifo": "GPFifo",
+        "__GXCurrentThread": "__GXCurrentThread",
+        "CPGPLinked": "CPGPLinked",
+        "GXOverflowSuspendInProgress": "GXOverflowSuspendInProgress",
+        "BreakPointCB": "BreakPointCB",
+        "__GXOverflowCount": "__GXOverflowCount"
+      },
+      "align": {
+        "GXOverflowSuspendInProgress": 4
+      }
+    }
+  }
+}

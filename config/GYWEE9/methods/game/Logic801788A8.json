@@ -1,0 +1,219 @@
+{
+  "source": "game/methods/Logic801788A8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_801788A8": {
+      "symbols": [
+        "Split__8LowBlockFUlP10ArenaBlockb"
+      ],
+      "exports": {
+        "Split__8LowBlockFUlP10ArenaBlockb": "fn_801788A8"
+      }
+    },
+    "Logic_80178920": {
+      "symbols": [
+        "Split__9HighBlockFUlP10ArenaBlockb"
+      ],
+      "exports": {
+        "Split__9HighBlockFUlP10ArenaBlockb": "fn_80178920"
+      }
+    },
+    "Logic_801789A4": {
+      "symbols": [
+        "Reset__11MemoryArenaFv"
+      ],
+      "exports": {
+        "Reset__11MemoryArenaFv": "ResetMemoryArena"
+      }
+    },
+    "Logic_80178A44": {
+      "symbols": [
+        "Allocate__11MemoryArenaFUlPCcl",
+        "@78",
+        "@79"
+      ],
+      "exports": {
+        "Allocate__11MemoryArenaFUlPCcl": "AllocateMemoryArenaBlock",
+        "@78": "lbl_802C9CD0",
+        "@79": "lbl_802C9CDC"
+      },
+      "imports": {
+        "Pop__11MemoryArenaFv": "PopSpareArenaBlock"
+      },
+      "align": {
+        "@79": 4
+      }
+    },
+    "Logic_80178B70": {
+      "symbols": [
+        "Release__11MemoryArenaFPv"
+      ],
+      "exports": {
+        "Release__11MemoryArenaFPv": "ReleaseMemoryArenaBlock"
+      },
+      "imports": {
+        "Find__11MemoryArenaFPvPP10ArenaBlockPP10ArenaBlock": "fn_80178CF0"
+      }
+    },
+    "Logic_80178CF0": {
+      "symbols": [
+        "Find__11MemoryArenaFPvPP10ArenaBlockPP10ArenaBlock"
+      ],
+      "exports": {
+        "Find__11MemoryArenaFPvPP10ArenaBlockPP10ArenaBlock": "fn_80178CF0"
+      }
+    },
+    "Logic_80178D7C": {
+      "symbols": [
+        "Contains__11MemoryArenaFPvPUc"
+      ],
+      "exports": {
+        "Contains__11MemoryArenaFPvPUc": "IsAddressInArenaBlock"
+      }
+    },
+    "Logic_80178E3C": {
+      "symbols": [
+        "Fragmented__11MemoryArenaFv"
+      ],
+      "exports": {
+        "Fragmented__11MemoryArenaFv": "IsMemoryArenaFragmented"
+      }
+    },
+    "Logic_80178E88": {
+      "symbols": [
+        "__nw__FUlPCcl"
+      ],
+      "imports": {
+        "@78": "lbl_802C9CD0",
+        "@79": "lbl_802C9CDC"
+      }
+    },
+    "Logic_80178FF8": {
+      "symbols": [
+        "__nwa__FUlPCcl"
+      ],
+      "imports": {
+        "@78": "lbl_802C9CD0",
+        "@79": "lbl_802C9CDC"
+      }
+    },
+    "Logic_80179168": {
+      "symbols": [
+        "__dl__FPv"
+      ]
+    },
+    "Logic_80179344": {
+      "symbols": [
+        "__dla__FPv"
+      ]
+    },
+    "Logic_80179528": {
+      "symbols": [
+        "__dt__9HighBlockFv",
+        "__vt__9HighBlock"
+      ],
+      "exports": {
+        "__dt__9HighBlockFv": "DestroyHighArenaBlock",
+        "__vt__9HighBlock": "lbl_802C9D04"
+      },
+      "imports": {
+        "__vt__10ArenaBlock": "lbl_802C9D1C",
+        "Take__9HighBlockFb": "TakeHighArenaBlock",
+        "Split__9HighBlockFUlP10ArenaBlockb": "fn_80178920",
+        "Address__9HighBlockFv": "GetHighArenaBlockAddress"
+      }
+    },
+    "Logic_80179744": {
+      "symbols": [
+        "__dt__10ArenaBlockFv",
+        "__vt__10ArenaBlock"
+      ],
+      "exports": {
+        "__dt__10ArenaBlockFv": "fn_80179744",
+        "__vt__10ArenaBlock": "lbl_802C9D1C"
+      },
+      "imports": {
+        "Address__10ArenaBlockFv": "GetArenaBlockAddress"
+      }
+    },
+    "Logic_80179940": {
+      "symbols": [
+        "__dt__8LowBlockFv",
+        "__vt__8LowBlock"
+      ],
+      "exports": {
+        "__dt__8LowBlockFv": "DestroyLowArenaBlock",
+        "__vt__8LowBlock": "lbl_802C9D34"
+      },
+      "imports": {
+        "__vt__10ArenaBlock": "lbl_802C9D1C",
+        "Take__8LowBlockFb": "TakeLowArenaBlock",
+        "Split__8LowBlockFUlP10ArenaBlockb": "fn_801788A8",
+        "Address__10ArenaBlockFv": "GetArenaBlockAddress"
+      }
+    },
+    "Logic_80179B4C": {
+      "symbols": [
+        "__sinit_Logic801788A8_cpp",
+        ".ctors",
+        ".bss"
+      ],
+      "exports": {
+        "__sinit_Logic801788A8_cpp": "fn_80179B4C",
+        "@9": "lbl_802FC8B8",
+        "lowBlocks": "lbl_802FC8C4",
+        "lowArena": "lowMemoryArena",
+        "highBlocks": "lbl_802FD4FC",
+        "@13": "lbl_803154FC"
+      },
+      "imports": {
+        "__ct__8LowBlockFv": "fn_80179EE8",
+        "__dt__8LowBlockFv": "DestroyLowArenaBlock",
+        "__arraydtor$8": "DestroyLowArenaBlockArray",
+        "__dt__11MemoryArenaFv": "fn_80179CC0",
+        "__ct__9HighBlockFv": "fn_80179C90",
+        "__dt__9HighBlockFv": "DestroyHighArenaBlock",
+        "__arraydtor$11": "DestroyHighArenaBlockArray"
+      },
+      "align": {
+        ".ctors": 4,
+        ".bss": 4
+      }
+    },
+    "Logic_80179C90": {
+      "symbols": [
+        "__ct__9HighBlockFv"
+      ],
+      "exports": {
+        "__ct__9HighBlockFv": "fn_80179C90"
+      },
+      "imports": {
+        "__vt__10ArenaBlock": "lbl_802C9D1C",
+        "__vt__9HighBlock": "lbl_802C9D04"
+      }
+    },
+    "Logic_80179CC0": {
+      "symbols": [
+        "__dt__11MemoryArenaFv"
+      ],
+      "exports": {
+        "__dt__11MemoryArenaFv": "fn_80179CC0"
+      }
+    },
+    "Logic_80179EE8": {
+      "symbols": [
+        "__ct__8LowBlockFv"
+      ],
+      "exports": {
+        "__ct__8LowBlockFv": "fn_80179EE8"
+      },
+      "imports": {
+        "__vt__10ArenaBlock": "lbl_802C9D1C",
+        "__vt__8LowBlock": "lbl_802C9D34"
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "source": "game/TimedEffects.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "TimedEffects": {
+      "symbols": [
+        "__ct__10BlurEffectFv",
+        "__dt__10BlurEffectFv",
+        "Start__10BlurEffectFv",
+        "Stop__10BlurEffectFv",
+        "BeginUpdate__10BlurEffectFUl",
+        "Draw__10BlurEffectFUl",
+        "Finished__10BlurEffectCFv",
+        "__ct__14BlackoutEffectFv",
+        "__dt__14BlackoutEffectFv",
+        "Start__14BlackoutEffectFv",
+        "Stop__14BlackoutEffectFv",
+        "Finished__14BlackoutEffectCFv",
+        "BeginUpdate__14BlackoutEffectFUl",
+        "Draw__14BlackoutEffectFUl",
+        "__dt__12ScreenEffectFv",
+        "Start__12ScreenEffectFv",
+        "Stop__12ScreenEffectFv",
+        "Finished__12ScreenEffectCFv",
+        "BeginUpdate__12ScreenEffectFUl",
+        "Draw__12ScreenEffectFUl",
+        "@24@Draw__12ScreenEffectFUl",
+        "@24@__dt__12ScreenEffectFv",
+        "@48@__dt__12ScreenEffectFv",
+        "@72@__dt__12ScreenEffectFv",
+        "@24@Draw__10BlurEffectFUl",
+        "@24@__dt__10BlurEffectFv",
+        "@48@__dt__10BlurEffectFv",
+        "@72@__dt__10BlurEffectFv",
+        "@24@Draw__14BlackoutEffectFUl",
+        "@24@__dt__14BlackoutEffectFv",
+        "@48@__dt__14BlackoutEffectFv",
+        "@72@__dt__14BlackoutEffectFv",
+        "blurCurve",
+        "blackoutCurve",
+        "shadeCurve",
+        "__vt__14BlackoutEffect",
+        "__vt__10BlurEffect",
+        "__vt__12ScreenEffect",
+        "@159",
+        "@157",
+        "@165",
+        "@243"
+      ],
+      "align": {
+        ".rodata": 8,
+        ".data": 4,
+        ".sdata2": 8
+      },
+      "imports": {
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      },
+      "exports": {
+        "@159": "lbl_8034B710"
+      }
+    }
+  }
+}

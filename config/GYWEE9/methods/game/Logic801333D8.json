@@ -1,0 +1,13 @@
+{
+  "source": "game/methods/Logic801333D8.cpp",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_801333D8": {
+      "symbols": [
+        "TryQueueFoodStockRoomDelivery"
+      ]
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "source": "libs/kar/src/sysdolphin/wobj.c",
+  "units": {
+    "wobj": {
+      "symbols": [
+        "WObjUpdateFunc",
+        "WObjLoad",
+        "HSD_WObjInit",
+        "HSD_WObjSetPosition",
+        "HSD_WObjSetPositionX",
+        "HSD_WObjSetPositionY",
+        "HSD_WObjSetPositionZ",
+        "HSD_WObjGetPosition",
+        "HSD_WObjAlloc",
+        "WObjRelease",
+        "WObjAmnesia",
+        "WObjInfoInit"
+      ],
+      "imports": {
+        "@64": "lbl_8034C4C0",
+        "@65": "lbl_8034C4C8",
+        "@66": "lbl_8034C4D0",
+        "@67": "lbl_8034C4D8",
+        "WObjAssertAObj": "lbl_802E796C",
+        "WObjAssertJObj": "lbl_80348EDC",
+        "WObjAssertJP": "lbl_80348EC8",
+        "WObjAssertSpline": "lbl_802E7978",
+        "WObjAssertWObj": "lbl_80348ECC",
+        "WObjCurrentInfo": "lbl_80349D48",
+        "WObjJObjHeaderFile": "lbl_80348ED4",
+        "WObjSourceFile": "lbl_80348EC0",
+        "hsdObj": "lbl_802E7A80",
+        "hsdWObj": "lbl_802E7928"
+      }
+    },
+    "wobj_data_802E7928": {
+      "symbols": [
+        "hsdWObj",
+        "WObjAssertAObj",
+        "WObjAssertSpline"
+      ],
+      "exports": {
+        "hsdWObj": "lbl_802E7928",
+        "WObjAssertAObj": "lbl_802E796C",
+        "WObjAssertSpline": "lbl_802E7978"
+      },
+      "imports": {
+        "WObjInfoInit": "WObjInfoInit"
+      },
+      "align": {
+        "WObjAssertSpline": 4
+      }
+    },
+    "wobj_sdata_80348EC0": {
+      "symbols": [
+        "WObjSourceFile",
+        "WObjAssertJP",
+        "WObjAssertWObj",
+        "WObjJObjHeaderFile",
+        "WObjAssertJObj"
+      ],
+      "exports": {
+        "WObjSourceFile": "lbl_80348EC0",
+        "WObjAssertJP": "lbl_80348EC8",
+        "WObjAssertWObj": "lbl_80348ECC",
+        "WObjJObjHeaderFile": "lbl_80348ED4",
+        "WObjAssertJObj": "lbl_80348EDC"
+      },
+      "align": {
+        "WObjAssertJP": 4,
+        "WObjAssertWObj": 4,
+        "WObjJObjHeaderFile": 4,
+        "WObjAssertJObj": 4
+      }
+    },
+    "wobj_sbss_80349D48": {
+      "symbols": [
+        "WObjCurrentInfo"
+      ],
+      "exports": {
+        "WObjCurrentInfo": "lbl_80349D48"
+      }
+    },
+    "wobj_sdata2_8034C4C0": {
+      "symbols": [
+        "@64",
+        "@65",
+        "@66",
+        "@67"
+      ],
+      "exports": {
+        "@64": "lbl_8034C4C0",
+        "@65": "lbl_8034C4C8",
+        "@66": "lbl_8034C4D0",
+        "@67": "lbl_8034C4D8"
+      },
+      "align": {
+        "@66": 8
+      }
+    }
+  }
+}

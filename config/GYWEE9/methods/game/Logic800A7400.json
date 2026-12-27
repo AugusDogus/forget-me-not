@@ -1,0 +1,54 @@
+{
+  "source": "game/methods/Logic800A7400.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_800A7400": {
+      "symbols": [
+        "UpdateMountedMovement"
+      ],
+      "imports": {
+        "@138": "lbl_8034A88C",
+        "@152": "lbl_8034A8C8",
+        "@139": "lbl_8034A8DC",
+        "@140": "lbl_8034A8E0",
+        "@141": "lbl_8034A8E4",
+        "@142": "lbl_8034A8E8",
+        "@143": "lbl_8034A8EC",
+        "@144": "lbl_8034A8F0",
+        "@145": "lbl_8034A8D8",
+        "@147": "lbl_8034A888",
+        "@146": "lbl_8034A8F4",
+        "@148": "lbl_8034A8A4",
+        "@149": "lbl_8034A8A8",
+        "@150": "lbl_8034A898"
+      }
+    },
+    "Constants_8034A8DC": {
+      "symbols": [
+        "@139",
+        "@140",
+        "@141",
+        "@142",
+        "@143",
+        "@144",
+        "@146"
+      ],
+      "exports": {
+        "@139": "lbl_8034A8DC",
+        "@140": "lbl_8034A8E0",
+        "@141": "lbl_8034A8E4",
+        "@142": "lbl_8034A8E8",
+        "@143": "lbl_8034A8EC",
+        "@144": "lbl_8034A8F0",
+        "@146": "lbl_8034A8F4"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

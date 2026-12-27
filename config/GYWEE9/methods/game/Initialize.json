@@ -1,0 +1,140 @@
+{
+  "source": "game/Initialize.cpp",
+  "units": {
+    "Initialize_8000AD40": {
+      "symbols": [
+        "InitializeGame__Fv"
+      ],
+      "imports": {
+        "InitializeReset__Fv": "InitializeReset__Fv",
+        "__ct__14DvdErrorScreenFv": "__ct__14DvdErrorScreenFv",
+        "__ct__11FileManagerFv": "__ct__11FileManagerFv",
+        "__ct__11TaskManagerFv": "__ct__11TaskManagerFv",
+        "InitializeGraphics__Fv": "InitializeGraphics__Fv",
+        "__vt__9GroupRoot": "__vt__9GroupRoot",
+        "gItemGroups": "gItemGroups",
+        "__vt__25IntrusiveList<9ItemGroup>": "lbl_80297C1C",
+        "__vt__20ListNode<9ItemGroup>": "lbl_8029784C",
+        "__vt__21GroupList<9ItemGroup>": "lbl_80297C10",
+        "__dt__24GroupList<11ItemGroup14>Fv": "fn_8000C920",
+        "__vt__28GroupTable<11ItemGroup14,14>": "lbl_80297C04",
+        "__ct__24GroupList<11ItemGroup14>Fv": "fn_8000C9C4",
+        "__vt__28GroupTable<11ItemGroup59,59>": "lbl_80297BF8",
+        "__dt__24GroupList<11ItemGroup59>Fv": "fn_8000C788",
+        "__ct__24GroupList<11ItemGroup59>Fv": "fn_8000C82C",
+        "__ct__6CameraFv": "__ct__6CameraFv",
+        "__ct__12Task8014E150Fv": "__ct__12Task8014E150Fv",
+        "__vt__9GameClock": "__vt__9GameClock",
+        "__ct__15ParticleManagerFv": "__ct__15ParticleManagerFv",
+        "__ct__16ScreenEffectTaskFv": "__ct__16ScreenEffectTaskFv",
+        "__ct__12SoundManagerFv": "__ct__12SoundManagerFv",
+        "__ct__4TextFi": "__ct__4TextFi"
+      }
+    },
+    "Initialize_8000BE74": {
+      "symbols": [
+        "__dt__9GameClockFv"
+      ],
+      "imports": {
+        "__vt__9GameClock": "__vt__9GameClock"
+      },
+      "exports": {
+        "__dt__9GameClockFv": "__dt__9GameClockFv"
+      }
+    },
+    "Initialize_8000C71C": {
+      "symbols": [
+        "__dt__28GroupTable<11ItemGroup59,59>Fv"
+      ],
+      "imports": {
+        "__vt__28GroupTable<11ItemGroup59,59>": "lbl_80297BF8",
+        "__dt__24GroupList<11ItemGroup59>Fv": "fn_8000C788"
+      },
+      "exports": {
+        "__dt__28GroupTable<11ItemGroup59,59>Fv": "fn_8000C71C"
+      }
+    },
+    "Initialize_8000C82C": {
+      "symbols": [
+        "__ct__24GroupList<11ItemGroup59>Fv",
+        "__dt__28GroupTable<11ItemGroup14,14>Fv"
+      ],
+      "imports": {
+        "__vt__28IntrusiveList<11ItemGroup59>": "lbl_80297B78",
+        "__vt__23ListNode<11ItemGroup59>": "lbl_802978A4",
+        "__vt__24GroupList<11ItemGroup59>": "lbl_80297B84",
+        "__vt__28GroupTable<11ItemGroup14,14>": "lbl_80297C04",
+        "__dt__24GroupList<11ItemGroup14>Fv": "fn_8000C920"
+      },
+      "exports": {
+        "__ct__24GroupList<11ItemGroup59>Fv": "fn_8000C82C",
+        "__dt__28GroupTable<11ItemGroup14,14>Fv": "fn_8000C8B4"
+      }
+    },
+    "Initialize_8000C9C4": {
+      "symbols": [
+        "__ct__24GroupList<11ItemGroup14>Fv",
+        "__dt__9GroupRootFv"
+      ],
+      "imports": {
+        "__vt__28IntrusiveList<11ItemGroup14>": "lbl_80297B60",
+        "__vt__23ListNode<11ItemGroup14>": "lbl_80297878",
+        "__vt__24GroupList<11ItemGroup14>": "lbl_80297B6C",
+        "__vt__9GroupRoot": "__vt__9GroupRoot",
+        "__vt__21GroupList<9ItemGroup>": "lbl_80297C10",
+        "__vt__25IntrusiveList<9ItemGroup>": "lbl_80297C1C",
+        "ClearLinks__25IntrusiveList<9ItemGroup>Fv": "ClearLinks_ItemGroup",
+        "__vt__20ListNode<9ItemGroup>": "lbl_8029784C",
+        "Detach__20ListNode<9ItemGroup>Fv": "Detach_ItemGroup"
+      },
+      "exports": {
+        "__ct__24GroupList<11ItemGroup14>Fv": "fn_8000C9C4",
+        "__dt__9GroupRootFv": "__dt__9GroupRootFv"
+      }
+    },
+    "GroupListTables": {
+      "symbols": [
+        "__vt__28IntrusiveList<11ItemGroup14>",
+        "__vt__24GroupList<11ItemGroup14>",
+        "__vt__28IntrusiveList<11ItemGroup59>",
+        "__vt__24GroupList<11ItemGroup59>"
+      ],
+      "exports": {
+        "__vt__28IntrusiveList<11ItemGroup14>": "lbl_80297B60",
+        "__vt__24GroupList<11ItemGroup14>": "lbl_80297B6C",
+        "__vt__28IntrusiveList<11ItemGroup59>": "lbl_80297B78",
+        "__vt__24GroupList<11ItemGroup59>": "lbl_80297B84"
+      },
+      "imports": {
+        "__dt__28IntrusiveList<11ItemGroup14>Fv": "fn_8000BFD8",
+        "__dt__24GroupList<11ItemGroup14>Fv": "fn_8000C920",
+        "__dt__28IntrusiveList<11ItemGroup59>Fv": "fn_8000BF44",
+        "__dt__24GroupList<11ItemGroup59>Fv": "fn_8000C788"
+      }
+    },
+    "GroupRootTables": {
+      "symbols": [
+        "__vt__9GameClock",
+        "__vt__28GroupTable<11ItemGroup59,59>",
+        "__vt__28GroupTable<11ItemGroup14,14>",
+        "__vt__21GroupList<9ItemGroup>",
+        "__vt__25IntrusiveList<9ItemGroup>",
+        "__vt__9GroupRoot"
+      ],
+      "exports": {
+        "__vt__9GameClock": "__vt__9GameClock",
+        "__vt__28GroupTable<11ItemGroup59,59>": "lbl_80297BF8",
+        "__vt__28GroupTable<11ItemGroup14,14>": "lbl_80297C04",
+        "__vt__21GroupList<9ItemGroup>": "lbl_80297C10",
+        "__vt__25IntrusiveList<9ItemGroup>": "lbl_80297C1C",
+        "__vt__9GroupRoot": "__vt__9GroupRoot"
+      },
+      "imports": {
+        "__dt__28GroupTable<11ItemGroup59,59>Fv": "fn_8000C71C",
+        "__dt__28GroupTable<11ItemGroup14,14>Fv": "fn_8000C8B4",
+        "__dt__21GroupList<9ItemGroup>Fv": "fn_8000CB00",
+        "__dt__25IntrusiveList<9ItemGroup>Fv": "fn_8000C06C"
+      }
+    }
+  }
+}

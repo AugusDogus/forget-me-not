@@ -1,0 +1,77 @@
+{
+  "source": "game/methods/Actions800A89BC.cpp",
+  "units": {
+    "Actions_800A89BC": {
+      "symbols": [
+        "PlayHorseFeedFallbackReaction"
+      ]
+    },
+    "Actions_800A8BC8": {
+      "symbols": [
+        "PlayHorseTalkReaction"
+      ]
+    },
+    "Actions_800A8CA0": {
+      "symbols": [
+        "PlayHorsePetReaction"
+      ]
+    },
+    "Actions_800A8F58": {
+      "symbols": [
+        "PlayHorseBrushReaction"
+      ]
+    },
+    "Actions_800A8FFC": {
+      "symbols": [
+        "PlayHorseShownItemReaction"
+      ]
+    },
+    "Actions_800A9744": {
+      "symbols": [
+        "StartHorseAnnoyanceReaction"
+      ]
+    },
+    "Actions_800A980C": {
+      "symbols": [
+        "FinishHorseMedicineReaction"
+      ]
+    },
+    "Actions_800A9A68": {
+      "symbols": [
+        "CheckHorseGuideTurnDelay"
+      ]
+    },
+    "Actions_800A9C9C": {
+      "symbols": [
+        "CheckHorseDoorArrival"
+      ]
+    },
+    "Actions_800ACB98": {
+      "symbols": [
+        "EnterHorseRidingMotion"
+      ]
+    },
+    "Actions_800AD924": {
+      "symbols": [
+        "CheckHorseBrakingStop"
+      ],
+      "imports": {
+        "@94": "lbl_8034A92C",
+        "@95": "lbl_8034A920"
+      }
+    },
+    "Actions_800ADB0C": {
+      "symbols": [
+        "PlayMountedHorsePetReaction"
+      ]
+    },
+    "Actions_800AEC9C": {
+      "symbols": [
+        "ResetHorseDailyInteractions"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

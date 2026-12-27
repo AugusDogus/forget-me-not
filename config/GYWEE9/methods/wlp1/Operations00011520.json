@@ -1,0 +1,27 @@
+{
+  "source": "wlp1/methods/Operations00011520.cpp",
+  "units": {
+    "Operations_00011520": {
+      "symbols": [
+        "GetRefrigeratorCapacity",
+        "GetRefrigeratorPageCount"
+      ]
+    },
+    "Operations_00011A28": {
+      "symbols": [
+        "GetFoodStockCapacity",
+        "GetFoodStockPageCount"
+      ]
+    },
+    "Operations_00012250": {
+      "symbols": [
+        "GetStoreShelfCapacity",
+        "GetStoreShelfPageCount"
+      ]
+    }
+  },
+  "compiler": "GC/1.3",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

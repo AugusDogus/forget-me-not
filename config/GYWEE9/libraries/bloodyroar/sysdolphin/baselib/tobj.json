@@ -1,0 +1,94 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/tobj.c",
+  "extra_cflags": [
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "tobj_80204DC8": {
+      "symbols": [
+        "TObjSetupMtx"
+      ],
+      "imports": {
+        "@510": "lbl_8034C260",
+        "@511": "lbl_8034C264",
+        "@465": "lbl_8034C248",
+        "@369": "lbl_80348D50",
+        "@512": "lbl_80348D60",
+        "@513": "lbl_8034C268",
+        "@514": "lbl_8034C270",
+        "@467": "lbl_8034C24C",
+        "no_highlight_mtx$487": "lbl_802E65EC"
+      }
+    },
+    "tobj_80206A78": {
+      "symbols": [
+        "HSD_Index2TexCoord"
+      ],
+      "imports": {
+        "@985": "jumptable_802E67FC",
+        "@369": "lbl_80348D50",
+        "@740": "lbl_80348D68"
+      }
+    },
+    "tobj_80206D04": {
+      "symbols": [
+        "HSD_TexMap2Index"
+      ],
+      "imports": {
+        "@1051": "jumptable_802E6934",
+        "@369": "lbl_80348D50",
+        "@740": "lbl_80348D68"
+      }
+    },
+    "tobj_data_802E65EC": {
+      "symbols": [
+        "no_highlight_mtx$487",
+        "bump_func$529",
+        "tevdesc$598",
+        "bump_tevdesc$608"
+      ],
+      "exports": {
+        "no_highlight_mtx$487": "lbl_802E65EC",
+        "bump_func$529": "lbl_802E661C",
+        "tevdesc$598": "lbl_802E663C",
+        "bump_tevdesc$608": "lbl_802E66B0"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "tobj_data_802E67FC": {
+      "symbols": [
+        "@985"
+      ],
+      "exports": {
+        "@985": "jumptable_802E67FC"
+      },
+      "imports": {
+        "HSD_Index2TexCoord": "HSD_Index2TexCoord"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "tobj_data_802E6934": {
+      "symbols": [
+        "@1051",
+        "@1070",
+        "@1153",
+        "@1154"
+      ],
+      "exports": {
+        "@1051": "jumptable_802E6934",
+        "@1070": "lbl_802E6954"
+      },
+      "imports": {
+        "HSD_TexMap2Index": "HSD_TexMap2Index"
+      },
+      "align": {
+        ".data": 4,
+        "@1153": 4
+      }
+    }
+  }
+}

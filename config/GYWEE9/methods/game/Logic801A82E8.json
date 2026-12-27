@@ -1,0 +1,50 @@
+{
+  "source": "game/methods/Logic801A82E8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_801A82E8": {
+      "symbols": [
+        "GetFrameTrack"
+      ]
+    },
+    "Logic_801A82F8": {
+      "symbols": [
+        "FindFrameKeyPair"
+      ]
+    },
+    "Logic_801A8940": {
+      "symbols": [
+        "ChooseRoomDialogueVariant"
+      ]
+    },
+    "Logic_801A89B8": {
+      "symbols": [
+        "FindRoomDialogueEntry"
+      ]
+    },
+    "Logic_801A8A0C": {
+      "symbols": [
+        "ChooseRoomDialogueVariantIndex"
+      ]
+    },
+    "Logic_801A8CFC": {
+      "symbols": [
+        "IsChildDialogueItem"
+      ],
+      "imports": {
+        "childDialogueItems": "lbl_80348B60"
+      }
+    },
+    "ChildDialogueItems": {
+      "symbols": [
+        "childDialogueItems"
+      ],
+      "exports": {
+        "childDialogueItems": "lbl_80348B60"
+      }
+    }
+  }
+}

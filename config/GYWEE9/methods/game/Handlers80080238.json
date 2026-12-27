@@ -1,0 +1,153 @@
+{
+  "source": "game/methods/Handlers80080238.cpp",
+  "units": {
+    "Handlers_80080238": {
+      "symbols": [
+        "StartEventActorClip"
+      ]
+    },
+    "Handlers_8008098C": {
+      "symbols": [
+        "SetEventActorHeldItem"
+      ],
+      "imports": {
+        "@25": "lbl_8034A5AC"
+      }
+    },
+    "Handlers_80083E50": {
+      "symbols": [
+        "ConstructDefaultMenuIconPanel"
+      ],
+      "imports": {
+        "@30": "lbl_8034A600"
+      }
+    },
+    "Handlers_80084DA8": {
+      "symbols": [
+        "DispatchShortcutDraw"
+      ]
+    },
+    "Handlers_800857E0": {
+      "symbols": [
+        "DispatchFieldCameraDraw"
+      ]
+    },
+    "Handlers_800861DC": {
+      "symbols": [
+        "ApplyScreenProjection",
+        "DispatchScreenProjectionDraw"
+      ],
+      "imports": {
+        "gCameraAlias": "gCamera",
+        "@54": "lbl_8034A644",
+        "@55": "lbl_8034A66C",
+        "BuildOrthographicMatrix": "C_MTXOrtho"
+      }
+    },
+    "Handlers_80086A00": {
+      "symbols": [
+        "DispatchFocusCameraDraw"
+      ]
+    },
+    "Handlers_80087200": {
+      "symbols": [
+        "DispatchPanCameraDraw"
+      ]
+    },
+    "Handlers_80087750": {
+      "symbols": [
+        "DispatchRoomCameraDraw"
+      ]
+    },
+    "Handlers_800878B8": {
+      "symbols": [
+        "HandleAnimalLifecycleEvent"
+      ],
+      "imports": {
+        "RemoveAnimalFromBarn": "Remove__4BarnFl"
+      }
+    },
+    "Handlers_80088CE0": {
+      "symbols": [
+        "Transfer__8FeedBarnFPv"
+      ],
+      "exports": {
+        "Transfer__8FeedBarnFPv": "TransferBarnRecord"
+      }
+    },
+    "Handlers_80088E74": {
+      "symbols": [
+        "Transfer__8CoopFeedFPv"
+      ],
+      "exports": {
+        "Transfer__8CoopFeedFPv": "TransferFeedStock"
+      }
+    },
+    "Handlers_8008902C": {
+      "symbols": [
+        "Transfer__12EggIncubatorFPv"
+      ],
+      "exports": {
+        "Transfer__12EggIncubatorFPv": "TransferEggIncubation"
+      }
+    },
+    "Constants_8034A600": {
+      "symbols": [
+        "@30"
+      ],
+      "exports": {
+        "@30": "lbl_8034A600"
+      }
+    },
+    "Constants_8034A66C": {
+      "symbols": [
+        "@55"
+      ],
+      "exports": {
+        "@55": "lbl_8034A66C"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "DailyCounterTables": {
+      "symbols": [
+        "__vt__8FeedBarn",
+        "__vt__12EggIncubator",
+        "__vt__8CoopFeed"
+      ],
+      "exports": {
+        "__vt__8FeedBarn": "lbl_802ABF58",
+        "__vt__12EggIncubator": "lbl_802ABF68",
+        "__vt__8CoopFeed": "lbl_802ABF78"
+      },
+      "imports": {
+        "__dt__8FeedBarnFv": "fn_8000EDF4",
+        "Transfer__8FeedBarnFPv": "TransferBarnRecord",
+        "__dt__12EggIncubatorFv": "fn_8000F3A4",
+        "Transfer__12EggIncubatorFPv": "TransferEggIncubation",
+        "__dt__8CoopFeedFv": "fn_8000ED98",
+        "Transfer__8CoopFeedFPv": "TransferFeedStock"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "Logic_8000F3A4": {
+      "symbols": [
+        "__dt__12EggIncubatorFv"
+      ],
+      "exports": {
+        "__dt__12EggIncubatorFv": "fn_8000F3A4"
+      },
+      "imports": {
+        "__vt__12EggIncubator": "lbl_802ABF68",
+        "__vt__10SaveRecord": "saveRecordVTable"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

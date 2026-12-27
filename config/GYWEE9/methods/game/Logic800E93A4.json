@@ -1,0 +1,113 @@
+{
+  "source": "game/methods/Logic800E93A4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_800E93A4": {
+      "symbols": [
+        "DrawActorModelPreview"
+      ],
+      "imports": {
+        "...rodata.0": "lbl_802513B0",
+        "@123": "lbl_8034AD28",
+        "@122": "lbl_8034ACE4",
+        "@124": "lbl_8034AD60",
+        "@125": "lbl_8034AD64",
+        "@130": "lbl_8034AD10",
+        "@126": "lbl_8034AD68",
+        "@128": "lbl_8034ACDC",
+        "@127": "lbl_8034AD70"
+      }
+    },
+    "Logic_800E976C": {
+      "symbols": [
+        "DrawPreviewGround"
+      ],
+      "imports": {
+        "...rodata.0": "lbl_802513B0",
+        "@123": "lbl_8034AD28",
+        "@122": "lbl_8034ACE4",
+        "@124": "lbl_8034AD60",
+        "@125": "lbl_8034AD64",
+        "@130": "lbl_8034AD10",
+        "@126": "lbl_8034AD68",
+        "@200": "lbl_8034AD74",
+        "@127": "lbl_8034AD70",
+        "@128": "lbl_8034ACDC",
+        "@242": "lbl_8034AD5C",
+        "@244": "lbl_8034ACD8",
+        "@243": "lbl_8034AD78"
+      }
+    },
+    "Logic_800EA2E4": {
+      "symbols": [
+        "DrawModelPreviewParticles"
+      ],
+      "imports": {
+        "...rodata.0": "lbl_802513B0",
+        "@123": "lbl_8034AD28",
+        "@122": "lbl_8034ACE4",
+        "@124": "lbl_8034AD60",
+        "@125": "lbl_8034AD64",
+        "@130": "lbl_8034AD10",
+        "@126": "lbl_8034AD68",
+        "@127": "lbl_8034AD70",
+        "@128": "lbl_8034ACDC"
+      }
+    },
+    "Constants_8034AD5C": {
+      "symbols": [
+        "@242",
+        "@124",
+        "@125",
+        "@126"
+      ],
+      "exports": {
+        "@242": "lbl_8034AD5C",
+        "@124": "lbl_8034AD60",
+        "@125": "lbl_8034AD64",
+        "@126": "lbl_8034AD68"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Constants_8034AD70": {
+      "symbols": [
+        "@127",
+        "@200",
+        "@243"
+      ],
+      "exports": {
+        "@127": "lbl_8034AD70",
+        "@200": "lbl_8034AD74",
+        "@243": "lbl_8034AD78"
+      }
+    },
+    "PreviewDefaults": {
+      "symbols": [
+        ".rodata"
+      ],
+      "exports": {
+        "heightBlock": "lbl_802513B0",
+        "interfaceOrigin__11PreviewDraw": "lbl_80251400",
+        "lightDirection__11PreviewDraw": "lbl_8025140C",
+        "defaultTransforms__11PreviewDraw": "lbl_80251418",
+        "layoutOrigin__11PreviewDraw": "lbl_80251484",
+        "layoutAxes__11PreviewDraw": "lbl_80251490",
+        "transformOrigin__11PreviewDraw": "lbl_802514B4",
+        "transformAngles__11PreviewDraw": "lbl_802514C0",
+        "transformScale__11PreviewDraw": "lbl_802514CC",
+        "modelOrigin__11PreviewDraw": "lbl_80251500",
+        "itemOrigin__11PreviewDraw": "lbl_8025150C",
+        "corners__11PreviewDraw": "lbl_80251518",
+        "itemUp__11PreviewDraw": "lbl_80251554",
+        "panelOffset__11PreviewDraw": "lbl_80251560",
+        "targetPanelOffset__11PreviewDraw": "lbl_8025156C"
+      }
+    }
+  }
+}

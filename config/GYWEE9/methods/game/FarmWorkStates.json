@@ -1,0 +1,56 @@
+{
+  "source": "game/states/FarmWorkStates.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "FarmWorkStates": {
+      "exports": {
+        "__sinit_FarmWorkStates_cpp": "__sinit_FarmWorkStates_cpp",
+        "farmWorkStatesTable": "lbl_802C8FA0",
+        "...data.0": "lbl_802C8D48"
+      },
+      "imports": {
+        "EnterFishingActorIdleState__14FarmWorkStatesFv": "EnterFishingActorIdleState",
+        "fn_80170C88__14FarmWorkStatesFP10StateEvent": "fn_80170C88",
+        "fn_80170C90__14FarmWorkStatesFP10StateEvent": "fn_80170C90",
+        "fn_80170C98__14FarmWorkStatesFP10StateEvent": "fn_80170C98",
+        "HandleFishingBobberCommand__14FarmWorkStatesFP10StateEvent": "HandleFishingBobberCommand",
+        "BeginFishingBobberCast__14FarmWorkStatesFv": "BeginFishingBobberCast",
+        "UpdateFishingBobberCast__14FarmWorkStatesFP10StateEvent": "UpdateFishingBobberCast",
+        "CheckFishingBobberLanding__14FarmWorkStatesFP10StateEvent": "CheckFishingBobberLanding",
+        "fn_80170F40__14FarmWorkStatesFP10StateEvent": "fn_80170F40",
+        "BeginFishingBobberSettling__14FarmWorkStatesFv": "BeginFishingBobberSettling",
+        "UpdateFishingBobberSettling__14FarmWorkStatesFP10StateEvent": "UpdateFishingBobberSettling",
+        "CheckFishingBobberSettled__14FarmWorkStatesFP10StateEvent": "CheckFishingBobberSettled",
+        "fn_8017108C__14FarmWorkStatesFP10StateEvent": "fn_8017108C",
+        "BeginFishingBobberDrift__14FarmWorkStatesFv": "BeginFishingBobberDrift",
+        "UpdateFishingBobberDrift__14FarmWorkStatesFP10StateEvent": "UpdateFishingBobberDrift",
+        "fn_80171234__14FarmWorkStatesFP10StateEvent": "fn_80171234",
+        "fn_8017123C__14FarmWorkStatesFP10StateEvent": "fn_8017123C",
+        "BeginBobberNibble__14FarmWorkStatesFv": "BeginBobberNibble",
+        "UpdateBobberNibble__14FarmWorkStatesFP10StateEvent": "UpdateBobberNibble",
+        "CheckBobberNibbleFinished__14FarmWorkStatesFP10StateEvent": "CheckBobberNibbleFinished",
+        "fn_80171380__14FarmWorkStatesFP10StateEvent": "fn_80171380",
+        "BeginBobberBite__14FarmWorkStatesFv": "BeginBobberBite",
+        "UpdateBobberBite__14FarmWorkStatesFP10StateEvent": "UpdateBobberBite",
+        "CheckBobberBiteFinished__14FarmWorkStatesFP10StateEvent": "CheckBobberBiteFinished",
+        "fn_801715F8__14FarmWorkStatesFP10StateEvent": "fn_801715F8",
+        "BeginHookedFishMotion__14FarmWorkStatesFv": "BeginHookedFishMotion",
+        "UpdateHookedFishMotion__14FarmWorkStatesFP10StateEvent": "UpdateHookedFishMotion",
+        "fn_801718EC__14FarmWorkStatesFP10StateEvent": "fn_801718EC",
+        "fn_801718F4__14FarmWorkStatesFP10StateEvent": "fn_801718F4",
+        "BeginCaughtFishReturn__14FarmWorkStatesFv": "BeginCaughtFishReturn",
+        "UpdateCaughtFishReturn__14FarmWorkStatesFP10StateEvent": "UpdateCaughtFishReturn",
+        "fn_80171AA8__14FarmWorkStatesFP10StateEvent": "fn_80171AA8",
+        "fn_80171AB0__14FarmWorkStatesFP10StateEvent": "fn_80171AB0",
+        "BeginMissedFishBobberReturn__14FarmWorkStatesFv": "BeginMissedFishBobberReturn",
+        "UpdateMissedFishBobberReturn__14FarmWorkStatesFP10StateEvent": "UpdateMissedFishBobberReturn",
+        "fn_80171C64__14FarmWorkStatesFP10StateEvent": "fn_80171C64",
+        "fn_80171C6C__14FarmWorkStatesFP10StateEvent": "fn_80171C6C",
+        "EnterFishingActorHiddenState__14FarmWorkStatesFv": "EnterFishingActorHiddenState",
+        "fn_80171C80__14FarmWorkStatesFP10StateEvent": "fn_80171C80",
+        "fn_80171C88__14FarmWorkStatesFP10StateEvent": "fn_80171C88",
+        "fn_80171C90__14FarmWorkStatesFP10StateEvent": "fn_80171C90"
+      }
+    }
+  }
+}

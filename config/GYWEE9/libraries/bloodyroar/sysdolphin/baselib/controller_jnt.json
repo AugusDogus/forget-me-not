@@ -1,0 +1,40 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/controller.c",
+  "extra_cflags": [
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "controller_jnt_802129CC": {
+      "symbols": [
+        "HSD_PadClamp"
+      ],
+      "exports": {
+        "HSD_PadClamp": "HSD_PadClamp"
+      },
+      "imports": {
+        "@148": "lbl_8034C3B0",
+        "@143": "lbl_8034C390",
+        "@144": "lbl_8034C398",
+        "@145": "lbl_8034C3A0",
+        "@146": "lbl_8034C3A8"
+      }
+    },
+    "controller_jnt_sdata2_8034C390": {
+      "symbols": [
+        "@143",
+        "@144",
+        "@145",
+        "@146"
+      ],
+      "exports": {
+        "@143": "lbl_8034C390",
+        "@144": "lbl_8034C398",
+        "@145": "lbl_8034C3A0",
+        "@146": "lbl_8034C3A8"
+      },
+      "align": {
+        "@144": 8
+      }
+    }
+  }
+}

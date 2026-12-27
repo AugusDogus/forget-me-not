@@ -1,0 +1,54 @@
+{
+  "source": "game/AnimationKeys.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "AnimationKeys": {
+      "symbols": [
+        "Stride__16AnimationSectionCFv",
+        "ValueBytes__16AnimationSectionCFv",
+        "Interval__16AnimationSectionCFfUlPP12AnimationKeyPP12AnimationKey"
+      ],
+      "imports": {
+        "@45": "lbl_8034BD60"
+      }
+    },
+    "AnimationKeys_801A1A24": {
+      "symbols": [
+        "ComponentSize__FUc",
+        "ReadValues__FUcfPCvPfUc",
+        "ReadQuaternion__FUcfPCvP10QuaternionUc",
+        "Fraction__15AnimationSampleCFPC12AnimationKeyPC12AnimationKey",
+        "@171"
+      ],
+      "align": {
+        ".sdata2": 8
+      },
+      "imports": {
+        "@45": "lbl_8034BD70",
+        "@186": "lbl_8034BD78",
+        "@199": "lbl_8034BD68"
+      }
+    },
+    "Constants_8034BD60": {
+      "symbols": [
+        "@45"
+      ],
+      "exports": {
+        "@45": "lbl_8034BD60"
+      }
+    },
+    "Constants_8034BD70": {
+      "symbols": [
+        "@45",
+        "@186"
+      ],
+      "exports": {
+        "@45": "lbl_8034BD70",
+        "@186": "lbl_8034BD78"
+      }
+    }
+  }
+}

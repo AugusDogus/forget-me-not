@@ -1,0 +1,96 @@
+{
+  "source": "game/methods/Logic800FD9E0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800FD9E0": {
+      "symbols": [
+        "GetFarmCropName"
+      ],
+      "imports": {
+        "__vt__12MessageTable": "lbl_802BCDF8",
+        "@725": "jumptable_802BC64C",
+        "__ct__10NameReaderFv": "ConstructMessageReader",
+        "__vt__10NameLength": "lbl_802BCAB0",
+        "Step__10NameReaderFPCUc": "Step__7MessageFPCUc",
+        "__vt__10NameReader": "__vt__7Message"
+      }
+    },
+    "Logic_800FEAE8": {
+      "symbols": [
+        "GetPersonName"
+      ],
+      "imports": {
+        "__vt__12MessageTable": "lbl_802BCDF8",
+        "__ct__10NameReaderFv": "ConstructMessageReader",
+        "__vt__10NameLength": "lbl_802BCAB0",
+        "Step__10NameReaderFPCUc": "Step__7MessageFPCUc",
+        "__vt__10NameReader": "__vt__7Message"
+      }
+    },
+    "Logic_800FED14": {
+      "symbols": [
+        "GetDialogueSpeakerName"
+      ],
+      "imports": {
+        "@1043": "jumptable_802BC754",
+        "__vt__12MessageTable": "lbl_802BCDF8",
+        "__ct__10NameReaderFv": "ConstructMessageReader",
+        "__vt__10NameLength": "lbl_802BCAB0",
+        "Step__10NameReaderFPCUc": "Step__7MessageFPCUc",
+        "__vt__10NameReader": "__vt__7Message"
+      }
+    },
+    "Logic_800FF388": {
+      "symbols": [
+        "GetAlternatePlayerName"
+      ],
+      "imports": {
+        "__vt__12MessageTable": "lbl_802BCDF8",
+        "__ct__10NameReaderFv": "ConstructMessageReader",
+        "__vt__10NameLength": "lbl_802BCAB0",
+        "Step__10NameReaderFPCUc": "Step__7MessageFPCUc",
+        "__vt__10NameReader": "__vt__7Message"
+      }
+    },
+    "Logic_800FF49C": {
+      "symbols": [
+        "GetLineMessage"
+      ],
+      "imports": {
+        "__vt__12MessageTable": "lbl_802BCDF8"
+      }
+    },
+    "Logic_800FF584": {
+      "symbols": [
+        "GetStringMessage"
+      ],
+      "imports": {
+        "__vt__12MessageTable": "lbl_802BCDF8"
+      }
+    },
+    "Logic_800FF66C": {
+      "symbols": [
+        "GetStructureMessage"
+      ],
+      "imports": {
+        "__vt__12MessageTable": "lbl_802BCDF8"
+      }
+    },
+    "MessageNameSwitches": {
+      "symbols": [
+        "@725",
+        "@1043"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "@725": "jumptable_802BC64C",
+        "@1043": "jumptable_802BC754"
+      }
+    }
+  }
+}

@@ -1,0 +1,732 @@
+{
+  "source": "game/methods/ObjectEventCharacter.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8007F0CC": {
+      "symbols": [
+        "ClipCategory__Q24Cast5ActorFv"
+      ],
+      "exports": {
+        "ClipCategory__Q24Cast5ActorFv": "fn_8007F0CC"
+      },
+      "imports": {
+        "clipRules__4Cast": "lbl_8024F600",
+        "@119": "jumptable_802AACA0"
+      }
+    },
+    "Logic_8007F328": {
+      "symbols": [
+        "__ct__Q24Cast5ActorFl"
+      ],
+      "exports": {
+        "__ct__Q24Cast5ActorFl": "fn_8007F328"
+      },
+      "imports": {
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__ct__15PositionedActorFlll": "fn_80010904",
+        "__vt__23ListNode<Q24Cast5Actor>": "lbl_802AB6E0",
+        "__vt__Q24Cast5Actor": "lbl_802AB4F8",
+        "@201": "lbl_8034A5AC",
+        "__ct__Q24Cast4PathFv": "ConstructWaypointPath",
+        "__ct__Q24Cast11OrbitCameraFv": "fn_80107CA0",
+        "__vt__Q24Cast4Turn": "lbl_802AB6D4",
+        "@202": "lbl_8034A5A8",
+        "displayPool__4Cast": "lbl_802F323C",
+        "@203": "lbl_802AAEE8"
+      }
+    },
+    "Logic_8007F648": {
+      "symbols": [
+        "__dt__Q24Cast5ActorFv"
+      ],
+      "exports": {
+        "__dt__Q24Cast5ActorFv": "DestroyEventActor"
+      },
+      "imports": {
+        "__vt__Q24Cast5Actor": "lbl_802AB4F8",
+        "displayPool__4Cast": "lbl_802F323C",
+        "__vt__Q24Cast4Turn": "lbl_802AB6D4",
+        "__dt__Q24Cast11OrbitCameraFv": "DestroyOrbitCamera",
+        "__dt__Q24Cast4PathFv": "fn_8012D564",
+        "__vt__23ListNode<Q24Cast5Actor>": "lbl_802AB6E0",
+        "Detach__23ListNode<Q24Cast5Actor>Fv": "DetachEventActorNode",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "__dt__15PositionedActorFv": "DestroyPositionedActor",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50",
+        "actorPool__4Cast": "lbl_802F320C"
+      }
+    },
+    "Logic_8007FF04": {
+      "symbols": [
+        "PlayAnimation__Q24Cast5ActorFl"
+      ],
+      "exports": {
+        "PlayAnimation__Q24Cast5ActorFl": "PlayEventActorAnimation"
+      },
+      "imports": {
+        "clipRules__4Cast": "lbl_8024F600",
+        "@726": "jumptable_802AAF4C",
+        "@727": "jumptable_802AAF04",
+        "@201": "lbl_8034A5AC"
+      }
+    },
+    "Logic_800805AC": {
+      "symbols": [
+        "PlayClip__Q24Cast5ActorFl"
+      ],
+      "exports": {
+        "PlayClip__Q24Cast5ActorFl": "fn_800805AC"
+      },
+      "imports": {
+        "clipRules__4Cast": "lbl_8024F600",
+        "@796": "jumptable_802AAFFC",
+        "@797": "jumptable_802AAFB4",
+        "@201": "lbl_8034A5AC"
+      }
+    },
+    "Logic_80080818": {
+      "symbols": [
+        "HorizontalDistance__Q24Cast5ActorCFPC3Vec"
+      ],
+      "exports": {
+        "HorizontalDistance__Q24Cast5ActorCFPC3Vec": "GetEventActorHorizontalDistance"
+      }
+    },
+    "Logic_80080858": {
+      "symbols": [
+        "Bearing__Q24Cast5ActorCFPC3Vec"
+      ],
+      "exports": {
+        "Bearing__Q24Cast5ActorCFPC3Vec": "GetEventActorBearing"
+      }
+    },
+    "Logic_80080B10": {
+      "symbols": [
+        "SetItem__Q24Cast5ActorFl"
+      ],
+      "exports": {
+        "SetItem__Q24Cast5ActorFl": "SetEventActorItemModel"
+      }
+    },
+    "Logic_80080BD4": {
+      "symbols": [
+        "__ct__Q24Cast8ResidentFlUc"
+      ],
+      "exports": {
+        "__ct__Q24Cast8ResidentFlUc": "fn_80080BD4"
+      },
+      "imports": {
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__ct__Q24Cast5ActorFl": "fn_8007F328",
+        "__vt__Q24Cast8Resident": "lbl_802AB404"
+      }
+    },
+    "Logic_80080D3C": {
+      "symbols": [
+        "__ct__Q24Cast10GroupActorFllUclUcUc"
+      ],
+      "exports": {
+        "__ct__Q24Cast10GroupActorFllUclUcUc": "fn_80080D3C"
+      },
+      "imports": {
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__ct__Q24Cast5ActorFl": "fn_8007F328",
+        "__vt__Q24Cast10GroupActor": "lbl_802AB31C"
+      }
+    },
+    "Logic_80080E90": {
+      "symbols": [
+        "__ct__Q24Cast10SmallActorFllUc"
+      ],
+      "exports": {
+        "__ct__Q24Cast10SmallActorFllUc": "fn_80080E90"
+      },
+      "imports": {
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__ct__Q24Cast5ActorFl": "fn_8007F328",
+        "__vt__Q24Cast10SmallActor": "lbl_802AB234"
+      }
+    },
+    "Logic_80080FC4": {
+      "symbols": [
+        "__ct__Q24Cast7VisitorFl"
+      ],
+      "exports": {
+        "__ct__Q24Cast7VisitorFl": "fn_80080FC4"
+      },
+      "imports": {
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__ct__Q24Cast5ActorFl": "fn_8007F328",
+        "__vt__Q24Cast7Visitor": "lbl_802AB14C"
+      }
+    },
+    "Logic_8008111C": {
+      "symbols": [
+        "__ct__Q24Cast5ExtraFl"
+      ],
+      "exports": {
+        "__ct__Q24Cast5ExtraFl": "fn_8008111C"
+      },
+      "imports": {
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__ct__Q24Cast5ActorFl": "fn_8007F328",
+        "__vt__Q24Cast5Extra": "lbl_802AB064"
+      }
+    },
+    "Logic_80081238": {
+      "symbols": [
+        "__dt__Q24Cast10GroupActorFv"
+      ],
+      "exports": {
+        "__dt__Q24Cast10GroupActorFv": "DestroyEventLivestockActor"
+      },
+      "imports": {
+        "__vt__Q24Cast10GroupActor": "lbl_802AB31C",
+        "__dt__Q24Cast5ActorFv": "DestroyEventActor",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50",
+        "actorPool__4Cast": "lbl_802F320C"
+      }
+    },
+    "Logic_80081350": {
+      "symbols": [
+        "__dt__Q24Cast10SmallActorFv"
+      ],
+      "exports": {
+        "__dt__Q24Cast10SmallActorFv": "DestroyEventBirdActor"
+      },
+      "imports": {
+        "__vt__Q24Cast10SmallActor": "lbl_802AB234",
+        "__dt__Q24Cast5ActorFv": "DestroyEventActor",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50",
+        "actorPool__4Cast": "lbl_802F320C"
+      }
+    },
+    "Logic_80081468": {
+      "symbols": [
+        "__dt__Q24Cast7VisitorFv"
+      ],
+      "exports": {
+        "__dt__Q24Cast7VisitorFv": "DestroyEventDogActor"
+      },
+      "imports": {
+        "__vt__Q24Cast7Visitor": "lbl_802AB14C",
+        "__dt__Q24Cast5ActorFv": "DestroyEventActor",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50",
+        "actorPool__4Cast": "lbl_802F320C"
+      }
+    },
+    "Logic_80081594": {
+      "symbols": [
+        "__dt__Q24Cast5ExtraFv"
+      ],
+      "exports": {
+        "__dt__Q24Cast5ExtraFv": "DestroyEventCatActor"
+      },
+      "imports": {
+        "__vt__Q24Cast5Extra": "lbl_802AB064",
+        "__dt__Q24Cast5ActorFv": "DestroyEventActor",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50",
+        "actorPool__4Cast": "lbl_802F320C"
+      }
+    },
+    "Logic_80081984": {
+      "symbols": [
+        "PlayLargeAnimal__Q24Cast7VisitorFlf"
+      ],
+      "exports": {
+        "PlayLargeAnimal__Q24Cast7VisitorFlf": "fn_80081984"
+      }
+    },
+    "Logic_80081BF0": {
+      "symbols": [
+        "BeginUpdate__Q24Cast5ActorFUl"
+      ],
+      "exports": {
+        "BeginUpdate__Q24Cast5ActorFUl": "BeginEventActorUpdate"
+      },
+      "imports": {
+        "states__4Cast": "lbl_802AADF8"
+      }
+    },
+    "Logic_80081C3C": {
+      "symbols": [
+        "Tick__Q24Cast5ActorFUl"
+      ],
+      "exports": {
+        "Tick__Q24Cast5ActorFUl": "TickEventActor"
+      },
+      "imports": {
+        "states__4Cast": "lbl_802AADF8"
+      }
+    },
+    "Logic_80081C88": {
+      "symbols": [
+        "EndUpdate__Q24Cast5ActorFUl"
+      ],
+      "exports": {
+        "EndUpdate__Q24Cast5ActorFUl": "EndEventActorUpdate"
+      },
+      "imports": {
+        "states__4Cast": "lbl_802AADF8"
+      }
+    },
+    "Logic_80081CD4": {
+      "symbols": [
+        "LateUpdate__Q24Cast5ActorFUl"
+      ],
+      "exports": {
+        "LateUpdate__Q24Cast5ActorFUl": "QueueVisibleEventActorDraw"
+      },
+      "imports": {
+        "@584": "lbl_8024F62C",
+        "@580": "lbl_8024F620",
+        "@202": "lbl_8034A5A8"
+      }
+    },
+    "Logic_80081EFC": {
+      "symbols": [
+        "BeginPath__Q24Cast5ActorFv"
+      ],
+      "exports": {
+        "BeginPath__Q24Cast5ActorFv": "fn_80081EFC"
+      },
+      "imports": {
+        "@202": "lbl_8034A5A8",
+        "@629": "lbl_8034A5B0",
+        "@630": "lbl_8034A5B4",
+        "Reset__Q24Cast4PathFv": "ResetWaypointPath",
+        "Begin__Q24Cast4PathFPvUcf": "SetWaypointPathData",
+        "SetPosition__Q24Cast4PathFP3Vec": "StartWaypointPath",
+        "@631": "lbl_8034A5B8"
+      }
+    },
+    "Logic_80081FF4": {
+      "symbols": [
+        "FollowPath__Q24Cast5ActorFUl"
+      ],
+      "exports": {
+        "FollowPath__Q24Cast5ActorFUl": "fn_80081FF4"
+      },
+      "imports": {
+        "Advance__Q24Cast4PathFl": "AdvanceWaypointPath",
+        "Position__Q24Cast4PathFv": "GetWaypointPathPosition",
+        "Rotation__Q24Cast4PathFv": "GetWaypointPathHeading",
+        "@202": "lbl_8034A5A8",
+        "@629": "lbl_8034A5B0"
+      }
+    },
+    "Logic_800820E0": {
+      "symbols": [
+        "EndPath__Q24Cast5ActorFUl"
+      ],
+      "exports": {
+        "EndPath__Q24Cast5ActorFUl": "fn_800820E0"
+      },
+      "imports": {
+        "Finished__Q24Cast4PathFv": "IsWaypointPathFinished",
+        "Reset__Q24Cast4PathFv": "ResetWaypointPath",
+        "states__4Cast": "lbl_802AADF8"
+      }
+    },
+    "Logic_800821EC": {
+      "symbols": [
+        "UpdateTurn__Q24Cast5ActorFUl"
+      ],
+      "exports": {
+        "UpdateTurn__Q24Cast5ActorFUl": "fn_800821EC"
+      },
+      "imports": {
+        "Advance__Q24Cast4TurnFff": "StepOrbitCameraYawFromEye",
+        "Direction__Q24Cast4TurnFP3Vec": "GetOrbitCameraDirection"
+      }
+    },
+    "Logic_8008240C": {
+      "symbols": [
+        "__dt__Q24Cast8ResidentFv"
+      ],
+      "exports": {
+        "__dt__Q24Cast8ResidentFv": "DestroyResidentEventActor"
+      },
+      "imports": {
+        "__vt__Q24Cast8Resident": "lbl_802AB404",
+        "__dt__Q24Cast5ActorFv": "DestroyEventActor",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50",
+        "actorPool__4Cast": "lbl_802F320C"
+      }
+    },
+    "ObjectEventCharacter": {
+      "symbols": [
+        "__sinit_ObjectEventCharacter_cpp",
+        ".ctors",
+        ".rodata",
+        "@119",
+        "@120",
+        "@121",
+        "@122",
+        "@123",
+        "@124",
+        "@125",
+        "@126",
+        "@127",
+        "@128",
+        "@129",
+        "@130",
+        "@131",
+        "@132",
+        "@133",
+        "@134",
+        "@135",
+        "@136",
+        "@137",
+        "@138",
+        "@139",
+        "states__4Cast",
+        "@203",
+        "@727",
+        "@726",
+        "@797",
+        "@796",
+        ".bss",
+        "@202",
+        "@201",
+        "@629",
+        "@630",
+        "@631"
+      ],
+      "exports": {
+        "__sinit_ObjectEventCharacter_cpp": "fn_80082588",
+        "clipRules__4Cast": "lbl_8024F600",
+        "@580": "lbl_8024F620",
+        "@584": "lbl_8024F62C",
+        "@119": "jumptable_802AACA0",
+        "states__4Cast": "lbl_802AADF8",
+        "@203": "lbl_802AAEE8",
+        "@727": "jumptable_802AAF04",
+        "@726": "jumptable_802AAF4C",
+        "@797": "jumptable_802AAFB4",
+        "@796": "jumptable_802AAFFC",
+        "@120": "lbl_802AAD08",
+        "...bss.0": "lbl_802F3200",
+        "actorPool__4Cast": "lbl_802F320C",
+        "@67": "lbl_802F3230",
+        "displayPool__4Cast": "lbl_802F323C",
+        "@202": "lbl_8034A5A8",
+        "@201": "lbl_8034A5AC",
+        "@629": "lbl_8034A5B0",
+        "@630": "lbl_8034A5B4",
+        "@631": "lbl_8034A5B8"
+      },
+      "imports": {
+        "__ct__Q24Cast4PoolFv": "ConstructRingBuffer",
+        "__dt__Q24Cast4PoolFv": "DestroyObjectPool",
+        "ClipCategory__Q24Cast5ActorFv": "fn_8007F0CC",
+        "PlayAnimation__Q24Cast5ActorFl": "PlayEventActorAnimation",
+        "PlayClip__Q24Cast5ActorFl": "fn_800805AC",
+        "Init__Q24Cast5ActorFv": "EnterEventActorInit",
+        "BeginInit__Q24Cast5ActorFUl": "BeginEventActorInit",
+        "TickInit__Q24Cast5ActorFUl": "TickEventActorInit",
+        "EndInit__Q24Cast5ActorFUl": "EndEventActorInit",
+        "Idle__Q24Cast5ActorFv": "EnterEventActorIdle",
+        "BeginIdle__Q24Cast5ActorFUl": "QueueEventActorIdleUpdate",
+        "TickIdle__Q24Cast5ActorFUl": "TickEventActorIdle",
+        "EndIdle__Q24Cast5ActorFUl": "EndEventActorIdleUpdate",
+        "BeginPath__Q24Cast5ActorFv": "fn_80081EFC",
+        "FollowPath__Q24Cast5ActorFUl": "fn_80081FF4",
+        "EndPath__Q24Cast5ActorFUl": "fn_800820E0",
+        "FinishPath__Q24Cast5ActorFUl": "EndEventActorPathUpdate",
+        "StartTurn__Q24Cast5ActorFv": "EnterEventActorTurn",
+        "UpdateTurn__Q24Cast5ActorFUl": "fn_800821EC",
+        "EndTurn__Q24Cast5ActorFUl": "PollEventActorTurnCompletion",
+        "FinishTurn__Q24Cast5ActorFUl": "EndEventActorTurnUpdate",
+        "StartClip__Q24Cast5ActorFv": "EnterEventActorClip",
+        "UpdateClip__Q24Cast5ActorFUl": "QueueEventActorClipUpdate",
+        "EndClip__Q24Cast5ActorFUl": "PollEventActorClipCompletion",
+        "FinishClip__Q24Cast5ActorFUl": "EndEventActorClipUpdate"
+      },
+      "align": {
+        ".rodata": 4,
+        "@727": 4,
+        ".bss": 4
+      }
+    },
+    "CharacterVtables": {
+      "symbols": [
+        "__vt__Q24Cast5Extra",
+        "__vt__Q24Cast7Visitor",
+        "__vt__Q24Cast10SmallActor",
+        "__vt__Q24Cast10GroupActor",
+        "__vt__Q24Cast8Resident",
+        "__vt__10ActorSpeed"
+      ],
+      "exports": {
+        "__vt__Q24Cast5Extra": "lbl_802AB064",
+        "__vt__Q24Cast7Visitor": "lbl_802AB14C",
+        "__vt__Q24Cast10SmallActor": "lbl_802AB234",
+        "__vt__Q24Cast10GroupActor": "lbl_802AB31C",
+        "__vt__Q24Cast8Resident": "lbl_802AB404"
+      },
+      "imports": {
+        "__dt__Q24Cast5ExtraFv": "DestroyEventCatActor",
+        "@24@__dt__Q24Cast5ExtraFv": "fn_80082A28",
+        "@48@__dt__Q24Cast5ExtraFv": "fn_80082A58",
+        "@112@__dt__Q24Cast5ExtraFv": "fn_80082AA0",
+        "@112@BeginUpdate__Q24Cast5ActorFUl": "fn_80082A70",
+        "@112@EndUpdate__Q24Cast5ActorFUl": "fn_80082A68",
+        "@112@Tick__Q24Cast5ActorFUl": "fn_80082A60",
+        "@136@__dt__Q24Cast5ExtraFv": "fn_80082A80",
+        "@136@Draw__Q24Cast5ActorFUl": "fn_80082A78",
+        "@160@__dt__Q24Cast5ExtraFv": "fn_80082A90",
+        "@160@LateUpdate__Q24Cast5ActorFUl": "fn_80082A88",
+        "@184@__dt__Q24Cast5ExtraFv": "fn_80082A98",
+        "@188@__dt__Q24Cast5ExtraFv": "fn_80082AA8",
+        "Kind__Q24Cast5ActorFv": "GetDefaultEventActorKind",
+        "GroupId__Q24Cast5ActorFv": "GetDefaultEventActorGroup",
+        "Play__Q24Cast5ExtraFlf": "PlayEventCatStateMotion",
+        "PlayPlayer__Q24Cast5ActorFlf": "IgnoreEventPlayerMotion",
+        "PlayKind27__Q24Cast5ActorFlf": "PlayDefaultEventHorseMotion",
+        "PlayActor__Q24Cast5ActorFlf": "IgnoreEventCowMotion",
+        "PlayGroup__Q24Cast5ActorFlf": "IgnoreEventSheepMotion",
+        "PlayVariant__Q24Cast5ActorFlf": "IgnoreEventBirdMotion",
+        "PlayLargeAnimal__Q24Cast5ActorFlf": "PlayDefaultEventDogMotion",
+        "PlaySmallAnimal__Q24Cast5ExtraFlf": "PlayEventCatActionOverride",
+        "PlayGroup17__Q24Cast5ActorFlf": "PlayEventActor38Motion",
+        "PlayGroup16__Q24Cast5ActorFlf": "PlayEventActor37DefaultMotion",
+        "PlayClip__Q24Cast5ActorFl": "fn_800805AC",
+        "Speed__Q24Cast5ActorCFv": "ReadActorSpeed__FPCv",
+        "SetMotion__Q24Cast5ExtraFl": "SetEventCatTextureFrame",
+        "BeginUpdate__Q24Cast5ActorFUl": "BeginEventActorUpdate",
+        "Tick__Q24Cast5ActorFUl": "TickEventActor",
+        "EndUpdate__Q24Cast5ActorFUl": "EndEventActorUpdate",
+        "LateUpdate__Q24Cast5ActorFUl": "QueueVisibleEventActorDraw",
+        "Draw__Q24Cast5ActorFUl": "DrawEventActor",
+        "Receive__Q24Cast5ActorFP11ItemMessage": "RejectEventActorMessage",
+        "@536@16@__dt__Q24Cast5ExtraFv": "fn_80082A44",
+        "@536@16@Receive__Q24Cast5ActorFP11ItemMessage": "fn_80082A30",
+        "GetTarget__7ActorIdFP8TargetId": "GetDefaultActorTarget",
+        "__dt__Q24Cast7VisitorFv": "DestroyEventDogActor",
+        "@24@__dt__Q24Cast7VisitorFv": "fn_800829DC",
+        "@48@__dt__Q24Cast7VisitorFv": "fn_800829F8",
+        "@112@__dt__Q24Cast7VisitorFv": "fn_80082A18",
+        "@136@__dt__Q24Cast7VisitorFv": "fn_80082A00",
+        "@160@__dt__Q24Cast7VisitorFv": "fn_80082A08",
+        "@184@__dt__Q24Cast7VisitorFv": "fn_80082A10",
+        "@188@__dt__Q24Cast7VisitorFv": "fn_80082A20",
+        "Play__Q24Cast7VisitorFlf": "PlayEventDogStateMotion",
+        "PlayLargeAnimal__Q24Cast7VisitorFlf": "fn_80081984",
+        "PlaySmallAnimal__Q24Cast5ActorFlf": "PlayDefaultEventCatMotion",
+        "SetMotion__Q24Cast7VisitorFl": "SetEventDogTextureFrame",
+        "@536@16@__dt__Q24Cast7VisitorFv": "fn_800829E4",
+        "__dt__Q24Cast10SmallActorFv": "DestroyEventBirdActor",
+        "@24@__dt__Q24Cast10SmallActorFv": "fn_8008297C",
+        "@48@__dt__Q24Cast10SmallActorFv": "fn_800829AC",
+        "@112@__dt__Q24Cast10SmallActorFv": "fn_800829CC",
+        "@136@__dt__Q24Cast10SmallActorFv": "fn_800829B4",
+        "@160@__dt__Q24Cast10SmallActorFv": "fn_800829BC",
+        "@184@__dt__Q24Cast10SmallActorFv": "fn_800829C4",
+        "@188@__dt__Q24Cast10SmallActorFv": "fn_800829D4",
+        "GroupId__Q24Cast10SmallActorFv": "GetEventBirdGroup",
+        "Play__Q24Cast10SmallActorFlf": "PlayEventBirdStateMotion",
+        "PlayVariant__Q24Cast10SmallActorFlf": "PlayEventBirdAction",
+        "Speed__Q24Cast10SmallActorCFv": "ReadSmallGroupSpeed__FPCv",
+        "SetMotion__Q24Cast10SmallActorFl": "SetEventBirdTextureFrame",
+        "@544@16@__dt__Q24Cast10SmallActorFv": "fn_80082998",
+        "@544@16@Receive__Q24Cast5ActorFP11ItemMessage": "fn_80082984",
+        "__dt__Q24Cast10GroupActorFv": "DestroyEventLivestockActor",
+        "@24@__dt__Q24Cast10GroupActorFv": "fn_8008291C",
+        "@48@__dt__Q24Cast10GroupActorFv": "fn_8008294C",
+        "@112@__dt__Q24Cast10GroupActorFv": "fn_8008296C",
+        "@136@__dt__Q24Cast10GroupActorFv": "fn_80082954",
+        "@160@__dt__Q24Cast10GroupActorFv": "fn_8008295C",
+        "@184@__dt__Q24Cast10GroupActorFv": "fn_80082964",
+        "@188@__dt__Q24Cast10GroupActorFv": "fn_80082974",
+        "Kind__Q24Cast10GroupActorFv": "GetEventLivestockKind",
+        "Play__Q24Cast10GroupActorFlf": "PlayEventLivestockStateMotion",
+        "PlayKind27__Q24Cast10GroupActorFlf": "PlayEventHorseMotion",
+        "PlayActor__Q24Cast10GroupActorFlf": "PlayEventCowMotion",
+        "PlayGroup__Q24Cast10GroupActorFlf": "PlayEventSheepAction",
+        "Speed__Q24Cast10GroupActorCFv": "ReadGroupSpeed__FPCv",
+        "SetMotion__Q24Cast10GroupActorFl": "SetEventLivestockTextureFrame",
+        "@548@16@__dt__Q24Cast10GroupActorFv": "fn_80082938",
+        "@548@16@Receive__Q24Cast5ActorFP11ItemMessage": "fn_80082924",
+        "__dt__Q24Cast8ResidentFv": "DestroyResidentEventActor",
+        "@24@__dt__Q24Cast8ResidentFv": "fn_800828BC",
+        "@48@__dt__Q24Cast8ResidentFv": "fn_800828EC",
+        "@112@__dt__Q24Cast8ResidentFv": "fn_8008290C",
+        "@136@__dt__Q24Cast8ResidentFv": "fn_800828F4",
+        "@160@__dt__Q24Cast8ResidentFv": "fn_800828FC",
+        "@184@__dt__Q24Cast8ResidentFv": "fn_80082904",
+        "@188@__dt__Q24Cast8ResidentFv": "fn_80082914",
+        "Play__Q24Cast5ActorFlf": "PlayEventActorStateMotion",
+        "PlayPlayer__Q24Cast8ResidentFlf": "PlayEventPlayerMotion",
+        "SetMotion__Q24Cast5ActorFl": "SetEventActorExpression",
+        "@540@16@__dt__Q24Cast8ResidentFv": "fn_800828D8",
+        "@540@16@Receive__Q24Cast5ActorFP11ItemMessage": "fn_800828C4"
+      },
+      "align": {
+        ".data": 4
+      },
+      "pooled_data": true
+    },
+    "CharacterBaseVtable": {
+      "symbols": [
+        "__vt__Q24Cast5Actor",
+        "__vt__20ListNode<9ItemGroup>",
+        "__vt__9ItemGroup",
+        "__vt__23ListNode<11ItemGroup14>",
+        "__vt__11ItemGroup14",
+        "__vt__23ListNode<11ItemGroup59>",
+        "__vt__11ItemGroup59",
+        "__vt__11LinkedActor",
+        "__vt__15PositionedActor"
+      ],
+      "exports": {
+        "__vt__Q24Cast5Actor": "lbl_802AB4F8"
+      },
+      "imports": {
+        "__dt__Q24Cast5ActorFv": "DestroyEventActor",
+        "@24@__dt__Q24Cast5ActorFv": "fn_80082870",
+        "@48@__dt__Q24Cast5ActorFv": "fn_8008288C",
+        "@112@__dt__Q24Cast5ActorFv": "fn_800828AC",
+        "@112@BeginUpdate__Q24Cast5ActorFUl": "fn_80082A70",
+        "@112@EndUpdate__Q24Cast5ActorFUl": "fn_80082A68",
+        "@112@Tick__Q24Cast5ActorFUl": "fn_80082A60",
+        "@136@__dt__Q24Cast5ActorFv": "fn_80082894",
+        "@136@Draw__Q24Cast5ActorFUl": "fn_80082A78",
+        "@160@__dt__Q24Cast5ActorFv": "fn_8008289C",
+        "@160@LateUpdate__Q24Cast5ActorFUl": "fn_80082A88",
+        "@184@__dt__Q24Cast5ActorFv": "fn_800828A4",
+        "@188@__dt__Q24Cast5ActorFv": "fn_800828B4",
+        "Kind__Q24Cast5ActorFv": "GetDefaultEventActorKind",
+        "GroupId__Q24Cast5ActorFv": "GetDefaultEventActorGroup",
+        "Play__Q24Cast5ActorFlf": "PlayEventActorStateMotion",
+        "PlayPlayer__Q24Cast5ActorFlf": "IgnoreEventPlayerMotion",
+        "PlayKind27__Q24Cast5ActorFlf": "PlayDefaultEventHorseMotion",
+        "PlayActor__Q24Cast5ActorFlf": "IgnoreEventCowMotion",
+        "PlayGroup__Q24Cast5ActorFlf": "IgnoreEventSheepMotion",
+        "PlayVariant__Q24Cast5ActorFlf": "IgnoreEventBirdMotion",
+        "PlayLargeAnimal__Q24Cast5ActorFlf": "PlayDefaultEventDogMotion",
+        "PlaySmallAnimal__Q24Cast5ActorFlf": "PlayDefaultEventCatMotion",
+        "PlayGroup17__Q24Cast5ActorFlf": "PlayEventActor38Motion",
+        "PlayGroup16__Q24Cast5ActorFlf": "PlayEventActor37DefaultMotion",
+        "PlayClip__Q24Cast5ActorFl": "fn_800805AC",
+        "Speed__Q24Cast5ActorCFv": "ReadActorSpeed__FPCv",
+        "SetMotion__Q24Cast5ActorFl": "SetEventActorExpression",
+        "BeginUpdate__Q24Cast5ActorFUl": "BeginEventActorUpdate",
+        "Tick__Q24Cast5ActorFUl": "TickEventActor",
+        "EndUpdate__Q24Cast5ActorFUl": "EndEventActorUpdate",
+        "LateUpdate__Q24Cast5ActorFUl": "QueueVisibleEventActorDraw",
+        "Draw__Q24Cast5ActorFUl": "DrawEventActor",
+        "Receive__Q24Cast5ActorFP11ItemMessage": "RejectEventActorMessage",
+        "@536@16@__dt__Q24Cast5ActorFv": "fn_80082878",
+        "@536@16@Receive__Q24Cast5ActorFP11ItemMessage": "fn_80082A30",
+        "GetTarget__7ActorIdFP8TargetId": "GetDefaultActorTarget",
+        "__dt__20ListNode<9ItemGroup>Fv": "fn_800096B8",
+        "__dt__9ItemGroupFv": "DestroyActorIdLink",
+        "@24@16@__dt__9ItemGroupFv": "fn_8000A098",
+        "Receive__11EventTargetFP11ItemMessage": "ReceiveDefaultActorMessage",
+        "__dt__23ListNode<11ItemGroup14>Fv": "fn_80009714",
+        "__dt__11ItemGroup14Fv": "DestroyActorTypeLink",
+        "@24@16@__dt__11ItemGroup14Fv": "fn_8000A084",
+        "__dt__23ListNode<11ItemGroup59>Fv": "fn_80009770",
+        "__dt__11ItemGroup59Fv": "DestroyActorAreaLink",
+        "@64@16@__dt__11ItemGroup59Fv": "fn_8000A070",
+        "__dt__11LinkedActorFv": "DestroyLinkedActor",
+        "@24@__dt__11LinkedActorFv": "fn_8000A04C",
+        "@48@__dt__11LinkedActorFv": "fn_8000A068",
+        "@112@16@__dt__11LinkedActorFv": "fn_8000A054",
+        "__dt__15PositionedActorFv": "DestroyPositionedActor",
+        "@24@__dt__15PositionedActorFv": "fn_8000A028",
+        "@48@__dt__15PositionedActorFv": "fn_8000A044",
+        "@112@16@__dt__15PositionedActorFv": "fn_8000A030"
+      },
+      "align": {
+        ".data": 4
+      },
+      "weak_exports": {
+        "__vt__20ListNode<9ItemGroup>": "lbl_8029784C",
+        "__vt__9ItemGroup": "lbl_80297858",
+        "__vt__23ListNode<11ItemGroup14>": "lbl_80297878",
+        "__vt__11ItemGroup14": "lbl_80297884",
+        "__vt__23ListNode<11ItemGroup59>": "lbl_802978A4",
+        "__vt__11ItemGroup59": "lbl_802978B0",
+        "__vt__11LinkedActor": "lbl_802978D0",
+        "__vt__15PositionedActor": "lbl_80297908"
+      },
+      "pooled_data": true
+    },
+    "CharacterLinkVtables": {
+      "symbols": [
+        "__vt__Q24Cast4Turn",
+        "__vt__23ListNode<Q24Cast5Actor>",
+        "__vt__4Task",
+        "__vt__11TaskControl",
+        "__vt__10UpdateTask",
+        "__vt__22ListNode<10UpdateTask>",
+        "__vt__8DrawTask",
+        "__vt__19ListNode<8DrawTask>",
+        "__vt__13ScheduledTask",
+        "__vt__25ListNode<13ScheduledTask>",
+        "__vt__7ActorId",
+        "__vt__11EventTarget",
+        "__vt__Q24Cast4Pool"
+      ],
+      "exports": {
+        "__vt__Q24Cast4Turn": "lbl_802AB6D4",
+        "__vt__23ListNode<Q24Cast5Actor>": "lbl_802AB6E0"
+      },
+      "imports": {
+        "__dt__Q24Cast4TurnFv": "fn_8007F5E8",
+        "__dt__23ListNode<Q24Cast5Actor>Fv": "fn_800824F8",
+        "__dt__7ActorIdFv": "fn_8000A504",
+        "Receive__11EventTargetFP11ItemMessage": "ReceiveDefaultActorMessage",
+        "GetTarget__7ActorIdFP8TargetId": "GetDefaultActorTarget",
+        "__dt__11EventTargetFv": "fn_8000A798",
+        "__dt__Q24Cast4PoolFv": "DestroyObjectPool"
+      },
+      "align": {
+        ".data": 4
+      },
+      "weak_exports": {
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__Q24Cast4Pool": "lbl_80297218"
+      },
+      "pooled_data": true
+    },
+    "ActorSpeed_80080B7C": {
+      "symbols": [
+        "Speed__Q24Cast5ActorCFv"
+      ],
+      "exports": {
+        "Speed__Q24Cast5ActorCFv": "ReadActorSpeed__FPCv"
+      }
+    },
+    "ActorSpeed_80081A8C": {
+      "symbols": [
+        "Speed__Q24Cast10GroupActorCFv",
+        "Speed__Q24Cast10SmallActorCFv"
+      ],
+      "exports": {
+        "Speed__Q24Cast10GroupActorCFv": "ReadGroupSpeed__FPCv",
+        "Speed__Q24Cast10SmallActorCFv": "ReadSmallGroupSpeed__FPCv"
+      }
+    }
+  }
+}

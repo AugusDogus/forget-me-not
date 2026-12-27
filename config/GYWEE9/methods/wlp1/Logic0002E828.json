@@ -1,0 +1,68 @@
+{
+  "source": "wlp1/methods/Logic0002E828.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_0002E828": {
+      "symbols": [
+        "UpdateAlarmClockHands"
+      ],
+      "imports": {
+        "@31": "lbl_2_rodata_1480",
+        "@35": "lbl_2_rodata_1490",
+        "@32": "lbl_2_rodata_1484",
+        "@13": "lbl_2_rodata_1458",
+        "@30": "lbl_2_rodata_147C",
+        "@33": "lbl_2_rodata_1488",
+        "@14": "lbl_2_rodata_1464",
+        "@15": "lbl_2_rodata_1470",
+        "@39": "lbl_2_rodata_1450"
+      }
+    },
+    "Logic_0002EB14": {
+      "symbols": [
+        "HandleAlarmMenuInput"
+      ],
+      "imports": {
+        "@31": "lbl_2_rodata_1480",
+        "@35": "lbl_2_rodata_1490",
+        "@32": "lbl_2_rodata_1484",
+        "@13": "lbl_2_rodata_1458",
+        "@30": "lbl_2_rodata_147C",
+        "@33": "lbl_2_rodata_1488",
+        "@14": "lbl_2_rodata_1464",
+        "@15": "lbl_2_rodata_1470",
+        "@39": "lbl_2_rodata_1450"
+      }
+    },
+    "Logic_0002E828Constants": {
+      "symbols": [
+        "@13",
+        "@14",
+        "@15",
+        "@30",
+        "@31",
+        "@32",
+        "@33",
+        "@35"
+      ],
+      "exports": {
+        "@13": "lbl_2_rodata_1458",
+        "@14": "lbl_2_rodata_1464",
+        "@15": "lbl_2_rodata_1470",
+        "@30": "lbl_2_rodata_147C",
+        "@31": "lbl_2_rodata_1480",
+        "@32": "lbl_2_rodata_1484",
+        "@33": "lbl_2_rodata_1488",
+        "@35": "lbl_2_rodata_1490"
+      },
+      "align": {
+        ".rodata": 8,
+        "@35": 8
+      }
+    }
+  }
+}

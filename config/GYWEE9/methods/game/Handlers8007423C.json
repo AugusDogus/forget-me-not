@@ -1,0 +1,56 @@
+{
+  "source": "game/methods/Handlers8007423C.cpp",
+  "units": {
+    "Handlers_8007423C": {
+      "symbols": [
+        "ResetDailyResidentRecord",
+        "Transfer__14ResidentRecordFPv"
+      ],
+      "exports": {
+        "Transfer__14ResidentRecordFPv": "SerializeResidentRecord"
+      }
+    },
+    "Handlers_8007813C": {
+      "symbols": [
+        "SetSavedResidentTaskType",
+        "SetResidentSleepTransitionTime",
+        "SetResidentDepartureTime"
+      ]
+    },
+    "Handlers_80078240": {
+      "symbols": [
+        "SetResidentScheduleStartTime"
+      ]
+    },
+    "Handlers_80079538": {
+      "symbols": [
+        "Transfer__10ChildStatsFPv"
+      ],
+      "exports": {
+        "Transfer__10ChildStatsFPv": "SerializeResidentProgressStats"
+      }
+    },
+    "Handlers_8007FC9C": {
+      "symbols": [
+        "StartEventActorPathAtScaledSpeed"
+      ]
+    },
+    "Handlers_8007FE30": {
+      "symbols": [
+        "SetEventActorMotion"
+      ]
+    },
+    "Handlers_8007FEA4": {
+      "symbols": [
+        "PlayEventActorAction"
+      ],
+      "imports": {
+        "@93": "lbl_8034A5AC"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

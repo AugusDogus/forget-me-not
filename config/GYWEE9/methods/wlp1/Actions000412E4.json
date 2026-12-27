@@ -1,0 +1,44 @@
+{
+  "source": "wlp1/methods/Actions000412E4.cpp",
+  "units": {
+    "Actions_000412E4": {
+      "symbols": [
+        "StartStaffRollMoviePlayback"
+      ]
+    },
+    "Actions_000415E0": {
+      "symbols": [
+        "StartDreamMoviePlayback",
+        "BeginDreamMovieFadeOut"
+      ]
+    },
+    "Actions_00041D2C": {
+      "symbols": [
+        "CopySaveSlotHeader"
+      ]
+    },
+    "Actions_000422C0": {
+      "symbols": [
+        "ComputeSaveFileChecksum"
+      ]
+    },
+    "Actions_00043218": {
+      "symbols": [
+        "CloseMovieFile"
+      ]
+    },
+    "Actions_00043EA4": {
+      "symbols": [
+        "GetMoviePlayerState"
+      ]
+    },
+    "Actions_00044EE4": {
+      "symbols": [
+        "PopFilledMovieReadBuffer"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

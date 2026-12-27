@@ -1,0 +1,49 @@
+{
+  "source": "libs/kar/src/sysdolphin/gobjproc.c",
+  "units": {
+    "gobjproc": {
+      "symbols": [
+        "HSD_SaveContext",
+        "__assert",
+        "HSD_Panic"
+      ],
+      "imports": {
+        "@12": "lbl_802E8140",
+        "@21": "lbl_802E8158",
+        "HSDAssertPanicMessage": "lbl_80348F88",
+        "HSDDebugConsoleCallback": "lbl_80349D60",
+        "OSPanic": "GameDebugReport",
+        "hsd_saved_context": "lbl_80341958"
+      }
+    },
+    "gobjproc_data_802E8140": {
+      "symbols": [
+        "@12",
+        "@21"
+      ],
+      "exports": {
+        "@12": "lbl_802E8140",
+        "@21": "lbl_802E8158"
+      },
+      "align": {
+        "@21": 4
+      }
+    },
+    "gobjproc_sdata_80348F88": {
+      "symbols": [
+        "HSDAssertPanicMessage"
+      ],
+      "exports": {
+        "HSDAssertPanicMessage": "lbl_80348F88"
+      }
+    },
+    "gobjproc_sbss_80349D60": {
+      "symbols": [
+        "HSDDebugConsoleCallback"
+      ],
+      "exports": {
+        "HSDDebugConsoleCallback": "lbl_80349D60"
+      }
+    }
+  }
+}

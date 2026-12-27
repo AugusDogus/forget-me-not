@@ -1,0 +1,81 @@
+{
+  "source": "game/methods/Actions80171244.cpp",
+  "units": {
+    "Actions_80171244": {
+      "symbols": [
+        "BeginBobberNibble"
+      ]
+    },
+    "Actions_80171C98": {
+      "symbols": [
+        "HandleFishingBobberCommand"
+      ]
+    },
+    "Actions_8017D560": {
+      "symbols": [
+        "ResetMotionSequence"
+      ],
+      "imports": {
+        "@43": "lbl_8034BAA0"
+      }
+    },
+    "Actions_8017D69C": {
+      "symbols": [
+        "SelectMotionSequence"
+      ]
+    },
+    "Actions_8017DA4C": {
+      "symbols": [
+        "IsMotionStepHeld"
+      ]
+    },
+    "Actions_8017DB00": {
+      "symbols": [
+        "RestartMotionSequence"
+      ]
+    },
+    "Actions_8017DEE4": {
+      "symbols": [
+        "SetMotionChildObject",
+        "SetMotionChildAttachment",
+        "ClearMotionChildAttachment"
+      ]
+    },
+    "Actions_8017E00C": {
+      "symbols": [
+        "SetIndexTrackTime"
+      ],
+      "imports": {
+        "@99": "lbl_8034BAB0"
+      }
+    },
+    "Actions_8017E0C4": {
+      "symbols": [
+        "SampleIndexTrack"
+      ]
+    },
+    "Actions_8017E11C": {
+      "symbols": [
+        "StartIndexTrack"
+      ],
+      "imports": {
+        "GetFrameClockMilliseconds": "GetFrameTime__Fv",
+        "@99": "lbl_8034BAB0",
+        "@43": "lbl_8034BAB4"
+      }
+    },
+    "Constants_8034BAB0": {
+      "symbols": [
+        "@99",
+        "@43"
+      ],
+      "exports": {
+        "@99": "lbl_8034BAB0",
+        "@43": "lbl_8034BAB4"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

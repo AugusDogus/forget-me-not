@@ -1,0 +1,156 @@
+{
+  "source": "game/states/States8008932C.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "States8008932C": {
+      "symbols": [
+        "__sinit_States8008932C_cpp",
+        ".ctors",
+        ".data"
+      ],
+      "pooled_data": true,
+      "move_before": {
+        "__vt__10FieldEvent": "__vt__20ListNode<9ItemGroup>",
+        "__vt__14FieldActor<77>": "__vt__20ListNode<9ItemGroup>"
+      },
+      "exports": {
+        "__sinit_States8008932C_cpp": "__sinit_States8008932C_cpp",
+        "states8008932CTable": "lbl_802AC0B4",
+        "...data.0": "lbl_802ABF88",
+        "__vt__14FieldActor<77>": "lbl_802AC1EC"
+      },
+      "imports": {
+        "fn_80089460__14States8008932CFv": "fn_80089460",
+        "fn_8008946C__14States8008932CFP10StateEvent": "fn_8008946C",
+        "fn_80089464__14States8008932CFP10StateEvent": "fn_80089464",
+        "fn_80089474__14States8008932CFP10StateEvent": "fn_80089474",
+        "HandleWaterSourceInteraction__14States8008932CFP10StateEvent": "HandleWaterSourceInteraction",
+        "fn_8008947C__14States8008932CFv": "fn_8008947C",
+        "fn_80089488__14States8008932CFP10StateEvent": "fn_80089488",
+        "fn_80089480__14States8008932CFP10StateEvent": "fn_80089480",
+        "fn_80089490__14States8008932CFP10StateEvent": "fn_80089490",
+        "HandleWaterSourceCheckSignal__14States8008932CFP10StateEvent": "HandleWaterSourceCheckSignal",
+        "OpenWaterSourceDialogue__14States8008932CFv": "OpenWaterSourceDialogue",
+        "PollWaterSourceDialogue__14States8008932CFP10StateEvent": "PollWaterSourceDialogue",
+        "fn_800894D8__14States8008932CFP10StateEvent": "fn_800894D8",
+        "fn_8008953C__14States8008932CFP10StateEvent": "fn_8008953C",
+        "RejectWaterSourceEvent__14States8008932CFP10StateEvent": "RejectWaterSourceEvent",
+        "fn_80089544__14States8008932CFv": "fn_80089544",
+        "fn_80089550__14States8008932CFP10StateEvent": "fn_80089550",
+        "fn_80089548__14States8008932CFP10StateEvent": "fn_80089548",
+        "FinishWaterSourceCheck__14States8008932CFP10StateEvent": "FinishWaterSourceCheck",
+        "fn_80089630__14States8008932CFv": "fn_80089630",
+        "fn_8008963C__14States8008932CFP10StateEvent": "fn_8008963C",
+        "fn_80089634__14States8008932CFP10StateEvent": "fn_80089634",
+        "fn_80089644__14States8008932CFP10StateEvent": "fn_80089644",
+        "FinishWateringCanRefill__14States8008932CFP10StateEvent": "FinishWateringCanRefill",
+        "__dt__14FieldActor<77>Fv": "fn_80014B70",
+        "Tick__14FieldActor<77>FUl": "TickWaterSourceActor",
+        "BeginUpdate__14FieldActor<77>FUl": "BeginWaterSourceUpdate",
+        "EndUpdate__14FieldActor<77>FUl": "EndWaterSourceUpdate",
+        "Draw__14FieldActor<77>FUl": "SkipWaterSourceDraw",
+        "Receive__14FieldActor<77>FP11ItemMessage": "ReceiveWaterSourceMessage",
+        "__dt__20ListNode<9ItemGroup>Fv": "fn_800096B8",
+        "__dt__9ItemGroupFv": "DestroyActorIdLink",
+        "@24@16@__dt__9ItemGroupFv": "fn_8000A098",
+        "Receive__11EventTargetFP11ItemMessage": "ReceiveDefaultActorMessage",
+        "GetTarget__7ActorIdFP8TargetId": "GetDefaultActorTarget",
+        "__dt__23ListNode<11ItemGroup14>Fv": "fn_80009714",
+        "__dt__11ItemGroup14Fv": "DestroyActorTypeLink",
+        "@24@16@__dt__11ItemGroup14Fv": "fn_8000A084",
+        "__dt__23ListNode<11ItemGroup59>Fv": "fn_80009770",
+        "__dt__11ItemGroup59Fv": "DestroyActorAreaLink",
+        "@64@16@__dt__11ItemGroup59Fv": "fn_8000A070",
+        "__dt__11LinkedActorFv": "DestroyLinkedActor",
+        "@24@__dt__11LinkedActorFv": "fn_8000A04C",
+        "@48@__dt__11LinkedActorFv": "fn_8000A068",
+        "@112@16@__dt__11LinkedActorFv": "fn_8000A054",
+        "__dt__15PositionedActorFv": "DestroyPositionedActor",
+        "@24@__dt__15PositionedActorFv": "fn_8000A028",
+        "@48@__dt__15PositionedActorFv": "fn_8000A044",
+        "@112@16@__dt__15PositionedActorFv": "fn_8000A030",
+        "__dt__29ListNode<17InteractableActor>Fv": "fn_80015334",
+        "__dt__17InteractableActorFv": "fn_80014D28",
+        "__dt__11EventTargetFv": "fn_8000A798",
+        "__dt__7ActorIdFv": "fn_8000A504",
+        "__dt__10FieldEventFv": "fn_800063F4"
+      },
+      "align": {
+        ".data": 8
+      },
+      "weak_exports": {
+        "__vt__20ListNode<9ItemGroup>": "lbl_8029784C",
+        "__vt__9ItemGroup": "lbl_80297858",
+        "__vt__23ListNode<11ItemGroup14>": "lbl_80297878",
+        "__vt__11ItemGroup14": "lbl_80297884",
+        "__vt__23ListNode<11ItemGroup59>": "lbl_802978A4",
+        "__vt__11ItemGroup59": "lbl_802978B0",
+        "__vt__11LinkedActor": "lbl_802978D0",
+        "__vt__15PositionedActor": "lbl_80297908",
+        "__vt__29ListNode<17InteractableActor>": "lbl_802982A4",
+        "__vt__17InteractableActor": "lbl_802982B0",
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__10FieldEvent": "lbl_802971C8"
+      }
+    },
+    "Logic_80089558": {
+      "symbols": [
+        "FinishWaterSourceCheck__14States8008932CFP10StateEvent"
+      ],
+      "exports": {
+        "FinishWaterSourceCheck__14States8008932CFP10StateEvent": "FinishWaterSourceCheck"
+      },
+      "imports": {
+        "__vt__10FieldEvent": "lbl_802971C8",
+        "@128": "lbl_8034A708",
+        "Send__10FieldEventFv": "SendActorMessage",
+        "states8008932CTable": "lbl_802AC0B4"
+      }
+    },
+    "Logic_80014B70": {
+      "symbols": [
+        "__dt__14FieldActor<77>Fv"
+      ],
+      "exports": {
+        "__dt__14FieldActor<77>Fv": "fn_80014B70"
+      },
+      "imports": {
+        "__vt__14FieldActor<77>": "lbl_802AC1EC",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "__dt__17InteractableActorFv": "fn_80014D28",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50"
+      }
+    },
+    "Logic_80089B24": {
+      "symbols": [
+        "@24@__dt__14FieldActor<77>Fv",
+        "@212@16@Receive__14FieldActor<77>FP11ItemMessage",
+        "@212@16@GetTarget__14FieldActor<77>FP8TargetId",
+        "@212@16@__dt__14FieldActor<77>Fv",
+        "@48@__dt__14FieldActor<77>Fv",
+        "@112@__dt__14FieldActor<77>Fv",
+        "@132@Tick__14FieldActor<77>FUl",
+        "@132@EndUpdate__14FieldActor<77>FUl",
+        "@132@BeginUpdate__14FieldActor<77>FUl",
+        "@156@Draw__14FieldActor<77>FUl",
+        "@156@__dt__14FieldActor<77>Fv",
+        "@180@__dt__14FieldActor<77>Fv",
+        "@204@__dt__14FieldActor<77>Fv",
+        "@132@__dt__14FieldActor<77>Fv",
+        "GetTarget__14FieldActor<77>FP8TargetId"
+      ],
+      "imports": {
+        "__dt__14FieldActor<77>Fv": "fn_80014B70",
+        "Tick__14FieldActor<77>FUl": "TickWaterSourceActor",
+        "BeginUpdate__14FieldActor<77>FUl": "BeginWaterSourceUpdate",
+        "EndUpdate__14FieldActor<77>FUl": "EndWaterSourceUpdate",
+        "Draw__14FieldActor<77>FUl": "SkipWaterSourceDraw",
+        "Receive__14FieldActor<77>FP11ItemMessage": "ReceiveWaterSourceMessage"
+      }
+    }
+  }
+}

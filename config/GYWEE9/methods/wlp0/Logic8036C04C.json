@@ -1,0 +1,138 @@
+{
+  "source": "shared/methods/Logic8036C04C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0000B0AC": {
+      "symbols": [
+        "GetRoomPieceFlag"
+      ],
+      "imports": {
+        "__vt__11Class_1_DC0": "lbl_1_data_DC0"
+      }
+    },
+    "Logic_0000D6AC": {
+      "symbols": [
+        "__dt__12Class_1_1244Fv"
+      ],
+      "exports": {
+        "__dt__12Class_1_1244Fv": "DestroyMiniActor"
+      },
+      "imports": {
+        "__vt__12Class_1_1244": "lbl_1_data_1244",
+        "__dt__12Class_1_120CFv": "DestroyMiniActorLinks",
+        "__vt__12Class_1_127C": "lbl_1_data_127C",
+        "__vt__12Class_1_1290": "lbl_1_data_1290"
+      }
+    },
+    "Logic_0000D768": {
+      "symbols": [
+        "__dt__12Class_1_120CFv"
+      ],
+      "exports": {
+        "__dt__12Class_1_120CFv": "DestroyMiniActorLinks"
+      },
+      "imports": {
+        "__vt__12Class_1_120C": "lbl_1_data_120C",
+        "__vt__12Class_1_11EC": "lbl_1_data_11EC",
+        "__vt__12Class_1_11E0": "lbl_1_data_11E0",
+        "__vt__12Class_1_11C0": "lbl_1_data_11C0",
+        "__vt__12Class_1_11B4": "lbl_1_data_11B4",
+        "__vt__12Class_1_1194": "lbl_1_data_1194",
+        "__vt__12Class_1_1188": "lbl_1_data_1188",
+        "__vt__12Class_1_127C": "lbl_1_data_127C",
+        "__vt__12Class_1_1290": "lbl_1_data_1290"
+      }
+    },
+    "Logic_0000D964": {
+      "symbols": [
+        "__dt__12Class_1_1194Fv"
+      ],
+      "exports": {
+        "__dt__12Class_1_1194Fv": "DestroyMiniActorIdLink"
+      },
+      "imports": {
+        "__vt__12Class_1_1194": "lbl_1_data_1194",
+        "__vt__12Class_1_1188": "lbl_1_data_1188",
+        "__vt__12Class_1_127C": "lbl_1_data_127C",
+        "__vt__12Class_1_1290": "lbl_1_data_1290"
+      }
+    },
+    "Logic_0000DA1C": {
+      "symbols": [
+        "__dt__12Class_1_11C0Fv"
+      ],
+      "exports": {
+        "__dt__12Class_1_11C0Fv": "DestroyMiniActorTypeLink"
+      },
+      "imports": {
+        "__vt__12Class_1_11C0": "lbl_1_data_11C0",
+        "__vt__12Class_1_11B4": "lbl_1_data_11B4",
+        "__vt__12Class_1_127C": "lbl_1_data_127C",
+        "__vt__12Class_1_1290": "lbl_1_data_1290"
+      }
+    },
+    "Logic_0000DAD4": {
+      "symbols": [
+        "__dt__12Class_1_11ECFv"
+      ],
+      "exports": {
+        "__dt__12Class_1_11ECFv": "DestroyMiniActorAreaLink"
+      },
+      "imports": {
+        "__vt__12Class_1_11EC": "lbl_1_data_11EC",
+        "__vt__12Class_1_11E0": "lbl_1_data_11E0",
+        "__vt__12Class_1_127C": "lbl_1_data_127C",
+        "__vt__12Class_1_1290": "lbl_1_data_1290"
+      }
+    },
+    "MiniActorTables": {
+      "symbols": [
+        "__vt__12Class_1_1188",
+        "__vt__12Class_1_1194",
+        "__vt__12Class_1_11B4",
+        "__vt__12Class_1_11C0",
+        "__vt__12Class_1_11E0",
+        "__vt__12Class_1_11EC",
+        "__vt__12Class_1_120C",
+        "__vt__12Class_1_1244"
+      ],
+      "exports": {
+        "__vt__12Class_1_1188": "lbl_1_data_1188",
+        "__vt__12Class_1_1194": "lbl_1_data_1194",
+        "__vt__12Class_1_11B4": "lbl_1_data_11B4",
+        "__vt__12Class_1_11C0": "lbl_1_data_11C0",
+        "__vt__12Class_1_11E0": "lbl_1_data_11E0",
+        "__vt__12Class_1_11EC": "lbl_1_data_11EC",
+        "__vt__12Class_1_120C": "lbl_1_data_120C",
+        "__vt__12Class_1_1244": "lbl_1_data_1244"
+      },
+      "imports": {
+        "__dt__12Class_1_1188Fv": "fn_1_D054",
+        "__dt__12Class_1_1194Fv": "DestroyMiniActorIdLink",
+        "@24@16@__dt__12Class_1_1194Fv": "fn_1_D5D0",
+        "Slot0C__12Class_1_1290Fv": "HandleDefaultMiniActorEvent",
+        "Slot10__12Class_1_127CFv": "ClearMiniActorPrompt",
+        "__dt__12Class_1_11B4Fv": "fn_1_D0B0",
+        "__dt__12Class_1_11C0Fv": "DestroyMiniActorTypeLink",
+        "@24@16@__dt__12Class_1_11C0Fv": "fn_1_D5BC",
+        "__dt__12Class_1_11E0Fv": "fn_1_D10C",
+        "__dt__12Class_1_11ECFv": "DestroyMiniActorAreaLink",
+        "@64@16@__dt__12Class_1_11ECFv": "fn_1_D5A8",
+        "__dt__12Class_1_120CFv": "DestroyMiniActorLinks",
+        "@24@__dt__12Class_1_120CFv": "fn_1_D584",
+        "@48@__dt__12Class_1_120CFv": "fn_1_D5A0",
+        "@112@16@__dt__12Class_1_120CFv": "fn_1_D58C",
+        "__dt__12Class_1_1244Fv": "DestroyMiniActor",
+        "@24@__dt__12Class_1_1244Fv": "fn_1_D560",
+        "@48@__dt__12Class_1_1244Fv": "fn_1_D57C",
+        "@112@16@__dt__12Class_1_1244Fv": "fn_1_D568"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

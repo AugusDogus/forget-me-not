@@ -1,0 +1,14 @@
+{
+  "source": "wlp1/methods/Effects00023B9C.cpp",
+  "units": {
+    "Effects_00023B9C": {
+      "symbols": [
+        "RefreshSupplyOrderQuote"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O2,s -schedule on"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "source": "shared/methods/Logic80386AA8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00013B0C": {
+      "symbols": [
+        "OpenMiniChildScheduleMessage"
+      ],
+      "exports": {
+        "OpenMiniChildScheduleMessage": "OpenRoomChildScheduleMessage"
+      },
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    }
+  }
+}

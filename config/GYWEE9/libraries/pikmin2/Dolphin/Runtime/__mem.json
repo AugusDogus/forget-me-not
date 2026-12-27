@@ -1,0 +1,21 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/Runtime/__mem.c",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "__mem_800054E4": {
+      "symbols": [
+        "memset"
+      ]
+    },
+    "__mem_80005514": {
+      "symbols": [
+        "__fill_mem"
+      ]
+    },
+    "__mem_800055CC": {
+      "symbols": [
+        "memcpy"
+      ]
+    }
+  }
+}

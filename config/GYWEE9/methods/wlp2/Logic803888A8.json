@@ -1,0 +1,73 @@
+{
+  "source": "shared/methods/Logic803888A8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0001590C": {
+      "symbols": [
+        "UpdateMiniTargetPulse"
+      ],
+      "exports": {
+        "UpdateMiniTargetPulse": "UpdateRoomTargetPulse"
+      },
+      "imports": {
+        "lbl_1_rodata_1EB8": "lbl_3_rodata_1908",
+        "@93": "lbl_3_rodata_1938",
+        "@94": "lbl_3_rodata_18D0",
+        "GetRoomPieceFlag": "GetRoomPieceFlagProxy",
+        "__vt__12FacilityFlag": "lbl_3_data_3508"
+      }
+    },
+    "Logic_00015BB0": {
+      "symbols": [
+        "UpdateMiniLivestockProductDisplay"
+      ],
+      "exports": {
+        "UpdateMiniLivestockProductDisplay": "UpdateRoomLivestockProductDisplay"
+      },
+      "imports": {
+        "@185": "lbl_3_rodata_193C",
+        "lbl_1_rodata_1EB8": "lbl_3_rodata_1908",
+        "@94": "lbl_3_rodata_18D0",
+        "@186": "lbl_3_rodata_1940",
+        "@187": "lbl_3_rodata_190C",
+        "@188": "lbl_3_rodata_1944",
+        "lbl_1_rodata_1EF8": "lbl_3_rodata_1948",
+        "GetRoomPieceFlag": "GetRoomPieceFlagProxy",
+        "__vt__12FacilityFlag": "lbl_3_data_3508",
+        "lbl_1_rodata_1EFC": "lbl_3_rodata_194C"
+      }
+    },
+    "Logic_00016368": {
+      "symbols": [
+        "PollMiniSupplyChoice"
+      ],
+      "exports": {
+        "PollMiniSupplyChoice": "PollRoomSupplyChoice"
+      },
+      "imports": {
+        "lbl_1_rodata_1F10": "lbl_3_rodata_1960",
+        "miniObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    },
+    "Constants_00001938": {
+      "symbols": [
+        "@93",
+        "@185",
+        "@186",
+        "@188"
+      ],
+      "exports": {
+        "@93": "lbl_3_rodata_1938",
+        "@185": "lbl_3_rodata_193C",
+        "@186": "lbl_3_rodata_1940",
+        "@188": "lbl_3_rodata_1944"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    }
+  }
+}

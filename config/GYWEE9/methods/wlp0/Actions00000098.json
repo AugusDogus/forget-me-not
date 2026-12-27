@@ -1,0 +1,52 @@
+{
+  "source": "wlp0/methods/Actions00000098.cpp",
+  "units": {
+    "Actions_00000098": {
+      "symbols": [
+        "IsMinigameDialogueIdle"
+      ]
+    },
+    "Actions_000000F4": {
+      "symbols": [
+        "GetMinigameDialogueChoice"
+      ]
+    },
+    "Actions_00000538": {
+      "symbols": [
+        "QueueMinigameOverlay"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Actions_00002C3C": {
+      "symbols": [
+        "BeginTombIntro"
+      ]
+    },
+    "Actions_000036B0": {
+      "symbols": [
+        "ShowTombTimeoutDialogue"
+      ]
+    },
+    "Actions_00003744": {
+      "symbols": [
+        "ShowTombSuccessDialogue"
+      ]
+    },
+    "Actions_000055C4": {
+      "symbols": [
+        "BeginBoardTutorialIntro"
+      ]
+    },
+    "Actions_000056C4": {
+      "symbols": [
+        "AskToRepeatBoardTutorial"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

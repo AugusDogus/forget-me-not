@@ -1,0 +1,106 @@
+{
+  "source": "game/Singletons.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Singletons_8034915C": {
+      "symbols": [
+        "gDvdErrorScreen",
+        "gPreloadManager",
+        "gFishingManager",
+        "gDigGroundManager",
+        "roomActors",
+        "gFileUpdater"
+      ],
+      "align": {
+        ".sbss": 4
+      },
+      "exports": {
+        "gFishingManager": "gFishingManager"
+      }
+    },
+    "Singletons_80349178": {
+      "symbols": [
+        "gWildPlantManager",
+        "gMapMotion",
+        "gMapSoundListener",
+        "gBoardConsole",
+        "gBoardSearch",
+        "gBoardGame",
+        "gRoomObjects",
+        "gRuntimeState",
+        "gFishingSession"
+      ],
+      "exports": {
+        "gFishingSession": "gFishingSessionAlias"
+      }
+    },
+    "Singletons_803491A4": {
+      "symbols": [
+        "gAnimalActors",
+        "gEraseManager",
+        "gPathDataArchive",
+        "gParticleManager",
+        "gScreen"
+      ],
+      "align": {
+        ".sbss": 4
+      }
+    },
+    "Singletons_803491BC": {
+      "symbols": [
+        "gEventManager",
+        "gShadowManager",
+        "gDialogTask",
+        "gWindowAtlas",
+        "gSaveGame",
+        "gWind",
+        "gWeather",
+        "gRecordPlayer",
+        "gResidentManager",
+        "gTask8017617C",
+        "gSoundManager"
+      ],
+      "align": {
+        ".sbss": 4
+      }
+    },
+    "Singletons_803491EC": {
+      "symbols": [
+        "gOrderManager",
+        "gMessageBank",
+        "gMapItemObjects",
+        "gFieldManager",
+        "gOcclusionManager",
+        "gCropField"
+      ],
+      "align": {
+        ".sbss": 4
+      }
+    },
+    "Singletons_80349208": {
+      "symbols": [
+        "gSceneController",
+        "gCooking"
+      ]
+    },
+    "Singletons_80349218": {
+      "symbols": [
+        "gClock",
+        "gRoomView",
+        "gPanView",
+        "gFocusView",
+        "gScreenProjection",
+        "gFieldView",
+        "gItemGroups"
+      ]
+    },
+    "Singletons_80349238": {
+      "symbols": [
+        "gCamera"
+      ]
+    }
+  }
+}

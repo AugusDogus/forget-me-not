@@ -1,0 +1,234 @@
+{
+  "source": "wlp1/methods/Actions00028164.cpp",
+  "units": {
+    "Actions_00028164": {
+      "symbols": [
+        "LoadSeedShelfGraphics"
+      ],
+      "imports": {
+        "@9": "lbl_2_data_2688",
+        "@10": "lbl_2_data_2698",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "gFilesAlias": "gFiles",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc"
+      }
+    },
+    "Actions_00028324": {
+      "symbols": [
+        "GetSeedShelfResult"
+      ]
+    },
+    "Actions_000288C8": {
+      "symbols": [
+        "UpdateSeedShelfLabelAnimation"
+      ]
+    },
+    "Actions_00029840": {
+      "symbols": [
+        "InitializeSeedShelfAgc",
+        "init_fn_2_29840"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_00029D6C": {
+      "symbols": [
+        "LoadToolShelfGraphics"
+      ],
+      "imports": {
+        "@51": "lbl_2_data_2DA4",
+        "@52": "lbl_2_data_2DB4",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "gFilesAlias": "gFiles",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc"
+      }
+    },
+    "Actions_0002A44C": {
+      "symbols": [
+        "GetToolShelfResult"
+      ]
+    },
+    "Actions_0002A934": {
+      "symbols": [
+        "UpdateToolShelfArrows"
+      ]
+    },
+    "Actions_0002B298": {
+      "symbols": [
+        "ShowToolShelfCaption"
+      ]
+    },
+    "Actions_0002BDC4": {
+      "symbols": [
+        "InitializeToolShelfAgc",
+        "init_fn_2_2BDC4"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_0002BE5C": {
+      "symbols": [
+        "ConstructStallMenuSlot",
+        "SelectStall"
+      ]
+    },
+    "Actions_0002C128": {
+      "symbols": [
+        "DestroyStallMenuSlot"
+      ]
+    },
+    "Actions_0002C334": {
+      "symbols": [
+        "LoadStallMenuGraphics"
+      ],
+      "imports": {
+        "@117": "lbl_2_data_3088",
+        "@118": "lbl_2_data_3098",
+        "@119": "lbl_2_data_30A8",
+        "@120": "lbl_2_data_30BC",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "gFilesAlias": "gFiles",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc"
+      }
+    },
+    "Actions_0002CBC8": {
+      "symbols": [
+        "GetStallMenuResult"
+      ]
+    },
+    "Actions_0002CF00": {
+      "symbols": [
+        "UpdateStallMenuCursor"
+      ]
+    },
+    "Actions_0002D4A8": {
+      "symbols": [
+        "InitializeStallMenuGraphics",
+        "init_fn_2_2D4A8"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_0002DC7C": {
+      "symbols": [
+        "LoadAlarmMenuGraphics",
+        "ReleaseAlarmMenuGraphics"
+      ],
+      "imports": {
+        "@154": "lbl_2_data_31B8",
+        "@155": "lbl_2_data_31C4",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "gFilesAlias": "gFiles",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    },
+    "Actions_0002DE2C": {
+      "symbols": [
+        "GetAlarmMenuResult"
+      ]
+    },
+    "Actions_0002E7EC": {
+      "symbols": [
+        "RefreshAlarmToggle"
+      ]
+    },
+    "Actions_0002F02C": {
+      "symbols": [
+        "InitializeAlarmMenuAgc",
+        "init_fn_2_2F02C"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_0002F69C": {
+      "symbols": [
+        "ReleaseCalendarGraphics"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    },
+    "Actions_0002FB6C": {
+      "symbols": [
+        "GetCalendarResult"
+      ]
+    },
+    "Actions_00028164Data": {
+      "symbols": [
+        "@9",
+        "@10"
+      ],
+      "exports": {
+        "@9": "lbl_2_data_2688",
+        "@10": "lbl_2_data_2698"
+      },
+      "align": {
+        ".data": 4,
+        "@10": 4
+      }
+    },
+    "Actions_00029D6CData": {
+      "symbols": [
+        "@51",
+        "@52"
+      ],
+      "exports": {
+        "@51": "lbl_2_data_2DA4",
+        "@52": "lbl_2_data_2DB4"
+      },
+      "align": {
+        ".data": 4,
+        "@52": 4
+      }
+    },
+    "Actions_0002C334Data": {
+      "symbols": [
+        "@117",
+        "@118",
+        "@119",
+        "@120"
+      ],
+      "exports": {
+        "@117": "lbl_2_data_3088",
+        "@118": "lbl_2_data_3098",
+        "@119": "lbl_2_data_30A8",
+        "@120": "lbl_2_data_30BC"
+      },
+      "align": {
+        ".data": 4,
+        "@118": 4,
+        "@119": 4,
+        "@120": 4
+      }
+    },
+    "Actions_0002DC7CData": {
+      "symbols": [
+        "@154",
+        "@155"
+      ],
+      "exports": {
+        "@154": "lbl_2_data_31B8",
+        "@155": "lbl_2_data_31C4"
+      },
+      "align": {
+        ".data": 4,
+        "@155": 4
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

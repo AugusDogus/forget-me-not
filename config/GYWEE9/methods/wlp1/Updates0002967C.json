@@ -1,0 +1,19 @@
+{
+  "source": "wlp1/methods/Updates0002967C.cpp",
+  "units": {
+    "Updates_0002967C": {
+      "symbols": [
+        "HandleSeedShelfChoice"
+      ]
+    },
+    "Updates_0002A560": {
+      "symbols": [
+        "UpdateToolShelfInput"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

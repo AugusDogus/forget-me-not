@@ -1,0 +1,332 @@
+{
+  "source": "wlp1/methods/Actions000113E8.cpp",
+  "units": {
+    "Actions_000113E8": {
+      "symbols": [
+        "LoadRefrigeratorMenuResources"
+      ],
+      "imports": {
+        "@9": "lbl_2_data_D48",
+        "@10": "lbl_2_data_D5C",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "gFilesAlias": "gFiles",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc"
+      }
+    },
+    "Actions_000114E0": {
+      "symbols": [
+        "RegisterRefrigeratorControls"
+      ]
+    },
+    "Actions_000115A8": {
+      "symbols": [
+        "InitializeRefrigeratorMenuAgc",
+        "init_fn_2_115A8"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_000118F0": {
+      "symbols": [
+        "LoadFoodStorageMenuResources"
+      ],
+      "imports": {
+        "@25": "lbl_2_data_F00",
+        "@26": "lbl_2_data_F10",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "gFilesAlias": "gFiles",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc"
+      }
+    },
+    "Actions_000119E8": {
+      "symbols": [
+        "RegisterFoodStockControls"
+      ]
+    },
+    "Actions_00011AB0": {
+      "symbols": [
+        "InitializeFoodStorageMenuAgc",
+        "init_fn_2_11AB0"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_00011E68": {
+      "symbols": [
+        "LoadStoreShelfMenuResources"
+      ],
+      "imports": {
+        "@41": "lbl_2_data_10B0",
+        "@42": "lbl_2_data_10C0",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "gFilesAlias": "gFiles",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc"
+      }
+    },
+    "Actions_000121D4": {
+      "symbols": [
+        "SetShelfPageGroup"
+      ]
+    },
+    "Actions_00012618": {
+      "symbols": [
+        "InitializeStoreShelfMenuAgc",
+        "init_fn_2_12618"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_000128C8": {
+      "symbols": [
+        "LoadDairyShipmentMenuResources"
+      ],
+      "imports": {
+        "@78": "lbl_2_data_1270",
+        "@79": "lbl_2_data_1284",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "gFilesAlias": "gFiles",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc"
+      }
+    },
+    "Actions_00012D38": {
+      "symbols": [
+        "RequestDairyPageTransition",
+        "OnDairyPageZButton"
+      ],
+      "imports": {
+        "GetPackedArrayValue": "Get__11PackedArrayCFUl"
+      }
+    },
+    "Actions_00012FFC": {
+      "symbols": [
+        "InitializeDairyShipmentMenuAgc",
+        "init_fn_2_12FFC"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_00013334": {
+      "symbols": [
+        "LoadCropShipmentMenuResources"
+      ],
+      "imports": {
+        "@143": "lbl_2_data_1438",
+        "@144": "lbl_2_data_144C",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "gFilesAlias": "gFiles",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc"
+      }
+    },
+    "Actions_000138A8": {
+      "symbols": [
+        "SetCropPageGroup"
+      ]
+    },
+    "Actions_00013B10": {
+      "symbols": [
+        "RequestCropPageTransition",
+        "OnCropPageZButton"
+      ]
+    },
+    "Actions_00013E00": {
+      "symbols": [
+        "InitializeCropShipmentMenuAgc",
+        "init_fn_2_13E00"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_000145B0": {
+      "symbols": [
+        "LoadNameEntryMenuResources"
+      ],
+      "imports": {
+        "@204": "lbl_2_data_1AE8",
+        "@205": "lbl_2_data_1AF8",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "gFilesAlias": "gFiles",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc"
+      }
+    },
+    "Actions_00015044": {
+      "symbols": [
+        "DrawNameEntryText"
+      ]
+    },
+    "Actions_000151AC": {
+      "symbols": [
+        "BeginNameEntryInput"
+      ]
+    },
+    "Actions_00015368": {
+      "symbols": [
+        "PollNameEntryResult"
+      ]
+    },
+    "Actions_00015864": {
+      "symbols": [
+        "ResetNameEntryBuffer"
+      ]
+    },
+    "Actions_0001682C": {
+      "symbols": [
+        "ConstructDefaultMenuPicture"
+      ]
+    },
+    "Actions_000168B8": {
+      "symbols": [
+        "InitializeNameEntryMenuAgc",
+        "init_fn_2_168B8"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv"
+      }
+    },
+    "Actions_0001699C": {
+      "symbols": [
+        "OnRegisterTabButton",
+        "OnRegisterTabScroll",
+        "OnRegisterCellFocus",
+        "OnRegisterDateButton",
+        "OnRegisterPreviousPageButton",
+        "OnRegisterNextPageButton",
+        "OnRegisterCropShipmentButton",
+        "OnRegisterDairyShipmentButton",
+        "OnRegisterOrderButton",
+        "OnRegisterHelpButton"
+      ]
+    },
+    "Actions_00017610": {
+      "symbols": [
+        "LoadShopMenuResources"
+      ],
+      "imports": {
+        "@303": "lbl_2_data_1BE0",
+        "@304": "lbl_2_data_1BF0",
+        "@305": "lbl_2_data_1C00",
+        "@306": "lbl_2_data_1C14",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "gFilesAlias": "gFiles",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc"
+      }
+    },
+    "Actions_000113E8Data": {
+      "symbols": [
+        "@9",
+        "@10"
+      ],
+      "exports": {
+        "@9": "lbl_2_data_D48",
+        "@10": "lbl_2_data_D5C"
+      },
+      "align": {
+        ".data": 4,
+        "@10": 4
+      }
+    },
+    "Actions_000118F0Data": {
+      "symbols": [
+        "@25",
+        "@26"
+      ],
+      "exports": {
+        "@25": "lbl_2_data_F00",
+        "@26": "lbl_2_data_F10"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "Actions_00011E68Data": {
+      "symbols": [
+        "@41",
+        "@42"
+      ],
+      "exports": {
+        "@41": "lbl_2_data_10B0",
+        "@42": "lbl_2_data_10C0"
+      },
+      "align": {
+        ".data": 8,
+        "@42": 4
+      }
+    },
+    "Actions_000128C8Data": {
+      "symbols": [
+        "@78",
+        "@79"
+      ],
+      "exports": {
+        "@78": "lbl_2_data_1270",
+        "@79": "lbl_2_data_1284"
+      },
+      "align": {
+        ".data": 4,
+        "@79": 4
+      }
+    },
+    "Actions_00013334Data": {
+      "symbols": [
+        "@143",
+        "@144"
+      ],
+      "exports": {
+        "@143": "lbl_2_data_1438",
+        "@144": "lbl_2_data_144C"
+      },
+      "align": {
+        ".data": 8,
+        "@144": 4
+      }
+    },
+    "Actions_000145B0Data": {
+      "symbols": [
+        "@204",
+        "@205"
+      ],
+      "exports": {
+        "@204": "lbl_2_data_1AE8",
+        "@205": "lbl_2_data_1AF8"
+      },
+      "align": {
+        ".data": 4,
+        "@205": 4
+      }
+    },
+    "Actions_00017610Data": {
+      "symbols": [
+        "@303",
+        "@304",
+        "@305",
+        "@306"
+      ],
+      "exports": {
+        "@303": "lbl_2_data_1BE0",
+        "@304": "lbl_2_data_1BF0",
+        "@305": "lbl_2_data_1C00",
+        "@306": "lbl_2_data_1C14"
+      },
+      "align": {
+        ".data": 8,
+        "@304": 4,
+        "@305": 4,
+        "@306": 4
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "source": "wlp0/methods/Effects00017D58.cpp",
+  "units": {
+    "Effects_00017D58": {
+      "symbols": [
+        "ConstructBoardBorderLink"
+      ]
+    },
+    "Effects_00017E10": {
+      "symbols": [
+        "ConstructBoardEdgeLink"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O2,s -schedule on"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "source": "game/methods/Actions8011343C.c",
+  "units": {
+    "Actions_8011343C": {
+      "symbols": [
+        "AssignEventActorMaskBit"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

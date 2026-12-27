@@ -1,0 +1,38 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/os/OSResetSW.c",
+  "units": {
+    "OSResetSW": {
+      "symbols": [
+        "__OSResetSWInterruptHandler",
+        "OSGetResetButtonState",
+        "OSGetResetSwitchState"
+      ],
+      "imports": {
+        "Down": "Down",
+        "HoldDown": "HoldDown",
+        "HoldUp": "HoldUp",
+        "LastState": "lbl_80349660",
+        "ResetCallback": "ResetCallback"
+      }
+    },
+    "OSResetSW_sbss_80349658": {
+      "symbols": [
+        "ResetCallback",
+        "Down",
+        "LastState",
+        "HoldUp",
+        "HoldDown"
+      ],
+      "exports": {
+        "ResetCallback": "ResetCallback",
+        "Down": "Down",
+        "LastState": "lbl_80349660",
+        "HoldUp": "HoldUp",
+        "HoldDown": "HoldDown"
+      },
+      "align": {
+        "HoldUp": 8
+      }
+    }
+  }
+}

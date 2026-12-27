@@ -1,0 +1,58 @@
+{
+  "source": "game/methods/Actions800C3BB0.cpp",
+  "units": {
+    "Actions_800C3BB0": {
+      "symbols": [
+        "AdvanceBirdActionWithDeferredReply",
+        "AdvanceBirdActionWithoutReply"
+      ]
+    },
+    "Actions_800C7D74": {
+      "symbols": [
+        "PrepareCowForNightRest"
+      ]
+    },
+    "Actions_800CCF9C": {
+      "symbols": [
+        "GetCowPregnancyDays"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "GetGameTimeTotalDays": "TotalDays__8GameTimeCFv"
+      }
+    },
+    "Actions_800CE830": {
+      "symbols": [
+        "PlayCowArrivalReaction"
+      ]
+    },
+    "Actions_800CF358": {
+      "symbols": [
+        "PlayCowMedicineReaction"
+      ]
+    },
+    "Actions_800CF84C": {
+      "symbols": [
+        "BeginCowMilking"
+      ]
+    },
+    "Actions_800CFA1C": {
+      "symbols": [
+        "OpenCowCalvingDialogue"
+      ]
+    },
+    "Actions_800CFB98": {
+      "symbols": [
+        "ResumeCowAfterCalvingDialogue"
+      ]
+    },
+    "Actions_800CFF4C": {
+      "symbols": [
+        "PlayStoredCowResponse"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

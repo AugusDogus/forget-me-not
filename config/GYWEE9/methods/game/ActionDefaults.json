@@ -1,0 +1,50 @@
+{
+  "source": "game/ActionDefaults.c",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "EmptyActionPair": {
+      "symbols": [
+        "emptyActionFirst",
+        "emptyActionSecond"
+      ],
+      "exports": {
+        "emptyActionFirst": "lbl_8034CC68",
+        "emptyActionSecond": "lbl_8034CC6C"
+      }
+    },
+    "ActionArgumentDefaults": {
+      "symbols": [
+        "actionPair",
+        "actionTriplePair",
+        "actionTripleThird",
+        "alternateActionPair"
+      ],
+      "exports": {
+        "actionPair": "defaultResidentActionPair",
+        "actionTriplePair": "defaultActionTriplePair",
+        "actionTripleThird": "defaultActionTripleThird",
+        "alternateActionPair": "lbl_8034CCB8"
+      },
+      "align": {
+        "actionTriplePair": 4,
+        "alternateActionPair": 4
+      }
+    },
+    "WildlifeScoreDefault": {
+      "symbols": [
+        "wildlifeScore"
+      ],
+      "exports": {
+        "wildlifeScore": "lbl_8034CF60"
+      }
+    },
+    "RouteStepDefault": {
+      "symbols": [
+        "initialRouteStep"
+      ],
+      "exports": {
+        "initialRouteStep": "lbl_8034CF80"
+      }
+    }
+  }
+}

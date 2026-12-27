@@ -1,0 +1,87 @@
+{
+  "source": "wlp0/methods/Adjust0002.cpp",
+  "units": {
+    "Adjust_00010818": {
+      "symbols": [
+        "@24@Dispatch__13Entry_1_10818Fv",
+        "@580@16@Dispatch__13Entry_1_10820Fv",
+        "@48@Dispatch__13Entry_1_10834Fv",
+        "@112@Dispatch__13Entry_1_1083CFv",
+        "@136@Dispatch__13Entry_1_10844Fv",
+        "@136@Dispatch__13Entry_1_1084CFv",
+        "@160@Dispatch__13Entry_1_10854Fv",
+        "@184@Dispatch__13Entry_1_1085CFv",
+        "@112@Dispatch__13Entry_1_10864Fv",
+        "@24@Dispatch__13Entry_1_1086CFv",
+        "@540@16@Dispatch__13Entry_1_10874Fv",
+        "@48@Dispatch__13Entry_1_10888Fv",
+        "@112@Dispatch__13Entry_1_10890Fv",
+        "@136@Dispatch__13Entry_1_10898Fv",
+        "@136@Dispatch__13Entry_1_108A0Fv",
+        "@160@Dispatch__13Entry_1_108A8Fv",
+        "@184@Dispatch__13Entry_1_108B0Fv",
+        "@112@Dispatch__13Entry_1_108B8Fv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_1_10818Fv": "DestroyDrinkPlayer",
+        "Dispatch__13Entry_1_10820Fv": "DestroyDrinkPlayer",
+        "Dispatch__13Entry_1_10834Fv": "DestroyDrinkPlayer",
+        "Dispatch__13Entry_1_1083CFv": "UpdateDrinkPlayer",
+        "Dispatch__13Entry_1_10844Fv": "DrawDrinkPlayer",
+        "Dispatch__13Entry_1_1084CFv": "DestroyDrinkPlayer",
+        "Dispatch__13Entry_1_10854Fv": "DestroyDrinkPlayer",
+        "Dispatch__13Entry_1_1085CFv": "DestroyDrinkPlayer",
+        "Dispatch__13Entry_1_10864Fv": "DestroyDrinkPlayer",
+        "Dispatch__13Entry_1_1086CFv": "DestroyDrinkGuide",
+        "Dispatch__13Entry_1_10874Fv": "DestroyDrinkGuide",
+        "Dispatch__13Entry_1_10888Fv": "DestroyDrinkGuide",
+        "Dispatch__13Entry_1_10890Fv": "UpdateDrinkGuide",
+        "Dispatch__13Entry_1_10898Fv": "DrawDrinkGuide",
+        "Dispatch__13Entry_1_108A0Fv": "DestroyDrinkGuide",
+        "Dispatch__13Entry_1_108A8Fv": "DestroyDrinkGuide",
+        "Dispatch__13Entry_1_108B0Fv": "DestroyDrinkGuide",
+        "Dispatch__13Entry_1_108B8Fv": "DestroyDrinkGuide"
+      },
+      "exports": {
+        "@24@Dispatch__13Entry_1_10818Fv": "fn_1_10818",
+        "@580@16@Dispatch__13Entry_1_10820Fv": "fn_1_10820",
+        "@48@Dispatch__13Entry_1_10834Fv": "fn_1_10834",
+        "@112@Dispatch__13Entry_1_1083CFv": "fn_1_1083C",
+        "@136@Dispatch__13Entry_1_10844Fv": "fn_1_10844",
+        "@136@Dispatch__13Entry_1_1084CFv": "fn_1_1084C",
+        "@160@Dispatch__13Entry_1_10854Fv": "fn_1_10854",
+        "@184@Dispatch__13Entry_1_1085CFv": "fn_1_1085C",
+        "@112@Dispatch__13Entry_1_10864Fv": "fn_1_10864",
+        "@24@Dispatch__13Entry_1_1086CFv": "fn_1_1086C",
+        "@540@16@Dispatch__13Entry_1_10874Fv": "fn_1_10874",
+        "@48@Dispatch__13Entry_1_10888Fv": "fn_1_10888",
+        "@112@Dispatch__13Entry_1_10890Fv": "fn_1_10890",
+        "@136@Dispatch__13Entry_1_10898Fv": "fn_1_10898",
+        "@136@Dispatch__13Entry_1_108A0Fv": "fn_1_108A0",
+        "@160@Dispatch__13Entry_1_108A8Fv": "fn_1_108A8",
+        "@184@Dispatch__13Entry_1_108B0Fv": "fn_1_108B0",
+        "@112@Dispatch__13Entry_1_108B8Fv": "fn_1_108B8"
+      }
+    },
+    "Adjust_00012F68": {
+      "symbols": [
+        "@24@Dispatch__13Entry_1_12F68Fv",
+        "@24@Dispatch__13Entry_1_12F70Fv",
+        "@48@Dispatch__13Entry_1_12F78Fv",
+        "@72@Dispatch__13Entry_1_12F80Fv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_1_12F68Fv": "DrawBoardDisplay",
+        "Dispatch__13Entry_1_12F70Fv": "DestroyBoardDisplay",
+        "Dispatch__13Entry_1_12F78Fv": "DestroyBoardDisplay",
+        "Dispatch__13Entry_1_12F80Fv": "DestroyBoardDisplay"
+      },
+      "exports": {
+        "@24@Dispatch__13Entry_1_12F68Fv": "fn_1_12F68",
+        "@24@Dispatch__13Entry_1_12F70Fv": "fn_1_12F70",
+        "@48@Dispatch__13Entry_1_12F78Fv": "fn_1_12F78",
+        "@72@Dispatch__13Entry_1_12F80Fv": "fn_1_12F80"
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "source": "shared/methods/Logic8038B2C8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0002A328": {
+      "symbols": [
+        "UpdateMiniStallFeedModel"
+      ],
+      "imports": {
+        "__vt__12FacilityFlag": "lbl_1_data_DC0",
+        "miniObjectFacilityTable": "lbl_1_data_63F0"
+      }
+    }
+  }
+}

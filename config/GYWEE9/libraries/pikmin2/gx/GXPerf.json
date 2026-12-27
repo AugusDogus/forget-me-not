@@ -1,0 +1,25 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/gx/GXPerf.c",
+  "units": {
+    "GXPerf": {
+      "symbols": [
+        "GXSetGPMetric",
+        "GXClearGPMetric"
+      ],
+      "imports": {
+        "@144": "jumptable_802E21FC",
+        "@145": "jumptable_802E21A0"
+      }
+    },
+    "GXPerf_data_802E21A0": {
+      "symbols": [
+        "@145",
+        "@144"
+      ],
+      "exports": {
+        "@145": "jumptable_802E21A0",
+        "@144": "jumptable_802E21FC"
+      }
+    }
+  }
+}

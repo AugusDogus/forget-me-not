@@ -1,0 +1,117 @@
+{
+  "source": "game/methods/Logic80180A18.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "ParticleDefaults": {
+      "symbols": [
+        ".rodata"
+      ],
+      "exports": {
+        "heightBlock": "lbl_8026AAB0",
+        "particleCallbacks": "lbl_8026AB3C"
+      }
+    },
+    "Logic_80180A18": {
+      "symbols": [
+        "Clear__12ParticleBankFv"
+      ],
+      "exports": {
+        "Clear__12ParticleBankFv": "ClearParticleBank"
+      }
+    },
+    "Logic_80180A88": {
+      "symbols": [
+        "__ct__15ParticleManagerFv"
+      ],
+      "imports": {
+        "__ct__12ParticleBankFv": "ConstructParticleBank",
+        "__dt__12ParticleBankFv": "DestroyParticleBank",
+        "...rodata.0": "lbl_8026AAB0",
+        "InitializeParticleGenerators": "psInitGenerators",
+        "InitializeParticleTransformPool": "psInitAppSRT",
+        "StartJointParticleGenerator": "psStartGeneratorJObj",
+        "SetParticleBillboardCamera": "psSetBillboardCamera",
+        "SetParticleCallbackTable": "psSetCallbackTable",
+        "SetJointDisplayParticleCallback": "HSD_JObjSetSPtclCallback"
+      }
+    },
+    "Logic_80180BF4": {
+      "symbols": [
+        "LoadParticleBank",
+        "@130"
+      ],
+      "imports": {
+        "InitializeParticleDataBank": "psInitDataBank"
+      },
+      "exports": {
+        "@130": "lbl_803489A4"
+      },
+      "align": {
+        ".sdata": 4
+      }
+    },
+    "Logic_80180FD0": {
+      "symbols": [
+        "SetParticleCallback"
+      ]
+    },
+    "Logic_801826E0": {
+      "symbols": [
+        "UpdateAgcWindowTransition",
+        "windowLayoutFile",
+        "windowTextureFile",
+        "__vt__11WindowAtlas"
+      ],
+      "exports": {
+        "windowLayoutFile": "lbl_802CA0C0",
+        "windowTextureFile": "lbl_802CA0CC",
+        "__vt__11WindowAtlas": "lbl_802CA0D8"
+      },
+      "imports": {
+        "__dt__11WindowAtlasFv": "fn_80184850"
+      },
+      "align": {
+        ".data": 8,
+        "windowTextureFile": 4,
+        "__vt__11WindowAtlas": 4
+      }
+    },
+    "Logic_80184600": {
+      "symbols": [
+        "ComputeAgcWindowBounds"
+      ],
+      "imports": {
+        "@240": "lbl_8034BB80",
+        "@241": "lbl_8034BB94",
+        "@242": "lbl_8034BB98"
+      }
+    },
+    "Logic_80184850": {
+      "symbols": [
+        "__dt__11WindowAtlasFv"
+      ],
+      "exports": {
+        "__dt__11WindowAtlasFv": "fn_80184850"
+      },
+      "imports": {
+        "__vt__11WindowAtlas": "lbl_802CA0D8"
+      }
+    },
+    "Constants_8034BB94": {
+      "symbols": [
+        "@241",
+        "@242"
+      ],
+      "exports": {
+        "@241": "lbl_8034BB94",
+        "@242": "lbl_8034BB98"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

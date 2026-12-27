@@ -1,0 +1,33 @@
+{
+  "source": "libs/kero/src/MSL/abort_exit.c",
+  "units": {
+    "abort_exit_802365BC": {
+      "symbols": [
+        "exit"
+      ],
+      "imports": {
+        "__atexit_funcs": "__atexit_funcs_803465B8",
+        "__atexit_curr_func": "__atexit_curr_func_80349E0C"
+      }
+    },
+    "abort_exit_bss_803465B8": {
+      "symbols": [
+        "__atexit_funcs"
+      ],
+      "exports": {
+        "__atexit_funcs": "__atexit_funcs_803465B8"
+      }
+    },
+    "abort_exit_sbss_80349E08": {
+      "symbols": [
+        "__aborting",
+        "__atexit_curr_func",
+        "__stdio_exit",
+        "__console_exit"
+      ],
+      "exports": {
+        "__atexit_curr_func": "__atexit_curr_func_80349E0C"
+      }
+    }
+  }
+}

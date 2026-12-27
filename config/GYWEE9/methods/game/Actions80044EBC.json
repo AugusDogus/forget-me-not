@@ -1,0 +1,142 @@
+{
+  "source": "game/methods/Actions80044EBC.cpp",
+  "units": {
+    "Actions_80044EBC": {
+      "symbols": [
+        "SyncRiderWithHorse"
+      ]
+    },
+    "Actions_80046250": {
+      "symbols": [
+        "AwaitBlockedExitReply"
+      ]
+    },
+    "Actions_80047AF0": {
+      "symbols": [
+        "OpenDigFindDialogue"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_80047F9C": {
+      "symbols": [
+        "PlayFishingWaitMotion"
+      ]
+    },
+    "Actions_80048070": {
+      "symbols": [
+        "PlayMissedFishReelMotion"
+      ]
+    },
+    "Actions_80048120": {
+      "symbols": [
+        "PlayHookedFishReelMotion"
+      ]
+    },
+    "Actions_80048184": {
+      "symbols": [
+        "PlayFishingCatchMotion"
+      ]
+    },
+    "Actions_8004870C": {
+      "symbols": [
+        "PlayFishingSessionTransitionPose"
+      ]
+    },
+    "Actions_80048770": {
+      "symbols": [
+        "RestoreFishingSessionHeldModel",
+        "RefreshFishingSessionExpression"
+      ]
+    },
+    "Actions_80048850": {
+      "symbols": [
+        "ForwardFishingSessionCommands",
+        "SetFishingSessionActionMask",
+        "UpdateFishingSessionMovement"
+      ]
+    },
+    "Actions_80049FA0": {
+      "symbols": [
+        "UpdatePlayerCarryExpression"
+      ]
+    },
+    "Actions_8004B018": {
+      "symbols": [
+        "StopPlayerUntilResumeEvent"
+      ]
+    },
+    "Actions_8004B048": {
+      "symbols": [
+        "StopPlayerBeforeRoomExit"
+      ]
+    },
+    "Actions_8004B9E4": {
+      "symbols": [
+        "ResetPlayerStatusGauges",
+        "SchedulePlayerShortRest"
+      ],
+      "imports": {
+        "AddGameTimeSeconds": "AddSeconds__8GameTimeFUl"
+      }
+    },
+    "Actions_8004BD08": {
+      "symbols": [
+        "ApplyHungerMoodPenalty"
+      ]
+    },
+    "Actions_8004C1A8": {
+      "symbols": [
+        "ScheduleNormalPlayerSleep"
+      ],
+      "imports": {
+        "AddGameTimeSeconds": "AddSeconds__8GameTimeFUl"
+      }
+    },
+    "Actions_8004C5E0": {
+      "symbols": [
+        "ApplyNormalPlayerSleep"
+      ],
+      "imports": {
+        "AddGameTimeSeconds": "AddSeconds__8GameTimeFUl"
+      }
+    },
+    "Actions_8004C9B0": {
+      "symbols": [
+        "AcknowledgePlayerSleepinessWarning"
+      ]
+    },
+    "Actions_8004CA04": {
+      "symbols": [
+        "CheckPlayerStaminaWarning20",
+        "CheckPlayerStaminaWarning40",
+        "IsPlayerStaminaBelow30",
+        "CheckPlayerHungerWarning"
+      ]
+    },
+    "Actions_8004CC14": {
+      "symbols": [
+        "GetFullnessLossStaminaFactor",
+        "GetStaminaCostFullnessFactor",
+        "GetStaminaRecoveryFullnessFactor",
+        "GetStaminaCostMoodFactor",
+        "GetStaminaRecoveryMoodFactor"
+      ]
+    },
+    "Actions_8004DAA4": {
+      "symbols": [
+        "SetPlayerActionSkillGroup"
+      ]
+    },
+    "Actions_8004E214": {
+      "symbols": [
+        "GetStaminaEffectPercent",
+        "GetStaminaWarningIconPercent"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

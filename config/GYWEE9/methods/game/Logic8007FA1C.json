@@ -1,0 +1,40 @@
+{
+  "source": "game/methods/Logic8007FA1C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8007FA1C": {
+      "symbols": [
+        "SetEventActorHeading"
+      ],
+      "imports": {
+        "@16": "lbl_8034A5A8"
+      }
+    },
+    "Logic_8007FB54": {
+      "symbols": [
+        "AppendEventActorWaypoint"
+      ]
+    },
+    "Logic_8007FC14": {
+      "symbols": [
+        "StartEventActorPathWithSpeedId"
+      ]
+    },
+    "Logic_8007FD64": {
+      "symbols": [
+        "StartEventActorTurn"
+      ],
+      "imports": {
+        "@16": "lbl_8034A5A8"
+      }
+    },
+    "Logic_80080428": {
+      "symbols": [
+        "PlayDefaultEventDogMotion"
+      ]
+    }
+  }
+}

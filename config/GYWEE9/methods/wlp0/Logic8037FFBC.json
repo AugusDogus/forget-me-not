@@ -1,0 +1,42 @@
+{
+  "source": "shared/methods/Logic8037FFBC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0001F01C": {
+      "symbols": [
+        "ReleaseRoomResources"
+      ],
+      "imports": {
+        "Release__11MapLightingFv": "fn_1_222E4",
+        "Release__12RoomLightingFv": "fn_1_21BEC"
+      }
+    },
+    "Logic_000204A8": {
+      "symbols": [
+        "BeginUpdate__10RoomObjectFUl"
+      ],
+      "exports": {
+        "BeginUpdate__10RoomObjectFUl": "fn_1_204A8"
+      },
+      "imports": {
+        "@99": "lbl_1_rodata_1CCC",
+        "__vc__14RoomPieceFlagsFUl": "GetRoomPieceFlag",
+        "__vt__13RoomPieceFlag": "lbl_1_data_DC0"
+      }
+    },
+    "RoomPieceOpacity": {
+      "symbols": [
+        "@99"
+      ],
+      "exports": {
+        "@99": "lbl_1_rodata_1CCC"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    }
+  }
+}

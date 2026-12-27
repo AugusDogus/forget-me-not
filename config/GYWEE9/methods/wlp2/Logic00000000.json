@@ -1,0 +1,134 @@
+{
+  "source": "wlp2/methods/Logic00000000.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00000000": {
+      "symbols": [
+        "__ct__9SceneRoomFUl"
+      ],
+      "exports": {
+        "__ct__9SceneRoomFUl": "fn_3_0"
+      },
+      "imports": {
+        "__ct__9RoomStateFl": "ConstructSceneState",
+        "__vt__9SceneRoom": "lbl_3_data_A14",
+        "@586": "lbl_3_data_7D8",
+        "__ct__7RoomMapFv": "fn_80027A4C",
+        "__ct__10RoomObjectFv": "fn_3_3864",
+        "__ct__10RoomCameraFv": "fn_8008558C",
+        "@587": "lbl_3_rodata_14",
+        "__ct__9RoomGuestFlllll": "fn_8015DFF8",
+        "__ct__11RoomVisitorFlll": "fn_80166988",
+        "__ct__10RoomPlayerFl": "fn_8002FDF8",
+        "__ct__11RoomSessionFv": "fn_80007114",
+        "__ct__13RoomInventoryFv": "ConstructEffectManager",
+        "__ct__13RoomActorTaskFl": "fn_80011944",
+        "__ct__9RoomExtraFlll": "fn_3_1E69C",
+        "position$371": "lbl_3_rodata_0",
+        "@588": "lbl_3_rodata_18",
+        "@589": "lbl_3_rodata_1C",
+        "__ct__10RoomEffectFl3VecPvff": "fn_8008B46C",
+        "@590": "lbl_3_rodata_20",
+        "@591": "lbl_3_rodata_24",
+        "@592": "lbl_3_rodata_28",
+        "@399": "lbl_3_rodata_10",
+        "@398": "lbl_3_rodata_C",
+        "roomCameraPreset": "lbl_3_data_30",
+        "roomShots": "lbl_3_data_74",
+        "excavationShots": "lbl_3_data_77C",
+        "@402": "lbl_3_data_7CC"
+      }
+    },
+    "Logic_000009B0": {
+      "symbols": [
+        "__dt__9SceneRoomFv"
+      ],
+      "exports": {
+        "__dt__9SceneRoomFv": "fn_3_9B0"
+      },
+      "imports": {
+        "__vt__9SceneRoom": "lbl_3_data_A14",
+        "__dt__13RoomInventoryFv": "DestroyEffectManager",
+        "__dt__11RoomSessionFv": "fn_800071E8",
+        "__vt__9RoomState": "lbl_3_data_A2C"
+      }
+    },
+    "Data_000007D8": {
+      "symbols": [
+        "@586"
+      ],
+      "exports": {
+        "@586": "lbl_3_data_7D8"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Vtables_00000A14": {
+      "symbols": [
+        "__vt__9SceneRoom",
+        "__vt__9RoomState"
+      ],
+      "exports": {
+        "__vt__9SceneRoom": "lbl_3_data_A14",
+        "__vt__9RoomState": "lbl_3_data_A2C"
+      },
+      "imports": {
+        "__dt__9SceneRoomFv": "fn_3_9B0",
+        "Leave__9SceneRoomFv": "LeaveRoomScene",
+        "BeginFrame__9RoomStateFUl": "BeginRoomStateFrame",
+        "EndFrame__9SceneRoomFUl": "EndRoomSceneFrame",
+        "__dt__9RoomStateFv": "fn_3_D24",
+        "Leave__9RoomStateFv": "LeaveRoomState",
+        "EndFrame__9RoomStateFUl": "EndRoomStateFrame"
+      }
+    },
+    "Constants_00000000": {
+      "symbols": [
+        "position$371",
+        "@398",
+        "@399",
+        "@587",
+        "@588",
+        "@589",
+        "@590",
+        "@591",
+        "@592"
+      ],
+      "exports": {
+        "position$371": "lbl_3_rodata_0",
+        "@398": "lbl_3_rodata_C",
+        "@399": "lbl_3_rodata_10",
+        "@587": "lbl_3_rodata_14",
+        "@588": "lbl_3_rodata_18",
+        "@589": "lbl_3_rodata_1C",
+        "@590": "lbl_3_rodata_20",
+        "@591": "lbl_3_rodata_24",
+        "@592": "lbl_3_rodata_28"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "RoomCameraSettings": {
+      "symbols": [
+        "roomCameraPreset",
+        "roomShots",
+        "excavationShots",
+        "@402"
+      ],
+      "exports": {
+        "roomCameraPreset": "lbl_3_data_30",
+        "roomShots": "lbl_3_data_74",
+        "excavationShots": "lbl_3_data_77C",
+        "@402": "lbl_3_data_7CC"
+      },
+      "imports": {
+        "WaitForFade__9RoomStateFv": "WaitForSceneFade"
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "source": "game/CropPlotSettings.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "CropPlotSettings": {
+      "symbols": [
+        ".sdata"
+      ],
+      "exports": {
+        "produceExpiryMinMinutes": "lbl_80346ED0",
+        "produceExpiryMaxMinutes": "lbl_80346ED4",
+        "firstGridStartX": "lbl_80346ED8",
+        "secondGridStartX": "lbl_80346EDC",
+        "thirdGridStartX": "lbl_80346EE0",
+        "sharedGridStartZ": "lbl_80346EE4",
+        "firstGridY": "lbl_80346EE8",
+        "secondGridY": "lbl_80346EEC",
+        "thirdGridY": "lbl_80346EF0",
+        "smallGridStartX": "lbl_80346EF4",
+        "smallGridStartZ": "lbl_80346EF8",
+        "smallGridY": "lbl_80346EFC"
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "source": "wlp1/methods/Logic00044E00.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00044E00": {
+      "symbols": [
+        "RunMovieReadThread"
+      ]
+    },
+    "Logic_00045184": {
+      "symbols": [
+        "DecodeStreamedMovieVideo"
+      ]
+    },
+    "Logic_0004524C": {
+      "symbols": [
+        "DecodePreloadedMovieVideo"
+      ]
+    },
+    "Logic_0004537C": {
+      "symbols": [
+        "DecodeMovieVideoFrame"
+      ],
+      "imports": {
+        "movieFirstVideoFrame": "lbl_2_bss_3770"
+      }
+    },
+    "Logic_00045718": {
+      "symbols": [
+        "DecodePreloadedMovieAudio"
+      ]
+    },
+    "Logic_000457BC": {
+      "symbols": [
+        "DecodeMovieAudioFrame"
+      ]
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "source": "game/methods/Actions80005B20.cpp",
+  "units": {
+    "Actions_800065A4": {
+      "symbols": [
+        "Transfer__18MapItemDataManagerFPv"
+      ],
+      "exports": {
+        "Transfer__18MapItemDataManagerFPv": "SerializeMapItemData"
+      }
+    },
+    "Actions_8000766C": {
+      "symbols": [
+        "ReserveMapDropActorId",
+        "ReleaseMapDropActorId"
+      ]
+    },
+    "Actions_80007920": {
+      "symbols": [
+        "FreeMapItemIdStack"
+      ]
+    },
+    "Actions_80007FCC": {
+      "symbols": [
+        "GetMapItemEntityTarget"
+      ]
+    },
+    "Actions_80008480": {
+      "symbols": [
+        "UpdateMapItemMotion"
+      ]
+    },
+    "Actions_80008ED4": {
+      "symbols": [
+        "AwaitMapDropDialogueTrigger"
+      ]
+    },
+    "Actions_8000F9D4": {
+      "symbols": [
+        "SetMenuItemSelection",
+        "GetMenuItemSelection"
+      ]
+    },
+    "Actions_8000FB5C": {
+      "symbols": [
+        "IsCalfKind",
+        "IsYoungCattleKind",
+        "@78",
+        "@93"
+      ],
+      "exports": {
+        "@78": "jumptable_80297D08",
+        "@93": "jumptable_80297D58"
+      }
+    },
+    "Actions_8000FD90": {
+      "symbols": [
+        "SpouseIndex"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

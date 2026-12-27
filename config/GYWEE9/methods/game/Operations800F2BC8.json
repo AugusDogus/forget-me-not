@@ -1,0 +1,126 @@
+{
+  "source": "game/methods/Operations800F2BC8.cpp",
+  "units": {
+    "Operations_800F2BC8": {
+      "symbols": [
+        "ShowRucksackSlotHelp"
+      ]
+    },
+    "Operations_800F34B8": {
+      "symbols": [
+        "LoadRucksackResources"
+      ],
+      "imports": {
+        "@55": "lbl_802BBC54",
+        "gFilesAlias": "gFiles",
+        "@56": "lbl_802BBC64",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc"
+      }
+    },
+    "Operations_800F4F78": {
+      "symbols": [
+        "CancelRucksackWindowSelection"
+      ]
+    },
+    "Operations_800F50D8": {
+      "symbols": [
+        "InitializeRucksackAgc",
+        "init_fn_800F50D8",
+        "@55",
+        "@56"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv",
+        "DestroyAgc": "__dt__3AgcFv"
+      },
+      "exports": {
+        "@55": "lbl_802BBC54",
+        "@56": "lbl_802BBC64"
+      },
+      "align": {
+        ".data": 4,
+        "@56": 4
+      }
+    },
+    "Operations_800F5A4C": {
+      "symbols": [
+        "LoadMapMenuResources"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "@98": "lbl_803477D8",
+        "@99": "lbl_803477E0",
+        "SetAgcResources": "Set__3AgcFP9AgcHeaderP14TexturePalette",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "LoadDisplayTexturePalette": "LoadTexturePalette__FPP14TexturePalettePCc"
+      }
+    },
+    "Operations_800F606C": {
+      "symbols": [
+        "BeginMapMenuUpdate"
+      ],
+      "imports": {
+        "@131": "jumptable_802BBE94"
+      }
+    },
+    "Operations_800F7170": {
+      "symbols": [
+        "InitializeMapMenuAgc",
+        "init_fn_800F7170"
+      ],
+      "imports": {
+        "ConstructAgcResource": "__ct__3AgcFv",
+        "DestroyAgc": "__dt__3AgcFv"
+      }
+    },
+    "Operations_800FB5A4": {
+      "symbols": [
+        "ConstructMessageFormatter"
+      ]
+    },
+    "Operations_800FB910": {
+      "symbols": [
+        "MeasureLineMessageToken"
+      ],
+      "imports": {
+        "GetMessageTokenArgument": "Argument__7MessageCFPCUcl"
+      }
+    },
+    "Operations_800FBAD4": {
+      "symbols": [
+        "MeasureStructureMessageToken"
+      ],
+      "imports": {
+        "GetMessageTokenArgument": "Argument__7MessageCFPCUcl"
+      }
+    },
+    "Operations_800FC698": {
+      "symbols": [
+        "ConstructNumberFormatter"
+      ]
+    },
+    "Operations_800FCA98": {
+      "symbols": [
+        "ConstructTextBuffer",
+        "ConstructTextBufferFromMessage"
+      ]
+    },
+    "MapMenuSwitch": {
+      "symbols": [
+        "@131"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "@131": "jumptable_802BBE94"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

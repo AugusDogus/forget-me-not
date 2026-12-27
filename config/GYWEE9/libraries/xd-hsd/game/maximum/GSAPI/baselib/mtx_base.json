@@ -1,0 +1,44 @@
+{
+  "source": "libs/xd/src/game/maximum/GSAPI/baselib/mtx_base.cpp",
+  "extra_cflags": [
+    "-lang=c"
+  ],
+  "units": {
+    "mtx_base_8021507C": {
+      "symbols": [
+        "HSD_MtxInverseConcat"
+      ],
+      "imports": {
+        "@98": "lbl_8034C440",
+        "@99": "lbl_8034C444"
+      }
+    },
+    "mtx_base_802157CC": {
+      "symbols": [
+        "HSD_MtxGetRotationMtx"
+      ],
+      "exports": {
+        "HSD_MtxGetRotationMtx": "fn_802157CC"
+      },
+      "imports": {
+        "@98": "lbl_8034C440"
+      }
+    },
+    "mtx_base_80215FF8": {
+      "symbols": [
+        "HSD_MkRotationMtx"
+      ],
+      "imports": {
+        "@98": "lbl_8034C440"
+      }
+    },
+    "mtx_base_sdata2_8034C468": {
+      "symbols": [
+        "@366"
+      ],
+      "exports": {
+        "@366": "lbl_8034C468"
+      }
+    }
+  }
+}

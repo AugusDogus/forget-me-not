@@ -1,0 +1,126 @@
+{
+  "source": "game/methods/Logic800D5DDC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_800D5DDC": {
+      "symbols": [
+        "__ct__10CropLedgerFv",
+        "__vt__10CropLedger",
+        "__vt__11SpeciesMask"
+      ],
+      "exports": {
+        "__ct__10CropLedgerFv": "fn_800D5DDC",
+        "__vt__10CropLedger": "lbl_802B9EF0",
+        "__vt__11SpeciesMask": "lbl_802B9F54"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__11BitMask<11>": "__vt__10BitMask<3>",
+        "__dt__10CropLedgerFv": "DestroyCropLedger",
+        "BeginUpdate__10CropLedgerFUl": "BeginCropLedgerUpdate",
+        "@24@__dt__10CropLedgerFv": "fn_800D692C",
+        "@48@__dt__10CropLedgerFv": "fn_800D6934",
+        "@72@__dt__10CropLedgerFv": "fn_800D693C",
+        "Serialize__10CropLedgerFPv": "SerializeCropLedger",
+        "@172@4@__dt__10CropLedgerFv": "fn_800D6958",
+        "@172@4@Serialize__10CropLedgerFPv": "fn_800D6944",
+        "__dt__11SpeciesMaskFv": "fn_800D60A4"
+      }
+    },
+    "Logic_800D6124": {
+      "symbols": [
+        "__dt__10CropLedgerFv"
+      ],
+      "exports": {
+        "__dt__10CropLedgerFv": "DestroyCropLedger"
+      },
+      "imports": {
+        "__vt__10CropLedger": "lbl_802B9EF0",
+        "__vt__11SpeciesMask": "lbl_802B9F54",
+        "__vt__11BitMask<11>": "__vt__10BitMask<3>",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Logic_800D63B0": {
+      "symbols": [
+        "UpdateSeasonalHybridPoints"
+      ],
+      "imports": {
+        "@226": "lbl_8034AB30",
+        "@224": "lbl_8034AB28",
+        "seasonalFactor": "lbl_802510B8"
+      }
+    },
+    "Logic_800D64C4": {
+      "symbols": [
+        "EaseCropDialoguePoints"
+      ],
+      "imports": {
+        "@226": "lbl_8034AB30",
+        "@304": "lbl_8034AB38",
+        "@305": "lbl_8034AB40",
+        "@306": "lbl_8034AB48"
+      }
+    },
+    "Logic_800D6738": {
+      "symbols": [
+        "DecayCropAppraisalGauge"
+      ]
+    },
+    "Logic_800D67C0": {
+      "symbols": [
+        "RecordCropSpecies"
+      ],
+      "imports": {
+        "GetCropSpecies": "Species__8CropItemCFv",
+        "__vc__11SpeciesMaskFUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "Logic_800D6830": {
+      "symbols": [
+        "HasRecordedCropSpecies"
+      ],
+      "imports": {
+        "GetCropSpecies": "Species__8CropItemCFv",
+        "__vc__11SpeciesMaskFUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "CropSeasonFactors": {
+      "symbols": [
+        "seasonalFactor"
+      ],
+      "exports": {
+        "seasonalFactor": "lbl_802510B8"
+      }
+    },
+    "Constants_8034AB28": {
+      "symbols": [
+        "@224"
+      ],
+      "exports": {
+        "@224": "lbl_8034AB28"
+      }
+    },
+    "Constants_8034AB30": {
+      "symbols": [
+        "@226",
+        "@304",
+        "@305",
+        "@306"
+      ],
+      "exports": {
+        "@226": "lbl_8034AB30",
+        "@304": "lbl_8034AB38",
+        "@305": "lbl_8034AB40",
+        "@306": "lbl_8034AB48"
+      }
+    }
+  }
+}

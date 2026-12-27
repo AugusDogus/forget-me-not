@@ -1,0 +1,96 @@
+{
+  "source": "game/methods/Logic80184ADC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80184ADC": {
+      "symbols": [
+        "DrawOutlinedText"
+      ]
+    },
+    "Logic_80184DDC": {
+      "symbols": [
+        "DrawGlyphQuad"
+      ],
+      "imports": {
+        "@108": "lbl_8034BBC8",
+        "@109": "lbl_8034BBC4",
+        "@110": "lbl_8034BBCC",
+        "@111": "lbl_8034BBD0"
+      }
+    },
+    "Logic_80185050": {
+      "symbols": [
+        "StepMessageLayout",
+        "__vt__12MessageProbe",
+        "__vt__11MessageStep"
+      ],
+      "imports": {
+        "__ct__7MessageFv": "ConstructMessageReader",
+        "OnWide__12MessageProbeFPCUc": "StopMessageProbeAtGlyph",
+        "On02__12MessageProbeFPCUc": "ProbeMessageSpace",
+        "On01__12MessageProbeFPCUc": "MarkMessageProbeLineBreak",
+        "On00__12MessageProbeFPCUc": "MarkMessageProbeEnd",
+        "__dt__12MessageProbeFv": "fn_8018512C",
+        "OnWide__11MessageStepFPCUc": "PrepareOutlinedMessageGlyph",
+        "On19__11MessageStepFPCUc": "RestoreMessageFont",
+        "On18__11MessageStepFPCUc": "SetMessageFontFromToken",
+        "On17__11MessageStepFPCUc": "RestoreMessageTextColor",
+        "On16__11MessageStepFPCUc": "SetMessageTextColorFromToken",
+        "On15__11MessageStepFPCUc": "SetMessageTextDarkYellow",
+        "On10__11MessageStepFPCUc": "SetMessageTextWhite",
+        "On12__11MessageStepFPCUc": "SetMessageTextRed",
+        "On13__11MessageStepFPCUc": "SetMessageTextGreen",
+        "On14__11MessageStepFPCUc": "SetMessageTextBlue",
+        "On11__11MessageStepFPCUc": "SetMessageTextBlack",
+        "On02__11MessageStepFPCUc": "AdvanceMessageLayoutSpace",
+        "On01__11MessageStepFPCUc": "AdvanceMessageLayoutLine",
+        "__dt__11MessageStepFv": "fn_801850D0"
+      },
+      "exports": {
+        "__vt__12MessageProbe": "lbl_802CA0F8",
+        "__vt__11MessageStep": "lbl_802CA1C0"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "Logic_80185188": {
+      "symbols": [
+        "HasMessageLineBreakAhead"
+      ],
+      "imports": {
+        "__ct__7MessageFv": "ConstructMessageReader",
+        "__vt__12MessageProbe": "lbl_802CA0F8"
+      }
+    },
+    "Logic_80185210": {
+      "symbols": [
+        "IsMessageEndAhead"
+      ],
+      "imports": {
+        "__ct__7MessageFv": "ConstructMessageReader",
+        "__vt__12MessageProbe": "lbl_802CA0F8"
+      }
+    },
+    "Constants_8034BBC4": {
+      "symbols": [
+        "@109",
+        "@108",
+        "@110",
+        "@111"
+      ],
+      "exports": {
+        "@109": "lbl_8034BBC4",
+        "@108": "lbl_8034BBC8",
+        "@110": "lbl_8034BBCC",
+        "@111": "lbl_8034BBD0"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

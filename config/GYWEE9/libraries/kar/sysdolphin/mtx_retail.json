@@ -1,0 +1,28 @@
+{
+  "source": "libs/kar/src/sysdolphin/mtx.c",
+  "extra_cflags": [
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "mtx_retail_80216500": {
+      "symbols": [
+        "HSD_VecAlloc"
+      ],
+      "imports": {
+        "HSD_VecAllocData": "lbl_803416B8",
+        "MtxSourceFile": "lbl_80348E58",
+        "MtxAssertVec": "lbl_80348E60"
+      }
+    },
+    "mtx_retail_80216580": {
+      "symbols": [
+        "HSD_MtxAlloc"
+      ],
+      "imports": {
+        "HSD_MtxAllocData": "lbl_803416E4",
+        "MtxSourceFile": "lbl_80348E58",
+        "MtxAssertMtx": "lbl_80348E64"
+      }
+    }
+  }
+}

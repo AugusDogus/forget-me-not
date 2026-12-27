@@ -1,0 +1,230 @@
+{
+  "source": "libs/kar/src/sysdolphin/tobj.c",
+  "extra_cflags": [
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "tobj_retail_802049F4": {
+      "symbols": [
+        "HSD_TObjLoadDesc"
+      ],
+      "imports": {
+        "@320": "lbl_80348D50",
+        "@360": "lbl_80348D58"
+      }
+    },
+    "tobj_retail_80204B60": {
+      "symbols": [
+        "HSD_TexMapID2PTTexMtx"
+      ],
+      "imports": {
+        "@403": "jumptable_802E65A8",
+        "@402": "lbl_802E6590",
+        "@320": "lbl_80348D50"
+      }
+    },
+    "tobj_retail_80204BF4": {
+      "symbols": [
+        "MakeTextureMtx"
+      ],
+      "imports": {
+        "lbl_80501F68": "lbl_802E65C8",
+        "@320": "lbl_80348D50",
+        "TObjFloatEpsilon": "lbl_8034C254",
+        "TObjFloatZero": "lbl_8034C248",
+        "@428": "lbl_8034C258",
+        "TObjFloatOne": "lbl_8034C24C",
+        "kar_grcoll__803d1978": "PSMTXTrans"
+      }
+    },
+    "tobj_retail_802068CC": {
+      "symbols": [
+        "HSD_TGTex2Index"
+      ],
+      "imports": {
+        "@899": "jumptable_802E679C",
+        "@320": "lbl_80348D50",
+        "@691": "lbl_80348D68"
+      }
+    },
+    "tobj_retail_80206960": {
+      "symbols": [
+        "HSD_TexCoordID2TexGenSrc"
+      ],
+      "imports": {
+        "@914": "jumptable_802E67BC",
+        "@320": "lbl_80348D50",
+        "@691": "lbl_80348D68"
+      }
+    },
+    "tobj_retail_802069E8": {
+      "symbols": [
+        "HSD_TexCoord2Index"
+      ],
+      "imports": {
+        "@929": "jumptable_802E67DC",
+        "@320": "lbl_80348D50",
+        "@691": "lbl_80348D68"
+      }
+    },
+    "tobj_retail_80206B08": {
+      "symbols": [
+        "HSD_TexMtx2Index"
+      ],
+      "imports": {
+        "@948": "jumptable_802E6840",
+        "@947": "lbl_802E681C",
+        "@320": "lbl_80348D50"
+      }
+    },
+    "tobj_retail_80206BB8": {
+      "symbols": [
+        "HSD_Index2TexMtx"
+      ],
+      "imports": {
+        "@968": "jumptable_802E68E8",
+        "@966": "lbl_802E68BC",
+        "@320": "lbl_80348D50",
+        "@967": "lbl_80348D74"
+      }
+    },
+    "tobj_retail_80206C74": {
+      "symbols": [
+        "HSD_Index2TexMap"
+      ],
+      "imports": {
+        "@983": "jumptable_802E6914",
+        "@320": "lbl_80348D50",
+        "@691": "lbl_80348D68"
+      }
+    },
+    "tobj_retail_80206E08": {
+      "symbols": [
+        "HSD_TObjAlloc"
+      ],
+      "imports": {
+        "TObjDefaultClass": "lbl_80349C40",
+        "hsdTObj": "lbl_802E64D0",
+        "@320": "lbl_80348D50",
+        "@1023": "lbl_80348D78"
+      }
+    },
+    "tobj_retail_80206E64": {
+      "symbols": [
+        "HSD_TlutAlloc"
+      ],
+      "imports": {
+        "@320": "lbl_80348D50",
+        "@884": "lbl_80348D6C"
+      }
+    },
+    "tobj_retail_80206EBC": {
+      "symbols": [
+        "HSD_TObjTevAlloc"
+      ],
+      "imports": {
+        "@320": "lbl_80348D50",
+        "@1048": "lbl_80348D7C"
+      }
+    },
+    "tobj_retail_data_802E6590": {
+      "symbols": [
+        "@402",
+        "@403",
+        "lbl_80501F68"
+      ],
+      "exports": {
+        "@402": "lbl_802E6590",
+        "@403": "jumptable_802E65A8",
+        "lbl_80501F68": "lbl_802E65C8"
+      },
+      "imports": {
+        "HSD_TexMapID2PTTexMtx": "HSD_TexMapID2PTTexMtx"
+      },
+      "align": {
+        "@403": 4
+      }
+    },
+    "tobj_retail_data_802E6768": {
+      "symbols": [
+        "default_lod$819",
+        "@882",
+        "@883",
+        "@899",
+        "@914",
+        "@929"
+      ],
+      "exports": {
+        "default_lod$819": "lbl_802E6768",
+        "@899": "jumptable_802E679C",
+        "@914": "jumptable_802E67BC",
+        "@929": "jumptable_802E67DC"
+      },
+      "imports": {
+        "HSD_TGTex2Index": "HSD_TGTex2Index",
+        "HSD_TexCoordID2TexGenSrc": "HSD_TexCoordID2TexGenSrc",
+        "HSD_TexCoord2Index": "HSD_TexCoord2Index"
+      },
+      "align": {
+        "@883": 4,
+        "@899": 4
+      }
+    },
+    "tobj_retail_data_802E681C": {
+      "symbols": [
+        "@947",
+        "@948",
+        "@966",
+        "@968",
+        "@983"
+      ],
+      "exports": {
+        "@947": "lbl_802E681C",
+        "@948": "jumptable_802E6840",
+        "@966": "lbl_802E68BC",
+        "@968": "jumptable_802E68E8",
+        "@983": "jumptable_802E6914"
+      },
+      "imports": {
+        "HSD_TexMtx2Index": "HSD_TexMtx2Index",
+        "HSD_Index2TexMtx": "HSD_Index2TexMtx",
+        "HSD_Index2TexMap": "HSD_Index2TexMap"
+      },
+      "align": {
+        ".data": 4,
+        "@948": 4,
+        "@968": 4
+      }
+    },
+    "tobj_retail_sdata_80348D50": {
+      "symbols": [
+        "@320",
+        "@360",
+        "@472",
+        "@691",
+        "@884",
+        "@967",
+        "@1023",
+        "@1048"
+      ],
+      "exports": {
+        "@320": "lbl_80348D50",
+        "@360": "lbl_80348D58",
+        "@472": "lbl_80348D60",
+        "@691": "lbl_80348D68",
+        "@884": "lbl_80348D6C",
+        "@967": "lbl_80348D74",
+        "@1023": "lbl_80348D78",
+        "@1048": "lbl_80348D7C"
+      },
+      "align": {
+        "@360": 4,
+        "@472": 4,
+        "@691": 4,
+        "@884": 4,
+        "@967": 4,
+        "@1023": 4
+      }
+    }
+  }
+}

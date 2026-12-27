@@ -1,0 +1,25 @@
+{
+  "source": "game/methods/Logic8017B5F0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8017B5F0": {
+      "symbols": [
+        "ConstructOrbitCamera",
+        "defaultCamera"
+      ]
+    },
+    "Logic_8017B6D4": {
+      "symbols": [
+        "ApplyOrbitCameraSettings"
+      ]
+    },
+    "Logic_8017B9C4": {
+      "symbols": [
+        "ClampOrbitCameraPosition"
+      ]
+    }
+  }
+}

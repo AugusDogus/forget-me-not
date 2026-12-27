@@ -1,0 +1,24 @@
+{
+  "source": "libs/kar/src/sysdolphin/particle.c",
+  "units": {
+    "particle": {
+      "symbols": [
+        "kar_particle__near_804300b4",
+        "kar_particle__near_8043010c"
+      ],
+      "imports": {
+        "@1539": "lbl_8034C5B0",
+        "@1610": "lbl_8034C5C0",
+        "@263": "lbl_8034C568"
+      }
+    },
+    "particle_sdata2_8034C5C0": {
+      "symbols": [
+        "@1610"
+      ],
+      "exports": {
+        "@1610": "lbl_8034C5C0"
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "source": "game/methods/Logic8001153C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8001153C": {
+      "symbols": [
+        "GetActorArea"
+      ],
+      "imports": {
+        "@36": "lbl_80349EA0",
+        "@37": "lbl_80349EA4",
+        "@38": "lbl_80349EA8",
+        "@39": "lbl_80349EAC",
+        "@40": "lbl_80349EB0",
+        "@41": "lbl_80349EB4",
+        "outdoorAreas": "lbl_8023DFA8",
+        "indoorAreas": "lbl_8023DFE8"
+      }
+    },
+    "Logic_80011634": {
+      "symbols": [
+        "GetAdjacentActorArea"
+      ],
+      "imports": {
+        "areaNeighbors": "lbl_8023E138"
+      }
+    },
+    "InteractionAreas": {
+      "symbols": [
+        "outdoorAreas",
+        "indoorAreas",
+        "areaNeighbors"
+      ],
+      "exports": {
+        "outdoorAreas": "lbl_8023DFA8",
+        "indoorAreas": "lbl_8023DFE8",
+        "areaNeighbors": "lbl_8023E138"
+      }
+    },
+    "InteractionBoundaries": {
+      "symbols": [
+        "@36",
+        "@37",
+        "@38",
+        "@39",
+        "@40",
+        "@41"
+      ],
+      "exports": {
+        "@36": "lbl_80349EA0",
+        "@37": "lbl_80349EA4",
+        "@38": "lbl_80349EA8",
+        "@39": "lbl_80349EAC",
+        "@40": "lbl_80349EB0",
+        "@41": "lbl_80349EB4"
+      }
+    }
+  }
+}

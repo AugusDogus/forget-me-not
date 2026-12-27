@@ -1,0 +1,28 @@
+{
+  "source": "game/ActorMovement.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-inline noauto"
+  ],
+  "units": {
+    "ActorMovement": {
+      "symbols": [
+        "Step__13ActorMovementFv",
+        "@53",
+        "@54"
+      ],
+      "imports": {
+        "MoveMapObject": "Move__13MapObjectBaseFP3VecPC3VecPC3Vec",
+        "gMapWorldAlias": "gMapWorld",
+        "GetMapGroundHeight": "GroundHeight__8MapWorldFP3Vec"
+      },
+      "exports": {
+        "@53": "lbl_8034B78C",
+        "@54": "lbl_8034B790"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

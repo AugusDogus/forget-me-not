@@ -1,0 +1,27 @@
+{
+  "source": "game/methods/Interactions800792DC.cpp",
+  "units": {
+    "Interactions_800792DC": {
+      "symbols": [
+        "GetChildAbilityLimit"
+      ],
+      "imports": {
+        "childSkillLimits": "lbl_802AAA60"
+      }
+    },
+    "Interactions_8007B1F8": {
+      "symbols": [
+        "TryAssignResidentHeldItem"
+      ]
+    },
+    "Interactions_8007E5F8": {
+      "symbols": [
+        "GetAnimalModelSlot"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

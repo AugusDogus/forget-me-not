@@ -1,0 +1,20 @@
+{
+  "source": "game/methods/Logic80126B40.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80126B40": {
+      "symbols": [
+        "FindMatchingEventId",
+        "eventTests",
+        "residentTests"
+      ],
+      "exports": {
+        "eventTests": "lbl_80254198",
+        "residentTests": "lbl_8034B060"
+      }
+    }
+  }
+}

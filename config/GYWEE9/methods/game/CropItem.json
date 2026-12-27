@@ -1,0 +1,41 @@
+{
+  "source": "game/CropItem.cpp",
+  "compiler": "GC/1.3",
+  "units": {
+    "CropItem": {
+      "symbols": [
+        "__ct__8CropItemFl",
+        "__ct__8CropItemFRC8CropItem",
+        "__as__8CropItemFRC8CropItem",
+        "Set__8CropItemFl",
+        "Improve__8CropItemFv",
+        "GrowsIn__8CropItemCFl",
+        "TreeInSeason__8CropItemCFl",
+        "AllSeasons__8CropItemCFv",
+        "AllSoils__8CropItemCFv",
+        "FindSeed__8CropItemCFl",
+        "FindProduce__8CropItemCFl",
+        "BaseSeed__8CropItemFl",
+        "Traits__8CropItemFl",
+        "Traits__8CropItemFbb",
+        "MakeSeed__8CropItemFll10SeedTraits",
+        "IsTree__8CropItemCFv",
+        "Empty__8CropItemCFv",
+        "__ne__8CropItemCFRC8CropItem",
+        "SeedId__8CropItemCFv",
+        "ProduceId__8CropItemCFv",
+        "Species__8CropItemCFv",
+        "Stage__8CropItemCFl",
+        "Fertilizer__8CropItemCFv",
+        "Value1A__8CropItemCFv",
+        "Code__8CropItemCFv",
+        "Quality__8CropItemCFv",
+        "SpeciesFromCode__8CropItemFUs",
+        "Kind__8CropItemCFv",
+        "GrowsOn__8CropItemCFUc",
+        "Variant__8CropItemCFv",
+        "Value0B__8CropItemCFb"
+      ]
+    }
+  }
+}

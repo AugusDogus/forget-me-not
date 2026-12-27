@@ -1,0 +1,18 @@
+{
+  "source": "game/methods/Logic8002FBD0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8002FBD0": {
+      "symbols": [
+        "QueueBarnAnimalPalettes",
+        "@30"
+      ],
+      "exports": {
+        "@30": "jumptable_8029FD18"
+      }
+    }
+  }
+}

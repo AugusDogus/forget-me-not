@@ -1,0 +1,20 @@
+{
+  "source": "game/methods/Logic801385E4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_801385E4": {
+      "symbols": [
+        "TrySpawnRandomLeaf"
+      ],
+      "imports": {
+        "@210": "lbl_8034B260",
+        "@207": "lbl_8034B258",
+        "@208": "lbl_8034B25C"
+      }
+    }
+  }
+}

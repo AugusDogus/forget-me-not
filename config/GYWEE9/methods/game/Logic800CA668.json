@@ -1,0 +1,185 @@
+{
+  "source": "game/methods/Logic800CA668.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800CA668": {
+      "symbols": [
+        "GetSeasonalMilkYieldRate",
+        "@87"
+      ],
+      "exports": {
+        "@87": "jumptable_802B7EF8"
+      }
+    },
+    "Logic_800CA6E8": {
+      "symbols": [
+        "UpdateCowMilkGrade"
+      ],
+      "imports": {
+        "@140": "lbl_8034AAF0",
+        "@141": "lbl_8034AADC",
+        "@145": "lbl_8034AAE8",
+        "@142": "lbl_8034AAF4",
+        "@143": "lbl_8034AAE4"
+      }
+    },
+    "Logic_800CA8D4": {
+      "symbols": [
+        "GetSeasonalMilkQualityRate",
+        "@162"
+      ],
+      "exports": {
+        "@162": "jumptable_802B7F48"
+      }
+    },
+    "Logic_800CA954": {
+      "symbols": [
+        "ApplyPendingCowIllnessChange"
+      ]
+    },
+    "Logic_800CAC24": {
+      "symbols": [
+        "IsCowNearCalving"
+      ]
+    },
+    "Logic_800CAD5C": {
+      "symbols": [
+        "GetCowPettingTimeLimit"
+      ],
+      "imports": {
+        "petTiming": "lbl_80251040"
+      }
+    },
+    "Logic_800CAE50": {
+      "symbols": [
+        "GetRepeatCowPettingTimeLimit"
+      ],
+      "imports": {
+        "repeatPetTiming": "lbl_8025104C"
+      }
+    },
+    "Logic_800CAF44": {
+      "symbols": [
+        "GetCowBrushingTimeLimit"
+      ],
+      "imports": {
+        "brushTiming": "lbl_80251058"
+      }
+    },
+    "Logic_800CB038": {
+      "symbols": [
+        "GetRepeatCowBrushingTimeLimit"
+      ],
+      "imports": {
+        "repeatBrushTiming": "lbl_80251064"
+      }
+    },
+    "Logic_800CB12C": {
+      "symbols": [
+        "ResolveCowCareReaction"
+      ]
+    },
+    "Logic_800CB55C": {
+      "symbols": [
+        "CanBrushingRelieveCowStress"
+      ]
+    },
+    "Logic_800CB644": {
+      "symbols": [
+        "SetCowResponseFromTable"
+      ],
+      "imports": {
+        "cowResponses": "lbl_80250F94"
+      }
+    },
+    "Logic_800CB678": {
+      "symbols": [
+        "ChooseWalkingCowActivity"
+      ],
+      "imports": {
+        "@145": "lbl_8034AAE8"
+      }
+    },
+    "Logic_800CB888": {
+      "symbols": [
+        "ChooseIdleCowActivity"
+      ],
+      "imports": {
+        "@145": "lbl_8034AAE8"
+      }
+    },
+    "Logic_800CBA98": {
+      "symbols": [
+        "ChooseAlternateIdleCowActivity"
+      ],
+      "imports": {
+        "@145": "lbl_8034AAE8"
+      }
+    },
+    "Logic_800CBCA8": {
+      "symbols": [
+        "ChooseRestingCowActivity"
+      ]
+    },
+    "Logic_800CBEAC": {
+      "symbols": [
+        "GetCowBreedIndex",
+        "@255"
+      ],
+      "exports": {
+        "@255": "jumptable_802B7F98"
+      }
+    },
+    "Logic_800CBEEC": {
+      "symbols": [
+        "RollCalfTraits",
+        "@713",
+        "@712"
+      ],
+      "imports": {
+        "calfDispositionWeights": "lbl_80250F88"
+      },
+      "exports": {
+        "@713": "jumptable_802B7FE8",
+        "@712": "jumptable_802B8038"
+      }
+    },
+    "Logic_800CC2BC": {
+      "symbols": [
+        "IsCalfOldEnoughForFodder"
+      ]
+    },
+    "CowResponses": {
+      "symbols": [
+        "calfDispositionWeights",
+        "cowResponses"
+      ],
+      "exports": {
+        "calfDispositionWeights": "lbl_80250F88",
+        "cowResponses": "lbl_80250F94"
+      }
+    },
+    "CowTiming": {
+      "symbols": [
+        "petTiming",
+        "repeatPetTiming",
+        "brushTiming",
+        "repeatBrushTiming"
+      ],
+      "exports": {
+        "petTiming": "lbl_80251040",
+        "repeatPetTiming": "lbl_8025104C",
+        "brushTiming": "lbl_80251058",
+        "repeatBrushTiming": "lbl_80251064"
+      },
+      "align": {
+        "repeatPetTiming": 4,
+        "brushTiming": 4,
+        "repeatBrushTiming": 4
+      }
+    }
+  }
+}

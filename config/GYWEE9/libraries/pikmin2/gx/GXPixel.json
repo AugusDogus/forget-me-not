@@ -1,0 +1,73 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/gx/GXPixel.c",
+  "units": {
+    "GXPixel": {
+      "symbols": [
+        "GXSetFog"
+      ],
+      "imports": {
+        "@101": "lbl_8034BFE0",
+        "@93": "lbl_8034BFB0",
+        "@94": "lbl_8034BFB4",
+        "@95": "lbl_8034BFB8",
+        "@96": "lbl_8034BFC0",
+        "@97": "lbl_8034BFC8",
+        "@98": "lbl_8034BFD0",
+        "@99": "lbl_8034BFD8"
+      }
+    },
+    "GXPixel_2": {
+      "symbols": [
+        "GXSetFogRangeAdj",
+        "GXSetBlendMode",
+        "GXSetColorUpdate",
+        "GXSetAlphaUpdate",
+        "GXSetZMode",
+        "GXSetZCompLoc",
+        "GXSetPixelFmt",
+        "GXSetDither",
+        "GXSetDstAlpha",
+        "GXSetFieldMask",
+        "GXSetFieldMode"
+      ],
+      "imports": {
+        "p2f$162": "lbl_802E2180"
+      }
+    },
+    "GXPixel_data_802E2180": {
+      "symbols": [
+        "p2f$162"
+      ],
+      "exports": {
+        "p2f$162": "lbl_802E2180"
+      }
+    },
+    "GXPixel_sdata2_8034BFB0": {
+      "symbols": [
+        "@93",
+        "@94",
+        "@95",
+        "@96",
+        "@97",
+        "@98",
+        "@99",
+        "@101"
+      ],
+      "exports": {
+        "@93": "lbl_8034BFB0",
+        "@94": "lbl_8034BFB4",
+        "@95": "lbl_8034BFB8",
+        "@96": "lbl_8034BFC0",
+        "@97": "lbl_8034BFC8",
+        "@98": "lbl_8034BFD0",
+        "@99": "lbl_8034BFD8",
+        "@101": "lbl_8034BFE0"
+      },
+      "align": {
+        "@96": 8,
+        "@98": 8,
+        "@101": 8
+      }
+    }
+  }
+}

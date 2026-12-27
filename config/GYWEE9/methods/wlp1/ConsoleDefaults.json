@@ -1,0 +1,444 @@
+{
+  "source": "wlp1/methods/ConsoleDefaults.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "StorageCursor": {
+      "symbols": [
+        "cursorRate"
+      ],
+      "exports": {
+        "cursorRate": "lbl_2_rodata_7B8"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "StorageFadeIn": {
+      "symbols": [
+        "opaqueBlack",
+        "transparentBlack"
+      ],
+      "exports": {
+        "opaqueBlack": "lbl_2_rodata_7C8",
+        "transparentBlack": "lbl_2_rodata_7CC"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "StorageFadeOut": {
+      "symbols": [
+        "transparentBlack",
+        "opaqueBlack"
+      ],
+      "exports": {
+        "transparentBlack": "lbl_2_rodata_7D4",
+        "opaqueBlack": "lbl_2_rodata_7D8"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "StorageGrid": {
+      "symbols": [
+        "storageGridInset",
+        "tabDepth"
+      ],
+      "exports": {
+        "storageGridInset": "lbl_2_rodata_7DC",
+        "tabDepth": "lbl_2_rodata_7E0"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "DairyTabs": {
+      "symbols": [
+        "tabDepth"
+      ],
+      "exports": {
+        "tabDepth": "lbl_2_rodata_7F4"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "CropTabs": {
+      "symbols": [
+        "tabDepth"
+      ],
+      "exports": {
+        "tabDepth": "lbl_2_rodata_804"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "NameKeyboard": {
+      "symbols": [
+        "keyboardOrigin"
+      ],
+      "exports": {
+        "keyboardOrigin": "lbl_2_rodata_814"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "InventoryFadeIn": {
+      "symbols": [
+        "opaqueBlack",
+        "transparentBlack"
+      ],
+      "exports": {
+        "opaqueBlack": "lbl_2_rodata_1260",
+        "transparentBlack": "lbl_2_rodata_1264"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "InventoryFadeOut": {
+      "symbols": [
+        "transparentBlack",
+        "opaqueBlack"
+      ],
+      "exports": {
+        "transparentBlack": "lbl_2_rodata_126C",
+        "opaqueBlack": "lbl_2_rodata_1270"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "InventoryOrigin": {
+      "symbols": [
+        "inventoryOrigin"
+      ],
+      "exports": {
+        "inventoryOrigin": "lbl_2_rodata_1284"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "InventoryRotation": {
+      "symbols": [
+        "modelPitch",
+        "modelYaw"
+      ],
+      "exports": {
+        "modelPitch": "lbl_2_rodata_12B8",
+        "modelYaw": "lbl_2_rodata_12BC"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "OrderFadeIn": {
+      "symbols": [
+        "opaqueBlack",
+        "transparentBlack"
+      ],
+      "exports": {
+        "opaqueBlack": "lbl_2_rodata_12F0",
+        "transparentBlack": "lbl_2_rodata_12F4"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "OrderFadeOut": {
+      "symbols": [
+        "transparentBlack",
+        "opaqueBlack"
+      ],
+      "exports": {
+        "transparentBlack": "lbl_2_rodata_12FC",
+        "opaqueBlack": "lbl_2_rodata_1300"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "SeedShelfFadeIn": {
+      "symbols": [
+        "opaqueBlack",
+        "transparentBlack"
+      ],
+      "exports": {
+        "opaqueBlack": "lbl_2_rodata_1340",
+        "transparentBlack": "lbl_2_rodata_1344"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "SeedShelfFadeOut": {
+      "symbols": [
+        "transparentBlack",
+        "opaqueBlack"
+      ],
+      "exports": {
+        "transparentBlack": "lbl_2_rodata_134C",
+        "opaqueBlack": "lbl_2_rodata_1350"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "SeedCursor": {
+      "symbols": [
+        "cursorRate"
+      ],
+      "exports": {
+        "cursorRate": "lbl_2_rodata_135C"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "SeedModel": {
+      "symbols": [
+        "seedModelSize"
+      ],
+      "exports": {
+        "seedModelSize": "lbl_2_rodata_1370"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "ToolShelfFadeIn": {
+      "symbols": [
+        "opaqueBlack",
+        "transparentBlack"
+      ],
+      "exports": {
+        "opaqueBlack": "lbl_2_rodata_13B0",
+        "transparentBlack": "lbl_2_rodata_13B4"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "ToolShelfFadeOut": {
+      "symbols": [
+        "transparentBlack",
+        "opaqueBlack"
+      ],
+      "exports": {
+        "transparentBlack": "lbl_2_rodata_13BC",
+        "opaqueBlack": "lbl_2_rodata_13C0"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "FeedBoxCursor": {
+      "symbols": [
+        "cursorRate"
+      ],
+      "exports": {
+        "cursorRate": "lbl_2_rodata_1400"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "FeedBoxFadeIn": {
+      "symbols": [
+        "opaqueBlack",
+        "transparentBlack"
+      ],
+      "exports": {
+        "opaqueBlack": "lbl_2_rodata_1410",
+        "transparentBlack": "lbl_2_rodata_1414"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "FeedBoxFadeOut": {
+      "symbols": [
+        "transparentBlack",
+        "opaqueBlack"
+      ],
+      "exports": {
+        "transparentBlack": "lbl_2_rodata_141C",
+        "opaqueBlack": "lbl_2_rodata_1420"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "AlarmFadeIn": {
+      "symbols": [
+        "opaqueBlack",
+        "transparentBlack"
+      ],
+      "exports": {
+        "opaqueBlack": "lbl_2_rodata_1498",
+        "transparentBlack": "lbl_2_rodata_149C"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "AlarmFadeOut": {
+      "symbols": [
+        "transparentBlack",
+        "opaqueBlack"
+      ],
+      "exports": {
+        "transparentBlack": "lbl_2_rodata_14A4",
+        "opaqueBlack": "lbl_2_rodata_14A8"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "CalendarFadeIn": {
+      "symbols": [
+        "opaqueBlack",
+        "transparentBlack"
+      ],
+      "exports": {
+        "opaqueBlack": "lbl_2_rodata_1570",
+        "transparentBlack": "lbl_2_rodata_1574"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "CalendarFadeOut": {
+      "symbols": [
+        "transparentBlack",
+        "opaqueBlack"
+      ],
+      "exports": {
+        "transparentBlack": "lbl_2_rodata_157C",
+        "opaqueBlack": "lbl_2_rodata_1580"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "RecordsSelection": {
+      "symbols": [
+        "recordsSelection"
+      ],
+      "exports": {
+        "recordsSelection": "lbl_2_rodata_1588"
+      },
+      "align": {
+        ".rodata": 8
+      }
+    },
+    "RecordsFadeIn": {
+      "symbols": [
+        "opaqueBlack",
+        "transparentBlack"
+      ],
+      "exports": {
+        "opaqueBlack": "lbl_2_rodata_15E0",
+        "transparentBlack": "lbl_2_rodata_15E4"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "AssetsFadeIn": {
+      "symbols": [
+        "opaqueBlack",
+        "transparentBlack"
+      ],
+      "exports": {
+        "opaqueBlack": "lbl_2_rodata_1638",
+        "transparentBlack": "lbl_2_rodata_163C"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "AssetsFadeOut": {
+      "symbols": [
+        "transparentBlack",
+        "opaqueBlack"
+      ],
+      "exports": {
+        "transparentBlack": "lbl_2_rodata_1644",
+        "opaqueBlack": "lbl_2_rodata_1648"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "CardFadeIn": {
+      "symbols": [
+        "opaqueBlack",
+        "transparentBlack"
+      ],
+      "exports": {
+        "opaqueBlack": "lbl_2_rodata_1694",
+        "transparentBlack": "lbl_2_rodata_1698"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "LogoFadeIn": {
+      "symbols": [
+        "opaqueBlack",
+        "transparentBlack"
+      ],
+      "exports": {
+        "opaqueBlack": "lbl_2_rodata_177C",
+        "transparentBlack": "lbl_2_rodata_1780"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "LogoFadeOut": {
+      "symbols": [
+        "transparentBlack",
+        "opaqueBlack"
+      ],
+      "exports": {
+        "transparentBlack": "lbl_2_rodata_1788",
+        "opaqueBlack": "lbl_2_rodata_178C"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "MovieFadeOut": {
+      "symbols": [
+        "transparentBlack",
+        "opaqueBlack"
+      ],
+      "exports": {
+        "transparentBlack": "lbl_2_rodata_17AC",
+        "opaqueBlack": "lbl_2_rodata_17B0"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "FallbackMovie": {
+      "symbols": [
+        "fallbackMovie"
+      ],
+      "exports": {
+        "fallbackMovie": "lbl_2_data_41D8"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

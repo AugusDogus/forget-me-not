@@ -1,0 +1,47 @@
+{
+  "source": "game/RoomGroup.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "RoomGroup": {
+      "symbols": [
+        "__ct__9RoomGroupFl",
+        "__ct__9RoomGroupF6RoomId",
+        "Set__9RoomGroupFl",
+        "MainRoom__9RoomGroupCFv",
+        "IsMainRoom__9RoomGroupCFl",
+        "RoomCount__9RoomGroupCFv",
+        "Room__9RoomGroupCFUl",
+        "Contains__9RoomGroupCFl",
+        "Count__9RoomGroupCFv",
+        "Member__9RoomGroupCFUl",
+        "HasMember__9RoomGroupCFl",
+        "Position__9RoomGroupCFv",
+        "households",
+        "groupRooms14",
+        "groupRooms16",
+        "roomGroups",
+        ".sdata",
+        "Direction__9RoomGroupCFv",
+        "Household__9RoomGroupFl",
+        "roomOrigin",
+        "@131",
+        "@134"
+      ],
+      "align": {
+        ".data": 8,
+        ".sdata2": 8,
+        ".rodata": 8,
+        "@134": 8
+      },
+      "exports": {
+        "Position__9RoomGroupCFv": "fn_801543AC",
+        "@134": "lbl_8034B660",
+        "roomOrigin": "lbl_802557F0",
+        "@131": "lbl_8034B658"
+      }
+    }
+  }
+}

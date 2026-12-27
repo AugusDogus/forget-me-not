@@ -1,0 +1,51 @@
+{
+  "source": "game/methods/Logic80012A6C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80012A6C": {
+      "symbols": [
+        "UpdateInitializationScene",
+        "@126"
+      ],
+      "imports": {
+        "__ct__16SceneTask<17792>Fv": "fn_80109F20",
+        "__ct__12SceneArchiveFv": "fn_801409F4",
+        "__ct__10SceneActorFv": "fn_80136990",
+        "__ct__16SceneTask<27636>Fv": "fn_8007D6F4",
+        "@127": "lbl_80349F10",
+        "__ct__13SceneSettingsFPv": "ConstructRecordPlayer",
+        "__ct__15SceneRoomActorsFv": "fn_800796D8",
+        "__ct__15SceneTask<1308>Fv": "fn_800A4794",
+        "__ct__15SceneTask<2672>Fv": "fn_80090F5C",
+        "__ct__9SceneAreaFv": "fn_800D4D44",
+        "__ct__11OverlayTaskFv": "fn_80153398",
+        "Setup__11OverlayTaskFv": "fn_801536F0",
+        "__ct__14SceneTask<904>Fv": "fn_80133E5C"
+      },
+      "exports": {
+        "@126": "lbl_80298140"
+      }
+    },
+    "Logic_80012DE8": {
+      "symbols": [
+        "UpdateShutdownScene"
+      ],
+      "imports": {
+        "__dt__9SceneAreaFv": "DestroyAnimalActors",
+        "__dt__15SceneRoomActorsFv": "fn_80079838",
+        "__dt__13SceneSettingsFv": "DestroyRecordPlayer"
+      }
+    },
+    "Constants_80349F10": {
+      "symbols": [
+        "@127"
+      ],
+      "exports": {
+        "@127": "lbl_80349F10"
+      }
+    }
+  }
+}

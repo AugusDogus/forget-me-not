@@ -1,0 +1,19 @@
+{
+  "source": "game/ScriptComparison.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "ScriptComparison": {
+      "symbols": [
+        ".sdata"
+      ],
+      "exports": {
+        "scriptGreater": "lbl_803489C0",
+        "scriptLess": "lbl_803489C4",
+        "scriptEqual": "lbl_803489C8"
+      }
+    }
+  }
+}

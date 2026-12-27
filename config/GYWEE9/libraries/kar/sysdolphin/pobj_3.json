@@ -1,0 +1,21 @@
+{
+  "source": "libs/kar/src/sysdolphin/pobj.c",
+  "extra_cflags": [
+    "-use_lmw_stmw on",
+    "-O4,s"
+  ],
+  "units": {
+    "pobj_3": {
+      "symbols": [
+        "PObjInfoInit"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E6F98",
+        "PObjAmnesia": "PObjAmnesia",
+        "PObjLoad": "PObjLoad",
+        "PObjRelease": "fn_8020E0B8",
+        "hsdClass": "lbl_802E7B78"
+      }
+    }
+  }
+}

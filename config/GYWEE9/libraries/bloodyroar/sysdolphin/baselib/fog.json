@@ -1,0 +1,58 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/fog.c",
+  "units": {
+    "fog_80219220": {
+      "symbols": [
+        "HSD_FogSet"
+      ],
+      "imports": {
+        "@226": "lbl_8034C4E0",
+        "FogZeroColor": "lbl_8034CF90",
+        "@228": "lbl_802E79D0",
+        "@227": "lbl_80348EE8",
+        "@234": "lbl_8034C4F8",
+        "@229": "lbl_8034C4E4",
+        "@230": "lbl_8034C4E8",
+        "@231": "lbl_8034C4EC",
+        "@232": "lbl_8034C4F0"
+      }
+    },
+    "fog_data_802E79D0": {
+      "symbols": [
+        "@228"
+      ],
+      "exports": {
+        "@228": "lbl_802E79D0"
+      }
+    },
+    "fog_sdata_80348EE8": {
+      "symbols": [
+        "@227"
+      ],
+      "exports": {
+        "@227": "lbl_80348EE8"
+      }
+    },
+    "fog_sdata2_8034C4E0": {
+      "symbols": [
+        "@226",
+        "@229",
+        "@230",
+        "@231",
+        "@232",
+        "@234"
+      ],
+      "exports": {
+        "@226": "lbl_8034C4E0",
+        "@229": "lbl_8034C4E4",
+        "@230": "lbl_8034C4E8",
+        "@231": "lbl_8034C4EC",
+        "@232": "lbl_8034C4F0",
+        "@234": "lbl_8034C4F8"
+      },
+      "align": {
+        "@234": 8
+      }
+    }
+  }
+}

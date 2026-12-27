@@ -1,0 +1,19 @@
+{
+  "source": "game/methods/Effects80153CB8.cpp",
+  "units": {
+    "Effects_80153CB8": {
+      "symbols": [
+        "RefreshSeasonalWildPlants"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "GetGameTimeDay": "Day__8GameTimeCFv",
+        "GetGameTimeSeason": "Season__8GameTimeCFv"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O1,s -schedule on"
+  ]
+}

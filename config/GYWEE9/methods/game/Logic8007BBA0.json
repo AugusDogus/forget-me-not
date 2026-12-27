@@ -1,0 +1,53 @@
+{
+  "source": "game/methods/Logic8007BBA0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8007BBA0": {
+      "symbols": [
+        "UpdateResidentModelPose"
+      ],
+      "imports": {
+        "@44": "lbl_8034A5A0",
+        "@45": "lbl_8034A598"
+      }
+    },
+    "Logic_8007CEAC": {
+      "symbols": [
+        "UpdateAnimalModelPose"
+      ],
+      "imports": {
+        "@44": "lbl_8034A5A0",
+        "@45": "lbl_8034A598"
+      }
+    },
+    "Logic_8007D25C": {
+      "symbols": [
+        "UpdateCatModelPose"
+      ],
+      "imports": {
+        "@44": "lbl_8034A5A0",
+        "@45": "lbl_8034A598"
+      }
+    },
+    "Logic_8007D590": {
+      "symbols": [
+        "UpdateStoredResidentModelPose"
+      ],
+      "imports": {
+        "@44": "lbl_8034A5A0",
+        "@45": "lbl_8034A598"
+      }
+    },
+    "Constants_8034A5A0": {
+      "symbols": [
+        "@44"
+      ],
+      "exports": {
+        "@44": "lbl_8034A5A0"
+      }
+    }
+  }
+}

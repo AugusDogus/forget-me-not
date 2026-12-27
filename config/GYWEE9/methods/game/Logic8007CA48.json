@@ -1,0 +1,77 @@
+{
+  "source": "game/methods/Logic8007CA48.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8007CA48": {
+      "symbols": [
+        "LoadLivestockModelSlot"
+      ]
+    },
+    "Logic_8007CB74": {
+      "symbols": [
+        "LoadBirdModelSlot"
+      ]
+    },
+    "Logic_8007CC70": {
+      "symbols": [
+        "LoadDogModelSlot"
+      ]
+    },
+    "Logic_8007CD98": {
+      "symbols": [
+        "Release__17SmallResidentSlotFv"
+      ],
+      "exports": {
+        "Release__17SmallResidentSlotFv": "fn_8007CD98"
+      }
+    },
+    "Logic_8007D0B8": {
+      "symbols": [
+        "LoadCatModelSlot"
+      ]
+    },
+    "Logic_8007D1B0": {
+      "symbols": [
+        "Release__17LargeResidentSlotFv"
+      ],
+      "exports": {
+        "Release__17LargeResidentSlotFv": "fn_8007D1B0"
+      }
+    },
+    "Logic_8007D448": {
+      "symbols": [
+        "LoadStoredResidentSlot",
+        "initialMotion"
+      ],
+      "exports": {
+        "initialMotion": "lbl_8024F5E8"
+      }
+    },
+    "Logic_8007DECC": {
+      "symbols": [
+        "LoadBaseResidentSlot"
+      ]
+    },
+    "ResidentSlotTables": {
+      "symbols": [
+        "__vt__17LargeResidentSlot",
+        "__vt__17SmallResidentSlot"
+      ],
+      "exports": {
+        "__vt__17LargeResidentSlot": "lbl_802AAC60",
+        "__vt__17SmallResidentSlot": "lbl_802AAC74"
+      },
+      "imports": {
+        "Release__17LargeResidentSlotFv": "fn_8007D1B0",
+        "Advance__17LargeResidentSlotFv": "AdvanceCatModelAnimation",
+        "Update__17LargeResidentSlotFPC3VecPC3VecPC3VecPC3Vecf": "UpdateCatModelPose",
+        "Release__17SmallResidentSlotFv": "fn_8007CD98",
+        "Advance__17SmallResidentSlotFv": "AdvanceAnimalModelAnimation",
+        "Update__17SmallResidentSlotFPC3VecPC3VecPC3VecPC3Vecf": "UpdateAnimalModelPose"
+      }
+    }
+  }
+}

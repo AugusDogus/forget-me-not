@@ -1,0 +1,33 @@
+{
+  "source": "libs/mkdd/libs/PowerPC_EABI_Support/src/MSL_C/MSL_Common/printf.c",
+  "compiler": "GC/2.6",
+  "extra_cflags": [
+    "-fp hardware",
+    "-fp_contract on",
+    "-str readonly",
+    "-gccinc",
+    "-inline auto,deferred"
+  ],
+  "units": {
+    "printf": {
+      "symbols": [
+        "sprintf",
+        "vsprintf"
+      ],
+      "imports": {
+        "__StringWrite": "__StringWrite",
+        "__pformatter": "__pformatter"
+      }
+    },
+    "printf_2": {
+      "symbols": [
+        "__StringWrite",
+        "__FileWrite"
+      ],
+      "exports": {
+        "__StringWrite": "__StringWrite",
+        "__FileWrite": "__FileWrite"
+      }
+    }
+  }
+}

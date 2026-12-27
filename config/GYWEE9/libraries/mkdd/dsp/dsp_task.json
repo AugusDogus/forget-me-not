@@ -1,0 +1,52 @@
+{
+  "source": "libs/mkdd/libs/dolphin/dsp/dsp_task.c",
+  "units": {
+    "dsp_task": {
+      "symbols": [
+        "__DSPHandler",
+        "__DSP_exec_task",
+        "__DSP_boot_task",
+        "__DSP_insert_task",
+        "__DSP_remove_task"
+      ],
+      "exports": {
+        "__DSPHandler": "__DSPHandler"
+      },
+      "imports": {
+        "...data.0": "lbl_802E1608"
+      }
+    },
+    "dsp_task_data_802E1608": {
+      "symbols": [
+        "@266",
+        "@267",
+        "@268",
+        "@269",
+        "@270",
+        "@271",
+        "@294"
+      ],
+      "exports": {
+        "@266": "lbl_802E1608"
+      },
+      "align": {
+        "@267": 4,
+        "@268": 4,
+        "@269": 4,
+        "@270": 4,
+        "@271": 4,
+        "@294": 4
+      }
+    },
+    "dsp_task_sbss_80349878": {
+      "symbols": [
+        "__DSP_rude_task_pending",
+        "__DSP_rude_task",
+        "__DSP_tmp_task",
+        "__DSP_last_task",
+        "__DSP_first_task",
+        "__DSP_curr_task"
+      ]
+    }
+  }
+}

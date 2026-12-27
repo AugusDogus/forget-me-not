@@ -1,0 +1,251 @@
+{
+  "source": "game/methods/Logic80163F74.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "MotionClips": {
+      "symbols": [
+        "@220"
+      ],
+      "exports": {
+        "@220": "lbl_802564B8"
+      }
+    },
+    "MotionBounds": {
+      "symbols": [
+        "@484",
+        "@485",
+        "@258"
+      ],
+      "exports": {
+        "@484": "lbl_80256540",
+        "@485": "lbl_8025654C",
+        "@258": "lbl_80256558"
+      }
+    },
+    "Logic_80163F74": {
+      "symbols": [
+        "BeginCatWander"
+      ],
+      "imports": {
+        "@207": "lbl_8034B82C",
+        "@214": "lbl_8034B830",
+        "@208": "lbl_8034B850",
+        "@209": "lbl_8034B854",
+        "@210": "lbl_8034B858",
+        "@211": "lbl_8034B85C",
+        "@212": "lbl_8034B860"
+      }
+    },
+    "Logic_801641A0": {
+      "symbols": [
+        "SelectCatAffinityMotion"
+      ],
+      "imports": {
+        "@220": "lbl_802564B8"
+      }
+    },
+    "Logic_80165CC0": {
+      "symbols": [
+        "__ct__15DogMotionRecordFv"
+      ],
+      "exports": {
+        "__ct__15DogMotionRecordFv": "fn_80165CC0"
+      },
+      "imports": {
+        "__vt__10SaveRecord": "saveRecordVTable",
+        "__vt__15DogMotionRecord": "lbl_802C76C4",
+        "@75": "lbl_8034B870"
+      }
+    },
+    "Logic_80165F00": {
+      "symbols": [
+        "__dt__15DogMotionRecordFv"
+      ],
+      "exports": {
+        "__dt__15DogMotionRecordFv": "DestroyDogMotionRecord"
+      },
+      "imports": {
+        "__vt__15DogMotionRecord": "lbl_802C76C4",
+        "__dt__10MotionPoseFv": "DestroyActorMotionPose",
+        "__vt__10SaveRecord": "saveRecordVTable"
+      }
+    },
+    "Logic_80165FB0": {
+      "symbols": [
+        "ResetDogMotionForSleep"
+      ]
+    },
+    "Logic_80166134": {
+      "symbols": [
+        "ApplyDogSpawn"
+      ]
+    },
+    "Logic_80166214": {
+      "symbols": [
+        "RestoreDogMotion"
+      ]
+    },
+    "Logic_80166348": {
+      "symbols": [
+        "SaveDogMotion"
+      ]
+    },
+    "Logic_801665A8": {
+      "symbols": [
+        "OnEvent__11MotionActorFP10StateEvent"
+      ],
+      "exports": {
+        "OnEvent__11MotionActorFP10StateEvent": "HandleDogActorEvent"
+      }
+    },
+    "Logic_80166820": {
+      "symbols": [
+        "AdvanceDogTimers"
+      ]
+    },
+    "Logic_80166988": {
+      "symbols": [
+        "__ct__11MotionActorFll"
+      ],
+      "exports": {
+        "__ct__11MotionActorFll": "fn_80166988"
+      },
+      "imports": {
+        "__vt__14ActorEventBase": "lbl_80297A50",
+        "__vt__13ActorReceiver": "lbl_80297A3C",
+        "__ct__15MotionActorBaseFlll": "fn_80010904",
+        "__vt__11MotionActor": "lbl_802C7620",
+        "__vt__14MotionCollider": "__vt__15LinkedMapObject",
+        "@75": "lbl_8034B870",
+        "@374": "lbl_8034B874",
+        "@375": "lbl_8034B878",
+        "@376": "lbl_8034B87C",
+        "@377": "lbl_8034B880"
+      }
+    },
+    "Logic_80166F5C": {
+      "symbols": [
+        "__dt__11MotionActorFv"
+      ],
+      "exports": {
+        "__dt__11MotionActorFv": "DestroyDogActor"
+      },
+      "imports": {
+        "__vt__11MotionActor": "lbl_802C7620",
+        "__dt__10MotionPoseFv": "DestroyActorMotionPose",
+        "__vt__14MotionCollider": "__vt__15LinkedMapObject",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "__dt__15MotionActorBaseFv": "DestroyPositionedActor",
+        "__vt__13ActorReceiver": "lbl_80297A3C",
+        "__vt__14ActorEventBase": "lbl_80297A50"
+      }
+    },
+    "Logic_8016777C": {
+      "symbols": [
+        "LateUpdate__11MotionActorFUl"
+      ],
+      "exports": {
+        "LateUpdate__11MotionActorFUl": "QueueDogActorDraw"
+      },
+      "imports": {
+        "@484": "lbl_80256540",
+        "@485": "lbl_8025654C",
+        "@375": "lbl_8034B878"
+      }
+    },
+    "Logic_8016788C": {
+      "symbols": [
+        "CanDogReachTarget"
+      ]
+    },
+    "Logic_801679DC": {
+      "symbols": [
+        "ClassifyDogTargetDistance"
+      ],
+      "imports": {
+        "@258": "lbl_80256558",
+        "@274": "lbl_8034B888",
+        "@275": "lbl_8034B88C"
+      }
+    },
+    "MotionActorVtables": {
+      "symbols": [
+        "__vt__11MotionActor",
+        "__vt__15DogMotionRecord"
+      ],
+      "exports": {
+        "__vt__11MotionActor": "lbl_802C7620",
+        "__vt__15DogMotionRecord": "lbl_802C76C4"
+      },
+      "imports": {
+        "__dt__11MotionActorFv": "DestroyDogActor",
+        "@24@__dt__11MotionActorFv": "fn_8016898C",
+        "@48@__dt__11MotionActorFv": "fn_801689D0",
+        "@112@__dt__11MotionActorFv": "fn_80168A18",
+        "@112@BeginUpdate__11MotionActorFUl": "fn_801689E8",
+        "@112@EndUpdate__11MotionActorFUl": "fn_801689E0",
+        "@112@Tick__11MotionActorFUl": "fn_801689D8",
+        "@136@__dt__11MotionActorFv": "fn_801689F8",
+        "@136@Draw__11MotionActorFUl": "fn_801689F0",
+        "@160@__dt__11MotionActorFv": "fn_80168A08",
+        "@160@LateUpdate__11MotionActorFUl": "fn_80168A00",
+        "@184@__dt__11MotionActorFv": "fn_80168A10",
+        "Tick__11MotionActorFUl": "TickDogActor",
+        "BeginUpdate__11MotionActorFUl": "BeginDogActorUpdate",
+        "EndUpdate__11MotionActorFUl": "EndDogActorUpdate",
+        "LateUpdate__11MotionActorFUl": "QueueDogActorDraw",
+        "Draw__11MotionActorFUl": "DrawDogActor",
+        "OnEvent__11MotionActorFP10StateEvent": "HandleDogActorEvent",
+        "Interact__11MotionActorFPv": "GetDogTargetId",
+        "@528@16@__dt__11MotionActorFv": "fn_801689BC",
+        "@528@16@OnEvent__11MotionActorFP10StateEvent": "fn_80168994",
+        "@528@16@Interact__11MotionActorFPv": "fn_801689A8",
+        "__dt__15DogMotionRecordFv": "DestroyDogMotionRecord",
+        "Transfer__15DogMotionRecordFPv": "TransferDogMotionRecord",
+        "@152@4@__dt__15DogMotionRecordFv": "fn_80168978",
+        "@152@4@Transfer__15DogMotionRecordFPv": "fn_80168964"
+      }
+    },
+    "Constants_8034B850": {
+      "symbols": [
+        "@208",
+        "@209",
+        "@210",
+        "@211",
+        "@212"
+      ],
+      "exports": {
+        "@208": "lbl_8034B850",
+        "@209": "lbl_8034B854",
+        "@210": "lbl_8034B858",
+        "@211": "lbl_8034B85C",
+        "@212": "lbl_8034B860"
+      }
+    },
+    "Constants_8034B870": {
+      "symbols": [
+        "@75",
+        "@374",
+        "@375",
+        "@376",
+        "@377",
+        "@274",
+        "@275"
+      ],
+      "exports": {
+        "@75": "lbl_8034B870",
+        "@374": "lbl_8034B874",
+        "@375": "lbl_8034B878",
+        "@376": "lbl_8034B87C",
+        "@377": "lbl_8034B880",
+        "@274": "lbl_8034B888",
+        "@275": "lbl_8034B88C"
+      }
+    }
+  }
+}

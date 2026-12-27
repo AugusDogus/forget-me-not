@@ -1,0 +1,51 @@
+{
+  "source": "game/methods/Logic80182770.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80182770": {
+      "symbols": [
+        "DrawAgcWindowIfVisible"
+      ]
+    },
+    "Logic_801827AC": {
+      "symbols": [
+        "Draw__9AgcWindowFP3Agc",
+        "__vt__9AgcWindow"
+      ],
+      "imports": {
+        "@614": "lbl_8034BB78",
+        "@608": "lbl_8034BB84",
+        "@609": "lbl_8034BB80",
+        "@610": "lbl_8034BB88",
+        "@611": "lbl_8034BB8C",
+        "@612": "lbl_8034BB90",
+        "__dt__9AgcWindowFv": "fn_800F11D4"
+      },
+      "exports": {
+        "Draw__9AgcWindowFP3Agc": "fn_801827AC",
+        "__vt__9AgcWindow": "lbl_802CA0E4"
+      }
+    },
+    "Constants_8034BB78": {
+      "symbols": [
+        "@614",
+        "@609",
+        "@608",
+        "@610",
+        "@611",
+        "@612"
+      ],
+      "exports": {
+        "@614": "lbl_8034BB78",
+        "@609": "lbl_8034BB80",
+        "@608": "lbl_8034BB84",
+        "@610": "lbl_8034BB88",
+        "@611": "lbl_8034BB8C",
+        "@612": "lbl_8034BB90"
+      }
+    }
+  }
+}

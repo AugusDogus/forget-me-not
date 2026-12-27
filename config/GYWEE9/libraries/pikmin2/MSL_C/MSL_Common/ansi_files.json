@@ -1,0 +1,40 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/MSL_C/MSL_Common/ansi_files.c",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-str reuse,readonly",
+    "-inline deferred"
+  ],
+  "units": {
+    "ansi_files": {
+      "symbols": [
+        "__flush_all"
+      ]
+    },
+    "ansi_files_data_802E8768": {
+      "symbols": [
+        "__files"
+      ],
+      "imports": {
+        "__close_console": "__close_file",
+        "__write_console": "__write_console",
+        "__read_console": "__read_console",
+        "stderr_buff": "lbl_803466B8",
+        "stdout_buff": "lbl_803467B8",
+        "stdin_buff": "lbl_803468B8"
+      }
+    },
+    "ansi_files_bss_803466B8": {
+      "symbols": [
+        "stderr_buff",
+        "stdout_buff",
+        "stdin_buff"
+      ],
+      "exports": {
+        "stderr_buff": "lbl_803466B8",
+        "stdout_buff": "lbl_803467B8",
+        "stdin_buff": "lbl_803468B8"
+      }
+    }
+  }
+}

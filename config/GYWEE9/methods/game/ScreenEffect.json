@@ -1,0 +1,42 @@
+{
+  "source": "game/ScreenEffect.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "ScreenEffect": {
+      "symbols": [
+        "__ct__16ScreenEffectTaskFv",
+        "@61",
+        "@31",
+        "@32"
+      ],
+      "align": {
+        ".sdata2": 4,
+        ".sbss2": 4
+      }
+    },
+    "ScreenEffect_8018934C": {
+      "symbols": [
+        "Start__16ScreenEffectTaskFi",
+        "Stop__16ScreenEffectTaskFi",
+        "Acquire__16ScreenEffectTaskFUl",
+        "Release__16ScreenEffectTaskFv",
+        "Effect__16ScreenEffectTaskFi",
+        "effectSource"
+      ],
+      "align": {
+        ".data": 8
+      }
+    },
+    "ScreenEffect_Instance": {
+      "symbols": [
+        "gScreenEffects"
+      ],
+      "align": {
+        ".sbss": 4
+      }
+    }
+  }
+}

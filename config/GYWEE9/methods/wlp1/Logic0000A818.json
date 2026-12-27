@@ -1,0 +1,124 @@
+{
+  "source": "wlp1/methods/Logic0000A818.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0000A818": {
+      "symbols": [
+        "BuildBreedingSlots"
+      ],
+      "imports": {
+        "@198": "lbl_2_rodata_168",
+        "@358": "lbl_2_rodata_18C",
+        "@370": "lbl_2_rodata_1B8",
+        "@359": "lbl_2_rodata_190",
+        "@360": "lbl_2_rodata_194",
+        "@361": "lbl_2_rodata_198",
+        "@362": "lbl_2_rodata_19C",
+        "@220": "lbl_2_rodata_174",
+        "@363": "lbl_2_rodata_1A0",
+        "@364": "lbl_2_rodata_1A4",
+        "@225": "lbl_2_rodata_17C",
+        "@365": "lbl_2_rodata_1A8",
+        "@227": "lbl_2_rodata_184",
+        "@366": "lbl_2_rodata_1AC",
+        "@367": "lbl_2_rodata_1B0",
+        "@368": "lbl_2_rodata_1B4",
+        "rucksackNavigation": "lbl_802BB308"
+      }
+    },
+    "Logic_0000B3D0": {
+      "symbols": [
+        "UpdateBreedingSelectionInput"
+      ]
+    },
+    "Logic_0000B480": {
+      "symbols": [
+        "HandleBreedingInput"
+      ]
+    },
+    "Logic_0000B6B0": {
+      "symbols": [
+        "DrawBreedingWidgets"
+      ]
+    },
+    "Logic_0000B8B0": {
+      "symbols": [
+        "BeginFirstBreedingInput"
+      ]
+    },
+    "Logic_0000BA10": {
+      "symbols": [
+        "ResetBreedingStep"
+      ]
+    },
+    "Logic_0000BB8C": {
+      "symbols": [
+        "CloseBreedingSelection"
+      ]
+    },
+    "Logic_0000BC44": {
+      "symbols": [
+        "SelectBreedingItem"
+      ]
+    },
+    "Logic_0000BEC0": {
+      "symbols": [
+        "CancelBreedingSelection"
+      ]
+    },
+    "Logic_0000C0C8": {
+      "symbols": [
+        "ShowBreedingPrompt"
+      ]
+    },
+    "Logic_0000C1BC": {
+      "symbols": [
+        "ResolveBreedingPrompt"
+      ]
+    },
+    "Logic_0000A818Constants": {
+      "symbols": [
+        "@198",
+        "@220",
+        "@225",
+        "@227",
+        "@358",
+        "@359",
+        "@360",
+        "@361",
+        "@362",
+        "@363",
+        "@364",
+        "@365",
+        "@366",
+        "@367",
+        "@368",
+        "@370"
+      ],
+      "exports": {
+        "@198": "lbl_2_rodata_168",
+        "@220": "lbl_2_rodata_174",
+        "@225": "lbl_2_rodata_17C",
+        "@227": "lbl_2_rodata_184",
+        "@358": "lbl_2_rodata_18C",
+        "@359": "lbl_2_rodata_190",
+        "@360": "lbl_2_rodata_194",
+        "@361": "lbl_2_rodata_198",
+        "@362": "lbl_2_rodata_19C",
+        "@363": "lbl_2_rodata_1A0",
+        "@364": "lbl_2_rodata_1A4",
+        "@365": "lbl_2_rodata_1A8",
+        "@366": "lbl_2_rodata_1AC",
+        "@367": "lbl_2_rodata_1B0",
+        "@368": "lbl_2_rodata_1B4",
+        "@370": "lbl_2_rodata_1B8"
+      },
+      "align": {
+        ".rodata": 8
+      }
+    }
+  }
+}

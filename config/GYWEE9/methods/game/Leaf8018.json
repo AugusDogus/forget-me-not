@@ -1,0 +1,81 @@
+{
+  "source": "game/methods/Leaf8018.cpp",
+  "units": {
+    "Leaf_80181180": {
+      "symbols": [
+        "EndAgcDrawPass"
+      ]
+    },
+    "Leaf_801811D0": {
+      "symbols": [
+        "FinishAgcResourceDraw"
+      ]
+    },
+    "Leaf_801826C8": {
+      "symbols": [
+        "ShowMenuFrame",
+        "HideMenuFrame"
+      ]
+    },
+    "Leaf_80184A80": {
+      "symbols": [
+        "SetWindowAnimationDuration"
+      ]
+    },
+    "Leaf_801852E4": {
+      "symbols": [
+        "StopMessageProbeAtGlyph"
+      ]
+    },
+    "Leaf_80185B2C": {
+      "symbols": [
+        "ResetMessageLineAdvance"
+      ]
+    },
+    "Leaf_80185E34": {
+      "symbols": [
+        "StopScriptTask"
+      ]
+    },
+    "Leaf_80185EC8": {
+      "symbols": [
+        "DrawScriptTask"
+      ]
+    },
+    "Leaf_8018D320": {
+      "symbols": [
+        "GetSoundListener"
+      ]
+    },
+    "Leaf_8018E048": {
+      "symbols": [
+        "BindRouteMapData"
+      ]
+    },
+    "Leaf_8018E0CC": {
+      "symbols": [
+        "GetRouteKeyCount"
+      ]
+    },
+    "Leaf_8018E75C": {
+      "symbols": [
+        "ConstructRouteLink"
+      ]
+    },
+    "Leaf_8018F1FC": {
+      "symbols": [
+        "ClearPathScores"
+      ]
+    },
+    "Leaf_8018F240": {
+      "symbols": [
+        "ClearPathEntries"
+      ]
+    },
+    "Leaf_8018F4B8": {
+      "symbols": [
+        "ClearPathNodeOffsets"
+      ]
+    }
+  }
+}

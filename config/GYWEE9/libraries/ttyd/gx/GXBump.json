@@ -1,0 +1,10 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/gx/GXBump.c",
+  "units": {
+    "GXBump_801D11BC": {
+      "symbols": [
+        "__GXUpdateBPMask"
+      ]
+    }
+  }
+}

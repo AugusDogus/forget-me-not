@@ -1,0 +1,17 @@
+{
+  "source": "game/methods/Handlers80113408.cpp",
+  "units": {
+    "Handlers_80113408": {
+      "symbols": [
+        "StartEventActorAtNormalSpeed"
+      ],
+      "imports": {
+        "@7": "lbl_8034B008"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "source": "shared/methods/Logic80385E10.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00024E70": {
+      "symbols": [
+        "StartMiniTelevisionSession"
+      ],
+      "imports": {
+        "@103": "lbl_1_data_7A28",
+        "@104": "lbl_1_rodata_1EB8",
+        "__ct__12FacilityViewFv": "fn_80129284",
+        "@105": "lbl_1_rodata_1EBC",
+        "@48": "lbl_1_rodata_1E80",
+        "__vt__13FacilityEvent": "lbl_1_data_7AB8"
+      }
+    },
+    "Logic_00025194": {
+      "symbols": [
+        "RestoreMiniPlayerAfterTelevision"
+      ],
+      "imports": {
+        "__vt__13FacilityEvent": "lbl_1_data_7AB8",
+        "@48": "lbl_1_rodata_1E80"
+      }
+    },
+    "FacilityEventTiming": {
+      "symbols": [
+        "@104",
+        "@105"
+      ],
+      "exports": {
+        "@104": "lbl_1_rodata_1EB8",
+        "@105": "lbl_1_rodata_1EBC"
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "source": "game/methods/Logic800F2E2C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800F2E2C": {
+      "symbols": [
+        "Notify__12RucksackMenuFP14MessageRequest"
+      ],
+      "exports": {
+        "Notify__12RucksackMenuFP14MessageRequest": "HandleRucksackMessageRequest"
+      }
+    },
+    "Logic_800F30D0": {
+      "symbols": [
+        "Show__12RucksackMenuFllll"
+      ],
+      "exports": {
+        "Show__12RucksackMenuFllll": "ShowRucksackMessage"
+      }
+    }
+  }
+}

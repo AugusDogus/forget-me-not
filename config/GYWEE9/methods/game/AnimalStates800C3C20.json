@@ -1,0 +1,387 @@
+{
+  "source": "game/states/AnimalStates800C3C20.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800C10A0": {
+      "symbols": [
+        "StartBirdMovement"
+      ],
+      "imports": {
+        "@249": "lbl_8034AA74",
+        "@248": "lbl_8034AA70"
+      }
+    },
+    "Logic_800C117C": {
+      "symbols": [
+        "UpdateBirdMovement"
+      ],
+      "imports": {
+        "@284": "lbl_8034AA78",
+        "@248": "lbl_8034AA70",
+        "@285": "lbl_8034AA7C",
+        "@249": "lbl_8034AA74"
+      }
+    },
+    "Logic_800C13A8": {
+      "symbols": [
+        "ChooseMovingBirdAction"
+      ],
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__14AnimalMovement": "lbl_802C1198",
+        "@285": "lbl_8034AA7C",
+        "@412": "jumptable_802B7BF0",
+        "@413": "jumptable_802B7B98",
+        "@411": "lbl_8034AA80"
+      }
+    },
+    "Logic_800C1D5C": {
+      "symbols": [
+        "UpdateBirdRestAndEggLaying"
+      ]
+    },
+    "Logic_800C2484": {
+      "symbols": [
+        "ShowBirdTreatmentIcon"
+      ],
+      "imports": {
+        "@411": "lbl_8034AA80"
+      }
+    },
+    "Logic_800C25DC": {
+      "symbols": [
+        "FinishBirdItemReaction"
+      ],
+      "imports": {
+        "__vt__11AnimalEvent": "lbl_802971C8",
+        "@504": "lbl_8034AA84"
+      }
+    },
+    "Logic_800C274C": {
+      "symbols": [
+        "FinishBirdHandFeeding"
+      ],
+      "imports": {
+        "__vt__11AnimalEvent": "lbl_802971C8",
+        "@504": "lbl_8034AA84"
+      }
+    },
+    "Logic_800C2810": {
+      "symbols": [
+        "PrepareBirdPickup"
+      ]
+    },
+    "Logic_800C2890": {
+      "symbols": [
+        "PlayBirdPickupMotion"
+      ],
+      "imports": {
+        "@584": "lbl_8034AA28"
+      }
+    },
+    "Logic_800C2A1C": {
+      "symbols": [
+        "StartBirdPickupDialogue"
+      ]
+    },
+    "Logic_800C2B00": {
+      "symbols": [
+        "FinishBirdPickupDialogue"
+      ],
+      "imports": {
+        "__vt__11AnimalEvent": "lbl_802971C8",
+        "@504": "lbl_8034AA84"
+      }
+    },
+    "Logic_800C2C0C": {
+      "symbols": [
+        "PlaceCarriedBird"
+      ]
+    },
+    "Logic_800C2E00": {
+      "symbols": [
+        "PlayBirdLaunchPreparation"
+      ]
+    },
+    "Logic_800C2EB0": {
+      "symbols": [
+        "FinishBirdLaunchPreparation"
+      ],
+      "imports": {
+        "__vt__11AnimalEvent": "lbl_802971C8",
+        "@504": "lbl_8034AA84"
+      }
+    },
+    "Logic_800C2F84": {
+      "symbols": [
+        "StartTimedBirdReaction"
+      ],
+      "imports": {
+        "@411": "lbl_8034AA80",
+        "@584": "lbl_8034AA28"
+      }
+    },
+    "Logic_800C3018": {
+      "symbols": [
+        "FinishTimedBirdReaction"
+      ],
+      "imports": {
+        "__vt__11AnimalEvent": "lbl_802971C8",
+        "@504": "lbl_8034AA84"
+      }
+    },
+    "Logic_800C30EC": {
+      "symbols": [
+        "StartBirdLaunch",
+        "@669",
+        "@670"
+      ],
+      "imports": {
+        "@504": "lbl_8034AA84",
+        "@694": "lbl_8034AA88",
+        "@695": "lbl_8034AA8C"
+      },
+      "exports": {
+        "@669": "lbl_80250D80",
+        "@670": "lbl_80250D8C"
+      }
+    },
+    "Logic_800C32E0": {
+      "symbols": [
+        "StartBirdLandingWalk"
+      ],
+      "imports": {
+        "@249": "lbl_8034AA74",
+        "@248": "lbl_8034AA70"
+      }
+    },
+    "Logic_800C3430": {
+      "symbols": [
+        "UpdateBirdLandingWalk"
+      ],
+      "imports": {
+        "__vt__11AnimalEvent": "lbl_802971C8",
+        "@504": "lbl_8034AA84"
+      }
+    },
+    "Logic_800C3568": {
+      "symbols": [
+        "FinishBirdLandingWalk"
+      ],
+      "imports": {
+        "__vt__11AnimalEvent": "lbl_802971C8",
+        "@504": "lbl_8034AA84"
+      }
+    },
+    "Logic_800C3718": {
+      "symbols": [
+        "HandleBirdInteractionEvent"
+      ],
+      "imports": {
+        "@832": "jumptable_802B7C48",
+        "@584": "lbl_8034AA28"
+      }
+    },
+    "Logic_800C3AB4": {
+      "symbols": [
+        "HandleCarriedBirdRelease"
+      ]
+    },
+    "Constants_8034AA28": {
+      "symbols": [
+        "@584"
+      ],
+      "exports": {
+        "@584": "lbl_8034AA28"
+      }
+    },
+    "Constants_8034AA70": {
+      "symbols": [
+        "@248",
+        "@249",
+        "@284",
+        "@285",
+        "@411",
+        "@504"
+      ],
+      "exports": {
+        "@248": "lbl_8034AA70",
+        "@249": "lbl_8034AA74",
+        "@284": "lbl_8034AA78",
+        "@285": "lbl_8034AA7C",
+        "@411": "lbl_8034AA80",
+        "@504": "lbl_8034AA84"
+      }
+    },
+    "Constants_8034AA88": {
+      "symbols": [
+        "@694",
+        "@695"
+      ],
+      "exports": {
+        "@694": "lbl_8034AA88",
+        "@695": "lbl_8034AA8C"
+      }
+    },
+    "AnimalStates800C3C20": {
+      "exports": {
+        "__sinit_AnimalStates800C3C20_cpp": "__sinit_AnimalStates800C3C20_cpp",
+        "animalStates800C3C20Table": "birdStateTable",
+        "...data.0": "lbl_802B6B30",
+        "@413": "jumptable_802B7B98",
+        "@412": "jumptable_802B7BF0",
+        "@832": "jumptable_802B7C48"
+      },
+      "imports": {
+        "StartBirdMovement__20AnimalStates800C3C20Fl": "StartBirdMovement",
+        "UpdateBirdMovement__20AnimalStates800C3C20FP10StateEvent": "UpdateBirdMovement",
+        "ChooseMovingBirdAction__20AnimalStates800C3C20Fv": "ChooseMovingBirdAction",
+        "fn_800C190C__20AnimalStates800C3C20Fv": "fn_800C190C",
+        "HandleBirdInteractionEvent__20AnimalStates800C3C20FP10StateEvent": "HandleBirdInteractionEvent",
+        "PlayBirdMovementAction__20AnimalStates800C3C20Fl": "PlayBirdMovementAction",
+        "fn_800C1988__20AnimalStates800C3C20FP10StateEvent": "fn_800C1988",
+        "ResumeBirdMovementAfterAction__20AnimalStates800C3C20Fv": "ResumeBirdMovementAfterAction",
+        "fn_800C19D4__20AnimalStates800C3C20Fv": "fn_800C19D4",
+        "StartBirdNightRestMotion__20AnimalStates800C3C20Fl": "StartBirdNightRestMotion",
+        "fn_800C1A64__20AnimalStates800C3C20FP10StateEvent": "fn_800C1A64",
+        "CheckBirdNightRestDeadline__20AnimalStates800C3C20Fv": "CheckBirdNightRestDeadline",
+        "fn_800C1ABC__20AnimalStates800C3C20Fv": "fn_800C1ABC",
+        "PlayBirdRestAction__20AnimalStates800C3C20Fl": "PlayBirdRestAction",
+        "fn_800C1B4C__20AnimalStates800C3C20FP10StateEvent": "fn_800C1B4C",
+        "DispatchRestingBirdCommand__20AnimalStates800C3C20Fv": "DispatchRestingBirdCommand",
+        "fn_800C1B8C__20AnimalStates800C3C20Fv": "fn_800C1B8C",
+        "PlayBirdArrivalMotion__20AnimalStates800C3C20Fl": "PlayBirdArrivalMotion",
+        "fn_800C1C1C__20AnimalStates800C3C20FP10StateEvent": "fn_800C1C1C",
+        "FinishBirdArrivalMotion__20AnimalStates800C3C20Fv": "FinishBirdArrivalMotion",
+        "fn_800C1C68__20AnimalStates800C3C20Fv": "fn_800C1C68",
+        "StartStationaryBirdMotion__20AnimalStates800C3C20Fl": "StartStationaryBirdMotion",
+        "UpdateStationaryBirdTexture__20AnimalStates800C3C20FP10StateEvent": "UpdateStationaryBirdTexture",
+        "UpdateBirdRestAndEggLaying__20AnimalStates800C3C20Fv": "UpdateBirdRestAndEggLaying",
+        "fn_800C205C__20AnimalStates800C3C20Fv": "fn_800C205C",
+        "StartBirdIdleMotion__20AnimalStates800C3C20Fl": "StartBirdIdleMotion",
+        "UpdateIdleBirdTexture__20AnimalStates800C3C20FP10StateEvent": "UpdateIdleBirdTexture",
+        "DispatchIdleBirdCommand__20AnimalStates800C3C20Fv": "DispatchIdleBirdCommand",
+        "fn_800C2174__20AnimalStates800C3C20Fv": "fn_800C2174",
+        "StartCarriedBirdMotion__20AnimalStates800C3C20Fl": "StartCarriedBirdMotion",
+        "UpdateCarriedBirdTexture__20AnimalStates800C3C20FP10StateEvent": "UpdateCarriedBirdTexture",
+        "UpdateCarriedBirdAction__20AnimalStates800C3C20Fv": "UpdateCarriedBirdAction",
+        "fn_800C22B8__20AnimalStates800C3C20Fv": "fn_800C22B8",
+        "StartCarriedBirdNightRestMotion__20AnimalStates800C3C20Fl": "StartCarriedBirdNightRestMotion",
+        "fn_800C2348__20AnimalStates800C3C20FP10StateEvent": "fn_800C2348",
+        "CheckCarriedBirdNightRestDeadline__20AnimalStates800C3C20Fv": "CheckCarriedBirdNightRestDeadline",
+        "fn_800C23A0__20AnimalStates800C3C20Fv": "fn_800C23A0",
+        "PlayCarriedBirdRestAction__20AnimalStates800C3C20Fl": "PlayCarriedBirdRestAction",
+        "fn_800C2430__20AnimalStates800C3C20FP10StateEvent": "fn_800C2430",
+        "DispatchRestingCarriedBirdCommand__20AnimalStates800C3C20Fv": "DispatchRestingCarriedBirdCommand",
+        "fn_800C2470__20AnimalStates800C3C20Fv": "fn_800C2470",
+        "fn_800C2474__20AnimalStates800C3C20Fl": "fn_800C2474",
+        "fn_800C2478__20AnimalStates800C3C20FP10StateEvent": "fn_800C2478",
+        "fn_800C247C__20AnimalStates800C3C20Fv": "fn_800C247C",
+        "fn_800C2480__20AnimalStates800C3C20Fv": "fn_800C2480",
+        "AdvanceBirdActionWithoutReply__20AnimalStates800C3C20FP10StateEvent": "AdvanceBirdActionWithoutReply",
+        "ShowBirdTreatmentIcon__20AnimalStates800C3C20Fl": "ShowBirdTreatmentIcon",
+        "fn_800C24E4__20AnimalStates800C3C20FP10StateEvent": "fn_800C24E4",
+        "FinishBirdTreatment__20AnimalStates800C3C20Fv": "FinishBirdTreatment",
+        "fn_800C250C__20AnimalStates800C3C20Fv": "fn_800C250C",
+        "IgnoreBusyBirdEvent__20AnimalStates800C3C20FP10StateEvent": "IgnoreBusyBirdEvent",
+        "PrepareBirdItemReaction__20AnimalStates800C3C20Fl": "PrepareBirdItemReaction",
+        "fn_800C2584__20AnimalStates800C3C20FP10StateEvent": "fn_800C2584",
+        "fn_800C2588__20AnimalStates800C3C20Fv": "fn_800C2588",
+        "fn_800C258C__20AnimalStates800C3C20Fv": "fn_800C258C",
+        "AdvanceBirdActionWithDeferredReply__20AnimalStates800C3C20FP10StateEvent": "AdvanceBirdActionWithDeferredReply",
+        "PlayBirdItemReaction__20AnimalStates800C3C20Fl": "PlayBirdItemReaction",
+        "fn_800C25D4__20AnimalStates800C3C20FP10StateEvent": "fn_800C25D4",
+        "fn_800C25D8__20AnimalStates800C3C20Fv": "fn_800C25D8",
+        "FinishBirdItemReaction__20AnimalStates800C3C20Fv": "FinishBirdItemReaction",
+        "StartBirdHandFeeding__20AnimalStates800C3C20Fl": "StartBirdHandFeeding",
+        "fn_800C26C4__20AnimalStates800C3C20FP10StateEvent": "fn_800C26C4",
+        "fn_800C26C8__20AnimalStates800C3C20Fv": "fn_800C26C8",
+        "fn_800C26CC__20AnimalStates800C3C20Fv": "fn_800C26CC",
+        "PlayBirdHandFeedingMotion__20AnimalStates800C3C20Fl": "PlayBirdHandFeedingMotion",
+        "fn_800C2744__20AnimalStates800C3C20FP10StateEvent": "fn_800C2744",
+        "fn_800C2748__20AnimalStates800C3C20Fv": "fn_800C2748",
+        "FinishBirdHandFeeding__20AnimalStates800C3C20Fv": "FinishBirdHandFeeding",
+        "PrepareBirdPickup__20AnimalStates800C3C20Fl": "PrepareBirdPickup",
+        "fn_800C2884__20AnimalStates800C3C20FP10StateEvent": "fn_800C2884",
+        "fn_800C2888__20AnimalStates800C3C20Fv": "fn_800C2888",
+        "fn_800C288C__20AnimalStates800C3C20Fv": "fn_800C288C",
+        "PlayBirdPickupMotion__20AnimalStates800C3C20Fl": "PlayBirdPickupMotion",
+        "fn_800C2990__20AnimalStates800C3C20FP10StateEvent": "fn_800C2990",
+        "FinishBirdPickup__20AnimalStates800C3C20Fv": "FinishBirdPickup",
+        "fn_800C2A18__20AnimalStates800C3C20Fv": "fn_800C2A18",
+        "HandleCarriedBirdRelease__20AnimalStates800C3C20FP10StateEvent": "HandleCarriedBirdRelease",
+        "StartBirdPickupDialogue__20AnimalStates800C3C20Fl": "StartBirdPickupDialogue",
+        "fn_800C2AF8__20AnimalStates800C3C20FP10StateEvent": "fn_800C2AF8",
+        "fn_800C2AFC__20AnimalStates800C3C20Fv": "fn_800C2AFC",
+        "FinishBirdPickupDialogue__20AnimalStates800C3C20Fv": "FinishBirdPickupDialogue",
+        "fn_800C2BFC__20AnimalStates800C3C20Fl": "fn_800C2BFC",
+        "fn_800C2C00__20AnimalStates800C3C20FP10StateEvent": "fn_800C2C00",
+        "fn_800C2C04__20AnimalStates800C3C20Fv": "fn_800C2C04",
+        "fn_800C2C08__20AnimalStates800C3C20Fv": "fn_800C2C08",
+        "PlaceCarriedBird__20AnimalStates800C3C20Fl": "PlaceCarriedBird",
+        "fn_800C2CC4__20AnimalStates800C3C20FP10StateEvent": "fn_800C2CC4",
+        "FinishBirdPlacement__20AnimalStates800C3C20Fv": "FinishBirdPlacement",
+        "fn_800C2D4C__20AnimalStates800C3C20Fv": "fn_800C2D4C",
+        "fn_800C2D50__20AnimalStates800C3C20Fl": "fn_800C2D50",
+        "fn_800C2D54__20AnimalStates800C3C20FP10StateEvent": "fn_800C2D54",
+        "fn_800C2D58__20AnimalStates800C3C20Fv": "fn_800C2D58",
+        "fn_800C2D5C__20AnimalStates800C3C20Fv": "fn_800C2D5C",
+        "PlayCarriedBirdInteraction__20AnimalStates800C3C20Fl": "PlayCarriedBirdInteraction",
+        "fn_800C2DA0__20AnimalStates800C3C20FP10StateEvent": "fn_800C2DA0",
+        "fn_800C2DA4__20AnimalStates800C3C20Fv": "fn_800C2DA4",
+        "FinishCarriedBirdInteraction__20AnimalStates800C3C20Fv": "FinishCarriedBirdInteraction",
+        "fn_800C2DF0__20AnimalStates800C3C20Fl": "fn_800C2DF0",
+        "fn_800C2DF4__20AnimalStates800C3C20FP10StateEvent": "fn_800C2DF4",
+        "fn_800C2DF8__20AnimalStates800C3C20Fv": "fn_800C2DF8",
+        "fn_800C2DFC__20AnimalStates800C3C20Fv": "fn_800C2DFC",
+        "PlayBirdLaunchPreparation__20AnimalStates800C3C20Fl": "PlayBirdLaunchPreparation",
+        "fn_800C2EAC__20AnimalStates800C3C20FP10StateEvent": "fn_800C2EAC",
+        "FinishBirdLaunchPreparation__20AnimalStates800C3C20Fv": "FinishBirdLaunchPreparation",
+        "fn_800C2F70__20AnimalStates800C3C20Fv": "fn_800C2F70",
+        "StartBirdLaunch__20AnimalStates800C3C20Fl": "StartBirdLaunch",
+        "UpdateBirdLaunch__20AnimalStates800C3C20FP10StateEvent": "UpdateBirdLaunch",
+        "CheckBirdLanding__20AnimalStates800C3C20Fv": "CheckBirdLanding",
+        "fn_800C32DC__20AnimalStates800C3C20Fv": "fn_800C32DC",
+        "StartBirdLandingWalk__20AnimalStates800C3C20Fl": "StartBirdLandingWalk",
+        "UpdateBirdLandingWalk__20AnimalStates800C3C20FP10StateEvent": "UpdateBirdLandingWalk",
+        "FinishBirdLandingWalk__20AnimalStates800C3C20Fv": "FinishBirdLandingWalk",
+        "fn_800C366C__20AnimalStates800C3C20Fv": "fn_800C366C",
+        "fn_800C2F74__20AnimalStates800C3C20Fl": "fn_800C2F74",
+        "fn_800C2F78__20AnimalStates800C3C20FP10StateEvent": "fn_800C2F78",
+        "fn_800C2F7C__20AnimalStates800C3C20Fv": "fn_800C2F7C",
+        "fn_800C2F80__20AnimalStates800C3C20Fv": "fn_800C2F80",
+        "StartTimedBirdReaction__20AnimalStates800C3C20Fl": "StartTimedBirdReaction",
+        "fn_800C3014__20AnimalStates800C3C20FP10StateEvent": "fn_800C3014",
+        "FinishTimedBirdReaction__20AnimalStates800C3C20Fv": "FinishTimedBirdReaction",
+        "fn_800C30D8__20AnimalStates800C3C20Fv": "fn_800C30D8",
+        "fn_800C30DC__20AnimalStates800C3C20Fl": "fn_800C30DC",
+        "fn_800C30E0__20AnimalStates800C3C20FP10StateEvent": "fn_800C30E0",
+        "fn_800C30E4__20AnimalStates800C3C20Fv": "fn_800C30E4",
+        "fn_800C30E8__20AnimalStates800C3C20Fv": "fn_800C30E8",
+        "fn_800C3670__20AnimalStates800C3C20Fl": "fn_800C3670",
+        "fn_800C3674__20AnimalStates800C3C20FP10StateEvent": "fn_800C3674",
+        "fn_800C3678__20AnimalStates800C3C20Fv": "fn_800C3678",
+        "fn_800C367C__20AnimalStates800C3C20Fv": "fn_800C367C",
+        "PlayRestingBirdInteraction__20AnimalStates800C3C20Fl": "PlayRestingBirdInteraction",
+        "fn_800C36C0__20AnimalStates800C3C20FP10StateEvent": "fn_800C36C0",
+        "fn_800C36C4__20AnimalStates800C3C20Fv": "fn_800C36C4",
+        "FinishRestingBirdInteraction__20AnimalStates800C3C20Fv": "FinishRestingBirdInteraction",
+        "__dt__11AnimalEventFv": "fn_800063F4",
+        "__dt__9SaveEntryFv": "fn_800063AC"
+      },
+      "symbols": [
+        "__sinit_AnimalStates800C3C20_cpp",
+        ".data",
+        ".ctors"
+      ],
+      "weak_exports": {
+        "__vt__11AnimalEvent": "lbl_802971C8",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      },
+      "pooled_data": true
+    }
+  }
+}

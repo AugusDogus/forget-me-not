@@ -1,0 +1,56 @@
+{
+  "source": "game/methods/Operations80148C54.cpp",
+  "units": {
+    "Operations_80148C54": {
+      "symbols": [
+        "CopyTargetActionRule",
+        "InitTargetActionRule"
+      ]
+    },
+    "Operations_80148D6C": {
+      "symbols": [
+        "CopyTargetActionGroup",
+        "InitTargetActionGroup"
+      ]
+    },
+    "Operations_80148E70": {
+      "symbols": [
+        "CopyTargetActionSet",
+        "InitTargetActionSet"
+      ]
+    },
+    "Operations_80148EE4": {
+      "symbols": [
+        "ConstructMotionRoute"
+      ]
+    },
+    "Operations_80148F78": {
+      "symbols": [
+        "__ct__Q24Wind7ManagerFv"
+      ],
+      "imports": {
+        "__vt__10SaveRecord": "saveRecordVTable",
+        "__vt__Q24Wind7Manager": "lbl_802C48A8",
+        "__vt__Q24Wind5Speed": "lbl_802C4898",
+        "__vt__Q24Wind9Direction": "lbl_802C4888"
+      }
+    },
+    "Operations_8014A3B8": {
+      "symbols": [
+        "ConstructResidentLocationInfo"
+      ]
+    },
+    "Operations_8014D160": {
+      "symbols": [
+        "ConstructMapSound"
+      ],
+      "imports": {
+        "@111": "lbl_8034B56C"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

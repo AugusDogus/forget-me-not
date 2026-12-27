@@ -1,0 +1,30 @@
+{
+  "source": "wlp1/methods/Destroy0005.cpp",
+  "units": {
+    "Destroy_0002F068": {
+      "symbols": [
+        "__dt__12Class_2_31ECFv"
+      ],
+      "imports": {
+        "__vt__12Class_2_31EC": "lbl_2_data_31EC"
+      },
+      "exports": {
+        "__dt__12Class_2_31ECFv": "DestroyConsoleGameTime"
+      }
+    },
+    "Destroy_0002F068Vtable": {
+      "symbols": [
+        "__vt__12Class_2_31EC"
+      ],
+      "exports": {
+        "__vt__12Class_2_31EC": "lbl_2_data_31EC"
+      },
+      "imports": {
+        "__dt__12Class_2_31ECFv": "DestroyConsoleGameTime"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

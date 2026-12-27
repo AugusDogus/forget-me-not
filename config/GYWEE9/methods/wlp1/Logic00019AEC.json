@@ -1,0 +1,59 @@
+{
+  "source": "wlp1/methods/Logic00019AEC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00019AEC": {
+      "symbols": [
+        "RefreshRegisterCursorDetails"
+      ],
+      "imports": {
+        "__ct__Q28Register4TextFv": "ConstructTemporaryTextBuffer",
+        "__dt__Q28Register4TextFv": "DestroyTemporaryTextBuffer",
+        "__ct__Q28Register4TextFPCUc": "ConstructTemporaryTextBufferFromMessage"
+      }
+    },
+    "Logic_00019E94": {
+      "symbols": [
+        "BuildRegisterRecords"
+      ],
+      "imports": {
+        "__dt__Q28Register6RecordFv": "DestroyRegisterRecord",
+        "CountItems__5StockFv": "CountShipmentStockItems",
+        "@376": "lbl_2_data_1C44",
+        "__ct__Q28Register6RecordFv": "ConstructRegisterRecord",
+        "@377": "lbl_2_data_1C58"
+      }
+    },
+    "Logic_0001A590": {
+      "symbols": [
+        "RefreshRegisterPageIcons"
+      ]
+    },
+    "Logic_0001A834": {
+      "symbols": [
+        "OpenRegisterDatePicker"
+      ],
+      "imports": {
+        "@147": "lbl_2_rodata_868",
+        "@225": "lbl_2_rodata_1258",
+        "@223": "lbl_2_rodata_1248"
+      }
+    },
+    "Logic_00019E94Data": {
+      "symbols": [
+        "@376",
+        "@377"
+      ],
+      "exports": {
+        "@376": "lbl_2_data_1C44",
+        "@377": "lbl_2_data_1C58"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

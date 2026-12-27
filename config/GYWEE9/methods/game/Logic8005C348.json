@@ -1,0 +1,67 @@
+{
+  "source": "game/methods/Logic8005C348.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8005C348": {
+      "symbols": [
+        "UpdateChildStatsFromActivity"
+      ],
+      "imports": {
+        "__ct__14ResidentActionFRC14ResidentAction": "CopyResidentMotionFlags",
+        "@471": "lbl_8034A418",
+        "@461": "lbl_8034A42C",
+        "@463": "lbl_8034A434",
+        "@462": "lbl_8034A430",
+        "@460": "lbl_8034A428",
+        "@465": "lbl_8034A3F0",
+        "@464": "lbl_8034A408",
+        "__vt__11MapResource": "lbl_802A8EB4",
+        "__vt__12MapSelection": "lbl_802A8EA8",
+        "Location__12MapSelectionCFv": "GetResidentMapLocation",
+        "__ct__12LocationInfoFl": "ConstructResidentLocationInfo",
+        "HasFlag__12LocationInfoCFRCUl": "TestResidentLocationFlag",
+        "__vt__12LocationInfo": "lbl_802A8E9C",
+        "@472": "lbl_8034A448",
+        "@466": "lbl_8034A440",
+        "@467": "lbl_8034A3D8",
+        "@469": "lbl_8034A450",
+        "@468": "lbl_8034A40C"
+      }
+    },
+    "Constants_8034A428": {
+      "symbols": [
+        "@460",
+        "@461",
+        "@462",
+        "@463"
+      ],
+      "exports": {
+        "@460": "lbl_8034A428",
+        "@461": "lbl_8034A42C",
+        "@462": "lbl_8034A430",
+        "@463": "lbl_8034A434"
+      }
+    },
+    "Constants_8034A440": {
+      "symbols": [
+        "@466"
+      ],
+      "exports": {
+        "@466": "lbl_8034A440"
+      }
+    },
+    "Constants_8034A448": {
+      "symbols": [
+        "@472",
+        "@469"
+      ],
+      "exports": {
+        "@472": "lbl_8034A448",
+        "@469": "lbl_8034A450"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "libs/kero/src/TRK_MINNOW_DOLPHIN/Portable/mem_TRK.c",
+  "units": {
+    "mem_TRK_802332D8": {
+      "symbols": [
+        "TRK_fill_mem"
+      ],
+      "exports": {
+        "TRK_fill_mem": "TRK_fill_mem"
+      }
+    }
+  }
+}

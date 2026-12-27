@@ -1,0 +1,127 @@
+{
+  "source": "game/ActionFadeEndpoints.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "ActionFadeBlack": {
+      "symbols": [
+        "actionFadeBlack"
+      ],
+      "exports": {
+        "actionFadeBlack": "lbl_8034A204"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "ActionHoldBlack": {
+      "symbols": [
+        "actionHoldBlack"
+      ],
+      "exports": {
+        "actionHoldBlack": "lbl_8034A20C"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "ItemFadeToBlack": {
+      "symbols": [
+        "itemFadeToBlack"
+      ],
+      "exports": {
+        "itemFadeToBlack": "lbl_8034A214"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "ItemFadeFromBlack": {
+      "symbols": [
+        "itemFadeFromBlack"
+      ],
+      "exports": {
+        "itemFadeFromBlack": "lbl_8034A21C"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "ViewFadeBlack": {
+      "symbols": [
+        "viewFadeToBlack",
+        "viewFadeFromBlack"
+      ],
+      "exports": {
+        "viewFadeToBlack": "lbl_8034A224",
+        "viewFadeFromBlack": "lbl_8034A228"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "LongFadeBlack": {
+      "symbols": [
+        "longFadeBlack"
+      ],
+      "exports": {
+        "longFadeBlack": "lbl_8034A2DC"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "ActionPointFadeBlack": {
+      "symbols": [
+        "actionPointFadeBlack",
+        "quickFadeToBlack"
+      ],
+      "exports": {
+        "actionPointFadeBlack": "lbl_8034A320",
+        "quickFadeToBlack": "lbl_8034A324"
+      }
+    },
+    "QuickFadeFromBlack": {
+      "symbols": [
+        "quickFadeFromBlack"
+      ],
+      "exports": {
+        "quickFadeFromBlack": "lbl_8034A32C"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "PlacementFadeBlack": {
+      "symbols": [
+        "placementFadeToBlack",
+        "placementFadeFromBlack"
+      ],
+      "exports": {
+        "placementFadeToBlack": "lbl_8034A334",
+        "placementFadeFromBlack": "lbl_8034A338"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "EventFadeBlack": {
+      "symbols": [
+        "eventFadeBlack"
+      ],
+      "exports": {
+        "eventFadeBlack": "lbl_8034A358"
+      }
+    },
+    "DoorFadeBlack": {
+      "symbols": [
+        "doorFadeBlack"
+      ],
+      "exports": {
+        "doorFadeBlack": "lbl_8034A768"
+      }
+    }
+  }
+}

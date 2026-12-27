@@ -1,0 +1,137 @@
+{
+  "source": "game/methods/Logic8002BBB8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8002BBB8": {
+      "symbols": [
+        "LoadCharacterDesignData"
+      ],
+      "imports": {
+        "...bss.0": "lbl_802EB4C8",
+        "...rodata.0": "lbl_80249A10"
+      }
+    },
+    "Logic_8002C120": {
+      "symbols": [
+        "ReleaseCharacterDesignData"
+      ],
+      "imports": {
+        "...bss.0": "lbl_802EB4C8"
+      }
+    },
+    "Logic_8002C628": {
+      "symbols": [
+        "LoadPendingLivestockPalettes"
+      ],
+      "imports": {
+        "...bss.0": "lbl_802EB4C8",
+        "characterPaths": "lbl_8024A604"
+      }
+    },
+    "Logic_8002EC74": {
+      "symbols": [
+        "__sinit_Logic8002BBB8_cpp",
+        ".ctors",
+        "@45",
+        "characters",
+        "@47",
+        "firstGroup",
+        "@49",
+        "secondGroup",
+        "@51",
+        "models",
+        "texturePalettes",
+        "@53",
+        "extraModels"
+      ],
+      "exports": {
+        "__sinit_Logic8002BBB8_cpp": "fn_8002EC74",
+        "@45": "lbl_802EB4C8",
+        "characters": "characterModelData",
+        "@47": "lbl_802EC904",
+        "firstGroup": "lbl_802EC910",
+        "@49": "lbl_802ECA64",
+        "secondGroup": "wildAnimalModels",
+        "@51": "lbl_802ECBC4",
+        "models": "animalModelSlots",
+        "texturePalettes": "catPalettes",
+        "@53": "lbl_802ECE30",
+        "extraModels": "lbl_802ECE3C"
+      },
+      "imports": {
+        "__ct__13ArchiveSlot44Fv": "fn_8002F27C",
+        "__dt__13ArchiveSlot44Fv": "DestroyCharacterArchiveSlot",
+        "__arraydtor$44": "DestroyCharacterArchiveSlots",
+        "__arraydtor$46": "DestroyPoultryModelSlots",
+        "__arraydtor$48": "DestroyWildAnimalModelSlots",
+        "__ct__13ArchiveSlot34Fv": "fn_8002F100",
+        "__dt__13ArchiveSlot34Fv": "DestroyAnimalModelArchiveSlot",
+        "__arraydtor$50": "DestroyAnimalModelSlots",
+        "__arraydtor$52": "DestroyAlternateCharacterModelSlots",
+        "__ct__13ArchiveSlot30Fv": "fn_8002EFBC",
+        "__dt__13ArchiveSlot30Fv": "DestroyPaletteArchiveSlot",
+        "__arraydtor$54": "DestroyLivestockPaletteSlots",
+        "__arraydtor$56": "DestroyDogPaletteSlots",
+        "__dt__11ArchiveSlotFv": "fn_8002EE64"
+      },
+      "align": {
+        ".ctors": 4
+      }
+    },
+    "Logic_8002EFBC": {
+      "symbols": [
+        "__ct__13ArchiveSlot30Fv",
+        "paletteData",
+        "@55",
+        "palettes",
+        "slotState",
+        "@57",
+        "specialPalettes",
+        "@58",
+        "other"
+      ],
+      "exports": {
+        "__ct__13ArchiveSlot30Fv": "fn_8002EFBC",
+        "paletteData": "lbl_802ED424",
+        "@55": "lbl_802ED448",
+        "palettes": "lbl_802ED454",
+        "slotState": "lbl_802ED604",
+        "@57": "lbl_802ED610",
+        "specialPalettes": "dogPaletteArchives",
+        "@58": "lbl_802ED67C",
+        "other": "fishModelResources"
+      },
+      "align": {
+        ".bss": 4,
+        "@57": 4
+      }
+    },
+    "Logic_8002F100": {
+      "symbols": [
+        "__ct__13ArchiveSlot34Fv"
+      ],
+      "exports": {
+        "__ct__13ArchiveSlot34Fv": "fn_8002F100"
+      }
+    },
+    "Logic_8002F27C": {
+      "symbols": [
+        "__ct__13ArchiveSlot44Fv"
+      ],
+      "exports": {
+        "__ct__13ArchiveSlot44Fv": "fn_8002F27C"
+      }
+    },
+    "ModelMemory": {
+      "symbols": [
+        "maxAnimalModelBytes",
+        "maxPoultryModelBytes",
+        "lbl_803490E8",
+        "lbl_803490EC"
+      ]
+    }
+  }
+}

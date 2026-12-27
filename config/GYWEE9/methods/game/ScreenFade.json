@@ -1,0 +1,90 @@
+{
+  "source": "game/ScreenFade.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "ScreenFade": {
+      "symbols": [
+        "__dt__10ScreenFadeFv",
+        "__dt__4TaskFv"
+      ],
+      "imports": {
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "ScreenFade_8000BEFC": {
+      "symbols": [
+        "__dt__11TaskControlFv"
+      ]
+    },
+    "ScreenFade_8000C6F4": {
+      "symbols": [
+        "@24@__dt__4TaskFv",
+        "@48@__dt__4TaskFv",
+        "@72@__dt__4TaskFv"
+      ]
+    },
+    "ScreenFade_80188D58": {
+      "symbols": [
+        "BeginUpdate__10ScreenFadeFUl",
+        "@123",
+        "@84",
+        "@85",
+        "@86",
+        "@88"
+      ],
+      "align": {
+        ".sdata2": 4
+      },
+      "exports": {
+        "@86": "lbl_8034BC0C",
+        "@88": "lbl_8034BC10",
+        "@123": "lbl_8034BC00"
+      }
+    },
+    "ScreenFade_80188FFC": {
+      "symbols": [
+        "Interpolate__10ScreenFadeFR8_GXColor8_GXColor8_GXColorf",
+        "Start__10ScreenFadeF8_GXColor8_GXColorfbb",
+        "Start__10ScreenFadeF8_GXColorfbb",
+        "IsFading__10ScreenFadeCFv"
+      ],
+      "imports": {
+        "@86": "lbl_8034BC0C",
+        "@88": "lbl_8034BC10",
+        "@123": "lbl_8034BC00"
+      }
+    },
+    "ScreenFade_801894EC": {
+      "symbols": [
+        "Tick__10ScreenFadeFUl",
+        "EndUpdate__10ScreenFadeFUl",
+        "@24@Draw__10ScreenFadeFUl",
+        "@24@__dt__10ScreenFadeFv",
+        "@48@__dt__10ScreenFadeFv",
+        "@72@__dt__10ScreenFadeFv"
+      ]
+    },
+    "TaskTables": {
+      "symbols": [
+        "__vt__4Task",
+        "__vt__11TaskControl"
+      ],
+      "align": {
+        ".data": 4
+      }
+    },
+    "ScreenFadeTable": {
+      "symbols": [
+        "__vt__10ScreenFade"
+      ],
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

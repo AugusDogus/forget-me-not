@@ -1,0 +1,18 @@
+{
+  "source": "wlp1/methods/Actions0002068C.cpp",
+  "units": {
+    "Actions_0002068C": {
+      "symbols": [
+        "ReleaseOrderMenuResources"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

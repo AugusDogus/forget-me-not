@@ -1,0 +1,28 @@
+{
+  "source": "libs/kar/src/sysdolphin/list.c",
+  "units": {
+    "list": {
+      "symbols": [
+        "HSD_SListAlloc"
+      ],
+      "imports": {
+        "ListAssertList": "lbl_80348F08",
+        "ListSourceFile": "lbl_80348F00",
+        "hsdSList_alloc_data": "lbl_80341928"
+      }
+    },
+    "list_2": {
+      "symbols": [
+        "HSD_SListAppendList",
+        "HSD_SListPrependList",
+        "HSD_SListRemove"
+      ],
+      "imports": {
+        "ListAssertNext": "lbl_80348F10",
+        "ListAssertPrev": "lbl_80348F18",
+        "ListSourceFile": "lbl_80348F00",
+        "hsdSList_alloc_data": "lbl_80341928"
+      }
+    }
+  }
+}

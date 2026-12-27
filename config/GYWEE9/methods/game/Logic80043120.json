@@ -1,0 +1,88 @@
+{
+  "source": "game/methods/Logic80043120.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80043120": {
+      "symbols": [
+        "DispatchPlayerInteractionCommands"
+      ],
+      "imports": {
+        "@47": "lbl_8024ECE8",
+        "@847": "lbl_8034A268",
+        "@848": "lbl_8034A26C",
+        "__ct__11TargetEventFlllll": "fn_8004579C",
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@849": "lbl_8034A260",
+        "@850": "lbl_8034A270",
+        "@851": "lbl_8034A274",
+        "@852": "lbl_8034A250",
+        "@853": "lbl_8034A278",
+        "@862": "jumptable_802A7470",
+        "@854": "lbl_8034A27C",
+        "@855": "lbl_8034A280",
+        "@856": "lbl_8034A284",
+        "@857": "lbl_8034A288",
+        "@858": "lbl_8034A28C",
+        "@859": "lbl_8034A290",
+        "@860": "lbl_8034A294",
+        "@861": "lbl_8034A25C",
+        "@863": "jumptable_802A73E8"
+      }
+    },
+    "PlayerCommandDispatch": {
+      "symbols": [
+        "__sinit_Logic80043120_cpp",
+        ".ctors",
+        "@47",
+        "directionNorth",
+        "directionSouth",
+        "directionWest",
+        "directionEast",
+        "@863",
+        "@862",
+        "@847",
+        "@848",
+        "@850",
+        "@851",
+        "@853",
+        "@854",
+        "@855",
+        "@856",
+        "@857",
+        "@858",
+        "@859",
+        "@860",
+        "__vt__11TargetEvent"
+      ],
+      "exports": {
+        "__sinit_Logic80043120_cpp": "__sinit_Directions_800454E4_cpp",
+        "...data.0": "directions_802A73B8",
+        "@47": "lbl_8024ECE8",
+        "@863": "jumptable_802A73E8",
+        "@862": "jumptable_802A7470",
+        "@847": "lbl_8034A268",
+        "@848": "lbl_8034A26C",
+        "@850": "lbl_8034A270",
+        "@851": "lbl_8034A274",
+        "@853": "lbl_8034A278",
+        "@854": "lbl_8034A27C",
+        "@855": "lbl_8034A280",
+        "@856": "lbl_8034A284",
+        "@857": "lbl_8034A288",
+        "@858": "lbl_8034A28C",
+        "@859": "lbl_8034A290",
+        "@860": "lbl_8034A294"
+      },
+      "weak_exports": {
+        "__vt__11TargetEvent": "lbl_802971C8"
+      },
+      "imports": {
+        "__dt__11TargetEventFv": "fn_800063F4"
+      },
+      "pooled_data": true
+    }
+  }
+}

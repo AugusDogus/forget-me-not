@@ -1,0 +1,19 @@
+{
+  "source": "game/methods/Actions800D0C64.cpp",
+  "units": {
+    "Actions_800D0C64": {
+      "symbols": [
+        "AdvanceCowInteractionOnCue",
+        "AdvanceCowCareOnCue"
+      ]
+    },
+    "Actions_800D67A0": {
+      "symbols": [
+        "TickCropLedgerCooldown"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

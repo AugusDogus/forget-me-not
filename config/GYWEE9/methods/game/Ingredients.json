@@ -1,0 +1,45 @@
+{
+  "source": "game/Ingredients.cpp",
+  "units": {
+    "Ingredients_801A83A0": {
+      "symbols": [
+        "IsMilk__Fl",
+        "IsEgg__Fl",
+        "IsTomato__Fl",
+        "IsHybridVegetable__Fl",
+        "IsRootVegetable__Fl",
+        "IsHybridRoot__Fl",
+        "IsFruit__Fl",
+        "IsHybridFruit__Fl",
+        "IsFish__Fl",
+        "IsButter__Fl",
+        "IsCheese__Fl",
+        "IsWildHerb__Fl",
+        "IsMushroom__Fl",
+        "IsSpice__Fl",
+        "IngredientId__Fl",
+        "heightBlock",
+        "normalBlock",
+        "colorBlock",
+        "indexBlock",
+        "MilkIds",
+        "EggIds",
+        "TomatoIds",
+        "HybridVegetableIds",
+        "RootVegetableIds",
+        "HybridRootIds",
+        "FruitIds",
+        "HybridFruitIds",
+        "FishIds",
+        "ButterIds",
+        "CheeseIds",
+        "WildHerbIds",
+        "MushroomIds",
+        "SpiceIds"
+      ],
+      "align": {
+        ".rodata": 8
+      }
+    }
+  }
+}

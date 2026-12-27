@@ -1,0 +1,77 @@
+{
+  "source": "shared/methods/Logic80388F98.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00015FFC": {
+      "symbols": [
+        "OpenMiniSupplyChoiceMenu"
+      ],
+      "exports": {
+        "OpenMiniSupplyChoiceMenu": "OpenRoomSupplyChoiceMenu"
+      },
+      "imports": {
+        "__ct__15SupplyFormatterFv": "ConstructMessageFormatter",
+        "__ct__8MenuTextFv": "ConstructTemporaryTextBuffer",
+        "facilitySupplySlotOrder": "lbl_3_rodata_1758",
+        "lbl_1_rodata_1F00": "lbl_3_rodata_1950",
+        "lbl_1_rodata_1F04": "lbl_3_rodata_1954",
+        "__ct__8MenuTextFUl": "ConstructSizedTemporaryTextBuffer",
+        "__dt__8MenuTextFv": "DestroyTemporaryTextBuffer",
+        "lbl_1_data_7A28": "lbl_3_data_7328",
+        "__ct__10SupplyMenuFv": "ConstructChoiceMenu",
+        "@206": "lbl_3_rodata_18D0",
+        "lbl_1_rodata_1F08": "lbl_3_rodata_1958",
+        "__vt__15SupplyFormatter": "lbl_3_data_4308"
+      }
+    },
+    "Logic_0001646C": {
+      "symbols": [
+        "OpenMiniSupplyWithdrawalConfirmation"
+      ],
+      "exports": {
+        "OpenMiniSupplyWithdrawalConfirmation": "OpenRoomSupplyWithdrawalConfirmation"
+      },
+      "imports": {
+        "facilitySupplySlotOrder": "lbl_3_rodata_1758"
+      }
+    },
+    "Logic_00016560": {
+      "symbols": [
+        "PollMiniSupplyWithdrawalConfirmation"
+      ],
+      "exports": {
+        "PollMiniSupplyWithdrawalConfirmation": "PollRoomSupplyWithdrawalConfirmation"
+      },
+      "imports": {
+        "miniObjectFacilityTable": "lbl_3_data_5CF0",
+        "facilitySupplySlotOrder": "lbl_3_rodata_1758"
+      }
+    },
+    "Logic_000166FC": {
+      "symbols": [
+        "OpenMiniSupplyQuantityPrompt"
+      ],
+      "exports": {
+        "OpenMiniSupplyQuantityPrompt": "OpenRoomSupplyQuantityPrompt"
+      },
+      "imports": {
+        "facilitySupplySlotOrder": "lbl_3_rodata_1758"
+      }
+    },
+    "Logic_00016DB8": {
+      "symbols": [
+        "PollMiniSupplyWithdrawalResult"
+      ],
+      "exports": {
+        "PollMiniSupplyWithdrawalResult": "PollRoomSupplyWithdrawalResult"
+      },
+      "imports": {
+        "facilitySupplySlotOrder": "lbl_3_rodata_1758",
+        "miniObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    }
+  }
+}

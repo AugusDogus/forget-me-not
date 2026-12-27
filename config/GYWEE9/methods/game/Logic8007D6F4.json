@@ -1,0 +1,91 @@
+{
+  "source": "game/methods/Logic8007D6F4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8007D6F4": {
+      "symbols": [
+        "__ct__15ResidentManagerFv"
+      ],
+      "exports": {
+        "__ct__15ResidentManagerFv": "fn_8007D6F4"
+      },
+      "imports": {
+        "__vt__15ResidentManager": "lbl_802AABF0",
+        "__ct__8ResidentFv": "ConstructCharacterModelSlot",
+        "__dt__8ResidentFv": "fn_8007F018",
+        "__ct__13SmallResidentFv": "fn_8007EEF0",
+        "__dt__13SmallResidentFv": "fn_8007EE2C",
+        "__vt__8Resident": "lbl_802AAC88",
+        "__vt__12ResidentDraw": "lbl_802C6278",
+        "__ct__17ResidentAnimationFv": "ConstructMotionSequence",
+        "@129": "lbl_8034A598",
+        "@130": "lbl_8034A59C",
+        "__ct__12ResidentLinkFv": "ConstructTaskQueueItem",
+        "__vt__13SmallResident": "lbl_802AAC74",
+        "__vt__13LargeResident": "lbl_802AAC60",
+        "__ct__12ResidentPoolFv": "ConstructRingBuffer",
+        "__vt__12ResidentMask": "lbl_802AAC40"
+      }
+    },
+    "Logic_8007DBA4": {
+      "symbols": [
+        "__dt__15ResidentManagerFv"
+      ],
+      "exports": {
+        "__dt__15ResidentManagerFv": "DestroyResidentModelManager"
+      },
+      "imports": {
+        "__vt__15ResidentManager": "lbl_802AABF0",
+        "__vt__12ResidentMask": "lbl_802AAC40",
+        "__vt__12ResidentPool": "lbl_80297218",
+        "__vt__13LargeResident": "lbl_802AAC60",
+        "__vt__8Resident": "lbl_802AAC88",
+        "__dt__12ResidentLinkFv": "fn_80176654",
+        "__dt__17ResidentAnimationFv": "DestroyMotionSequence",
+        "__vt__12ResidentDraw": "lbl_802C6278",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "__vt__13SmallResident": "lbl_802AAC74",
+        "__dt__13SmallResidentFv": "fn_8007EE2C",
+        "__dt__8ResidentFv": "fn_8007F018",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "Logic_8007DFE4": {
+      "symbols": [
+        "AcquireResidentModelSlot"
+      ]
+    },
+    "ResidentManagerVtables": {
+      "symbols": [
+        "__vt__15ResidentManager",
+        "__vt__12ResidentMask"
+      ],
+      "exports": {
+        "__vt__15ResidentManager": "lbl_802AABF0",
+        "__vt__12ResidentMask": "lbl_802AAC40"
+      },
+      "imports": {
+        "__dt__15ResidentManagerFv": "DestroyResidentModelManager",
+        "BeginUpdate__15ResidentManagerFUl": "BeginResidentModelUpdate",
+        "@24@__dt__15ResidentManagerFv": "fn_8007EE14",
+        "@48@__dt__15ResidentManagerFv": "fn_8007EE1C",
+        "@72@__dt__15ResidentManagerFv": "fn_8007EE24",
+        "__dt__12ResidentMaskFv": "fn_8007DB24"
+      }
+    },
+    "Constants_8034A598": {
+      "symbols": [
+        "@129",
+        "@130"
+      ],
+      "exports": {
+        "@129": "lbl_8034A598",
+        "@130": "lbl_8034A59C"
+      }
+    }
+  }
+}

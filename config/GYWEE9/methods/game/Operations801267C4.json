@@ -1,0 +1,40 @@
+{
+  "source": "game/methods/Operations801267C4.cpp",
+  "units": {
+    "Operations_801267C4": {
+      "symbols": [
+        "DrawDialogueItemMenu"
+      ]
+    },
+    "Operations_801269D0": {
+      "symbols": [
+        "RollDialogueThreshold"
+      ]
+    },
+    "Operations_80127EE4": {
+      "symbols": [
+        "MatchesEventYearRange"
+      ]
+    },
+    "Operations_8012D528": {
+      "symbols": [
+        "ConstructWaypointPath"
+      ]
+    },
+    "Operations_8012F3E0": {
+      "symbols": [
+        "ConstructEnvironment"
+      ],
+      "exports": {
+        "ConstructEnvironment": "__ct__11EnvironmentFv"
+      },
+      "imports": {
+        "lbl_80349214": "gDayTimer"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

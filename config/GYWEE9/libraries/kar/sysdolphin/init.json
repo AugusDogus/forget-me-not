@@ -1,0 +1,52 @@
+{
+  "source": "libs/kar/src/sysdolphin/init.c",
+  "units": {
+    "init_802126DC": {
+      "symbols": [
+        "HSD_GetHeap"
+      ],
+      "imports": {
+        "HSD_CurrentHeap": "lbl_80348E50"
+      }
+    },
+    "init_802126E4": {
+      "symbols": [
+        "HSD_GetNextArena"
+      ],
+      "imports": {
+        "HSD_HeapLo": "lbl_80349D30",
+        "HSD_HeapHi": "lbl_80349D34"
+      }
+    },
+    "init_80212708": {
+      "symbols": [
+        "HSD_GetCurrentRenderPass"
+      ],
+      "imports": {
+        "HSD_CurrentRenderPass": "lbl_80349D3C"
+      }
+    },
+    "init_80212710": {
+      "symbols": [
+        "HSD_NeedCacheInvalidate"
+      ],
+      "imports": {
+        "HSD_CacheInvalidateFlags": "lbl_80349D38"
+      }
+    },
+    "init_sbss_80349D30": {
+      "symbols": [
+        "HSD_HeapLo",
+        "HSD_HeapHi",
+        "HSD_CacheInvalidateFlags",
+        "HSD_CurrentRenderPass"
+      ],
+      "exports": {
+        "HSD_HeapLo": "lbl_80349D30",
+        "HSD_HeapHi": "lbl_80349D34",
+        "HSD_CacheInvalidateFlags": "lbl_80349D38",
+        "HSD_CurrentRenderPass": "lbl_80349D3C"
+      }
+    }
+  }
+}

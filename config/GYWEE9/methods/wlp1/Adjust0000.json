@@ -1,0 +1,66 @@
+{
+  "source": "wlp1/methods/Adjust0000.cpp",
+  "units": {
+    "Adjust_000040F8": {
+      "symbols": [
+        "@24@Dispatch__12Entry_2_40F8Fv",
+        "@24@Dispatch__12Entry_2_4100Fv",
+        "@48@Dispatch__12Entry_2_4108Fv",
+        "@72@Dispatch__12Entry_2_4110Fv",
+        "@21688@32@Dispatch__12Entry_2_4118Fv",
+        "@21688@32@Dispatch__12Entry_2_412CFv",
+        "@21688@32@Dispatch__12Entry_2_4140Fv",
+        "@21688@32@Dispatch__12Entry_2_4154Fv"
+      ],
+      "imports": {
+        "Dispatch__12Entry_2_40F8Fv": "DrawRucksackMenuHook",
+        "Dispatch__12Entry_2_4100Fv": "DestroyDigsiteMenu",
+        "Dispatch__12Entry_2_4108Fv": "DestroyDigsiteMenu",
+        "Dispatch__12Entry_2_4110Fv": "DestroyDigsiteMenu",
+        "Dispatch__12Entry_2_4118Fv": "ClearRucksackMessageRequest",
+        "Dispatch__12Entry_2_412CFv": "HandleRucksackMessageRequest",
+        "Dispatch__12Entry_2_4140Fv": "ShowRucksackMessage",
+        "Dispatch__12Entry_2_4154Fv": "DestroyDigsiteMenu"
+      },
+      "exports": {
+        "@24@Dispatch__12Entry_2_40F8Fv": "fn_2_40F8",
+        "@24@Dispatch__12Entry_2_4100Fv": "fn_2_4100",
+        "@48@Dispatch__12Entry_2_4108Fv": "fn_2_4108",
+        "@72@Dispatch__12Entry_2_4110Fv": "fn_2_4110",
+        "@21688@32@Dispatch__12Entry_2_4118Fv": "fn_2_4118",
+        "@21688@32@Dispatch__12Entry_2_412CFv": "fn_2_412C",
+        "@21688@32@Dispatch__12Entry_2_4140Fv": "fn_2_4140",
+        "@21688@32@Dispatch__12Entry_2_4154Fv": "fn_2_4154"
+      }
+    },
+    "Adjust_00006558": {
+      "symbols": [
+        "@24@Dispatch__12Entry_2_6558Fv",
+        "@48@Dispatch__12Entry_2_6560Fv",
+        "@72@Dispatch__12Entry_2_6568Fv",
+        "@24368@32@Dispatch__12Entry_2_6570Fv",
+        "@24368@32@Dispatch__12Entry_2_6584Fv",
+        "@24368@32@Dispatch__12Entry_2_6598Fv",
+        "@24368@32@Dispatch__12Entry_2_65ACFv"
+      ],
+      "imports": {
+        "Dispatch__12Entry_2_6558Fv": "DestroySeedInMenu",
+        "Dispatch__12Entry_2_6560Fv": "DestroySeedInMenu",
+        "Dispatch__12Entry_2_6568Fv": "DestroySeedInMenu",
+        "Dispatch__12Entry_2_6570Fv": "ClearRucksackMessageRequest",
+        "Dispatch__12Entry_2_6584Fv": "HandleRucksackMessageRequest",
+        "Dispatch__12Entry_2_6598Fv": "ShowRucksackMessage",
+        "Dispatch__12Entry_2_65ACFv": "DestroySeedInMenu"
+      },
+      "exports": {
+        "@24@Dispatch__12Entry_2_6558Fv": "fn_2_6558",
+        "@48@Dispatch__12Entry_2_6560Fv": "fn_2_6560",
+        "@72@Dispatch__12Entry_2_6568Fv": "fn_2_6568",
+        "@24368@32@Dispatch__12Entry_2_6570Fv": "fn_2_6570",
+        "@24368@32@Dispatch__12Entry_2_6584Fv": "fn_2_6584",
+        "@24368@32@Dispatch__12Entry_2_6598Fv": "fn_2_6598",
+        "@24368@32@Dispatch__12Entry_2_65ACFv": "fn_2_65AC"
+      }
+    }
+  }
+}

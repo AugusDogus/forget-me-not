@@ -1,0 +1,19 @@
+{
+  "source": "libs/mkdd/libs/PowerPC_EABI_Support/src/Runtime/ptmf.c",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp hardware",
+    "-fp_contract on",
+    "-str readonly",
+    "-gccinc",
+    "-inline auto,deferred"
+  ],
+  "units": {
+    "ptmf": {
+      "symbols": [
+        "__ptmf_cmpr",
+        "__ptmf_scall"
+      ]
+    }
+  }
+}

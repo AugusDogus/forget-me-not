@@ -1,0 +1,41 @@
+{
+  "source": "wlp1/methods/Logic00045A90.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00045A90": {
+      "symbols": [
+        "CreateConsoleScene"
+      ],
+      "imports": {
+        "@148": "jumptable_2_data_46D0",
+        "@147": "lbl_2_data_46B8",
+        "__ct__25SceneConsoleFoodStockRoomFii": "fn_2_0",
+        "__ct__20SceneConsoleToolRoomFii": "fn_2_868",
+        "__ct__17SceneConsoleDreamFii": "fn_2_3FD44",
+        "__ct__18SceneConsoleLivingFii": "fn_2_F48",
+        "__ct__19SceneConsoleKitchenFii": "fn_2_17E4",
+        "__ct__19SceneConsoleDigsiteFii": "ConstructDigsiteScene",
+        "__ct__17SceneConsoleDiaryFii": "fn_2_1D7C",
+        "__ct__21SceneConsoleNameEntryFi": "ConstructNameEntryScene",
+        "__ct__18SceneConsoleSystemFii": "fn_2_2224"
+      }
+    },
+    "Logic_00045A90Data": {
+      "symbols": [
+        "@147",
+        "@148"
+      ],
+      "exports": {
+        "@147": "lbl_2_data_46B8",
+        "@148": "jumptable_2_data_46D0"
+      },
+      "align": {
+        ".data": 4,
+        "@148": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "source": "wlp0/methods/Logic00015BAC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00015BAC": {
+      "symbols": [
+        "TraceBoardBorderFace"
+      ]
+    },
+    "Logic_00015C54": {
+      "symbols": [
+        "CheckOpponentEnclosureAtEdge",
+        "@237",
+        "@238",
+        "@239"
+      ],
+      "exports": {
+        "@237": "lbl_1_data_1E88",
+        "@238": "lbl_1_data_1EC0",
+        "@239": "lbl_1_data_1EF8"
+      },
+      "align": {
+        "@238": 4,
+        "@239": 4
+      }
+    }
+  }
+}

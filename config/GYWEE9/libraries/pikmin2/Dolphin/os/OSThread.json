@@ -1,0 +1,13 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/os/OSThread.c",
+  "units": {
+    "OSThread_801B69EC": {
+      "symbols": [
+        "DefaultSwitchThreadCallback"
+      ],
+      "exports": {
+        "DefaultSwitchThreadCallback": "DefaultSwitchThreadCallback"
+      }
+    }
+  }
+}

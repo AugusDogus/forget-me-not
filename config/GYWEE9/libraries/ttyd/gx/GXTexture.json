@@ -1,0 +1,188 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/gx/GXTexture.c",
+  "units": {
+    "GXTexture_801CF718": {
+      "symbols": [
+        "__GXGetTexTileShift"
+      ],
+      "exports": {
+        "__GXGetTexTileShift": "__GXGetTexTileShift"
+      },
+      "imports": {
+        "@47": "jumptable_802E1DF0"
+      }
+    },
+    "GXTexture_801CFD98": {
+      "symbols": [
+        "GXInitTexObjData"
+      ]
+    },
+    "GXTexture_801CFDA8": {
+      "symbols": [
+        "GXInitTexObjWrapMode"
+      ]
+    },
+    "GXTexture_801CFDC4": {
+      "symbols": [
+        "GXInitTexObjFilter"
+      ],
+      "imports": {
+        "GX2HWFiltConv": "GX2HWFiltConv"
+      }
+    },
+    "GXTexture_801CFDFC": {
+      "symbols": [
+        "GXInitTexObjUserData"
+      ]
+    },
+    "GXTexture_801CFE04": {
+      "symbols": [
+        "GXGetTexObjUserData"
+      ]
+    },
+    "GXTexture_801CFE0C": {
+      "symbols": [
+        "GXGetTexObjData"
+      ]
+    },
+    "GXTexture_801CFE18": {
+      "symbols": [
+        "GXGetTexObjWidth"
+      ]
+    },
+    "GXTexture_801CFE28": {
+      "symbols": [
+        "GXGetTexObjHeight"
+      ]
+    },
+    "GXTexture_801CFE38": {
+      "symbols": [
+        "GXGetTexObjFmt"
+      ]
+    },
+    "GXTexture_801CFE40": {
+      "symbols": [
+        "GXGetTexObjWrapS"
+      ]
+    },
+    "GXTexture_801CFE4C": {
+      "symbols": [
+        "GXGetTexObjWrapT"
+      ]
+    },
+    "GXTexture_801CFE70": {
+      "symbols": [
+        "GXGetTexObjMinFilt"
+      ],
+      "imports": {
+        "HW2GXFiltConv": "lbl_80348CB0"
+      }
+    },
+    "GXTexture_801CFE84": {
+      "symbols": [
+        "GXGetTexObjMagFilt"
+      ]
+    },
+    "GXTexture_801CFE90": {
+      "symbols": [
+        "GXGetTexObjMinLOD"
+      ],
+      "imports": {
+        "@223": "lbl_8034BF78",
+        "@385": "lbl_8034BF98"
+      }
+    },
+    "GXTexture_801CFEC4": {
+      "symbols": [
+        "GXGetTexObjMaxLOD"
+      ],
+      "imports": {
+        "@223": "lbl_8034BF78",
+        "@385": "lbl_8034BF98"
+      }
+    },
+    "GXTexture_801CFEF8": {
+      "symbols": [
+        "GXGetTexObjLODBias"
+      ],
+      "imports": {
+        "@390": "lbl_8034BFA0",
+        "@386": "lbl_8034BF9C"
+      }
+    },
+    "GXTexture_801CFF38": {
+      "symbols": [
+        "GXGetTexObjBiasClamp"
+      ]
+    },
+    "GXTexture_801CFF44": {
+      "symbols": [
+        "GXGetTexObjEdgeLOD"
+      ]
+    },
+    "GXTexture_801CFF58": {
+      "symbols": [
+        "GXGetTexObjMaxAniso"
+      ]
+    },
+    "GXTexture_801D02F8": {
+      "symbols": [
+        "GXInitTexPreLoadRegion"
+      ]
+    },
+    "GXTexture_801D0424": {
+      "symbols": [
+        "GXPreLoadEntireTexture"
+      ],
+      "imports": {
+        "__GXGetTexTileShift": "__GXGetTexTileShift"
+      }
+    },
+    "GXTexture_801D0688": {
+      "symbols": [
+        "GXSetTexCoordScaleManually"
+      ]
+    },
+    "GXTexture_801D0704": {
+      "symbols": [
+        "GXSetTexCoordCylWrap"
+      ]
+    },
+    "GXTexture_801D0768": {
+      "symbols": [
+        "GXSetTexCoordBias"
+      ]
+    },
+    "GXTexture_data_802E1DF0": {
+      "symbols": [
+        "@47"
+      ],
+      "exports": {
+        "@47": "jumptable_802E1DF0"
+      },
+      "imports": {
+        "__GXGetTexTileShift": "__GXGetTexTileShift"
+      }
+    },
+    "GXTexture_sdata_80348CB0": {
+      "symbols": [
+        "HW2GXFiltConv"
+      ],
+      "exports": {
+        "HW2GXFiltConv": "lbl_80348CB0"
+      }
+    },
+    "GXTexture_sdata2_8034BF98": {
+      "symbols": [
+        "@385",
+        "@386",
+        "@390"
+      ],
+      "exports": {
+        "@385": "lbl_8034BF98",
+        "@386": "lbl_8034BF9C",
+        "@390": "lbl_8034BFA0"
+      }
+    }
+  }
+}

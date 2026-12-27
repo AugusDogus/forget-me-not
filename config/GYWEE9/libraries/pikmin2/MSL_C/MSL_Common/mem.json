@@ -1,0 +1,23 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/MSL_C/MSL_Common/mem.c",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-str reuse,readonly",
+    "-inline deferred"
+  ],
+  "units": {
+    "mem": {
+      "symbols": [
+        "memcmp",
+        "__memrchr",
+        "memchr",
+        "memmove"
+      ],
+      "imports": {
+        "__copy_longs_aligned": "__copy_longs_aligned",
+        "__copy_longs_rev_aligned": "__copy_longs_rev_aligned",
+        "__copy_longs_unaligned": "__copy_longs_unaligned"
+      }
+    }
+  }
+}

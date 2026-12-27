@@ -1,0 +1,29 @@
+{
+  "source": "game/methods/Effects800A9400.cpp",
+  "units": {
+    "Effects_800A9400": {
+      "symbols": [
+        "UpdateHorseMountCamera"
+      ]
+    },
+    "Effects_800A944C": {
+      "symbols": [
+        "fn_800A944C"
+      ]
+    },
+    "Effects_800A95A0": {
+      "symbols": [
+        "UpdateHorseDismountCamera"
+      ]
+    },
+    "Effects_800A95EC": {
+      "symbols": [
+        "fn_800A95EC"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O1,s -schedule on"
+  ]
+}

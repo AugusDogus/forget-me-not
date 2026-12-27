@@ -1,0 +1,156 @@
+{
+  "source": "game/methods/Leaf8014.cpp",
+  "units": {
+    "Leaf_80141010": {
+      "symbols": [
+        "SetEraseTargetCheck"
+      ]
+    },
+    "Leaf_80141028": {
+      "symbols": [
+        "OnPlayerViewChange"
+      ]
+    },
+    "Leaf_80141230": {
+      "symbols": [
+        "ResetEraseFade"
+      ]
+    },
+    "Leaf_801436C4": {
+      "symbols": [
+        "TickStarTask",
+        "EndStarTaskUpdate"
+      ]
+    },
+    "Leaf_8014541C": {
+      "symbols": [
+        "IsScheduleEventAvailable"
+      ]
+    },
+    "Leaf_801458F4": {
+      "symbols": [
+        "GetPreviousScheduleEvent"
+      ]
+    },
+    "Leaf_80145CF8": {
+      "symbols": [
+        "GetFallbackScheduleRange"
+      ]
+    },
+    "Leaf_80146448": {
+      "symbols": [
+        "DisableRecordPlayback"
+      ]
+    },
+    "Leaf_80146984": {
+      "symbols": [
+        "GetResidentScheduleCount"
+      ]
+    },
+    "Leaf_80146A00": {
+      "symbols": [
+        "IsResidentScheduleEmpty"
+      ]
+    },
+    "Leaf_80146A58": {
+      "symbols": [
+        "GetResidentVisitCount"
+      ]
+    },
+    "Leaf_80146AD4": {
+      "symbols": [
+        "IsResidentVisitEmpty"
+      ]
+    },
+    "Leaf_80147120": {
+      "symbols": [
+        "GetResidentLocationCount"
+      ]
+    },
+    "Leaf_80147184": {
+      "symbols": [
+        "GetResidentHomeLocation",
+        "GetResidentHomeRoom"
+      ]
+    },
+    "Leaf_80147224": {
+      "symbols": [
+        "IsResidentMotionScheduleEmpty"
+      ]
+    },
+    "Leaf_80147408": {
+      "symbols": [
+        "GetMotionRuleCondition"
+      ]
+    },
+    "Leaf_80147784": {
+      "symbols": [
+        "GetDefaultMotionMinDuration",
+        "GetDefaultMotionMaxDuration",
+        "GetDefaultMotionInterval",
+        "GetDefaultMotionActionId"
+      ]
+    },
+    "Leaf_80148348": {
+      "symbols": [
+        "GetResidentWakeHour",
+        "GetResidentMoodBaseline"
+      ]
+    },
+    "Leaf_80148B7C": {
+      "symbols": [
+        "GetTargetActionRuleCount"
+      ]
+    },
+    "Leaf_80148C80": {
+      "symbols": [
+        "IsTargetActionRuleEmpty"
+      ]
+    },
+    "Leaf_80148D98": {
+      "symbols": [
+        "IsTargetActionGroupEmpty"
+      ]
+    },
+    "Leaf_80148E9C": {
+      "symbols": [
+        "IsTargetActionSetEmpty"
+      ]
+    },
+    "Leaf_8014A2A8": {
+      "symbols": [
+        "SkipWindTaskDraw"
+      ]
+    },
+    "Leaf_8014A3DC": {
+      "symbols": [
+        "GetResidentLocationType",
+        "GetResidentLocationCategory"
+      ]
+    },
+    "Leaf_8014B7D4": {
+      "symbols": [
+        "ClearAnimalDistances"
+      ]
+    },
+    "Leaf_8014C5C8": {
+      "symbols": [
+        "SkipTerrainManagerBeginUpdate",
+        "SkipTerrainManagerDraw"
+      ]
+    },
+    "Leaf_8014CE1C": {
+      "symbols": [
+        "UnbindTerrainPalette",
+        "SkipTerrainPartTick",
+        "SkipTerrainPartEndUpdate"
+      ]
+    },
+    "Leaf_8014CE90": {
+      "symbols": [
+        "SkipTerrainManagerTick",
+        "SkipTerrainManagerEndUpdate"
+      ]
+    }
+  }
+}

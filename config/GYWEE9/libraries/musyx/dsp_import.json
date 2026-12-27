@@ -1,0 +1,10 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/dsp_import.c",
+  "units": {
+    "dsp_import": {
+      "symbols": [
+        "dspSlaveLength"
+      ]
+    }
+  }
+}

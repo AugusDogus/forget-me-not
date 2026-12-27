@@ -1,0 +1,55 @@
+{
+  "source": "wlp2/methods/Adjust0004.cpp",
+  "units": {
+    "Adjust_0002165C": {
+      "symbols": [
+        "@24@Dispatch__13Entry_3_2165CFv",
+        "@252@16@Dispatch__13Entry_3_21664Fv",
+        "@252@16@Dispatch__13Entry_3_21678Fv",
+        "@252@16@Dispatch__13Entry_3_2168CFv",
+        "@48@Dispatch__13Entry_3_216A0Fv",
+        "@112@Dispatch__13Entry_3_216A8Fv",
+        "@112@Dispatch__13Entry_3_216B0Fv",
+        "@112@Dispatch__13Entry_3_216B8Fv",
+        "@136@Dispatch__13Entry_3_216C0Fv",
+        "@136@Dispatch__13Entry_3_216C8Fv",
+        "@160@Dispatch__13Entry_3_216D0Fv",
+        "@160@Dispatch__13Entry_3_216D8Fv",
+        "@184@Dispatch__13Entry_3_216E0Fv",
+        "@112@Dispatch__13Entry_3_216E8Fv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_3_2165CFv": "DestroyRoomPropTask",
+        "Dispatch__13Entry_3_21664Fv": "DispatchRoomPropInteraction",
+        "Dispatch__13Entry_3_21678Fv": "GetRoomPropInteractionIds",
+        "Dispatch__13Entry_3_2168CFv": "DestroyRoomPropTask",
+        "Dispatch__13Entry_3_216A0Fv": "DestroyRoomPropTask",
+        "Dispatch__13Entry_3_216A8Fv": "TickRoomProp",
+        "Dispatch__13Entry_3_216B0Fv": "EndRoomPropUpdate",
+        "Dispatch__13Entry_3_216B8Fv": "BeginRoomPropUpdate",
+        "Dispatch__13Entry_3_216C0Fv": "DrawRoomProp",
+        "Dispatch__13Entry_3_216C8Fv": "DestroyRoomPropTask",
+        "Dispatch__13Entry_3_216D0Fv": "QueueVisibleRoomPropDraw",
+        "Dispatch__13Entry_3_216D8Fv": "DestroyRoomPropTask",
+        "Dispatch__13Entry_3_216E0Fv": "DestroyRoomPropTask",
+        "Dispatch__13Entry_3_216E8Fv": "DestroyRoomPropTask"
+      },
+      "exports": {
+        "@24@Dispatch__13Entry_3_2165CFv": "fn_3_2165C",
+        "@252@16@Dispatch__13Entry_3_21664Fv": "fn_3_21664",
+        "@252@16@Dispatch__13Entry_3_21678Fv": "fn_3_21678",
+        "@252@16@Dispatch__13Entry_3_2168CFv": "fn_3_2168C",
+        "@48@Dispatch__13Entry_3_216A0Fv": "fn_3_216A0",
+        "@112@Dispatch__13Entry_3_216A8Fv": "fn_3_216A8",
+        "@112@Dispatch__13Entry_3_216B0Fv": "fn_3_216B0",
+        "@112@Dispatch__13Entry_3_216B8Fv": "fn_3_216B8",
+        "@136@Dispatch__13Entry_3_216C0Fv": "fn_3_216C0",
+        "@136@Dispatch__13Entry_3_216C8Fv": "fn_3_216C8",
+        "@160@Dispatch__13Entry_3_216D0Fv": "fn_3_216D0",
+        "@160@Dispatch__13Entry_3_216D8Fv": "fn_3_216D8",
+        "@184@Dispatch__13Entry_3_216E0Fv": "fn_3_216E0",
+        "@112@Dispatch__13Entry_3_216E8Fv": "fn_3_216E8"
+      }
+    }
+  }
+}

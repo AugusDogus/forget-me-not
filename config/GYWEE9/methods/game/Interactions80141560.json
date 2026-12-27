@@ -1,0 +1,25 @@
+{
+  "source": "game/methods/Interactions80141560.cpp",
+  "units": {
+    "Interactions_80141560": {
+      "symbols": [
+        "BeginEraseFade"
+      ]
+    },
+    "Interactions_80145324": {
+      "symbols": [
+        "GetChildScheduleOptionId",
+        "GetChildScheduleMessageId"
+      ]
+    },
+    "Interactions_8014B7E0": {
+      "symbols": [
+        "AppendAnimalDistance"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

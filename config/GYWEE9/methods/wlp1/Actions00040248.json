@@ -1,0 +1,175 @@
+{
+  "source": "wlp1/methods/Actions00040248.cpp",
+  "units": {
+    "Actions_00040248": {
+      "symbols": [
+        "OpenDreamCardMenu"
+      ],
+      "imports": {
+        "@27": "lbl_2_data_41A8",
+        "gTasksAlias": "gTasks",
+        "RegisterScheduledTask": "Register__11TaskManagerFP4TaskUl"
+      }
+    },
+    "Actions_00040470": {
+      "symbols": [
+        "ApplyConsoleDayChange"
+      ]
+    },
+    "Actions_00040AA8": {
+      "symbols": [
+        "DrawConsoleMovieTask",
+        "GetConsoleMovieTransition"
+      ]
+    },
+    "Actions_00040BF8": {
+      "symbols": [
+        "ReleaseConsoleMovie"
+      ]
+    },
+    "Actions_00040E20": {
+      "symbols": [
+        "StartConsoleMoviePlayback"
+      ]
+    },
+    "Actions_00040E84": {
+      "symbols": [
+        "BeginConsoleMoviePlaybackWait",
+        "PollConsoleMoviePlayback"
+      ]
+    },
+    "Actions_00040F7C": {
+      "symbols": [
+        "FinishConsoleMovie"
+      ]
+    },
+    "Actions_00040FAC": {
+      "symbols": [
+        "CheckMovieDvdErrors"
+      ],
+      "imports": {
+        "lbl_8034915C": "gDvdErrorScreen",
+        "HandleDvdDriveErrors": "CheckDvdErrors"
+      }
+    },
+    "Actions_000410E8": {
+      "symbols": [
+        "PollDemoMoviePlayback",
+        "FinishDemoMovie"
+      ],
+      "imports": {
+        "RequestSceneChange": "Request__15SceneControllerFib"
+      }
+    },
+    "Actions_00041304": {
+      "symbols": [
+        "PollStaffRollMoviePlayback",
+        "BeginStaffRollMovieFadeOut"
+      ]
+    },
+    "Actions_00041950": {
+      "symbols": [
+        "TransferBits__15SaveDataManagerFP11PackedArray"
+      ],
+      "exports": {
+        "TransferBits__15SaveDataManagerFP11PackedArray": "TransferSaveDataBits"
+      }
+    },
+    "Actions_00041A6C": {
+      "symbols": [
+        "GetSaveHeaderWriteOffset"
+      ]
+    },
+    "Actions_00041AC8": {
+      "symbols": [
+        "GetSaveHeaderWriteBuffer"
+      ]
+    },
+    "Actions_00041B24": {
+      "symbols": [
+        "InitializeEmptySaveFile"
+      ]
+    },
+    "Actions_00041C80": {
+      "symbols": [
+        "LoadSaveSlotData"
+      ]
+    },
+    "Actions_00041DD8": {
+      "symbols": [
+        "AreSaveSlotsEmpty"
+      ]
+    },
+    "Actions_00041EAC": {
+      "symbols": [
+        "ComputeSaveSlotOffset"
+      ]
+    },
+    "Actions_00041EF4": {
+      "symbols": [
+        "MeasureSaveSlotSize"
+      ]
+    },
+    "Actions_00042310": {
+      "symbols": [
+        "ReadSaveFileChecksum"
+      ]
+    },
+    "Actions_0004349C": {
+      "symbols": [
+        "SignalMoviePrepareResult"
+      ]
+    },
+    "Actions_00043EB4": {
+      "symbols": [
+        "PushUsedMovieFrame",
+        "PopUsedMovieFrame"
+      ]
+    },
+    "Actions_000444EC": {
+      "symbols": [
+        "SetMovieReadWaitCallback"
+      ]
+    },
+    "Actions_00044598": {
+      "symbols": [
+        "RestoreMovieGxState"
+      ]
+    },
+    "Actions_00044D84": {
+      "symbols": [
+        "StartMovieReadThread"
+      ]
+    },
+    "Actions_00044F18": {
+      "symbols": [
+        "PushFilledMovieReadBuffer"
+      ]
+    },
+    "Actions_00044F7C": {
+      "symbols": [
+        "PushFreeMovieReadBuffer"
+      ]
+    },
+    "Actions_00044FE0": {
+      "symbols": [
+        "PushMovieReadBufferAfterAudio"
+      ]
+    },
+    "Actions_00045108": {
+      "symbols": [
+        "StartMovieVideoThread"
+      ]
+    },
+    "Actions_000454E4": {
+      "symbols": [
+        "PushFreeMovieFrame",
+        "PopDecodedMovieFrame",
+        "PushDecodedMovieFrame"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

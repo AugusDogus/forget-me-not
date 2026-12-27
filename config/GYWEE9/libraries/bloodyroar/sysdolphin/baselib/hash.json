@@ -1,0 +1,30 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/hash.c",
+  "units": {
+    "hash": {
+      "symbols": [
+        "HSD_HashSearch"
+      ],
+      "imports": {
+        "@63": "lbl_80348F48",
+        "@64": "lbl_802E7D08"
+      }
+    },
+    "hash_data_802E7D08": {
+      "symbols": [
+        "@64"
+      ],
+      "exports": {
+        "@64": "lbl_802E7D08"
+      }
+    },
+    "hash_sdata_80348F48": {
+      "symbols": [
+        "@63"
+      ],
+      "exports": {
+        "@63": "lbl_80348F48"
+      }
+    }
+  }
+}

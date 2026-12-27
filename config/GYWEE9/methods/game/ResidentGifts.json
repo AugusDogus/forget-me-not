@@ -1,0 +1,25 @@
+{
+  "source": "game/ResidentGifts.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "ChildGiftRows": {
+      "symbols": [
+        "childGiftRows"
+      ],
+      "exports": {
+        "childGiftRows": "lbl_802553F8"
+      }
+    },
+    "ResidentGifts": {
+      "symbols": [
+        ".data"
+      ],
+      "exports": {
+        "residentGiftPreferences": "lbl_802DE804"
+      }
+    }
+  }
+}

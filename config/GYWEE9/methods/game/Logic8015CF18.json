@@ -1,0 +1,79 @@
+{
+  "source": "game/methods/Logic8015CF18.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8015CF18": {
+      "symbols": [
+        "InitializeTemporaryPets"
+      ]
+    },
+    "Logic_8015D02C": {
+      "symbols": [
+        "__ct__7PetSaveFv"
+      ],
+      "exports": {
+        "__ct__7PetSaveFv": "fn_8015D02C"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__7PetSave": "lbl_802C64C4",
+        "@58": "lbl_8034B7B0"
+      }
+    },
+    "Logic_8015D224": {
+      "symbols": [
+        "__dt__7PetSaveFv"
+      ],
+      "exports": {
+        "__dt__7PetSaveFv": "DestroyPetSave"
+      },
+      "imports": {
+        "__vt__7PetSave": "lbl_802C64C4",
+        "__dt__7PetPoseFv": "DestroyActorMotionPose",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Logic_8015D630": {
+      "symbols": [
+        "ResetPetForSleep"
+      ]
+    },
+    "Logic_8015D720": {
+      "symbols": [
+        "PlacePetAtDefaultSpawn"
+      ]
+    },
+    "Logic_8015D79C": {
+      "symbols": [
+        "RestorePetActorState"
+      ]
+    },
+    "Logic_8015D8DC": {
+      "symbols": [
+        "StorePetActorState"
+      ]
+    },
+    "Logic_8015DAF0": {
+      "symbols": [
+        "GetPetActorAndModelIds"
+      ]
+    },
+    "PetSaveVtable": {
+      "symbols": [
+        "__vt__7PetSave"
+      ],
+      "exports": {
+        "__vt__7PetSave": "lbl_802C64C4"
+      },
+      "imports": {
+        "__dt__7PetSaveFv": "DestroyPetSave",
+        "Serialize__7PetSaveFPv": "SerializePetSave",
+        "@140@4@__dt__7PetSaveFv": "fn_80160B54",
+        "@140@4@Serialize__7PetSaveFPv": "fn_80160B40"
+      }
+    }
+  }
+}

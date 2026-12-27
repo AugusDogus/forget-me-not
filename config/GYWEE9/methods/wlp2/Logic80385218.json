@@ -1,0 +1,28 @@
+{
+  "source": "shared/methods/Logic80385218.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0001227C": {
+      "symbols": [
+        "RequestMiniFacilityScene"
+      ],
+      "exports": {
+        "RequestMiniFacilityScene": "RequestRoomFacilityScene"
+      },
+      "imports": {
+        "facilityInteractionConfigs": "lbl_3_rodata_175C"
+      }
+    },
+    "Logic_00012AE8": {
+      "symbols": [
+        "ApplyMiniPlayerSleep"
+      ],
+      "exports": {
+        "ApplyMiniPlayerSleep": "ApplyRoomPlayerSleep"
+      }
+    }
+  }
+}

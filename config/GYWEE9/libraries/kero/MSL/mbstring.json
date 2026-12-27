@@ -1,0 +1,19 @@
+{
+  "source": "libs/kero/src/MSL/mbstring.c",
+  "units": {
+    "mbstring_80237CC4": {
+      "symbols": [
+        "wcstombs"
+      ]
+    },
+    "mbstring_80237D64": {
+      "symbols": [
+        "wctomb",
+        "@4"
+      ],
+      "align": {
+        ".sdata2": 8
+      }
+    }
+  }
+}

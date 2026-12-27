@@ -1,0 +1,27 @@
+{
+  "source": "game/methods/Logic8018B528.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8018B528": {
+      "symbols": [
+        "SetAllStreamChannelVolumes"
+      ]
+    },
+    "Logic_8018B69C": {
+      "symbols": [
+        "EnableStreamLooping"
+      ]
+    },
+    "Logic_8018ECF4": {
+      "symbols": [
+        "SumRoutePathCosts"
+      ],
+      "imports": {
+        "@69": "lbl_8034BC40"
+      }
+    }
+  }
+}

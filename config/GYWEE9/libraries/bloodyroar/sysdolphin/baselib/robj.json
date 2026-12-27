@@ -1,0 +1,39 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/robj.c",
+  "units": {
+    "robj": {
+      "symbols": [
+        "HSD_RObjResolveRefsAll"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E77C0",
+        "@409": "lbl_80348E80"
+      }
+    },
+    "robj_2": {
+      "symbols": [
+        "HSD_RvalueRemoveAll",
+        "expLoadDesc",
+        "bcexpLoadDesc",
+        "HSD_RvalueResolveRefsAll"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E77C0",
+        "@1098": "lbl_80348EA4",
+        "@409": "lbl_80348E80",
+        "dummy_func": "fn_80218570",
+        "rvalueAllocData": "lbl_8034173C"
+      }
+    },
+    "robj_bss_80341710": {
+      "symbols": [
+        "robjAllocData",
+        "rvalueAllocData"
+      ],
+      "exports": {
+        "robjAllocData": "lbl_80341710",
+        "rvalueAllocData": "lbl_8034173C"
+      }
+    }
+  }
+}

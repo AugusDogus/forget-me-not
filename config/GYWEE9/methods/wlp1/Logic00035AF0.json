@@ -1,0 +1,258 @@
+{
+  "source": "wlp1/methods/Logic00035AF0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00035AF0": {
+      "symbols": [
+        "__ct__Q211CardConsole4MenuFv"
+      ],
+      "exports": {
+        "__ct__Q211CardConsole4MenuFv": "fn_2_35AF0"
+      },
+      "imports": {
+        "__ct__Q211CardConsole6DialogFv": "fn_800F121C",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_2_data_D3C",
+        "__vt__13ScheduledTask": "lbl_2_data_D20",
+        "__vt__8DrawTask": "lbl_2_data_634",
+        "__vt__4Task": "lbl_2_data_CA4",
+        "__vt__Q211CardConsole4Menu": "lbl_2_data_3A00",
+        "__vt__19ListNode<8DrawTask>": "lbl_2_data_628",
+        "__vt__22ListNode<10UpdateTask>": "lbl_2_data_D14",
+        "__vt__10UpdateTask": "lbl_2_data_D00",
+        "__vt__11TaskControl": "lbl_2_data_CF4",
+        "__ct__Q211CardConsole6SpriteFP3AgcUsUsUsPv": "ConstructConsoleItem",
+        "__ct__Q211CardConsole6CursorFv": "ConstructClippedLabel",
+        "__ct__Q211CardConsole5LabelFPCv": "ConstructMenuLabel",
+        "__ct__Q211CardConsole7ChannelFv": "ConstructCardMenuChannel",
+        "__dt__Q211CardConsole7ChannelFv": "DestroyCardMenuChannel",
+        "__ct__Q211CardConsole4SlotFv": "ConstructCardMenuSlot",
+        "__dt__Q211CardConsole4SlotFv": "DestroyCardMenuSlot",
+        "__ct__Q211CardConsole5PanelFv": "fn_800EF6B4",
+        "@118": "lbl_2_data_3784",
+        "__ct__Q211MemoryCards7ManagerFv": "fn_2_3EC28",
+        "__ct__15SaveDataManagerFv": "fn_2_416D4"
+      }
+    },
+    "Logic_00035E34": {
+      "symbols": [
+        "__dt__Q211CardConsole4MenuFv"
+      ],
+      "exports": {
+        "__dt__Q211CardConsole4MenuFv": "DestroyCardMenu"
+      },
+      "imports": {
+        "__vt__Q211CardConsole4Menu": "lbl_2_data_3A00",
+        "__dt__Q211CardConsole5PanelFv": "fn_800EF870",
+        "__dt__Q211CardConsole4SlotFv": "DestroyCardMenuSlot",
+        "__dt__Q211CardConsole7ChannelFv": "DestroyCardMenuChannel",
+        "__dt__Q211CardConsole5LabelFv": "DestroyMenuLabel",
+        "__vt__Q211CardConsole6Cursor": "lbl_802BB05C",
+        "__vt__Q211CardConsole9LabelTask": "lbl_2_data_C90",
+        "__vt__8DrawTask": "lbl_2_data_634",
+        "__vt__19ListNode<8DrawTask>": "lbl_2_data_628",
+        "Detach__19ListNode<8DrawTask>Fv": "DetachConsoleDrawTask",
+        "__vt__Q211CardConsole12TextRenderer": "lbl_802CA0E4",
+        "__dt__Q211CardConsole4TextFv": "DestroyTextBuffer",
+        "__dt__Q211CardConsole6SpriteFv": "DestroyConsoleItem",
+        "__vt__4Task": "lbl_2_data_CA4",
+        "__vt__11TaskControl": "lbl_2_data_CF4",
+        "__vt__10UpdateTask": "lbl_2_data_D00",
+        "__vt__22ListNode<10UpdateTask>": "lbl_2_data_D14",
+        "Detach__22ListNode<10UpdateTask>Fv": "DetachConsoleUpdateTask",
+        "__vt__13ScheduledTask": "lbl_2_data_D20",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_2_data_D3C",
+        "Detach__25ListNode<13ScheduledTask>Fv": "DetachConsoleScheduledTask",
+        "__dt__Q211CardConsole6DialogFv": "fn_800F1260"
+      }
+    },
+    "Logic_00036410": {
+      "symbols": [
+        "UpdateCardMenuActions"
+      ],
+      "imports": {
+        "@273": "jumptable_2_data_37D4"
+      }
+    },
+    "Logic_00036C04": {
+      "symbols": [
+        "InitializeCardMenuLayout"
+      ],
+      "imports": {
+        "@77": "lbl_2_rodata_1688",
+        "__vt__Q211CardConsole4Node": "consoleAgcNodeVtable",
+        "ResetAlpha__Q211CardConsole4NodeFv": "ResetAlpha__7AgcNodeFv",
+        "__vt__Q211CardConsole7Element": "consoleStorageElementVtable",
+        "__vt__Q211CardConsole5Frame": "__vt__8AgcFrame",
+        "@293": "lbl_2_rodata_16B0",
+        "SelectCardMenuFrame": "SelectFrame_Wlp1_3C7E8__FP12AgcFrameSlotUl",
+        "@297": "lbl_2_rodata_16C0",
+        "@294": "lbl_2_rodata_16B4",
+        "@295": "lbl_2_rodata_16B8",
+        "@277": "lbl_2_rodata_16A8"
+      }
+    },
+    "Logic_00036E8C": {
+      "symbols": [
+        "QueueCardMenuDraw"
+      ]
+    },
+    "Logic_00037134": {
+      "symbols": [
+        "ProbeCardMenuChannels"
+      ]
+    },
+    "Logic_00035AF0Data": {
+      "symbols": [
+        "@118"
+      ],
+      "exports": {
+        "@118": "lbl_2_data_3784"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_00036410Data": {
+      "symbols": [
+        "@273"
+      ],
+      "exports": {
+        "@273": "jumptable_2_data_37D4"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_00036C04Constants": {
+      "symbols": [
+        "@77"
+      ],
+      "exports": {
+        "@77": "lbl_2_rodata_1688"
+      },
+      "align": {
+        ".rodata": 8
+      }
+    },
+    "Logic_00036C04Constants_16A8": {
+      "symbols": [
+        "@277",
+        "@293",
+        "@294",
+        "@295",
+        "@297"
+      ],
+      "exports": {
+        "@277": "lbl_2_rodata_16A8",
+        "@293": "lbl_2_rodata_16B0",
+        "@294": "lbl_2_rodata_16B4",
+        "@295": "lbl_2_rodata_16B8",
+        "@297": "lbl_2_rodata_16C0"
+      },
+      "align": {
+        ".rodata": 8,
+        "@297": 8
+      }
+    },
+    "Logic_00035AF0Vtable": {
+      "symbols": [
+        "__vt__Q211CardConsole4Menu"
+      ],
+      "exports": {
+        "__vt__Q211CardConsole4Menu": "lbl_2_data_3A00"
+      },
+      "imports": {
+        "Tick__13ScheduledTaskFUl": "SkipConsoleTaskTick",
+        "EndUpdate__13ScheduledTaskFUl": "SkipConsoleTaskEndUpdate",
+        "Unlink__13ScheduledTaskFv": "UnlinkConsoleScheduledTask",
+        "@24@__dt__Q211CardConsole4MenuFv": "fn_2_3C87C",
+        "@24@Draw__Q211CardConsole4MenuFUl": "fn_2_3C874",
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "@48@__dt__Q211CardConsole4MenuFv": "fn_2_3C884",
+        "LateUpdate__10UpdateTaskFUl": "SkipConsoleTaskLateUpdate",
+        "Unlink__10UpdateTaskFv": "UnlinkConsoleUpdateTask",
+        "@72@__dt__Q211CardConsole4MenuFv": "fn_2_3C88C",
+        "@12732@32@OnFinish__Q211CardConsole4MenuFPCv": "fn_2_3C894",
+        "@12732@32@OnStart__Q211CardConsole4MenuFPCv": "fn_2_3C8A8",
+        "@12732@32@Open__Q211CardConsole4MenuFllll": "fn_2_3C8BC",
+        "HandleInput__Q211CardConsole6DialogFUlUl": "TickMenuDialog",
+        "Dispatch__Q211CardConsole6DialogFv": "fn_800F12C0",
+        "Close__Q211CardConsole6DialogFv": "CancelMenuDialog",
+        "Show__Q211CardConsole6DialogFlll": "QueueMenuDialog",
+        "@12732@32@__dt__Q211CardConsole4MenuFv": "fn_2_3C8D0",
+        "Open__Q211CardConsole4MenuFllll": "OpenCardMenuDialog",
+        "OnFinish__Q211CardConsole4MenuFPCv": "HandleCardMenuReply",
+        "OnStart__Q211CardConsole4MenuFPCv": "ShowCardMenuMessage",
+        "Reserved140__Q211CardConsole4MenuFv": "RecordCardMenuMountResult",
+        "Reserved13C__Q211CardConsole4MenuFv": "HandleCardMenuDetach",
+        "SaveError__Q211CardConsole4MenuFl": "HandleCardMenuSlotSaveError",
+        "ReadError__Q211CardConsole4MenuFl": "HandleCardMenuFileReadError",
+        "StatusError__Q211CardConsole4MenuFl": "HandleCardMenuFileStatusError",
+        "AttributeError__Q211CardConsole4MenuFl": "HandleCardMenuFileAttributeError",
+        "WriteError__Q211CardConsole4MenuFl": "HandleCardMenuFileWriteError",
+        "CreateError__Q211CardConsole4MenuFl": "HandleCardMenuFileCreationError",
+        "OpenError__Q211CardConsole4MenuFl": "HandleCardMenuFileOpenError",
+        "FormatError__Q211CardConsole4MenuFl": "HandleCardMenuFormatError",
+        "MountError__Q211CardConsole4MenuFl": "HandleCardMenuMountError",
+        "Shutdown__Q211CardConsole4MenuFUlUl": "HandleCardMenuShutdown",
+        "WaitDialog__Q211CardConsole4MenuFUlUl": "UpdateCardMenuDialog",
+        "WaitFinalize__Q211CardConsole4MenuFUlUl": "FinishCardMenuSlotLoad",
+        "Finalize__Q211CardConsole4MenuFv": "LoadCardMenuSaveSlot",
+        "WaitConfirm__Q211CardConsole4MenuFUlUl": "AwaitCardMenuEmptySlotDialog",
+        "Confirm__Q211CardConsole4MenuFv": "CheckCardMenuLoadSlot",
+        "WaitSaveSlot__Q211CardConsole4MenuFUlUl": "PollCardMenuChecksumAndArtworkWrite",
+        "SaveSlot__Q211CardConsole4MenuFv": "WriteCardMenuChecksumAndArtwork",
+        "WaitLoadSlot__Q211CardConsole4MenuFUlUl": "PollCardMenuSaveSlotWrite",
+        "LoadSlot__Q211CardConsole4MenuFv": "WriteCardMenuSaveSlot",
+        "WaitReadSlot__Q211CardConsole4MenuFUlUl": "PollCardMenuSaveHeaderWrite",
+        "ReadSlot__Q211CardConsole4MenuFv": "WriteCardMenuSaveHeader",
+        "WaitWriteSlot__Q211CardConsole4MenuFUlUl": "AdvanceCardMenuSlotWrite",
+        "WriteSlot__Q211CardConsole4MenuFv": "PrepareCardMenuSlotWrite",
+        "WaitSave__Q211CardConsole4MenuFUlUl": "AwaitCardMenuSlotOverwrite",
+        "BeginSave__Q211CardConsole4MenuFv": "PromptCardMenuSlotOverwrite",
+        "SelectSlot__Q211CardConsole4MenuFUlUl": "UpdateCardMenuSlotSelection",
+        "ShowSlots__Q211CardConsole4MenuFv": "ShowCardMenuSaveSlots",
+        "WaitReset__Q211CardConsole4MenuFUlUl": "AwaitCardMenuFileReset",
+        "ResetFile__Q211CardConsole4MenuFv": "PromptCardMenuFileReset",
+        "WaitVerify__Q211CardConsole4MenuFUlUl": "AwaitCardMenuVerification",
+        "Verify__Q211CardConsole4MenuFv": "VerifyCardMenuFile",
+        "WaitRead__Q211CardConsole4MenuFUlUl": "PollCardMenuFileRead",
+        "ReadFile__Q211CardConsole4MenuFv": "ReadCardMenuFile",
+        "WaitStatus__Q211CardConsole4MenuFUlUl": "PollCardMenuFileStatus",
+        "SetStatus__Q211CardConsole4MenuFv": "SetCardMenuFileStatus",
+        "WaitWrite__Q211CardConsole4MenuFUlUl": "PollCardMenuFileAttributes",
+        "WriteFile__Q211CardConsole4MenuFv": "SetCardMenuFileAttributes",
+        "WaitAttributes__Q211CardConsole4MenuFUlUl": "PollCardMenuFileWrite",
+        "SetAttributes__Q211CardConsole4MenuFv": "WriteCardMenuFile",
+        "WaitCreate__Q211CardConsole4MenuFUlUl": "PollCardMenuFileCreation",
+        "Create__Q211CardConsole4MenuFv": "StartCardMenuFileCreation",
+        "PromptCreate__Q211CardConsole4MenuFv": "PromptCardMenuFileCreation",
+        "WaitSpace__Q211CardConsole4MenuFUlUl": "AwaitCardMenuSpaceDialog",
+        "CheckSpace__Q211CardConsole4MenuFv": "CheckCardMenuFreeSpace",
+        "WaitOpen__Q211CardConsole4MenuFUlUl": "AwaitCardMenuFileOpen",
+        "OpenFile__Q211CardConsole4MenuFv": "OpenCardMenuFile",
+        "WaitFormat__Q211CardConsole4MenuFUlUl": "PollCardMenuFormat",
+        "Format__Q211CardConsole4MenuFv": "StartCardMenuFormat",
+        "PromptFormat__Q211CardConsole4MenuFv": "PromptCardMenuFormat",
+        "WaitCheck__Q211CardConsole4MenuFUlUl": "PollCardMenuCheck",
+        "Check__Q211CardConsole4MenuFv": "StartCardMenuCheck",
+        "WaitMount__Q211CardConsole4MenuFUlUl": "PollCardMenuMount",
+        "Mount__Q211CardConsole4MenuFv": "StartCardMenuMount",
+        "SelectChannel__Q211CardConsole4MenuFUlUl": "UpdateCardMenuChannelSelection",
+        "ShowChannels__Q211CardConsole4MenuFv": "ShowCardMenuChannels",
+        "Probe__Q211CardConsole4MenuFv": "ProbeCardMenuChannels",
+        "Begin__Q211CardConsole4MenuFv": "BeginCardMenuSelection",
+        "Queue__Q211CardConsole4MenuFv": "QueueCardMenuDraw",
+        "Draw__Q211CardConsole4MenuFUl": "DrawCardMenu",
+        "BeginUpdate__Q211CardConsole4MenuFUl": "UpdateCardMenu",
+        "__dt__Q211CardConsole4MenuFv": "DestroyCardMenu"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

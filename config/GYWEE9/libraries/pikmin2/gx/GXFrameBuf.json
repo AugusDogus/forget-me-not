@@ -1,0 +1,41 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/gx/GXFrameBuf.c",
+  "units": {
+    "GXFrameBuf": {
+      "symbols": [
+        "GXSetDispCopySrc",
+        "GXSetTexCopySrc",
+        "GXSetDispCopyDst",
+        "GXSetTexCopyDst",
+        "GXSetDispCopyFrame2Field",
+        "GXSetCopyClamp",
+        "GXSetDispCopyYScale",
+        "GXSetCopyClear",
+        "GXSetCopyFilter",
+        "GXSetDispCopyGamma",
+        "GXCopyDisp",
+        "GXCopyTex",
+        "GXClearBoundingBox"
+      ],
+      "imports": {
+        "@61": "lbl_8034BF20"
+      }
+    },
+    "GXFrameBuf_data_802E1CE0": {
+      "symbols": [
+        "GXNtsc480IntDf",
+        "GXMpal480IntDf",
+        "GXPal528IntDf",
+        "GXEurgb60Hz480IntDf"
+      ]
+    },
+    "GXFrameBuf_sdata2_8034BF20": {
+      "symbols": [
+        "@61"
+      ],
+      "exports": {
+        "@61": "lbl_8034BF20"
+      }
+    }
+  }
+}

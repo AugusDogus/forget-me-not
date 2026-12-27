@@ -1,0 +1,416 @@
+{
+  "source": "game/methods/Logic8016B608.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "ActorJumpVectors": {
+      "symbols": [
+        "@353",
+        "@354"
+      ],
+      "exports": {
+        "@353": "lbl_80256A28",
+        "@354": "lbl_80256A34"
+      }
+    },
+    "Logic_8016B608": {
+      "symbols": [
+        "StartDogWalkFromRestSpot"
+      ],
+      "imports": {
+        "@304": "lbl_8034B8B8"
+      }
+    },
+    "Logic_8016B834": {
+      "symbols": [
+        "StartDogRest"
+      ],
+      "imports": {
+        "@656": "lbl_8034B8F0"
+      }
+    },
+    "Logic_8016B9BC": {
+      "symbols": [
+        "EndDogRestDuringActiveHours"
+      ],
+      "imports": {
+        "@628": "lbl_8034B8E8"
+      }
+    },
+    "Logic_8016BA1C": {
+      "symbols": [
+        "StartDogRunToPlayer"
+      ],
+      "imports": {
+        "@349": "lbl_8034B8E0",
+        "@304": "lbl_8034B8B8"
+      }
+    },
+    "Logic_8016BC44": {
+      "symbols": [
+        "StartDogJump"
+      ],
+      "imports": {
+        "@353": "lbl_80256A28",
+        "@567": "lbl_8034B8C4",
+        "@623": "lbl_8034B8F8",
+        "@624": "lbl_8034B8FC",
+        "@354": "lbl_80256A34"
+      }
+    },
+    "Logic_8016BE50": {
+      "symbols": [
+        "AdvanceDogJump"
+      ]
+    },
+    "Logic_8016BEF4": {
+      "symbols": [
+        "StartDogWalkAfterJump"
+      ],
+      "imports": {
+        "@304": "lbl_8034B8B8"
+      }
+    },
+    "Logic_8016C040": {
+      "symbols": [
+        "AdvanceDogWalkAfterJump"
+      ],
+      "imports": {
+        "__vt__11ActorNotice": "lbl_802971C8",
+        "@567": "lbl_8034B8C4"
+      }
+    },
+    "Logic_8016C124": {
+      "symbols": [
+        "FinishDogWalkAfterJump"
+      ],
+      "imports": {
+        "__vt__11ActorNotice": "lbl_802971C8",
+        "@567": "lbl_8034B8C4"
+      }
+    },
+    "Logic_8016C1F8": {
+      "symbols": [
+        "StartDogTargetTracking"
+      ],
+      "imports": {
+        "@551": "lbl_8034B900",
+        "@304": "lbl_8034B8B8"
+      }
+    },
+    "Logic_8016C35C": {
+      "symbols": [
+        "UpdateDogTargetTracking"
+      ]
+    },
+    "Logic_8016C4F0": {
+      "symbols": [
+        "HandleDogMotionEvent"
+      ],
+      "imports": {
+        "@505": "jumptable_802C8A98"
+      }
+    },
+    "Logic_8016C800": {
+      "symbols": [
+        "IsDogWithinActiveHours"
+      ]
+    },
+    "Logic_8016C908": {
+      "symbols": [
+        "SelectNextDogMotion"
+      ]
+    },
+    "Logic_8016D274": {
+      "symbols": [
+        "BeginDogWander"
+      ],
+      "imports": {
+        "@304": "lbl_8034B8B8",
+        "@701": "lbl_8034B8D8",
+        "@695": "lbl_8034B904",
+        "@696": "lbl_8034B908",
+        "@697": "lbl_8034B90C",
+        "@698": "lbl_8034B910",
+        "@699": "lbl_8034B914"
+      }
+    },
+    "Constants_8034B8E8": {
+      "symbols": [
+        "@628",
+        "@656",
+        "@623",
+        "@624",
+        "@551",
+        "@695",
+        "@696",
+        "@697",
+        "@698",
+        "@699"
+      ],
+      "exports": {
+        "@628": "lbl_8034B8E8",
+        "@656": "lbl_8034B8F0",
+        "@623": "lbl_8034B8F8",
+        "@624": "lbl_8034B8FC",
+        "@551": "lbl_8034B900",
+        "@695": "lbl_8034B904",
+        "@696": "lbl_8034B908",
+        "@697": "lbl_8034B90C",
+        "@698": "lbl_8034B910",
+        "@699": "lbl_8034B914"
+      }
+    },
+    "Logic_8016CAF8": {
+      "symbols": [
+        "SelectDogResidentReaction"
+      ]
+    },
+    "Logic_8016CBCC": {
+      "symbols": [
+        "SelectDogResidentAffinityMotion"
+      ]
+    },
+    "Logic_8016CCC4": {
+      "symbols": [
+        "SelectDogFallbackReaction"
+      ]
+    },
+    "Logic_8016CDBC": {
+      "symbols": [
+        "SelectDogBadWeatherMotion"
+      ],
+      "imports": {
+        "@864": "jumptable_802C8B14"
+      }
+    },
+    "Logic_8016CE6C": {
+      "symbols": [
+        "SelectDogAnimalReaction"
+      ]
+    },
+    "Logic_8016CF2C": {
+      "symbols": [
+        "SelectDogFairWeatherMotion"
+      ],
+      "imports": {
+        "@907": "jumptable_802C8B38"
+      }
+    },
+    "Logic_8016CFDC": {
+      "symbols": [
+        "SelectDogUnscheduledMotion"
+      ],
+      "imports": {
+        "@926": "jumptable_802C8B5C"
+      }
+    },
+    "Logic_8016D08C": {
+      "symbols": [
+        "RollDogMotionChoice"
+      ]
+    },
+    "Logic_8016D16C": {
+      "symbols": [
+        "SelectDogClosePlayerReaction"
+      ]
+    },
+    "SimpleMotionStates": {
+      "exports": {
+        "__sinit_Logic8016B608_cpp": "__sinit_SimpleMotionStates_cpp",
+        "simpleMotionStatesTable": "lbl_802C80C0",
+        "...data.0": "lbl_802C76E8",
+        "@505": "jumptable_802C8A98",
+        "@864": "jumptable_802C8B14",
+        "@907": "jumptable_802C8B38",
+        "@926": "jumptable_802C8B5C"
+      },
+      "imports": {
+        "fn_80168A20__18SimpleMotionStatesFl": "fn_80168A20",
+        "ChooseDogWanderSpeed__18SimpleMotionStatesFP10StateEvent": "ChooseDogWanderSpeed",
+        "fn_80168ABC__18SimpleMotionStatesFP10StateEvent": "fn_80168ABC",
+        "fn_80168AC4__18SimpleMotionStatesFP10StateEvent": "fn_80168AC4",
+        "HandleDogMotionEvent__18SimpleMotionStatesFP10StateEvent": "HandleDogMotionEvent",
+        "StartMotion0__18SimpleMotionStatesFl": "StartMotion0__FP12SimpleMotion",
+        "fn_80168B50__18SimpleMotionStatesFP10StateEvent": "fn_80168B50",
+        "CheckDogMotion0Timeout__18SimpleMotionStatesFP10StateEvent": "CheckDogMotion0Timeout",
+        "fn_80168BA8__18SimpleMotionStatesFP10StateEvent": "fn_80168BA8",
+        "StartMotion2__18SimpleMotionStatesFl": "StartMotion2__FP12SimpleMotion",
+        "fn_80168C34__18SimpleMotionStatesFP10StateEvent": "fn_80168C34",
+        "CheckDogMotion2Timeout__18SimpleMotionStatesFP10StateEvent": "CheckDogMotion2Timeout",
+        "fn_80168C8C__18SimpleMotionStatesFP10StateEvent": "fn_80168C8C",
+        "StartMotion4__18SimpleMotionStatesFl": "StartMotion4__FP12SimpleMotion",
+        "fn_80168D18__18SimpleMotionStatesFP10StateEvent": "fn_80168D18",
+        "CheckDogMotion4Timeout__18SimpleMotionStatesFP10StateEvent": "CheckDogMotion4Timeout",
+        "fn_80168D70__18SimpleMotionStatesFP10StateEvent": "fn_80168D70",
+        "StartMotion5__18SimpleMotionStatesFl": "StartMotion5__FP12SimpleMotion",
+        "fn_80168DFC__18SimpleMotionStatesFP10StateEvent": "fn_80168DFC",
+        "CheckDogMotion5Timeout__18SimpleMotionStatesFP10StateEvent": "CheckDogMotion5Timeout",
+        "fn_80168E54__18SimpleMotionStatesFP10StateEvent": "fn_80168E54",
+        "BeginDogFoodApproach__18SimpleMotionStatesFl": "BeginDogFoodApproach",
+        "AdvanceDogFoodApproach__18SimpleMotionStatesFP10StateEvent": "AdvanceDogFoodApproach",
+        "CheckDogFoodAvailability__18SimpleMotionStatesFP10StateEvent": "CheckDogFoodAvailability",
+        "fn_801691F0__18SimpleMotionStatesFP10StateEvent": "fn_801691F0",
+        "StartMotion6__18SimpleMotionStatesFl": "StartMotion6__FP12SimpleMotion",
+        "fn_80169410__18SimpleMotionStatesFP10StateEvent": "fn_80169410",
+        "CheckDogMotion6Timeout__18SimpleMotionStatesFP10StateEvent": "CheckDogMotion6Timeout",
+        "fn_80169468__18SimpleMotionStatesFP10StateEvent": "fn_80169468",
+        "StartMotion9__18SimpleMotionStatesFl": "StartMotion9__FP12SimpleMotion",
+        "fn_801694F4__18SimpleMotionStatesFP10StateEvent": "fn_801694F4",
+        "CheckDogMotion9Timeout__18SimpleMotionStatesFP10StateEvent": "CheckDogMotion9Timeout",
+        "fn_8016954C__18SimpleMotionStatesFP10StateEvent": "fn_8016954C",
+        "StartMotion10__18SimpleMotionStatesFl": "StartMotion10__FP12SimpleMotion",
+        "fn_801695D8__18SimpleMotionStatesFP10StateEvent": "fn_801695D8",
+        "CheckDogMotion10Timeout__18SimpleMotionStatesFP10StateEvent": "CheckDogMotion10Timeout",
+        "fn_80169630__18SimpleMotionStatesFP10StateEvent": "fn_80169630",
+        "StartMotion14__18SimpleMotionStatesFl": "StartMotion14__FP12SimpleMotion",
+        "fn_80169A8C__18SimpleMotionStatesFP10StateEvent": "fn_80169A8C",
+        "FinishDogMotion14__18SimpleMotionStatesFP10StateEvent": "FinishDogMotion14",
+        "fn_80169AE4__18SimpleMotionStatesFP10StateEvent": "fn_80169AE4",
+        "StartMotion16__18SimpleMotionStatesFl": "StartMotion16__FP12SimpleMotion",
+        "fn_80169B70__18SimpleMotionStatesFP10StateEvent": "fn_80169B70",
+        "FinishDogMotion16__18SimpleMotionStatesFP10StateEvent": "FinishDogMotion16",
+        "fn_80169BC8__18SimpleMotionStatesFP10StateEvent": "fn_80169BC8",
+        "StartMotion17__18SimpleMotionStatesFl": "StartMotion17__FP12SimpleMotion",
+        "fn_80169C54__18SimpleMotionStatesFP10StateEvent": "fn_80169C54",
+        "FinishDogMotion17__18SimpleMotionStatesFP10StateEvent": "FinishDogMotion17",
+        "fn_80169CAC__18SimpleMotionStatesFP10StateEvent": "fn_80169CAC",
+        "StartMotion19__18SimpleMotionStatesFl": "StartMotion19__FP12SimpleMotion",
+        "fn_80169D38__18SimpleMotionStatesFP10StateEvent": "fn_80169D38",
+        "FinishDogMotion19__18SimpleMotionStatesFP10StateEvent": "FinishDogMotion19",
+        "fn_80169D90__18SimpleMotionStatesFP10StateEvent": "fn_80169D90",
+        "StartMotion20__18SimpleMotionStatesFl": "StartMotion20__FP12SimpleMotion",
+        "fn_80169E1C__18SimpleMotionStatesFP10StateEvent": "fn_80169E1C",
+        "FinishDogMotion20__18SimpleMotionStatesFP10StateEvent": "FinishDogMotion20",
+        "fn_80169E74__18SimpleMotionStatesFP10StateEvent": "fn_80169E74",
+        "StartMotion1__18SimpleMotionStatesFl": "StartMotion1__FP12SimpleMotion",
+        "AdvanceDogWanderMotion1__18SimpleMotionStatesFP10StateEvent": "AdvanceDogWanderMotion1",
+        "CheckDogWanderMotion1End__18SimpleMotionStatesFP10StateEvent": "CheckDogWanderMotion1End",
+        "fn_80169770__18SimpleMotionStatesFP10StateEvent": "fn_80169770",
+        "StartMotion7__18SimpleMotionStatesFl": "StartMotion7__FP12SimpleMotion",
+        "AdvanceDogWanderMotion7__18SimpleMotionStatesFP10StateEvent": "AdvanceDogWanderMotion7",
+        "CheckDogWanderMotion7End__18SimpleMotionStatesFP10StateEvent": "CheckDogWanderMotion7End",
+        "fn_801698B8__18SimpleMotionStatesFP10StateEvent": "fn_801698B8",
+        "StartMotion8__18SimpleMotionStatesFl": "StartMotion8__FP12SimpleMotion",
+        "AdvanceDogWanderMotion8__18SimpleMotionStatesFP10StateEvent": "AdvanceDogWanderMotion8",
+        "CheckDogWanderMotion8End__18SimpleMotionStatesFP10StateEvent": "CheckDogWanderMotion8End",
+        "fn_80169A00__18SimpleMotionStatesFP10StateEvent": "fn_80169A00",
+        "StartMotion11__18SimpleMotionStatesFl": "StartMotion11__FP12SimpleMotion",
+        "fn_80169F18__18SimpleMotionStatesFP10StateEvent": "fn_80169F18",
+        "CheckDogCarryLimit__18SimpleMotionStatesFP10StateEvent": "CheckDogCarryLimit",
+        "fn_80169F68__18SimpleMotionStatesFP10StateEvent": "fn_80169F68",
+        "StartMotion12__18SimpleMotionStatesFl": "StartMotion12__FP12SimpleMotion",
+        "fn_8016A00C__18SimpleMotionStatesFP10StateEvent": "fn_8016A00C",
+        "fn_8016A014__18SimpleMotionStatesFP10StateEvent": "fn_8016A014",
+        "fn_8016A01C__18SimpleMotionStatesFP10StateEvent": "fn_8016A01C",
+        "StartMotion2Alt__18SimpleMotionStatesFl": "StartMotion2Alt__FP12SimpleMotion",
+        "fn_8016A0A8__18SimpleMotionStatesFP10StateEvent": "fn_8016A0A8",
+        "CheckDogMotion2AltTimeout__18SimpleMotionStatesFP10StateEvent": "CheckDogMotion2AltTimeout",
+        "fn_8016A100__18SimpleMotionStatesFP10StateEvent": "fn_8016A100",
+        "BeginDogRetreat__18SimpleMotionStatesFl": "BeginDogRetreat",
+        "AdvanceDogRetreat__18SimpleMotionStatesFP10StateEvent": "AdvanceDogRetreat",
+        "CheckDogRetreatEnd__18SimpleMotionStatesFP10StateEvent": "CheckDogRetreatEnd",
+        "fn_8016A3E4__18SimpleMotionStatesFP10StateEvent": "fn_8016A3E4",
+        "BeginDogSoundSequence__18SimpleMotionStatesFl": "BeginDogSoundSequence",
+        "fn_8016A4B4__18SimpleMotionStatesFP10StateEvent": "fn_8016A4B4",
+        "ContinueDogSoundSequence__18SimpleMotionStatesFP10StateEvent": "ContinueDogSoundSequence",
+        "fn_8016A57C__18SimpleMotionStatesFP10StateEvent": "fn_8016A57C",
+        "BeginDogReactionRun__18SimpleMotionStatesFl": "BeginDogReactionRun",
+        "AdvanceDogReactionRun__18SimpleMotionStatesFP10StateEvent": "AdvanceDogReactionRun",
+        "CheckDogReactionRunEnd__18SimpleMotionStatesFP10StateEvent": "CheckDogReactionRunEnd",
+        "fn_8016A800__18SimpleMotionStatesFP10StateEvent": "fn_8016A800",
+        "BeginDogFacingReaction__18SimpleMotionStatesFl": "BeginDogFacingReaction",
+        "fn_8016A95C__18SimpleMotionStatesFP10StateEvent": "fn_8016A95C",
+        "FinishDogFacingReaction__18SimpleMotionStatesFP10StateEvent": "FinishDogFacingReaction",
+        "fn_8016A9B4__18SimpleMotionStatesFP10StateEvent": "fn_8016A9B4",
+        "StartMotion18__18SimpleMotionStatesFl": "StartMotion18__FP12SimpleMotion",
+        "fn_8016AA40__18SimpleMotionStatesFP10StateEvent": "fn_8016AA40",
+        "TickDogMotion18__18SimpleMotionStatesFP10StateEvent": "TickDogMotion18",
+        "fn_8016AA98__18SimpleMotionStatesFP10StateEvent": "fn_8016AA98",
+        "StartMotion19Alt__18SimpleMotionStatesFl": "StartMotion19Alt__FP12SimpleMotion",
+        "fn_8016AB24__18SimpleMotionStatesFP10StateEvent": "fn_8016AB24",
+        "TickDogMotion19Alt__18SimpleMotionStatesFP10StateEvent": "TickDogMotion19Alt",
+        "fn_8016AB7C__18SimpleMotionStatesFP10StateEvent": "fn_8016AB7C",
+        "StartDogTargetTracking__18SimpleMotionStatesFl": "StartDogTargetTracking",
+        "UpdateDogTargetTracking__18SimpleMotionStatesFP10StateEvent": "UpdateDogTargetTracking",
+        "fn_8016C4D8__18SimpleMotionStatesFP10StateEvent": "fn_8016C4D8",
+        "fn_8016C4E0__18SimpleMotionStatesFP10StateEvent": "fn_8016C4E0",
+        "PrepareDogPickup__18SimpleMotionStatesFl": "PrepareDogPickup",
+        "fn_8016ABE4__18SimpleMotionStatesFP10StateEvent": "fn_8016ABE4",
+        "fn_8016ABEC__18SimpleMotionStatesFP10StateEvent": "fn_8016ABEC",
+        "fn_8016ABF4__18SimpleMotionStatesFP10StateEvent": "fn_8016ABF4",
+        "AdvanceDogPickupOrPlacement__18SimpleMotionStatesFP10StateEvent": "AdvanceDogPickupOrPlacement",
+        "StartDogPickupMotion__18SimpleMotionStatesFl": "StartDogPickupMotion",
+        "fn_8016ACB0__18SimpleMotionStatesFP10StateEvent": "fn_8016ACB0",
+        "BeginCarriedDogState__18SimpleMotionStatesFP10StateEvent": "BeginCarriedDogState",
+        "fn_8016ACE8__18SimpleMotionStatesFP10StateEvent": "fn_8016ACE8",
+        "ResumeMotion11__18SimpleMotionStatesFl": "ResumeMotion11__FP12SimpleMotion",
+        "fn_8016AD74__18SimpleMotionStatesFP10StateEvent": "fn_8016AD74",
+        "TickMotion2__18SimpleMotionStatesFP10StateEvent": "TickMotion2__FP12SimpleMotion",
+        "fn_8016AE00__18SimpleMotionStatesFP10StateEvent": "fn_8016AE00",
+        "PlaceDogAtRequestedPosition__18SimpleMotionStatesFl": "PlaceDogAtRequestedPosition",
+        "fn_8016AF18__18SimpleMotionStatesFP10StateEvent": "fn_8016AF18",
+        "FinishDogPlacement__18SimpleMotionStatesFP10StateEvent": "FinishDogPlacement",
+        "fn_8016AF88__18SimpleMotionStatesFP10StateEvent": "fn_8016AF88",
+        "IgnoreDogMotionEvent__18SimpleMotionStatesFP10StateEvent": "IgnoreDogMotionEvent",
+        "FaceDogTowardPlayer__18SimpleMotionStatesFl": "FaceDogTowardPlayer",
+        "fn_8016B078__18SimpleMotionStatesFP10StateEvent": "fn_8016B078",
+        "fn_8016B080__18SimpleMotionStatesFP10StateEvent": "fn_8016B080",
+        "fn_8016B088__18SimpleMotionStatesFP10StateEvent": "fn_8016B088",
+        "AdvanceDogReactionOrJump__18SimpleMotionStatesFP10StateEvent": "AdvanceDogReactionOrJump",
+        "ResumeMotion17__18SimpleMotionStatesFl": "ResumeMotion17__FP12SimpleMotion",
+        "fn_8016B114__18SimpleMotionStatesFP10StateEvent": "fn_8016B114",
+        "fn_8016B11C__18SimpleMotionStatesFP10StateEvent": "fn_8016B11C",
+        "FinishDogReactionAndNotify__18SimpleMotionStatesFP10StateEvent": "FinishDogReactionAndNotify",
+        "StartMotion3__18SimpleMotionStatesFl": "StartMotion3__FP12SimpleMotion",
+        "fn_80169290__18SimpleMotionStatesFP10StateEvent": "fn_80169290",
+        "FinishDogFeeding__18SimpleMotionStatesFP10StateEvent": "FinishDogFeeding",
+        "fn_80169384__18SimpleMotionStatesFP10StateEvent": "fn_80169384",
+        "StartDogRunToRestArea__18SimpleMotionStatesFl": "StartDogRunToRestArea",
+        "AdvanceDogRunToRestArea__18SimpleMotionStatesFP10StateEvent": "AdvanceDogRunToRestArea",
+        "FinishDogRunToRestArea__18SimpleMotionStatesFP10StateEvent": "FinishDogRunToRestArea",
+        "fn_8016B3EC__18SimpleMotionStatesFP10StateEvent": "fn_8016B3EC",
+        "StartDogWalkToRestSpot__18SimpleMotionStatesFl": "StartDogWalkToRestSpot",
+        "AdvanceDogWalkToRestSpot__18SimpleMotionStatesFP10StateEvent": "AdvanceDogWalkToRestSpot",
+        "FinishDogWalkToRestSpot__18SimpleMotionStatesFP10StateEvent": "FinishDogWalkToRestSpot",
+        "fn_8016B600__18SimpleMotionStatesFP10StateEvent": "fn_8016B600",
+        "StartDogWalkFromRestSpot__18SimpleMotionStatesFl": "StartDogWalkFromRestSpot",
+        "AdvanceDogWalkFromRestSpot__18SimpleMotionStatesFP10StateEvent": "AdvanceDogWalkFromRestSpot",
+        "FinishDogWalkFromRestSpot__18SimpleMotionStatesFP10StateEvent": "FinishDogWalkFromRestSpot",
+        "fn_8016B82C__18SimpleMotionStatesFP10StateEvent": "fn_8016B82C",
+        "StartDogRest__18SimpleMotionStatesFl": "StartDogRest",
+        "fn_8016B9B4__18SimpleMotionStatesFP10StateEvent": "fn_8016B9B4",
+        "EndDogRestDuringActiveHours__18SimpleMotionStatesFP10StateEvent": "EndDogRestDuringActiveHours",
+        "fn_8016BA14__18SimpleMotionStatesFP10StateEvent": "fn_8016BA14",
+        "StartDogRunToPlayer__18SimpleMotionStatesFl": "StartDogRunToPlayer",
+        "AdvanceDogRunToPlayer__18SimpleMotionStatesFP10StateEvent": "AdvanceDogRunToPlayer",
+        "FinishDogRunToPlayer__18SimpleMotionStatesFP10StateEvent": "FinishDogRunToPlayer",
+        "fn_8016BC20__18SimpleMotionStatesFP10StateEvent": "fn_8016BC20",
+        "fn_8016BC28__18SimpleMotionStatesFl": "fn_8016BC28",
+        "fn_8016BC2C__18SimpleMotionStatesFP10StateEvent": "fn_8016BC2C",
+        "fn_8016BC34__18SimpleMotionStatesFP10StateEvent": "fn_8016BC34",
+        "fn_8016BC3C__18SimpleMotionStatesFP10StateEvent": "fn_8016BC3C",
+        "StartDogJump__18SimpleMotionStatesFl": "StartDogJump",
+        "AdvanceDogJump__18SimpleMotionStatesFP10StateEvent": "AdvanceDogJump",
+        "FinishDogJumpOnLanding__18SimpleMotionStatesFP10StateEvent": "FinishDogJumpOnLanding",
+        "fn_8016BEEC__18SimpleMotionStatesFP10StateEvent": "fn_8016BEEC",
+        "StartDogWalkAfterJump__18SimpleMotionStatesFl": "StartDogWalkAfterJump",
+        "AdvanceDogWalkAfterJump__18SimpleMotionStatesFP10StateEvent": "AdvanceDogWalkAfterJump",
+        "FinishDogWalkAfterJump__18SimpleMotionStatesFP10StateEvent": "FinishDogWalkAfterJump",
+        "fn_8016C1F0__18SimpleMotionStatesFP10StateEvent": "fn_8016C1F0",
+        "__dt__11ActorNoticeFv": "fn_800063F4"
+      },
+      "symbols": [
+        "__sinit_Logic8016B608_cpp",
+        ".ctors",
+        ".data"
+      ],
+      "pooled_data": true,
+      "weak_exports": {
+        "__vt__11ActorNotice": "lbl_802971C8"
+      }
+    }
+  }
+}

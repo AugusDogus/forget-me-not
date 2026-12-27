@@ -1,0 +1,134 @@
+{
+  "source": "wlp2/methods/Adjust0003.cpp",
+  "units": {
+    "Adjust_0001CCBC": {
+      "symbols": [
+        "@24@Dispatch__13Entry_3_1CCBCFv",
+        "@268@16@Dispatch__13Entry_3_1CCC4Fv",
+        "@268@16@Dispatch__13Entry_3_1CCD8Fv",
+        "@268@16@Dispatch__13Entry_3_1CCECFv",
+        "@48@Dispatch__13Entry_3_1CD00Fv",
+        "@112@Dispatch__13Entry_3_1CD08Fv",
+        "@132@Dispatch__13Entry_3_1CD10Fv",
+        "@132@Dispatch__13Entry_3_1CD18Fv",
+        "@132@Dispatch__13Entry_3_1CD20Fv",
+        "@156@Dispatch__13Entry_3_1CD28Fv",
+        "@156@Dispatch__13Entry_3_1CD30Fv",
+        "@180@Dispatch__13Entry_3_1CD38Fv",
+        "@204@Dispatch__13Entry_3_1CD40Fv",
+        "@132@Dispatch__13Entry_3_1CD48Fv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_3_1CCBCFv": "DestroyRoomFacilityObject",
+        "Dispatch__13Entry_3_1CCC4Fv": "HandleRoomFacilityEvent",
+        "Dispatch__13Entry_3_1CCD8Fv": "GetRoomFacilityPrompt",
+        "Dispatch__13Entry_3_1CCECFv": "DestroyRoomFacilityObject",
+        "Dispatch__13Entry_3_1CD00Fv": "DestroyRoomFacilityObject",
+        "Dispatch__13Entry_3_1CD08Fv": "DestroyRoomFacilityObject",
+        "Dispatch__13Entry_3_1CD10Fv": "TickRoomFacility",
+        "Dispatch__13Entry_3_1CD18Fv": "EndRoomFacilityUpdate",
+        "Dispatch__13Entry_3_1CD20Fv": "BeginRoomFacilityUpdate",
+        "Dispatch__13Entry_3_1CD28Fv": "DrawRoomFacility",
+        "Dispatch__13Entry_3_1CD30Fv": "DestroyRoomFacilityObject",
+        "Dispatch__13Entry_3_1CD38Fv": "DestroyRoomFacilityObject",
+        "Dispatch__13Entry_3_1CD40Fv": "DestroyRoomFacilityObject",
+        "Dispatch__13Entry_3_1CD48Fv": "DestroyRoomFacilityObject"
+      },
+      "exports": {
+        "@24@Dispatch__13Entry_3_1CCBCFv": "fn_3_1CCBC",
+        "@268@16@Dispatch__13Entry_3_1CCC4Fv": "fn_3_1CCC4",
+        "@268@16@Dispatch__13Entry_3_1CCD8Fv": "fn_3_1CCD8",
+        "@268@16@Dispatch__13Entry_3_1CCECFv": "fn_3_1CCEC",
+        "@48@Dispatch__13Entry_3_1CD00Fv": "fn_3_1CD00",
+        "@112@Dispatch__13Entry_3_1CD08Fv": "fn_3_1CD08",
+        "@132@Dispatch__13Entry_3_1CD10Fv": "fn_3_1CD10",
+        "@132@Dispatch__13Entry_3_1CD18Fv": "fn_3_1CD18",
+        "@132@Dispatch__13Entry_3_1CD20Fv": "fn_3_1CD20",
+        "@156@Dispatch__13Entry_3_1CD28Fv": "fn_3_1CD28",
+        "@156@Dispatch__13Entry_3_1CD30Fv": "fn_3_1CD30",
+        "@180@Dispatch__13Entry_3_1CD38Fv": "fn_3_1CD38",
+        "@204@Dispatch__13Entry_3_1CD40Fv": "fn_3_1CD40",
+        "@132@Dispatch__13Entry_3_1CD48Fv": "fn_3_1CD48"
+      }
+    },
+    "Adjust_0001E584": {
+      "symbols": [
+        "@24@Dispatch__13Entry_3_1E584Fv",
+        "@24@Dispatch__13Entry_3_1E58CFv",
+        "@48@Dispatch__13Entry_3_1E594Fv",
+        "@72@Dispatch__13Entry_3_1E59CFv",
+        "@668@32@Dispatch__13Entry_3_1E5A4Fv",
+        "@668@32@Dispatch__13Entry_3_1E5B8Fv",
+        "@668@32@Dispatch__13Entry_3_1E5CCFv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_3_1E584Fv": "DrawRoomTelevisionChannelIcons",
+        "Dispatch__13Entry_3_1E58CFv": "DestroyRoomTelevision",
+        "Dispatch__13Entry_3_1E594Fv": "DestroyRoomTelevision",
+        "Dispatch__13Entry_3_1E59CFv": "DestroyRoomTelevision",
+        "Dispatch__13Entry_3_1E5A4Fv": "OnRoomTelevisionMenuFinish",
+        "Dispatch__13Entry_3_1E5B8Fv": "OpenRoomTelevisionReport",
+        "Dispatch__13Entry_3_1E5CCFv": "DestroyRoomTelevision"
+      },
+      "exports": {
+        "@24@Dispatch__13Entry_3_1E584Fv": "fn_3_1E584",
+        "@24@Dispatch__13Entry_3_1E58CFv": "fn_3_1E58C",
+        "@48@Dispatch__13Entry_3_1E594Fv": "fn_3_1E594",
+        "@72@Dispatch__13Entry_3_1E59CFv": "fn_3_1E59C",
+        "@668@32@Dispatch__13Entry_3_1E5A4Fv": "fn_3_1E5A4",
+        "@668@32@Dispatch__13Entry_3_1E5B8Fv": "fn_3_1E5B8",
+        "@668@32@Dispatch__13Entry_3_1E5CCFv": "fn_3_1E5CC"
+      }
+    },
+    "Adjust_0001F90C": {
+      "symbols": [
+        "@24@Dispatch__13Entry_3_1F90CFv",
+        "@380@16@Dispatch__13Entry_3_1F914Fv",
+        "@380@16@Dispatch__13Entry_3_1F928Fv",
+        "@380@16@Dispatch__13Entry_3_1F93CFv",
+        "@48@Dispatch__13Entry_3_1F950Fv",
+        "@112@Dispatch__13Entry_3_1F958Fv",
+        "@112@Dispatch__13Entry_3_1F960Fv",
+        "@112@Dispatch__13Entry_3_1F968Fv",
+        "@136@Dispatch__13Entry_3_1F970Fv",
+        "@136@Dispatch__13Entry_3_1F978Fv",
+        "@160@Dispatch__13Entry_3_1F980Fv",
+        "@160@Dispatch__13Entry_3_1F988Fv",
+        "@184@Dispatch__13Entry_3_1F990Fv",
+        "@112@Dispatch__13Entry_3_1F998Fv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_3_1F90CFv": "DestroyRoomCharacterTask",
+        "Dispatch__13Entry_3_1F914Fv": "DispatchRoomCharacterEvent",
+        "Dispatch__13Entry_3_1F928Fv": "GetRoomCharacterInteractionIds",
+        "Dispatch__13Entry_3_1F93CFv": "DestroyRoomCharacterTask",
+        "Dispatch__13Entry_3_1F950Fv": "DestroyRoomCharacterTask",
+        "Dispatch__13Entry_3_1F958Fv": "TickRoomCharacter",
+        "Dispatch__13Entry_3_1F960Fv": "EndRoomCharacterUpdate",
+        "Dispatch__13Entry_3_1F968Fv": "BeginRoomCharacterUpdate",
+        "Dispatch__13Entry_3_1F970Fv": "DrawRoomCharacter",
+        "Dispatch__13Entry_3_1F978Fv": "DestroyRoomCharacterTask",
+        "Dispatch__13Entry_3_1F980Fv": "QueueVisibleRoomCharacterDraw",
+        "Dispatch__13Entry_3_1F988Fv": "DestroyRoomCharacterTask",
+        "Dispatch__13Entry_3_1F990Fv": "DestroyRoomCharacterTask",
+        "Dispatch__13Entry_3_1F998Fv": "DestroyRoomCharacterTask"
+      },
+      "exports": {
+        "@24@Dispatch__13Entry_3_1F90CFv": "fn_3_1F90C",
+        "@380@16@Dispatch__13Entry_3_1F914Fv": "fn_3_1F914",
+        "@380@16@Dispatch__13Entry_3_1F928Fv": "fn_3_1F928",
+        "@380@16@Dispatch__13Entry_3_1F93CFv": "fn_3_1F93C",
+        "@48@Dispatch__13Entry_3_1F950Fv": "fn_3_1F950",
+        "@112@Dispatch__13Entry_3_1F958Fv": "fn_3_1F958",
+        "@112@Dispatch__13Entry_3_1F960Fv": "fn_3_1F960",
+        "@112@Dispatch__13Entry_3_1F968Fv": "fn_3_1F968",
+        "@136@Dispatch__13Entry_3_1F970Fv": "fn_3_1F970",
+        "@136@Dispatch__13Entry_3_1F978Fv": "fn_3_1F978",
+        "@160@Dispatch__13Entry_3_1F980Fv": "fn_3_1F980",
+        "@160@Dispatch__13Entry_3_1F988Fv": "fn_3_1F988",
+        "@184@Dispatch__13Entry_3_1F990Fv": "fn_3_1F990",
+        "@112@Dispatch__13Entry_3_1F998Fv": "fn_3_1F998"
+      }
+    }
+  }
+}

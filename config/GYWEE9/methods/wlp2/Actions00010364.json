@@ -1,0 +1,96 @@
+{
+  "source": "wlp2/methods/Actions00010364.cpp",
+  "units": {
+    "Actions_00011220": {
+      "symbols": [
+        "RewindRoomFacilityAnimation"
+      ]
+    },
+    "Actions_00012650": {
+      "symbols": [
+        "DrawRoomLivingMenu"
+      ]
+    },
+    "Actions_00013738": {
+      "symbols": [
+        "DrawRoomFacilityOptionsMenu"
+      ]
+    },
+    "Actions_00013BFC": {
+      "symbols": [
+        "PromptRoomScheduleEvent"
+      ]
+    },
+    "Actions_0001429C": {
+      "symbols": [
+        "DrawRoomItemBoxMenu"
+      ]
+    },
+    "Actions_00014AF8": {
+      "symbols": [
+        "ShowRoomRecordPlayPrompt"
+      ]
+    },
+    "Actions_00014C5C": {
+      "symbols": [
+        "ShowRoomRecordStopPrompt"
+      ]
+    },
+    "Actions_00014DC0": {
+      "symbols": [
+        "ShowRoomRecordRemovalPrompt"
+      ]
+    },
+    "Actions_000154EC": {
+      "symbols": [
+        "ShowRoomIncubationMessage"
+      ]
+    },
+    "Actions_00015694": {
+      "symbols": [
+        "BeginRoomFacilityQuarterTurn"
+      ],
+      "imports": {
+        "@87": "lbl_3_rodata_18D0",
+        "@85": "lbl_3_rodata_1924",
+        "@86": "lbl_3_rodata_1928"
+      }
+    },
+    "Actions_00015774": {
+      "symbols": [
+        "BeginRoomFacilityReturnTurn"
+      ],
+      "imports": {
+        "@87": "lbl_3_rodata_18D0",
+        "@86": "lbl_3_rodata_1928",
+        "@85": "lbl_3_rodata_1924"
+      }
+    },
+    "Actions_00016434": {
+      "symbols": [
+        "DrawRoomSupplyChoiceMenu"
+      ]
+    },
+    "Actions_00016B84": {
+      "symbols": [
+        "DrawRoomSupplyQuantityMenu"
+      ]
+    },
+    "Constants_00001924": {
+      "symbols": [
+        "@85",
+        "@86"
+      ],
+      "exports": {
+        "@85": "lbl_3_rodata_1924",
+        "@86": "lbl_3_rodata_1928"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

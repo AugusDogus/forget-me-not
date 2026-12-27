@@ -1,0 +1,51 @@
+{
+  "source": "game/methods/Handlers80181FD4.cpp",
+  "units": {
+    "Handlers_80181FD4": {
+      "symbols": [
+        "BeginTranslucentDrawPass",
+        "RestoreDrawPassViewport"
+      ],
+      "imports": {
+        "gScreenAlias": "gScreen",
+        "@7": "lbl_8034BB70",
+        "@12": "lbl_8034BB68"
+      }
+    },
+    "Handlers_801852B8": {
+      "symbols": [
+        "ProbeMessageSpace"
+      ]
+    },
+    "Handlers_801852EC": {
+      "symbols": [
+        "AdvanceMessageLayoutLine"
+      ]
+    },
+    "Handlers_80188D24": {
+      "symbols": [
+        "CancelScreenFade"
+      ]
+    },
+    "Handlers_8018C5B0": {
+      "symbols": [
+        "RegisterSoundListener"
+      ],
+      "imports": {
+        "@7": "lbl_8034BC38"
+      }
+    },
+    "Constants_8034BB70": {
+      "symbols": [
+        "@7"
+      ],
+      "exports": {
+        "@7": "lbl_8034BB70"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

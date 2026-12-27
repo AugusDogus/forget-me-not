@@ -1,0 +1,48 @@
+{
+  "source": "game/methods/Logic800A53BC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800A53BC": {
+      "symbols": [
+        "UpdateFallGrassVariants"
+      ]
+    },
+    "Logic_800A592C": {
+      "symbols": [
+        "__ct__11GrassRecordFv",
+        "__dt__11GrassRecordFv",
+        "__vt__11GrassRecord"
+      ],
+      "exports": {
+        "__ct__11GrassRecordFv": "fn_800A592C",
+        "__dt__11GrassRecordFv": "fn_800A5994",
+        "__vt__11GrassRecord": "lbl_802B2E58"
+      },
+      "imports": {
+        "__vt__10SaveRecord": "saveRecordVTable",
+        "Transfer__11GrassRecordFPv": "fn_800A5B9C"
+      }
+    },
+    "Logic_800A5AF8": {
+      "symbols": [
+        "GetDailyGrassGrowth"
+      ]
+    },
+    "Logic_800A5C08": {
+      "symbols": [
+        "GetAnimalWeatherStress"
+      ]
+    },
+    "Logic_800A5B9C": {
+      "symbols": [
+        "Transfer__11GrassRecordFPv"
+      ],
+      "exports": {
+        "Transfer__11GrassRecordFPv": "fn_800A5B9C"
+      }
+    }
+  }
+}

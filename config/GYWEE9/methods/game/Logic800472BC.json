@@ -1,0 +1,78 @@
+{
+  "source": "game/methods/Logic800472BC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800472BC": {
+      "symbols": [
+        "HandleDigsiteCommands"
+      ],
+      "imports": {
+        "@545": "lbl_8034A314",
+        "@546": "lbl_8034A310",
+        "@547": "lbl_8034A318",
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@549": "lbl_8034A31C"
+      }
+    },
+    "Logic_80048A5C": {
+      "symbols": [
+        "DispatchFishingSessionCommands"
+      ],
+      "imports": {
+        "@545": "lbl_8034A314",
+        "@546": "lbl_8034A310",
+        "@547": "lbl_8034A318",
+        "@550": "jumptable_802A7708",
+        "__vt__11TargetEvent": "lbl_802971C8",
+        "@548": "lbl_8034A330",
+        "@549": "lbl_8034A31C",
+        "@551": "jumptable_802A7680"
+      }
+    },
+    "RestrictedCommandDispatch": {
+      "symbols": [
+        "__sinit_Logic800472BC_cpp",
+        ".ctors",
+        "directionNorth",
+        "directionSouth",
+        "directionWest",
+        "directionEast",
+        "@551",
+        "@550",
+        "@546",
+        "@545",
+        "@547",
+        "@549",
+        "__vt__11TargetEvent"
+      ],
+      "exports": {
+        "__sinit_Logic800472BC_cpp": "__sinit_Directions_80049D64_cpp",
+        "...data.0": "directions_802A7650",
+        "@551": "jumptable_802A7680",
+        "@550": "jumptable_802A7708",
+        "@546": "lbl_8034A310",
+        "@545": "lbl_8034A314",
+        "@547": "lbl_8034A318",
+        "@549": "lbl_8034A31C"
+      },
+      "weak_exports": {
+        "__vt__11TargetEvent": "lbl_802971C8"
+      },
+      "imports": {
+        "__dt__11TargetEventFv": "fn_800063F4"
+      },
+      "pooled_data": true
+    },
+    "Constants_8034A330": {
+      "symbols": [
+        "@548"
+      ],
+      "exports": {
+        "@548": "lbl_8034A330"
+      }
+    }
+  }
+}

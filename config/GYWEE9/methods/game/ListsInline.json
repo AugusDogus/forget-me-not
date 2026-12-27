@@ -1,0 +1,149 @@
+{
+  "source": "game/methods/ListsInline.cpp",
+  "units": {
+    "Lists_8000C52C": {
+      "symbols": [
+        "ClearLinks__28IntrusiveList<11ItemGroup59>Fv",
+        "ClearLinks__28IntrusiveList<11ItemGroup14>Fv",
+        "ClearLinks__25IntrusiveList<9ItemGroup>Fv",
+        "ClearLinks__27IntrusiveList<10UpdateTask>Fv",
+        "ClearLinks__24IntrusiveList<8DrawTask>Fv",
+        "ClearLinks__30IntrusiveList<13ScheduledTask>Fv"
+      ],
+      "exports": {
+        "ClearLinks__28IntrusiveList<11ItemGroup59>Fv": "ClearLinks_ItemGroup59",
+        "ClearLinks__28IntrusiveList<11ItemGroup14>Fv": "ClearLinks_ItemGroup14",
+        "ClearLinks__25IntrusiveList<9ItemGroup>Fv": "ClearLinks_ItemGroup",
+        "ClearLinks__27IntrusiveList<10UpdateTask>Fv": "ClearLinks_UpdateTask",
+        "ClearLinks__24IntrusiveList<8DrawTask>Fv": "ClearLinks_DrawTask",
+        "ClearLinks__30IntrusiveList<13ScheduledTask>Fv": "ClearLinks_ScheduledTask"
+      }
+    },
+    "Lists_8001A488": {
+      "symbols": [
+        "ClearLinks__30IntrusiveList<13Item_80015390>Fv",
+        "InsertAfter__25ListNode<13Item_8001A4D4>FP25ListNode<13Item_8001A4D4>"
+      ],
+      "exports": {
+        "ClearLinks__30IntrusiveList<13Item_80015390>Fv": "ClearInteractableActorLinks",
+        "InsertAfter__25ListNode<13Item_8001A4D4>FP25ListNode<13Item_8001A4D4>": "InsertInteractableActorAfter"
+      }
+    },
+    "Lists_80027E4C": {
+      "symbols": [
+        "Append__30IntrusiveList<13Item_80027E4C>FP25ListNode<13Item_80027E4C>",
+        "ClearLinks__30IntrusiveList<13Item_80027E18>Fv"
+      ],
+      "exports": {
+        "Append__30IntrusiveList<13Item_80027E4C>FP25ListNode<13Item_80027E4C>": "fn_80027E4C",
+        "ClearLinks__30IntrusiveList<13Item_80027E18>Fv": "ClearRoomObjectLinks"
+      }
+    },
+    "Lists_800DB72C": {
+      "symbols": [
+        "ClearLinks__30IntrusiveList<13Item_800DB6CC>Fv",
+        "InsertAfter__25ListNode<13Item_800DB778>FP25ListNode<13Item_800DB778>"
+      ],
+      "exports": {
+        "ClearLinks__30IntrusiveList<13Item_800DB6CC>Fv": "fn_800DB72C",
+        "InsertAfter__25ListNode<13Item_800DB778>FP25ListNode<13Item_800DB778>": "InsertWeatherParticleNodeAfter"
+      }
+    },
+    "Lists_8010B5FC": {
+      "symbols": [
+        "Insert__30IntrusiveList<13Item_8010B5FC>FP25ListNode<13Item_8010B5FC>P25ListNode<13Item_8010B5FC>",
+        "ClearLinks__30IntrusiveList<13Item_80082554>Fv"
+      ],
+      "exports": {
+        "Insert__30IntrusiveList<13Item_8010B5FC>FP25ListNode<13Item_8010B5FC>P25ListNode<13Item_8010B5FC>": "fn_8010B5FC",
+        "ClearLinks__30IntrusiveList<13Item_80082554>Fv": "ClearEventActorLinks"
+      }
+    },
+    "Lists_80139938": {
+      "symbols": [
+        "Append__30IntrusiveList<13Item_80139938>FP25ListNode<13Item_80139938>",
+        "ClearLinks__30IntrusiveList<13Item_80139904>Fv"
+      ],
+      "exports": {
+        "Append__30IntrusiveList<13Item_80139938>FP25ListNode<13Item_80139938>": "fn_80139938",
+        "ClearLinks__30IntrusiveList<13Item_80139904>Fv": "fn_801399A0"
+      }
+    },
+    "Lists_80151268": {
+      "symbols": [
+        "Append__30IntrusiveList<13Item_80151268>FP25ListNode<13Item_80151268>",
+        "ClearLinks__30IntrusiveList<13Item_80151234>Fv"
+      ],
+      "exports": {
+        "Append__30IntrusiveList<13Item_80151268>FP25ListNode<13Item_80151268>": "AppendMapSoundNode",
+        "ClearLinks__30IntrusiveList<13Item_80151234>Fv": "ClearMapSoundLinks"
+      }
+    },
+    "Lists_80153EA8": {
+      "symbols": [
+        "Append__30IntrusiveList<13Item_80153EA8>FP25ListNode<13Item_80153EA8>",
+        "ClearLinks__30IntrusiveList<13Item_80153E74>Fv"
+      ],
+      "exports": {
+        "Append__30IntrusiveList<13Item_80153EA8>FP25ListNode<13Item_80153EA8>": "fn_80153EA8",
+        "ClearLinks__30IntrusiveList<13Item_80153E74>Fv": "ClearWildPlantLinks"
+      }
+    },
+    "Lists_801768C4": {
+      "symbols": [
+        "Append__30IntrusiveList<13Item_801768C4>FP25ListNode<13Item_801768C4>",
+        "ClearLinks__30IntrusiveList<13Item_80176890>Fv"
+      ],
+      "exports": {
+        "Append__30IntrusiveList<13Item_801768C4>FP25ListNode<13Item_801768C4>": "fn_801768C4",
+        "ClearLinks__30IntrusiveList<13Item_80176890>Fv": "ClearTaskQueueLinks"
+      }
+    },
+    "Lists_8018AF04": {
+      "symbols": [
+        "Append__30IntrusiveList<13Item_8018AF04>FP25ListNode<13Item_8018AF04>",
+        "ClearLinks__30IntrusiveList<13Item_8018AE34>Fv",
+        "Append__30IntrusiveList<13Item_8018AFB8>FP25ListNode<13Item_8018AFB8>",
+        "ClearLinks__30IntrusiveList<13Item_8018AED0>Fv"
+      ],
+      "exports": {
+        "Append__30IntrusiveList<13Item_8018AF04>FP25ListNode<13Item_8018AF04>": "fn_8018AF04",
+        "ClearLinks__30IntrusiveList<13Item_8018AE34>Fv": "fn_8018AF6C",
+        "Append__30IntrusiveList<13Item_8018AFB8>FP25ListNode<13Item_8018AFB8>": "fn_8018AFB8",
+        "ClearLinks__30IntrusiveList<13Item_8018AED0>Fv": "fn_8018B020"
+      }
+    },
+    "Lists_8018DB38": {
+      "symbols": [
+        "Append__30IntrusiveList<13Item_8018DB38>FP25ListNode<13Item_8018DB38>",
+        "ClearLinks__30IntrusiveList<13Item_8018D930>Fv",
+        "Append__30IntrusiveList<13Item_8018DBEC>FP25ListNode<13Item_8018DBEC>",
+        "ClearLinks__30IntrusiveList<13Item_8018D9CC>Fv",
+        "Append__30IntrusiveList<13Item_8018DCA0>FP25ListNode<13Item_8018DCA0>",
+        "ClearLinks__30IntrusiveList<13Item_8018DA68>Fv",
+        "Append__30IntrusiveList<13Item_8018DD54>FP25ListNode<13Item_8018DD54>",
+        "ClearLinks__30IntrusiveList<13Item_8018DB04>Fv"
+      ],
+      "exports": {
+        "Append__30IntrusiveList<13Item_8018DB38>FP25ListNode<13Item_8018DB38>": "AppendAudioStreamGroup",
+        "ClearLinks__30IntrusiveList<13Item_8018D930>Fv": "ClearStreamGroupLinks",
+        "Append__30IntrusiveList<13Item_8018DBEC>FP25ListNode<13Item_8018DBEC>": "AppendMonoStreamChannel",
+        "ClearLinks__30IntrusiveList<13Item_8018D9CC>Fv": "ClearMonoStreamLinks",
+        "Append__30IntrusiveList<13Item_8018DCA0>FP25ListNode<13Item_8018DCA0>": "AppendSequenceVoice",
+        "ClearLinks__30IntrusiveList<13Item_8018DA68>Fv": "ClearSequenceVoiceLinks",
+        "Append__30IntrusiveList<13Item_8018DD54>FP25ListNode<13Item_8018DD54>": "AppendSoundEffectVoice",
+        "ClearLinks__30IntrusiveList<13Item_8018DB04>Fv": "ClearSoundEffectVoiceLinks"
+      }
+    },
+    "Lists_8019BB4C": {
+      "symbols": [
+        "Append__30IntrusiveList<13Item_8019BB4C>FP25ListNode<13Item_8019BB4C>",
+        "ClearLinks__30IntrusiveList<13Item_8019BB18>Fv"
+      ],
+      "exports": {
+        "Append__30IntrusiveList<13Item_8019BB4C>FP25ListNode<13Item_8019BB4C>": "AppendScreenRequest",
+        "ClearLinks__30IntrusiveList<13Item_8019BB18>Fv": "ClearScreenRequestLinks"
+      }
+    }
+  }
+}

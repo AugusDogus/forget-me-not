@@ -1,0 +1,27 @@
+{
+  "source": "game/methods/Actions800E23B4.c",
+  "units": {
+    "Actions_800E23B4": {
+      "symbols": [
+        "ConfigureConsoleItem"
+      ],
+      "imports": {
+        "@11": "lbl_8034AD10",
+        "SelectAgcGroup": "Select__8AgcGroupFUlUl",
+        "SelectAgcAnimationRoot": "Select__12AgcAnimationFUl",
+        "GetAgcFrameData": "Frame__3AgcFUlUlUl"
+      }
+    },
+    "Constants_8034AD10": {
+      "symbols": [
+        "@11"
+      ],
+      "exports": {
+        "@11": "lbl_8034AD10"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

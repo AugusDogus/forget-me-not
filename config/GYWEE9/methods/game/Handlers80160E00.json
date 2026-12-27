@@ -1,0 +1,195 @@
+{
+  "source": "game/methods/Handlers80160E00.cpp",
+  "units": {
+    "Handlers_80160E00": {
+      "symbols": [
+        "CheckCatVariant0Timeout"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAtOrBefore": "__le__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_80160EE0": {
+      "symbols": [
+        "CheckCatVariant2Timeout"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAtOrBefore": "__le__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_80160FC0": {
+      "symbols": [
+        "CheckCatVariant4Timeout"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAtOrBefore": "__le__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_801610A0": {
+      "symbols": [
+        "CheckCatVariant5Timeout"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAtOrBefore": "__le__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_80161180": {
+      "symbols": [
+        "CheckCatVariant6Timeout"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAtOrBefore": "__le__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_80161260": {
+      "symbols": [
+        "CheckCatVariant7Timeout"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAtOrBefore": "__le__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_8016134C": {
+      "symbols": [
+        "CheckCatVariant8Timeout"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAtOrBefore": "__le__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_80161438": {
+      "symbols": [
+        "CheckCatVariant9Timeout"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAtOrBefore": "__le__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_80161528": {
+      "symbols": [
+        "CheckCatVariant12Timeout"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAtOrBefore": "__le__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_80161618": {
+      "symbols": [
+        "CheckCatVariant13Timeout"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAtOrBefore": "__le__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_801616F8": {
+      "symbols": [
+        "CheckCatVariant14Timeout"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAtOrBefore": "__le__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_8016273C": {
+      "symbols": [
+        "CheckCatFeedingTimeout"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAtOrBefore": "__le__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_80163A78": {
+      "symbols": [
+        "CheckCatVariant5AltTimeout"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAtOrBefore": "__le__8GameTimeCFRC8GameTime"
+      }
+    },
+    "Handlers_80169298": {
+      "symbols": [
+        "FinishDogFeeding"
+      ],
+      "imports": {
+        "@116": "lbl_8034B8C4"
+      }
+    },
+    "Handlers_801696C8": {
+      "symbols": [
+        "AdvanceDogWanderMotion1"
+      ]
+    },
+    "Handlers_80169810": {
+      "symbols": [
+        "AdvanceDogWanderMotion7"
+      ]
+    },
+    "Handlers_80169958": {
+      "symbols": [
+        "AdvanceDogWanderMotion8"
+      ]
+    },
+    "Handlers_80169A94": {
+      "symbols": [
+        "FinishDogMotion14"
+      ]
+    },
+    "Handlers_80169B78": {
+      "symbols": [
+        "FinishDogMotion16"
+      ]
+    },
+    "Handlers_80169C5C": {
+      "symbols": [
+        "FinishDogMotion17"
+      ]
+    },
+    "Handlers_80169D40": {
+      "symbols": [
+        "FinishDogMotion19"
+      ]
+    },
+    "Handlers_80169E24": {
+      "symbols": [
+        "FinishDogMotion20"
+      ]
+    },
+    "Handlers_8016A964": {
+      "symbols": [
+        "FinishDogFacingReaction"
+      ]
+    },
+    "Handlers_8016AA48": {
+      "symbols": [
+        "TickDogMotion18"
+      ]
+    },
+    "Constants_8034B8C4": {
+      "symbols": [
+        "@116"
+      ],
+      "exports": {
+        "@116": "lbl_8034B8C4"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

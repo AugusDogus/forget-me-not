@@ -1,0 +1,227 @@
+#include "game/ActorSpeed.h"
+#include "game/Field.h"
+#include "game/FrameEvents.h"
+#include "game/states/SimpleMotionStates.h"
+#include "game/states/VariantMotionStates.h"
+
+struct ActorModel;
+struct ActorPath;
+struct FarmWorkPool;
+
+struct FarmWorkSlot {
+    virtual ~FarmWorkSlot();
+    FarmWorkPool* owner;
+    u8* storage;
+};
+
+struct FarmWorkPool {
+    u32 id;
+    u32 modelSize;
+    u32 displaySize;
+    u32 groupModelSize;
+    u32 groupDisplaySize;
+    u32 count;
+    FarmWorkSlot* slots;
+    u8* storage;
+    u32 stride;
+    u8 pool[0x24];
+};
+
+extern "C" {
+s32 GetWeatherState(const Weather*);
+void LoadDogModel(s32);
+void LoadDogPalettes(s32);
+void ReleaseAllDogModels();
+void ReleaseAllDogPalettes();
+void DrawActorDisplay(void*);
+s32 AdvancePetMotionState(VariantMotionStates*);
+void SetPetMotionState(VariantMotion*, s32, u32, u32);
+bool AdvanceActorPath(ActorPath*, u8);
+void SelectNextCatMotion(VariantMotion*);
+s32 EnterNextDogMotionState(SimpleMotionStates*);
+void BeginTimedDogMotion(SimpleMotion*, s32, u32, u32);
+void SelectNextDogMotion(SimpleMotion*);
+void BindFarmWorkSlot(FarmWorkSlot*, FarmWorkPool*, u8*);
+bool FreeRingBufferSlot(void*, u8*);
+extern void* gRuntimeState;
+extern void* gSaveGame;
+extern Weather* gWeatherAlias;
+
+bool CanCatCheckNearbyActors(const VariantMotionStates* cat) {
+    s32 state = cat->state;
+    if (state == 33 || static_cast<u32>(state - 3) <= 8 ||
+        static_cast<u32>(state - 17) <= 13 || state == 31) {
+        return false;
+    }
+    return true;
+}
+
+s32 CheckCatFoodAvailability(VariantMotion* cat, StateEvent*) {
+    if (!Field<bool>(gRuntimeState, 0x3F5)) {
+        return 0;
+    }
+    if (Field<u8>(gSaveGame, 0x299AA) == 1) {
+        return 0;
+    }
+    SelectNextCatMotion(cat);
+    return 0;
+}
+
+s32 TickCatFeedingDelay(VariantMotion* cat, StateEvent*) {
+    if (++cat->timer < 45) {
+        return 0;
+    }
+    SetPetMotionState(cat, 27, 5, 5);
+    return 0;
+}
+
+s32 CheckCatCarryLimit(VariantMotion* cat, StateEvent*) {
+    u32 counter = Field<u32>(cat, 0x1EC);
+    u32 limit = Field<u32>(cat, 0x1F0);
+    if (counter < limit) {
+        return 0;
+    }
+    SetPetMotionState(cat, 28, 5, 5);
+    return 0;
+}
+
+void* PrepareCatPickup(VariantMotion* cat, s32) {
+    Field<ActorModel*>(gRuntimeState, 0x3EC) = Field<ActorModel*>(cat->model, 0x14);
+    cat->fieldD8 = false;
+    void* display = cat->model;
+    Field<bool>(display, 0x15C) = true;
+    return display;
+}
+
+s32 FinishCatPutDown(VariantMotion* cat, StateEvent*) {
+    if (++cat->timer < 12) {
+        return 0;
+    }
+    SetPetMotionState(cat, 1, 1, 2);
+    Field<bool>(cat->model, 0x15C) = false;
+    return 0;
+}
+
+s32 CheckCatLanding(VariantMotionStates* cat, StateEvent*) {
+    if (!Field<bool>(cat, 0x168)) {
+        return 0;
+    }
+    AdvancePetMotionState(cat);
+    return 0;
+}
+
+static inline s32 SavedDogId() {
+    return Field<s32>(gSaveGame, 0x29A60);
+}
+
+bool HasSavedDog() {
+    s32 id = SavedDogId();
+    if (id != 39 && id != 40) {
+        return false;
+    }
+    return true;
+}
+
+void LoadSavedDogResources() {
+    s32 id = SavedDogId();
+    if (id == 39 || id == 40) {
+        LoadDogModel(id);
+        LoadDogPalettes(id);
+    }
+}
+
+void ReleaseSavedDogResources() {
+    s32 id = SavedDogId();
+    if (id == 39 || id == 40) {
+        ReleaseAllDogPalettes();
+        ReleaseAllDogModels();
+    }
+}
+
+s32 DrawDogActor(SimpleMotion* dog) {
+    DrawActorDisplay(dog->model);
+    return 0;
+}
+
+bool DoesDogMotionBlockReactions(const SimpleMotionStates* dog) {
+    s32 state = dog->state;
+    if (state == 27 || state == 5 || static_cast<u32>(state - 28) <= 9 ||
+        static_cast<u32>(state - 17) <= 7 || static_cast<u32>(state - 39) <= 2 || state == 38) {
+        return true;
+    }
+    return false;
+}
+
+void BeginHiddenDogMotion(SimpleMotion* dog) {
+    BeginTimedDogMotion(dog, 1, 1, 1);
+}
+
+bool CanInteractWithDog(const SimpleMotionStates* dog) {
+    s32 state = dog->state;
+    if (state == 37 || static_cast<u32>(state - 34) <= 2 ||
+        static_cast<u32>(state - 39) <= 1 || state == 41) {
+        return false;
+    }
+    return true;
+}
+
+s32 CheckDogFoodAvailability(SimpleMotion* dog, StateEvent*) {
+    if (!Field<bool>(gRuntimeState, 0x3F5)) {
+        return 0;
+    }
+    if (Field<u8>(gSaveGame, 0x299AA) == 1) {
+        return 0;
+    }
+    SelectNextDogMotion(dog);
+    return 0;
+}
+
+s32 BeginCarriedDogState(SimpleMotion* dog, StateEvent*) {
+    BeginTimedDogMotion(dog, 17, 10, 10);
+    return 0;
+}
+
+s32 AdvanceDogRunToRestArea(SimpleMotion* dog, StateEvent*) {
+    AdvanceActorPath(&Field<ActorPath>(dog, 0xFC), 0);
+    return 0;
+}
+
+s32 AdvanceDogWalkToRestSpot(SimpleMotion* dog, StateEvent*) {
+    AdvanceActorPath(&Field<ActorPath>(dog, 0xFC), 0);
+    return 0;
+}
+
+s32 AdvanceDogWalkFromRestSpot(SimpleMotion* dog, StateEvent*) {
+    AdvanceActorPath(&Field<ActorPath>(dog, 0xFC), 0);
+    return 0;
+}
+
+s32 FinishDogJumpOnLanding(SimpleMotionStates* dog, StateEvent*) {
+    if (!Field<bool>(dog, 0x1F4)) {
+        return 0;
+    }
+    EnterNextDogMotionState(dog);
+    return 0;
+}
+
+bool IsBadWeatherForDog(const SimpleMotion*) {
+    s32 weather = GetWeatherState(gWeatherAlias);
+    if (weather == 5 || weather == 3 || weather == 4) {
+        return true;
+    }
+    return false;
+}
+
+FarmWorkSlot* PrepareFarmWorkSlot(FarmWorkPool* pool, u32 index) {
+    FarmWorkSlot* slot = &pool->slots[index];
+    BindFarmWorkSlot(slot, pool, pool->storage + pool->stride * index);
+    return slot;
+}
+
+void ReleaseFarmWorkVertexBuffer(FarmWorkSlot* slot, u8** buffer) {
+    if (*buffer) {
+        FreeRingBufferSlot(slot->owner->pool, *buffer);
+        *buffer = NULL;
+    }
+}
+}

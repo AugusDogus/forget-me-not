@@ -1,0 +1,28 @@
+{
+  "source": "wlp0/states/MiniStates8037A77C.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "MiniStates8037A77C": {
+      "exports": {
+        "__sinit_MiniStates8037A77C_cpp": "__sinit_MiniStates8037A77C_cpp",
+        "miniStates8037A77CTable": "lbl_1_data_1FE0"
+      },
+      "imports": {
+        "fn_1_188F4__18MiniStates8037A77CFv": "fn_1_188F4",
+        "fn_1_188F8__18MiniStates8037A77CFP10StateEvent": "fn_1_188F8",
+        "StartBoardTutorialScript__18MiniStates8037A77CFv": "StartBoardTutorialScript",
+        "fn_1_18958__18MiniStates8037A77CFP10StateEvent": "fn_1_18958",
+        "OpenBoardTutorialDialogue__18MiniStates8037A77CFv": "OpenBoardTutorialDialogue",
+        "AdvanceBoardTutorialDialogue__18MiniStates8037A77CFP10StateEvent": "AdvanceBoardTutorialDialogue",
+        "ShowBoardTutorialPlayerCursor__18MiniStates8037A77CFv": "ShowBoardTutorialPlayerCursor",
+        "UpdateBoardTutorialCursorDelay__18MiniStates8037A77CFP10StateEvent": "UpdateBoardTutorialCursorDelay",
+        "MoveBoardTutorialCursorToEdge__18MiniStates8037A77CFv": "MoveBoardTutorialCursorToEdge",
+        "FinishBoardTutorialCursorMove__18MiniStates8037A77CFP10StateEvent": "FinishBoardTutorialCursorMove",
+        "PlayBoardTutorialMove__18MiniStates8037A77CFv": "PlayBoardTutorialMove",
+        "AdvanceBoardTutorialMove__18MiniStates8037A77CFP10StateEvent": "AdvanceBoardTutorialMove",
+        "StartBoardTutorialCellFlash__18MiniStates8037A77CFv": "StartBoardTutorialCellFlash",
+        "AdvanceBoardTutorialCellFlashes__18MiniStates8037A77CFP10StateEvent": "AdvanceBoardTutorialCellFlashes"
+      }
+    }
+  }
+}

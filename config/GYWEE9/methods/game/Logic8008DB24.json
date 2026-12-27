@@ -1,0 +1,104 @@
+{
+  "source": "game/methods/Logic8008DB24.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-inline noauto"
+  ],
+  "units": {
+    "Logic_8008DB24": {
+      "symbols": [
+        "__ct__17BroadcastScheduleFv"
+      ],
+      "exports": {
+        "__ct__17BroadcastScheduleFv": "fn_8008DB24"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__17BroadcastSchedule": "lbl_802ADC78",
+        "Reset__17BroadcastScheduleFv": "fn_8008DC70",
+        "Refresh__17BroadcastScheduleFv": "RefreshBroadcastSchedule"
+      }
+    },
+    "Logic_8008DBA4": {
+      "symbols": [
+        "__dt__17BroadcastScheduleFv"
+      ],
+      "exports": {
+        "__dt__17BroadcastScheduleFv": "DestroyBroadcastSchedule"
+      },
+      "imports": {
+        "__vt__17BroadcastSchedule": "lbl_802ADC78",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "Logic_8008DC28": {
+      "symbols": [
+        "MarkCurrentBroadcastWatched"
+      ]
+    },
+    "Logic_8008DC70": {
+      "symbols": [
+        "Reset__17BroadcastScheduleFv"
+      ],
+      "exports": {
+        "Reset__17BroadcastScheduleFv": "fn_8008DC70"
+      }
+    },
+    "Logic_8008DD1C": {
+      "symbols": [
+        "RandomizeBroadcastChoices"
+      ]
+    },
+    "Logic_8008DD90": {
+      "symbols": [
+        "AdvanceWatchedBroadcastEpisodes",
+        "episodeCounts"
+      ],
+      "exports": {
+        "episodeCounts": "lbl_8024F9C0"
+      }
+    },
+    "Logic_8008E0F4": {
+      "symbols": [
+        "FormatBroadcastReport"
+      ],
+      "imports": {
+        "__ct__13MenuFormatterFv": "ConstructMessageFormatter",
+        "__ct__13TemporaryTextFPCUc": "ConstructTemporaryTextBufferFromMessage",
+        "__dt__13TemporaryTextFv": "DestroyTemporaryTextBuffer",
+        "__vt__13MenuFormatter": "lbl_802ADC6C"
+      }
+    },
+    "Logic_8008E200": {
+      "symbols": [
+        "GetBroadcastEpisodeText"
+      ],
+      "imports": {
+        "episodeCounts": "lbl_8024F9C0"
+      }
+    },
+    "Logic_8008E298": {
+      "symbols": [
+        "GetBroadcastSegmentText"
+      ]
+    },
+    "BroadcastTables": {
+      "symbols": [
+        "__vt__13MenuFormatter",
+        "__vt__17BroadcastSchedule"
+      ],
+      "exports": {
+        "__vt__13MenuFormatter": "lbl_802ADC6C",
+        "__vt__17BroadcastSchedule": "lbl_802ADC78"
+      },
+      "imports": {
+        "__dt__13MenuFormatterFv": "fn_8008E348",
+        "__dt__17BroadcastScheduleFv": "DestroyBroadcastSchedule",
+        "Serialize__17BroadcastScheduleFPv": "SerializeBroadcastSchedule",
+        "@72@4@__dt__17BroadcastScheduleFv": "fn_8008E334",
+        "@72@4@Serialize__17BroadcastScheduleFPv": "fn_8008E320"
+      }
+    }
+  }
+}

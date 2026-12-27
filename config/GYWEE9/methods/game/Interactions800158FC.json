@@ -1,0 +1,18 @@
+{
+  "source": "game/methods/Interactions800158FC.cpp",
+  "units": {
+    "Interactions_800158FC": {
+      "symbols": [
+        "ChooseWeatherForecast"
+      ],
+      "imports": {
+        "forecastRollMin": "lbl_803469E0",
+        "forecastRollMax": "lbl_803469E4"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

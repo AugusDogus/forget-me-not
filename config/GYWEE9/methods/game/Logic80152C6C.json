@@ -1,0 +1,148 @@
+{
+  "source": "game/methods/Logic80152C6C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80152C6C": {
+      "symbols": [
+        "__dt__9WildPlantFv"
+      ],
+      "exports": {
+        "__dt__9WildPlantFv": "DestroyWildPlant"
+      },
+      "imports": {
+        "__vt__9WildPlant": "lbl_802C581C",
+        "__vt__20ListNode<9WildPlant>": "lbl_802C58C8",
+        "Detach__20ListNode<9WildPlant>Fv": "DetachWildPlantNode",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "__dt__15PositionedActorFv": "DestroyPositionedActor",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50"
+      }
+    },
+    "Logic_80152F24": {
+      "symbols": [
+        "EndUpdate__9WildPlantFUl"
+      ],
+      "exports": {
+        "EndUpdate__9WildPlantFUl": "FinishWildPlantDialogue"
+      },
+      "imports": {
+        "__vt__12PlantMessage": "lbl_802971C8",
+        "@161": "lbl_8034B648"
+      }
+    },
+    "Logic_801530DC": {
+      "symbols": [
+        "Draw__9WildPlantFUl"
+      ],
+      "exports": {
+        "Draw__9WildPlantFUl": "DrawWildPlant"
+      }
+    },
+    "Logic_801531B0": {
+      "symbols": [
+        "Handle__9WildPlantFRC12PlantMessage"
+      ],
+      "exports": {
+        "Handle__9WildPlantFRC12PlantMessage": "HandleWildPlantMessage"
+      },
+      "imports": {
+        "__vt__12PlantMessage": "lbl_802971C8",
+        "@161": "lbl_8034B648",
+        "SetLocation__8RoomLinkFlP3Vec": "SetActorLocation",
+        "wildPlantItems": "lbl_80255788",
+        "wildPlantDays": "lbl_802557C8"
+      }
+    },
+    "Logic_80153398": {
+      "symbols": [
+        "__ct__16WildPlantManagerFv"
+      ],
+      "exports": {
+        "__ct__16WildPlantManagerFv": "fn_80153398"
+      },
+      "imports": {
+        "__vt__25IntrusiveList<9WildPlant>": "lbl_802C5810",
+        "__vt__20ListNode<9WildPlant>": "lbl_802C58C8",
+        "InsertAfter__20ListNode<9WildPlant>FP20ListNode<9WildPlant>": "fn_80153E0C",
+        "__vt__16WildPlantManager": "lbl_802C57B0"
+      }
+    },
+    "Logic_80152A64": {
+      "symbols": [
+        "__ct__9WildPlantFllP13WildPlantData"
+      ],
+      "exports": {
+        "__ct__9WildPlantFllP13WildPlantData": "fn_80152A64"
+      },
+      "imports": {
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__ct__15PositionedActorFlll": "fn_80010904",
+        "__vt__9WildPlant": "lbl_802C581C",
+        "__vt__20ListNode<9WildPlant>": "lbl_802C58C8",
+        "SetLocation__8RoomLinkFlP3Vec": "SetActorLocation"
+      }
+    },
+    "WildPlantItems": {
+      "symbols": [
+        "wildPlantItems",
+        "wildPlantDays"
+      ],
+      "exports": {
+        "wildPlantItems": "lbl_80255788",
+        "wildPlantDays": "lbl_802557C8"
+      }
+    },
+    "WildPlantTables": {
+      "symbols": [
+        "__vt__9WildPlant",
+        "__vt__20ListNode<9WildPlant>"
+      ],
+      "exports": {
+        "__vt__9WildPlant": "lbl_802C581C",
+        "__vt__20ListNode<9WildPlant>": "lbl_802C58C8"
+      },
+      "imports": {
+        "__dt__9WildPlantFv": "DestroyWildPlant",
+        "@24@__dt__9WildPlantFv": "fn_80153FF8",
+        "@48@__dt__9WildPlantFv": "fn_8015403C",
+        "@112@__dt__9WildPlantFv": "fn_8015407C",
+        "@112@BeginUpdate__9WildPlantFUl": "fn_8015404C",
+        "@112@EndUpdate__9WildPlantFUl": "fn_80154044",
+        "@136@__dt__9WildPlantFv": "fn_8015405C",
+        "@136@Draw__9WildPlantFUl": "fn_80154054",
+        "@160@__dt__9WildPlantFv": "fn_8015406C",
+        "@160@LateUpdate__9WildPlantFUl": "fn_80154064",
+        "@184@__dt__9WildPlantFv": "fn_80154074",
+        "@188@__dt__9WildPlantFv": "fn_80154084",
+        "BeginUpdate__9WildPlantFUl": "BeginWildPlantUpdate",
+        "EndUpdate__9WildPlantFUl": "FinishWildPlantDialogue",
+        "LateUpdate__9WildPlantFUl": "ScheduleWildPlantDraw",
+        "Draw__9WildPlantFUl": "DrawWildPlant",
+        "Describe__9WildPlantFPv": "DescribeWildPlantInteraction",
+        "Handle__9WildPlantFRC12PlantMessage": "HandleWildPlantMessage",
+        "@228@16@__dt__9WildPlantFv": "fn_80154028",
+        "@228@16@Handle__9WildPlantFRC12PlantMessage": "fn_80154000",
+        "@228@16@Describe__9WildPlantFPv": "fn_80154014",
+        "__dt__20ListNode<9WildPlant>Fv": "fn_80153D1C"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Constants_8034B648": {
+      "symbols": [
+        "@161"
+      ],
+      "exports": {
+        "@161": "lbl_8034B648"
+      }
+    }
+  }
+}

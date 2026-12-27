@@ -1,0 +1,101 @@
+{
+  "source": "wlp2/methods/Adjust0000.cpp",
+  "units": {
+    "Adjust_000017F8": {
+      "symbols": [
+        "@24@Dispatch__12Entry_3_17F8Fv",
+        "@48@Dispatch__12Entry_3_1800Fv",
+        "@72@Dispatch__12Entry_3_1808Fv",
+        "@24@Dispatch__12Entry_3_1810Fv",
+        "@112@16@Dispatch__12Entry_3_1818Fv",
+        "@48@Dispatch__12Entry_3_182CFv",
+        "@24@Dispatch__12Entry_3_1834Fv",
+        "@112@16@Dispatch__12Entry_3_183CFv",
+        "@48@Dispatch__12Entry_3_1850Fv",
+        "@64@16@Dispatch__12Entry_3_1858Fv",
+        "@24@16@Dispatch__12Entry_3_186CFv",
+        "@24@16@Dispatch__12Entry_3_1880Fv",
+        "@24@Dispatch__12Entry_3_1894Fv",
+        "@132@16@Dispatch__12Entry_3_189CFv",
+        "@48@Dispatch__12Entry_3_18B0Fv",
+        "@112@Dispatch__12Entry_3_18B8Fv"
+      ],
+      "imports": {
+        "Dispatch__12Entry_3_17F8Fv": "DestroyRoomTask",
+        "Dispatch__12Entry_3_1800Fv": "DestroyRoomTask",
+        "Dispatch__12Entry_3_1808Fv": "DestroyRoomTask",
+        "Dispatch__12Entry_3_1810Fv": "DestroyRoomMapObject",
+        "Dispatch__12Entry_3_1818Fv": "DestroyRoomMapObject",
+        "Dispatch__12Entry_3_182CFv": "DestroyRoomMapObject",
+        "Dispatch__12Entry_3_1834Fv": "DestroyDigMapObject",
+        "Dispatch__12Entry_3_183CFv": "DestroyDigMapObject",
+        "Dispatch__12Entry_3_1850Fv": "DestroyDigMapObject",
+        "Dispatch__12Entry_3_1858Fv": "DestroyRoomActorAreaLink",
+        "Dispatch__12Entry_3_186CFv": "DestroyRoomActorTypeLink",
+        "Dispatch__12Entry_3_1880Fv": "DestroyRoomActorIdLink",
+        "Dispatch__12Entry_3_1894Fv": "DestroyRoomFacilityBase",
+        "Dispatch__12Entry_3_189CFv": "DestroyRoomFacilityBase",
+        "Dispatch__12Entry_3_18B0Fv": "DestroyRoomFacilityBase",
+        "Dispatch__12Entry_3_18B8Fv": "DestroyRoomFacilityBase"
+      },
+      "exports": {
+        "@24@Dispatch__12Entry_3_17F8Fv": "fn_3_17F8",
+        "@48@Dispatch__12Entry_3_1800Fv": "fn_3_1800",
+        "@72@Dispatch__12Entry_3_1808Fv": "fn_3_1808",
+        "@24@Dispatch__12Entry_3_1810Fv": "fn_3_1810",
+        "@112@16@Dispatch__12Entry_3_1818Fv": "fn_3_1818",
+        "@48@Dispatch__12Entry_3_182CFv": "fn_3_182C",
+        "@24@Dispatch__12Entry_3_1834Fv": "fn_3_1834",
+        "@112@16@Dispatch__12Entry_3_183CFv": "fn_3_183C",
+        "@48@Dispatch__12Entry_3_1850Fv": "fn_3_1850",
+        "@64@16@Dispatch__12Entry_3_1858Fv": "fn_3_1858",
+        "@24@16@Dispatch__12Entry_3_186CFv": "fn_3_186C",
+        "@24@16@Dispatch__12Entry_3_1880Fv": "fn_3_1880",
+        "@24@Dispatch__12Entry_3_1894Fv": "fn_3_1894",
+        "@132@16@Dispatch__12Entry_3_189CFv": "fn_3_189C",
+        "@48@Dispatch__12Entry_3_18B0Fv": "fn_3_18B0",
+        "@112@Dispatch__12Entry_3_18B8Fv": "fn_3_18B8"
+      }
+    },
+    "Adjust_0000351C": {
+      "symbols": [
+        "@24@Dispatch__12Entry_3_351CFv",
+        "@24@Dispatch__12Entry_3_3524Fv",
+        "@48@Dispatch__12Entry_3_352CFv",
+        "@72@Dispatch__12Entry_3_3534Fv"
+      ],
+      "imports": {
+        "Dispatch__12Entry_3_351CFv": "DrawActiveDigTileOutlines",
+        "Dispatch__12Entry_3_3524Fv": "DestroyDigGroundManager",
+        "Dispatch__12Entry_3_352CFv": "DestroyDigGroundManager",
+        "Dispatch__12Entry_3_3534Fv": "DestroyDigGroundManager"
+      },
+      "exports": {
+        "@24@Dispatch__12Entry_3_351CFv": "fn_3_351C",
+        "@24@Dispatch__12Entry_3_3524Fv": "fn_3_3524",
+        "@48@Dispatch__12Entry_3_352CFv": "fn_3_352C",
+        "@72@Dispatch__12Entry_3_3534Fv": "fn_3_3534"
+      }
+    },
+    "Adjust_00006B68": {
+      "symbols": [
+        "@24@Dispatch__12Entry_3_6B68Fv",
+        "@24@Dispatch__12Entry_3_6B70Fv",
+        "@48@Dispatch__12Entry_3_6B78Fv",
+        "@72@Dispatch__12Entry_3_6B80Fv"
+      ],
+      "imports": {
+        "Dispatch__12Entry_3_6B68Fv": "DrawRoomParticles",
+        "Dispatch__12Entry_3_6B70Fv": "DestroyRoomObjectManager",
+        "Dispatch__12Entry_3_6B78Fv": "DestroyRoomObjectManager",
+        "Dispatch__12Entry_3_6B80Fv": "DestroyRoomObjectManager"
+      },
+      "exports": {
+        "@24@Dispatch__12Entry_3_6B68Fv": "fn_3_6B68",
+        "@24@Dispatch__12Entry_3_6B70Fv": "fn_3_6B70",
+        "@48@Dispatch__12Entry_3_6B78Fv": "fn_3_6B78",
+        "@72@Dispatch__12Entry_3_6B80Fv": "fn_3_6B80"
+      }
+    }
+  }
+}

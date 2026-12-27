@@ -1,0 +1,209 @@
+{
+  "source": "wlp1/methods/Logic0001C594.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0001C594": {
+      "symbols": [
+        "InitializeOrderSlotOrigins"
+      ],
+      "imports": {
+        "@85": "lbl_2_rodata_1278",
+        "@106": "lbl_2_rodata_1298",
+        "agcFrameVtable": "__vt__8AgcFrame",
+        "@104": "lbl_2_rodata_1290"
+      }
+    },
+    "Logic_0001C734": {
+      "symbols": [
+        "SetPosition__13InventorySlotFR10IconOrigin"
+      ],
+      "imports": {
+        "@104": "lbl_2_rodata_1290",
+        "@120": "lbl_2_rodata_12A0",
+        "@121": "lbl_2_rodata_12A4"
+      },
+      "exports": {
+        "SetPosition__13InventorySlotFR10IconOrigin": "fn_2_1C734"
+      }
+    },
+    "Logic_0001CB10": {
+      "symbols": [
+        "__dt__13ItemPriceSlotFv"
+      ],
+      "imports": {
+        "__vt__13ItemPriceSlot": "lbl_2_data_1E30",
+        "__vt__11IconCounter": "lbl_802BAE90",
+        "__vt__11IconDraw<1>": "lbl_2_data_1D38",
+        "__vt__8DrawTask": "lbl_2_data_634",
+        "__vt__19ListNode<8DrawTask>": "lbl_2_data_628",
+        "Detach__19ListNode<8DrawTask>Fv": "DetachConsoleDrawTask",
+        "__vt__11IconDraw<0>": "lbl_2_data_1D24",
+        "__vt__8IconText": "lbl_802CA288",
+        "__vt__12IconTextBase": "lbl_2_data_1BA8",
+        "__vt__17CounterBackground": "lbl_802BAA60",
+        "__vt__12AgcAnimation": "lbl_2_data_1D14",
+        "__vt__25AgcElement<11AgcRootData>": "lbl_2_data_1D04",
+        "__vt__7AgcNode": "consoleAgcNodeVtable",
+        "__vt__26AgcElement<12AgcGroupData>": "lbl_2_data_618",
+        "__dt__11IconPictureFv": "DestroyConsoleItem",
+        "__vt__13InventorySlot": "lbl_2_data_1E54",
+        "__dt__9IconLabelFv": "DestroyMenuLabel"
+      },
+      "exports": {
+        "__dt__13ItemPriceSlotFv": "fn_2_1CB10"
+      }
+    },
+    "Logic_0001CDC0": {
+      "symbols": [
+        "SetPosition__13ItemPriceSlotFR10IconOrigin"
+      ],
+      "imports": {
+        "@104": "lbl_2_rodata_1290",
+        "@132": "lbl_2_rodata_12AC",
+        "@133": "lbl_2_rodata_12B0",
+        "@120": "lbl_2_rodata_12A0",
+        "@121": "lbl_2_rodata_12A4"
+      },
+      "exports": {
+        "SetPosition__13ItemPriceSlotFR10IconOrigin": "fn_2_1CDC0"
+      }
+    },
+    "Logic_0001D524": {
+      "symbols": [
+        "__dt__14NamedPriceSlotFv"
+      ],
+      "imports": {
+        "__vt__14NamedPriceSlot": "lbl_2_data_1E0C",
+        "__vt__11IconCounter": "lbl_802BAE90",
+        "__vt__11IconDraw<1>": "lbl_2_data_1D38",
+        "__vt__8DrawTask": "lbl_2_data_634",
+        "__vt__19ListNode<8DrawTask>": "lbl_2_data_628",
+        "Detach__19ListNode<8DrawTask>Fv": "DetachConsoleDrawTask",
+        "__vt__11IconDraw<0>": "lbl_2_data_1D24",
+        "__vt__8IconText": "lbl_802CA288",
+        "__vt__12IconTextBase": "lbl_2_data_1BA8",
+        "__vt__17CounterBackground": "lbl_802BAA60",
+        "__vt__12AgcAnimation": "lbl_2_data_1D14",
+        "__vt__25AgcElement<11AgcRootData>": "lbl_2_data_1D04",
+        "__vt__7AgcNode": "consoleAgcNodeVtable",
+        "__vt__26AgcElement<12AgcGroupData>": "lbl_2_data_618",
+        "__dt__9IconLabelFv": "DestroyMenuLabel",
+        "__dt__11IconPictureFv": "DestroyConsoleItem",
+        "__vt__13InventorySlot": "lbl_2_data_1E54"
+      },
+      "exports": {
+        "__dt__14NamedPriceSlotFv": "fn_2_1D524"
+      }
+    },
+    "Logic_0001D7D4": {
+      "symbols": [
+        "SetPosition__14NamedPriceSlotFR10IconOrigin"
+      ],
+      "imports": {
+        "@104": "lbl_2_rodata_1290",
+        "@144": "lbl_2_rodata_12B4",
+        "@133": "lbl_2_rodata_12B0",
+        "@120": "lbl_2_rodata_12A0",
+        "@121": "lbl_2_rodata_12A4"
+      },
+      "exports": {
+        "SetPosition__14NamedPriceSlotFR10IconOrigin": "fn_2_1D7D4"
+      }
+    },
+    "Logic_0001C594Constants": {
+      "symbols": [
+        "@85"
+      ],
+      "exports": {
+        "@85": "lbl_2_rodata_1278"
+      },
+      "align": {
+        ".rodata": 8
+      }
+    },
+    "Logic_0001C594Constants_1290": {
+      "symbols": [
+        "@104",
+        "@106",
+        "@120",
+        "@121"
+      ],
+      "exports": {
+        "@104": "lbl_2_rodata_1290",
+        "@106": "lbl_2_rodata_1298",
+        "@120": "lbl_2_rodata_12A0",
+        "@121": "lbl_2_rodata_12A4"
+      },
+      "align": {
+        ".rodata": 8,
+        "@106": 8
+      }
+    },
+    "Logic_0001CDC0Constants": {
+      "symbols": [
+        "@132",
+        "@133",
+        "@144"
+      ],
+      "exports": {
+        "@132": "lbl_2_rodata_12AC",
+        "@133": "lbl_2_rodata_12B0",
+        "@144": "lbl_2_rodata_12B4"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "Updates_0001C428": {
+      "symbols": [
+        "__dt__13InventorySlotFv"
+      ],
+      "exports": {
+        "__dt__13InventorySlotFv": "fn_2_1C428"
+      },
+      "imports": {
+        "__vt__13InventorySlot": "lbl_2_data_1E54",
+        "__dt__9IconLabelFv": "DestroyMenuLabel",
+        "__dt__11IconPictureFv": "DestroyConsoleItem"
+      }
+    },
+    "Logic_0001D524Vtable": {
+      "symbols": [
+        "__vt__14NamedPriceSlot",
+        "__vt__13ItemPriceSlot",
+        "__vt__13InventorySlot"
+      ],
+      "exports": {
+        "__vt__14NamedPriceSlot": "lbl_2_data_1E0C",
+        "__vt__13ItemPriceSlot": "lbl_2_data_1E30",
+        "__vt__13InventorySlot": "lbl_2_data_1E54"
+      },
+      "imports": {
+        "Clear__14NamedPriceSlotFP3Agc": "fn_2_1DC38",
+        "SetItem__14NamedPriceSlotFPCvP3Agc": "fn_2_1DAB8",
+        "SetVisible__14NamedPriceSlotFl": "RegisterNamedPriceSlotWidgets",
+        "SetDepth__14NamedPriceSlotFf": "SetNamedPriceSlotDepth",
+        "SetPosition__14NamedPriceSlotFR10IconOrigin": "fn_2_1D7D4",
+        "Init__14NamedPriceSlotFP3Agcl": "fn_2_1D704",
+        "__dt__14NamedPriceSlotFv": "fn_2_1D524",
+        "Clear__13ItemPriceSlotFP3Agc": "fn_2_1D200",
+        "SetItem__13ItemPriceSlotFPCvP3Agc": "fn_2_1D0A0",
+        "SetVisible__13ItemPriceSlotFl": "RegisterItemPriceSlotWidgets",
+        "SetDepth__13ItemPriceSlotFf": "SetItemPriceSlotDepth",
+        "SetPosition__13ItemPriceSlotFR10IconOrigin": "fn_2_1CDC0",
+        "Init__13ItemPriceSlotFP3Agcl": "fn_2_1CCF0",
+        "__dt__13ItemPriceSlotFv": "fn_2_1CB10",
+        "SetVisible__13InventorySlotFl": "RegisterInventorySlotWidgets",
+        "SetDepth__13InventorySlotFf": "SetInventorySlotDepth",
+        "SetPosition__13InventorySlotFR10IconOrigin": "fn_2_1C734",
+        "__dt__13InventorySlotFv": "fn_2_1C428"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

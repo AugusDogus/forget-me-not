@@ -1,0 +1,19 @@
+{
+  "source": "game/PriorityMask.cpp",
+  "units": {
+    "PriorityMask": {
+      "symbols": [
+        "__vc__12PriorityMaskFUl"
+      ]
+    },
+    "PriorityBit": {
+      "symbols": [
+        "__dt__11PriorityBitFv",
+        "__vt__11PriorityBit"
+      ],
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

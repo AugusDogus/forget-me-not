@@ -1,0 +1,21 @@
+{
+  "source": "libs/mkdd/libs/dolphin/db/db.c",
+  "units": {
+    "db": {
+      "symbols": [
+        "__DBExceptionDestinationAux"
+      ],
+      "imports": {
+        "@5": "lbl_802E2290"
+      }
+    },
+    "db_data_802E2290": {
+      "symbols": [
+        "@5"
+      ],
+      "exports": {
+        "@5": "lbl_802E2290"
+      }
+    }
+  }
+}

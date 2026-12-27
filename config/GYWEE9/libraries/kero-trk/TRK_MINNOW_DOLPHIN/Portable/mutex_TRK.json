@@ -1,0 +1,20 @@
+{
+  "source": "libs/kero/src/TRK_MINNOW_DOLPHIN/Portable/mutex_TRK.c",
+  "units": {
+    "mutex_TRK_802331B0": {
+      "symbols": [
+        "TRKReleaseMutex"
+      ]
+    },
+    "mutex_TRK_802331B8": {
+      "symbols": [
+        "TRKAcquireMutex"
+      ]
+    },
+    "mutex_TRK_802331C0": {
+      "symbols": [
+        "TRKInitializeMutex"
+      ]
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "source": "game/methods/Logic800EC138.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800EC138": {
+      "symbols": [
+        "__ct__7MenuTabFv"
+      ],
+      "exports": {
+        "__ct__7MenuTabFv": "fn_800EC138"
+      },
+      "imports": {
+        "__vt__14ConsoleElement": "lbl_802BB15C",
+        "@88": "lbl_8034ACE0",
+        "__vt__7MenuTab": "lbl_802BAC9C",
+        "@41": "lbl_80251400",
+        "__vt__20MenuDraw<7MenuTab,0>": "lbl_802BACD4"
+      }
+    },
+    "Logic_800EC32C": {
+      "symbols": [
+        "Set__7MenuTabFP3AgcUlUl"
+      ],
+      "exports": {
+        "Set__7MenuTabFP3AgcUlUl": "ConfigureMenuTab"
+      },
+      "imports": {
+        "@41": "lbl_80251400",
+        "@153": "lbl_8034AD10"
+      }
+    },
+    "Logic_800EC61C": {
+      "symbols": [
+        "SelectMenuTab"
+      ]
+    },
+    "Logic_800EC68C": {
+      "symbols": [
+        "__ct__10MenuCursorFv"
+      ],
+      "exports": {
+        "__ct__10MenuCursorFv": "fn_800EC68C"
+      },
+      "imports": {
+        "__vt__14ConsoleElement": "lbl_802BB15C",
+        "__vt__10MenuCursor": "lbl_802BAC3C",
+        "__ct__11MenuPictureFP3AgclllPv": "ConstructConsoleItem",
+        "__ct__9MenuArrowFlP3AgclllPv": "fn_800E5FC0",
+        "__vt__11MenuCaption": "lbl_802BB0B4",
+        "@88": "lbl_8034ACE0",
+        "__ct__8MenuTextFv": "ConstructTextBuffer",
+        "__ct__12MenuRendererFlUlUl": "ConstructMessageLayout",
+        "__vt__25MenuDraw<11MenuCaption,0>": "lbl_802BB0F4",
+        "@230": "lbl_8034ADB4",
+        "__vt__24MenuDraw<10MenuCursor,0>": "lbl_802BAC88",
+        "__vt__24MenuDraw<10MenuCursor,1>": "lbl_802BAC74"
+      }
+    },
+    "Logic_800EC9D8": {
+      "symbols": [
+        "__dt__10MenuCursorFv"
+      ],
+      "exports": {
+        "__dt__10MenuCursorFv": "fn_800EC9D8"
+      },
+      "imports": {
+        "__vt__10MenuCursor": "lbl_802BAC3C",
+        "__vt__24MenuDraw<10MenuCursor,1>": "lbl_802BAC74",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "__vt__24MenuDraw<10MenuCursor,0>": "lbl_802BAC88",
+        "__vt__11MenuCaption": "lbl_802BB0B4",
+        "__vt__25MenuDraw<11MenuCaption,0>": "lbl_802BB0F4",
+        "__vt__12MenuRenderer": "lbl_802CA288",
+        "__vt__16MenuRendererBase": "lbl_80297A6C",
+        "__dt__8MenuTextFv": "DestroyTextBuffer",
+        "__dt__9MenuArrowFv": "fn_800E616C",
+        "__dt__11MenuPictureFv": "DestroyConsoleItem"
+      }
+    },
+    "Constants_8034ADB4": {
+      "symbols": [
+        "@230"
+      ],
+      "exports": {
+        "@230": "lbl_8034ADB4"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Logic_800EC2B0": {
+      "symbols": [
+        "__dt__20MenuDraw<7MenuTab,0>Fv"
+      ],
+      "imports": {
+        "__vt__20MenuDraw<7MenuTab,0>": "lbl_802BACD4",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask"
+      },
+      "exports": {
+        "__dt__20MenuDraw<7MenuTab,0>Fv": "fn_800EC2B0"
+      }
+    },
+    "Logic_800EC8E0": {
+      "symbols": [
+        "__dt__24MenuDraw<10MenuCursor,1>Fv",
+        "__dt__24MenuDraw<10MenuCursor,0>Fv"
+      ],
+      "imports": {
+        "__vt__24MenuDraw<10MenuCursor,1>": "lbl_802BAC74",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "__vt__24MenuDraw<10MenuCursor,0>": "lbl_802BAC88"
+      },
+      "exports": {
+        "__dt__24MenuDraw<10MenuCursor,1>Fv": "fn_800EC8E0",
+        "__dt__24MenuDraw<10MenuCursor,0>Fv": "fn_800EC95C"
+      }
+    },
+    "Logic_800F07AC": {
+      "symbols": [
+        "__dt__7MenuTabFv"
+      ],
+      "exports": {
+        "__dt__7MenuTabFv": "fn_800F07AC"
+      },
+      "imports": {
+        "__vt__7MenuTab": "lbl_802BAC9C",
+        "__vt__20MenuDraw<7MenuTab,0>": "lbl_802BACD4",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask"
+      }
+    },
+    "MenuCursorTables": {
+      "symbols": [
+        "__vt__10MenuCursor",
+        "__vt__24MenuDraw<10MenuCursor,1>",
+        "__vt__24MenuDraw<10MenuCursor,0>",
+        "__vt__7MenuTab",
+        "__vt__20MenuDraw<7MenuTab,0>"
+      ],
+      "exports": {
+        "__vt__10MenuCursor": "lbl_802BAC3C",
+        "__vt__24MenuDraw<10MenuCursor,1>": "lbl_802BAC74",
+        "__vt__24MenuDraw<10MenuCursor,0>": "lbl_802BAC88",
+        "__vt__7MenuTab": "lbl_802BAC9C",
+        "__vt__20MenuDraw<7MenuTab,0>": "lbl_802BACD4"
+      },
+      "imports": {
+        "Draw__20MenuDraw<7MenuTab,0>FUl": "DrawMenuTab",
+        "Draw__24MenuDraw<10MenuCursor,0>FUl": "DrawNumberPickerMarkerPass",
+        "Draw__24MenuDraw<10MenuCursor,1>FUl": "DrawNumberPickerCaption",
+        "FifthPass__14ConsoleElementFv": "fn_800F0760",
+        "FirstPass__14ConsoleElementFv": "fn_800F0740",
+        "FourthPass__14ConsoleElementFv": "fn_800F0758",
+        "FramePass__14ConsoleElementFv": "fn_800F0790",
+        "GetPosition__10MenuCursorFP5Point": "GetNumberPickerPosition",
+        "GetPosition__7MenuTabFP5Point": "GetMenuTabPosition",
+        "MarkerPass__10MenuCursorFv": "GetNumberPickerMarkerPass",
+        "MarkerPass__7MenuTabFv": "GetMenuTabMarkerPass",
+        "Register__10MenuCursorFP11TaskManager": "QueueNumberPickerDraw",
+        "Register__7MenuTabFP11TaskManager": "QueueMenuTabDraw",
+        "SetDepth__10MenuCursorFf": "SetNumberPickerDepth",
+        "SetDepth__7MenuTabFf": "SetMenuTabDepth",
+        "SetPosition__10MenuCursorFPC5Point": "fn_800ECE8C",
+        "SetPosition__7MenuTabFPC5Point": "SetMenuTabPosition",
+        "SetState__14ConsoleElementFl": "fn_800F073C",
+        "TextPass__10MenuCursorFv": "GetNumberPickerTextPass",
+        "TextPass__14ConsoleElementFv": "fn_800F0750",
+        "__dt__10MenuCursorFv": "fn_800EC9D8",
+        "__dt__20MenuDraw<7MenuTab,0>Fv": "fn_800EC2B0",
+        "__dt__24MenuDraw<10MenuCursor,0>Fv": "fn_800EC95C",
+        "__dt__24MenuDraw<10MenuCursor,1>Fv": "fn_800EC8E0",
+        "__dt__7MenuTabFv": "fn_800F07AC"
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "source": "shared/methods/Logic8038670C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00013770": {
+      "symbols": [
+        "PromptMiniSettingChange"
+      ],
+      "exports": {
+        "PromptMiniSettingChange": "PromptRoomSettingChange"
+      }
+    },
+    "Logic_000138DC": {
+      "symbols": [
+        "ApplyMiniSettingChange"
+      ],
+      "exports": {
+        "ApplyMiniSettingChange": "ApplyRoomSettingChange"
+      },
+      "imports": {
+        "miniObjectFacilityTable": "lbl_3_data_5CF0"
+      }
+    }
+  }
+}

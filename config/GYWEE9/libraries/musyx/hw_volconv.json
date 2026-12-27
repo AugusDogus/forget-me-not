@@ -1,0 +1,24 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/hw_volconv.c",
+  "units": {
+    "hw_volconv": {
+      "symbols": [
+        "salCalcVolume",
+        ".data",
+        "@24",
+        "@25",
+        "@26",
+        "@28",
+        "@159",
+        "@160",
+        "@161",
+        "@162",
+        "@163"
+      ],
+      "align": {
+        "@160": 8,
+        "@28": 8
+      }
+    }
+  }
+}

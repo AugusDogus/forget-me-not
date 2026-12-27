@@ -1,0 +1,1405 @@
+/* 0x80166074-0x80169FBC. File name from an assert. */
+#include "common.h"
+#include "sysdolphin/baselib/debug.h"
+#include "sysdolphin/baselib/generator.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "sysdolphin/baselib/mtx.h"
+#include "sysdolphin/baselib/particle.h"
+#include "sysdolphin/baselib/psappsrt.h"
+#include "sysdolphin/baselib/psinterpret.h"
+#include "sysdolphin/baselib/pslist.h"
+#include "sysdolphin/baselib/psmath.h"
+#include "sysdolphin/baselib/random.h"
+#include "dolphin/gx.h"
+#include "dolphin/mtx.h"
+
+static inline HSD_Particle *psNextParticle(HSD_Particle *pp) {
+    return pp->next;
+}
+
+static inline void psRemoveChild(HSD_Particle *cur, HSD_Particle *prev) {
+    if (cur->gen != NULL) {
+        cur->gen->numChild--;
+    }
+    if (cur->appsrt != NULL) {
+        psRemoveParticleAppSRT(cur);
+    }
+    if (cur->kind & 0x8000) {
+        u32 no = (cur->kind >> 12) & 7;
+        if (psPointJObjs[no] != NULL) {
+            HSD_JObjUnref(psPointJObjs[no]);
+            psPointJObjs[no] = NULL;
+        }
+    }
+    psRemoveParticle(cur, prev);
+    if (cur->gen != NULL && cur->gen->userfunc != NULL && cur->gen->userfunc->destroy != NULL) {
+        cur->gen->userfunc->destroy(cur);
+    }
+}
+
+extern void psKillGeneratorID(u16 idnum);
+
+void psKillFamily(u16 idnum, s32 linkNo) {
+    HSD_Particle *prev = NULL;
+    HSD_Particle *cur = psGetParticleList(linkNo);
+    while (cur != NULL) {
+        HSD_Particle *next = psNextParticle(cur);
+        if (cur->idnum == idnum) {
+            psRemoveChild(cur, prev);
+        } else {
+            prev = cur;
+        }
+        cur = next;
+    }
+    psKillGeneratorID(idnum);
+}
+
+void psKillGeneratorParticles(HSD_Generator *gp) {
+    HSD_Particle *prev = NULL;
+    HSD_Particle *cur;
+    u16 idnum;
+    u8 linkNo = gp->linkNo;
+    idnum = gp->idnum;
+    cur = psGetParticleList(linkNo);
+    while (cur != NULL) {
+        HSD_Particle *next = psNextParticle(cur);
+        if (cur->idnum == idnum && cur->gen != NULL && cur->gen == gp) {
+            psRemoveChild(cur, prev);
+        } else {
+            prev = cur;
+        }
+        cur = next;
+    }
+}
+
+void psSetCallbackTable(s32 (**table)(HSD_Particle *)) {
+    psCallbackTable = table;
+}
+
+void psSetUserFunc(HSD_Generator *gp, HSD_psUserFunc *userfunc) {
+    gp->userfunc = userfunc;
+}
+
+static inline BOOL HSD_JObjMtxIsDirty(HSD_JObj *jobj) {
+    BOOL result;
+    if (jobj == NULL) {
+        __assert("jobj.h", 0x232, "jobj");
+    }
+    result = FALSE;
+    if (!(jobj->flags & 0x800000) && (jobj->flags & 0x40)) {
+        result = TRUE;
+    }
+    return result;
+}
+
+static inline void HSD_JObjSetupMatrix(HSD_JObj *jobj) {
+    if (jobj != NULL && HSD_JObjMtxIsDirty(jobj)) {
+        HSD_JObjSetupMatrixSub(jobj);
+    }
+}
+
+void psUpdateParticleJObj(HSD_Generator *gp) {
+    HSD_JObj *jobj;
+    if (gp != NULL && !(gp->kind & 0x800) && (gp->type & 0x100) && (jobj = gp->jobj) != NULL) {
+        HSD_JObjSetupMatrix(jobj);
+        if (gp->type & 0x200) {
+            gp->pos.x = gp->jobj->mtx[0][3];
+            gp->pos.y = gp->jobj->mtx[1][3];
+            gp->pos.z = gp->jobj->mtx[2][3];
+        }
+        if ((gp->type & 0x800) && gp->appsrt != NULL && gp->appsrt->gp == gp) {
+            gp->appsrt->translate.x = gp->jobj->mtx[0][3];
+            gp->appsrt->translate.y = gp->jobj->mtx[1][3];
+            gp->appsrt->translate.z = gp->jobj->mtx[2][3];
+        }
+        if ((gp->type & 0x1000) && gp->appsrt != NULL && gp->appsrt->gp == gp) {
+            HSD_MtxGetScale(gp->jobj->mtx, &gp->appsrt->scale);
+        }
+        if (gp->type & 0x2000) {
+            HSD_MtxGetRotation(gp->jobj->mtx, (Vec *)&gp->appsrt->rot);
+        }
+    }
+}
+
+void modifyDirGenBase(HSD_Particle *pp, f32 angle, f32 x, f32 y, f32 z) {
+    f32 vx, vy, vz;
+    f32 sx, cx, sy, cy;
+    f32 len, rnd, r;
+    f32 rx, ry, w;
+
+    /* The generator determines the direction, the particle retains its speed. */
+    vx = pp->gen->vel.x + x;
+    vy = pp->gen->vel.y + y;
+    vz = pp->gen->vel.z + z;
+    if (fabs(vz) < FLT_MIN) {
+        rx = vy >= 0.0f ? (f32) M_PI_2 : (f32) -M_PI_2;
+    } else {
+        rx = atan2f(vy, vz);
+    }
+    sx = sinf(rx);
+    cx = cosf(rx);
+    w = vy * sx + vz * cx;
+    if (fabs(w) < FLT_MIN) {
+        ry = vx >= 0.0f ? (f32) M_PI_2 : (f32) -M_PI_2;
+    } else {
+        ry = atan2f(vx, w);
+    }
+    sy = sinf(ry);
+    cy = cosf(ry);
+    len = ps_sqrtf(pp->vel.x * pp->vel.x + pp->vel.y * pp->vel.y +
+                   pp->vel.z * pp->vel.z);
+    rnd = 2.0 * (M_PI * HSD_Randf());
+    r = len * sinf(angle);
+    vx = r * cosf(rnd);
+    vy = r * sinf(rnd);
+    vz = len * cosf(angle);
+    pp->vel.x = vx * cy + vz * sy;
+    pp->vel.y = cy * (vz * sx) + (sy * (-vx * sx) + vy * cx);
+    pp->vel.z = cy * (vz * cx) + (sy * (-vx * cx) - vy * sx);
+}
+
+void modifyDir(HSD_Particle *pp, f32 angle) {
+    f32 vx, vy, vz;
+    f32 sx, cx, sy, cy;
+    f32 len, rnd, r;
+    f32 rx, ry, w;
+
+    vx = pp->vel.x;
+    vy = pp->vel.y;
+    vz = pp->vel.z;
+    if (fabs(vz) < FLT_MIN) {
+        rx = vy >= 0.0f ? (f32) M_PI_2 : (f32) -M_PI_2;
+    } else {
+        rx = atan2f(vy, vz);
+    }
+    sx = sinf(rx);
+    cx = cosf(rx);
+    w = vy * sx + vz * cx;
+    if (fabs(w) < FLT_MIN) {
+        ry = vx >= 0.0f ? (f32) M_PI_2 : (f32) -M_PI_2;
+    } else {
+        ry = atan2f(vx, w);
+    }
+    sy = sinf(ry);
+    cy = cosf(ry);
+    len = ps_sqrtf(vx * vx + vy * vy + vz * vz);
+    rnd = 2.0 * (M_PI * HSD_Randf());
+    r = len * sinf(angle);
+    vx = r * cosf(rnd);
+    vy = r * sinf(rnd);
+    vz = len * cosf(angle);
+    pp->vel.x = vx * cy + vz * sy;
+    pp->vel.y = cy * (vz * sx) + (sy * (-vx * sx) + vy * cx);
+    pp->vel.z = cy * (vz * cx) + (sy * (-vx * cx) - vy * sx);
+}
+
+/* Bytes of the command list are gathered here to read a float. */
+typedef union psFloatBuf {
+    u8 b[4];
+    f32 f;
+} psFloatBuf;
+
+                    /* user callbacks */
+
+static inline f32 HSD_ClampFloat(f32 value, f32 min, f32 max) {
+    if (value < min) {
+        value = min;
+    }
+    if (value > max) {
+        value = max;
+    }
+    return value;
+}
+
+#define HSD_JObjSetMtxDirty(jobj)                        \
+    if ((jobj) != NULL && !HSD_JObjMtxIsDirty(jobj)) {   \
+        HSD_JObjSetMtxDirtySub(jobj);                    \
+    }
+
+#define JOBJ_ADDER(name, field, line) \
+static inline void name(HSD_JObj *jobj, f32 value) { \
+    if (jobj == NULL) { \
+        __assert("jobj.h", line, "jobj"); \
+    } \
+    jobj->field += value; \
+    if (!(jobj->flags & 0x02000000)) { \
+        HSD_JObjSetMtxDirty(jobj); \
+    } \
+}
+
+JOBJ_ADDER(HSD_JObjAddTranslationX, translate.x, 0x44C)
+JOBJ_ADDER(HSD_JObjAddTranslationY, translate.y, 0x458)
+JOBJ_ADDER(HSD_JObjAddTranslationZ, translate.z, 0x464)
+
+static inline void ref_INC(void *o) {
+    if (o != NULL) {
+        ((HSD_Obj *) o)->ref_count++;
+        if (((HSD_Obj *) o)->ref_count == 0xFFFF) {
+            __assert("object.h", 0x5D, "HSD_OBJ(o)->ref_count != HSD_OBJ_NOREF");
+        }
+    }
+}
+
+static inline void psSetGeneratorJObj(HSD_Generator *gp, HSD_JObj *jobj) {
+    if (gp != NULL) {
+        gp->jobj = jobj;
+        if (jobj != NULL) {
+            ref_INC(jobj);
+        }
+    }
+}
+
+static psFloatBuf psReadBuffer;
+
+static inline u8 *psReadFloat(u8 *list) {
+    psReadBuffer.b[0] = *list++;
+    psReadBuffer.b[1] = *list++;
+    psReadBuffer.b[2] = *list++;
+    psReadBuffer.b[3] = *list++;
+    return list;
+}
+
+/* A frame count takes one byte, or two when its top bit is set. */
+static inline u8 *psReadCount(u8 *list, u16 *count) {
+    *count = *list++;
+    if (*count & 0x80) {
+        *count = ((*count & 0x7F) << 8) + *list++;
+    }
+    return list;
+}
+
+/* Where a value is, t (16.16) of the way back from its target. */
+static inline void psInterpolate(u8 *value, u8 cur, u8 target, s32 t) {
+    *value = ((target << 16) + t * (cur - target)) >> 16;
+}
+
+#define psUpdatePrimCol(pp)                                                                 \
+    if ((pp)->primColCount != 0) {                                                          \
+        s32 t = ((pp)->primColRemain << 16) / (pp)->primColCount;                           \
+        psInterpolate(&(pp)->primCol.r, (pp)->primCol.r, (pp)->primColTarget.r, t);         \
+        psInterpolate(&(pp)->primCol.g, (pp)->primCol.g, (pp)->primColTarget.g, t);         \
+        psInterpolate(&(pp)->primCol.b, (pp)->primCol.b, (pp)->primColTarget.b, t);         \
+        psInterpolate(&(pp)->primCol.a, (pp)->primCol.a, (pp)->primColTarget.a, t);         \
+    }
+
+#define psUpdateEnvCol(pp)                                                                  \
+    if ((pp)->envColCount != 0) {                                                           \
+        s32 t = ((pp)->envColRemain << 16) / (pp)->envColCount;                             \
+        psInterpolate(&(pp)->envCol.r, (pp)->envCol.r, (pp)->envColTarget.r, t);            \
+        psInterpolate(&(pp)->envCol.g, (pp)->envCol.g, (pp)->envColTarget.g, t);            \
+        psInterpolate(&(pp)->envCol.b, (pp)->envCol.b, (pp)->envColTarget.b, t);            \
+        psInterpolate(&(pp)->envCol.a, (pp)->envCol.a, (pp)->envColTarget.a, t);            \
+    }
+
+#define psUpdateMatCol(pp)                                                                  \
+    if ((pp)->matColCount != 0) {                                                           \
+        s32 t = ((pp)->matColRemain << 16) / (pp)->matColCount;                             \
+        psInterpolate(&(pp)->matRGB, (pp)->matRGB, (pp)->matRGBTarget, t);                  \
+        psInterpolate(&(pp)->matA, (pp)->matA, (pp)->matATarget, t);                        \
+    }
+
+#define psUpdateAmbCol(pp)                                                                  \
+    if ((pp)->ambColCount != 0) {                                                           \
+        s32 t = ((pp)->ambColRemain << 16) / (pp)->ambColCount;                             \
+        psInterpolate(&(pp)->ambRGB, (pp)->ambRGB, (pp)->ambRGBTarget, t);                  \
+        psInterpolate(&(pp)->ambA, (pp)->ambA, (pp)->ambATarget, t);                        \
+    }
+
+#define psUpdateACmp(pp)                                                                    \
+    if ((pp)->aCmpCount != 0) {                                                             \
+        s32 t = ((pp)->aCmpRemain << 16) / (pp)->aCmpCount;                                 \
+        psInterpolate(&(pp)->aCmpParam1, (pp)->aCmpParam1, (pp)->aCmpParam1Target, t);      \
+        psInterpolate(&(pp)->aCmpParam2, (pp)->aCmpParam2, (pp)->aCmpParam2Target, t);      \
+    }
+
+/* The matrix of a joint's scale, rotation and translation. */
+static inline void psMakeMtxSRT(Mtx mtx, Vec *scale, Vec *rot, Vec *translate) {
+    HSD_MtxSRT(mtx, scale, rot, translate, NULL);
+}
+
+/* Moves one color channel, staying in range. */
+#define psAddColor(color, d) (*(color) = HSD_ClampFloat(*(color) + (d), 0.0f, 255.0f))
+
+/* Points the particle's velocity at a joint, keeping its speed. */
+static inline void psTurnToJObj(HSD_Particle *pp, HSD_JObj *jobj) {
+    f32 dx, dy, dz;
+    f32 speed, dist;
+
+    if (jobj == NULL) {
+        return;
+    }
+    HSD_JObjSetupMatrix(jobj);
+    dx = jobj->mtx[0][3] - pp->pos.x;
+    dy = jobj->mtx[1][3] - pp->pos.y;
+    dz = jobj->mtx[2][3] - pp->pos.z;
+    speed = ps_sqrtf(pp->vel.x * pp->vel.x + pp->vel.y * pp->vel.y + pp->vel.z * pp->vel.z);
+    dist = dx * dx + dy * dy + dz * dz;
+    if (0.0f == dist) {
+        return;
+    }
+    speed /= ps_sqrtf(dist);
+    pp->vel.x = dx * speed;
+    pp->vel.y = dy * speed;
+    pp->vel.z = dz * speed;
+}
+
+/* Turns on texturing if the particle's current texture exists. */
+static inline void psCheckTexture(HSD_Particle *pp) {
+    if (psTexBanks[pp->bank][pp->texGroup] != NULL &&
+        psTexBanks[pp->bank][pp->texGroup]->texTable != NULL &&
+        psTexBanks[pp->bank][pp->texGroup]->texTable[pp->poseNum] != NULL) {
+        pp->kind |= 0x400;
+    }
+}
+
+/* A generator made by a particle starts where the particle is, in its own joint's space. */
+static inline void psSetGeneratorPos(HSD_Generator *gp, HSD_Particle *pp) {
+    gp->pos.x = pp->pos.x;
+    gp->pos.y = pp->pos.y;
+    gp->pos.z = pp->pos.z;
+    if (gp->appsrt != pp->appsrt) {
+        if (pp->appsrt == NULL) {
+            if (gp->appsrt != NULL) {
+                psUpdateParticleJObj(gp);
+                gp->pos.x -= gp->appsrt->translate.x;
+                gp->pos.y -= gp->appsrt->translate.y;
+                gp->pos.z -= gp->appsrt->translate.z;
+            }
+        } else {
+            psUpdateParticleJObj(pp->appsrt->gp);
+            if (gp->appsrt != NULL) {
+                psUpdateParticleJObj(gp);
+                gp->pos.x += pp->appsrt->translate.x - gp->appsrt->translate.x;
+                gp->pos.y += pp->appsrt->translate.y - gp->appsrt->translate.y;
+                gp->pos.z += pp->appsrt->translate.z - gp->appsrt->translate.z;
+            } else {
+                gp->pos.x += pp->appsrt->translate.x;
+                gp->pos.y += pp->appsrt->translate.y;
+                gp->pos.z += pp->appsrt->translate.z;
+            }
+        }
+    }
+}
+
+/* Makes one of the point joints follow the particle. */
+static inline void psFollowPointJObj(HSD_Particle *pp, s32 ofs) {
+    s32 no = ofs + pp->pJObjOfs;
+    pp->kind |= ((no & 7) << 12) | 0x8000;
+}
+
+static inline f32 absf(f32 x) {
+    if (x < 0.0f) {
+        x = -x;
+    }
+    return x;
+}
+
+s32 applyForceJObj(HSD_Particle *pp, HSD_JObj *jobj, f32 force, f32 radius) {
+    f32 dx, dy, dz, d, t;
+    s32 flags;
+    s32 dirty;
+    if (jobj == NULL || radius < 0.0f) {
+        return 0;
+    }
+    if (jobj != NULL) {
+        if (jobj == NULL) {
+            __assert("jobj.h", 0x232, "jobj");
+        }
+        flags = jobj->flags;
+        dirty = (!(flags & 0x800000) && (flags & 0x40));
+        if (dirty != 0) {
+            HSD_JObjSetupMatrixSub(jobj);
+        }
+    }
+    dx = jobj->mtx[0][3] - pp->pos.x;
+    dy = jobj->mtx[1][3] - pp->pos.y;
+    dz = jobj->mtx[2][3] - pp->pos.z;
+    d = dz * dz + (dx * dx + dy * dy);
+    if (d <= radius * radius) {
+        return 1;
+    }
+    if (0.0f == d) {
+        return 0;
+    }
+    t = force / d;
+    pp->vel.x += t * dx;
+    pp->vel.y += t * dy;
+    pp->vel.z += t * dz;
+    return 0;
+}
+
+HSD_Particle *psInterpretParticle(HSD_Particle *pp, HSD_Particle *prev) {
+    if (pp->kind & 0x800) {
+        return pp->next;
+    }
+
+    if (pp->sizeCount != 0) {
+        pp->size += (pp->sizeTarget - pp->size) / pp->sizeCount;
+        pp->sizeCount--;
+    }
+    if (pp->primColCount != 0) {
+        pp->primColRemain--;
+        if (pp->primColRemain == 0) {
+            pp->primColCount = 0;
+            pp->primCol.r = pp->primColTarget.r;
+            pp->primCol.g = pp->primColTarget.g;
+            pp->primCol.b = pp->primColTarget.b;
+            pp->primCol.a = pp->primColTarget.a;
+        }
+    }
+    if (pp->envColCount != 0) {
+        pp->envColRemain--;
+        if (pp->envColRemain == 0) {
+            pp->envColCount = 0;
+            pp->envCol.r = pp->envColTarget.r;
+            pp->envCol.g = pp->envColTarget.g;
+            pp->envCol.b = pp->envColTarget.b;
+            pp->envCol.a = pp->envColTarget.a;
+        }
+    }
+    if (pp->matColCount != 0) {
+        pp->matColRemain--;
+        if (pp->matColRemain == 0) {
+            pp->matColCount = 0;
+            pp->matRGB = pp->matRGBTarget;
+            pp->matA = pp->matATarget;
+        }
+    }
+    if (pp->ambColCount != 0) {
+        pp->ambColRemain--;
+        if (pp->ambColRemain == 0) {
+            pp->ambColCount = 0;
+            pp->ambRGB = pp->ambRGBTarget;
+            pp->ambA = pp->ambATarget;
+        }
+    }
+    if (pp->aCmpCount != 0) {
+        pp->aCmpRemain--;
+        if (pp->aCmpRemain == 0) {
+            pp->aCmpCount = 0;
+            pp->aCmpParam1 = pp->aCmpParam1Target;
+            pp->aCmpParam2 = pp->aCmpParam2Target;
+        }
+    }
+    if (pp->rotateCount != 0) {
+        pp->rotate += (pp->rotateTarget - pp->rotate) / pp->rotateCount;
+        pp->rotateCount--;
+    }
+
+    if (pp->cmdWait != 0 && --pp->cmdWait == 0) {
+        u8 *list = pp->cmdList + pp->cmdPtr;
+        u16 wait;
+        u8 cmd;
+        u8 op;
+
+        do {
+            cmd = *list++;
+            if (cmd < 0x80) {
+                wait = cmd & 0x1F;
+                if (cmd & 0x20) {
+                    wait = (wait << 8) + *list++;
+                }
+                switch (cmd & 0xC0) {
+                case 0:
+                    break;
+                case 0x40:
+                    pp->poseNum = *list++;
+                    psCheckTexture(pp);
+                    break;
+                }
+            } else {
+                wait = 0;
+                op = cmd & 0xF8;
+                if (op > 0x98) {
+                    op = cmd & 0xF0;
+                    if (op != 0xC0 && op != 0xD0) {
+                        op = cmd;
+                    }
+                }
+                switch (op) {
+                case 0x80: /* set position */
+                    if (cmd & 1) {
+                        list = psReadFloat(list);
+                        pp->pos.x = psReadBuffer.f;
+                    }
+                    if (cmd & 2) {
+                        list = psReadFloat(list);
+                        pp->pos.y = psReadBuffer.f;
+                    }
+                    if (cmd & 4) {
+                        list = psReadFloat(list);
+                        pp->pos.z = psReadBuffer.f;
+                    }
+                    break;
+                case 0x88: /* move */
+                    if (cmd & 1) {
+                        list = psReadFloat(list);
+                        pp->pos.x += psReadBuffer.f;
+                    }
+                    if (cmd & 2) {
+                        list = psReadFloat(list);
+                        pp->pos.y += psReadBuffer.f;
+                    }
+                    if (cmd & 4) {
+                        list = psReadFloat(list);
+                        pp->pos.z += psReadBuffer.f;
+                    }
+                    break;
+                case 0x90: /* set velocity */
+                    if (cmd & 1) {
+                        list = psReadFloat(list);
+                        pp->vel.x = psReadBuffer.f;
+                    }
+                    if (cmd & 2) {
+                        list = psReadFloat(list);
+                        pp->vel.y = psReadBuffer.f;
+                    }
+                    if (cmd & 4) {
+                        list = psReadFloat(list);
+                        pp->vel.z = psReadBuffer.f;
+                    }
+                    break;
+                case 0x98: /* accelerate */
+                    if (cmd & 1) {
+                        list = psReadFloat(list);
+                        pp->vel.x += psReadBuffer.f;
+                    }
+                    if (cmd & 2) {
+                        list = psReadFloat(list);
+                        pp->vel.y += psReadBuffer.f;
+                    }
+                    if (cmd & 4) {
+                        list = psReadFloat(list);
+                        pp->vel.z += psReadBuffer.f;
+                    }
+                    break;
+                case 0xA0: /* size */
+                    list = psReadCount(list, &pp->sizeCount);
+                    list = psReadFloat(list);
+                    pp->sizeTarget = psReadBuffer.f;
+                    if (pp->sizeCount == 0) {
+                        pp->size = pp->sizeTarget;
+                    }
+                    break;
+                case 0xA1: /* texture off */
+                    pp->kind &= ~0x400;
+                    break;
+                case 0xA2: /* gravity */
+                    list = psReadFloat(list);
+                    pp->grav = psReadBuffer.f;
+                    if (0.0f == pp->grav) {
+                        pp->kind &= ~1;
+                    } else {
+                        pp->kind |= 1;
+                    }
+                    break;
+                case 0xA3: /* friction */
+                    list = psReadFloat(list);
+                    pp->fric = psReadBuffer.f;
+                    if (1.0f == pp->fric) {
+                        pp->kind &= ~2;
+                    } else {
+                        pp->kind |= 2;
+                    }
+                    break;
+                case 0xA4: { /* new particle */
+                    HSD_Particle *child;
+                    s32 id = *list++ << 8;
+                    id += *list++;
+                    child = psStartParticleSub(pp, pp->linkNo, pp->bank, id, 0);
+                    if (child != NULL) {
+                        child->idnum = pp->idnum;
+                        child->gen = pp->gen;
+                        if (pp->gen != NULL) {
+                            pp->gen->numChild++;
+                        }
+                        psAttachParticleAppSRT(child, pp->appsrt);
+                        child->pos.x = pp->pos.x;
+                        child->pos.y = pp->pos.y;
+                        child->pos.z = pp->pos.z;
+                        psInterpretParticle(child, pp);
+                    }
+                    break;
+                }
+                case 0xF1: { /* new particle, by reference number */
+                    HSD_Particle *child;
+                    s32 id = *list++ << 8;
+                    id += *list++;
+                    if (psRefBanks[pp->bank] != NULL) {
+                        id = psRefBanks[pp->bank][id];
+                    }
+                    child = psStartParticleSub(pp, pp->linkNo, pp->bank, id, 0);
+                    if (child != NULL) {
+                        child->idnum = pp->idnum;
+                        child->gen = pp->gen;
+                        if (pp->gen != NULL) {
+                            pp->gen->numChild++;
+                        }
+                        psAttachParticleAppSRT(child, pp->appsrt);
+                        child->pos.x = pp->pos.x;
+                        child->pos.y = pp->pos.y;
+                        child->pos.z = pp->pos.z;
+                        psInterpretParticle(child, pp);
+                    }
+                    break;
+                }
+                case 0xA5: { /* new generator */
+                    HSD_Generator *gp;
+                    s32 id = *list++ << 8;
+                    id += *list++;
+                    gp = psStartGenerator(pp->linkNo, pp->bank, id);
+                    if (gp != NULL) {
+                        gp->idnum = pp->idnum;
+                        if (pp->gen != NULL) {
+                            psSetGeneratorJObj(gp, pp->gen->jobj);
+                        }
+                        if (pp->appsrt != NULL) {
+                            psAttachGeneratorAppSRT(gp, pp->appsrt);
+                        }
+                        psSetGeneratorPos(gp, pp);
+                    }
+                    break;
+                }
+                case 0xEF: { /* new generator with flags */
+                    HSD_Generator *gp;
+                    s32 flags;
+                    s32 id = *list++ << 8;
+                    id += *list++;
+                    flags = *list++;
+                    gp = psStartGenerator(pp->linkNo, pp->bank, id);
+                    if (gp != NULL) {
+                        gp->idnum = pp->idnum;
+                        if (pp->gen != NULL) {
+                            psSetGeneratorJObj(gp, pp->gen->jobj);
+                        }
+                        if (pp->appsrt != NULL) {
+                            psAttachGeneratorAppSRT(gp, pp->appsrt);
+                        }
+                        gp->kind &= 0xF1FFFFFF;
+                        gp->kind |= (flags & 7) << 25;
+                        psSetGeneratorPos(gp, pp);
+                    }
+                    break;
+                }
+                case 0xF0: { /* new generator with flags, by reference number */
+                    HSD_Generator *gp;
+                    s32 flags;
+                    s32 id = *list++ << 8;
+                    id += *list++;
+                    flags = *list++;
+                    if (psRefBanks[pp->bank] != NULL) {
+                        id = psRefBanks[pp->bank][id];
+                    }
+                    gp = psStartGenerator(pp->linkNo, pp->bank, id);
+                    if (gp != NULL) {
+                        gp->idnum = pp->idnum;
+                        if (pp->gen != NULL) {
+                            psSetGeneratorJObj(gp, pp->gen->jobj);
+                        }
+                        if (pp->appsrt != NULL) {
+                            psAttachGeneratorAppSRT(gp, pp->appsrt);
+                        }
+                        gp->kind &= 0xF1FFFFFF;
+                        gp->kind |= (flags & 7) << 25;
+                        psSetGeneratorPos(gp, pp);
+                    }
+                    break;
+                }
+                case 0xA6: { /* random life */
+                    s32 life, range;
+                    life = *list++ << 8;
+                    life += *list++;
+                    range = *list++ << 8;
+                    range += *list++;
+                    pp->life = life + (s32) (range * HSD_Randf());
+                    break;
+                }
+                case 0xA7: { /* die by chance */
+                    s32 chance = *list++;
+                    if (chance >= (s32) (100.0f * HSD_Randf())) {
+                        pp->life = 1;
+                        goto end;
+                    }
+                    break;
+                }
+                case 0xA8: { /* random move */
+                    f32 range;
+                    list = psReadFloat(list);
+                    range = psReadBuffer.f;
+                    pp->pos.x += 2.0f * range * HSD_Randf() - range;
+                    list = psReadFloat(list);
+                    range = psReadBuffer.f;
+                    pp->pos.y += 2.0f * range * HSD_Randf() - range;
+                    list = psReadFloat(list);
+                    range = psReadBuffer.f;
+                    pp->pos.z += 2.0f * range * HSD_Randf() - range;
+                    break;
+                }
+                case 0xA9: /* random direction */
+                    list = psReadFloat(list);
+                    modifyDir(pp, psReadBuffer.f);
+                    break;
+                case 0xAA: { /* new particle, random kind */
+                    HSD_Particle *child;
+                    s32 range;
+                    s32 id = *list++ << 8;
+                    id += *list++;
+                    range = *list++ << 8;
+                    range += *list++;
+                    id += (s32) (range * HSD_Randf());
+                    if (psRefBanks[pp->bank] != NULL) {
+                        id = psRefBanks[pp->bank][id];
+                    }
+                    child = psStartParticleSub(pp, pp->linkNo, pp->bank, id, 0);
+                    if (child != NULL) {
+                        child->pos.x = pp->pos.x;
+                        child->pos.y = pp->pos.y;
+                        child->pos.z = pp->pos.z;
+                        child->idnum = pp->idnum;
+                        child->gen = pp->gen;
+                        if (pp->gen != NULL) {
+                            pp->gen->numChild++;
+                        }
+                        if (pp->appsrt != NULL) {
+                            psAttachParticleAppSRT(child, pp->appsrt);
+                        }
+                        psInterpretParticle(child, pp);
+                    }
+                    break;
+                }
+                case 0xAB: { /* scale velocity */
+                    f32 scale;
+                    list = psReadFloat(list);
+                    scale = psReadBuffer.f;
+                    pp->vel.x *= scale;
+                    pp->vel.y *= scale;
+                    pp->vel.z *= scale;
+                    break;
+                }
+                case 0xAC: { /* random size */
+                    f32 range;
+                    list = psReadCount(list, &pp->sizeCount);
+                    list = psReadFloat(list);
+                    pp->sizeTarget = psReadBuffer.f;
+                    list = psReadFloat(list);
+                    range = psReadBuffer.f;
+                    pp->sizeTarget += range * HSD_Randf();
+                    if (pp->sizeCount == 0) {
+                        pp->size = pp->sizeTarget;
+                    }
+                    break;
+                }
+                case 0xAD:
+                    pp->kind |= 0x80;
+                    break;
+                case 0xAE:
+                    pp->kind &= ~0x60;
+                    break;
+                case 0xAF:
+                    pp->kind &= ~0x40;
+                    pp->kind |= 0x20;
+                    break;
+                case 0xB0:
+                    pp->kind &= ~0x20;
+                    pp->kind |= 0x40;
+                    break;
+                case 0xB1:
+                    pp->kind |= 0x60;
+                    break;
+                case 0xB2: /* leave the joint */
+                    if (pp->appsrt != NULL && pp->appsrt->billboard == 0) {
+                        psUpdateParticleJObj(pp->appsrt->gp);
+                        psMakeMtxSRT(pp->appsrt->mtx, &pp->appsrt->scale, (Vec *) &pp->appsrt->rot, &pp->appsrt->translate);
+                        pp->pos.x = pp->appsrt->mtx[0][3] +
+                                    (pp->appsrt->mtx[0][0] * pp->pos.x + pp->appsrt->mtx[0][1] * pp->pos.y +
+                                     pp->appsrt->mtx[0][2] * pp->pos.z);
+                        pp->pos.y = pp->appsrt->mtx[1][3] +
+                                    (pp->appsrt->mtx[1][0] * pp->pos.x + pp->appsrt->mtx[1][1] * pp->pos.y +
+                                     pp->appsrt->mtx[1][2] * pp->pos.z);
+                        pp->pos.z = pp->appsrt->mtx[2][3] +
+                                    (pp->appsrt->mtx[2][0] * pp->pos.x + pp->appsrt->mtx[2][1] * pp->pos.y +
+                                     pp->appsrt->mtx[2][2] * pp->pos.z);
+                        psRemoveParticleAppSRT(pp);
+                    }
+                    break;
+                case 0xB3: /* alpha compare */
+                    psUpdateACmp(pp);
+                    list = psReadCount(list, &pp->aCmpCount);
+                    pp->aCmpMode = *list++;
+                    pp->aCmpParam1Target = *list++;
+                    pp->aCmpParam2Target = *list++;
+                    if (pp->aCmpCount == 0) {
+                        pp->aCmpParam1 = pp->aCmpParam1Target;
+                        pp->aCmpParam2 = pp->aCmpParam2Target;
+                        pp->aCmpCount = pp->aCmpRemain = 0;
+                    } else {
+                        pp->aCmpRemain = pp->aCmpCount;
+                    }
+                    break;
+                case 0xB4:
+                    pp->kind |= 0x200;
+                    break;
+                case 0xB5:
+                    pp->kind &= ~0x200;
+                    break;
+                case 0xB6: /* rotate */
+                    list = psReadCount(list, &pp->rotateCount);
+                    list = psReadFloat(list);
+                    pp->rotateTarget += psReadBuffer.f;
+                    if (pp->rotateCount == 0) {
+                        pp->rotate = pp->rotateTarget;
+                    }
+                    break;
+                case 0xB7: { /* turn towards a joint */
+                    s32 no = *list++ + pp->pJObjOfs;
+                    psTurnToJObj(pp, psPointJObjs[no]);
+                    break;
+                }
+                case 0xB8: { /* pulled by a joint; dies when it gets there */
+                    f32 force, radius;
+                    s32 no = *list++ + pp->pJObjOfs;
+                    list = psReadFloat(list);
+                    force = psReadBuffer.f;
+                    list = psReadFloat(list);
+                    radius = psReadBuffer.f;
+                    if (applyForceJObj(pp, psPointJObjs[no], force, radius)) {
+                        pp->life = 1;
+                        goto end;
+                    }
+                    break;
+                }
+                case 0xB9: { /* new particle with the same velocity */
+                    HSD_Particle *child;
+                    s32 id = *list++ << 8;
+                    id += *list++;
+                    child = psStartParticleSub(pp, pp->linkNo, pp->bank, id, 0);
+                    if (child != NULL) {
+                        child->pos.x = pp->pos.x;
+                        child->pos.y = pp->pos.y;
+                        child->pos.z = pp->pos.z;
+                        child->vel.x = pp->vel.x;
+                        child->vel.y = pp->vel.y;
+                        child->vel.z = pp->vel.z;
+                        child->idnum = pp->idnum;
+                        child->gen = pp->gen;
+                        if (pp->gen != NULL) {
+                            pp->gen->numChild++;
+                        }
+                        if (pp->appsrt != NULL) {
+                            psAttachParticleAppSRT(child, pp->appsrt);
+                        }
+                        psInterpretParticle(child, pp);
+                    }
+                    break;
+                }
+                case 0xF2: { /* the same, by reference number */
+                    HSD_Particle *child;
+                    s32 id = *list++ << 8;
+                    id += *list++;
+                    if (psRefBanks[pp->bank] != NULL) {
+                        id = psRefBanks[pp->bank][id];
+                    }
+                    child = psStartParticleSub(pp, pp->linkNo, pp->bank, id, 0);
+                    if (child != NULL) {
+                        child->pos.x = pp->pos.x;
+                        child->pos.y = pp->pos.y;
+                        child->pos.z = pp->pos.z;
+                        child->vel.x = pp->vel.x;
+                        child->vel.y = pp->vel.y;
+                        child->vel.z = pp->vel.z;
+                        child->idnum = pp->idnum;
+                        child->gen = pp->gen;
+                        if (pp->gen != NULL) {
+                            pp->gen->numChild++;
+                        }
+                        if (pp->appsrt != NULL) {
+                            psAttachParticleAppSRT(child, pp->appsrt);
+                        }
+                        psInterpretParticle(child, pp);
+                    }
+                    break;
+                }
+                case 0xBA: { /* random primitive color */
+                    f32 d;
+                    psUpdatePrimCol(pp);
+                    d = (s8) *list++ * 2 * HSD_Randf();
+                    psAddColor(&pp->primColTarget.r, d);
+                    d = (s8) *list++ * 2 * HSD_Randf();
+                    psAddColor(&pp->primColTarget.g, d);
+                    d = (s8) *list++ * 2 * HSD_Randf();
+                    psAddColor(&pp->primColTarget.b, d);
+                    d = (s8) *list++ * 2 * HSD_Randf();
+                    psAddColor(&pp->primColTarget.a, d);
+                    if (pp->primColCount == 0) {
+                        pp->primCol = pp->primColTarget;
+                    } else {
+                        pp->primColRemain = pp->primColCount;
+                    }
+                    break;
+                }
+                case 0xBB: { /* random environment color */
+                    f32 d;
+                    psUpdateEnvCol(pp);
+                    d = (s8) *list++ * 2 * HSD_Randf();
+                    psAddColor(&pp->envColTarget.r, d);
+                    d = (s8) *list++ * 2 * HSD_Randf();
+                    psAddColor(&pp->envColTarget.g, d);
+                    d = (s8) *list++ * 2 * HSD_Randf();
+                    psAddColor(&pp->envColTarget.b, d);
+                    d = (s8) *list++ * 2 * HSD_Randf();
+                    psAddColor(&pp->envColTarget.a, d);
+                    if (pp->envColCount == 0) {
+                        pp->envCol = pp->envColTarget;
+                    } else {
+                        pp->envColRemain = pp->envColCount;
+                    }
+                    break;
+                }
+                case 0xBC: { /* random texture */
+                    f32 range;
+                    pp->poseNum = *list++;
+                    range = *list++;
+                    pp->poseNum = range * HSD_Randf() + pp->poseNum;
+                    psCheckTexture(pp);
+                    break;
+                }
+                case 0xBD: { /* set speed */
+                    f32 speed, range;
+                    f32 xx, yy, zz;
+                    f32 len;
+                    list = psReadFloat(list);
+                    speed = psReadBuffer.f;
+                    list = psReadFloat(list);
+                    range = psReadBuffer.f;
+                    speed += range * HSD_Randf();
+                    xx = pp->vel.x * pp->vel.x;
+                    yy = pp->vel.y * pp->vel.y;
+                    zz = pp->vel.z * pp->vel.z;
+                    len = ps_sqrtf(xx + yy + zz);
+                    if (len > 1e-10f) {
+                        speed /= len;
+                        pp->vel.x *= speed;
+                        pp->vel.y *= speed;
+                        pp->vel.z *= speed;
+                    }
+                    break;
+                }
+                case 0xBE: /* scale velocity by axis */
+                    list = psReadFloat(list);
+                    pp->vel.x *= psReadBuffer.f;
+                    list = psReadFloat(list);
+                    pp->vel.y *= psReadBuffer.f;
+                    list = psReadFloat(list);
+                    pp->vel.z *= psReadBuffer.f;
+                    break;
+                case 0xBF: /* a joint follows the particle */
+                    psFollowPointJObj(pp, *list++);
+                    break;
+                case 0xC0: /* primitive color */
+                    psUpdatePrimCol(pp);
+                    list = psReadCount(list, &pp->primColCount);
+                    pp->primColTarget = pp->primCol;
+                    if (cmd & 1) {
+                        pp->primColTarget.r = *list++;
+                    }
+                    if (cmd & 2) {
+                        pp->primColTarget.g = *list++;
+                    }
+                    if (cmd & 4) {
+                        pp->primColTarget.b = *list++;
+                    }
+                    if (cmd & 8) {
+                        pp->primColTarget.a = *list++;
+                    }
+                    if (pp->primColCount == 0) {
+                        pp->primCol = pp->primColTarget;
+                        pp->primColRemain = 0;
+                    } else {
+                        pp->primColRemain = pp->primColCount;
+                    }
+                    break;
+                case 0xD0: /* environment color */
+                    psUpdateEnvCol(pp);
+                    list = psReadCount(list, &pp->envColCount);
+                    pp->envColTarget = pp->envCol;
+                    if (cmd & 1) {
+                        pp->envColTarget.r = *list++;
+                    }
+                    if (cmd & 2) {
+                        pp->envColTarget.g = *list++;
+                    }
+                    if (cmd & 4) {
+                        pp->envColTarget.b = *list++;
+                    }
+                    if (cmd & 8) {
+                        pp->envColTarget.a = *list++;
+                    }
+                    if (pp->envColCount == 0) {
+                        pp->envCol = pp->envColTarget;
+                        pp->envColRemain = 0;
+                    } else {
+                        pp->envColRemain = pp->envColCount;
+                    }
+                    break;
+                case 0xE0: { /* both colors, by the same random amounts */
+                    f32 d;
+                    psUpdatePrimCol(pp);
+                    psUpdateEnvCol(pp);
+                    d = (s8) *list++ * 2 * HSD_Randf();
+                    psAddColor(&pp->primColTarget.r, d);
+                    psAddColor(&pp->envColTarget.r, d);
+                    d = (s8) *list++ * 2 * HSD_Randf();
+                    psAddColor(&pp->primColTarget.g, d);
+                    psAddColor(&pp->envColTarget.g, d);
+                    d = (s8) *list++ * 2 * HSD_Randf();
+                    psAddColor(&pp->primColTarget.b, d);
+                    psAddColor(&pp->envColTarget.b, d);
+                    d = (s8) *list++ * 2 * HSD_Randf();
+                    psAddColor(&pp->primColTarget.a, d);
+                    psAddColor(&pp->envColTarget.a, d);
+                    if (pp->primColCount == 0) {
+                        pp->primCol = pp->primColTarget;
+                    }
+                    pp->primColRemain = pp->primColCount;
+                    if (pp->envColCount == 0) {
+                        pp->envCol = pp->envColTarget;
+                    }
+                    pp->envColRemain = pp->envColCount;
+                    break;
+                }
+                case 0xE9: { /* chosen colors, by one random step */
+                    s32 flags, steps;
+                    f32 r, d;
+                    psUpdatePrimCol(pp);
+                    psUpdateEnvCol(pp);
+                    flags = *list++;
+                    steps = *list++;
+                    if (steps != 0) {
+                        r = (f32) (s32) ((steps + 1) * HSD_Randf()) / steps;
+                    } else {
+                        r = HSD_Randf();
+                    }
+                    if (flags & 1) {
+                        d = r * ((s8) *list++ * 2);
+                        if (flags & 0x10) {
+                            psAddColor(&pp->primColTarget.r, d);
+                        }
+                        if (flags & 0x20) {
+                            psAddColor(&pp->envColTarget.r, d);
+                        }
+                    }
+                    if (flags & 2) {
+                        d = r * ((s8) *list++ * 2);
+                        if (flags & 0x10) {
+                            psAddColor(&pp->primColTarget.g, d);
+                        }
+                        if (flags & 0x20) {
+                            psAddColor(&pp->envColTarget.g, d);
+                        }
+                    }
+                    if (flags & 4) {
+                        d = r * ((s8) *list++ * 2);
+                        if (flags & 0x10) {
+                            psAddColor(&pp->primColTarget.b, d);
+                        }
+                        if (flags & 0x20) {
+                            psAddColor(&pp->envColTarget.b, d);
+                        }
+                    }
+                    if (flags & 8) {
+                        r = *(s8 *) list++ * 2 * (f32) (s32) ((steps + 1) * HSD_Randf());
+                        d = r / steps;
+                        if (flags & 0x10) {
+                            psAddColor(&pp->primColTarget.a, d);
+                        }
+                        if (flags & 0x20) {
+                            psAddColor(&pp->envColTarget.a, d);
+                        }
+                    }
+                    if (pp->primColCount == 0) {
+                        pp->primCol = pp->primColTarget;
+                    }
+                    pp->primColRemain = pp->primColCount;
+                    if (pp->envColCount == 0) {
+                        pp->envCol = pp->envColTarget;
+                    }
+                    pp->envColRemain = pp->envColCount;
+                    break;
+                }
+                case 0xE1: { /* user callback */
+                    s32 no = *list++;
+                    if (no == 0) {
+                        pp->callback = NULL;
+                    } else {
+                        pp->callback = psCallbackTable[no - 1];
+                    }
+                    break;
+                }
+                case 0xEC: { /* user parameter */
+                    f32 value;
+                    s32 no = *list++;
+                    list = psReadFloat(list);
+                    value = psReadBuffer.f;
+                    if (pp->gen->userfunc != NULL && pp->gen->userfunc->setParam != NULL) {
+                        pp->gen->userfunc->setParam(pp, no, value);
+                    } else if (pp->userdata != NULL) {
+                        ((f32 *) pp->userdata)[no] = value;
+                    }
+                    break;
+                }
+                case 0xE2:
+                    pp->kind |= 8;
+                    break;
+                case 0xE3: /* palette */
+                    pp->palNum = *list++;
+                    break;
+                case 0xE4: /* flip S: off, on, toggle, random */
+                    switch (*list++ & 3) {
+                    case 0:
+                        pp->kind &= ~0x40000;
+                        break;
+                    case 1:
+                        pp->kind |= 0x40000;
+                        break;
+                    case 2:
+                        pp->kind ^= 0x40000;
+                        break;
+                    case 3:
+                        if (HSD_Randf() < 0.5f) {
+                            pp->kind &= ~0x40000;
+                        } else {
+                            pp->kind |= 0x40000;
+                        }
+                        break;
+                    }
+                    break;
+                case 0xE5: /* flip T */
+                    switch (*list++ & 3) {
+                    case 0:
+                        pp->kind &= ~0x80000;
+                        break;
+                    case 1:
+                        pp->kind |= 0x80000;
+                        break;
+                    case 2:
+                        pp->kind ^= 0x80000;
+                        break;
+                    case 3:
+                        if (HSD_Randf() < 0.5f) {
+                            pp->kind &= ~0x80000;
+                        } else {
+                            pp->kind |= 0x80000;
+                        }
+                        break;
+                    }
+                    break;
+                case 0xE6:
+                    pp->kind |= 0x200000;
+                    break;
+                case 0xE7:
+                    pp->kind &= ~0x200000;
+                    break;
+                case 0xE8: { /* trail; off when negative */
+                    f32 trail;
+                    list = psReadFloat(list);
+                    trail = psReadBuffer.f;
+                    if (trail < 0.0f) {
+                        pp->kind &= ~0x100000;
+                    } else {
+                        pp->kind |= 0x100000;
+                        pp->trail = trail;
+                    }
+                    break;
+                }
+                case 0xEA: { /* material color */
+                    s32 flags;
+                    psUpdateMatCol(pp);
+                    list = psReadCount(list, &pp->matColCount);
+                    flags = *list++;
+                    pp->matRGBTarget = pp->matRGB;
+                    if (flags & 1) {
+                        pp->matRGBTarget = *list++;
+                    }
+                    if (flags & 8) {
+                        pp->matATarget = *list++;
+                    }
+                    if (pp->matColCount == 0) {
+                        pp->matRGB = pp->matRGBTarget;
+                        pp->matColRemain = 0;
+                    } else {
+                        pp->matColRemain = pp->matColCount;
+                    }
+                    break;
+                }
+                case 0xEB: { /* ambient color */
+                    s32 flags;
+                    psUpdateAmbCol(pp);
+                    list = psReadCount(list, &pp->ambColCount);
+                    flags = *list++;
+                    pp->ambRGBTarget = pp->ambRGB;
+                    if (flags & 1) {
+                        pp->ambRGBTarget = *list++;
+                    }
+                    if (flags & 8) {
+                        pp->ambATarget = *list++;
+                    }
+                    if (pp->ambColCount == 0) {
+                        pp->ambRGB = pp->ambRGBTarget;
+                        pp->ambColRemain = 0;
+                    } else {
+                        pp->ambColRemain = pp->ambColCount;
+                    }
+                    break;
+                }
+                case 0xED: { /* random rotation */
+                    f32 angle, range;
+                    s32 steps;
+                    list = psReadFloat(list);
+                    angle = psReadBuffer.f;
+                    list = psReadFloat(list);
+                    range = psReadBuffer.f;
+                    steps = *list++;
+                    if (steps != 0) {
+                        angle += range * (f32) (s32) ((steps + 1) * HSD_Randf()) / steps;
+                    } else {
+                        angle += range * HSD_Randf();
+                    }
+                    pp->rotateTarget += angle;
+                    pp->rotate += angle;
+                    break;
+                }
+                case 0xFA: /* loop */
+                    pp->loopCount = *list++;
+                    pp->cmdLoopPtr = list - pp->cmdList;
+                    break;
+                case 0xFB: /* end of loop */
+                    if (--pp->loopCount != 0) {
+                        list = pp->cmdList + pp->cmdLoopPtr;
+                    }
+                    break;
+                case 0xFC: /* mark */
+                    pp->cmdMarkPtr = list - pp->cmdList;
+                    break;
+                case 0xFD: /* jump to the mark */
+                    list = pp->cmdList + pp->cmdMarkPtr;
+                    break;
+                case 0xFE: /* end */
+                case 0xFF:
+                    pp->life = 1;
+                    goto end;
+                }
+            }
+        } while (wait == 0);
+    end:
+        pp->cmdPtr = list - pp->cmdList;
+        pp->cmdWait = wait;
+    }
+
+    if (--pp->life == 0) {
+        HSD_Particle *next;
+    remove:
+        if (pp->gen != NULL && pp->gen->userfunc != NULL && pp->gen->userfunc->destroy != NULL) {
+            pp->gen->userfunc->destroy(pp);
+        }
+        if (pp->gen != NULL) {
+            pp->gen->numChild--;
+        }
+        next = pp->next;
+        if (pp->appsrt != NULL && psRemoveParticleAppSRT(pp) == 0 && prev == NULL &&
+            psGetParticleList(pp->linkNo) != next) {
+            next = psGetParticleList(pp->linkNo);
+        }
+        psClearPointJObj(pp);
+        psRemoveParticle(pp, prev);
+        return next;
+    }
+
+    if (pp->kind & 4) { /* tornado */
+        HSD_Generator *gen = pp->gen;
+        f32 s1 = sin(pp->grav);
+        f32 s2 = sin(pp->fric);
+        f32 c1 = cos(pp->grav);
+        f32 c2 = cos(pp->fric);
+        f32 radius;
+        f32 x, y, z;
+
+        pp->vel.z += gen->aux.tornado.velZ;
+        radius = absf(gen->radius);
+        radius += pp->vel.z * tanf(absf(gen->angle));
+        radius *= pp->vel.y;
+        pp->vel.x += gen->grav;
+        x = radius * cos(pp->vel.x);
+        y = radius * sin(pp->vel.x);
+        z = pp->vel.z;
+        pp->pos.x = gen->pos.x + (x * c2 + z * s2);
+        pp->pos.y = gen->pos.y + (c2 * (z * s1) + (s2 * (-x * s1) + y * c1));
+        pp->pos.z = gen->pos.z + (c2 * (z * c1) + (s2 * (-x * c1) - y * s1));
+    } else {
+        if (pp->kind & 1) {
+            pp->vel.y -= pp->grav;
+        }
+        if (pp->kind & 2) {
+            pp->vel.x *= pp->fric;
+            pp->vel.y *= pp->fric;
+            pp->vel.z *= pp->fric;
+        }
+        pp->pos.x += pp->vel.x;
+        pp->pos.y += pp->vel.y;
+        pp->pos.z += pp->vel.z;
+    }
+
+    if (pp->kind & 0x8000) {
+        s32 no = (pp->kind & 0x7000) >> 12;
+        if (psPointJObjs[no] == NULL) {
+            HSD_JObj *jobj = (HSD_JObj *) HSD_JObjAlloc();
+            if (jobj != NULL) {
+                psSetPointJObj(no + 1, jobj);
+                HSD_JObjUnref(jobj);
+            }
+        }
+        if (psPointJObjs[no] != NULL) {
+            HSD_JObjSetupMatrix(psPointJObjs[no]);
+            HSD_JObjAddTranslationX(psPointJObjs[no], pp->pos.x - psPointJObjs[no]->mtx[0][3]);
+            HSD_JObjAddTranslationY(psPointJObjs[no], pp->pos.y - psPointJObjs[no]->mtx[1][3]);
+            HSD_JObjAddTranslationZ(psPointJObjs[no], pp->pos.z - psPointJObjs[no]->mtx[2][3]);
+        }
+    }
+
+    if (pp->callback != NULL && pp->callback(pp) == -1) {
+        goto remove;
+    }
+    return pp->next;
+}
+
+void psRunParticles(u32 arg0) {
+    HSD_Particle *next;
+    HSD_Particle *cur;
+    HSD_Particle *prev;
+    s32 i;
+    s32 pad[4];
+    for (i = 0; i < 16; i++, arg0 >>= 1) {
+        if (!(arg0 & 0x10000)) {
+            prev = NULL;
+            cur = psGetParticleList(i);
+            while (cur != NULL) {
+                HSD_Particle *r;
+                next = cur->next;
+                r = psInterpretParticle(cur, prev);
+                if (next != NULL) {
+                    if (cur->next == next) {
+                        prev = cur;
+                    } else if (r != next) {
+                        prev = r;
+                        while (prev->next != next) {
+                            if (prev == NULL) {
+                                __assert("psinterpret.c", 0x5A4, "lastPP");
+                            }
+                            prev = prev->next;
+                        }
+                    }
+                }
+                cur = next;
+            }
+        }
+    }
+}

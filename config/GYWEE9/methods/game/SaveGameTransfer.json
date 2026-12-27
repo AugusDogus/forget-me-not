@@ -1,0 +1,46 @@
+{
+  "source": "game/SaveGameTransfer.cpp",
+  "units": {
+    "Handlers_800083AC": {
+      "symbols": [
+        "FinishMapItemRemoval"
+      ]
+    },
+    "Handlers_80008578": {
+      "symbols": [
+        "UpdateMapItemBlink"
+      ]
+    },
+    "Handlers_80009200": {
+      "symbols": [
+        "FinishMapDropRemoval"
+      ]
+    },
+    "Handlers_8000A808": {
+      "symbols": [
+        "TransferMapItemRecord",
+        "TransferMapDropRecord"
+      ]
+    },
+    "Handlers_8000DE0C": {
+      "symbols": [
+        "Transfer__8SaveGameFPv"
+      ],
+      "exports": {
+        "Transfer__8SaveGameFPv": "TransferSaveGameFields"
+      }
+    },
+    "Handlers_8000ED00": {
+      "symbols": [
+        "Transfer__9SavedFlagFPv"
+      ],
+      "exports": {
+        "Transfer__9SavedFlagFPv": "TransferSavedFlag"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

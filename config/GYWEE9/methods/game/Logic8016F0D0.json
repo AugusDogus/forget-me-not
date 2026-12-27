@@ -1,0 +1,106 @@
+{
+  "source": "game/methods/Logic8016F0D0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8016F0D0": {
+      "symbols": [
+        "InitializeFarmWorkPool",
+        "@48"
+      ],
+      "imports": {
+        "__ct__12FarmWorkSlotFv": "ConstructFarmWorkSlot",
+        "__dt__12FarmWorkSlotFv": "DestroyFarmWorkSlot"
+      },
+      "exports": {
+        "@48": "lbl_802C8B98"
+      }
+    },
+    "Logic_8016F308": {
+      "symbols": [
+        "AcquireFarmWorkVertexBuffer"
+      ],
+      "imports": {
+        "@48": "lbl_802C8B98"
+      }
+    },
+    "Logic_8016F3F0": {
+      "symbols": [
+        "__ct__15InteractionTaskFllP3VecPC3Vecff"
+      ],
+      "exports": {
+        "__ct__15InteractionTaskFllP3VecPC3Vecff": "fn_8016F3F0"
+      },
+      "imports": {
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__ct__15PositionedActorFlll": "fn_80010904",
+        "__vt__29ListNode<17InteractableActor>": "lbl_802982A4",
+        "__vt__17InteractableActor": "lbl_802982B0",
+        "__vt__15InteractionTask": "lbl_802C8BB8",
+        "SetLocation__12ActorLink<2>FlP3Vec": "SetActorLocation",
+        "@104": "lbl_8034B918"
+      }
+    },
+    "Logic_8016F688": {
+      "symbols": [
+        "__dt__15InteractionTaskFv",
+        "__vt__15InteractionTask"
+      ],
+      "exports": {
+        "__dt__15InteractionTaskFv": "DestroyInteractionTask",
+        "__vt__15InteractionTask": "lbl_802C8BB8"
+      },
+      "imports": {
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "__dt__17InteractableActorFv": "fn_80014D28",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50",
+        "@24@__dt__15InteractionTaskFv": "fn_8016FA70",
+        "@48@__dt__15InteractionTaskFv": "fn_8016FAB4",
+        "@112@__dt__15InteractionTaskFv": "fn_8016FABC",
+        "@132@__dt__15InteractionTaskFv": "fn_8016FAF4",
+        "@132@BeginUpdate__15InteractionTaskFUl": "fn_8016FAD4",
+        "@132@EndUpdate__15InteractionTaskFUl": "fn_8016FACC",
+        "@132@Tick__15InteractionTaskFUl": "fn_8016FAC4",
+        "@156@__dt__15InteractionTaskFv": "fn_8016FADC",
+        "@180@__dt__15InteractionTaskFv": "fn_8016FAE4",
+        "@204@__dt__15InteractionTaskFv": "fn_8016FAEC",
+        "BeginUpdate__15InteractionTaskFUl": "BeginInteractionTaskUpdate",
+        "Tick__15InteractionTaskFUl": "TickInteractionTask",
+        "EndUpdate__15InteractionTaskFUl": "EndInteractionTaskUpdate",
+        "Describe__15InteractionTaskFPv": "HandleInteractionDialogueEvent",
+        "OnEvent__15InteractionTaskFPv": "GetInteractionTaskTargetId",
+        "@216@16@__dt__15InteractionTaskFv": "fn_8016FAA0",
+        "@216@16@Describe__15InteractionTaskFPv": "fn_8016FA78",
+        "@216@16@OnEvent__15InteractionTaskFPv": "fn_8016FA8C"
+      }
+    },
+    "Logic_8016F848": {
+      "symbols": [
+        "TickInteractionTask"
+      ]
+    },
+    "Logic_8016F8F8": {
+      "symbols": [
+        "EndInteractionTaskUpdate"
+      ],
+      "imports": {
+        "__vt__19InteractionComplete": "lbl_802971C8",
+        "@104": "lbl_8034B918"
+      }
+    },
+    "Constants_8034B918": {
+      "symbols": [
+        "@104"
+      ],
+      "exports": {
+        "@104": "lbl_8034B918"
+      }
+    }
+  }
+}

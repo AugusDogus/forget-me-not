@@ -1,0 +1,184 @@
+{
+  "source": "game/methods/Logic800F965C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800F965C": {
+      "symbols": [
+        "__ct__7MapLampFv"
+      ],
+      "exports": {
+        "__ct__7MapLampFv": "fn_800F965C"
+      },
+      "imports": {
+        "__vt__7MapLamp": "lbl_802BC138"
+      }
+    },
+    "Logic_800F977C": {
+      "symbols": [
+        "__dt__7MapLampFv"
+      ],
+      "exports": {
+        "__dt__7MapLampFv": "DestroyMapLamp"
+      },
+      "imports": {
+        "__vt__7MapLamp": "lbl_802BC138",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "Logic_800F98BC": {
+      "symbols": [
+        "InitializeMapLamps"
+      ],
+      "imports": {
+        "@570": "lbl_802BC0B0",
+        "__ct__7MapTreeFPv": "fn_800FAFD4",
+        "@571": "lbl_8034AE88",
+        "__vt__12MaterialHook": "lbl_80299338",
+        "__vt__10LampShader": "lbl_802DFBE4"
+      }
+    },
+    "Logic_800F9D38": {
+      "symbols": [
+        "ReleaseMapLamps"
+      ]
+    },
+    "Logic_800F9F50": {
+      "symbols": [
+        "BeginUpdate__7MapLampFUl"
+      ],
+      "exports": {
+        "BeginUpdate__7MapLampFUl": "fn_800F9F50"
+      }
+    },
+    "Logic_800FA130": {
+      "symbols": [
+        "DrawMapLampGlows"
+      ]
+    },
+    "Logic_800FA6B8": {
+      "symbols": [
+        "DrawLampGlowBillboard"
+      ],
+      "imports": {
+        "@577": "lbl_802517D0",
+        "@580": "lbl_8034AE8C",
+        "@581": "lbl_8034AE90"
+      }
+    },
+    "Logic_800FA7B4": {
+      "symbols": [
+        "DrawMapLampReflections"
+      ],
+      "imports": {
+        "@441": "lbl_8034AE94"
+      }
+    },
+    "Logic_800FACC4": {
+      "symbols": [
+        "DrawLampReflectionQuad"
+      ],
+      "imports": {
+        "@441": "lbl_8034AE94",
+        "@602": "lbl_8034AE98",
+        "@603": "lbl_8034AE9C"
+      }
+    },
+    "Logic_800FAFD4": {
+      "symbols": [
+        "__ct__7MapTreeFPv"
+      ],
+      "exports": {
+        "__ct__7MapTreeFPv": "fn_800FAFD4"
+      },
+      "imports": {
+        "__vt__7MapTree": "lbl_802BC12C",
+        "@612": "lbl_802BC0BC"
+      }
+    },
+    "Logic_800FB058": {
+      "symbols": [
+        "__dt__7MapTreeFv"
+      ],
+      "exports": {
+        "__dt__7MapTreeFv": "fn_800FB058"
+      },
+      "imports": {
+        "__vt__7MapTree": "lbl_802BC12C"
+      }
+    },
+    "MapLampFiles": {
+      "symbols": [
+        "@570",
+        "@612"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "@570": "lbl_802BC0B0",
+        "@612": "lbl_802BC0BC"
+      }
+    },
+    "MapLampTables": {
+      "symbols": [
+        "__vt__7MapTree",
+        "__vt__7MapLamp"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__7MapTree": "lbl_802BC12C",
+        "__vt__7MapLamp": "lbl_802BC138"
+      },
+      "imports": {
+        "__dt__7MapTreeFv": "fn_800FB058",
+        "__dt__7MapLampFv": "DestroyMapLamp",
+        "BeginUpdate__7MapLampFUl": "fn_800F9F50",
+        "@24@__dt__7MapLampFv": "fn_800FAFBC",
+        "@24@Draw__7MapLampFUl": "fn_800FAFB4",
+        "@48@__dt__7MapLampFv": "fn_800FAFC4",
+        "@72@__dt__7MapLampFv": "fn_800FAFCC",
+        "Draw__7MapLampFUl": "SkipMapLampDraw"
+      }
+    },
+    "MapLampShaders": {
+      "symbols": [
+        "mapLampShader",
+        "mapWindowShaderSlot1",
+        "mapWindowShaderSlot2"
+      ]
+    },
+    "Constants_8034AE88": {
+      "symbols": [
+        "@571",
+        "@580",
+        "@581",
+        "@441",
+        "@602",
+        "@603"
+      ],
+      "exports": {
+        "@571": "lbl_8034AE88",
+        "@580": "lbl_8034AE8C",
+        "@581": "lbl_8034AE90",
+        "@441": "lbl_8034AE94",
+        "@602": "lbl_8034AE98",
+        "@603": "lbl_8034AE9C"
+      }
+    },
+    "ObjectPointPosition": {
+      "symbols": [
+        "@577"
+      ],
+      "exports": {
+        "@577": "lbl_802517D0"
+      }
+    }
+  }
+}

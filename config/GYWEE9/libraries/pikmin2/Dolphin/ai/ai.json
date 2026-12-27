@@ -1,0 +1,13 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/ai/ai.c",
+  "units": {
+    "ai_801C1874": {
+      "symbols": [
+        "AISetStreamSampleRate"
+      ],
+      "imports": {
+        "__AI_set_stream_sample_rate": "__AI_set_stream_sample_rate"
+      }
+    }
+  }
+}

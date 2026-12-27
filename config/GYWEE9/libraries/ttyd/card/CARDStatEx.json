@@ -1,0 +1,15 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/card/CARDStatEx.c",
+  "units": {
+    "CARDStatEx_801CACA4": {
+      "symbols": [
+        "__CARDGetStatusEx"
+      ]
+    },
+    "CARDStatEx_801CAD48": {
+      "symbols": [
+        "__CARDSetStatusExAsync"
+      ]
+    }
+  }
+}

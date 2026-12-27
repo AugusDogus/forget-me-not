@@ -1,0 +1,20 @@
+{
+  "source": "libs/kar/src/sysdolphin/pslist.c",
+  "extra_cflags": [
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "pslist_8022E674": {
+      "symbols": [
+        "_psListDelete"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E85B0",
+        "lbl_8058CD68": "lbl_80342360",
+        "lbl_8058CCE8": "lbl_80342320",
+        "lbl_805DE3E8": "lbl_80349DFC",
+        "lbl_805DE366": "lbl_80349D76"
+      }
+    }
+  }
+}

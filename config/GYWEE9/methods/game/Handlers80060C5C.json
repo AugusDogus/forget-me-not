@@ -1,0 +1,72 @@
+{
+  "source": "game/methods/Handlers80060C5C.cpp",
+  "units": {
+    "Handlers_80060C5C": {
+      "symbols": [
+        "UpdateResidentSleep",
+        "CheckResidentWakeUp"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsGameTimeAtOrBefore": "__le__8GameTimeCFRC8GameTime",
+        "FindSavedResident": "SavedResident__FPvl"
+      }
+    },
+    "Handlers_8006259C": {
+      "symbols": [
+        "HandleResidentTravelEvent"
+      ]
+    },
+    "Handlers_80062E98": {
+      "symbols": [
+        "HandleResidentRouteEvent"
+      ]
+    },
+    "Handlers_80063044": {
+      "symbols": [
+        "CheckResidentTimedVisitEnd",
+        "HandleResidentTimedVisitEvent"
+      ]
+    },
+    "Handlers_80063468": {
+      "symbols": [
+        "HandleResidentDetourEvent"
+      ]
+    },
+    "Handlers_80063564": {
+      "symbols": [
+        "CheckResidentTargetInteractionEnd",
+        "HandleResidentTargetInteractionEvent"
+      ]
+    },
+    "Handlers_80063E54": {
+      "symbols": [
+        "GetMaxBirdAffectionPercent",
+        "GetMaxLivestockAffectionPercent"
+      ],
+      "imports": {
+        "@177": "lbl_8034A480"
+      }
+    },
+    "Handlers_800675D8": {
+      "symbols": [
+        "ActivateResidentTargetAction",
+        "DeactivateResidentTargetAction"
+      ]
+    },
+    "Handlers_8006ED6C": {
+      "symbols": [
+        "TryFinishInteractiveChildPutDown"
+      ]
+    },
+    "Handlers_8006FA6C": {
+      "symbols": [
+        "TryFinishChildPutDown"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

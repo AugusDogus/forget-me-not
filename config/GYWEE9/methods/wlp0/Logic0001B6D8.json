@@ -1,0 +1,51 @@
+{
+  "source": "wlp0/methods/Logic0001B6D8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0001B6D8": {
+      "symbols": [
+        "AdvanceBoardSearchPhase"
+      ],
+      "imports": {
+        "miniStates8037E2B8Table": "lbl_1_data_2274"
+      }
+    },
+    "Logic_0001B830": {
+      "symbols": [
+        "MarkConnectedBoardEdges"
+      ]
+    },
+    "Logic_0001BDD8": {
+      "symbols": [
+        "SearchSingleBoardMoves"
+      ]
+    },
+    "Logic_0001C1A0": {
+      "symbols": [
+        "SearchBoardMovePairs"
+      ]
+    },
+    "Logic_0001C560": {
+      "symbols": [
+        "MeasureBoardBranchDepth"
+      ]
+    },
+    "Logic_0001D84C": {
+      "symbols": [
+        "CreateMinigameScene",
+        "@357"
+      ],
+      "imports": {
+        "__ct__12TombMinigameFv": "fn_1_24D0",
+        "__ct__13DrinkMinigameFlll": "fn_1_8998",
+        "__ct__13BoardMinigameFv": "fn_1_41E0"
+      },
+      "exports": {
+        "@357": "lbl_1_data_24A8"
+      }
+    }
+  }
+}

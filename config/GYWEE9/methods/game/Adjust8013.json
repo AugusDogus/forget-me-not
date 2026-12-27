@@ -1,0 +1,94 @@
+{
+  "source": "game/methods/Adjust8013.cpp",
+  "units": {
+    "Adjust_8013245C": {
+      "symbols": [
+        "@16@4@Dispatch__14Entry_8013245CFv",
+        "@16@4@Dispatch__14Entry_80132470Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_8013245CFv": "SerializeUpgradeOrder",
+        "Dispatch__14Entry_80132470Fv": "DestroyUpgradeOrder"
+      },
+      "exports": {
+        "@16@4@Dispatch__14Entry_8013245CFv": "fn_8013245C",
+        "@16@4@Dispatch__14Entry_80132470Fv": "fn_80132470"
+      }
+    },
+    "Adjust_80132D48": {
+      "symbols": [
+        "@100@4@Dispatch__14Entry_80132D48Fv",
+        "@100@4@Dispatch__14Entry_80132D5CFv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_80132D48Fv": "SerializeAnimalOrders",
+        "Dispatch__14Entry_80132D5CFv": "DestroyAnimalOrders"
+      },
+      "exports": {
+        "@100@4@Dispatch__14Entry_80132D48Fv": "fn_80132D48",
+        "@100@4@Dispatch__14Entry_80132D5CFv": "fn_80132D5C"
+      }
+    },
+    "Adjust_801368A8": {
+      "symbols": [
+        "@32@4@Dispatch__14Entry_801368A8Fv",
+        "@32@4@Dispatch__14Entry_801368BCFv",
+        "@72@4@Dispatch__14Entry_801368D0Fv",
+        "@72@4@Dispatch__14Entry_801368E4Fv",
+        "@24@Dispatch__14Entry_801368F8Fv",
+        "@48@Dispatch__14Entry_80136900Fv",
+        "@72@Dispatch__14Entry_80136908Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_801368A8Fv": "SerializePendingAnimalOrder",
+        "Dispatch__14Entry_801368BCFv": "DestroyPendingOrder",
+        "Dispatch__14Entry_801368D0Fv": "SerializeOrderSchedule",
+        "Dispatch__14Entry_801368E4Fv": "DestroyOrderSchedule",
+        "Dispatch__14Entry_801368F8Fv": "DestroyOrderManager",
+        "Dispatch__14Entry_80136900Fv": "DestroyOrderManager",
+        "Dispatch__14Entry_80136908Fv": "DestroyOrderManager"
+      },
+      "exports": {
+        "@32@4@Dispatch__14Entry_801368A8Fv": "fn_801368A8",
+        "@32@4@Dispatch__14Entry_801368BCFv": "fn_801368BC",
+        "@72@4@Dispatch__14Entry_801368D0Fv": "fn_801368D0",
+        "@72@4@Dispatch__14Entry_801368E4Fv": "fn_801368E4",
+        "@24@Dispatch__14Entry_801368F8Fv": "fn_801368F8",
+        "@48@Dispatch__14Entry_80136900Fv": "fn_80136900",
+        "@72@Dispatch__14Entry_80136908Fv": "fn_80136908"
+      }
+    },
+    "Adjust_80139A9C": {
+      "symbols": [
+        "@24@Dispatch__14Entry_80139A9CFv",
+        "@24@Dispatch__14Entry_80139AA4Fv",
+        "@48@Dispatch__14Entry_80139AACFv",
+        "@48@Dispatch__14Entry_80139AB4Fv",
+        "@72@Dispatch__14Entry_80139ABCFv",
+        "@24@Dispatch__14Entry_80139AC4Fv",
+        "@48@Dispatch__14Entry_80139ACCFv",
+        "@72@Dispatch__14Entry_80139AD4Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_80139A9CFv": "DrawLeafEffect",
+        "Dispatch__14Entry_80139AA4Fv": "DestroyLeafEffect",
+        "Dispatch__14Entry_80139AACFv": "UpdateLeafEffect",
+        "Dispatch__14Entry_80139AB4Fv": "DestroyLeafEffect",
+        "Dispatch__14Entry_80139ABCFv": "DestroyLeafEffect",
+        "Dispatch__14Entry_80139AC4Fv": "DestroyLeafManager",
+        "Dispatch__14Entry_80139ACCFv": "DestroyLeafManager",
+        "Dispatch__14Entry_80139AD4Fv": "DestroyLeafManager"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_80139A9CFv": "fn_80139A9C",
+        "@24@Dispatch__14Entry_80139AA4Fv": "fn_80139AA4",
+        "@48@Dispatch__14Entry_80139AACFv": "fn_80139AAC",
+        "@48@Dispatch__14Entry_80139AB4Fv": "fn_80139AB4",
+        "@72@Dispatch__14Entry_80139ABCFv": "fn_80139ABC",
+        "@24@Dispatch__14Entry_80139AC4Fv": "fn_80139AC4",
+        "@48@Dispatch__14Entry_80139ACCFv": "fn_80139ACC",
+        "@72@Dispatch__14Entry_80139AD4Fv": "fn_80139AD4"
+      }
+    }
+  }
+}

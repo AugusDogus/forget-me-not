@@ -1,0 +1,97 @@
+{
+  "source": "game/methods/Actions80140514.cpp",
+  "units": {
+    "Actions_80147368": {
+      "symbols": [
+        "MotionRuleAllowsChapter",
+        "MotionRuleHasFlag"
+      ]
+    },
+    "Actions_801475EC": {
+      "symbols": [
+        "IsMotionCommandEmpty"
+      ]
+    },
+    "Actions_801477A4": {
+      "symbols": [
+        "GetDefaultMotionDestination",
+        "GetDefaultMotionWeights",
+        "GetDefaultMotionActionGroup",
+        "ReadMoveCommandMinDuration",
+        "ReadMoveCommandMaxDuration",
+        "ReadMoveCommandInterval"
+      ]
+    },
+    "Actions_8014795C": {
+      "symbols": [
+        "ReadMoveCommandWeights"
+      ]
+    },
+    "Actions_80147A34": {
+      "symbols": [
+        "ReadBranchCommandWeights"
+      ]
+    },
+    "Actions_80147B60": {
+      "symbols": [
+        "ReadTargetCommandWeights"
+      ]
+    },
+    "Actions_80147CD8": {
+      "symbols": [
+        "GetMotionTargetLocation"
+      ]
+    },
+    "Actions_80147DFC": {
+      "symbols": [
+        "IsMotionActionGroupEmpty"
+      ]
+    },
+    "Actions_80147E80": {
+      "symbols": [
+        "GetMotionGroupWeights"
+      ]
+    },
+    "Actions_801483E4": {
+      "symbols": [
+        "IsResidentScheduledDay"
+      ],
+      "imports": {
+        "GetGameTimeDay": "Day__8GameTimeCFv"
+      }
+    },
+    "Actions_8014897C": {
+      "symbols": [
+        "HasGiftPreferenceTrait",
+        "MatchesFirstGiftPreferenceList",
+        "MatchesSecondGiftPreferenceList",
+        "MatchesThirdGiftPreferenceList",
+        "MatchesFourthGiftPreferenceList"
+      ]
+    },
+    "Actions_80148B88": {
+      "symbols": [
+        "GetTargetActionRule",
+        "GetTargetActionGroup",
+        "GetTargetActionSet"
+      ]
+    },
+    "Actions_80148C90": {
+      "symbols": [
+        "TargetActionRuleAllowsChapter",
+        "GetTargetActionCondition"
+      ]
+    },
+    "Actions_80148CFC": {
+      "symbols": [
+        "GetTargetActionFirstDuration",
+        "GetTargetActionMode",
+        "GetTargetActionSecondDuration",
+        "GetTargetActionGroupIndex"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

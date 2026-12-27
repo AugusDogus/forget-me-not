@@ -1,0 +1,176 @@
+{
+  "source": "libs/kar/src/sysdolphin/cobj.c",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "cobj_awl_8020A340": {
+      "symbols": [
+        "HSD_CObjSetCurrent"
+      ],
+      "imports": {
+        "HSD_GetCurrentRenderPass": "HSD_GetCurrentRenderPass",
+        "CObjCurrent": "lbl_80349CD4",
+        "@114": "lbl_8034C2B8",
+        "@115": "lbl_8034C2BC"
+      }
+    },
+    "cobj_awl_8020A680": {
+      "symbols": [
+        "upvec2roll"
+      ],
+      "imports": {
+        "@200": "lbl_80348DC8",
+        "@201": "lbl_80348DD0",
+        "@284": "lbl_8034C2C8",
+        "@114": "lbl_8034C2B8",
+        "@115": "lbl_8034C2BC",
+        "@370": "lbl_8034C2D0",
+        "CObjZeroVector": "lbl_802E6F18",
+        "CObjUnitYVector": "lbl_802E6F24",
+        "@371": "lbl_8034C2D4",
+        "@372": "lbl_8034C2D8",
+        "kar_atan2": "atan2"
+      }
+    },
+    "cobj_awl_8020A868": {
+      "symbols": [
+        "roll2upvec"
+      ],
+      "imports": {
+        "@200": "lbl_80348DC8",
+        "@201": "lbl_80348DD0",
+        "@284": "lbl_8034C2C8",
+        "@448": "lbl_8034C2E0",
+        "@449": "lbl_8034C2E8",
+        "@114": "lbl_8034C2B8",
+        "@36": "lbl_8034C2B0",
+        "@450": "lbl_8034C2F0",
+        "kar_grcoll__near_803d1908": "PSMTXRotAxisRad"
+      }
+    },
+    "cobj_awl_8020ABB4": {
+      "symbols": [
+        "HSD_CObjSetUpVector"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E6E60",
+        "@284": "lbl_8034C2C8",
+        "@200": "lbl_80348DC8",
+        "@545": "lbl_80348DD8",
+        "@201": "lbl_80348DD0",
+        "@114": "lbl_8034C2B8",
+        "@115": "lbl_8034C2BC",
+        "@370": "lbl_8034C2D0",
+        "@371": "lbl_8034C2D4",
+        "@372": "lbl_8034C2D8",
+        "kar_atan2": "atan2"
+      }
+    },
+    "cobj_awl_8020AFD4": {
+      "symbols": [
+        "HSD_CObjSetRoll"
+      ],
+      "imports": {
+        "@200": "lbl_80348DC8",
+        "@201": "lbl_80348DD0",
+        "cobj_fabs": "CObjFabs",
+        "@284": "lbl_8034C2C8",
+        "@448": "lbl_8034C2E0",
+        "@449": "lbl_8034C2E8",
+        "@114": "lbl_8034C2B8",
+        "@36": "lbl_8034C2B0",
+        "@450": "lbl_8034C2F0",
+        "kar_grcoll__near_803d1908": "PSMTXRotAxisRad",
+        "@544": "lbl_802E6F30",
+        "@545": "lbl_80348DD8"
+      }
+    },
+    "cobj_awl_8020B984": {
+      "symbols": [
+        "CObjInfoInit"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E6E60",
+        "hsdObj": "lbl_802E7A80"
+      }
+    },
+    "cobj_awl_data_802E6EF8": {
+      "symbols": [
+        "@309",
+        "@310",
+        "CObjZeroVector",
+        "CObjUnitYVector",
+        "@544",
+        "lbl_dead_805300XX_hsdIsDescendantOf",
+        "CObjDefaultUpVector",
+        "@1043",
+        "@1044"
+      ],
+      "exports": {
+        "@309": "lbl_802E6EF8",
+        "CObjZeroVector": "lbl_802E6F18",
+        "CObjUnitYVector": "lbl_802E6F24",
+        "@544": "lbl_802E6F30",
+        "CObjDefaultUpVector": "lbl_802E6F68"
+      },
+      "align": {
+        "@310": 4,
+        "CObjZeroVector": 4,
+        "lbl_dead_805300XX_hsdIsDescendantOf": 4,
+        "CObjDefaultUpVector": 4
+      }
+    },
+    "cobj_awl_sdata_80348DC8": {
+      "symbols": [
+        "@200",
+        "@201",
+        "@545"
+      ],
+      "exports": {
+        "@200": "lbl_80348DC8",
+        "@201": "lbl_80348DD0",
+        "@545": "lbl_80348DD8"
+      },
+      "align": {
+        "@201": 4,
+        "@545": 4
+      }
+    },
+    "cobj_awl_sdata2_8034C2B0": {
+      "symbols": [
+        "@36",
+        "@114",
+        "@115"
+      ],
+      "exports": {
+        "@36": "lbl_8034C2B0",
+        "@114": "lbl_8034C2B8",
+        "@115": "lbl_8034C2BC"
+      }
+    },
+    "cobj_awl_sdata2_8034C2C8": {
+      "symbols": [
+        "@284",
+        "@370",
+        "@371",
+        "@372",
+        "@448",
+        "@449",
+        "@450"
+      ],
+      "exports": {
+        "@284": "lbl_8034C2C8",
+        "@370": "lbl_8034C2D0",
+        "@371": "lbl_8034C2D4",
+        "@372": "lbl_8034C2D8",
+        "@448": "lbl_8034C2E0",
+        "@449": "lbl_8034C2E8",
+        "@450": "lbl_8034C2F0"
+      },
+      "align": {
+        "@448": 8
+      }
+    }
+  }
+}

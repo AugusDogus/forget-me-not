@@ -1,0 +1,95 @@
+{
+  "source": "wlp0/methods/Actions00000000.cpp",
+  "units": {
+    "Actions_00000000": {
+      "symbols": [
+        "TryOpenMinigameDialogue"
+      ]
+    },
+    "Actions_00000108": {
+      "symbols": [
+        "SetMinigameDialogueName",
+        "BeginMinigameCameraUpdate",
+        "ApplyMinigameCameraView"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterUpdateTask": "Register__11UpdateQueueFP10UpdateTaskUl",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl",
+        "gCameraAlias": "gCamera"
+      }
+    },
+    "Actions_000004EC": {
+      "symbols": [
+        "ApplyMinigameCameraPreset"
+      ]
+    },
+    "Actions_000010F0": {
+      "symbols": [
+        "StartMinigameTimer"
+      ]
+    },
+    "Actions_000014CC": {
+      "symbols": [
+        "FinishMinigameTimer"
+      ]
+    },
+    "Actions_000016A8": {
+      "symbols": [
+        "ResetMinigameWaitTimer"
+      ]
+    },
+    "Actions_00001A78": {
+      "symbols": [
+        "UnlinkMinigameUpdateTask"
+      ]
+    },
+    "Actions_00001AA0": {
+      "symbols": [
+        "UnlinkMinigameDrawTask"
+      ]
+    },
+    "Actions_00001AC8": {
+      "symbols": [
+        "UnlinkMinigameScheduledTask"
+      ]
+    },
+    "Actions_00002EFC": {
+      "symbols": [
+        "BeginTombGameplay"
+      ]
+    },
+    "Actions_00004164": {
+      "symbols": [
+        "QueueBoardOverlay",
+        "DrawBoardOverlay",
+        "@89"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      },
+      "exports": {
+        "@89": "lbl_1_rodata_118"
+      }
+    },
+    "Actions_00004F14": {
+      "symbols": [
+        "PauseBoardGame"
+      ]
+    },
+    "Actions_00005508": {
+      "symbols": [
+        "StartBoardTutorial"
+      ]
+    },
+    "Actions_000074B0": {
+      "symbols": [
+        "DestroyBoardGame"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

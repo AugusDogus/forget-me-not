@@ -1,0 +1,63 @@
+{
+  "source": "wlp2/methods/Actions00009688.cpp",
+  "units": {
+    "Actions_00009688": {
+      "symbols": [
+        "IsHybridMessageWindowIdle"
+      ]
+    },
+    "Actions_0000A550": {
+      "symbols": [
+        "PrepareHybridInspectionRejection"
+      ]
+    },
+    "Actions_0000C820": {
+      "symbols": [
+        "ShowHybridClosingMessage"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_0000CC2C": {
+      "symbols": [
+        "StartFirstHybridParentEvent"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_0000D468": {
+      "symbols": [
+        "StartHybridParentReturn"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_0000D960": {
+      "symbols": [
+        "StartHybridInspectionItemEvent"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_0000DA5C": {
+      "symbols": [
+        "StartHybridCropAppraisalEvent"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_0000DFC4": {
+      "symbols": [
+        "CrossHybridItems"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

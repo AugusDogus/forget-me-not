@@ -1,0 +1,920 @@
+{
+  "source": "wlp1/methods/Logic00010720.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00010720": {
+      "symbols": [
+        "Show__13StorageWindowFP14StorageRequest"
+      ],
+      "exports": {
+        "Show__13StorageWindowFP14StorageRequest": "ShowStorageRequest"
+      }
+    },
+    "Logic_00010960": {
+      "symbols": [
+        "Open__13StorageWindowFllll"
+      ],
+      "exports": {
+        "Open__13StorageWindowFllll": "OpenStorageDialogue"
+      }
+    },
+    "Logic_00010BB8": {
+      "symbols": [
+        "Inspect__13StorageWindowFv"
+      ],
+      "exports": {
+        "Inspect__13StorageWindowFv": "fn_2_10BB8"
+      }
+    },
+    "Logic_000111E0": {
+      "symbols": [
+        "__ct__16RefrigeratorPageFv"
+      ],
+      "exports": {
+        "__ct__16RefrigeratorPageFv": "fn_2_111E0"
+      },
+      "imports": {
+        "__ct__13StorageDialogFv": "fn_800F121C",
+        "__ct__13StorageWindowFv": "fn_2_C698",
+        "__vt__16RefrigeratorPage": "lbl_2_data_D70",
+        "Load__13StorageWindowFP3Agc": "LoadStorageWindow"
+      }
+    },
+    "Logic_00011310": {
+      "symbols": [
+        "__dt__16RefrigeratorPageFv"
+      ],
+      "exports": {
+        "__dt__16RefrigeratorPageFv": "DestroyRefrigeratorPage"
+      },
+      "imports": {
+        "__vt__16RefrigeratorPage": "lbl_2_data_D70",
+        "__dt__13StorageWindowFv": "DestroyStorageScreen",
+        "__dt__13StorageDialogFv": "fn_800F1260"
+      }
+    },
+    "Logic_00011620": {
+      "symbols": [
+        "@-36@32@Hide__13StorageWindowFP14StorageRequest"
+      ],
+      "exports": {
+        "@-36@32@Hide__13StorageWindowFP14StorageRequest": "fn_2_11620"
+      },
+      "imports": {
+        "Hide__13StorageWindowFP14StorageRequest": "HideStorageRequest"
+      }
+    },
+    "Logic_00011634": {
+      "symbols": [
+        "@-36@32@Show__13StorageWindowFP14StorageRequest"
+      ],
+      "exports": {
+        "@-36@32@Show__13StorageWindowFP14StorageRequest": "fn_2_11634"
+      },
+      "imports": {
+        "Show__13StorageWindowFP14StorageRequest": "ShowStorageRequest"
+      }
+    },
+    "Logic_00011648": {
+      "symbols": [
+        "@-36@32@Open__13StorageWindowFllll"
+      ],
+      "exports": {
+        "@-36@32@Open__13StorageWindowFllll": "fn_2_11648"
+      },
+      "imports": {
+        "Open__13StorageWindowFllll": "OpenStorageDialogue"
+      }
+    },
+    "Logic_000116E8": {
+      "symbols": [
+        "__ct__13FoodStockPageFv"
+      ],
+      "exports": {
+        "__ct__13FoodStockPageFv": "fn_2_116E8"
+      },
+      "imports": {
+        "__ct__13StorageDialogFv": "fn_800F121C",
+        "__ct__13StorageWindowFv": "fn_2_C698",
+        "__vt__13FoodStockPage": "lbl_2_data_F20",
+        "Load__13StorageWindowFP3Agc": "LoadStorageWindow"
+      }
+    },
+    "Logic_00011818": {
+      "symbols": [
+        "__dt__13FoodStockPageFv"
+      ],
+      "exports": {
+        "__dt__13FoodStockPageFv": "DestroyFoodStockPage"
+      },
+      "imports": {
+        "__vt__13FoodStockPage": "lbl_2_data_F20",
+        "__dt__13StorageWindowFv": "DestroyStorageScreen",
+        "__dt__13StorageDialogFv": "fn_800F1260"
+      }
+    },
+    "Logic_00011BB4": {
+      "symbols": [
+        "__ct__9ShelfPageFv"
+      ],
+      "exports": {
+        "__ct__9ShelfPageFv": "fn_2_11BB4"
+      },
+      "imports": {
+        "__ct__13StorageDialogFv": "fn_800F121C",
+        "__ct__13StorageWindowFv": "fn_2_C698",
+        "__vt__9ShelfPage": "lbl_2_data_10D0",
+        "__ct__14StoragePageTabFv": "fn_800EC138",
+        "__dt__14StoragePageTabFv": "DestroyConsoleMenuTab",
+        "__vt__11StorageTabs": "lbl_2_data_65C",
+        "Set__11StorageTabsFl": "SelectMenuTab"
+      }
+    },
+    "Logic_00011D60": {
+      "symbols": [
+        "__dt__9ShelfPageFv"
+      ],
+      "exports": {
+        "__dt__9ShelfPageFv": "DestroyShelfPage"
+      },
+      "imports": {
+        "__vt__9ShelfPage": "lbl_2_data_10D0",
+        "__vt__11StorageTabs": "lbl_2_data_65C",
+        "__dt__14StoragePageTabFv": "DestroyConsoleMenuTab",
+        "__dt__13StorageWindowFv": "DestroyStorageScreen",
+        "__dt__13StorageDialogFv": "fn_800F1260"
+      }
+    },
+    "Logic_00011F60": {
+      "symbols": [
+        "Initialize__9ShelfPageFP3Agc"
+      ],
+      "exports": {
+        "Initialize__9ShelfPageFP3Agc": "InitializeShelfPage"
+      },
+      "imports": {
+        "Load__13StorageWindowFP3Agc": "LoadStorageWindow"
+      }
+    },
+    "Logic_0001204C": {
+      "symbols": [
+        "Register__9ShelfPageFv"
+      ],
+      "exports": {
+        "Register__9ShelfPageFv": "RegisterShelfPageWidgets"
+      },
+      "imports": {
+        "RegisterControls__13StorageWindowFv": "RegisterStorageControls"
+      }
+    },
+    "Logic_000120C0": {
+      "symbols": [
+        "SelectItem__9ShelfPageFl"
+      ],
+      "exports": {
+        "SelectItem__9ShelfPageFl": "SelectShelfPageItem"
+      },
+      "imports": {
+        "Set__11StorageTabsFl": "SelectMenuTab",
+        "SetGroup__9ShelfPageFl": "SetShelfPageGroup"
+      }
+    },
+    "Logic_00012220": {
+      "symbols": [
+        "Accepts__9ShelfPageFl"
+      ],
+      "exports": {
+        "Accepts__9ShelfPageFl": "ShelfPageAcceptsItem"
+      }
+    },
+    "Logic_00012394": {
+      "symbols": [
+        "ChangeTab__9ShelfPageFl"
+      ],
+      "exports": {
+        "ChangeTab__9ShelfPageFl": "ChangeShelfPageTab"
+      },
+      "imports": {
+        "Set__11StorageTabsFl": "SelectMenuTab"
+      }
+    },
+    "Logic_00012654": {
+      "symbols": [
+        "__ct__9DairyPageFv"
+      ],
+      "exports": {
+        "__ct__9DairyPageFv": "fn_2_12654"
+      },
+      "imports": {
+        "__ct__13StorageDialogFv": "fn_800F121C",
+        "__ct__13StorageWindowFv": "fn_2_C698",
+        "__vt__9DairyPage": "lbl_2_data_1298",
+        "__ct__13StorageSpriteFlllll": "ConstructConsoleItem"
+      }
+    },
+    "Logic_000127D4": {
+      "symbols": [
+        "__dt__9DairyPageFv"
+      ],
+      "exports": {
+        "__dt__9DairyPageFv": "DestroyDairyPage"
+      },
+      "imports": {
+        "__vt__9DairyPage": "lbl_2_data_1298",
+        "__dt__13StorageSpriteFv": "DestroyConsoleItem",
+        "__dt__13StorageWindowFv": "DestroyStorageScreen",
+        "__dt__13StorageDialogFv": "fn_800F1260"
+      }
+    },
+    "Logic_000129C0": {
+      "symbols": [
+        "Initialize__9DairyPageFP3Agc"
+      ],
+      "exports": {
+        "Initialize__9DairyPageFP3Agc": "InitializeDairyPage"
+      },
+      "imports": {
+        "@492": "lbl_2_rodata_7E8",
+        "__vt__11StorageNode": "consoleAgcNodeVtable",
+        "ResetAlpha__11StorageNodeFv": "ResetAlpha__7AgcNodeFv",
+        "__vt__14StorageElement": "consoleStorageElementVtable",
+        "__vt__18StorageSpriteFrame": "__vt__8AgcFrame",
+        "Load__13StorageWindowFP3Agc": "LoadStorageWindow"
+      }
+    },
+    "Logic_00012BFC": {
+      "symbols": [
+        "Register__9DairyPageFv"
+      ],
+      "exports": {
+        "Register__9DairyPageFv": "RegisterDairyPageWidgets"
+      },
+      "imports": {
+        "RegisterControls__13StorageWindowFv": "RegisterStorageControls"
+      }
+    },
+    "Logic_00013038": {
+      "symbols": [
+        "__ct__8CropPageFv"
+      ],
+      "exports": {
+        "__ct__8CropPageFv": "fn_2_13038"
+      },
+      "imports": {
+        "__ct__13StorageDialogFv": "fn_800F121C",
+        "__ct__13StorageWindowFv": "fn_2_C698",
+        "__vt__8CropPage": "lbl_2_data_1460",
+        "__ct__13StorageSpriteFlllll": "ConstructConsoleItem",
+        "__ct__14StoragePageTabFv": "fn_800EC138",
+        "__dt__14StoragePageTabFv": "DestroyConsoleMenuTab",
+        "__vt__11StorageTabs": "lbl_2_data_65C",
+        "Set__11StorageTabsFl": "SelectMenuTab"
+      }
+    },
+    "Logic_00013214": {
+      "symbols": [
+        "__dt__8CropPageFv"
+      ],
+      "exports": {
+        "__dt__8CropPageFv": "DestroyCropPage"
+      },
+      "imports": {
+        "__vt__8CropPage": "lbl_2_data_1460",
+        "__vt__11StorageTabs": "lbl_2_data_65C",
+        "__dt__14StoragePageTabFv": "DestroyConsoleMenuTab",
+        "__dt__13StorageSpriteFv": "DestroyConsoleItem",
+        "__dt__13StorageWindowFv": "DestroyStorageScreen",
+        "__dt__13StorageDialogFv": "fn_800F1260"
+      }
+    },
+    "Logic_0001342C": {
+      "symbols": [
+        "Initialize__8CropPageFP3Agc"
+      ],
+      "exports": {
+        "Initialize__8CropPageFP3Agc": "InitializeCropPage"
+      },
+      "imports": {
+        "@492": "lbl_2_rodata_7F8",
+        "__vt__11StorageNode": "consoleAgcNodeVtable",
+        "ResetAlpha__11StorageNodeFv": "ResetAlpha__7AgcNodeFv",
+        "__vt__14StorageElement": "consoleStorageElementVtable",
+        "__vt__18StorageSpriteFrame": "__vt__8AgcFrame",
+        "Load__13StorageWindowFP3Agc": "LoadStorageWindow"
+      }
+    },
+    "Logic_000136F0": {
+      "symbols": [
+        "Register__8CropPageFv"
+      ],
+      "exports": {
+        "Register__8CropPageFv": "RegisterCropPageWidgets"
+      },
+      "imports": {
+        "RegisterControls__13StorageWindowFv": "RegisterStorageControls"
+      }
+    },
+    "Logic_00013794": {
+      "symbols": [
+        "SelectItem__8CropPageFl"
+      ],
+      "exports": {
+        "SelectItem__8CropPageFl": "SelectCropPageItem"
+      },
+      "imports": {
+        "Set__11StorageTabsFl": "SelectMenuTab",
+        "SetGroup__8CropPageFl": "SetCropPageGroup"
+      }
+    },
+    "Logic_000138DC": {
+      "symbols": [
+        "Accepts__8CropPageFl"
+      ],
+      "exports": {
+        "Accepts__8CropPageFl": "CropPageAcceptsItem"
+      }
+    },
+    "Logic_00013A40": {
+      "symbols": [
+        "ChangeTab__8CropPageFl"
+      ],
+      "exports": {
+        "ChangeTab__8CropPageFl": "ChangeCropPageTab"
+      },
+      "imports": {
+        "Set__11StorageTabsFl": "SelectMenuTab"
+      }
+    },
+    "Logic_00013C04": {
+      "symbols": [
+        "Label__8CropPageFv"
+      ],
+      "exports": {
+        "Label__8CropPageFv": "GetCropPageLabelId"
+      }
+    },
+    "Logic_00013C58": {
+      "symbols": [
+        "Description__8CropPageFv"
+      ],
+      "exports": {
+        "Description__8CropPageFv": "GetCropPageDescriptionId"
+      }
+    },
+    "Logic_000129C0Constants": {
+      "symbols": [
+        "@492"
+      ],
+      "exports": {
+        "@492": "lbl_2_rodata_7E8"
+      },
+      "align": {
+        ".rodata": 8
+      }
+    },
+    "Logic_0001342CConstants": {
+      "symbols": [
+        "@492"
+      ],
+      "exports": {
+        "@492": "lbl_2_rodata_7F8"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "Logic_000129C0Vtable": {
+      "symbols": [
+        "__vt__14StorageElement"
+      ],
+      "exports": {
+        "__vt__14StorageElement": "consoleStorageElementVtable"
+      },
+      "imports": {
+        "__dt__14StorageElementFv": "fn_2_3F80"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_000111E0Vtable": {
+      "symbols": [
+        "__vt__16RefrigeratorPage"
+      ],
+      "exports": {
+        "__vt__16RefrigeratorPage": "lbl_2_data_D70"
+      },
+      "imports": {
+        "Tick__13ScheduledTaskFUl": "SkipConsoleTaskTick",
+        "EndUpdate__13ScheduledTaskFUl": "SkipConsoleTaskEndUpdate",
+        "Unlink__13ScheduledTaskFv": "UnlinkConsoleScheduledTask",
+        "@68@19932@__dt__16RefrigeratorPageFv": "fn_2_115E4",
+        "@24@Draw__13StorageWindowFUl": "fn_2_10E0C",
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "@92@19908@__dt__16RefrigeratorPageFv": "fn_2_115F8",
+        "LateUpdate__10UpdateTaskFUl": "SkipConsoleTaskLateUpdate",
+        "Unlink__10UpdateTaskFv": "UnlinkConsoleUpdateTask",
+        "@116@19884@__dt__16RefrigeratorPageFv": "fn_2_1160C",
+        "@-36@32@Hide__13StorageWindowFP14StorageRequest": "fn_2_11620",
+        "@-36@32@Show__13StorageWindowFP14StorageRequest": "fn_2_11634",
+        "@-36@32@Open__13StorageWindowFllll": "fn_2_11648",
+        "Reset__13StorageDialogFv": "TickMenuDialog",
+        "Cancel__13StorageDialogFv": "fn_800F12C0",
+        "Update__13StorageDialogFv": "CancelMenuDialog",
+        "Post__13StorageDialogFlll": "QueueMenuDialog",
+        "@8@32@__dt__16RefrigeratorPageFv": "fn_2_1165C",
+        "@44@19956@PageCount__16RefrigeratorPageFv": "fn_2_11670",
+        "@44@19956@Capacity__16RefrigeratorPageFv": "fn_2_11684",
+        "@44@19956@Accepts__16RefrigeratorPageFl": "fn_2_11698",
+        "Description__13StorageWindowFv": "GetDefaultStorageDescription",
+        "Label__13StorageWindowFv": "GetDefaultStorageLabel",
+        "Previous__13StorageWindowFv": "IgnoreStoragePreviousCommand",
+        "Next__13StorageWindowFv": "IgnoreStorageNextCommand",
+        "ChangeTab__13StorageWindowFl": "IgnoreStorageTabChange",
+        "Switch__13StorageWindowFl": "IgnoreStorageTabSwitch",
+        "CancelSelection__13StorageWindowFv": "CancelStorageSelection",
+        "Confirm__13StorageWindowFv": "ConfirmStorageSelection",
+        "Inspect__13StorageWindowFv": "fn_2_10BB8",
+        "NextPage__13StorageWindowFv": "ShowNextStoragePage",
+        "PreviousPage__13StorageWindowFv": "ShowPreviousStoragePage",
+        "Focus__13StorageWindowFP11StorageIconb": "SetStorageIconFocus",
+        "Open__13StorageWindowFllll": "OpenStorageDialogue",
+        "Hide__13StorageWindowFP14StorageRequest": "HideStorageRequest",
+        "Show__13StorageWindowFP14StorageRequest": "ShowStorageRequest",
+        "WaitFadeOut__13StorageWindowFv": "WaitForStorageFadeOut",
+        "FadeOut__13StorageWindowFv": "StartStorageFadeOut",
+        "Close__13StorageWindowFv": "CloseStorageWindow",
+        "UpdateInput__13StorageWindowFv": "UpdateStorageInput",
+        "BeginInput__13StorageWindowFv": "BeginStorageInput",
+        "WaitFadeIn__13StorageWindowFv": "WaitForStorageFadeIn",
+        "FadeIn__13StorageWindowFv": "StartStorageFadeIn",
+        "CompleteSelection__13StorageWindowFv": "CompleteStorageSelection",
+        "BeginSelection__13StorageWindowFv": "BeginStorageSelection",
+        "ConfirmQuantity__13StorageWindowFv": "ConfirmStorageQuantity",
+        "ChooseQuantity__13StorageWindowFll": "ChooseStorageQuantity",
+        "Transfer__13StorageWindowFP15StorageTransfer": "ApplyStorageTransfer",
+        "SameItem__13StorageWindowFPlPl": "CompareStorageItems",
+        "AcceptsGroup__13StorageWindowFlll": "IsStorageGroupCompatible",
+        "Reverse__13StorageWindowFv": "ReverseStorageSelection",
+        "ExchangeBox__13StorageWindowFlll": "ExchangeStorageHandWithBox",
+        "ExchangeBag__13StorageWindowFlll": "ExchangeStorageHandWithBag",
+        "Locate__13StorageWindowFlbb": "LocateStorageDestination",
+        "SelectItem__13StorageWindowFl": "AllowStorageItemSelection",
+        "LocateSelection__13StorageWindowFb": "LocateStorageSelection",
+        "OnTab__13StorageWindowFv": "IsStorageTabSelected",
+        "OnBox__13StorageWindowFv": "IsStorageBoxSelected",
+        "OnBag__13StorageWindowFv": "IsStorageBagSelected",
+        "OnHand__13StorageWindowFv": "IsStorageHandSelected",
+        "UpdateCaption__13StorageWindowFv": "UpdateStorageCaption",
+        "Select__13StorageWindowFUl": "SelectStorageButton",
+        "Highlight__13StorageWindowFv": "HighlightStorageSelection",
+        "UpdateNumbers__13StorageWindowFv": "UpdateStoragePageNumbers",
+        "UpdateArrows__13StorageWindowFv": "UpdateStorageArrowVisibility",
+        "UpdateHand__13StorageWindowFv": "UpdateStorageHandIcon",
+        "UpdatePages__13StorageWindowFv": "UpdateStoragePages",
+        "RefreshPanels__13StorageWindowFv": "RefreshStoragePanels",
+        "BagPages__13StorageWindowFv": "GetStorageBagPageCount",
+        "BagCapacity__13StorageWindowFv": "GetStorageBagCapacity",
+        "PositionIcons__13StorageWindowFP11StorageIconP12StoragePointP12StoragePoint": "PositionStorageIcons",
+        "InitializeBox__13StorageWindowFP3Agc": "InitializeStorageBoxPanel",
+        "InitializeBag__13StorageWindowFP3Agc": "InitializeStorageBagPanel",
+        "UpdatePageArrows__13StorageWindowFUlUl": "UpdateStorageArrowPresses",
+        "@44@19956@Register__16RefrigeratorPageFv": "fn_2_116AC",
+        "UpdateAnimations__13StorageWindowFv": "UpdateStorageAnimations",
+        "HandleInput__13StorageWindowFUlUl": "HandleStorageInput",
+        "@44@19956@Initialize__16RefrigeratorPageFP3Agc": "fn_2_116C0",
+        "Draw__13StorageWindowFUl": "SkipStorageWindowDraw",
+        "BeginUpdate__13StorageWindowFUl": "UpdateStorageWindow",
+        "@44@19956@__dt__16RefrigeratorPageFv": "fn_2_116D4",
+        "PageCount__16RefrigeratorPageFv": "GetRefrigeratorPageCount",
+        "Capacity__16RefrigeratorPageFv": "GetRefrigeratorCapacity",
+        "Accepts__16RefrigeratorPageFl": "CanStoreInRefrigerator",
+        "Register__16RefrigeratorPageFv": "RegisterRefrigeratorControls",
+        "Initialize__16RefrigeratorPageFP3Agc": "IgnoreRefrigeratorInitialization",
+        "__dt__16RefrigeratorPageFv": "DestroyRefrigeratorPage"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_000116E8Vtable": {
+      "symbols": [
+        "__vt__13FoodStockPage"
+      ],
+      "exports": {
+        "__vt__13FoodStockPage": "lbl_2_data_F20"
+      },
+      "imports": {
+        "Tick__13ScheduledTaskFUl": "SkipConsoleTaskTick",
+        "EndUpdate__13ScheduledTaskFUl": "SkipConsoleTaskEndUpdate",
+        "Unlink__13ScheduledTaskFv": "UnlinkConsoleScheduledTask",
+        "@68@19932@__dt__13FoodStockPageFv": "fn_2_11AEC",
+        "@24@Draw__13StorageWindowFUl": "fn_2_10E0C",
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "@92@19908@__dt__13FoodStockPageFv": "fn_2_11B00",
+        "LateUpdate__10UpdateTaskFUl": "SkipConsoleTaskLateUpdate",
+        "Unlink__10UpdateTaskFv": "UnlinkConsoleUpdateTask",
+        "@116@19884@__dt__13FoodStockPageFv": "fn_2_11B14",
+        "@-36@32@Hide__13StorageWindowFP14StorageRequest": "fn_2_11620",
+        "@-36@32@Show__13StorageWindowFP14StorageRequest": "fn_2_11634",
+        "@-36@32@Open__13StorageWindowFllll": "fn_2_11648",
+        "Reset__13StorageDialogFv": "TickMenuDialog",
+        "Cancel__13StorageDialogFv": "fn_800F12C0",
+        "Update__13StorageDialogFv": "CancelMenuDialog",
+        "Post__13StorageDialogFlll": "QueueMenuDialog",
+        "@8@32@__dt__13FoodStockPageFv": "fn_2_11B28",
+        "@44@19956@PageCount__13FoodStockPageFv": "fn_2_11B3C",
+        "@44@19956@Capacity__13FoodStockPageFv": "fn_2_11B50",
+        "@44@19956@Accepts__13FoodStockPageFl": "fn_2_11B64",
+        "Description__13StorageWindowFv": "GetDefaultStorageDescription",
+        "Label__13StorageWindowFv": "GetDefaultStorageLabel",
+        "Previous__13StorageWindowFv": "IgnoreStoragePreviousCommand",
+        "Next__13StorageWindowFv": "IgnoreStorageNextCommand",
+        "ChangeTab__13StorageWindowFl": "IgnoreStorageTabChange",
+        "Switch__13StorageWindowFl": "IgnoreStorageTabSwitch",
+        "CancelSelection__13StorageWindowFv": "CancelStorageSelection",
+        "Confirm__13StorageWindowFv": "ConfirmStorageSelection",
+        "Inspect__13StorageWindowFv": "fn_2_10BB8",
+        "NextPage__13StorageWindowFv": "ShowNextStoragePage",
+        "PreviousPage__13StorageWindowFv": "ShowPreviousStoragePage",
+        "Focus__13StorageWindowFP11StorageIconb": "SetStorageIconFocus",
+        "Open__13StorageWindowFllll": "OpenStorageDialogue",
+        "Hide__13StorageWindowFP14StorageRequest": "HideStorageRequest",
+        "Show__13StorageWindowFP14StorageRequest": "ShowStorageRequest",
+        "WaitFadeOut__13StorageWindowFv": "WaitForStorageFadeOut",
+        "FadeOut__13StorageWindowFv": "StartStorageFadeOut",
+        "Close__13StorageWindowFv": "CloseStorageWindow",
+        "UpdateInput__13StorageWindowFv": "UpdateStorageInput",
+        "BeginInput__13StorageWindowFv": "BeginStorageInput",
+        "WaitFadeIn__13StorageWindowFv": "WaitForStorageFadeIn",
+        "FadeIn__13StorageWindowFv": "StartStorageFadeIn",
+        "CompleteSelection__13StorageWindowFv": "CompleteStorageSelection",
+        "BeginSelection__13StorageWindowFv": "BeginStorageSelection",
+        "ConfirmQuantity__13StorageWindowFv": "ConfirmStorageQuantity",
+        "ChooseQuantity__13StorageWindowFll": "ChooseStorageQuantity",
+        "Transfer__13StorageWindowFP15StorageTransfer": "ApplyStorageTransfer",
+        "SameItem__13StorageWindowFPlPl": "CompareStorageItems",
+        "AcceptsGroup__13StorageWindowFlll": "IsStorageGroupCompatible",
+        "Reverse__13StorageWindowFv": "ReverseStorageSelection",
+        "ExchangeBox__13StorageWindowFlll": "ExchangeStorageHandWithBox",
+        "ExchangeBag__13StorageWindowFlll": "ExchangeStorageHandWithBag",
+        "Locate__13StorageWindowFlbb": "LocateStorageDestination",
+        "SelectItem__13StorageWindowFl": "AllowStorageItemSelection",
+        "LocateSelection__13StorageWindowFb": "LocateStorageSelection",
+        "OnTab__13StorageWindowFv": "IsStorageTabSelected",
+        "OnBox__13StorageWindowFv": "IsStorageBoxSelected",
+        "OnBag__13StorageWindowFv": "IsStorageBagSelected",
+        "OnHand__13StorageWindowFv": "IsStorageHandSelected",
+        "UpdateCaption__13StorageWindowFv": "UpdateStorageCaption",
+        "Select__13StorageWindowFUl": "SelectStorageButton",
+        "Highlight__13StorageWindowFv": "HighlightStorageSelection",
+        "UpdateNumbers__13StorageWindowFv": "UpdateStoragePageNumbers",
+        "UpdateArrows__13StorageWindowFv": "UpdateStorageArrowVisibility",
+        "UpdateHand__13StorageWindowFv": "UpdateStorageHandIcon",
+        "UpdatePages__13StorageWindowFv": "UpdateStoragePages",
+        "RefreshPanels__13StorageWindowFv": "RefreshStoragePanels",
+        "BagPages__13StorageWindowFv": "GetStorageBagPageCount",
+        "BagCapacity__13StorageWindowFv": "GetStorageBagCapacity",
+        "PositionIcons__13StorageWindowFP11StorageIconP12StoragePointP12StoragePoint": "PositionStorageIcons",
+        "InitializeBox__13StorageWindowFP3Agc": "InitializeStorageBoxPanel",
+        "InitializeBag__13StorageWindowFP3Agc": "InitializeStorageBagPanel",
+        "UpdatePageArrows__13StorageWindowFUlUl": "UpdateStorageArrowPresses",
+        "@44@19956@Register__13FoodStockPageFv": "fn_2_11B78",
+        "UpdateAnimations__13StorageWindowFv": "UpdateStorageAnimations",
+        "HandleInput__13StorageWindowFUlUl": "HandleStorageInput",
+        "@44@19956@Initialize__13FoodStockPageFP3Agc": "fn_2_11B8C",
+        "Draw__13StorageWindowFUl": "SkipStorageWindowDraw",
+        "BeginUpdate__13StorageWindowFUl": "UpdateStorageWindow",
+        "@44@19956@__dt__13FoodStockPageFv": "fn_2_11BA0",
+        "PageCount__13FoodStockPageFv": "GetFoodStockPageCount",
+        "Capacity__13FoodStockPageFv": "GetFoodStockCapacity",
+        "Accepts__13FoodStockPageFl": "CanStoreInFoodStock",
+        "Register__13FoodStockPageFv": "RegisterFoodStockControls",
+        "Initialize__13FoodStockPageFP3Agc": "InitializeFoodStockPage",
+        "__dt__13FoodStockPageFv": "DestroyFoodStockPage"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_00011BB4Vtable": {
+      "symbols": [
+        "__vt__9ShelfPage"
+      ],
+      "exports": {
+        "__vt__9ShelfPage": "lbl_2_data_10D0"
+      },
+      "imports": {
+        "Tick__13ScheduledTaskFUl": "SkipConsoleTaskTick",
+        "EndUpdate__13ScheduledTaskFUl": "SkipConsoleTaskEndUpdate",
+        "Unlink__13ScheduledTaskFv": "UnlinkConsoleScheduledTask",
+        "@348@19932@__dt__9ShelfPageFv": "fn_2_124EC",
+        "@24@Draw__13StorageWindowFUl": "fn_2_10E0C",
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "@372@19908@__dt__9ShelfPageFv": "fn_2_12500",
+        "LateUpdate__10UpdateTaskFUl": "SkipConsoleTaskLateUpdate",
+        "Unlink__10UpdateTaskFv": "UnlinkConsoleUpdateTask",
+        "@396@19884@__dt__9ShelfPageFv": "fn_2_12514",
+        "@-36@32@Hide__13StorageWindowFP14StorageRequest": "fn_2_11620",
+        "@-36@32@Show__13StorageWindowFP14StorageRequest": "fn_2_11634",
+        "@-36@32@Open__13StorageWindowFllll": "fn_2_11648",
+        "Reset__13StorageDialogFv": "TickMenuDialog",
+        "Cancel__13StorageDialogFv": "fn_800F12C0",
+        "Update__13StorageDialogFv": "CancelMenuDialog",
+        "Post__13StorageDialogFlll": "QueueMenuDialog",
+        "@288@32@__dt__9ShelfPageFv": "fn_2_12528",
+        "@324@19956@PageCount__9ShelfPageFv": "fn_2_1253C",
+        "@324@19956@Capacity__9ShelfPageFv": "fn_2_12550",
+        "@324@19956@Accepts__9ShelfPageFl": "fn_2_12564",
+        "@324@19956@Description__9ShelfPageFv": "fn_2_12578",
+        "@324@19956@Label__9ShelfPageFv": "fn_2_1258C",
+        "Previous__13StorageWindowFv": "IgnoreStoragePreviousCommand",
+        "Next__13StorageWindowFv": "IgnoreStorageNextCommand",
+        "@324@19956@ChangeTab__9ShelfPageFl": "fn_2_125A0",
+        "@324@19956@Switch__9ShelfPageFl": "fn_2_125B4",
+        "CancelSelection__13StorageWindowFv": "CancelStorageSelection",
+        "Confirm__13StorageWindowFv": "ConfirmStorageSelection",
+        "Inspect__13StorageWindowFv": "fn_2_10BB8",
+        "NextPage__13StorageWindowFv": "ShowNextStoragePage",
+        "PreviousPage__13StorageWindowFv": "ShowPreviousStoragePage",
+        "Focus__13StorageWindowFP11StorageIconb": "SetStorageIconFocus",
+        "Open__13StorageWindowFllll": "OpenStorageDialogue",
+        "Hide__13StorageWindowFP14StorageRequest": "HideStorageRequest",
+        "Show__13StorageWindowFP14StorageRequest": "ShowStorageRequest",
+        "WaitFadeOut__13StorageWindowFv": "WaitForStorageFadeOut",
+        "FadeOut__13StorageWindowFv": "StartStorageFadeOut",
+        "Close__13StorageWindowFv": "CloseStorageWindow",
+        "UpdateInput__13StorageWindowFv": "UpdateStorageInput",
+        "BeginInput__13StorageWindowFv": "BeginStorageInput",
+        "WaitFadeIn__13StorageWindowFv": "WaitForStorageFadeIn",
+        "FadeIn__13StorageWindowFv": "StartStorageFadeIn",
+        "CompleteSelection__13StorageWindowFv": "CompleteStorageSelection",
+        "BeginSelection__13StorageWindowFv": "BeginStorageSelection",
+        "ConfirmQuantity__13StorageWindowFv": "ConfirmStorageQuantity",
+        "ChooseQuantity__13StorageWindowFll": "ChooseStorageQuantity",
+        "Transfer__13StorageWindowFP15StorageTransfer": "ApplyStorageTransfer",
+        "SameItem__13StorageWindowFPlPl": "CompareStorageItems",
+        "AcceptsGroup__13StorageWindowFlll": "IsStorageGroupCompatible",
+        "Reverse__13StorageWindowFv": "ReverseStorageSelection",
+        "ExchangeBox__13StorageWindowFlll": "ExchangeStorageHandWithBox",
+        "ExchangeBag__13StorageWindowFlll": "ExchangeStorageHandWithBag",
+        "Locate__13StorageWindowFlbb": "LocateStorageDestination",
+        "@324@19956@SelectItem__9ShelfPageFl": "fn_2_125C8",
+        "LocateSelection__13StorageWindowFb": "LocateStorageSelection",
+        "OnTab__13StorageWindowFv": "IsStorageTabSelected",
+        "OnBox__13StorageWindowFv": "IsStorageBoxSelected",
+        "OnBag__13StorageWindowFv": "IsStorageBagSelected",
+        "OnHand__13StorageWindowFv": "IsStorageHandSelected",
+        "UpdateCaption__13StorageWindowFv": "UpdateStorageCaption",
+        "Select__13StorageWindowFUl": "SelectStorageButton",
+        "Highlight__13StorageWindowFv": "HighlightStorageSelection",
+        "UpdateNumbers__13StorageWindowFv": "UpdateStoragePageNumbers",
+        "UpdateArrows__13StorageWindowFv": "UpdateStorageArrowVisibility",
+        "UpdateHand__13StorageWindowFv": "UpdateStorageHandIcon",
+        "UpdatePages__13StorageWindowFv": "UpdateStoragePages",
+        "RefreshPanels__13StorageWindowFv": "RefreshStoragePanels",
+        "BagPages__13StorageWindowFv": "GetStorageBagPageCount",
+        "BagCapacity__13StorageWindowFv": "GetStorageBagCapacity",
+        "PositionIcons__13StorageWindowFP11StorageIconP12StoragePointP12StoragePoint": "PositionStorageIcons",
+        "InitializeBox__13StorageWindowFP3Agc": "InitializeStorageBoxPanel",
+        "InitializeBag__13StorageWindowFP3Agc": "InitializeStorageBagPanel",
+        "UpdatePageArrows__13StorageWindowFUlUl": "UpdateStorageArrowPresses",
+        "@324@19956@Register__9ShelfPageFv": "fn_2_125DC",
+        "UpdateAnimations__13StorageWindowFv": "UpdateStorageAnimations",
+        "HandleInput__13StorageWindowFUlUl": "HandleStorageInput",
+        "@324@19956@Initialize__9ShelfPageFP3Agc": "fn_2_125F0",
+        "Draw__13StorageWindowFUl": "SkipStorageWindowDraw",
+        "BeginUpdate__13StorageWindowFUl": "UpdateStorageWindow",
+        "@324@19956@__dt__9ShelfPageFv": "fn_2_12604",
+        "ChangeTab__9ShelfPageFl": "ChangeShelfPageTab",
+        "Switch__9ShelfPageFl": "SelectShelfPageTab",
+        "Description__9ShelfPageFv": "GetShelfPageDescriptionId",
+        "Label__9ShelfPageFv": "GetShelfPageLabelId",
+        "PageCount__9ShelfPageFv": "GetStoreShelfPageCount",
+        "Capacity__9ShelfPageFv": "GetStoreShelfCapacity",
+        "Accepts__9ShelfPageFl": "ShelfPageAcceptsItem",
+        "SelectItem__9ShelfPageFl": "SelectShelfPageItem",
+        "Register__9ShelfPageFv": "RegisterShelfPageWidgets",
+        "Initialize__9ShelfPageFP3Agc": "InitializeShelfPage",
+        "__dt__9ShelfPageFv": "DestroyShelfPage"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_00012654Vtable": {
+      "symbols": [
+        "__vt__9DairyPage"
+      ],
+      "exports": {
+        "__vt__9DairyPage": "lbl_2_data_1298"
+      },
+      "imports": {
+        "Tick__13ScheduledTaskFUl": "SkipConsoleTaskTick",
+        "EndUpdate__13ScheduledTaskFUl": "SkipConsoleTaskEndUpdate",
+        "Unlink__13ScheduledTaskFv": "UnlinkConsoleScheduledTask",
+        "@748@19932@__dt__9DairyPageFv": "fn_2_12EE4",
+        "@24@Draw__13StorageWindowFUl": "fn_2_10E0C",
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "@772@19908@__dt__9DairyPageFv": "fn_2_12EF8",
+        "LateUpdate__10UpdateTaskFUl": "SkipConsoleTaskLateUpdate",
+        "Unlink__10UpdateTaskFv": "UnlinkConsoleUpdateTask",
+        "@796@19884@__dt__9DairyPageFv": "fn_2_12F0C",
+        "@-36@32@Hide__13StorageWindowFP14StorageRequest": "fn_2_11620",
+        "@-36@32@Show__13StorageWindowFP14StorageRequest": "fn_2_11634",
+        "@-36@32@Open__13StorageWindowFllll": "fn_2_11648",
+        "Reset__13StorageDialogFv": "TickMenuDialog",
+        "Cancel__13StorageDialogFv": "fn_800F12C0",
+        "Update__13StorageDialogFv": "CancelMenuDialog",
+        "Post__13StorageDialogFlll": "QueueMenuDialog",
+        "@688@32@__dt__9DairyPageFv": "fn_2_12F20",
+        "@724@19956@PageCount__9DairyPageFv": "fn_2_12F34",
+        "@724@19956@Capacity__9DairyPageFv": "fn_2_12F48",
+        "@724@19956@Accepts__9DairyPageFl": "fn_2_12F5C",
+        "@724@19956@Description__9DairyPageFv": "fn_2_12F70",
+        "@724@19956@Label__9DairyPageFv": "fn_2_12F84",
+        "@724@19956@Previous__9DairyPageFv": "fn_2_12F98",
+        "@724@19956@Next__9DairyPageFv": "fn_2_12FAC",
+        "ChangeTab__13StorageWindowFl": "IgnoreStorageTabChange",
+        "Switch__13StorageWindowFl": "IgnoreStorageTabSwitch",
+        "CancelSelection__13StorageWindowFv": "CancelStorageSelection",
+        "Confirm__13StorageWindowFv": "ConfirmStorageSelection",
+        "Inspect__13StorageWindowFv": "fn_2_10BB8",
+        "NextPage__13StorageWindowFv": "ShowNextStoragePage",
+        "PreviousPage__13StorageWindowFv": "ShowPreviousStoragePage",
+        "Focus__13StorageWindowFP11StorageIconb": "SetStorageIconFocus",
+        "Open__13StorageWindowFllll": "OpenStorageDialogue",
+        "Hide__13StorageWindowFP14StorageRequest": "HideStorageRequest",
+        "Show__13StorageWindowFP14StorageRequest": "ShowStorageRequest",
+        "WaitFadeOut__13StorageWindowFv": "WaitForStorageFadeOut",
+        "FadeOut__13StorageWindowFv": "StartStorageFadeOut",
+        "Close__13StorageWindowFv": "CloseStorageWindow",
+        "UpdateInput__13StorageWindowFv": "UpdateStorageInput",
+        "BeginInput__13StorageWindowFv": "BeginStorageInput",
+        "WaitFadeIn__13StorageWindowFv": "WaitForStorageFadeIn",
+        "FadeIn__13StorageWindowFv": "StartStorageFadeIn",
+        "CompleteSelection__13StorageWindowFv": "CompleteStorageSelection",
+        "BeginSelection__13StorageWindowFv": "BeginStorageSelection",
+        "ConfirmQuantity__13StorageWindowFv": "ConfirmStorageQuantity",
+        "ChooseQuantity__13StorageWindowFll": "ChooseStorageQuantity",
+        "Transfer__13StorageWindowFP15StorageTransfer": "ApplyStorageTransfer",
+        "SameItem__13StorageWindowFPlPl": "CompareStorageItems",
+        "AcceptsGroup__13StorageWindowFlll": "IsStorageGroupCompatible",
+        "Reverse__13StorageWindowFv": "ReverseStorageSelection",
+        "ExchangeBox__13StorageWindowFlll": "ExchangeStorageHandWithBox",
+        "ExchangeBag__13StorageWindowFlll": "ExchangeStorageHandWithBag",
+        "Locate__13StorageWindowFlbb": "LocateStorageDestination",
+        "SelectItem__13StorageWindowFl": "AllowStorageItemSelection",
+        "LocateSelection__13StorageWindowFb": "LocateStorageSelection",
+        "OnTab__13StorageWindowFv": "IsStorageTabSelected",
+        "OnBox__13StorageWindowFv": "IsStorageBoxSelected",
+        "OnBag__13StorageWindowFv": "IsStorageBagSelected",
+        "OnHand__13StorageWindowFv": "IsStorageHandSelected",
+        "UpdateCaption__13StorageWindowFv": "UpdateStorageCaption",
+        "Select__13StorageWindowFUl": "SelectStorageButton",
+        "Highlight__13StorageWindowFv": "HighlightStorageSelection",
+        "UpdateNumbers__13StorageWindowFv": "UpdateStoragePageNumbers",
+        "UpdateArrows__13StorageWindowFv": "UpdateStorageArrowVisibility",
+        "UpdateHand__13StorageWindowFv": "UpdateStorageHandIcon",
+        "UpdatePages__13StorageWindowFv": "UpdateStoragePages",
+        "RefreshPanels__13StorageWindowFv": "RefreshStoragePanels",
+        "BagPages__13StorageWindowFv": "GetStorageBagPageCount",
+        "BagCapacity__13StorageWindowFv": "GetStorageBagCapacity",
+        "PositionIcons__13StorageWindowFP11StorageIconP12StoragePointP12StoragePoint": "PositionStorageIcons",
+        "InitializeBox__13StorageWindowFP3Agc": "InitializeStorageBoxPanel",
+        "InitializeBag__13StorageWindowFP3Agc": "InitializeStorageBagPanel",
+        "UpdatePageArrows__13StorageWindowFUlUl": "UpdateStorageArrowPresses",
+        "@724@19956@Register__9DairyPageFv": "fn_2_12FC0",
+        "UpdateAnimations__13StorageWindowFv": "UpdateStorageAnimations",
+        "HandleInput__13StorageWindowFUlUl": "HandleStorageInput",
+        "@724@19956@Initialize__9DairyPageFP3Agc": "fn_2_12FD4",
+        "Draw__13StorageWindowFUl": "SkipStorageWindowDraw",
+        "BeginUpdate__13StorageWindowFUl": "UpdateStorageWindow",
+        "@724@19956@__dt__9DairyPageFv": "fn_2_12FE8",
+        "Description__9DairyPageFv": "GetDairyPageDescriptionId",
+        "Label__9DairyPageFv": "GetDairyPageLabelId",
+        "Previous__9DairyPageFv": "OnDairyPageZButton",
+        "Next__9DairyPageFv": "RequestDairyPageTransition",
+        "PageCount__9DairyPageFv": "GetDairyShipmentPageCount",
+        "Capacity__9DairyPageFv": "GetDairyShipmentCapacity",
+        "Accepts__9DairyPageFl": "DairyPageAcceptsItem",
+        "Register__9DairyPageFv": "RegisterDairyPageWidgets",
+        "Initialize__9DairyPageFP3Agc": "InitializeDairyPage",
+        "__dt__9DairyPageFv": "DestroyDairyPage"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_00013038Vtable": {
+      "symbols": [
+        "__vt__8CropPage"
+      ],
+      "exports": {
+        "__vt__8CropPage": "lbl_2_data_1460"
+      },
+      "imports": {
+        "Tick__13ScheduledTaskFUl": "SkipConsoleTaskTick",
+        "EndUpdate__13ScheduledTaskFUl": "SkipConsoleTaskEndUpdate",
+        "Unlink__13ScheduledTaskFv": "UnlinkConsoleScheduledTask",
+        "@1028@19932@__dt__8CropPageFv": "fn_2_13CAC",
+        "@24@Draw__13StorageWindowFUl": "fn_2_10E0C",
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "@1052@19908@__dt__8CropPageFv": "fn_2_13CC0",
+        "LateUpdate__10UpdateTaskFUl": "SkipConsoleTaskLateUpdate",
+        "Unlink__10UpdateTaskFv": "UnlinkConsoleUpdateTask",
+        "@1076@19884@__dt__8CropPageFv": "fn_2_13CD4",
+        "@-36@32@Hide__13StorageWindowFP14StorageRequest": "fn_2_11620",
+        "@-36@32@Show__13StorageWindowFP14StorageRequest": "fn_2_11634",
+        "@-36@32@Open__13StorageWindowFllll": "fn_2_11648",
+        "Reset__13StorageDialogFv": "TickMenuDialog",
+        "Cancel__13StorageDialogFv": "fn_800F12C0",
+        "Update__13StorageDialogFv": "CancelMenuDialog",
+        "Post__13StorageDialogFlll": "QueueMenuDialog",
+        "@968@32@__dt__8CropPageFv": "fn_2_13CE8",
+        "@1004@19956@PageCount__8CropPageFv": "fn_2_13CFC",
+        "@1004@19956@Capacity__8CropPageFv": "fn_2_13D10",
+        "@1004@19956@Accepts__8CropPageFl": "fn_2_13D24",
+        "@1004@19956@Description__8CropPageFv": "fn_2_13D38",
+        "@1004@19956@Label__8CropPageFv": "fn_2_13D4C",
+        "@1004@19956@Previous__8CropPageFv": "fn_2_13D60",
+        "@1004@19956@Next__8CropPageFv": "fn_2_13D74",
+        "@1004@19956@ChangeTab__8CropPageFl": "fn_2_13D88",
+        "@1004@19956@Switch__8CropPageFl": "fn_2_13D9C",
+        "CancelSelection__13StorageWindowFv": "CancelStorageSelection",
+        "Confirm__13StorageWindowFv": "ConfirmStorageSelection",
+        "Inspect__13StorageWindowFv": "fn_2_10BB8",
+        "NextPage__13StorageWindowFv": "ShowNextStoragePage",
+        "PreviousPage__13StorageWindowFv": "ShowPreviousStoragePage",
+        "Focus__13StorageWindowFP11StorageIconb": "SetStorageIconFocus",
+        "Open__13StorageWindowFllll": "OpenStorageDialogue",
+        "Hide__13StorageWindowFP14StorageRequest": "HideStorageRequest",
+        "Show__13StorageWindowFP14StorageRequest": "ShowStorageRequest",
+        "WaitFadeOut__13StorageWindowFv": "WaitForStorageFadeOut",
+        "FadeOut__13StorageWindowFv": "StartStorageFadeOut",
+        "Close__13StorageWindowFv": "CloseStorageWindow",
+        "UpdateInput__13StorageWindowFv": "UpdateStorageInput",
+        "BeginInput__13StorageWindowFv": "BeginStorageInput",
+        "WaitFadeIn__13StorageWindowFv": "WaitForStorageFadeIn",
+        "FadeIn__13StorageWindowFv": "StartStorageFadeIn",
+        "CompleteSelection__13StorageWindowFv": "CompleteStorageSelection",
+        "BeginSelection__13StorageWindowFv": "BeginStorageSelection",
+        "ConfirmQuantity__13StorageWindowFv": "ConfirmStorageQuantity",
+        "ChooseQuantity__13StorageWindowFll": "ChooseStorageQuantity",
+        "Transfer__13StorageWindowFP15StorageTransfer": "ApplyStorageTransfer",
+        "SameItem__13StorageWindowFPlPl": "CompareStorageItems",
+        "AcceptsGroup__13StorageWindowFlll": "IsStorageGroupCompatible",
+        "Reverse__13StorageWindowFv": "ReverseStorageSelection",
+        "ExchangeBox__13StorageWindowFlll": "ExchangeStorageHandWithBox",
+        "ExchangeBag__13StorageWindowFlll": "ExchangeStorageHandWithBag",
+        "Locate__13StorageWindowFlbb": "LocateStorageDestination",
+        "@1004@19956@SelectItem__8CropPageFl": "fn_2_13DB0",
+        "LocateSelection__13StorageWindowFb": "LocateStorageSelection",
+        "OnTab__13StorageWindowFv": "IsStorageTabSelected",
+        "OnBox__13StorageWindowFv": "IsStorageBoxSelected",
+        "OnBag__13StorageWindowFv": "IsStorageBagSelected",
+        "OnHand__13StorageWindowFv": "IsStorageHandSelected",
+        "UpdateCaption__13StorageWindowFv": "UpdateStorageCaption",
+        "Select__13StorageWindowFUl": "SelectStorageButton",
+        "Highlight__13StorageWindowFv": "HighlightStorageSelection",
+        "UpdateNumbers__13StorageWindowFv": "UpdateStoragePageNumbers",
+        "UpdateArrows__13StorageWindowFv": "UpdateStorageArrowVisibility",
+        "UpdateHand__13StorageWindowFv": "UpdateStorageHandIcon",
+        "UpdatePages__13StorageWindowFv": "UpdateStoragePages",
+        "RefreshPanels__13StorageWindowFv": "RefreshStoragePanels",
+        "BagPages__13StorageWindowFv": "GetStorageBagPageCount",
+        "BagCapacity__13StorageWindowFv": "GetStorageBagCapacity",
+        "PositionIcons__13StorageWindowFP11StorageIconP12StoragePointP12StoragePoint": "PositionStorageIcons",
+        "InitializeBox__13StorageWindowFP3Agc": "InitializeStorageBoxPanel",
+        "InitializeBag__13StorageWindowFP3Agc": "InitializeStorageBagPanel",
+        "UpdatePageArrows__13StorageWindowFUlUl": "UpdateStorageArrowPresses",
+        "@1004@19956@Register__8CropPageFv": "fn_2_13DC4",
+        "UpdateAnimations__13StorageWindowFv": "UpdateStorageAnimations",
+        "HandleInput__13StorageWindowFUlUl": "HandleStorageInput",
+        "@1004@19956@Initialize__8CropPageFP3Agc": "fn_2_13DD8",
+        "Draw__13StorageWindowFUl": "SkipStorageWindowDraw",
+        "BeginUpdate__13StorageWindowFUl": "UpdateStorageWindow",
+        "@1004@19956@__dt__8CropPageFv": "fn_2_13DEC",
+        "Description__8CropPageFv": "GetCropPageDescriptionId",
+        "Label__8CropPageFv": "GetCropPageLabelId",
+        "Previous__8CropPageFv": "OnCropPageZButton",
+        "Next__8CropPageFv": "RequestCropPageTransition",
+        "ChangeTab__8CropPageFl": "ChangeCropPageTab",
+        "Switch__8CropPageFl": "SelectCropPageTab",
+        "PageCount__8CropPageFv": "GetCropShipmentPageCount",
+        "Capacity__8CropPageFv": "GetCropShipmentCapacity",
+        "Accepts__8CropPageFl": "CropPageAcceptsItem",
+        "SelectItem__8CropPageFl": "SelectCropPageItem",
+        "Register__8CropPageFv": "RegisterCropPageWidgets",
+        "Initialize__8CropPageFP3Agc": "InitializeCropPage",
+        "__dt__8CropPageFv": "DestroyCropPage"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

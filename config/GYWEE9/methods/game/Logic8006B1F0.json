@@ -1,0 +1,42 @@
+{
+  "source": "game/methods/Logic8006B1F0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8006B1F0": {
+      "symbols": [
+        "InitializeResidentMovementSpeed"
+      ],
+      "imports": {
+        "__ct__14Class_802A8E0CFl": "fn_801482F0",
+        "@102": "lbl_8034A504",
+        "@103": "lbl_8034A508",
+        "__vt__14Class_802A8E0C": "lbl_802A8E0C",
+        "@104": "lbl_8034A510"
+      }
+    },
+    "Constants_8034A504": {
+      "symbols": [
+        "@102",
+        "@103"
+      ],
+      "exports": {
+        "@102": "lbl_8034A504",
+        "@103": "lbl_8034A508"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Constants_8034A510": {
+      "symbols": [
+        "@104"
+      ],
+      "exports": {
+        "@104": "lbl_8034A510"
+      }
+    }
+  }
+}

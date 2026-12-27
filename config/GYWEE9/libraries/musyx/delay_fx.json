@@ -1,0 +1,10 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/Delay/delay_fx.c",
+  "units": {
+    "delay_fx": {
+      "symbols": [
+        "sndAuxCallbackDelay"
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "source": "wlp2/methods/Logic0001F778.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0001F778": {
+      "symbols": [
+        "AssignRoomCharacterSlot"
+      ]
+    },
+    "Logic_0001F7C4": {
+      "symbols": [
+        "InitializeRoomCharacterPlacement"
+      ]
+    },
+    "Logic_0001F874": {
+      "symbols": [
+        "SetRoomCharacterInteractionFlag"
+      ],
+      "imports": {
+        "__vt__8RoomFlag": "lbl_3_data_3508"
+      }
+    },
+    "Logic_0001FAC4": {
+      "symbols": [
+        "BeginRoomCharacterTurnToPlayer"
+      ]
+    },
+    "Logic_0001FBFC": {
+      "symbols": [
+        "ShowRoomCharacterDialogue"
+      ]
+    },
+    "Logic_000211FC": {
+      "symbols": [
+        "HandleRoomPropPlacement"
+      ]
+    },
+    "RoomActorStarts": {
+      "symbols": [
+        "lbl_3_rodata_1AE8"
+      ]
+    }
+  }
+}

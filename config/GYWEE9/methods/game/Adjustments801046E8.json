@@ -1,0 +1,15 @@
+{
+  "source": "game/methods/Adjustments801046E8.cpp",
+  "units": {
+    "Adjustments_801046E8": {
+      "symbols": [
+        "RevealWideMessageGlyph"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-opt noprop"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "source": "libs/mkdd/libs/dolphin/os/OSReset.c",
+  "units": {
+    "OSReset": {
+      "symbols": [
+        "OSRegisterResetFunction",
+        "Reset",
+        "__OSDoHotReset",
+        "OSResetSystem",
+        "OSGetResetCode"
+      ],
+      "imports": {
+        "ResetFunctionQueue": "ResetFunctionQueue",
+        "bootThisDol": "bootThisDol"
+      }
+    },
+    "OSReset_sbss_80349648": {
+      "symbols": [
+        "ResetFunctionQueue",
+        "bootThisDol"
+      ],
+      "exports": {
+        "ResetFunctionQueue": "ResetFunctionQueue",
+        "bootThisDol": "bootThisDol"
+      }
+    }
+  }
+}

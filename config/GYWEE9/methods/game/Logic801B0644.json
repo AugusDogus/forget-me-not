@@ -1,0 +1,84 @@
+{
+  "source": "game/methods/Logic801B0644.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_801B0644": {
+      "symbols": [
+        "__ct__14ShaderTileEdgeFv"
+      ],
+      "exports": {
+        "__ct__14ShaderTileEdgeFv": "fn_801B0644"
+      },
+      "imports": {
+        "__vt__10TileShader": "lbl_80299338",
+        "__vt__14ShaderTileEdge": "lbl_802DFC6C"
+      }
+    },
+    "Logic_801B06BC": {
+      "symbols": [
+        "InitializeTileEdgeTexture"
+      ],
+      "imports": {
+        "@73": "lbl_802DFC58",
+        "@74": "lbl_8034BE80",
+        "@75": "lbl_8034BE84",
+        "@76": "lbl_8034BE88",
+        "@77": "lbl_8034BE78",
+        "@78": "lbl_8034BE7C",
+        "tileEdgeStrength": "lbl_80348B78"
+      }
+    },
+    "Logic_801B0954": {
+      "symbols": [
+        "ConfigureTileEdgeStage"
+      ],
+      "imports": {
+        "@74": "lbl_8034BE80",
+        "@84": "lbl_8034BE8C"
+      }
+    },
+    "TileEdgeImage": {
+      "symbols": [
+        "tileEdgeTextureData"
+      ]
+    },
+    "TileEdgeStrength": {
+      "symbols": [
+        "tileEdgeStrength"
+      ],
+      "exports": {
+        "tileEdgeStrength": "lbl_80348B78"
+      }
+    },
+    "Constants_8034BE78": {
+      "symbols": [
+        "@77",
+        "@78",
+        "@74",
+        "@75",
+        "@76",
+        "@84"
+      ],
+      "exports": {
+        "@77": "lbl_8034BE78",
+        "@78": "lbl_8034BE7C",
+        "@74": "lbl_8034BE80",
+        "@75": "lbl_8034BE84",
+        "@76": "lbl_8034BE88",
+        "@84": "lbl_8034BE8C"
+      }
+    },
+    "ShaderTileEdgeName": {
+      "symbols": [
+        "@73"
+      ],
+      "exports": {
+        "@73": "lbl_802DFC58"
+      }
+    }
+  }
+}

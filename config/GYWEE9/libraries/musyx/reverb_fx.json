@@ -1,0 +1,11 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/StdReverb/reverb_fx.c",
+  "units": {
+    "reverb_fx": {
+      "symbols": [
+        "sndAuxCallbackReverbHI",
+        "sndAuxCallbackPrepareReverbHI"
+      ]
+    }
+  }
+}

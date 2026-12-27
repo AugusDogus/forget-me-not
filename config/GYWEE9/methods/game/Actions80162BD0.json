@@ -1,0 +1,51 @@
+{
+  "source": "game/methods/Actions80162BD0.cpp",
+  "units": {
+    "Actions_80162BD0": {
+      "symbols": [
+        "EnterCarriedCatState"
+      ]
+    },
+    "Actions_80163C40": {
+      "symbols": [
+        "AdvanceCatOfferOrJump",
+        "AdvanceCatPickupOrPutDown"
+      ]
+    },
+    "Actions_80169F20": {
+      "symbols": [
+        "CheckDogCarryLimit"
+      ]
+    },
+    "Actions_8016B3A8": {
+      "symbols": [
+        "FinishDogRunToRestArea"
+      ]
+    },
+    "Actions_8016B5C0": {
+      "symbols": [
+        "FinishDogWalkToRestSpot"
+      ]
+    },
+    "Actions_8016B7D0": {
+      "symbols": [
+        "FinishDogWalkFromRestSpot"
+      ]
+    },
+    "Actions_8016BB98": {
+      "symbols": [
+        "AdvanceDogRunToPlayer",
+        "FinishDogRunToPlayer"
+      ]
+    },
+    "Actions_8016C790": {
+      "symbols": [
+        "AdvanceDogReactionOrJump",
+        "AdvanceDogPickupOrPlacement"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

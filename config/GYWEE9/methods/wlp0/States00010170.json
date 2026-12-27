@@ -1,0 +1,55 @@
+{
+  "source": "wlp0/methods/States00010170.cpp",
+  "units": {
+    "States_00010170": {
+      "symbols": [
+        "EnterDrinkGuideState",
+        "UpdateDrinkGuide"
+      ],
+      "imports": {
+        "objectSyoDrinkTable1": "lbl_1_data_15E4",
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "States_0001211C": {
+      "symbols": [
+        "EnterBoardDisplayState",
+        "UpdateBoardDisplay"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "States_00012518": {
+      "symbols": [
+        "ResumeBoardDisplay"
+      ]
+    },
+    "States_000125F0": {
+      "symbols": [
+        "UpdateBoardStartOverlay"
+      ]
+    },
+    "States_000126CC": {
+      "symbols": [
+        "UpdateBoardTimeoutOverlay"
+      ]
+    },
+    "States_000127A8": {
+      "symbols": [
+        "UpdateBoardCompletionOverlay"
+      ]
+    },
+    "States_00012E50": {
+      "symbols": [
+        "UpdateBoardTileBlink"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "source": "libs/kar/src/sysdolphin/perf.c",
+  "units": {
+    "perf": {
+      "symbols": [
+        "HSD_PerfCountEnvelopeBlending"
+      ],
+      "imports": {
+        "HSD_PerfCurrentStat": "lbl_802E79F0",
+        "PerfAssertCount": "lbl_80348EF8",
+        "PerfSourceFile": "lbl_80348EF0"
+      }
+    },
+    "perf_data_802E79F0": {
+      "symbols": [
+        "HSD_PerfCurrentStat"
+      ],
+      "exports": {
+        "HSD_PerfCurrentStat": "lbl_802E79F0"
+      }
+    },
+    "perf_sdata_80348EF0": {
+      "symbols": [
+        "PerfSourceFile",
+        "PerfAssertCount"
+      ],
+      "exports": {
+        "PerfSourceFile": "lbl_80348EF0",
+        "PerfAssertCount": "lbl_80348EF8"
+      },
+      "align": {
+        "PerfAssertCount": 4
+      }
+    }
+  }
+}

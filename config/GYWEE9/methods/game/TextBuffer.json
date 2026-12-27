@@ -1,0 +1,27 @@
+{
+  "source": "game/TextBuffer.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-i libs/xd/include/libc"
+  ],
+  "units": {
+    "TextBuffer": {
+      "symbols": [
+        "PrintText",
+        "AppendText"
+      ],
+      "imports": {
+        "activeBuffer": "lbl_80349508"
+      }
+    },
+    "ActiveTextBuffer": {
+      "symbols": [
+        "activeBuffer"
+      ],
+      "exports": {
+        "activeBuffer": "lbl_80349508"
+      }
+    }
+  }
+}

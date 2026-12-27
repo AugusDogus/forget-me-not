@@ -1,0 +1,70 @@
+{
+  "source": "game/methods/Logic80007114.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80007114": {
+      "symbols": [
+        "__ct__20MapItemObjectManagerFv"
+      ],
+      "exports": {
+        "__ct__20MapItemObjectManagerFv": "fn_80007114"
+      },
+      "imports": {
+        "...bss.0": "lbl_802E8E60"
+      }
+    },
+    "Logic_800071E8": {
+      "symbols": [
+        "__dt__20MapItemObjectManagerFv"
+      ],
+      "exports": {
+        "__dt__20MapItemObjectManagerFv": "fn_800071E8"
+      },
+      "imports": {
+        "...bss.0": "lbl_802E8E60"
+      }
+    },
+    "Logic_80007274": {
+      "symbols": [
+        "SpawnRoomMapItems",
+        "@117"
+      ],
+      "exports": {
+        "@117": "lbl_80297228"
+      }
+    },
+    "Logic_80007978": {
+      "symbols": [
+        "__sinit_Logic80007114_cpp",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_Logic80007114_cpp": "fn_80007978"
+      },
+      "imports": {
+        "...bss.0": "lbl_802E8E60",
+        "__ct__8ItemPoolFv": "ConstructRingBuffer",
+        "__dt__8ItemPoolFv": "DestroyObjectPool"
+      },
+      "align": {
+        ".ctors": 4
+      }
+    },
+    "MapItemStorage": {
+      "symbols": [
+        ".bss"
+      ],
+      "exports": {
+        "@35": "lbl_802E8E60",
+        "items": "mapItemObjectPool",
+        "@36": "lbl_802E8E90",
+        "drops": "lbl_802E8E9C",
+        "@37": "lbl_802E8EC0",
+        "models": "lbl_802E8ECC"
+      }
+    }
+  }
+}

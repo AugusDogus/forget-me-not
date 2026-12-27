@@ -1,0 +1,16 @@
+{
+  "source": "libs/mkdd/libs/dolphin/thp/THPAudio.c",
+  "units": {
+    "THPAudio": {
+      "symbols": [
+        "THPAudioDecode",
+        "__THPAudioGetNewSample",
+        "__THPAudioInitialize"
+      ],
+      "exports": {
+        "__THPAudioGetNewSample": "__THPAudioGetNewSample",
+        "__THPAudioInitialize": "__THPAudioInitialize"
+      }
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "source": "game/methods/Logic80027144.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80027144": {
+      "symbols": [
+        "__ct__10RoomObjectFl"
+      ],
+      "exports": {
+        "__ct__10RoomObjectFl": "fn_80027144"
+      },
+      "imports": {
+        "__vt__22ListNode<10RoomObject>": "lbl_8029BE34",
+        "__vt__10RoomObject": "lbl_8029BDC8",
+        "__vt__10BitMask<1>": "__vt__10BitMask<3>",
+        "__vt__9RoomFlags": "lbl_8029BE28"
+      }
+    },
+    "Logic_800273BC": {
+      "symbols": [
+        "__dt__10RoomObjectFv"
+      ],
+      "exports": {
+        "__dt__10RoomObjectFv": "DestroyRoomObject"
+      },
+      "imports": {
+        "__vt__10RoomObject": "lbl_8029BDC8",
+        "__vt__9RoomFlags": "lbl_8029BE28",
+        "__vt__10BitMask<1>": "__vt__10BitMask<3>",
+        "__vt__22ListNode<10RoomObject>": "lbl_8029BE34",
+        "Detach__22ListNode<10RoomObject>Fv": "DetachRoomObject",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "Logic_8002758C": {
+      "symbols": [
+        "SetRoomObjectAnimationRate"
+      ]
+    },
+    "Logic_800275FC": {
+      "symbols": [
+        "RewindRoomObjectAnimation"
+      ]
+    },
+    "Logic_800276CC": {
+      "symbols": [
+        "BeginUpdate__10RoomObjectFUl"
+      ],
+      "exports": {
+        "BeginUpdate__10RoomObjectFUl": "fn_800276CC"
+      }
+    },
+    "Logic_800277F0": {
+      "symbols": [
+        "Draw__10RoomObjectFUl"
+      ],
+      "exports": {
+        "Draw__10RoomObjectFUl": "DrawRoomObject"
+      }
+    },
+    "Logic_800278C8": {
+      "symbols": [
+        "DrawRoomObjectModel"
+      ]
+    },
+    "Logic_8002796C": {
+      "symbols": [
+        "DrawRoomObjectGeometry"
+      ],
+      "imports": {
+        "@223": "lbl_8034A0D8"
+      }
+    },
+    "Logic_80027A4C": {
+      "symbols": [
+        "__ct__11RoomObjectsFv"
+      ],
+      "exports": {
+        "__ct__11RoomObjectsFv": "fn_80027A4C"
+      },
+      "imports": {
+        "__vt__27IntrusiveList<10RoomObject>": "lbl_8029BDBC",
+        "__vt__22ListNode<10RoomObject>": "lbl_8029BE34",
+        "InsertAfter__22ListNode<10RoomObject>FP22ListNode<10RoomObject>": "fn_80027DB0",
+        "__vt__11RoomObjects": "lbl_8029BDB0"
+      }
+    },
+    "Logic_80027AD8": {
+      "symbols": [
+        "__dt__11RoomObjectsFv"
+      ],
+      "exports": {
+        "__dt__11RoomObjectsFv": "fn_80027AD8"
+      },
+      "imports": {
+        "__vt__11RoomObjects": "lbl_8029BDB0",
+        "__vt__27IntrusiveList<10RoomObject>": "lbl_8029BDBC",
+        "ClearLinks__27IntrusiveList<10RoomObject>Fv": "ClearRoomObjectLinks",
+        "__vt__22ListNode<10RoomObject>": "lbl_8029BE34",
+        "Detach__22ListNode<10RoomObject>Fv": "DetachRoomObject"
+      }
+    },
+    "Logic_80027B98": {
+      "symbols": [
+        "DeleteRoomObjects"
+      ]
+    },
+    "Logic_80027C00": {
+      "symbols": [
+        "CreateRoomObject"
+      ],
+      "imports": {
+        "@306": "lbl_8029BDA0",
+        "__ct__10RoomObjectFl": "fn_80027144",
+        "Append__27IntrusiveList<10RoomObject>FP22ListNode<10RoomObject>": "fn_80027E4C"
+      }
+    },
+    "Logic_80027C90": {
+      "symbols": [
+        "FindRoomObjectById"
+      ]
+    },
+    "RoomObjectTables": {
+      "symbols": [
+        "@306",
+        "__vt__11RoomObjects",
+        "__vt__27IntrusiveList<10RoomObject>",
+        "__vt__10RoomObject",
+        "__vt__9RoomFlags",
+        "__vt__22ListNode<10RoomObject>"
+      ],
+      "exports": {
+        "@306": "lbl_8029BDA0",
+        "__vt__11RoomObjects": "lbl_8029BDB0",
+        "__vt__27IntrusiveList<10RoomObject>": "lbl_8029BDBC",
+        "__vt__10RoomObject": "lbl_8029BDC8",
+        "__vt__9RoomFlags": "lbl_8029BE28",
+        "__vt__22ListNode<10RoomObject>": "lbl_8029BE34"
+      },
+      "imports": {
+        "__dt__11RoomObjectsFv": "fn_80027AD8",
+        "__dt__27IntrusiveList<10RoomObject>Fv": "fn_80027D1C",
+        "__dt__10RoomObjectFv": "DestroyRoomObject",
+        "BeginUpdate__10RoomObjectFUl": "fn_800276CC",
+        "@24@__dt__10RoomObjectFv": "fn_80027F08",
+        "@24@Draw__10RoomObjectFUl": "fn_80027F00",
+        "@48@__dt__10RoomObjectFv": "fn_80027F10",
+        "@72@__dt__10RoomObjectFv": "fn_80027F18",
+        "@76@__dt__10RoomObjectFv": "fn_80027F20",
+        "Draw__10RoomObjectFUl": "DrawRoomObject",
+        "__dt__9RoomFlagsFv": "fn_8002733C",
+        "__dt__22ListNode<10RoomObject>Fv": "fn_80027CC0"
+      },
+      "align": {
+        "__vt__11RoomObjects": 4
+      }
+    },
+    "Constants_8034A0D8": {
+      "symbols": [
+        "@223"
+      ],
+      "exports": {
+        "@223": "lbl_8034A0D8"
+      }
+    }
+  }
+}

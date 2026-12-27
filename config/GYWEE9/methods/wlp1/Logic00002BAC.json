@@ -1,0 +1,500 @@
+{
+  "source": "wlp1/methods/Logic00002BAC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00002BAC": {
+      "symbols": [
+        "__dt__Q213RucksackPages7DigsiteFv"
+      ],
+      "exports": {
+        "__dt__Q213RucksackPages7DigsiteFv": "DestroyDigsiteMenu"
+      },
+      "imports": {
+        "__vt__Q213RucksackPages7Digsite": "lbl_2_data_354",
+        "__dt__Q213RucksackPages4MenuFv": "fn_800F18B8",
+        "__dt__Q213RucksackPages6DialogFv": "fn_800F1260"
+      }
+    },
+    "Logic_0000429C": {
+      "symbols": [
+        "__ct__Q213RucksackPages7StorageFv"
+      ],
+      "exports": {
+        "__ct__Q213RucksackPages7StorageFv": "fn_2_429C"
+      },
+      "imports": {
+        "__ct__Q213RucksackPages6DialogFv": "fn_800F121C",
+        "__ct__Q213RucksackPages4MenuFv": "fn_800F1610",
+        "__vt__Q213RucksackPages7Storage": "lbl_2_data_500",
+        "__ct__Q213RucksackPages6SpriteFlllll": "ConstructConsoleItem",
+        "__ct__Q213RucksackPages8QuantityFv": "fn_800EC68C",
+        "__ct__Q213RucksackPages3TabFv": "fn_800EC138",
+        "__dt__Q213RucksackPages3TabFv": "DestroyConsoleMenuTab",
+        "__vt__Q213RucksackPages8TabGroup": "lbl_2_data_65C",
+        "Set__Q213RucksackPages8TabGroupFl": "SelectMenuTab"
+      }
+    },
+    "Logic_00004460": {
+      "symbols": [
+        "__dt__Q213RucksackPages7StorageFv"
+      ],
+      "exports": {
+        "__dt__Q213RucksackPages7StorageFv": "DestroySeedInMenu"
+      },
+      "imports": {
+        "__vt__Q213RucksackPages7Storage": "lbl_2_data_500",
+        "__vt__Q213RucksackPages8TabGroup": "lbl_2_data_65C",
+        "__dt__Q213RucksackPages3TabFv": "DestroyConsoleMenuTab",
+        "__dt__Q213RucksackPages8QuantityFv": "fn_800EC9D8",
+        "__dt__Q213RucksackPages6SpriteFv": "DestroyConsoleItem",
+        "__dt__Q213RucksackPages4MenuFv": "fn_800F18B8",
+        "__dt__Q213RucksackPages6DialogFv": "fn_800F1260"
+      }
+    },
+    "Logic_00006774": {
+      "symbols": [
+        "__ct__Q213RucksackPages9InventoryFv"
+      ],
+      "exports": {
+        "__ct__Q213RucksackPages9InventoryFv": "fn_2_6774"
+      },
+      "imports": {
+        "__ct__Q213RucksackPages6DialogFv": "fn_800F121C",
+        "__ct__Q213RucksackPages4MenuFv": "fn_800F1610",
+        "__vt__Q213RucksackPages9Inventory": "lbl_2_data_6E8",
+        "__ct__Q213RucksackPages3TabFv": "fn_800EC138",
+        "__dt__Q213RucksackPages3TabFv": "DestroyConsoleMenuTab",
+        "__vt__Q213RucksackPages8TabGroup": "lbl_2_data_65C",
+        "Set__Q213RucksackPages8TabGroupFl": "SelectMenuTab"
+      }
+    },
+    "Logic_000068E4": {
+      "symbols": [
+        "__dt__Q213RucksackPages9InventoryFv"
+      ],
+      "exports": {
+        "__dt__Q213RucksackPages9InventoryFv": "DestroyCropOutMenu"
+      },
+      "imports": {
+        "__vt__Q213RucksackPages9Inventory": "lbl_2_data_6E8",
+        "__vt__Q213RucksackPages8TabGroup": "lbl_2_data_65C",
+        "__dt__Q213RucksackPages3TabFv": "DestroyConsoleMenuTab",
+        "__dt__Q213RucksackPages4MenuFv": "fn_800F18B8",
+        "__dt__Q213RucksackPages6DialogFv": "fn_800F1260"
+      }
+    },
+    "Logic_000084B4": {
+      "symbols": [
+        "__dt__Q213RucksackPages7CookingFv"
+      ],
+      "exports": {
+        "__dt__Q213RucksackPages7CookingFv": "DestroyCookingMenu"
+      },
+      "imports": {
+        "__vt__Q213RucksackPages7Cooking": "lbl_2_data_894",
+        "__dt__Q213RucksackPages4IconFv": "fn_800EA820",
+        "__dt__Q213RucksackPages4TextFv": "DestroyTextBuffer",
+        "__dt__Q213RucksackPages5LabelFv": "DestroyMenuLabel",
+        "__dt__Q213RucksackPages4MenuFv": "fn_800F18B8",
+        "__dt__Q213RucksackPages6DialogFv": "fn_800F1260"
+      }
+    },
+    "Logic_0000A520": {
+      "symbols": [
+        "__ct__Q213RucksackPages8BreedingFv"
+      ],
+      "exports": {
+        "__ct__Q213RucksackPages8BreedingFv": "fn_2_A520"
+      },
+      "imports": {
+        "__ct__Q213RucksackPages6DialogFv": "fn_800F121C",
+        "__ct__Q213RucksackPages4MenuFv": "fn_800F1610",
+        "__vt__Q213RucksackPages8Breeding": "lbl_2_data_9F0",
+        "__defctor__Q213RucksackPages4IconFv": "ConstructDefaultConsoleIconPanel",
+        "__dt__Q213RucksackPages4IconFv": "fn_800EA820"
+      }
+    },
+    "Logic_0000A628": {
+      "symbols": [
+        "__dt__Q213RucksackPages8BreedingFv"
+      ],
+      "exports": {
+        "__dt__Q213RucksackPages8BreedingFv": "DestroyBreedingPage"
+      },
+      "imports": {
+        "__vt__Q213RucksackPages8Breeding": "lbl_2_data_9F0",
+        "__dt__Q213RucksackPages4IconFv": "fn_800EA820",
+        "__dt__Q213RucksackPages4MenuFv": "fn_800F18B8",
+        "__dt__Q213RucksackPages6DialogFv": "fn_800F1260"
+      }
+    },
+    "Logic_00002BACVtable": {
+      "symbols": [
+        "__vt__Q213RucksackPages7Digsite"
+      ],
+      "exports": {
+        "__vt__Q213RucksackPages7Digsite": "lbl_2_data_354"
+      },
+      "imports": {
+        "Tick__13ScheduledTaskFUl": "SkipConsoleTaskTick",
+        "EndUpdate__13ScheduledTaskFUl": "SkipConsoleTaskEndUpdate",
+        "Unlink__13ScheduledTaskFv": "UnlinkConsoleScheduledTask",
+        "@24@__dt__Q213RucksackPages7DigsiteFv": "fn_2_4100",
+        "@24@Draw__Q213RucksackPages4MenuFUl": "fn_2_40F8",
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "@48@__dt__Q213RucksackPages7DigsiteFv": "fn_2_4108",
+        "LateUpdate__10UpdateTaskFUl": "SkipConsoleTaskLateUpdate",
+        "Unlink__10UpdateTaskFv": "UnlinkConsoleUpdateTask",
+        "@72@__dt__Q213RucksackPages7DigsiteFv": "fn_2_4110",
+        "@21688@32@Close__Q213RucksackPages4MenuFPl": "fn_2_4118",
+        "@21688@32@Open__Q213RucksackPages4MenuFPQ213RucksackPages7Request": "fn_2_412C",
+        "@21688@32@Show__Q213RucksackPages4MenuFllll": "fn_2_4140",
+        "Tick__Q213RucksackPages6DialogFUlUl": "TickMenuDialog",
+        "Start__Q213RucksackPages6DialogFv": "fn_800F12C0",
+        "Cancel__Q213RucksackPages6DialogFv": "CancelMenuDialog",
+        "Queue__Q213RucksackPages6DialogFlll": "QueueMenuDialog",
+        "@21688@32@__dt__Q213RucksackPages7DigsiteFv": "fn_2_4154",
+        "Show__Q213RucksackPages4MenuFllll": "ShowRucksackMessage",
+        "Close__Q213RucksackPages4MenuFPl": "ClearRucksackMessageRequest",
+        "Open__Q213RucksackPages4MenuFPQ213RucksackPages7Request": "HandleRucksackMessageRequest",
+        "OnClose__Q213RucksackPages4MenuFv": "IgnoreRucksackPageClose",
+        "Focus__Q213RucksackPages4MenuFPvb": "SetRucksackSlotFocus",
+        "NextPage__Q213RucksackPages4MenuFv": "SelectNextRucksackPage",
+        "PreviousPage__Q213RucksackPages4MenuFv": "SelectPreviousRucksackPage",
+        "ShowHelp__Q213RucksackPages4MenuFv": "ShowRucksackSlotHelp",
+        "UpdateTabs__Q213RucksackPages4MenuFUlUl": "fn_800F2160",
+        "SetClosing__Q213RucksackPages4MenuFv": "MarkRucksackClosing",
+        "Finish__Q213RucksackPages4MenuFv": "fn_800F20B8",
+        "FadeOut__Q213RucksackPages4MenuFv": "StartRucksackFadeOut",
+        "WaitFadeIn__Q213RucksackPages4MenuFv": "WaitForRucksackFadeIn",
+        "FadeIn__Q213RucksackPages4MenuFv": "StartRucksackFadeIn",
+        "Exchange__Q213RucksackPages4MenuFv": "ExchangeRucksackItems",
+        "UpdatePreview__Q213RucksackPages4MenuFv": "RefreshRucksackEquippedPreview",
+        "UpdateSelection__Q213RucksackPages4MenuFv": "UpdateRucksackSelectionLabel",
+        "Select__Q213RucksackPages4MenuFl": "SelectRucksackSlot",
+        "UpdatePageNumber__Q213RucksackPages4MenuFv": "UpdateRucksackPageNumber",
+        "UpdatePageArrows__Q213RucksackPages4MenuFv": "UpdateRucksackPageArrows",
+        "ShowMarker__Q213RucksackPages4MenuFv": "PlayRucksackStaminaMotion",
+        "GetMarker__Q213RucksackPages4MenuFv": "GetRucksackStaminaMotion",
+        "UpdateMarker__Q213RucksackPages4MenuFv": "TryPlayRucksackFatigueWarning",
+        "Draw__Q213RucksackPages4MenuFUl": "DrawRucksackMenuHook",
+        "BeginUpdate__Q213RucksackPages4MenuFUl": "BeginRucksackMenuUpdate",
+        "FinishClear__Q213RucksackPages7DigsiteFPCl": "IgnoreDigsiteMessageClear",
+        "FinishRequest__Q213RucksackPages7DigsiteFPClPv": "IgnoreDigsiteMessageRequest",
+        "UpdateFocus__Q213RucksackPages7DigsiteFv": "SkipDigsiteFocusUpdate",
+        "UpdateSelectionInput__Q213RucksackPages7DigsiteFv": "UpdateDigsiteSelectionInput",
+        "BeginSelection__Q213RucksackPages7DigsiteFv": "BeginDigsiteSelection",
+        "DrawWidgets__Q213RucksackPages7DigsiteFv": "DrawDigsiteMenuWidgets",
+        "HandleInput__Q213RucksackPages7DigsiteFUlUl": "HandleDigsiteMenuInput",
+        "UpdateWidgets__Q213RucksackPages7DigsiteFv": "UpdateDigsiteMenuWidgets",
+        "BuildSlots__Q213RucksackPages7DigsiteFv": "BuildDigsiteMenuSlots",
+        "CancelSelection__Q213RucksackPages7DigsiteFv": "CancelDigsiteSelection",
+        "SelectHeldItem__Q213RucksackPages7DigsiteFv": "IgnoreDigsiteHeldItemSelection",
+        "SelectItem__Q213RucksackPages7DigsiteFv": "IgnoreDigsiteItemSelection",
+        "ScrollTabs__Q213RucksackPages7DigsiteFl": "IgnoreDigsiteTabScroll",
+        "SelectTab__Q213RucksackPages7DigsiteFv": "IgnoreDigsiteTabSelection",
+        "UpdateItems__Q213RucksackPages7DigsiteFv": "UpdateDigsiteMenuItems",
+        "Pages__Q213RucksackPages7DigsiteFv": "GetDigsiteMenuPageCount",
+        "__dt__Q213RucksackPages7DigsiteFv": "DestroyDigsiteMenu"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_00004460Vtable": {
+      "symbols": [
+        "__vt__Q213RucksackPages7Storage"
+      ],
+      "exports": {
+        "__vt__Q213RucksackPages7Storage": "lbl_2_data_500"
+      },
+      "imports": {
+        "Tick__13ScheduledTaskFUl": "SkipConsoleTaskTick",
+        "EndUpdate__13ScheduledTaskFUl": "SkipConsoleTaskEndUpdate",
+        "Unlink__13ScheduledTaskFv": "UnlinkConsoleScheduledTask",
+        "@24@__dt__Q213RucksackPages7StorageFv": "fn_2_6558",
+        "@24@Draw__Q213RucksackPages4MenuFUl": "fn_2_40F8",
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "@48@__dt__Q213RucksackPages7StorageFv": "fn_2_6560",
+        "LateUpdate__10UpdateTaskFUl": "SkipConsoleTaskLateUpdate",
+        "Unlink__10UpdateTaskFv": "UnlinkConsoleUpdateTask",
+        "@72@__dt__Q213RucksackPages7StorageFv": "fn_2_6568",
+        "@24368@32@Close__Q213RucksackPages4MenuFPl": "fn_2_6570",
+        "@24368@32@Open__Q213RucksackPages4MenuFPQ213RucksackPages7Request": "fn_2_6584",
+        "@24368@32@Show__Q213RucksackPages4MenuFllll": "fn_2_6598",
+        "Tick__Q213RucksackPages6DialogFUlUl": "TickMenuDialog",
+        "Start__Q213RucksackPages6DialogFv": "fn_800F12C0",
+        "Cancel__Q213RucksackPages6DialogFv": "CancelMenuDialog",
+        "Queue__Q213RucksackPages6DialogFlll": "QueueMenuDialog",
+        "@24368@32@__dt__Q213RucksackPages7StorageFv": "fn_2_65AC",
+        "Show__Q213RucksackPages4MenuFllll": "ShowRucksackMessage",
+        "Close__Q213RucksackPages4MenuFPl": "ClearRucksackMessageRequest",
+        "Open__Q213RucksackPages4MenuFPQ213RucksackPages7Request": "HandleRucksackMessageRequest",
+        "OnClose__Q213RucksackPages4MenuFv": "IgnoreRucksackPageClose",
+        "Focus__Q213RucksackPages4MenuFPvb": "SetRucksackSlotFocus",
+        "NextPage__Q213RucksackPages4MenuFv": "SelectNextRucksackPage",
+        "PreviousPage__Q213RucksackPages4MenuFv": "SelectPreviousRucksackPage",
+        "ShowHelp__Q213RucksackPages4MenuFv": "ShowRucksackSlotHelp",
+        "UpdateTabs__Q213RucksackPages4MenuFUlUl": "fn_800F2160",
+        "SetClosing__Q213RucksackPages4MenuFv": "MarkRucksackClosing",
+        "Finish__Q213RucksackPages4MenuFv": "fn_800F20B8",
+        "FadeOut__Q213RucksackPages4MenuFv": "StartRucksackFadeOut",
+        "WaitFadeIn__Q213RucksackPages4MenuFv": "WaitForRucksackFadeIn",
+        "FadeIn__Q213RucksackPages4MenuFv": "StartRucksackFadeIn",
+        "Exchange__Q213RucksackPages4MenuFv": "ExchangeRucksackItems",
+        "UpdatePreview__Q213RucksackPages4MenuFv": "RefreshRucksackEquippedPreview",
+        "UpdateSelection__Q213RucksackPages4MenuFv": "UpdateRucksackSelectionLabel",
+        "Select__Q213RucksackPages4MenuFl": "SelectRucksackSlot",
+        "UpdatePageNumber__Q213RucksackPages4MenuFv": "UpdateRucksackPageNumber",
+        "UpdatePageArrows__Q213RucksackPages4MenuFv": "UpdateRucksackPageArrows",
+        "UpdateItems__Q213RucksackPages4MenuFv": "fn_800F2210",
+        "Pages__Q213RucksackPages4MenuFv": "GetRucksackPageCount",
+        "ShowMarker__Q213RucksackPages4MenuFv": "PlayRucksackStaminaMotion",
+        "GetMarker__Q213RucksackPages4MenuFv": "GetRucksackStaminaMotion",
+        "UpdateMarker__Q213RucksackPages4MenuFv": "TryPlayRucksackFatigueWarning",
+        "Draw__Q213RucksackPages4MenuFUl": "DrawRucksackMenuHook",
+        "BeginUpdate__Q213RucksackPages4MenuFUl": "BeginRucksackMenuUpdate",
+        "FinishClear__Q213RucksackPages7StorageFPCl": "HandleSeedInMessageClose",
+        "FinishRequest__Q213RucksackPages7StorageFPClPv": "ShowSeedInMenuMessage",
+        "UpdateFocus__Q213RucksackPages7StorageFv": "SkipSeedInFocusUpdate",
+        "UpdateSelectionInput__Q213RucksackPages7StorageFv": "UpdateSeedInSelectionInput",
+        "BeginSelection__Q213RucksackPages7StorageFv": "BeginSeedInSelection",
+        "DrawWidgets__Q213RucksackPages7StorageFv": "DrawSeedInMenuWidgets",
+        "HandleInput__Q213RucksackPages7StorageFUlUl": "HandleSeedInMenuInput",
+        "UpdateWidgets__Q213RucksackPages7StorageFv": "UpdateSeedInMenuWidgets",
+        "BuildSlots__Q213RucksackPages7StorageFv": "BuildSeedInMenuSlots",
+        "CancelSelection__Q213RucksackPages7StorageFv": "CancelSeedInSelection",
+        "SelectHeldItem__Q213RucksackPages7StorageFv": "RejectSeedInHeldItemSelection",
+        "SelectItem__Q213RucksackPages7StorageFv": "BeginSeedInQuantitySelection",
+        "ScrollTabs__Q213RucksackPages7StorageFl": "IgnoreSeedInTabScroll",
+        "SelectTab__Q213RucksackPages7StorageFv": "IgnoreSeedInTabSelection",
+        "__dt__Q213RucksackPages7StorageFv": "DestroySeedInMenu"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_000068E4Vtable": {
+      "symbols": [
+        "__vt__Q213RucksackPages9Inventory"
+      ],
+      "exports": {
+        "__vt__Q213RucksackPages9Inventory": "lbl_2_data_6E8"
+      },
+      "imports": {
+        "Tick__13ScheduledTaskFUl": "SkipConsoleTaskTick",
+        "EndUpdate__13ScheduledTaskFUl": "SkipConsoleTaskEndUpdate",
+        "Unlink__13ScheduledTaskFv": "UnlinkConsoleScheduledTask",
+        "@24@__dt__Q213RucksackPages9InventoryFv": "fn_2_82A8",
+        "@24@Draw__Q213RucksackPages4MenuFUl": "fn_2_40F8",
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "@48@__dt__Q213RucksackPages9InventoryFv": "fn_2_82B0",
+        "LateUpdate__10UpdateTaskFUl": "SkipConsoleTaskLateUpdate",
+        "Unlink__10UpdateTaskFv": "UnlinkConsoleUpdateTask",
+        "@72@__dt__Q213RucksackPages9InventoryFv": "fn_2_82B8",
+        "@22624@32@Close__Q213RucksackPages4MenuFPl": "fn_2_82C0",
+        "@22624@32@Open__Q213RucksackPages4MenuFPQ213RucksackPages7Request": "fn_2_82D4",
+        "@22624@32@Show__Q213RucksackPages4MenuFllll": "fn_2_82E8",
+        "Tick__Q213RucksackPages6DialogFUlUl": "TickMenuDialog",
+        "Start__Q213RucksackPages6DialogFv": "fn_800F12C0",
+        "Cancel__Q213RucksackPages6DialogFv": "CancelMenuDialog",
+        "Queue__Q213RucksackPages6DialogFlll": "QueueMenuDialog",
+        "@22624@32@__dt__Q213RucksackPages9InventoryFv": "fn_2_82FC",
+        "Show__Q213RucksackPages4MenuFllll": "ShowRucksackMessage",
+        "Close__Q213RucksackPages4MenuFPl": "ClearRucksackMessageRequest",
+        "Open__Q213RucksackPages4MenuFPQ213RucksackPages7Request": "HandleRucksackMessageRequest",
+        "OnClose__Q213RucksackPages4MenuFv": "IgnoreRucksackPageClose",
+        "Focus__Q213RucksackPages4MenuFPvb": "SetRucksackSlotFocus",
+        "NextPage__Q213RucksackPages4MenuFv": "SelectNextRucksackPage",
+        "PreviousPage__Q213RucksackPages4MenuFv": "SelectPreviousRucksackPage",
+        "ShowHelp__Q213RucksackPages4MenuFv": "ShowRucksackSlotHelp",
+        "UpdateTabs__Q213RucksackPages4MenuFUlUl": "fn_800F2160",
+        "SetClosing__Q213RucksackPages4MenuFv": "MarkRucksackClosing",
+        "Finish__Q213RucksackPages4MenuFv": "fn_800F20B8",
+        "FadeOut__Q213RucksackPages4MenuFv": "StartRucksackFadeOut",
+        "WaitFadeIn__Q213RucksackPages4MenuFv": "WaitForRucksackFadeIn",
+        "FadeIn__Q213RucksackPages4MenuFv": "StartRucksackFadeIn",
+        "Exchange__Q213RucksackPages4MenuFv": "ExchangeRucksackItems",
+        "UpdatePreview__Q213RucksackPages4MenuFv": "RefreshRucksackEquippedPreview",
+        "UpdateSelection__Q213RucksackPages4MenuFv": "UpdateRucksackSelectionLabel",
+        "Select__Q213RucksackPages4MenuFl": "SelectRucksackSlot",
+        "UpdatePageNumber__Q213RucksackPages4MenuFv": "UpdateRucksackPageNumber",
+        "UpdatePageArrows__Q213RucksackPages4MenuFv": "UpdateRucksackPageArrows",
+        "UpdateItems__Q213RucksackPages4MenuFv": "fn_800F2210",
+        "Pages__Q213RucksackPages4MenuFv": "GetRucksackPageCount",
+        "ShowMarker__Q213RucksackPages4MenuFv": "PlayRucksackStaminaMotion",
+        "GetMarker__Q213RucksackPages4MenuFv": "GetRucksackStaminaMotion",
+        "UpdateMarker__Q213RucksackPages4MenuFv": "TryPlayRucksackFatigueWarning",
+        "Draw__Q213RucksackPages4MenuFUl": "DrawRucksackMenuHook",
+        "BeginUpdate__Q213RucksackPages4MenuFUl": "BeginRucksackMenuUpdate",
+        "FinishClear__Q213RucksackPages9InventoryFPCl": "HandleCropOutMessageClose",
+        "FinishRequest__Q213RucksackPages9InventoryFPClPv": "ShowCropOutMenuMessage",
+        "UpdateFocus__Q213RucksackPages9InventoryFv": "SkipCropOutFocusUpdate",
+        "UpdateSelectionInput__Q213RucksackPages9InventoryFv": "UpdateCropOutSelectionInput",
+        "BeginSelection__Q213RucksackPages9InventoryFv": "BeginCropOutSelection",
+        "DrawWidgets__Q213RucksackPages9InventoryFv": "DrawCropOutMenuWidgets",
+        "HandleInput__Q213RucksackPages9InventoryFUlUl": "HandleCropOutMenuInput",
+        "UpdateWidgets__Q213RucksackPages9InventoryFv": "UpdateCropOutMenuWidgets",
+        "BuildSlots__Q213RucksackPages9InventoryFv": "BuildCropOutMenuSlots",
+        "CancelSelection__Q213RucksackPages9InventoryFv": "CancelCropOutSelection",
+        "SelectHeldItem__Q213RucksackPages9InventoryFv": "RejectCropOutHeldItemSelection",
+        "SelectItem__Q213RucksackPages9InventoryFv": "SelectCropOutItem",
+        "ScrollTabs__Q213RucksackPages9InventoryFl": "IgnoreCropOutTabScroll",
+        "SelectTab__Q213RucksackPages9InventoryFv": "IgnoreCropOutTabSelection",
+        "__dt__Q213RucksackPages9InventoryFv": "DestroyCropOutMenu"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_000084B4Vtable": {
+      "symbols": [
+        "__vt__Q213RucksackPages7Cooking"
+      ],
+      "exports": {
+        "__vt__Q213RucksackPages7Cooking": "lbl_2_data_894"
+      },
+      "imports": {
+        "Tick__13ScheduledTaskFUl": "SkipConsoleTaskTick",
+        "EndUpdate__13ScheduledTaskFUl": "SkipConsoleTaskEndUpdate",
+        "Unlink__13ScheduledTaskFv": "UnlinkConsoleScheduledTask",
+        "@24@__dt__Q213RucksackPages7CookingFv": "fn_2_A4A8",
+        "@24@Draw__Q213RucksackPages4MenuFUl": "fn_2_40F8",
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "@48@__dt__Q213RucksackPages7CookingFv": "fn_2_A4B0",
+        "LateUpdate__10UpdateTaskFUl": "SkipConsoleTaskLateUpdate",
+        "Unlink__10UpdateTaskFv": "UnlinkConsoleUpdateTask",
+        "@72@__dt__Q213RucksackPages7CookingFv": "fn_2_A4B8",
+        "@24316@32@Close__Q213RucksackPages4MenuFPl": "fn_2_A4C0",
+        "@24316@32@Open__Q213RucksackPages4MenuFPQ213RucksackPages7Request": "fn_2_A4D4",
+        "@24316@32@Show__Q213RucksackPages4MenuFllll": "fn_2_A4E8",
+        "Tick__Q213RucksackPages6DialogFUlUl": "TickMenuDialog",
+        "Start__Q213RucksackPages6DialogFv": "fn_800F12C0",
+        "Cancel__Q213RucksackPages6DialogFv": "CancelMenuDialog",
+        "Queue__Q213RucksackPages6DialogFlll": "QueueMenuDialog",
+        "@24316@32@__dt__Q213RucksackPages7CookingFv": "fn_2_A4FC",
+        "Show__Q213RucksackPages4MenuFllll": "ShowRucksackMessage",
+        "Close__Q213RucksackPages4MenuFPl": "ClearRucksackMessageRequest",
+        "Open__Q213RucksackPages4MenuFPQ213RucksackPages7Request": "HandleRucksackMessageRequest",
+        "Focus__Q213RucksackPages4MenuFPvb": "SetRucksackSlotFocus",
+        "NextPage__Q213RucksackPages4MenuFv": "SelectNextRucksackPage",
+        "PreviousPage__Q213RucksackPages4MenuFv": "SelectPreviousRucksackPage",
+        "ShowHelp__Q213RucksackPages4MenuFv": "ShowRucksackSlotHelp",
+        "UpdateTabs__Q213RucksackPages4MenuFUlUl": "fn_800F2160",
+        "SetClosing__Q213RucksackPages4MenuFv": "MarkRucksackClosing",
+        "Finish__Q213RucksackPages4MenuFv": "fn_800F20B8",
+        "FadeOut__Q213RucksackPages4MenuFv": "StartRucksackFadeOut",
+        "WaitFadeIn__Q213RucksackPages4MenuFv": "WaitForRucksackFadeIn",
+        "FadeIn__Q213RucksackPages4MenuFv": "StartRucksackFadeIn",
+        "Exchange__Q213RucksackPages4MenuFv": "ExchangeRucksackItems",
+        "UpdatePreview__Q213RucksackPages4MenuFv": "RefreshRucksackEquippedPreview",
+        "UpdateSelection__Q213RucksackPages4MenuFv": "UpdateRucksackSelectionLabel",
+        "Select__Q213RucksackPages4MenuFl": "SelectRucksackSlot",
+        "UpdatePageNumber__Q213RucksackPages4MenuFv": "UpdateRucksackPageNumber",
+        "UpdatePageArrows__Q213RucksackPages4MenuFv": "UpdateRucksackPageArrows",
+        "UpdateItems__Q213RucksackPages4MenuFv": "fn_800F2210",
+        "Pages__Q213RucksackPages4MenuFv": "GetRucksackPageCount",
+        "ShowMarker__Q213RucksackPages4MenuFv": "PlayRucksackStaminaMotion",
+        "GetMarker__Q213RucksackPages4MenuFv": "GetRucksackStaminaMotion",
+        "UpdateMarker__Q213RucksackPages4MenuFv": "TryPlayRucksackFatigueWarning",
+        "Draw__Q213RucksackPages4MenuFUl": "DrawRucksackMenuHook",
+        "BeginUpdate__Q213RucksackPages4MenuFUl": "BeginRucksackMenuUpdate",
+        "FinishClear__Q213RucksackPages7CookingFPCl": "HandleCookingPromptResult",
+        "FinishRequest__Q213RucksackPages7CookingFPClPv": "ShowCookingMenuPrompt",
+        "UpdateFocus__Q213RucksackPages7CookingFv": "SkipCookingFocusUpdate",
+        "UpdateSelectionInput__Q213RucksackPages7CookingFv": "UpdateCookingSelectionInput",
+        "BeginSelection__Q213RucksackPages7CookingFv": "BeginCookingSelection",
+        "DrawWidgets__Q213RucksackPages7CookingFv": "DrawCookingMenuWidgets",
+        "HandleInput__Q213RucksackPages7CookingFUlUl": "HandleCookingMenuInput",
+        "UpdateWidgets__Q213RucksackPages7CookingFv": "UpdateCookingMenuWidgets",
+        "BuildSlots__Q213RucksackPages7CookingFv": "BuildCookingMenuSlots",
+        "CancelSelection__Q213RucksackPages7CookingFv": "CancelCookingSelection",
+        "SelectHeldItem__Q213RucksackPages7CookingFv": "IgnoreCookingHeldItemSelection",
+        "SelectItem__Q213RucksackPages7CookingFv": "SelectCookingIngredient",
+        "ScrollTabs__Q213RucksackPages7CookingFl": "IgnoreCookingTabScroll",
+        "SelectTab__Q213RucksackPages7CookingFv": "IgnoreCookingTabSelection",
+        "OnClose__Q213RucksackPages7CookingFv": "FinalizeCookingMenuResult",
+        "__dt__Q213RucksackPages7CookingFv": "DestroyCookingMenu"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_0000A628Vtable": {
+      "symbols": [
+        "__vt__Q213RucksackPages8Breeding"
+      ],
+      "exports": {
+        "__vt__Q213RucksackPages8Breeding": "lbl_2_data_9F0"
+      },
+      "imports": {
+        "Tick__13ScheduledTaskFUl": "SkipConsoleTaskTick",
+        "EndUpdate__13ScheduledTaskFUl": "SkipConsoleTaskEndUpdate",
+        "Unlink__13ScheduledTaskFv": "UnlinkConsoleScheduledTask",
+        "@24@__dt__Q213RucksackPages8BreedingFv": "fn_2_C494",
+        "@24@Draw__Q213RucksackPages4MenuFUl": "fn_2_40F8",
+        "Unlink__8DrawTaskFv": "UnlinkConsoleDrawTask",
+        "@48@__dt__Q213RucksackPages8BreedingFv": "fn_2_C49C",
+        "LateUpdate__10UpdateTaskFUl": "SkipConsoleTaskLateUpdate",
+        "Unlink__10UpdateTaskFv": "UnlinkConsoleUpdateTask",
+        "@72@__dt__Q213RucksackPages8BreedingFv": "fn_2_C4A4",
+        "@22872@32@Close__Q213RucksackPages4MenuFPl": "fn_2_C4AC",
+        "@22872@32@Open__Q213RucksackPages4MenuFPQ213RucksackPages7Request": "fn_2_C4C0",
+        "@22872@32@Show__Q213RucksackPages4MenuFllll": "fn_2_C4D4",
+        "Tick__Q213RucksackPages6DialogFUlUl": "TickMenuDialog",
+        "Start__Q213RucksackPages6DialogFv": "fn_800F12C0",
+        "Cancel__Q213RucksackPages6DialogFv": "CancelMenuDialog",
+        "Queue__Q213RucksackPages6DialogFlll": "QueueMenuDialog",
+        "@22872@32@__dt__Q213RucksackPages8BreedingFv": "fn_2_C4E8",
+        "Show__Q213RucksackPages4MenuFllll": "ShowRucksackMessage",
+        "Close__Q213RucksackPages4MenuFPl": "ClearRucksackMessageRequest",
+        "Open__Q213RucksackPages4MenuFPQ213RucksackPages7Request": "HandleRucksackMessageRequest",
+        "Focus__Q213RucksackPages4MenuFPvb": "SetRucksackSlotFocus",
+        "NextPage__Q213RucksackPages4MenuFv": "SelectNextRucksackPage",
+        "PreviousPage__Q213RucksackPages4MenuFv": "SelectPreviousRucksackPage",
+        "ShowHelp__Q213RucksackPages4MenuFv": "ShowRucksackSlotHelp",
+        "UpdateTabs__Q213RucksackPages4MenuFUlUl": "fn_800F2160",
+        "SetClosing__Q213RucksackPages4MenuFv": "MarkRucksackClosing",
+        "Finish__Q213RucksackPages4MenuFv": "fn_800F20B8",
+        "FadeOut__Q213RucksackPages4MenuFv": "StartRucksackFadeOut",
+        "WaitFadeIn__Q213RucksackPages4MenuFv": "WaitForRucksackFadeIn",
+        "FadeIn__Q213RucksackPages4MenuFv": "StartRucksackFadeIn",
+        "Exchange__Q213RucksackPages4MenuFv": "ExchangeRucksackItems",
+        "UpdatePreview__Q213RucksackPages4MenuFv": "RefreshRucksackEquippedPreview",
+        "UpdateSelection__Q213RucksackPages4MenuFv": "UpdateRucksackSelectionLabel",
+        "Select__Q213RucksackPages4MenuFl": "SelectRucksackSlot",
+        "UpdatePageNumber__Q213RucksackPages4MenuFv": "UpdateRucksackPageNumber",
+        "UpdatePageArrows__Q213RucksackPages4MenuFv": "UpdateRucksackPageArrows",
+        "UpdateItems__Q213RucksackPages4MenuFv": "fn_800F2210",
+        "Pages__Q213RucksackPages4MenuFv": "GetRucksackPageCount",
+        "ShowMarker__Q213RucksackPages4MenuFv": "PlayRucksackStaminaMotion",
+        "GetMarker__Q213RucksackPages4MenuFv": "GetRucksackStaminaMotion",
+        "UpdateMarker__Q213RucksackPages4MenuFv": "TryPlayRucksackFatigueWarning",
+        "Draw__Q213RucksackPages4MenuFUl": "DrawRucksackMenuHook",
+        "BeginUpdate__Q213RucksackPages4MenuFUl": "BeginRucksackMenuUpdate",
+        "FinishClear__Q213RucksackPages8BreedingFPCl": "ResolveBreedingPrompt",
+        "FinishRequest__Q213RucksackPages8BreedingFPClPv": "ShowBreedingPrompt",
+        "UpdateFocus__Q213RucksackPages8BreedingFv": "IgnoreBreedingFocusUpdate",
+        "UpdateSelectionInput__Q213RucksackPages8BreedingFv": "UpdateBreedingSelectionInput",
+        "BeginSelection__Q213RucksackPages8BreedingFv": "BeginBreedingSelection",
+        "DrawWidgets__Q213RucksackPages8BreedingFv": "DrawBreedingWidgets",
+        "HandleInput__Q213RucksackPages8BreedingFUlUl": "HandleBreedingInput",
+        "UpdateWidgets__Q213RucksackPages8BreedingFv": "UpdateBreedingWidgets",
+        "BuildSlots__Q213RucksackPages8BreedingFv": "BuildBreedingSlots",
+        "CancelSelection__Q213RucksackPages8BreedingFv": "CancelBreedingSelection",
+        "SelectHeldItem__Q213RucksackPages8BreedingFv": "IgnoreBreedingHeldItem",
+        "SelectItem__Q213RucksackPages8BreedingFv": "SelectBreedingItem",
+        "ScrollTabs__Q213RucksackPages8BreedingFl": "IgnoreBreedingTabScroll",
+        "SelectTab__Q213RucksackPages8BreedingFv": "IgnoreBreedingTabSelection",
+        "OnClose__Q213RucksackPages8BreedingFv": "CloseBreedingSelection",
+        "__dt__Q213RucksackPages8BreedingFv": "DestroyBreedingPage"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

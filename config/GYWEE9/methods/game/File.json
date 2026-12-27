@@ -1,0 +1,57 @@
+{
+  "source": "game/File.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "File": {
+      "symbols": [
+        "__ct__4FileFPCc",
+        "__dt__4FileFv",
+        "Open__4FileFPCcQ211FileManager6Source",
+        "Close__4FileFv",
+        "Read__4FileFPv",
+        "ReadAsync__4FileFPv",
+        "WriteAsync__4FileFPv",
+        "Size__4FileFv",
+        "Complete__4FileFP7DvdFilel10DvdCommand",
+        "Complete__4FileFl",
+        "__ct__11FileManagerFv",
+        "__dt__11FileManagerFv",
+        "Load__11FileManagerFPCc",
+        "Read__11FileManagerFPCcPv",
+        "Release__11FileManagerFPv",
+        "Exists__11FileManagerFPCcQ211FileManager6Source",
+        "Size__11FileManagerFPCc",
+        "Locate__11FileManagerFPCc",
+        "Allocate__11FileManagerFUlPCc",
+        "AllocateBlock__11FileManagerFUlPCc",
+        "IsBlock__11FileManagerFPv",
+        "__dt__12AramCallbackFv",
+        "@4@Complete__4FileFl",
+        "@4@__dt__4FileFv",
+        "fileSource",
+        "__vt__11FileManager",
+        "__vt__4File",
+        "__vt__12AramCallback"
+      ],
+      "align": {
+        ".data": 8,
+        "__vt__11FileManager": 4
+      },
+      "imports": {
+        "__ct__9LoadQueueFv": "__ct__9LoadQueueFv"
+      },
+      "exports": {
+        "@4@Complete__4FileFl": "fn_80190FC0",
+        "@4@__dt__4FileFv": "fn_80190FC8"
+      }
+    },
+    "FileGlobals": {
+      "symbols": [
+        "gFiles"
+      ],
+      "align": {
+        ".sbss": 4
+      }
+    }
+  }
+}

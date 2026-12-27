@@ -1,0 +1,63 @@
+{
+  "source": "game/methods/Actions800E4854.cpp",
+  "units": {
+    "Actions_800E4854": {
+      "symbols": [
+        "ApplyMenuCaptionName"
+      ]
+    },
+    "Actions_800E4C54": {
+      "symbols": [
+        "SetMenuSeasonLabelDepth"
+      ]
+    },
+    "Actions_800E4CD0": {
+      "symbols": [
+        "DrawMenuSeasonLabel"
+      ]
+    },
+    "Actions_800E51CC": {
+      "symbols": [
+        "SetMenuDayLabelDepth"
+      ]
+    },
+    "Actions_800E5260": {
+      "symbols": [
+        "DrawMenuDayLabel"
+      ]
+    },
+    "Actions_800E5670": {
+      "symbols": [
+        "GetAgcSpriteQuadTexture"
+      ],
+      "imports": {
+        "GetAgcQuadTextureEntry": "AgcTexture__FP14TexturePaletteP3AgcUlUlUlUl"
+      }
+    },
+    "Actions_800E5854": {
+      "symbols": [
+        "UpdateAgcSpriteAnimation"
+      ],
+      "imports": {
+        "UpdateAgcAnimation": "Update__12AgcAnimationFv"
+      }
+    },
+    "Actions_800E638C": {
+      "symbols": [
+        "UpdateMenuArrowAnimation"
+      ],
+      "imports": {
+        "@125": "lbl_8034ACDC",
+        "SetAgcNodeAlphaOffset": "SetAlphaOffset__7AgcNodeFs"
+      }
+    },
+    "Actions_800E6588": {
+      "symbols": [
+        "DrawIconElement"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

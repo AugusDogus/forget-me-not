@@ -1,0 +1,160 @@
+{
+  "source": "game/methods/Logic8017E03C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_8017E03C": {
+      "symbols": [
+        "Tick__19KeyTrack<8IndexKey>Fv"
+      ],
+      "exports": {
+        "Tick__19KeyTrack<8IndexKey>Fv": "TickIndexTrack"
+      },
+      "imports": {
+        "@12": "lbl_8034BAC0",
+        "@10": "lbl_8034BAB8"
+      }
+    },
+    "Logic_8017E1C4": {
+      "symbols": [
+        "Tick__19KeyTrack<8ColorKey>Fv"
+      ],
+      "exports": {
+        "Tick__19KeyTrack<8ColorKey>Fv": "TickColorTrack"
+      },
+      "imports": {
+        "@12": "lbl_8034BAD8",
+        "@10": "lbl_8034BAD0"
+      }
+    },
+    "Logic_8017E334": {
+      "symbols": [
+        "FindKeys__19KeyTrack<8ColorKey>FPP8ColorKeyPP8ColorKeyf"
+      ],
+      "exports": {
+        "FindKeys__19KeyTrack<8ColorKey>FPP8ColorKeyPP8ColorKeyf": "FindColorTrackKeys"
+      }
+    },
+    "Logic_8017E3A0": {
+      "symbols": [
+        "InterpolateColorKeys"
+      ],
+      "imports": {
+        "@106": "lbl_8034BAC8",
+        "@111": "lbl_8034BAE0",
+        "@12": "lbl_8034BAD8"
+      }
+    },
+    "Logic_8017E540": {
+      "symbols": [
+        "Tick__20KeyTrack<9ScalarKey>Fv"
+      ],
+      "exports": {
+        "Tick__20KeyTrack<9ScalarKey>Fv": "TickScalarTrack"
+      },
+      "imports": {
+        "@12": "lbl_8034BAF8",
+        "@10": "lbl_8034BAF0"
+      }
+    },
+    "Logic_8017E628": {
+      "symbols": [
+        "FindKeys__20KeyTrack<9ScalarKey>FPP9ScalarKeyPP9ScalarKeyf"
+      ],
+      "exports": {
+        "FindKeys__20KeyTrack<9ScalarKey>FPP9ScalarKeyPP9ScalarKeyf": "FindScalarTrackKeys"
+      }
+    },
+    "Logic_8017F024": {
+      "symbols": [
+        "Tick__23KeyTrack<11RotationKey>Fv"
+      ],
+      "exports": {
+        "Tick__23KeyTrack<11RotationKey>Fv": "TickRotationTrack"
+      },
+      "imports": {
+        "@12": "lbl_8034BB28",
+        "@10": "lbl_8034BB20"
+      }
+    },
+    "Logic_8017F11C": {
+      "symbols": [
+        "FindKeys__23KeyTrack<11RotationKey>FPP11RotationKeyPP11RotationKeyf"
+      ],
+      "exports": {
+        "FindKeys__23KeyTrack<11RotationKey>FPP11RotationKeyPP11RotationKeyf": "FindRotationTrackKeys"
+      }
+    },
+    "Constants_8034BAB8": {
+      "symbols": [
+        "@10"
+      ],
+      "exports": {
+        "@10": "lbl_8034BAB8"
+      }
+    },
+    "Constants_8034BAC0": {
+      "symbols": [
+        "@12",
+        "@106"
+      ],
+      "exports": {
+        "@12": "lbl_8034BAC0",
+        "@106": "lbl_8034BAC8"
+      }
+    },
+    "Constants_8034BAD0": {
+      "symbols": [
+        "@10"
+      ],
+      "exports": {
+        "@10": "lbl_8034BAD0"
+      }
+    },
+    "Constants_8034BAD8": {
+      "symbols": [
+        "@12",
+        "@111"
+      ],
+      "exports": {
+        "@12": "lbl_8034BAD8",
+        "@111": "lbl_8034BAE0"
+      }
+    },
+    "Constants_8034BAF0": {
+      "symbols": [
+        "@10"
+      ],
+      "exports": {
+        "@10": "lbl_8034BAF0"
+      }
+    },
+    "Constants_8034BAF8": {
+      "symbols": [
+        "@12"
+      ],
+      "exports": {
+        "@12": "lbl_8034BAF8"
+      }
+    },
+    "Constants_8034BB20": {
+      "symbols": [
+        "@10"
+      ],
+      "exports": {
+        "@10": "lbl_8034BB20"
+      }
+    },
+    "Constants_8034BB28": {
+      "symbols": [
+        "@12"
+      ],
+      "exports": {
+        "@12": "lbl_8034BB28"
+      }
+    }
+  }
+}

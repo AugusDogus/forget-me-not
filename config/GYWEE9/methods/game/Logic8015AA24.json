@@ -1,0 +1,94 @@
+{
+  "source": "game/methods/Logic8015AA24.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8015AA24": {
+      "symbols": [
+        "ChooseWildlifeIdleAction"
+      ]
+    },
+    "Logic_8015AEE0": {
+      "symbols": [
+        "ChooseWildlifeOuterResponse"
+      ]
+    },
+    "Logic_8015B460": {
+      "symbols": [
+        "ChooseWildlifeTurnResponse"
+      ],
+      "imports": {
+        "@628": "lbl_8034B780",
+        "@703": "lbl_8034B7A0",
+        "@704": "lbl_8034B7A4"
+      }
+    },
+    "Logic_8015B778": {
+      "symbols": [
+        "ChooseWildlifeInnerResponse"
+      ]
+    },
+    "Logic_8015BDA8": {
+      "symbols": [
+        "SetWildlifeEscapeTarget"
+      ],
+      "imports": {
+        "@627": "lbl_8034B784",
+        "@628": "lbl_8034B780",
+        "@632": "lbl_8034B778",
+        "@629": "lbl_8034B774"
+      }
+    },
+    "Logic_8015C058": {
+      "symbols": [
+        "SetWildlifeWanderTarget",
+        "@629",
+        "@632",
+        "@628",
+        "@627",
+        "@630"
+      ],
+      "exports": {
+        "@629": "lbl_8034B774",
+        "@632": "lbl_8034B778",
+        "@628": "lbl_8034B780",
+        "@627": "lbl_8034B784",
+        "@630": "lbl_8034B788"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Logic_8015C54C": {
+      "symbols": [
+        "GetWildlifeTextureFrame",
+        "@577",
+        "@576",
+        "@575"
+      ],
+      "exports": {
+        "@577": "jumptable_802C6114",
+        "@576": "jumptable_802C6138",
+        "@575": "jumptable_802C615C"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "WildlifeTurnAngles": {
+      "symbols": [
+        "@703",
+        "@704"
+      ],
+      "exports": {
+        "@703": "lbl_8034B7A0",
+        "@704": "lbl_8034B7A4"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

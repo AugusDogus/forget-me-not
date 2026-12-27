@@ -1,0 +1,26 @@
+{
+  "source": "game/methods/Logic80006DB8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80006DB8": {
+      "symbols": [
+        "CreateTimedMapItemRecord"
+      ],
+      "imports": {
+        "@28": "lbl_802971F0",
+        "__nw__FUlPv": "PlacementNew"
+      }
+    },
+    "MapItemDataSource": {
+      "symbols": [
+        "@28"
+      ],
+      "exports": {
+        "@28": "lbl_802971F0"
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "source": "wlp0/states/SceneBoard.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "SceneBoard": {
+      "exports": {
+        "__sinit_SceneBoard_cpp": "__sinit_SceneBoard_cpp",
+        "sceneBoardTable": "lbl_1_data_814"
+      },
+      "imports": {
+        "OfferBoardTutorial__10SceneBoardFv": "OfferBoardTutorial",
+        "HandleBoardTutorialChoice__10SceneBoardFP10StateEvent": "HandleBoardTutorialChoice",
+        "PauseBoardGame__10SceneBoardFv": "PauseBoardGame",
+        "UpdateBoardPause__10SceneBoardFP10StateEvent": "UpdateBoardPause",
+        "ResumeBoardGame__10SceneBoardFv": "ResumeBoardGame",
+        "fn_1_5160__10SceneBoardFP10StateEvent": "fn_1_5160",
+        "BeginBoardFadeIn__10SceneBoardFv": "BeginBoardFadeIn",
+        "UpdateBoardFadeIn__10SceneBoardFP10StateEvent": "UpdateBoardFadeIn",
+        "BeginBoardFadeOut__10SceneBoardFv": "BeginBoardFadeOut",
+        "UpdateBoardFadeOut__10SceneBoardFP10StateEvent": "UpdateBoardFadeOut",
+        "StartBoardTutorial__10SceneBoardFv": "StartBoardTutorial",
+        "UpdateBoardTutorial__10SceneBoardFP10StateEvent": "UpdateBoardTutorial",
+        "BeginBoardTutorialIntro__10SceneBoardFv": "BeginBoardTutorialIntro",
+        "UpdateBoardTutorialIntro__10SceneBoardFP10StateEvent": "UpdateBoardTutorialIntro",
+        "AskToRepeatBoardTutorial__10SceneBoardFv": "AskToRepeatBoardTutorial",
+        "HandleBoardTutorialRepeat__10SceneBoardFP10StateEvent": "HandleBoardTutorialRepeat",
+        "BeginBoardMatchIntro__10SceneBoardFv": "BeginBoardMatchIntro",
+        "UpdateBoardMatchIntro__10SceneBoardFP10StateEvent": "UpdateBoardMatchIntro",
+        "BeginRedBoardTurn__10SceneBoardFv": "BeginRedBoardTurn",
+        "UpdateRedBoardTurn__10SceneBoardFP10StateEvent": "UpdateRedBoardTurn",
+        "BeginBlueBoardTurn__10SceneBoardFv": "BeginBlueBoardTurn",
+        "UpdateBlueBoardTurn__10SceneBoardFP10StateEvent": "UpdateBlueBoardTurn",
+        "BeginBoardTimeout__10SceneBoardFv": "BeginBoardTimeout",
+        "UpdateBoardTimeout__10SceneBoardFP10StateEvent": "UpdateBoardTimeout",
+        "BeginFullBoardResults__10SceneBoardFv": "BeginFullBoardResults",
+        "UpdateFullBoardResults__10SceneBoardFP10StateEvent": "UpdateFullBoardResults",
+        "fn_1_6A6C__10SceneBoardFv": "fn_1_6A6C",
+        "ExitBoardAfterResults__10SceneBoardFP10StateEvent": "ExitBoardAfterResults"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

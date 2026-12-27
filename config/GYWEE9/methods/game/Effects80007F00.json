@@ -1,0 +1,27 @@
+{
+  "source": "game/methods/Effects80007F00.cpp",
+  "units": {
+    "Effects_80007F00": {
+      "symbols": [
+        "QueueMapItemEntityDraw"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Effects_80008BEC": {
+      "symbols": [
+        "QueueStoredItemDraw"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O3,s"
+  ]
+}

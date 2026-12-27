@@ -1,0 +1,36 @@
+{
+  "source": "game/methods/Logic800DCD70.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800DCCEC": {
+      "symbols": [
+        "__ct__12ParticleListFv",
+        "__dt__12ParticleListFv",
+        "FinishTransition__12ParticleListFv"
+      ],
+      "imports": {
+        "ClearLinks__24IntrusiveList<8Particle>Fv": "fn_800DB72C",
+        "Detach__19ListNode<8Particle>Fv": "DetachWeatherParticleNode",
+        "InsertAfter__19ListNode<8Particle>FP19ListNode<8Particle>": "InsertWeatherParticleNodeAfter"
+      },
+      "exports": {
+        "__ct__12ParticleListFv": "fn_800DCCEC",
+        "__dt__12ParticleListFv": "fn_800DCD70"
+      }
+    },
+    "ParticleListTable": {
+      "symbols": [
+        "__vt__12ParticleList"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "imports": {
+        "__dt__12ParticleListFv": "fn_800DCD70"
+      }
+    }
+  }
+}

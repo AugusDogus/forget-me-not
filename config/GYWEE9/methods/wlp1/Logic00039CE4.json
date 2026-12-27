@@ -1,0 +1,60 @@
+{
+  "source": "wlp1/methods/Logic00039CE4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00039CE4": {
+      "symbols": [
+        "PopulateCardSaveSlot"
+      ],
+      "imports": {
+        "@45": "lbl_2_rodata_1688",
+        "__vt__Q28SaveSlot4Node": "consoleAgcNodeVtable",
+        "ResetAlpha__Q28SaveSlot4NodeFv": "ResetAlpha__7AgcNodeFv",
+        "__vt__Q28SaveSlot7Element": "consoleStorageElementVtable",
+        "__vt__Q28SaveSlot5Frame": "__vt__8AgcFrame",
+        "SelectCardMenuFrame": "SelectFrame_Wlp1_3C7E8__FP12AgcFrameSlotUl",
+        "@114": "lbl_2_rodata_16C0",
+        "@104": "lbl_2_rodata_16B4",
+        "@105": "lbl_2_rodata_1704",
+        "__ct__Q28SaveSlot6BufferFv": "ConstructTemporaryTextBuffer",
+        "__ct__Q28SaveSlot9FormatterFv": "ConstructMessageFormatter",
+        "__vt__8GameTime": "lbl_2_data_31EC",
+        "@106": "lbl_2_rodata_16E8",
+        "@107": "lbl_2_rodata_1708",
+        "@108": "lbl_2_rodata_170C",
+        "@109": "lbl_2_rodata_1710",
+        "@110": "lbl_2_rodata_1714",
+        "@111": "lbl_2_rodata_1718",
+        "@112": "lbl_2_rodata_171C",
+        "__vt__Q28SaveSlot9Formatter": "consoleMessageFormatterVtable",
+        "__dt__Q28SaveSlot6BufferFv": "DestroyTemporaryTextBuffer"
+      }
+    },
+    "Logic_00039CE4Constants": {
+      "symbols": [
+        "@105",
+        "@107",
+        "@108",
+        "@109",
+        "@110",
+        "@111",
+        "@112"
+      ],
+      "exports": {
+        "@105": "lbl_2_rodata_1704",
+        "@107": "lbl_2_rodata_1708",
+        "@108": "lbl_2_rodata_170C",
+        "@109": "lbl_2_rodata_1710",
+        "@110": "lbl_2_rodata_1714",
+        "@111": "lbl_2_rodata_1718",
+        "@112": "lbl_2_rodata_171C"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    }
+  }
+}

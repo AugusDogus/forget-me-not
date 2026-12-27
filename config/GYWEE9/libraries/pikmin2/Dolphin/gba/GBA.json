@@ -1,0 +1,14 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/gba/GBA.c",
+  "units": {
+    "GBA_801FB9E4": {
+      "symbols": [
+        "GBAInit"
+      ],
+      "imports": {
+        "SecParams": "lbl_80340D20",
+        "ResetFunctionInfo": "lbl_802E6338"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source": "libs/xd/src/PowerPC_EABI_Support/MSL_C/MSL_Common/Src/float.c",
+  "units": {
+    "float_sdata_80348FD8": {
+      "symbols": [
+        "__float_nan",
+        "__float_huge"
+      ],
+      "exports": {
+        "__float_nan": "floatNaN",
+        "__float_huge": "floatInfinity"
+      }
+    }
+  }
+}

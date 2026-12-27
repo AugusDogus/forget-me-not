@@ -1,0 +1,68 @@
+{
+  "source": "game/methods/Leaf800D.cpp",
+  "units": {
+    "Leaf_800D003C": {
+      "symbols": [
+        "fn_800D003C",
+        "fn_800D0040",
+        "fn_800D0044",
+        "fn_800D0048"
+      ]
+    },
+    "Leaf_800D0070": {
+      "symbols": [
+        "fn_800D0070"
+      ]
+    },
+    "Leaf_800D00BC": {
+      "symbols": [
+        "fn_800D00BC"
+      ]
+    },
+    "Leaf_800D01A8": {
+      "symbols": [
+        "fn_800D01A8"
+      ]
+    },
+    "Leaf_800D02CC": {
+      "symbols": [
+        "TickCowGuideTurnDelay"
+      ]
+    },
+    "Leaf_800D0308": {
+      "symbols": [
+        "fn_800D0308"
+      ]
+    },
+    "Leaf_800D0404": {
+      "symbols": [
+        "fn_800D0404"
+      ]
+    },
+    "Leaf_800D04F4": {
+      "symbols": [
+        "fn_800D04F4"
+      ]
+    },
+    "Leaf_800D0C5C": {
+      "symbols": [
+        "IgnoreBusyCowEvent"
+      ]
+    },
+    "Leaf_800D6E9C": {
+      "symbols": [
+        "UnlockReportResult"
+      ]
+    },
+    "Leaf_800DCCB4": {
+      "symbols": [
+        "GetDropParticlePool"
+      ]
+    },
+    "Leaf_800DCCE4": {
+      "symbols": [
+        "GetDropDisplayListSize"
+      ]
+    }
+  }
+}

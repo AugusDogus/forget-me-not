@@ -1,0 +1,22 @@
+{
+  "source": "wlp1/methods/Leaf0004.cpp",
+  "units": {
+    "Leaf_000207BC": {
+      "symbols": [
+        "DrawOrderMenu"
+      ]
+    },
+    "Leaf_000208CC": {
+      "symbols": [
+        "ActivateOrderMenuInput"
+      ]
+    },
+    "Leaf_00027AAC": {
+      "symbols": [
+        "IgnoreOrderMenuButton",
+        "IgnoreOrderMenuScroll",
+        "IgnoreOrderMenuFocus"
+      ]
+    }
+  }
+}

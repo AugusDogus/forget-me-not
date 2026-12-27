@@ -1,0 +1,23 @@
+{
+  "source": "libs/kar/src/sysdolphin/fobj.c",
+  "units": {
+    "fobj": {
+      "symbols": [
+        "HSD_FObjRemove",
+        "HSD_FObjRemoveAll",
+        "HSD_FObjFree"
+      ],
+      "imports": {
+        "hsdFObj_alloc_data": "lbl_803413C0"
+      }
+    },
+    "fobj_bss_803413C0": {
+      "symbols": [
+        "hsdFObj_alloc_data"
+      ],
+      "exports": {
+        "hsdFObj_alloc_data": "lbl_803413C0"
+      }
+    }
+  }
+}

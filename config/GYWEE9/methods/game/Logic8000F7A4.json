@@ -1,0 +1,83 @@
+{
+  "source": "game/methods/Logic8000F7A4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8000F7A4": {
+      "symbols": [
+        "__ct__12RuntimeStateFv"
+      ],
+      "exports": {
+        "__ct__12RuntimeStateFv": "fn_8000F7A4"
+      },
+      "imports": {
+        "__vt__12RuntimeState": "lbl_80297CF8",
+        "__ct__15RuntimeResourceFv": "fn_80173AFC",
+        "__ct__14DailyStatementFv": "ConstructDailyStatement",
+        "__ct__7PetSaveFv": "fn_8015D02C",
+        "__dt__7PetSaveFv": "DestroyPetSave",
+        "@41": "lbl_80349E80"
+      }
+    },
+    "Logic_8000F9F8": {
+      "symbols": [
+        "SetRuntimeCameraPose"
+      ]
+    },
+    "Logic_8000FA78": {
+      "symbols": [
+        "__dt__12RuntimeStateFv",
+        "__vt__12RuntimeState"
+      ],
+      "exports": {
+        "__dt__12RuntimeStateFv": "fn_8000FA78",
+        "__vt__12RuntimeState": "lbl_80297CF8"
+      },
+      "imports": {
+        "__dt__7PetSaveFv": "DestroyPetSave",
+        "__dt__14DailyStatementFv": "DestroyDailyStatement",
+        "__dt__15RuntimeResourceFv": "fn_80173B38"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "Logic_8000FC38": {
+      "symbols": [
+        "IsPetActorId"
+      ]
+    },
+    "Logic_8000FC90": {
+      "symbols": [
+        "IsAdditionalEventCharacterId"
+      ]
+    },
+    "Logic_8000FCBC": {
+      "symbols": [
+        "IsAnimalActorId"
+      ]
+    },
+    "Logic_8000FDD4": {
+      "symbols": [
+        "GetAnimalKindGroup",
+        "@191"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "@191": "lbl_80297E20"
+      }
+    },
+    "Constants_80349E80": {
+      "symbols": [
+        "@41"
+      ],
+      "exports": {
+        "@41": "lbl_80349E80"
+      }
+    }
+  }
+}

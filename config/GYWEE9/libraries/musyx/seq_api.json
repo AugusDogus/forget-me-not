@@ -1,0 +1,17 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/seq_api.c",
+  "units": {
+    "seq_api": {
+      "symbols": [
+        "sndSeqGetValid",
+        "sndSeqPause",
+        "sndSeqStop",
+        "sndSeqSpeed",
+        "sndSeqContinue",
+        "sndSeqMute",
+        "sndSeqVolume",
+        "seqGetMIDIPriority"
+      ]
+    }
+  }
+}

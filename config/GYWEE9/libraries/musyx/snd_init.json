@@ -1,0 +1,14 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/snd_init.c",
+  "units": {
+    "snd_init": {
+      "symbols": [
+        "sndInit",
+        "sndQuit"
+      ],
+      "imports": {
+        "synthIdleWaitActive": "lbl_80349960"
+      }
+    }
+  }
+}

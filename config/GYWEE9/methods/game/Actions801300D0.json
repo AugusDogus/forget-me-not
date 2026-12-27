@@ -1,0 +1,95 @@
+{
+  "source": "game/methods/Actions801300D0.cpp",
+  "units": {
+    "Actions_801300D0": {
+      "symbols": [
+        "GetHorizontalCameraPosition"
+      ],
+      "imports": {
+        "gCameraAlias": "gCamera",
+        "@20": "lbl_8034B1E0"
+      }
+    },
+    "Actions_80130FF4": {
+      "symbols": [
+        "IsLivestockOrderKind",
+        "IsPoultryOrderKind",
+        "IsCattleOrderKind"
+      ]
+    },
+    "Actions_80131BB8": {
+      "symbols": [
+        "CheckFacilityPurchaseOrder"
+      ],
+      "imports": {
+        "GetPackedArrayValue": "Get__11PackedArrayCFUl"
+      }
+    },
+    "Actions_80132384": {
+      "symbols": [
+        "QueuePendingFacilityUpgrade"
+      ]
+    },
+    "Actions_8013266C": {
+      "symbols": [
+        "SetOrderNoticeFlag"
+      ]
+    },
+    "Actions_80132BB0": {
+      "symbols": [
+        "ClearAnimalOrderNotices"
+      ]
+    },
+    "Actions_80132EC8": {
+      "symbols": [
+        "PollAnimalOrderEvent"
+      ]
+    },
+    "Actions_801331A4": {
+      "symbols": [
+        "CheckFarmOrderEventWindows"
+      ]
+    },
+    "Actions_80133974": {
+      "symbols": [
+        "MatchesDeliverySchedule"
+      ],
+      "imports": {
+        "FindSavedResident": "SavedResident__FPvl"
+      }
+    },
+    "Actions_80133D54": {
+      "symbols": [
+        "SetAnimalSaleWindow",
+        "SetAnimalDeliveryTime",
+        "SetShipmentSettlementWindow",
+        "SetFarmOrderPickupWindow"
+      ]
+    },
+    "Actions_8013477C": {
+      "symbols": [
+        "StageScheduledAnimalOrders"
+      ]
+    },
+    "Actions_80135EFC": {
+      "symbols": [
+        "GetSavedOrderNoticeAnimalId"
+      ]
+    },
+    "Actions_80138508": {
+      "symbols": [
+        "QueueLeafEffectUpdate",
+        "UpdateLeafEffect",
+        "DrawLeafEffect"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterUpdateTask": "Register__11UpdateQueueFP10UpdateTaskUl",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

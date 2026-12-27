@@ -1,0 +1,30 @@
+{
+  "source": "game/methods/Updates800CAA30.cpp",
+  "units": {
+    "Updates_800CAA30": {
+      "symbols": [
+        "ShouldCowVisitMilkingStation"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "GetGameTimeHour": "Hour__8GameTimeCFv",
+        "GetGameTimeSecond": "Second__8GameTimeCFv",
+        "NextRandomWord": "NextRandom__Fv"
+      }
+    },
+    "Updates_800CE958": {
+      "symbols": [
+        "AdvanceGuidedCowExitApproach"
+      ]
+    },
+    "Updates_800CEB08": {
+      "symbols": [
+        "AdvanceCowExitCrossing"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

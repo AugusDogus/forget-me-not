@@ -1,0 +1,109 @@
+{
+  "source": "wlp2/methods/Leaf0003.cpp",
+  "units": {
+    "Leaf_000185F4": {
+      "symbols": [
+        "IgnoreRoomFacilityInteraction"
+      ]
+    },
+    "Leaf_00018BA0": {
+      "symbols": [
+        "fn_3_18BA0"
+      ]
+    },
+    "Leaf_00018C44": {
+      "symbols": [
+        "fn_3_18C44"
+      ]
+    },
+    "Leaf_00018CB0": {
+      "symbols": [
+        "fn_3_18CB0",
+        "fn_3_18CB8"
+      ]
+    },
+    "Leaf_0001D5DC": {
+      "symbols": [
+        "ActivateRoomTelevisionMenu"
+      ]
+    },
+    "Leaf_0001D740": {
+      "symbols": [
+        "MarkRoomTelevisionFinished"
+      ]
+    },
+    "Leaf_0001E318": {
+      "symbols": [
+        "OnRoomTelevisionMenuFinish"
+      ]
+    },
+    "Leaf_0001F180": {
+      "symbols": [
+        "GetRoomCharacterInteractionIds"
+      ]
+    },
+    "Leaf_0001F9F8": {
+      "symbols": [
+        "fn_3_1F9F8"
+      ]
+    },
+    "Leaf_0001FA4C": {
+      "symbols": [
+        "fn_3_1FA4C"
+      ]
+    },
+    "Leaf_0001FAAC": {
+      "symbols": [
+        "fn_3_1FAAC",
+        "fn_3_1FAB4",
+        "fn_3_1FABC"
+      ]
+    },
+    "Leaf_0001FBF4": {
+      "symbols": [
+        "fn_3_1FBF4"
+      ]
+    },
+    "Leaf_0001FC74": {
+      "symbols": [
+        "fn_3_1FC74",
+        "fn_3_1FC7C"
+      ]
+    },
+    "Leaf_0001FDA8": {
+      "symbols": [
+        "fn_3_1FDA8"
+      ]
+    },
+    "Leaf_0001FE08": {
+      "symbols": [
+        "fn_3_1FE08"
+      ]
+    },
+    "Leaf_0001FE5C": {
+      "symbols": [
+        "fn_3_1FE5C"
+      ]
+    },
+    "Leaf_0001FEBC": {
+      "symbols": [
+        "fn_3_1FEBC"
+      ]
+    },
+    "Leaf_0001FF10": {
+      "symbols": [
+        "fn_3_1FF10"
+      ]
+    },
+    "Leaf_0001FF70": {
+      "symbols": [
+        "fn_3_1FF70"
+      ]
+    },
+    "Leaf_0001FFC4": {
+      "symbols": [
+        "fn_3_1FFC4"
+      ]
+    }
+  }
+}

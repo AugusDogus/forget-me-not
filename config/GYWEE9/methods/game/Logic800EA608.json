@@ -1,0 +1,29 @@
+{
+  "source": "game/methods/Logic800EA608.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800EA608": {
+      "symbols": [
+        "__ct__Q28MenuText5PanelFf"
+      ],
+      "exports": {
+        "__ct__Q28MenuText5PanelFf": "ConstructMenuIconPanel"
+      },
+      "imports": {
+        "__vt__Q28MenuText6Widget": "lbl_802BB15C",
+        "__vt__Q28MenuText5Panel": "lbl_802BACE8",
+        "__ct__Q28MenuText5LayerFlf": "ConstructMenuIcon",
+        "__ct__Q28MenuText7MessageFv": "ConstructTextBuffer",
+        "__ct__Q28MenuText5StyleFlUlUl": "ConstructMessageLayout",
+        "__vt__Q28MenuText12LayerTask<2>": "lbl_802BAD48",
+        "__vt__Q28MenuText12LayerTask<3>": "lbl_802BAD34",
+        "__vt__Q28MenuText12LayerTask<4>": "lbl_802BAD20",
+        "@57": "lbl_8034ACE4",
+        "@58": "lbl_8034ACDC"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "source": "libs/kero/src/TRK_MINNOW_DOLPHIN/Portable/notify.c",
+  "units": {
+    "notify_802331C8": {
+      "symbols": [
+        "TRKDoNotifyStopped"
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "source": "game/MapEntryList.cpp",
+  "compiler": "GC/1.3",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "MapEntryList": {
+      "symbols": [
+        "Relocate__12MapEntryListFPv",
+        "At__12MapEntryListCFUl",
+        "Count__12MapEntryListCFv",
+        "Crosses__8MapEntryCFUlP3VecP3Vecl",
+        "Contains__8MapEntryCFUlP3Vec",
+        "Kind__8MapEntryCFUl",
+        "@91",
+        "@103"
+      ],
+      "exports": {
+        "Contains__8MapEntryCFUlP3Vec": "fn_8019AC7C"
+      }
+    }
+  }
+}

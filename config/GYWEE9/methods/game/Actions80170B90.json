@@ -1,0 +1,147 @@
+{
+  "source": "game/methods/Actions80170B90.cpp",
+  "units": {
+    "Actions_80170B90": {
+      "symbols": [
+        "PlayBobberSplashSound",
+        "PlayFishSplashSound"
+      ]
+    },
+    "Actions_80170F48": {
+      "symbols": [
+        "BeginFishingBobberSettling"
+      ]
+    },
+    "Actions_80171058": {
+      "symbols": [
+        "CheckFishingBobberSettled"
+      ]
+    },
+    "Actions_80171344": {
+      "symbols": [
+        "CheckBobberNibbleFinished"
+      ]
+    },
+    "Actions_801715BC": {
+      "symbols": [
+        "CheckBobberBiteFinished"
+      ]
+    },
+    "Actions_8017291C": {
+      "symbols": [
+        "TryStartFishingCast"
+      ]
+    },
+    "Actions_80172A60": {
+      "symbols": [
+        "CreateFishingActor"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterScheduledTask": "Register__11TaskManagerFP4TaskUl",
+        "@86": "lbl_802C9428"
+      }
+    },
+    "Actions_80173414": {
+      "symbols": [
+        "ChooseFishForArea"
+      ]
+    },
+    "Actions_80173968": {
+      "symbols": [
+        "SetFishingCastView"
+      ]
+    },
+    "Actions_80175500": {
+      "symbols": [
+        "BindPreloadedTexture"
+      ]
+    },
+    "Actions_80175680": {
+      "symbols": [
+        "InitializePreloadBank"
+      ]
+    },
+    "Actions_801756B4": {
+      "symbols": [
+        "AllocatePreloadBankSpace"
+      ]
+    },
+    "Actions_80175E10": {
+      "symbols": [
+        "StopAllRumble"
+      ]
+    },
+    "Actions_80177EB8": {
+      "symbols": [
+        "PrepareChapterOpening"
+      ]
+    },
+    "Actions_80177FDC": {
+      "symbols": [
+        "FinishChapterOpening"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "ClearPackedArray": "Clear__11PackedArrayFv",
+        "gClockAlias": "gClock",
+        "GetGameTimeChapter": "Chapter__8GameTimeCFv"
+      }
+    },
+    "Actions_8017888C": {
+      "symbols": [
+        "TakeLowArenaBlock"
+      ]
+    },
+    "Actions_801788FC": {
+      "symbols": [
+        "TakeHighArenaBlock"
+      ]
+    },
+    "Actions_80178974": {
+      "symbols": [
+        "InitializeMemoryArena"
+      ]
+    },
+    "Actions_80178CD4": {
+      "symbols": [
+        "PopSpareArenaBlock"
+      ]
+    },
+    "Actions_80179734": {
+      "symbols": [
+        "GetHighArenaBlockAddress"
+      ]
+    },
+    "Actions_8017A034": {
+      "symbols": [
+        "ReleaseRingBufferStorage"
+      ]
+    },
+    "Actions_8017B7B0": {
+      "symbols": [
+        "SetOrbitCameraBounds"
+      ]
+    },
+    "Actions_8017D4B4": {
+      "symbols": [
+        "ConstructMotionSequence",
+        "DestroyMotionSequence"
+      ]
+    },
+    "Actions_8017D610": {
+      "symbols": [
+        "StartModelMotionSequence"
+      ]
+    },
+    "Actions_8017D6D0": {
+      "symbols": [
+        "SetMotionSequenceWithObject"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-Cpp_exceptions on"
+  ]
+}

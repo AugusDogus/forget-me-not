@@ -1,0 +1,49 @@
+{
+  "source": "game/methods/Logic8014B384.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8014B384": {
+      "symbols": [
+        "FindAnimal<49>__FP12AnimalFilterlPC3Vec"
+      ],
+      "exports": {
+        "FindAnimal<49>__FP12AnimalFilterlPC3Vec": "fn_8014B384"
+      },
+      "imports": {
+        "__vt__12DistanceList": "lbl_802C49B4",
+        "__ct__14AnimalDistanceFv": "ConstructAnimalDistance",
+        "@67": "lbl_8034B550"
+      }
+    },
+    "Logic_8014B554": {
+      "symbols": [
+        "FindAnimal<57>__FP12AnimalFilterlPC3Vec"
+      ],
+      "exports": {
+        "FindAnimal<57>__FP12AnimalFilterlPC3Vec": "fn_8014B554"
+      },
+      "imports": {
+        "__vt__12DistanceList": "lbl_802C49B4",
+        "__ct__14AnimalDistanceFv": "ConstructAnimalDistance",
+        "@67": "lbl_8034B550"
+      }
+    },
+    "AnimalDistanceTable": {
+      "symbols": [
+        "__vt__12DistanceList"
+      ],
+      "exports": {
+        "__vt__12DistanceList": "lbl_802C49B4"
+      },
+      "imports": {
+        "__dt__12DistanceListFv": "fn_8014B78C"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

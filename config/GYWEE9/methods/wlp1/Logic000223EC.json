@@ -1,0 +1,27 @@
+{
+  "source": "wlp1/methods/Logic000223EC.cpp",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_000223EC": {
+      "symbols": [
+        "DispatchOrderMenuStep"
+      ],
+      "imports": {
+        "@292": "jumptable_2_data_21DC"
+      }
+    },
+    "Logic_000223ECData": {
+      "symbols": [
+        "@292"
+      ],
+      "exports": {
+        "@292": "jumptable_2_data_21DC"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

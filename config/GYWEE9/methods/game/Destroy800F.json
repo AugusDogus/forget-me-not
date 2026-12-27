@@ -1,0 +1,54 @@
+{
+  "source": "game/methods/Destroy800F.cpp",
+  "units": {
+    "Destroy_800F11D4": {
+      "symbols": [
+        "__dt__14Class_802CA0E4Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802CA0E4": "lbl_802CA0E4"
+      },
+      "exports": {
+        "__dt__14Class_802CA0E4Fv": "fn_800F11D4"
+      }
+    },
+    "Destroy_800FB0D4": {
+      "symbols": [
+        "__dt__14Class_802DFBE4Fv"
+      ],
+      "imports": {
+        "__vt__12DrawModifier": "lbl_80299338",
+        "__vt__14Class_802DFBE4": "lbl_802DFBE4"
+      },
+      "exports": {
+        "__dt__14Class_802DFBE4Fv": "fn_800FB0D4"
+      }
+    },
+    "Destroy_800FF8C8": {
+      "symbols": [
+        "__dt__14Class_802BCDF8Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802BCDF8": "lbl_802BCDF8"
+      },
+      "exports": {
+        "__dt__14Class_802BCDF8Fv": "fn_800FF8C8"
+      }
+    },
+    "LampShaderTable": {
+      "symbols": [
+        "__vt__14Class_802DFBE4"
+      ],
+      "exports": {
+        "__vt__14Class_802DFBE4": "lbl_802DFBE4"
+      },
+      "imports": {
+        "__dt__14Class_802DFBE4Fv": "fn_800FB0D4",
+        "Begin__12DrawModifierFv": "BeginDrawModifier",
+        "End__12DrawModifierFv": "EndDrawModifier",
+        "Apply__14Class_802DFBE4Fv": "ApplyLampOverlayShader",
+        "Reset__14Class_802DFBE4Fv": "ResetLampOverlayShader"
+      }
+    }
+  }
+}

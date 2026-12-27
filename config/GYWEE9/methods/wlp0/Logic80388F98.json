@@ -1,0 +1,49 @@
+{
+  "source": "shared/methods/Logic80388F98.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00027FF8": {
+      "symbols": [
+        "OpenMiniSupplyChoiceMenu"
+      ],
+      "imports": {
+        "__ct__15SupplyFormatterFv": "ConstructMessageFormatter",
+        "__ct__8MenuTextFv": "ConstructTemporaryTextBuffer",
+        "__ct__8MenuTextFUl": "ConstructSizedTemporaryTextBuffer",
+        "__dt__8MenuTextFv": "DestroyTemporaryTextBuffer",
+        "__ct__10SupplyMenuFv": "ConstructChoiceMenu",
+        "@206": "lbl_1_rodata_1E80",
+        "__vt__15SupplyFormatter": "lbl_1_data_7AAC"
+      }
+    },
+    "Logic_00028468": {
+      "symbols": [
+        "OpenMiniSupplyWithdrawalConfirmation"
+      ]
+    },
+    "Logic_0002855C": {
+      "symbols": [
+        "PollMiniSupplyWithdrawalConfirmation"
+      ],
+      "imports": {
+        "miniObjectFacilityTable": "lbl_1_data_63F0"
+      }
+    },
+    "Logic_000286F8": {
+      "symbols": [
+        "OpenMiniSupplyQuantityPrompt"
+      ]
+    },
+    "Logic_00028DB4": {
+      "symbols": [
+        "PollMiniSupplyWithdrawalResult"
+      ],
+      "imports": {
+        "miniObjectFacilityTable": "lbl_1_data_63F0"
+      }
+    }
+  }
+}

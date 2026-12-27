@@ -1,0 +1,14 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/jobj.c",
+  "units": {
+    "jobj_8020F024": {
+      "symbols": [
+        "JObjLoad"
+      ],
+      "imports": {
+        "@478": "lbl_80348E18",
+        "@311": "lbl_80348E10"
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "source": "game/methods/Destroy8014.cpp",
+  "units": {
+    "Destroy_80141618": {
+      "symbols": [
+        "__dt__14Class_802DFC00Fv"
+      ],
+      "imports": {
+        "__vt__12DrawModifier": "lbl_80299338",
+        "__vt__14Class_802DFC00": "lbl_802DFC00"
+      },
+      "exports": {
+        "__dt__14Class_802DFC00Fv": "fn_80141618"
+      }
+    },
+    "Destroy_80149000": {
+      "symbols": [
+        "__dt__14Class_802C4888Fv",
+        "__dt__14Class_802C4898Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802971E0": "saveRecordVTable",
+        "__vt__14Class_802C4888": "lbl_802C4888",
+        "__vt__14Class_802C4898": "lbl_802C4898"
+      },
+      "exports": {
+        "__dt__14Class_802C4888Fv": "fn_80149000",
+        "__dt__14Class_802C4898Fv": "fn_8014905C"
+      }
+    },
+    "Destroy_8014A8F0": {
+      "symbols": [
+        "__dt__14Class_802C48C8Fv",
+        "__dt__14Class_802C48D8Fv",
+        "__dt__14Class_802C48E8Fv",
+        "__dt__14Class_802C48F8Fv",
+        "__dt__14Class_802C4908Fv",
+        "__dt__14Class_802C4918Fv",
+        "__dt__14Class_802C4928Fv",
+        "__dt__14Class_802C4938Fv",
+        "__dt__14Class_802C4948Fv",
+        "__dt__14Class_802C4958Fv",
+        "__dt__14Class_802C4968Fv",
+        "__dt__14Class_802C4978Fv",
+        "__dt__14Class_802C4988Fv",
+        "__dt__14Class_802C4998Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802C4918": "lbl_802C4918",
+        "__vt__14Class_802C4908": "lbl_802C4908",
+        "__vt__14Class_802C48C8": "lbl_802C48C8",
+        "__vt__14Class_802C48D8": "lbl_802C48D8",
+        "__vt__14Class_802C48E8": "lbl_802C48E8",
+        "__vt__14Class_802C48F8": "lbl_802C48F8",
+        "__vt__14Class_802C4998": "lbl_802C4998",
+        "__vt__14Class_802C4988": "lbl_802C4988",
+        "__vt__14Class_802C4928": "lbl_802C4928",
+        "__vt__14Class_802C4938": "lbl_802C4938",
+        "__vt__14Class_802C4948": "lbl_802C4948",
+        "__vt__14Class_802C4958": "lbl_802C4958",
+        "__vt__14Class_802C4968": "lbl_802C4968",
+        "__vt__14Class_802C4978": "lbl_802C4978"
+      },
+      "exports": {
+        "__dt__14Class_802C48C8Fv": "fn_8014A8F0",
+        "__dt__14Class_802C48D8Fv": "fn_8014A95C",
+        "__dt__14Class_802C48E8Fv": "fn_8014A9C8",
+        "__dt__14Class_802C48F8Fv": "fn_8014AA34",
+        "__dt__14Class_802C4908Fv": "fn_8014AAA0",
+        "__dt__14Class_802C4918Fv": "fn_8014AAFC",
+        "__dt__14Class_802C4928Fv": "fn_8014AB44",
+        "__dt__14Class_802C4938Fv": "fn_8014ABB0",
+        "__dt__14Class_802C4948Fv": "fn_8014AC1C",
+        "__dt__14Class_802C4958Fv": "fn_8014AC88",
+        "__dt__14Class_802C4968Fv": "fn_8014ACF4",
+        "__dt__14Class_802C4978Fv": "fn_8014AD60",
+        "__dt__14Class_802C4988Fv": "fn_8014ADCC",
+        "__dt__14Class_802C4998Fv": "fn_8014AE28"
+      }
+    },
+    "Destroy_8014B70C": {
+      "symbols": [
+        "__dt__14Class_802C49A8Fv",
+        "__dt__14Class_802C49B4Fv"
+      ],
+      "imports": {
+        "__vt__14Class_80297B38": "__vt__10PackedBits",
+        "__vt__14Class_80297B2C": "__vt__10BitMask<3>",
+        "__vt__14Class_802C49A8": "lbl_802C49A8",
+        "__vt__14Class_802C49B4": "lbl_802C49B4",
+        "DestroyPackedArray": "__dt__11PackedArrayFv"
+      },
+      "exports": {
+        "__dt__14Class_802C49A8Fv": "fn_8014B70C",
+        "__dt__14Class_802C49B4Fv": "fn_8014B78C"
+      }
+    },
+    "WindSectionTables": {
+      "symbols": [
+        "__vt__14Class_802C4888",
+        "__vt__14Class_802C4898"
+      ],
+      "exports": {
+        "__vt__14Class_802C4888": "lbl_802C4888",
+        "__vt__14Class_802C4898": "lbl_802C4898"
+      },
+      "imports": {
+        "__dt__14Class_802C4888Fv": "fn_80149000",
+        "Transfer__14Class_802C4888FPv": "TransferWindDirection",
+        "__dt__14Class_802C4898Fv": "fn_8014905C",
+        "Transfer__14Class_802C4898FPv": "TransferWindSpeed"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "EraseProjectionTable": {
+      "symbols": [
+        "__vt__14Class_802DFC00"
+      ],
+      "exports": {
+        "__vt__14Class_802DFC00": "lbl_802DFC00"
+      },
+      "imports": {
+        "__dt__14Class_802DFC00Fv": "fn_80141618",
+        "Begin__12DrawModifierFv": "BeginDrawModifier",
+        "End__12DrawModifierFv": "EndDrawModifier",
+        "Apply__14Class_802DFC00Fv": "ApplyEraseShader",
+        "Reset__14Class_802DFC00Fv": "ResetEraseShader"
+      },
+      "align": {
+        ".data": 8
+      }
+    }
+  }
+}

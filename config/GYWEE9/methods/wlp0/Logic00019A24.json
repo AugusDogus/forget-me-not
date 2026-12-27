@@ -1,0 +1,80 @@
+{
+  "source": "wlp0/methods/Logic00019A24.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00019A24": {
+      "symbols": [
+        "__ct__11BoardSearchFv"
+      ],
+      "exports": {
+        "__ct__11BoardSearchFv": "fn_1_19A24"
+      },
+      "imports": {
+        "__vt__25ListNode<13ScheduledTask>": "lbl_1_data_2FC",
+        "__vt__19ListNode<8DrawTask>": "lbl_1_data_2D4",
+        "__vt__13ScheduledTask": "lbl_1_data_2E0",
+        "__vt__10UpdateTask": "lbl_1_data_2A0",
+        "__vt__4Task": "lbl_1_data_244",
+        "__vt__11BoardSearch": "lbl_1_data_23B0",
+        "__vt__22ListNode<10UpdateTask>": "lbl_1_data_2B4",
+        "__vt__8DrawTask": "lbl_1_data_2C0",
+        "__vt__11TaskControl": "lbl_1_data_294",
+        "__vt__25IntrusiveList<9BoardMove>": "lbl_1_data_9BC",
+        "__vt__20ListNode<9BoardMove>": "lbl_1_data_9B0",
+        "InsertAfter__20ListNode<9BoardMove>FP20ListNode<9BoardMove>": "fn_1_1D1E0",
+        "__vt__20MoveList<9BoardMove>": "lbl_1_data_9C8",
+        "__ct__9BoardMoveFv": "ConstructBoardMove",
+        "__dt__9BoardMoveFv": "fn_1_8590",
+        "Detach__20ListNode<9BoardMove>Fv": "DetachBoardMoveNode",
+        "__vt__25IntrusiveList<9BoardPair>": "lbl_1_data_998",
+        "__vt__20ListNode<9BoardPair>": "lbl_1_data_98C",
+        "InsertAfter__20ListNode<9BoardPair>FP20ListNode<9BoardPair>": "fn_1_1D178",
+        "__vt__20MoveList<9BoardPair>": "lbl_1_data_9A4",
+        "__ct__9BoardPairFv": "ConstructBoardPair",
+        "__dt__9BoardPairFv": "fn_1_8524",
+        "Detach__20ListNode<9BoardPair>Fv": "DetachBoardPairNode"
+      }
+    },
+    "Logic_0001A3BC": {
+      "symbols": [
+        "BeginOpponentBoardMoveSearch"
+      ],
+      "imports": {
+        "ClearLinks__25IntrusiveList<9BoardMove>Fv": "ClearBoardMoveList",
+        "Detach__20ListNode<9BoardMove>Fv": "DetachBoardMoveNode"
+      }
+    },
+    "Logic_0001A808": {
+      "symbols": [
+        "BeginOpponentBoardPairSearch"
+      ],
+      "imports": {
+        "ClearLinks__25IntrusiveList<9BoardPair>Fv": "ClearBoardPairList",
+        "Detach__20ListNode<9BoardPair>Fv": "DetachBoardPairNode",
+        "ClearLinks__25IntrusiveList<9BoardMove>Fv": "ClearBoardMoveList"
+      }
+    },
+    "Logic_0001AC60": {
+      "symbols": [
+        "BeginOwnBoardMoveSearch"
+      ],
+      "imports": {
+        "ClearLinks__25IntrusiveList<9BoardMove>Fv": "ClearBoardMoveList",
+        "Detach__20ListNode<9BoardMove>Fv": "DetachBoardMoveNode"
+      }
+    },
+    "Logic_0001B098": {
+      "symbols": [
+        "BeginOwnBoardPairSearch"
+      ],
+      "imports": {
+        "ClearLinks__25IntrusiveList<9BoardPair>Fv": "ClearBoardPairList",
+        "Detach__20ListNode<9BoardPair>Fv": "DetachBoardPairNode",
+        "ClearLinks__25IntrusiveList<9BoardMove>Fv": "ClearBoardMoveList"
+      }
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "source": "game/methods/Logic80008C44.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80008C44": {
+      "symbols": [
+        "DrawStoredItem"
+      ]
+    },
+    "Logic_8000A1D4": {
+      "symbols": [
+        "__dt__12MapItemActorFv",
+        "__vt__12MapItemActor",
+        "__vt__24ListNode<12MapItemActor>"
+      ],
+      "exports": {
+        "__dt__12MapItemActorFv": "DestroyMapItemActor",
+        "__vt__12MapItemActor": "lbl_802979EC",
+        "__vt__24ListNode<12MapItemActor>": "lbl_80297A30"
+      },
+      "imports": {
+        "Detach__24ListNode<12MapItemActor>Fv": "DetachMapItemActorLink",
+        "__dt__15PositionedActorFv": "DestroyPositionedActor",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50",
+        "@24@__dt__12MapItemActorFv": "fn_80009FEC",
+        "@48@__dt__12MapItemActorFv": "fn_8000A008",
+        "@112@__dt__12MapItemActorFv": "fn_8000A010",
+        "@136@16@__dt__12MapItemActorFv": "fn_80009FF4",
+        "Receive__11EventTargetFP11ItemMessage": "ReceiveDefaultActorMessage",
+        "GetTarget__7ActorIdFP8TargetId": "GetDefaultActorTarget",
+        "__dt__24ListNode<12MapItemActor>Fv": "fn_8000965C"
+      }
+    },
+    "Logic_8000A2B8": {
+      "symbols": [
+        "__dt__15PositionedActorFv"
+      ],
+      "exports": {
+        "__dt__15PositionedActorFv": "DestroyPositionedActor"
+      },
+      "imports": {
+        "__vt__15PositionedActor": "lbl_80297908",
+        "__dt__11LinkedActorFv": "DestroyLinkedActor",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50"
+      }
+    },
+    "Logic_8000A374": {
+      "symbols": [
+        "__dt__11LinkedActorFv"
+      ],
+      "exports": {
+        "__dt__11LinkedActorFv": "DestroyLinkedActor"
+      },
+      "imports": {
+        "__vt__11LinkedActor": "lbl_802978D0",
+        "__vt__11ItemGroup59": "lbl_802978B0",
+        "__vt__23ListNode<11ItemGroup59>": "lbl_802978A4",
+        "Detach__23ListNode<11ItemGroup59>Fv": "Detach_ItemGroup59",
+        "__vt__11ItemGroup14": "lbl_80297884",
+        "__vt__23ListNode<11ItemGroup14>": "lbl_80297878",
+        "Detach__23ListNode<11ItemGroup14>Fv": "Detach_ItemGroup14",
+        "__vt__9ItemGroup": "lbl_80297858",
+        "__vt__20ListNode<9ItemGroup>": "lbl_8029784C",
+        "Detach__20ListNode<9ItemGroup>Fv": "Detach_ItemGroup",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50"
+      }
+    },
+    "Logic_8000A570": {
+      "symbols": [
+        "__dt__9ItemGroupFv"
+      ],
+      "exports": {
+        "__dt__9ItemGroupFv": "DestroyActorIdLink"
+      },
+      "imports": {
+        "__vt__9ItemGroup": "lbl_80297858",
+        "__vt__20ListNode<9ItemGroup>": "lbl_8029784C",
+        "Detach__20ListNode<9ItemGroup>Fv": "Detach_ItemGroup",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50"
+      }
+    },
+    "Logic_8000A628": {
+      "symbols": [
+        "__dt__11ItemGroup14Fv"
+      ],
+      "exports": {
+        "__dt__11ItemGroup14Fv": "DestroyActorTypeLink"
+      },
+      "imports": {
+        "__vt__11ItemGroup14": "lbl_80297884",
+        "__vt__23ListNode<11ItemGroup14>": "lbl_80297878",
+        "Detach__23ListNode<11ItemGroup14>Fv": "Detach_ItemGroup14",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50"
+      }
+    },
+    "Logic_8000A6E0": {
+      "symbols": [
+        "__dt__11ItemGroup59Fv"
+      ],
+      "exports": {
+        "__dt__11ItemGroup59Fv": "DestroyActorAreaLink"
+      },
+      "imports": {
+        "__vt__11ItemGroup59": "lbl_802978B0",
+        "__vt__23ListNode<11ItemGroup59>": "lbl_802978A4",
+        "Detach__23ListNode<11ItemGroup59>Fv": "Detach_ItemGroup59",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__11EventTarget": "lbl_80297A50"
+      }
+    },
+    "Logic_8000A7E8": {
+      "symbols": [
+        "PopMapItemId"
+      ]
+    },
+    "Logic_8000DCA8": {
+      "symbols": [
+        "HasCaughtAllFish"
+      ]
+    },
+    "ItemGroupTables": {
+      "symbols": [
+        "__vt__20ListNode<9ItemGroup>",
+        "__vt__9ItemGroup",
+        "__vt__23ListNode<11ItemGroup14>",
+        "__vt__11ItemGroup14",
+        "__vt__23ListNode<11ItemGroup59>",
+        "__vt__11ItemGroup59",
+        "__vt__11LinkedActor",
+        "__vt__15PositionedActor"
+      ],
+      "exports": {
+        "__vt__20ListNode<9ItemGroup>": "lbl_8029784C",
+        "__vt__9ItemGroup": "lbl_80297858",
+        "__vt__23ListNode<11ItemGroup14>": "lbl_80297878",
+        "__vt__11ItemGroup14": "lbl_80297884",
+        "__vt__23ListNode<11ItemGroup59>": "lbl_802978A4",
+        "__vt__11ItemGroup59": "lbl_802978B0",
+        "__vt__11LinkedActor": "lbl_802978D0",
+        "__vt__15PositionedActor": "lbl_80297908"
+      },
+      "imports": {
+        "__dt__20ListNode<9ItemGroup>Fv": "fn_800096B8",
+        "__dt__9ItemGroupFv": "DestroyActorIdLink",
+        "@24@16@__dt__9ItemGroupFv": "fn_8000A098",
+        "Receive__11EventTargetFP11ItemMessage": "ReceiveDefaultActorMessage",
+        "GetTarget__7ActorIdFP8TargetId": "GetDefaultActorTarget",
+        "__dt__23ListNode<11ItemGroup14>Fv": "fn_80009714",
+        "__dt__11ItemGroup14Fv": "DestroyActorTypeLink",
+        "@24@16@__dt__11ItemGroup14Fv": "fn_8000A084",
+        "__dt__23ListNode<11ItemGroup59>Fv": "fn_80009770",
+        "__dt__11ItemGroup59Fv": "DestroyActorAreaLink",
+        "@64@16@__dt__11ItemGroup59Fv": "fn_8000A070",
+        "__dt__11LinkedActorFv": "DestroyLinkedActor",
+        "@24@__dt__11LinkedActorFv": "fn_8000A04C",
+        "@48@__dt__11LinkedActorFv": "fn_8000A068",
+        "@112@16@__dt__11LinkedActorFv": "fn_8000A054",
+        "__dt__15PositionedActorFv": "DestroyPositionedActor",
+        "@24@__dt__15PositionedActorFv": "fn_8000A028",
+        "@48@__dt__15PositionedActorFv": "fn_8000A044",
+        "@112@16@__dt__15PositionedActorFv": "fn_8000A030"
+      }
+    }
+  }
+}

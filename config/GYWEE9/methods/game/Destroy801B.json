@@ -1,0 +1,32 @@
+{
+  "source": "game/methods/Destroy801B.cpp",
+  "units": {
+    "Destroy_801B0660": {
+      "symbols": [
+        "__dt__14Class_802DFC6CFv"
+      ],
+      "imports": {
+        "__vt__12DrawModifier": "lbl_80299338",
+        "__vt__14Class_802DFC6C": "lbl_802DFC6C"
+      },
+      "exports": {
+        "__dt__14Class_802DFC6CFv": "fn_801B0660"
+      }
+    },
+    "ShaderTileEdgeTable": {
+      "symbols": [
+        "__vt__14Class_802DFC6C"
+      ],
+      "exports": {
+        "__vt__14Class_802DFC6C": "lbl_802DFC6C"
+      },
+      "imports": {
+        "__dt__14Class_802DFC6CFv": "fn_801B0660",
+        "Begin__12DrawModifierFv": "BeginDrawModifier",
+        "End__12DrawModifierFv": "EndDrawModifier",
+        "Apply__14Class_802DFC6CFv": "ApplyTileEdgeShader",
+        "Reset__14Class_802DFC6CFv": "ResetTileEdgeShader"
+      }
+    }
+  }
+}

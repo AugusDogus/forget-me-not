@@ -1,0 +1,76 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/hw_dspctrl.c",
+  "units": {
+    "hw_dspctrl": {
+      "symbols": [
+        "salInitDspCtrl",
+        "salInitHRTFBuffer",
+        "salExitDspCtrl",
+        "salActivateStudio",
+        "salDeactivateStudio",
+        "salCheckVolErrorAndResetDelta",
+        "sal_setup_dspvol",
+        "sal_update_hostplayinfo",
+        "DoDepopFade",
+        "HandleDepopVoice",
+        "SortVoices",
+        "salBuildCommandList",
+        "salSynthSendMessage",
+        "salActivateVoice",
+        "salDeactivateVoice",
+        "salAddStudioInput",
+        "salRemoveStudioInput",
+        "salHandleAuxProcessing",
+        "dspStudio",
+        "voices$317",
+        "dspARAMZeroBuffer",
+        "dspCmdLastLoad",
+        "dspCmdLastBase",
+        "dspCmdLastSize",
+        "dspCmdCurBase",
+        "dspCmdMaxPtr",
+        "dspCmdPtr",
+        "dspCmdFirstSize",
+        "dspCmdList",
+        "dspHRTFOn",
+        "dspHrtfHistoryBuffer",
+        "dspSurround",
+        "dspITDBuffer",
+        "dspVoice",
+        "salMessageCallback",
+        ".rodata",
+        "dspSRCCycles"
+      ],
+      "imports": {
+        "salAuxFrame": "lbl_80349A6E",
+        "salFrame": "lbl_80349A6F",
+        "salMaxStudioNum": "lbl_80349A6C",
+        "salNumVoices": "lbl_80349A6D"
+      },
+      "exports": {
+        "DoDepopFade": "DoDepopFade",
+        "HandleDepopVoice": "HandleDepopVoice",
+        "SortVoices": "SortVoices",
+        "dspARAMZeroBuffer": "lbl_80349A00",
+        "dspCmdCurBase": "lbl_80349A10",
+        "dspCmdLastBase": "lbl_80349A08",
+        "dspCmdLastLoad": "lbl_80349A04",
+        "dspCmdLastSize": "lbl_80349A0C",
+        "dspCmdMaxPtr": "lbl_80349A14",
+        "dspCmdPtr": "lbl_80349A18",
+        "dspITDBuffer": "lbl_80349A30",
+        "dspSurround": "lbl_80349A2C",
+        "dspVoice": "lbl_80349A34",
+        "salCheckVolErrorAndResetDelta": "salCheckVolErrorAndResetDelta",
+        "salMessageCallback": "lbl_80349A38",
+        "sal_setup_dspvol": "sal_setup_dspvol",
+        "sal_update_hostplayinfo": "sal_update_hostplayinfo",
+        "voices$317": "lbl_80336998"
+      },
+      "align": {
+        "dspCmdCurBase": 4,
+        "dspCmdList": 4
+      }
+    }
+  }
+}

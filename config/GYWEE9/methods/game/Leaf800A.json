@@ -1,0 +1,482 @@
+{
+  "source": "game/methods/Leaf800A.cpp",
+  "units": {
+    "Leaf_800A137C": {
+      "symbols": [
+        "IgnoreFoliageCropSeason"
+      ]
+    },
+    "Leaf_800A1ABC": {
+      "symbols": [
+        "IgnoreRootCropSeason"
+      ]
+    },
+    "Leaf_800A1E70": {
+      "symbols": [
+        "SetTreeACondition"
+      ]
+    },
+    "Leaf_800A20E8": {
+      "symbols": [
+        "IgnoreTreeAPose"
+      ]
+    },
+    "Leaf_800A2248": {
+      "symbols": [
+        "SetTreeBCondition"
+      ]
+    },
+    "Leaf_800A23C0": {
+      "symbols": [
+        "IgnoreTreeBPose"
+      ]
+    },
+    "Leaf_800A2594": {
+      "symbols": [
+        "IgnoreInactiveCropStage",
+        "IgnoreInactiveCropCondition",
+        "IgnoreInactiveCropSeason",
+        "IgnoreInactiveCropLayers",
+        "IgnoreInactiveCropFruit",
+        "IgnoreInactiveCropPose",
+        "SkipInactiveCropUpdate",
+        "SkipInactiveCropDraw"
+      ]
+    },
+    "Leaf_800A2650": {
+      "symbols": [
+        "ResetPlotGraphic"
+      ]
+    },
+    "Leaf_800A26D4": {
+      "symbols": [
+        "PreparePlotGraphicDraw"
+      ]
+    },
+    "Leaf_800A2938": {
+      "symbols": [
+        "AfterSceneShutdown"
+      ]
+    },
+    "Leaf_800A44F8": {
+      "symbols": [
+        "fn_800A44F8"
+      ]
+    },
+    "Leaf_800A4588": {
+      "symbols": [
+        "fn_800A4588"
+      ]
+    },
+    "Leaf_800A4784": {
+      "symbols": [
+        "IgnoreGrassEventsWhileGrazed",
+        "IgnoreGrassEventsInClearing"
+      ]
+    },
+    "Leaf_800A4E0C": {
+      "symbols": [
+        "InitializeGrassForChapter"
+      ]
+    },
+    "Leaf_800A53B8": {
+      "symbols": [
+        "fn_800A53B8"
+      ]
+    },
+    "Leaf_800A58E8": {
+      "symbols": [
+        "ClearGrassDrawList"
+      ]
+    },
+    "Leaf_800A59F0": {
+      "symbols": [
+        "GetGrassGrowth"
+      ]
+    },
+    "Leaf_800A8110": {
+      "symbols": [
+        "fn_800A8110"
+      ]
+    },
+    "Leaf_800A816C": {
+      "symbols": [
+        "fn_800A816C"
+      ]
+    },
+    "Leaf_800A81B8": {
+      "symbols": [
+        "fn_800A81B8"
+      ]
+    },
+    "Leaf_800A82CC": {
+      "symbols": [
+        "fn_800A82CC"
+      ]
+    },
+    "Leaf_800A8330": {
+      "symbols": [
+        "fn_800A8330"
+      ]
+    },
+    "Leaf_800A8390": {
+      "symbols": [
+        "fn_800A8390"
+      ]
+    },
+    "Leaf_800A83F4": {
+      "symbols": [
+        "fn_800A83F4"
+      ]
+    },
+    "Leaf_800A8434": {
+      "symbols": [
+        "fn_800A8434"
+      ]
+    },
+    "Leaf_800A8624": {
+      "symbols": [
+        "fn_800A8624"
+      ]
+    },
+    "Leaf_800A88A4": {
+      "symbols": [
+        "fn_800A88A4"
+      ]
+    },
+    "Leaf_800A88CC": {
+      "symbols": [
+        "fn_800A88CC"
+      ]
+    },
+    "Leaf_800A8918": {
+      "symbols": [
+        "fn_800A8918"
+      ]
+    },
+    "Leaf_800A8970": {
+      "symbols": [
+        "fn_800A8970"
+      ]
+    },
+    "Leaf_800A89B8": {
+      "symbols": [
+        "fn_800A89B8"
+      ]
+    },
+    "Leaf_800A8A00": {
+      "symbols": [
+        "fn_800A8A00"
+      ]
+    },
+    "Leaf_800A8A4C": {
+      "symbols": [
+        "fn_800A8A4C",
+        "ResetHorseDialogueStep",
+        "fn_800A8A5C",
+        "fn_800A8A60",
+        "fn_800A8A64"
+      ]
+    },
+    "Leaf_800A8AEC": {
+      "symbols": [
+        "fn_800A8AEC"
+      ]
+    },
+    "Leaf_800A8BC4": {
+      "symbols": [
+        "fn_800A8BC4"
+      ]
+    },
+    "Leaf_800A8C10": {
+      "symbols": [
+        "fn_800A8C10"
+      ]
+    },
+    "Leaf_800A8C5C": {
+      "symbols": [
+        "fn_800A8C5C",
+        "fn_800A8C60",
+        "fn_800A8C64"
+      ]
+    },
+    "Leaf_800A8C8C": {
+      "symbols": [
+        "fn_800A8C8C",
+        "fn_800A8C90",
+        "fn_800A8C94",
+        "fn_800A8C98",
+        "fn_800A8C9C"
+      ]
+    },
+    "Leaf_800A8CE8": {
+      "symbols": [
+        "fn_800A8CE8",
+        "fn_800A8CEC"
+      ]
+    },
+    "Leaf_800A8D84": {
+      "symbols": [
+        "fn_800A8D84",
+        "fn_800A8D88",
+        "fn_800A8D8C"
+      ]
+    },
+    "Leaf_800A8DDC": {
+      "symbols": [
+        "fn_800A8DDC"
+      ]
+    },
+    "Leaf_800A8E24": {
+      "symbols": [
+        "fn_800A8E24"
+      ]
+    },
+    "Leaf_800A8EB0": {
+      "symbols": [
+        "fn_800A8EB0"
+      ]
+    },
+    "Leaf_800A8EFC": {
+      "symbols": [
+        "fn_800A8EFC"
+      ]
+    },
+    "Leaf_800A8F4C": {
+      "symbols": [
+        "fn_800A8F4C",
+        "fn_800A8F50",
+        "fn_800A8F54"
+      ]
+    },
+    "Leaf_800A8F9C": {
+      "symbols": [
+        "fn_800A8F9C"
+      ]
+    },
+    "Leaf_800A8FE8": {
+      "symbols": [
+        "fn_800A8FE8",
+        "fn_800A8FEC",
+        "fn_800A8FF0",
+        "fn_800A8FF4",
+        "fn_800A8FF8"
+      ]
+    },
+    "Leaf_800A9040": {
+      "symbols": [
+        "fn_800A9040",
+        "fn_800A9044"
+      ]
+    },
+    "Leaf_800A9158": {
+      "symbols": [
+        "fn_800A9158",
+        "fn_800A915C",
+        "fn_800A9160"
+      ]
+    },
+    "Leaf_800A91BC": {
+      "symbols": [
+        "fn_800A91BC",
+        "fn_800A91C0"
+      ]
+    },
+    "Leaf_800A9440": {
+      "symbols": [
+        "fn_800A9440",
+        "fn_800A9444",
+        "fn_800A9448"
+      ]
+    },
+    "Leaf_800A948C": {
+      "symbols": [
+        "fn_800A948C",
+        "fn_800A9490"
+      ]
+    },
+    "Leaf_800A95E0": {
+      "symbols": [
+        "fn_800A95E0",
+        "fn_800A95E4",
+        "fn_800A95E8"
+      ]
+    },
+    "Leaf_800A962C": {
+      "symbols": [
+        "fn_800A962C",
+        "fn_800A9630",
+        "fn_800A9634",
+        "fn_800A9638",
+        "fn_800A963C",
+        "fn_800A9640"
+      ]
+    },
+    "Leaf_800A9668": {
+      "symbols": [
+        "fn_800A9668",
+        "fn_800A966C"
+      ]
+    },
+    "Leaf_800A9734": {
+      "symbols": [
+        "fn_800A9734",
+        "fn_800A9738",
+        "fn_800A973C",
+        "fn_800A9740"
+      ]
+    },
+    "Leaf_800A9784": {
+      "symbols": [
+        "fn_800A9784"
+      ]
+    },
+    "Leaf_800A97D0": {
+      "symbols": [
+        "fn_800A97D0",
+        "fn_800A97D4",
+        "fn_800A97D8",
+        "fn_800A97DC",
+        "fn_800A97E0"
+      ]
+    },
+    "Leaf_800A9808": {
+      "symbols": [
+        "fn_800A9808"
+      ]
+    },
+    "Leaf_800A9830": {
+      "symbols": [
+        "fn_800A9830"
+      ]
+    },
+    "Leaf_800A994C": {
+      "symbols": [
+        "fn_800A994C"
+      ]
+    },
+    "Leaf_800A9A58": {
+      "symbols": [
+        "TickHorseGuideTurnDelay"
+      ]
+    },
+    "Leaf_800A9A94": {
+      "symbols": [
+        "fn_800A9A94"
+      ]
+    },
+    "Leaf_800A9B80": {
+      "symbols": [
+        "fn_800A9B80"
+      ]
+    },
+    "Leaf_800A9CCC": {
+      "symbols": [
+        "fn_800A9CCC"
+      ]
+    },
+    "Leaf_800AA024": {
+      "symbols": [
+        "fn_800AA024"
+      ]
+    },
+    "Leaf_800AA478": {
+      "symbols": [
+        "IgnoreHorseStateMessage"
+      ]
+    },
+    "Leaf_800AD140": {
+      "symbols": [
+        "fn_800AD140"
+      ]
+    },
+    "Leaf_800AD2E0": {
+      "symbols": [
+        "fn_800AD2E0"
+      ]
+    },
+    "Leaf_800AD55C": {
+      "symbols": [
+        "fn_800AD55C"
+      ]
+    },
+    "Leaf_800AD638": {
+      "symbols": [
+        "fn_800AD638"
+      ]
+    },
+    "Leaf_800AD6BC": {
+      "symbols": [
+        "fn_800AD6BC"
+      ]
+    },
+    "Leaf_800AD87C": {
+      "symbols": [
+        "fn_800AD87C"
+      ]
+    },
+    "Leaf_800AD960": {
+      "symbols": [
+        "fn_800AD960"
+      ]
+    },
+    "Leaf_800AD9C8": {
+      "symbols": [
+        "fn_800AD9C8"
+      ]
+    },
+    "Leaf_800ADA14": {
+      "symbols": [
+        "fn_800ADA14"
+      ]
+    },
+    "Leaf_800ADA9C": {
+      "symbols": [
+        "fn_800ADA9C",
+        "fn_800ADAA0"
+      ]
+    },
+    "Leaf_800ADB00": {
+      "symbols": [
+        "fn_800ADB00",
+        "fn_800ADB04",
+        "fn_800ADB08"
+      ]
+    },
+    "Leaf_800ADB54": {
+      "symbols": [
+        "fn_800ADB54"
+      ]
+    },
+    "Leaf_800ADBA0": {
+      "symbols": [
+        "fn_800ADBA0"
+      ]
+    },
+    "Leaf_800ADC58": {
+      "symbols": [
+        "fn_800ADC58"
+      ]
+    },
+    "Leaf_800ADCD0": {
+      "symbols": [
+        "fn_800ADCD0"
+      ]
+    },
+    "Leaf_800ADD88": {
+      "symbols": [
+        "fn_800ADD88"
+      ]
+    },
+    "Leaf_800ADE50": {
+      "symbols": [
+        "fn_800ADE50"
+      ]
+    },
+    "Leaf_800AF394": {
+      "symbols": [
+        "AfterHorseFeedFallback"
+      ]
+    }
+  }
+}

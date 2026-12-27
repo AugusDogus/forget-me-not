@@ -1,0 +1,73 @@
+{
+  "source": "game/SavedNames.cpp",
+  "units": {
+    "Interactions_800FB204": {
+      "symbols": [
+        "GetSavedName"
+      ]
+    },
+    "Interactions_800FB2B8": {
+      "symbols": [
+        "Transfer__10SavedNamesFPv"
+      ],
+      "exports": {
+        "Transfer__10SavedNamesFPv": "SerializeSavedNames"
+      }
+    },
+    "Interactions_800FC6B0": {
+      "symbols": [
+        "WriteMessageZeroDigit"
+      ]
+    },
+    "Logic_8000EE50": {
+      "symbols": [
+        "__dt__10SavedNamesFv"
+      ],
+      "exports": {
+        "__dt__10SavedNamesFv": "DestroySavedNames"
+      },
+      "imports": {
+        "__vt__10SavedNames": "lbl_802BCE04",
+        "__vt__10SaveRecord": "saveRecordVTable"
+      }
+    },
+    "SavedNamesTable": {
+      "symbols": [
+        "__vt__10SavedNames"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__10SavedNames": "lbl_802BCE04"
+      },
+      "imports": {
+        "Transfer__10SavedNamesFPv": "SerializeSavedNames",
+        "__dt__10SavedNamesFv": "DestroySavedNames",
+        "@880@4@__dt__10SavedNamesFv": "fn_800FF924",
+        "@880@4@Transfer__10SavedNamesFPv": "fn_800FF910"
+      }
+    },
+    "Logic_800FB130": {
+      "symbols": [
+        "__ct__10SavedNamesFv"
+      ],
+      "exports": {
+        "__ct__10SavedNamesFv": "fn_800FB130"
+      },
+      "imports": {
+        "__vt__10SaveRecord": "saveRecordVTable",
+        "__vt__10SavedNames": "lbl_802BCE04"
+      }
+    },
+    "Logic_800FB1B4": {
+      "symbols": [
+        "SetSavedName"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "source": "libs/doshin/src/charPipeline/skinning/SKNControl.c",
+  "units": {
+    "SKNControl": {
+      "symbols": [
+        "SKNFlushByIndex",
+        "SKNIt",
+        "SKNInit",
+        "SKNBzero32B",
+        "SKBuffers",
+        "SKAccBuffers",
+        "@164",
+        "@185",
+        "@163",
+        "@184"
+      ],
+      "align": {
+        ".bss": 4
+      },
+      "exports": {
+        "SKNFlushByIndex": "SKNFlushByIndex"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-lang c++",
+    "-Cpp_exceptions on"
+  ]
+}

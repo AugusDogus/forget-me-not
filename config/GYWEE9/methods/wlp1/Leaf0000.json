@@ -1,0 +1,57 @@
+{
+  "source": "wlp1/methods/Leaf0000.cpp",
+  "units": {
+    "Leaf_00000858": {
+      "symbols": [
+        "DefaultConsoleBeginFrame",
+        "DefaultConsoleEndFrame",
+        "DefaultConsoleSceneLeave"
+      ]
+    },
+    "Leaf_00003F28": {
+      "symbols": [
+        "IgnoreDigsiteMessageRequest",
+        "IgnoreDigsiteMessageClear"
+      ]
+    },
+    "Leaf_00003F7C": {
+      "symbols": [
+        "IgnoreRucksackScroll"
+      ]
+    },
+    "Leaf_00004168": {
+      "symbols": [
+        "SkipDigsiteFocusUpdate",
+        "IgnoreDigsiteTabSelection",
+        "IgnoreDigsiteTabScroll",
+        "IgnoreDigsiteItemSelection",
+        "IgnoreDigsiteHeldItemSelection",
+        "GetDigsiteMenuPageCount",
+        "IgnoreRucksackPageClose"
+      ]
+    },
+    "Leaf_000041A8": {
+      "symbols": [
+        "SkipConsoleTaskLateUpdate"
+      ]
+    },
+    "Leaf_000041F0": {
+      "symbols": [
+        "SkipConsoleTaskEndUpdate",
+        "SkipConsoleTaskTick"
+      ]
+    },
+    "Leaf_000065C0": {
+      "symbols": [
+        "SkipSeedInFocusUpdate",
+        "IgnoreSeedInTabSelection",
+        "IgnoreSeedInTabScroll"
+      ]
+    },
+    "Leaf_00006694": {
+      "symbols": [
+        "SkipConsoleTaskDraw"
+      ]
+    }
+  }
+}

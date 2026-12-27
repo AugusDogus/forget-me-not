@@ -1,0 +1,22 @@
+{
+  "source": "game/methods/Updates800E38C0.cpp",
+  "units": {
+    "Updates_800E38C0": {
+      "symbols": [
+        "CenterConsoleLabel"
+      ],
+      "imports": {
+        "@21": "lbl_8034AD10"
+      }
+    },
+    "Updates_800EAA90": {
+      "symbols": [
+        "ClearMenuIcon"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

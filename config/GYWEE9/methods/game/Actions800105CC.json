@@ -1,0 +1,33 @@
+{
+  "source": "game/methods/Actions800105CC.cpp",
+  "units": {
+    "Actions_800105CC": {
+      "symbols": [
+        "GetElapsedGameSeconds",
+        "DaysSince__9TimestampCFPC8GameTime"
+      ],
+      "exports": {
+        "DaysSince__9TimestampCFPC8GameTime": "GetElapsedGameDays"
+      }
+    },
+    "Actions_80012030": {
+      "symbols": [
+        "ConfigureItemModel"
+      ],
+      "imports": {
+        "GetTexturePaletteEntry": "Entry__14TexturePaletteFUl",
+        "InitializeGplInstance": "Initialize__11GplInstanceFP11GplResourceUs",
+        "SetGplInstanceTexture": "SetTexture__11GplInstanceFUlP12TextureEntry",
+        "PlaceGplInstanceWithTextures": "PlaceDisplayObjectWithTextures__FPP11GplInstanceP11GplResourceUsUlPv"
+      }
+    },
+    "Actions_8001B8E4": {
+      "symbols": [
+        "DestroyWindParticle"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

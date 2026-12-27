@@ -1,0 +1,42 @@
+{
+  "source": "game/ResourceArchive.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "ResourceArchive": {
+      "symbols": [
+        "Open__17ResourceDirectoryFPv",
+        "At__17ResourceDirectoryFUl",
+        "Size__17ResourceDirectoryFUl",
+        "Address__17ResourceDirectoryFl",
+        "Open__15ResourceArchiveFPv",
+        "Load__15ResourceArchiveFPCc",
+        "Close__15ResourceArchiveFv",
+        "__ct__14ArchiveManagerFv",
+        "__dt__14ArchiveManagerFv",
+        "Mount__14ArchiveManagerFP17ResourceDirectory",
+        "Unmount__14ArchiveManagerFP17ResourceDirectory",
+        "Find__14ArchiveManagerFP17ResourceDirectory",
+        "Open__14ArchiveManagerFPCcP11ARCFileInfo",
+        "Contains__14ArchiveManagerFPv",
+        "__vt__14ArchiveManager",
+        "__vt__15ResourceArchive",
+        "__vt__17ResourceDirectory"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "imports": {
+        "__dt__15ResourceArchiveFv": "__dt__15ResourceArchiveFv",
+        "__dt__17ResourceDirectoryFv": "__dt__17ResourceDirectoryFv"
+      }
+    },
+    "ResourceArchiveGlobals": {
+      "symbols": [
+        "gArchives"
+      ],
+      "align": {
+        ".sbss": 4
+      }
+    }
+  }
+}

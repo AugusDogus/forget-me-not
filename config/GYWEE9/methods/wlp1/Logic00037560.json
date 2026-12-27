@@ -1,0 +1,124 @@
+{
+  "source": "wlp1/methods/Logic00037560.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00037560": {
+      "symbols": [
+        "PollCardMenuMount"
+      ]
+    },
+    "Logic_000376F4": {
+      "symbols": [
+        "PollCardMenuCheck"
+      ]
+    },
+    "Logic_000378DC": {
+      "symbols": [
+        "PollCardMenuFormat"
+      ]
+    },
+    "Logic_000379D8": {
+      "symbols": [
+        "OpenCardMenuFile"
+      ]
+    },
+    "Logic_00037B28": {
+      "symbols": [
+        "CheckCardMenuFreeSpace"
+      ]
+    },
+    "Logic_00037ECC": {
+      "symbols": [
+        "PollCardMenuFileCreation"
+      ]
+    },
+    "Logic_00038058": {
+      "symbols": [
+        "PollCardMenuFileAttributes"
+      ]
+    },
+    "Logic_00038144": {
+      "symbols": [
+        "WriteCardMenuFile"
+      ]
+    },
+    "Logic_000381F8": {
+      "symbols": [
+        "PollCardMenuFileWrite"
+      ]
+    },
+    "Logic_00038300": {
+      "symbols": [
+        "SetCardMenuFileStatus"
+      ]
+    },
+    "Logic_000383BC": {
+      "symbols": [
+        "PollCardMenuFileStatus"
+      ]
+    },
+    "Logic_000384BC": {
+      "symbols": [
+        "ReadCardMenuFile"
+      ]
+    },
+    "Logic_0003855C": {
+      "symbols": [
+        "PollCardMenuFileRead"
+      ]
+    },
+    "Logic_00038638": {
+      "symbols": [
+        "VerifyCardMenuFile"
+      ]
+    },
+    "Logic_00038708": {
+      "symbols": [
+        "PromptCardMenuFileReset"
+      ]
+    },
+    "Logic_0003878C": {
+      "symbols": [
+        "ShowCardMenuSaveSlots"
+      ]
+    },
+    "Logic_00038C54": {
+      "symbols": [
+        "WriteCardMenuSaveHeader"
+      ]
+    },
+    "Logic_00038D0C": {
+      "symbols": [
+        "PollCardMenuSaveHeaderWrite"
+      ]
+    },
+    "Logic_00038DF8": {
+      "symbols": [
+        "WriteCardMenuSaveSlot"
+      ]
+    },
+    "Logic_00038ED4": {
+      "symbols": [
+        "PollCardMenuSaveSlotWrite"
+      ]
+    },
+    "Logic_00038FC0": {
+      "symbols": [
+        "WriteCardMenuChecksumAndArtwork"
+      ]
+    },
+    "Logic_00039070": {
+      "symbols": [
+        "PollCardMenuChecksumAndArtworkWrite"
+      ]
+    },
+    "Logic_00039254": {
+      "symbols": [
+        "PollCardMenuChanges"
+      ]
+    }
+  }
+}

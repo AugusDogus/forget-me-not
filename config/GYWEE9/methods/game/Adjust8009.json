@@ -1,0 +1,49 @@
+{
+  "source": "game/methods/Adjust8009.cpp",
+  "units": {
+    "Adjust_80093E98": {
+      "symbols": [
+        "@24@Dispatch__14Entry_80093E98Fv",
+        "@112@16@Dispatch__14Entry_80093EA0Fv",
+        "@48@Dispatch__14Entry_80093EB4Fv",
+        "@24@Dispatch__14Entry_80093EBCFv",
+        "@756@16@Dispatch__14Entry_80093EC4Fv",
+        "@756@16@Dispatch__14Entry_80093ED8Fv",
+        "@756@16@Dispatch__14Entry_80093EECFv",
+        "@48@Dispatch__14Entry_80093F00Fv",
+        "@24@Dispatch__14Entry_80093F08Fv",
+        "@24@Dispatch__14Entry_80093F10Fv",
+        "@48@Dispatch__14Entry_80093F18Fv",
+        "@48@Dispatch__14Entry_80093F20Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_80093E98Fv": "DestroyPlotActor",
+        "Dispatch__14Entry_80093EA0Fv": "DestroyPlotActor",
+        "Dispatch__14Entry_80093EB4Fv": "DestroyPlotActor",
+        "Dispatch__14Entry_80093EBCFv": "DestroyCropActor",
+        "Dispatch__14Entry_80093EC4Fv": "ReceiveCropActorMessage",
+        "Dispatch__14Entry_80093ED8Fv": "GetCropActorTarget",
+        "Dispatch__14Entry_80093EECFv": "DestroyCropActor",
+        "Dispatch__14Entry_80093F00Fv": "DestroyCropActor",
+        "Dispatch__14Entry_80093F08Fv": "DrawCropField",
+        "Dispatch__14Entry_80093F10Fv": "DestroyCropField",
+        "Dispatch__14Entry_80093F18Fv": "UpdateCropFieldVisibility",
+        "Dispatch__14Entry_80093F20Fv": "DestroyCropField"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_80093E98Fv": "fn_80093E98",
+        "@112@16@Dispatch__14Entry_80093EA0Fv": "fn_80093EA0",
+        "@48@Dispatch__14Entry_80093EB4Fv": "fn_80093EB4",
+        "@24@Dispatch__14Entry_80093EBCFv": "fn_80093EBC",
+        "@756@16@Dispatch__14Entry_80093EC4Fv": "fn_80093EC4",
+        "@756@16@Dispatch__14Entry_80093ED8Fv": "fn_80093ED8",
+        "@756@16@Dispatch__14Entry_80093EECFv": "fn_80093EEC",
+        "@48@Dispatch__14Entry_80093F00Fv": "fn_80093F00",
+        "@24@Dispatch__14Entry_80093F08Fv": "fn_80093F08",
+        "@24@Dispatch__14Entry_80093F10Fv": "fn_80093F10",
+        "@48@Dispatch__14Entry_80093F18Fv": "fn_80093F18",
+        "@48@Dispatch__14Entry_80093F20Fv": "fn_80093F20"
+      }
+    }
+  }
+}

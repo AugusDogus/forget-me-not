@@ -1,0 +1,22 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/synth_vsamples.c",
+  "units": {
+    "synth_vsamples": {
+      "symbols": [
+        "vsInit",
+        "vsSampleStartNotify",
+        "vsSampleEndNotify",
+        "vsUpdateBuffer",
+        "vsSampleUpdates",
+        "vs"
+      ],
+      "imports": {
+        "synthVoice": "lbl_80349958"
+      },
+      "exports": {
+        "vs": "lbl_80335468",
+        "vsUpdateBuffer": "vsUpdateBuffer"
+      }
+    }
+  }
+}

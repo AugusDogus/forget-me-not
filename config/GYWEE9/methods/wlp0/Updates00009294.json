@@ -1,0 +1,13 @@
+{
+  "source": "wlp0/methods/Updates00009294.cpp",
+  "units": {
+    "Updates_00009294": {
+      "symbols": [
+        "PollDrinkMusicReady"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

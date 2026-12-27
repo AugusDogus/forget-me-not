@@ -1,0 +1,30 @@
+{
+  "source": "game/methods/Logic8004EA50.cpp",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8004EA50": {
+      "symbols": [
+        "FindPlayerDismountPosition"
+      ],
+      "imports": {
+        "@57": "lbl_8034A3B8",
+        "@58": "lbl_8034A3BC",
+        "@59": "lbl_8034A3C0"
+      }
+    },
+    "PlayerDismountOffsets": {
+      "symbols": [
+        "@57",
+        "@58",
+        "@59"
+      ],
+      "exports": {
+        "@57": "lbl_8034A3B8",
+        "@58": "lbl_8034A3BC",
+        "@59": "lbl_8034A3C0"
+      }
+    }
+  }
+}

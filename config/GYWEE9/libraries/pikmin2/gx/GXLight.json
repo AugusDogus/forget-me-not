@@ -1,0 +1,38 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/gx/GXLight.c",
+  "units": {
+    "GXLight": {
+      "symbols": [
+        "GXInitLightDistAttn",
+        "GXInitLightPos",
+        "GXInitLightDir"
+      ],
+      "imports": {
+        "@104": "lbl_8034BF54",
+        "@78": "lbl_8034BF28",
+        "@84": "lbl_8034BF40"
+      }
+    },
+    "GXLight_2": {
+      "symbols": [
+        "GXInitLightColor",
+        "GXLoadLightObjImm",
+        "GXSetChanAmbColor",
+        "GXSetChanMatColor",
+        "GXSetNumChans",
+        "GXSetChanCtrl"
+      ]
+    },
+    "GXLight_sdata2_8034BF54": {
+      "symbols": [
+        "@104"
+      ],
+      "exports": {
+        "@104": "lbl_8034BF54"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

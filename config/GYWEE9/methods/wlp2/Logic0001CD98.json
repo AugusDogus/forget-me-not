@@ -1,0 +1,93 @@
+{
+  "source": "wlp2/methods/Logic0001CD98.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0001CD98": {
+      "symbols": [
+        "RenderRoomTelevisionLayers"
+      ]
+    },
+    "Logic_0001CE70": {
+      "symbols": [
+        "__ct__14RoomTelevisionFP11GplResource"
+      ],
+      "exports": {
+        "__ct__14RoomTelevisionFP11GplResource": "ConstructRoomTelevision"
+      },
+      "imports": {
+        "__ct__14MenuControllerFv": "fn_800F121C",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_3_data_950",
+        "__vt__22ListNode<10UpdateTask>": "lbl_3_data_998",
+        "__vt__10UpdateTask": "lbl_3_data_9A4",
+        "__vt__13ScheduledTask": "lbl_3_data_95C",
+        "__vt__4Task": "lbl_3_data_9C4",
+        "__vt__14RoomTelevision": "lbl_3_data_7530",
+        "__vt__11TaskControl": "lbl_3_data_9B8",
+        "__ct__15RoomChannelIconFv": "fn_800EC138",
+        "__dt__15RoomChannelIconFv": "DestroyRoomChannelIcon",
+        "__vt__19ListNode<8DrawTask>": "lbl_3_data_978",
+        "__vt__8DrawTask": "lbl_3_data_984"
+      }
+    },
+    "Logic_0001D0B0": {
+      "symbols": [
+        "__dt__14RoomTelevisionFv"
+      ],
+      "exports": {
+        "__dt__14RoomTelevisionFv": "DestroyRoomTelevision"
+      },
+      "imports": {
+        "__vt__14RoomTelevision": "lbl_3_data_7530",
+        "__dt__15RoomChannelIconFv": "DestroyRoomChannelIcon",
+        "__vt__4Task": "lbl_3_data_9C4",
+        "__vt__11TaskControl": "lbl_3_data_9B8",
+        "__vt__10UpdateTask": "lbl_3_data_9A4",
+        "__vt__22ListNode<10UpdateTask>": "lbl_3_data_998",
+        "Detach__22ListNode<10UpdateTask>Fv": "DetachRoomUpdateTask",
+        "__vt__8DrawTask": "lbl_3_data_984",
+        "__vt__19ListNode<8DrawTask>": "lbl_3_data_978",
+        "Detach__19ListNode<8DrawTask>Fv": "DetachRoomDrawTask",
+        "__vt__13ScheduledTask": "lbl_3_data_95C",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_3_data_950",
+        "Detach__25ListNode<13ScheduledTask>Fv": "DetachRoomScheduledTask",
+        "__dt__14MenuControllerFv": "fn_800F1260"
+      }
+    },
+    "Vtables_00007530": {
+      "symbols": [
+        "__vt__14RoomTelevision"
+      ],
+      "exports": {
+        "__vt__14RoomTelevision": "lbl_3_data_7530"
+      },
+      "imports": {
+        "__dt__14RoomTelevisionFv": "DestroyRoomTelevision",
+        "Unlink__13ScheduledTaskFv": "fn_3_197C",
+        "BeginUpdate__14RoomTelevisionFUl": "UpdateRoomTelevision",
+        "EndUpdate__13ScheduledTaskFUl": "EndRoomTaskUpdate",
+        "Tick__13ScheduledTaskFUl": "TickRoomTask",
+        "@24@__dt__14RoomTelevisionFv": "fn_3_1E58C",
+        "Unlink__8DrawTaskFv": "fn_3_1A18",
+        "@24@Draw__14RoomTelevisionFUl": "fn_3_1E584",
+        "@48@__dt__14RoomTelevisionFv": "fn_3_1E594",
+        "Unlink__10UpdateTaskFv": "fn_3_1AAC",
+        "LateUpdate__10UpdateTaskFUl": "LateUpdateRoomTask",
+        "@72@__dt__14RoomTelevisionFv": "fn_3_1E59C",
+        "Draw__14RoomTelevisionFUl": "DrawRoomTelevisionChannelIcons",
+        "OnStart__14RoomTelevisionFRC11MenuRequest": "OpenRoomTelevisionReport",
+        "OnFinish__14RoomTelevisionFRCl": "OnRoomTelevisionMenuFinish",
+        "@668@32@__dt__14RoomTelevisionFv": "fn_3_1E5CC",
+        "Queue__14MenuControllerFlll": "QueueMenuDialog",
+        "Close__14MenuControllerFv": "CancelMenuDialog",
+        "Dispatch__14MenuControllerFv": "fn_800F12C0",
+        "HandleInput__14MenuControllerFUlUl": "TickMenuDialog",
+        "Open__14MenuControllerFllll": "ShowMenuDialog",
+        "@668@32@OnStart__14RoomTelevisionFRC11MenuRequest": "fn_3_1E5B8",
+        "@668@32@OnFinish__14RoomTelevisionFRCl": "fn_3_1E5A4"
+      }
+    }
+  }
+}

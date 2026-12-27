@@ -1,0 +1,45 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/Runtime/runtime.c",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-str reuse,readonly",
+    "-inline deferred"
+  ],
+  "units": {
+    "runtime": {
+      "symbols": [
+        "__cvt_fp2unsigned",
+        "__save_fpr",
+        "__restore_fpr",
+        "__save_gpr",
+        "__restore_gpr",
+        "__div2u",
+        "__div2i",
+        "__mod2u",
+        "__shl2i",
+        "__shr2u",
+        "__shr2i",
+        "__cvt_sll_dbl",
+        "__cvt_sll_flt",
+        "__cvt_dbl_usll"
+      ],
+      "exports": {
+        "__save_fpr": "__save_fpr",
+        "__restore_fpr": "__restore_fpr",
+        "__save_gpr": "__save_gpr",
+        "__restore_gpr": "__restore_gpr"
+      },
+      "imports": {
+        "__constants": "__constants"
+      }
+    },
+    "runtime_rodata_80296C10": {
+      "symbols": [
+        "__constants"
+      ],
+      "exports": {
+        "__constants": "__constants"
+      }
+    }
+  }
+}

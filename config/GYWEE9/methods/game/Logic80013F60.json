@@ -1,0 +1,175 @@
+{
+  "source": "game/methods/Logic80013F60.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "WorldFadeColor": {
+      "symbols": [
+        "@130"
+      ],
+      "exports": {
+        "@130": "lbl_8034CC50"
+      }
+    },
+    "Logic_80013F60": {
+      "symbols": [
+        "__ct__10WorldSceneFUl",
+        "actor80Position"
+      ],
+      "exports": {
+        "__ct__10WorldSceneFUl": "fn_80013F60",
+        "actor80Position": "lbl_8023E3D0"
+      },
+      "imports": {
+        "...data.0": "directions_80298240",
+        "__ct__10SceneStateFl": "ConstructSceneState",
+        "__vt__10WorldScene": "lbl_802984D0",
+        "__ct__14WorldTask<148>Fv": "fn_801723B4",
+        "__ct__11WorldCameraFv": "fn_8008558C",
+        "__ct__15WorldObject<24>Fv": "ConstructEffectManager",
+        "__ct__14ActorTask<540>Fllbb": "fn_8015DFF8",
+        "__ct__14ActorTask<548>Fll": "fn_80166988",
+        "__ct__15ActorTask<5580>Fv": "fn_8002FDF8",
+        "__ct__16WorldObject<200>Fv": "fn_80007114",
+        "__ct__14ActorTask<216>Fv": "fn_80011944",
+        "__ct__14FieldActor<77>Fv": "fn_80089094",
+        "__ct__14FieldActor<78>Fv": "fn_80089BCC",
+        "__ct__14FieldActor<79>Fv": "fn_8008A89C",
+        "@286": "lbl_80349F24",
+        "@287": "lbl_80349F28",
+        "__ct__12FieldActor80F3VecRC3Vecff": "fn_8008B46C",
+        "__ct__15WorldControllerFv": "fn_8015967C",
+        "__ct__13WorldTask<80>Fv": "fn_80173CC0",
+        "__ct__14ActorTask<688>Fll": "fn_80159A28",
+        "@288": "lbl_80349F2C",
+        "@289": "lbl_80349F30",
+        "@290": "lbl_80349F34",
+        "@130": "lbl_8034CC50",
+        "@129": "lbl_80349F20"
+      }
+    },
+    "Logic_800146BC": {
+      "symbols": [
+        "__dt__10WorldSceneFv"
+      ],
+      "exports": {
+        "__dt__10WorldSceneFv": "fn_800146BC"
+      },
+      "imports": {
+        "__vt__10WorldScene": "lbl_802984D0",
+        "__dt__16WorldObject<200>Fv": "fn_800071E8",
+        "__dt__15WorldObject<24>Fv": "DestroyEffectManager",
+        "__vt__10SceneState": "lbl_80298124"
+      }
+    },
+    "WorldSceneData": {
+      "symbols": [
+        "directions",
+        "@133",
+        "@284",
+        "@285",
+        "__vt__29ListNode<17InteractableActor>",
+        "__vt__17InteractableActor",
+        "__vt__20ListNode<9ItemGroup>",
+        "__vt__9ItemGroup",
+        "__vt__23ListNode<11ItemGroup14>",
+        "__vt__11ItemGroup14",
+        "__vt__23ListNode<11ItemGroup59>",
+        "__vt__11ItemGroup59",
+        "__vt__11LinkedActor",
+        "__vt__15PositionedActor",
+        "__vt__11EventTarget",
+        "__vt__7ActorId",
+        "__vt__25ListNode<13ScheduledTask>",
+        "__vt__13ScheduledTask",
+        "__vt__19ListNode<8DrawTask>",
+        "__vt__8DrawTask",
+        "__vt__22ListNode<10UpdateTask>",
+        "__vt__10UpdateTask",
+        "__vt__11TaskControl",
+        "__vt__4Task",
+        "__vt__10WorldScene",
+        "__vt__10SceneState"
+      ],
+      "align": {
+        ".data": 4,
+        "@285": 4,
+        "__vt__29ListNode<17InteractableActor>": 4
+      },
+      "imports": {
+        "WaitForFade__10SceneStateFv": "WaitForSceneFade",
+        "__dt__29ListNode<17InteractableActor>Fv": "fn_80015334",
+        "__dt__17InteractableActorFv": "fn_80014D28",
+        "Receive__11EventTargetFP11ItemMessage": "ReceiveDefaultActorMessage",
+        "GetTarget__7ActorIdFP8TargetId": "GetDefaultActorTarget",
+        "__dt__20ListNode<9ItemGroup>Fv": "fn_800096B8",
+        "__dt__9ItemGroupFv": "DestroyActorIdLink",
+        "@24@16@__dt__9ItemGroupFv": "fn_8000A098",
+        "__dt__23ListNode<11ItemGroup14>Fv": "fn_80009714",
+        "__dt__11ItemGroup14Fv": "DestroyActorTypeLink",
+        "@24@16@__dt__11ItemGroup14Fv": "fn_8000A084",
+        "__dt__23ListNode<11ItemGroup59>Fv": "fn_80009770",
+        "__dt__11ItemGroup59Fv": "DestroyActorAreaLink",
+        "@64@16@__dt__11ItemGroup59Fv": "fn_8000A070",
+        "__dt__11LinkedActorFv": "DestroyLinkedActor",
+        "@24@__dt__11LinkedActorFv": "fn_8000A04C",
+        "@48@__dt__11LinkedActorFv": "fn_8000A068",
+        "@112@16@__dt__11LinkedActorFv": "fn_8000A054",
+        "__dt__15PositionedActorFv": "DestroyPositionedActor",
+        "@24@__dt__15PositionedActorFv": "fn_8000A028",
+        "@48@__dt__15PositionedActorFv": "fn_8000A044",
+        "@112@16@__dt__15PositionedActorFv": "fn_8000A030",
+        "__dt__11EventTargetFv": "fn_8000A798",
+        "__dt__7ActorIdFv": "fn_8000A504",
+        "__dt__10WorldSceneFv": "fn_800146BC",
+        "Update__10WorldSceneFv": "UpdateWorldScene",
+        "Draw__10SceneStateFv": "DrawBaseScene",
+        "Reset__10WorldSceneFv": "EndWorldSceneFrame",
+        "__dt__10SceneStateFv": "fn_800129D8",
+        "Update__10SceneStateFv": "UpdateBaseScene",
+        "Reset__10SceneStateFv": "ResetBaseScene"
+      },
+      "exports": {
+        "@133": "lbl_80298270",
+        "directions": "directions_80298240",
+        "__vt__29ListNode<17InteractableActor>": "lbl_802982A4",
+        "__vt__17InteractableActor": "lbl_802982B0",
+        "__vt__10WorldScene": "lbl_802984D0"
+      },
+      "pooled_data": true,
+      "weak_exports": {
+        "__vt__20ListNode<9ItemGroup>": "lbl_8029784C",
+        "__vt__9ItemGroup": "lbl_80297858",
+        "__vt__23ListNode<11ItemGroup14>": "lbl_80297878",
+        "__vt__11ItemGroup14": "lbl_80297884",
+        "__vt__23ListNode<11ItemGroup59>": "lbl_802978A4",
+        "__vt__11ItemGroup59": "lbl_802978B0",
+        "__vt__11LinkedActor": "lbl_802978D0",
+        "__vt__15PositionedActor": "lbl_80297908",
+        "__vt__11EventTarget": "lbl_80297A50",
+        "__vt__7ActorId": "lbl_80297A3C",
+        "__vt__10SceneState": "lbl_80298124"
+      }
+    },
+    "Constants_80349F20": {
+      "symbols": [
+        "@129",
+        "@286",
+        "@287",
+        "@288",
+        "@289",
+        "@290"
+      ],
+      "exports": {
+        "@129": "lbl_80349F20",
+        "@286": "lbl_80349F24",
+        "@287": "lbl_80349F28",
+        "@288": "lbl_80349F2C",
+        "@289": "lbl_80349F30",
+        "@290": "lbl_80349F34"
+      }
+    }
+  }
+}

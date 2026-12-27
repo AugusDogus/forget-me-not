@@ -1,0 +1,14 @@
+{
+  "source": "game/methods/Effects800B69D8.cpp",
+  "units": {
+    "Effects_800B69D8": {
+      "symbols": [
+        "GetSheepWoolItem"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O4,s -opt nopeephole"
+  ]
+}

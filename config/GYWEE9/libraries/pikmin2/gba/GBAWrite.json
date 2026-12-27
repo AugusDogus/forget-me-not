@@ -1,0 +1,11 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/gba/GBAWrite.c",
+  "units": {
+    "GBAWrite": {
+      "symbols": [
+        "WriteProc",
+        "GBAWrite"
+      ]
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "source": "wlp1/methods/Leaf0005.cpp",
+  "units": {
+    "Leaf_0002831C": {
+      "symbols": [
+        "DrawSeedShelf"
+      ]
+    },
+    "Leaf_0002842C": {
+      "symbols": [
+        "BeginSeedShelfInput"
+      ]
+    },
+    "Leaf_000297E4": {
+      "symbols": [
+        "IgnoreSeedShelfButton",
+        "IgnoreSeedShelfScroll",
+        "IgnoreSeedShelfFocus"
+      ]
+    },
+    "Leaf_0002A444": {
+      "symbols": [
+        "DrawToolShelf"
+      ]
+    },
+    "Leaf_0002A554": {
+      "symbols": [
+        "BeginToolShelfInput"
+      ]
+    },
+    "Leaf_0002BD68": {
+      "symbols": [
+        "IgnoreToolShelfButton",
+        "IgnoreToolShelfScroll",
+        "IgnoreToolShelfFocus"
+      ]
+    },
+    "Leaf_0002CCC8": {
+      "symbols": [
+        "DrawStallMenu"
+      ]
+    },
+    "Leaf_0002CD98": {
+      "symbols": [
+        "BeginStallMenuInput"
+      ]
+    },
+    "Leaf_0002D44C": {
+      "symbols": [
+        "IgnoreStallMenuButton",
+        "IgnoreStallMenuScroll",
+        "IgnoreStallMenuFocus"
+      ]
+    },
+    "Leaf_0002DE24": {
+      "symbols": [
+        "DrawAlarmMenu"
+      ]
+    },
+    "Leaf_0002EFD8": {
+      "symbols": [
+        "FinishAlarmMenuMessage"
+      ]
+    },
+    "Leaf_0002FB64": {
+      "symbols": [
+        "DrawCalendarScreen"
+      ]
+    },
+    "Leaf_0002FC74": {
+      "symbols": [
+        "BeginCalendarInput"
+      ]
+    }
+  }
+}

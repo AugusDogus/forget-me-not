@@ -1,0 +1,267 @@
+{
+  "source": "game/methods/Logic801436F4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "PlantBounds": {
+      "symbols": [
+        ".bss"
+      ],
+      "exports": {
+        "bounds$296": "lbl_802FC3B0"
+      }
+    },
+    "Logic_801436F4": {
+      "symbols": [
+        "__ct__13PlantGraphicsFv"
+      ],
+      "exports": {
+        "__ct__13PlantGraphicsFv": "fn_801436F4"
+      },
+      "imports": {
+        "__vt__13PlantGraphics": "lbl_802C3E68"
+      }
+    },
+    "Logic_80143804": {
+      "symbols": [
+        "__dt__13PlantGraphicsFv"
+      ],
+      "exports": {
+        "__dt__13PlantGraphicsFv": "DestroyPlantGraphics"
+      },
+      "imports": {
+        "__vt__13PlantGraphics": "lbl_802C3E68",
+        "Release__13PlantGraphicsFv": "fn_80143CD4",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "Logic_80143944": {
+      "symbols": [
+        "InitializePlantGraphics"
+      ],
+      "imports": {
+        "...data.0": "directions_802C3DC8",
+        "__ct__10PlantModelFPv": "fn_80144C1C",
+        "__vt__10PlantTable": "lbl_802C3E5C",
+        "plantDefinitions": "lbl_80254E60"
+      }
+    },
+    "Logic_80143CD4": {
+      "symbols": [
+        "Release__13PlantGraphicsFv"
+      ],
+      "exports": {
+        "Release__13PlantGraphicsFv": "fn_80143CD4"
+      }
+    },
+    "Logic_80143E34": {
+      "symbols": [
+        "PreparePlantInstances"
+      ],
+      "imports": {
+        "@406": "lbl_8034B500",
+        "@407": "lbl_8034B504",
+        "init$297": "lbl_80349438",
+        "bounds$296": "lbl_802FC3B0",
+        "Set__11PlantBoundsFffffff": "Set__6BoundsFffffff",
+        "Transform__11PlantBoundsFPA4_Cf": "Transform__6BoundsFPA4_Cf"
+      }
+    },
+    "Logic_801441B4": {
+      "symbols": [
+        "DrawPlantInstance"
+      ],
+      "imports": {
+        "plantDepths": "lbl_80254FF8"
+      }
+    },
+    "Logic_80144484": {
+      "symbols": [
+        "DrawPlantTree"
+      ],
+      "imports": {
+        "Set__11PlantBoundsFffffff": "Set__6BoundsFffffff"
+      }
+    },
+    "Logic_80144C1C": {
+      "symbols": [
+        "__ct__10PlantModelFPv"
+      ],
+      "exports": {
+        "__ct__10PlantModelFPv": "fn_80144C1C"
+      },
+      "imports": {
+        "__vt__10PlantModel": "lbl_802C3E50",
+        "@602": "lbl_802C3E2C",
+        "__ct__13PlantInstanceFv": "fn_80144D0C",
+        "__dt__13PlantInstanceFv": "fn_80144CA0"
+      }
+    },
+    "Updates_80144CA0": {
+      "symbols": [
+        "__dt__13PlantInstanceFv",
+        "__ct__13PlantInstanceFv"
+      ],
+      "exports": {
+        "__dt__13PlantInstanceFv": "fn_80144CA0",
+        "__ct__13PlantInstanceFv": "fn_80144D0C"
+      },
+      "imports": {
+        "__dt__16VisibilityObjectFv": "DestroyVisibilityObject",
+        "__vt__8ObjectId": "lbl_802992FC",
+        "__ct__16VisibilityObjectFv": "ConstructVisibilityObject"
+      }
+    },
+    "Logic_80144D50": {
+      "symbols": [
+        "__dt__10PlantModelFv"
+      ],
+      "exports": {
+        "__dt__10PlantModelFv": "fn_80144D50"
+      },
+      "imports": {
+        "__vt__10PlantModel": "lbl_802C3E50",
+        "__dt__13PlantInstanceFv": "fn_80144CA0"
+      }
+    },
+    "Logic_80144DCC": {
+      "symbols": [
+        "__dt__10PlantTableFv"
+      ],
+      "exports": {
+        "__dt__10PlantTableFv": "fn_80144DCC"
+      },
+      "imports": {
+        "__vt__10PlantTable": "lbl_802C3E5C"
+      }
+    },
+    "PlantGraphicsData": {
+      "symbols": [
+        "directions",
+        "@290",
+        "@291",
+        "@292"
+      ],
+      "align": {
+        ".data": 4,
+        "@292": 2
+      },
+      "exports": {
+        "@290": "lbl_802C3DF8",
+        "directions": "directions_802C3DC8"
+      }
+    },
+    "PlantDefinitions": {
+      "symbols": [
+        "plantDefinitions",
+        "plantDepths"
+      ],
+      "exports": {
+        "plantDefinitions": "lbl_80254E60",
+        "plantDepths": "lbl_80254FF8"
+      }
+    },
+    "PlantGlobals": {
+      "symbols": [
+        "plantGraphicsTable",
+        "secondaryPlantFile",
+        "init$297"
+      ],
+      "exports": {
+        "init$297": "lbl_80349438"
+      }
+    },
+    "QuadTreeSource": {
+      "symbols": [
+        "@602",
+        "__vt__8ObjectId",
+        "__vt__10ObjectTree"
+      ],
+      "exports": {
+        "@602": "lbl_802C3E2C"
+      },
+      "align": {
+        ".data": 4,
+        "__vt__8ObjectId": 4
+      },
+      "pooled_data": true,
+      "weak_exports": {
+        "__vt__8ObjectId": "lbl_802992FC"
+      },
+      "imports": {
+        "__dt__8ObjectIdFv": "fn_80019F88"
+      }
+    },
+    "QuadTreeTable": {
+      "symbols": [
+        "__vt__10PlantModel"
+      ],
+      "exports": {
+        "__vt__10PlantModel": "lbl_802C3E50"
+      },
+      "imports": {
+        "__dt__10PlantModelFv": "fn_80144D50"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "QuadTreeStorageTable": {
+      "symbols": [
+        "__vt__10PlantTable"
+      ],
+      "exports": {
+        "__vt__10PlantTable": "lbl_802C3E5C"
+      },
+      "imports": {
+        "__dt__10PlantTableFv": "fn_80144DCC"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "PlantGraphicsTable": {
+      "symbols": [
+        "__vt__13PlantGraphics",
+        "__vt__4Task",
+        "__vt__11TaskControl",
+        "__vt__10UpdateTask",
+        "__vt__22ListNode<10UpdateTask>",
+        "__vt__8DrawTask",
+        "__vt__19ListNode<8DrawTask>",
+        "__vt__13ScheduledTask",
+        "__vt__25ListNode<13ScheduledTask>"
+      ],
+      "exports": {
+        "__vt__13PlantGraphics": "lbl_802C3E68"
+      },
+      "imports": {
+        "__dt__13PlantGraphicsFv": "DestroyPlantGraphics",
+        "BeginUpdate__13PlantGraphicsFUl": "QueuePlantDraw",
+        "@24@__dt__13PlantGraphicsFv": "fn_80144C04",
+        "@24@Draw__13PlantGraphicsFUl": "fn_80144BFC",
+        "@48@__dt__13PlantGraphicsFv": "fn_80144C0C",
+        "@72@__dt__13PlantGraphicsFv": "fn_80144C14",
+        "Draw__13PlantGraphicsFUl": "DrawPlantInstances"
+      },
+      "align": {
+        ".data": 4
+      },
+      "pooled_data": true
+    },
+    "Constants_8034B500": {
+      "symbols": [
+        "@406",
+        "@407"
+      ],
+      "exports": {
+        "@406": "lbl_8034B500",
+        "@407": "lbl_8034B504"
+      }
+    }
+  }
+}

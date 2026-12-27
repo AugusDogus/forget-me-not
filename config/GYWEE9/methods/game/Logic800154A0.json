@@ -1,0 +1,19 @@
+{
+  "source": "game/methods/Logic800154A0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800154A0": {
+      "symbols": [
+        "__ct__7WeatherFv"
+      ],
+      "imports": {
+        "__vt__10SaveRecord": "saveRecordVTable",
+        "__vt__7Weather": "lbl_80298670",
+        "__vt__9Timestamp": "lbl_80297E90"
+      }
+    }
+  }
+}

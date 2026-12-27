@@ -1,0 +1,122 @@
+{
+  "source": "game/ShadowPasses.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8012B024": {
+      "symbols": [
+        "PrepareShadowPasses",
+        "@107",
+        "@143"
+      ],
+      "imports": {
+        "...bss.0": "shadowProjectionCamera",
+        "@159": "lbl_8034B118",
+        "@160": "lbl_8034B110",
+        "@162": "lbl_8034B120",
+        "@161": "lbl_8034B11C",
+        "@163": "lbl_8034B124"
+      },
+      "exports": {
+        "@107": "lbl_80254660",
+        "@143": "lbl_8025466C"
+      }
+    },
+    "Logic_8012BDE8": {
+      "symbols": [
+        "__sinit_ShadowPasses_cpp",
+        ".ctors",
+        "defaultTarget__12ShadowPasses",
+        "source__12ShadowPasses",
+        "__vt__Q212ShadowPasses11CapturePass",
+        "__vt__Q212ShadowPasses9BlendPass",
+        "__vt__Q212ShadowPasses6Pass20",
+        "__vt__Q212ShadowPasses6Pass50",
+        "__vt__Q212ShadowPasses6Pass40",
+        ".bss"
+      ],
+      "exports": {
+        "__sinit_ShadowPasses_cpp": "fn_8012BDE8",
+        "defaultTarget__12ShadowPasses": "lbl_802C10E8",
+        "source__12ShadowPasses": "lbl_802C10F4",
+        "__vt__Q212ShadowPasses11CapturePass": "lbl_802C1100",
+        "__vt__Q212ShadowPasses9BlendPass": "lbl_802C1114",
+        "__vt__Q212ShadowPasses6Pass20": "lbl_802C1128",
+        "__vt__Q212ShadowPasses6Pass50": "lbl_802C113C",
+        "__vt__Q212ShadowPasses6Pass40": "lbl_802C1150",
+        "projectionCamera__12ShadowPasses": "shadowProjectionCamera",
+        "bounds__12ShadowPasses": "lbl_802FBF24",
+        "savedProjection__12ShadowPasses": "lbl_802FBFF4",
+        "extents__12ShadowPasses": "shadowExtents",
+        "lightView__12ShadowPasses": "lbl_802FC020",
+        "rotation__12ShadowPasses": "lbl_802FC050",
+        "transform__12ShadowPasses": "lbl_802FC080",
+        "ground__12ShadowPasses": "shadowGroundPoint"
+      },
+      "imports": {
+        "__dt__Q212ShadowPasses6Pass40Fv": "fn_8012BD6C",
+        "__dt__Q212ShadowPasses6Pass50Fv": "fn_8012BCF0",
+        "__dt__Q212ShadowPasses6Pass20Fv": "fn_8012BC74",
+        "__dt__Q212ShadowPasses9BlendPassFv": "fn_8012BBF8",
+        "__dt__Q212ShadowPasses11CapturePassFv": "fn_8012BB7C",
+        "Draw__Q212ShadowPasses11CapturePassFUl": "CaptureShadowTexture",
+        "Draw__Q212ShadowPasses9BlendPassFUl": "EnableShadowAlphaBlending",
+        "Draw__Q212ShadowPasses6Pass20FUl": "ConfigureRedChannelShadowPass",
+        "Draw__Q212ShadowPasses6Pass50FUl": "ConfigureTexturedShadowPass",
+        "Draw__Q212ShadowPasses6Pass40FUl": "ConfigureDualChannelShadowPass"
+      },
+      "align": {
+        ".ctors": 4,
+        "__vt__Q212ShadowPasses11CapturePass": 2,
+        ".bss": 8
+      }
+    },
+    "ShadowManagerTable": {
+      "symbols": [
+        "__vt__13ShadowManager",
+        "__vt__8DrawTask",
+        "__vt__19ListNode<8DrawTask>"
+      ],
+      "exports": {
+        "__vt__13ShadowManager": "lbl_802C1164"
+      },
+      "imports": {
+        "Draw__13ShadowManagerFUl": "BeginShadowRendering",
+        "__dt__13ShadowManagerFv": "fn_8012ACAC"
+      },
+      "align": {
+        ".data": 4
+      },
+      "pooled_data": true
+    },
+    "Constants_8034B11C": {
+      "symbols": [
+        "@161",
+        "@162",
+        "@163"
+      ],
+      "exports": {
+        "@161": "lbl_8034B11C",
+        "@162": "lbl_8034B120",
+        "@163": "lbl_8034B124"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Logic_8012ACAC": {
+      "symbols": [
+        "__dt__13ShadowManagerFv"
+      ],
+      "exports": {
+        "__dt__13ShadowManagerFv": "fn_8012ACAC"
+      },
+      "imports": {
+        "__vt__13ShadowManager": "lbl_802C1164",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask"
+      }
+    }
+  }
+}

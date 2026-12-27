@@ -1,0 +1,151 @@
+{
+  "source": "game/methods/Logic80175548.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80175548": {
+      "symbols": [
+        "__dt__12PreloadGroupFv",
+        "@60",
+        "__vt__12PreloadGroup"
+      ],
+      "exports": {
+        "__dt__12PreloadGroupFv": "fn_80175548",
+        "@60": "lbl_802C9908",
+        "__vt__12PreloadGroup": "lbl_802C991C"
+      },
+      "imports": {
+        "__dt__14PreloadTextureFv": "fn_801751F4"
+      },
+      "align": {
+        "__vt__12PreloadGroup": 4
+      }
+    },
+    "Logic_801755C0": {
+      "symbols": [
+        "LoadPreloadGroup"
+      ],
+      "imports": {
+        "@60": "lbl_802C9908",
+        "__ct__14PreloadTextureFv": "ConstructPreloadTexture",
+        "__dt__14PreloadTextureFv": "fn_801751F4"
+      }
+    },
+    "Logic_80175694": {
+      "symbols": [
+        "GetPreloadBankFreeSpace"
+      ]
+    },
+    "Logic_80175E30": {
+      "symbols": [
+        "NormalizeOrUnitZ"
+      ],
+      "imports": {
+        "@76": "lbl_8034BA08"
+      }
+    },
+    "Logic_80176058": {
+      "symbols": [
+        "UpdateTurnDirection"
+      ],
+      "imports": {
+        "@76": "lbl_8034BA08",
+        "@99": "lbl_8034BA14",
+        "@100": "lbl_8034BA18"
+      }
+    },
+    "Logic_8017617C": {
+      "symbols": [
+        "__ct__12Task8017617CFv"
+      ],
+      "imports": {
+        "__vt__12Task8017617C": "lbl_802C99C4",
+        "__dt__25IntrusiveList<9QueueItem>Fv": "fn_801766C0",
+        "__ct__25IntrusiveList<9QueueItem>Fv": "fn_80176754"
+      }
+    },
+    "Logic_801762C8": {
+      "symbols": [
+        "__dt__12Task8017617CFv",
+        "__vt__9QueueItem",
+        "__vt__12Task8017617C",
+        "__vt__20ListNode<9QueueItem>",
+        "__vt__25IntrusiveList<9QueueItem>"
+      ],
+      "exports": {
+        "__dt__12Task8017617CFv": "DestroyTaskQueueBalancer",
+        "__vt__9QueueItem": "lbl_802C99B8",
+        "__vt__12Task8017617C": "lbl_802C99C4",
+        "__vt__20ListNode<9QueueItem>": "lbl_802C9A14",
+        "__vt__25IntrusiveList<9QueueItem>": "lbl_802C9A20"
+      },
+      "imports": {
+        "__dt__25IntrusiveList<9QueueItem>Fv": "fn_801766C0",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "__dt__9QueueItemFv": "fn_80176654",
+        "BeginUpdate__12Task8017617CFUl": "fn_8017649C",
+        "@24@__dt__12Task8017617CFv": "fn_80176978",
+        "@48@__dt__12Task8017617CFv": "fn_80176980",
+        "@72@__dt__12Task8017617CFv": "fn_80176988",
+        "__dt__20ListNode<9QueueItem>Fv": "fn_801767CC"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "Logic_8017649C": {
+      "symbols": [
+        "BeginUpdate__12Task8017617CFUl"
+      ],
+      "exports": {
+        "BeginUpdate__12Task8017617CFUl": "fn_8017649C"
+      },
+      "imports": {
+        "Detach__20ListNode<9QueueItem>Fv": "DetachTaskQueueItem",
+        "Append__25IntrusiveList<9QueueItem>FP20ListNode<9QueueItem>": "fn_801768C4"
+      }
+    },
+    "Logic_8017661C": {
+      "symbols": [
+        "__ct__9QueueItemFv"
+      ],
+      "exports": {
+        "__ct__9QueueItemFv": "ConstructTaskQueueItem"
+      },
+      "imports": {
+        "__vt__20ListNode<9QueueItem>": "lbl_802C9A14",
+        "__vt__9QueueItem": "lbl_802C99B8"
+      }
+    },
+    "Logic_80176754": {
+      "symbols": [
+        "__ct__25IntrusiveList<9QueueItem>Fv"
+      ],
+      "exports": {
+        "__ct__25IntrusiveList<9QueueItem>Fv": "fn_80176754"
+      },
+      "imports": {
+        "__vt__25IntrusiveList<9QueueItem>": "lbl_802C9A20",
+        "__vt__20ListNode<9QueueItem>": "lbl_802C9A14",
+        "InsertAfter__20ListNode<9QueueItem>FP20ListNode<9QueueItem>": "fn_80176828"
+      }
+    },
+    "Constants_8034BA14": {
+      "symbols": [
+        "@99",
+        "@100"
+      ],
+      "exports": {
+        "@99": "lbl_8034BA14",
+        "@100": "lbl_8034BA18"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

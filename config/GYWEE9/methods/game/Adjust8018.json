@@ -1,0 +1,48 @@
+{
+  "source": "game/methods/Adjust8018.cpp",
+  "units": {
+    "Adjust_80185ED0": {
+      "symbols": [
+        "@1244@Dispatch__14Entry_80185ED0Fv",
+        "@1268@Dispatch__14Entry_80185ED8Fv",
+        "@1268@Dispatch__14Entry_80185EE0Fv",
+        "@1292@Dispatch__14Entry_80185EE8Fv",
+        "@1316@Dispatch__14Entry_80185EF0Fv",
+        "@1244@Dispatch__14Entry_80185EF8Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_80185ED0Fv": "BeginScriptTaskUpdate",
+        "Dispatch__14Entry_80185ED8Fv": "DrawScriptTask",
+        "Dispatch__14Entry_80185EE0Fv": "DestroyScriptTask",
+        "Dispatch__14Entry_80185EE8Fv": "DestroyScriptTask",
+        "Dispatch__14Entry_80185EF0Fv": "DestroyScriptTask",
+        "Dispatch__14Entry_80185EF8Fv": "DestroyScriptTask"
+      },
+      "exports": {
+        "@1244@Dispatch__14Entry_80185ED0Fv": "fn_80185ED0",
+        "@1268@Dispatch__14Entry_80185ED8Fv": "fn_80185ED8",
+        "@1268@Dispatch__14Entry_80185EE0Fv": "fn_80185EE0",
+        "@1292@Dispatch__14Entry_80185EE8Fv": "fn_80185EE8",
+        "@1316@Dispatch__14Entry_80185EF0Fv": "fn_80185EF0",
+        "@1244@Dispatch__14Entry_80185EF8Fv": "fn_80185EF8"
+      }
+    },
+    "Adjust_8018E030": {
+      "symbols": [
+        "@20@Dispatch__14Entry_8018E030Fv",
+        "@20@Dispatch__14Entry_8018E038Fv",
+        "@20@Dispatch__14Entry_8018E040Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_8018E030Fv": "DestroyAudioStreamGroup",
+        "Dispatch__14Entry_8018E038Fv": "DestroyMonoStream",
+        "Dispatch__14Entry_8018E040Fv": "CompleteMonoStreamDvdRead"
+      },
+      "exports": {
+        "@20@Dispatch__14Entry_8018E030Fv": "fn_8018E030",
+        "@20@Dispatch__14Entry_8018E038Fv": "fn_8018E038",
+        "@20@Dispatch__14Entry_8018E040Fv": "fn_8018E040"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "source": "game/methods/Effects8018B32C.cpp",
+  "units": {
+    "Effects_8018B32C": {
+      "symbols": [
+        "StopSongSequence"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O4,s -opt noschedule"
+  ]
+}

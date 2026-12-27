@@ -1,0 +1,131 @@
+{
+  "source": "game/SoundArchives.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "SoundArchiveEntries": {
+      "symbols": [
+        "FindSongIndexInGroup",
+        "FindSoundGroupInfo"
+      ]
+    },
+    "SoundArchives": {
+      "symbols": [
+        "ReadSoundSampleChunk",
+        "__ct__13SoundArchivesFv",
+        "__dt__13SoundArchivesFv",
+        "PushSoundArchiveGroup",
+        "PopSoundArchiveGroup",
+        "GetTopSoundGroupId",
+        "IsSongArchiveLoaded",
+        "FindLoadedSong",
+        "FindSoundBankInfo",
+        "FormatSoundArchivePath",
+        "FormatSoundStreamPath",
+        "FindLoadedSoundBank",
+        "FindLoadedSoundGroup",
+        "__dt__20ListNode<9SoundBank>Fv",
+        "__dt__22ListNode<10SoundGroup>Fv",
+        "__dt__27IntrusiveList<10SoundGroup>Fv",
+        "__dt__25IntrusiveList<9SoundBank>Fv",
+        "suffix",
+        "buffer",
+        "archiveFormat",
+        "sampleFormat",
+        "filename",
+        "idspFormat",
+        "dspFormat",
+        "__vt__27IntrusiveList<10SoundGroup>",
+        "__vt__25IntrusiveList<9SoundBank>",
+        "__vt__10SoundGroup",
+        "__vt__22ListNode<10SoundGroup>",
+        "__vt__9SoundBank",
+        "__vt__20ListNode<9SoundBank>",
+        "pathRoot",
+        "directory",
+        "@7",
+        "@8",
+        "@9",
+        "uploadBuffer",
+        "uploadFile"
+      ],
+      "exports": {
+        "__ct__13SoundArchivesFv": "fn_8018A24C",
+        "__dt__13SoundArchivesFv": "fn_8018A358",
+        "__dt__20ListNode<9SoundBank>Fv": "fn_8018ABEC",
+        "__dt__22ListNode<10SoundGroup>Fv": "fn_8018AC48",
+        "__dt__27IntrusiveList<10SoundGroup>Fv": "fn_8018ACA4",
+        "__dt__25IntrusiveList<9SoundBank>Fv": "fn_8018AD38",
+        "suffix": "lbl_802CAD18",
+        "buffer": "lbl_802CAD24",
+        "archiveFormat": "lbl_802CADA4",
+        "sampleFormat": "lbl_802CADB0",
+        "filename": "lbl_802CADBC",
+        "idspFormat": "lbl_802CADD4",
+        "dspFormat": "lbl_802CADE0",
+        "__vt__27IntrusiveList<10SoundGroup>": "lbl_802CADEC",
+        "__vt__25IntrusiveList<9SoundBank>": "lbl_802CADF8",
+        "__vt__10SoundGroup": "lbl_802CAE04",
+        "__vt__22ListNode<10SoundGroup>": "lbl_802CAE10",
+        "__vt__9SoundBank": "lbl_802CAE1C",
+        "__vt__20ListNode<9SoundBank>": "lbl_802CAE28",
+        "pathRoot": "lbl_803489D0",
+        "directory": "lbl_803489D8",
+        "@7": "lbl_803489DC",
+        "@8": "lbl_803489E0",
+        "@9": "lbl_803489E4",
+        "uploadBuffer": "lbl_803494C0",
+        "uploadFile": "lbl_803494C4"
+      },
+      "imports": {
+        "bankPool": "lbl_8031562C",
+        "groupPool": "lbl_8031565C",
+        "InsertAfter__20ListNode<9SoundBank>FP20ListNode<9SoundBank>": "fn_8018AE68",
+        "InsertAfter__22ListNode<10SoundGroup>FP22ListNode<10SoundGroup>": "fn_8018ADCC",
+        "ClearLinks__27IntrusiveList<10SoundGroup>Fv": "fn_8018AF6C",
+        "Detach__22ListNode<10SoundGroup>Fv": "fn_8018AE34",
+        "ClearLinks__25IntrusiveList<9SoundBank>Fv": "fn_8018B020",
+        "Detach__20ListNode<9SoundBank>Fv": "fn_8018AED0",
+        "Append__25IntrusiveList<9SoundBank>FP20ListNode<9SoundBank>": "fn_8018AFB8",
+        "Append__27IntrusiveList<10SoundGroup>FP22ListNode<10SoundGroup>": "fn_8018AF04",
+        "__dt__9SoundBankFv": "fn_8018B0C8",
+        "__dt__10SoundGroupFv": "fn_8018B17C"
+      },
+      "align": {
+        ".data": 4,
+        ".sbss": 8,
+        "buffer": 4,
+        "archiveFormat": 4,
+        "sampleFormat": 4,
+        "filename": 4,
+        "idspFormat": 4,
+        "dspFormat": 4,
+        "directory": 4,
+        "@8": 4,
+        "@9": 4
+      }
+    },
+    "SoundArchiveDestructors": {
+      "symbols": [
+        "__dt__9SoundBankFv",
+        "__dt__10SoundGroupFv"
+      ],
+      "exports": {
+        "__dt__9SoundBankFv": "fn_8018B0C8",
+        "__dt__10SoundGroupFv": "fn_8018B17C"
+      },
+      "imports": {
+        "bankPool": "lbl_8031562C",
+        "groupPool": "lbl_8031565C",
+        "Detach__22ListNode<10SoundGroup>Fv": "fn_8018AE34",
+        "Detach__20ListNode<9SoundBank>Fv": "fn_8018AED0",
+        "__vt__10SoundGroup": "lbl_802CAE04",
+        "__vt__22ListNode<10SoundGroup>": "lbl_802CAE10",
+        "__vt__9SoundBank": "lbl_802CAE1C",
+        "__vt__20ListNode<9SoundBank>": "lbl_802CAE28"
+      }
+    }
+  }
+}

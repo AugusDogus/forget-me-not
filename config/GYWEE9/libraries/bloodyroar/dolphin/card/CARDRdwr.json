@@ -1,0 +1,14 @@
+{
+  "source": "libs/bloodyroar/src/dolphin/card/CARDRdwr.c",
+  "compiler": "GC/1.2.5n",
+  "units": {
+    "CARDRdwr": {
+      "symbols": [
+        "CARDGetXferredBytes"
+      ],
+      "imports": {
+        "__CARDBlock": "lbl_803188E0"
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "source": "game/MushEffect.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "MushEffect": {
+      "symbols": [
+        "__ct__10MushEffectFv",
+        "__dt__10MushEffectFv",
+        "Start__10MushEffectFv",
+        "Stop__10MushEffectFv",
+        "Finished__10MushEffectCFv",
+        "BeginUpdate__10MushEffectFUl",
+        "mushSource",
+        "__vt__10MushEffect"
+      ],
+      "align": {
+        ".data": 4,
+        "__vt__10MushEffect": 4
+      },
+      "imports": {
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "MushEffect_80159540": {
+      "symbols": [
+        "@24@Draw__10MushEffectFUl",
+        "@24@__dt__10MushEffectFv",
+        "@48@__dt__10MushEffectFv",
+        "@72@__dt__10MushEffectFv"
+      ]
+    }
+  }
+}

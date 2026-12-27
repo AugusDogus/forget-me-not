@@ -1,0 +1,179 @@
+{
+  "source": "game/methods/Destroy8001.cpp",
+  "units": {
+    "Destroy_800129D8": {
+      "symbols": [
+        "__dt__14Class_80298124Fv",
+        "__vt__14Class_80298124"
+      ],
+      "imports": {
+        "Update__14Class_80298124Fv": "UpdateBaseScene",
+        "Draw__14Class_80298124Fv": "DrawBaseScene",
+        "Reset__14Class_80298124Fv": "ResetBaseScene"
+      },
+      "exports": {
+        "__dt__14Class_80298124Fv": "fn_800129D8",
+        "__vt__14Class_80298124": "lbl_80298124"
+      }
+    },
+    "Destroy_80012D4C": {
+      "symbols": [
+        "__dt__14Class_80298150Fv",
+        "__vt__14Class_80298150"
+      ],
+      "imports": {
+        "__vt__14Class_80298124": "lbl_80298124",
+        "Update__14Class_80298150Fv": "UpdateInitializationScene",
+        "Draw__14Class_80298124Fv": "DrawBaseScene",
+        "Reset__14Class_80298124Fv": "ResetBaseScene"
+      },
+      "exports": {
+        "__dt__14Class_80298150Fv": "fn_80012D4C",
+        "__vt__14Class_80298150": "lbl_80298150"
+      }
+    },
+    "Destroy_80012FDC": {
+      "symbols": [
+        "__dt__14Class_80298168Fv",
+        "__vt__14Class_80298168"
+      ],
+      "imports": {
+        "__vt__14Class_80298124": "lbl_80298124",
+        "Update__14Class_80298168Fv": "UpdateShutdownScene",
+        "Draw__14Class_80298124Fv": "DrawBaseScene",
+        "Reset__14Class_80298124Fv": "ResetBaseScene"
+      },
+      "exports": {
+        "__dt__14Class_80298168Fv": "fn_80012FDC",
+        "__vt__14Class_80298168": "lbl_80298168"
+      }
+    },
+    "Destroy_800134A0": {
+      "symbols": [
+        "__dt__14Class_80298198Fv",
+        "__vt__14Class_80298198"
+      ],
+      "imports": {
+        "__vt__14Class_80298124": "lbl_80298124",
+        "Update__14Class_80298198Fv": "UpdateChapterTransitionScene",
+        "Draw__14Class_80298124Fv": "DrawBaseScene",
+        "Reset__14Class_80298124Fv": "ResetBaseScene"
+      },
+      "exports": {
+        "__dt__14Class_80298198Fv": "fn_800134A0",
+        "__vt__14Class_80298198": "lbl_80298198"
+      }
+    },
+    "Destroy_80015334": {
+      "symbols": [
+        "__dt__14Class_802982A4Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802982A4": "lbl_802982A4"
+      },
+      "exports": {
+        "__dt__14Class_802982A4Fv": "fn_80015334"
+      }
+    },
+    "Destroy_800191D8": {
+      "symbols": [
+        "__dt__14Class_80299178Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802979B8": "__vt__19ListNode<8DrawTask>",
+        "__vt__14Class_802979A4": "__vt__8DrawTask",
+        "__vt__14Class_80299178": "lbl_80299178"
+      },
+      "exports": {
+        "__dt__14Class_80299178Fv": "fn_800191D8"
+      }
+    },
+    "Destroy_80019F88": {
+      "symbols": [
+        "__dt__14Class_802992FCFv"
+      ],
+      "imports": {
+        "__vt__14Class_802992FC": "lbl_802992FC"
+      },
+      "exports": {
+        "__dt__14Class_802992FCFv": "fn_80019F88"
+      }
+    },
+    "Destroy_8001A0B0": {
+      "symbols": [
+        "__dt__14Class_802991ACFv"
+      ],
+      "imports": {
+        "__vt__14Class_802979B8": "__vt__19ListNode<8DrawTask>",
+        "__vt__14Class_802979A4": "__vt__8DrawTask",
+        "__vt__14Class_802991AC": "lbl_802991AC"
+      },
+      "exports": {
+        "__dt__14Class_802991ACFv": "fn_8001A0B0"
+      }
+    },
+    "Destroy_8001A3C8": {
+      "symbols": [
+        "__dt__14Class_802992E4Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802982A4": "lbl_802982A4",
+        "__vt__14Class_802992E4": "lbl_802992E4"
+      },
+      "exports": {
+        "__dt__14Class_802992E4Fv": "fn_8001A3C8"
+      }
+    },
+    "Destroy_8001A668": {
+      "symbols": [
+        "__dt__14Class_802992F0Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802982A4": "lbl_802982A4",
+        "__vt__14Class_802992E4": "lbl_802992E4",
+        "__vt__14Class_802992F0": "lbl_802992F0"
+      },
+      "exports": {
+        "__dt__14Class_802992F0Fv": "fn_8001A668"
+      }
+    },
+    "Destroy_8001A764": {
+      "symbols": [
+        "__dt__12DrawModifierFv"
+      ],
+      "imports": {
+        "__vt__12DrawModifier": "lbl_80299338"
+      },
+      "exports": {
+        "__dt__12DrawModifierFv": "fn_8001A764"
+      }
+    },
+    "Destroy_8001A7EC": {
+      "symbols": [
+        "__dt__14Class_802DFC3CFv"
+      ],
+      "imports": {
+        "__vt__12DrawModifier": "lbl_80299338",
+        "__vt__14Class_802DFC3C": "lbl_802DFC3C"
+      },
+      "exports": {
+        "__dt__14Class_802DFC3CFv": "fn_8001A7EC"
+      }
+    },
+    "ColorPassTable": {
+      "symbols": [
+        "__vt__14Class_802DFC3C"
+      ],
+      "exports": {
+        "__vt__14Class_802DFC3C": "lbl_802DFC3C"
+      },
+      "imports": {
+        "__dt__14Class_802DFC3CFv": "fn_8001A7EC",
+        "Begin__12DrawModifierFv": "BeginDrawModifier",
+        "End__12DrawModifierFv": "EndDrawModifier",
+        "Apply__14Class_802DFC3CFv": "ApplySolidColorShader",
+        "Reset__14Class_802DFC3CFv": "ResetSolidColorShader"
+      }
+    }
+  }
+}

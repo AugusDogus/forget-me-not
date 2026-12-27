@@ -1,0 +1,84 @@
+{
+  "source": "game/methods/Logic80146458.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80146458": {
+      "symbols": [
+        "SelectRecordById"
+      ]
+    },
+    "Logic_80146660": {
+      "symbols": [
+        "FindRecordIndexById"
+      ]
+    },
+    "Logic_801467E4": {
+      "symbols": [
+        "IsHouseholdActor"
+      ]
+    },
+    "Logic_80146830": {
+      "symbols": [
+        "FindStaticActorSlot"
+      ],
+      "imports": {
+        "actorIds": "lbl_802C42F0"
+      }
+    },
+    "Logic_8014686C": {
+      "symbols": [
+        "FindStaticActorId"
+      ],
+      "imports": {
+        "actorIds": "lbl_802C42F0"
+      }
+    },
+    "Logic_80146AE4": {
+      "symbols": [
+        "GetResidentVisitStart"
+      ],
+      "imports": {
+        "__vt__12ScheduleTime": "__vt__8GameTime",
+        "AddMinutes__12ScheduleTimeFUl": "AddMinutes__8GameTimeFUl"
+      }
+    },
+    "Logic_80146B4C": {
+      "symbols": [
+        "GetResidentVisitEnd"
+      ],
+      "imports": {
+        "__vt__12ScheduleTime": "__vt__8GameTime",
+        "AddMinutes__12ScheduleTimeFUl": "AddMinutes__8GameTimeFUl"
+      }
+    },
+    "Logic_8014712C": {
+      "symbols": [
+        "GetResidentLocationAt"
+      ]
+    },
+    "Logic_80147C4C": {
+      "symbols": [
+        "CopyMotionTarget"
+      ]
+    },
+    "Logic_80147CA0": {
+      "symbols": [
+        "GetMotionTargetPosition"
+      ]
+    },
+    "ActorIdMap": {
+      "symbols": [
+        "actorIds"
+      ],
+      "exports": {
+        "actorIds": "lbl_802C42F0"
+      },
+      "align": {
+        ".data": 8
+      }
+    }
+  }
+}

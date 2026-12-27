@@ -1,0 +1,71 @@
+{
+  "source": "wlp2/methods/Leaf0000.cpp",
+  "units": {
+    "Leaf_00000CE0": {
+      "symbols": [
+        "LeaveRoomScene"
+      ]
+    },
+    "Leaf_00000D6C": {
+      "symbols": [
+        "BeginRoomStateFrame",
+        "LeaveRoomState",
+        "EndRoomStateFrame"
+      ]
+    },
+    "Leaf_00000FC8": {
+      "symbols": [
+        "GetDefaultRoomInteractionIds"
+      ]
+    },
+    "Leaf_000018C0": {
+      "symbols": [
+        "IgnoreRoomObjectInteraction"
+      ]
+    },
+    "Leaf_0000199C": {
+      "symbols": [
+        "EndRoomTaskUpdate",
+        "TickRoomTask"
+      ]
+    },
+    "Leaf_00001A38": {
+      "symbols": [
+        "DrawRoomTask"
+      ]
+    },
+    "Leaf_00001ACC": {
+      "symbols": [
+        "LateUpdateRoomTask"
+      ]
+    },
+    "Leaf_0000274C": {
+      "symbols": [
+        "SetUndugTileModel",
+        "fn_3_275C"
+      ]
+    },
+    "Leaf_000027F0": {
+      "symbols": [
+        "SetDugTileModel",
+        "fn_3_2800"
+      ]
+    },
+    "Leaf_00006050": {
+      "symbols": [
+        "GetRoomObjectGplResource"
+      ]
+    },
+    "Leaf_00007620": {
+      "symbols": [
+        "TickRoomObjectManager",
+        "EndRoomObjectManagerUpdate"
+      ]
+    },
+    "Leaf_00007E5C": {
+      "symbols": [
+        "GetHybridPlantInteractionIds"
+      ]
+    }
+  }
+}

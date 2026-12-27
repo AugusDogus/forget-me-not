@@ -1,0 +1,153 @@
+{
+  "source": "game/methods/Handlers800F0528.cpp",
+  "units": {
+    "Handlers_800F0528": {
+      "symbols": [
+        "RenderMenuLabel"
+      ]
+    },
+    "Handlers_800F1484": {
+      "symbols": [
+        "SelectRucksackTab",
+        "ScrollRucksackTabs",
+        "SelectRucksackItem",
+        "SelectHeldItem",
+        "CancelRucksackSelection",
+        "PreviousRucksackPage",
+        "NextRucksackPage",
+        "FocusRucksackItem",
+        "ShowRucksackHelp"
+      ],
+      "exports": {
+        "SelectRucksackTab": "fn_800F1484",
+        "ScrollRucksackTabs": "fn_800F14B0",
+        "SelectRucksackItem": "fn_800F14DC",
+        "SelectHeldItem": "fn_800F1508",
+        "CancelRucksackSelection": "fn_800F1534",
+        "PreviousRucksackPage": "fn_800F1560",
+        "NextRucksackPage": "fn_800F158C",
+        "FocusRucksackItem": "fn_800F15B8",
+        "ShowRucksackHelp": "fn_800F15E4"
+      }
+    },
+    "Handlers_800F1C94": {
+      "symbols": [
+        "BeginRucksackMenuUpdate",
+        "@74"
+      ],
+      "exports": {
+        "@74": "jumptable_802BBAB0"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Handlers_800F1DEC": {
+      "symbols": [
+        "TryPlayRucksackFatigueWarning"
+      ],
+      "imports": {
+        "@94": "lbl_8034ADCC"
+      }
+    },
+    "Handlers_800F1FB4": {
+      "symbols": [
+        "StartRucksackFadeIn",
+        "WaitForRucksackFadeIn",
+        "StartRucksackFadeOut"
+      ],
+      "imports": {
+        "@100": "lbl_8034ADD4",
+        "StartScreenFadeBetweenColors": "Start__10ScreenFadeF8_GXColor8_GXColorfbb",
+        "IsScreenFading": "IsFading__10ScreenFadeCFv",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Handlers_800F2328": {
+      "symbols": [
+        "UpdateRucksackPageNumber"
+      ]
+    },
+    "Handlers_800F2DD0": {
+      "symbols": [
+        "SetRucksackSlotFocus"
+      ]
+    },
+    "Handlers_800F44E4": {
+      "symbols": [
+        "BeginRucksackSelection"
+      ]
+    },
+    "Handlers_800F4BE4": {
+      "symbols": [
+        "SelectRucksackWindowTab"
+      ]
+    },
+    "Handlers_800F4EC4": {
+      "symbols": [
+        "SelectRucksackWindowHeldItem"
+      ]
+    },
+    "Handlers_800F6158": {
+      "symbols": [
+        "StartMapMenuFadeIn",
+        "PollMapMenuFadeIn"
+      ],
+      "imports": {
+        "@100": "lbl_8034AE54",
+        "StartScreenFadeBetweenColors": "Start__10ScreenFadeF8_GXColor8_GXColorfbb",
+        "IsScreenFading": "IsFading__10ScreenFadeCFv",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Handlers_800F6298": {
+      "symbols": [
+        "StartMapMenuFadeOut",
+        "PollMapMenuFadeOut"
+      ],
+      "imports": {
+        "@100": "lbl_8034AE54",
+        "StartScreenFadeBetweenColors": "Start__10ScreenFadeF8_GXColor8_GXColorfbb",
+        "IsScreenFading": "IsFading__10ScreenFadeCFv",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Constants_8034ADCC": {
+      "symbols": [
+        "@94"
+      ],
+      "exports": {
+        "@94": "lbl_8034ADCC"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Constants_8034ADD4": {
+      "symbols": [
+        "@100"
+      ],
+      "exports": {
+        "@100": "lbl_8034ADD4"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Constants_8034AE54": {
+      "symbols": [
+        "@100"
+      ],
+      "exports": {
+        "@100": "lbl_8034AE54"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

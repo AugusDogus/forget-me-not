@@ -1,0 +1,24 @@
+{
+  "source": "game/methods/Interactions800B85B0.cpp",
+  "units": {
+    "Interactions_800B85B0": {
+      "symbols": [
+        "UpdateCompanionStanding"
+      ]
+    },
+    "Interactions_800B86D0": {
+      "symbols": [
+        "UpdateCompanionPostRest"
+      ]
+    },
+    "Interactions_800B90F0": {
+      "symbols": [
+        "OpenCompanionDialogueMessage"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

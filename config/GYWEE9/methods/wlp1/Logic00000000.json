@@ -1,0 +1,503 @@
+{
+  "source": "wlp1/methods/Logic00000000.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00000000": {
+      "symbols": [
+        "__ct__18FoodStockRoomSceneFll"
+      ],
+      "exports": {
+        "__ct__18FoodStockRoomSceneFll": "fn_2_0"
+      },
+      "imports": {
+        "__ct__11ConsoleBaseFl": "ConstructSceneState",
+        "__vt__18FoodStockRoomScene": "lbl_2_data_20",
+        "Select__18FoodStockRoomSceneFl": "SelectFoodStockRoomPage"
+      }
+    },
+    "Logic_00000198": {
+      "symbols": [
+        "__dt__18FoodStockRoomSceneFv"
+      ],
+      "exports": {
+        "__dt__18FoodStockRoomSceneFv": "fn_2_198"
+      },
+      "imports": {
+        "__vt__18FoodStockRoomScene": "lbl_2_data_20",
+        "__vt__11ConsoleBase": "lbl_2_data_38"
+      }
+    },
+    "Logic_00000560": {
+      "symbols": [
+        "Select__18FoodStockRoomSceneFl"
+      ],
+      "exports": {
+        "Select__18FoodStockRoomSceneFl": "SelectFoodStockRoomPage"
+      },
+      "imports": {
+        "@195": "lbl_2_data_0",
+        "__ct__20StoragePage<2,20004>Fv": "fn_2_116E8",
+        "__ct__20ConsolePage<3,31216>Fv": "fn_2_16ADC",
+        "__ct__20StoragePage<4,20964>Fv": "fn_2_13038",
+        "__ct__20StoragePage<5,20684>Fv": "fn_2_12654",
+        "__ct__20ConsolePage<6,18388>Fv": "fn_2_1FD94",
+        "__ct__19ConsolePage<7,7116>Fv": "fn_2_2BEE8"
+      }
+    },
+    "Logic_00000868": {
+      "symbols": [
+        "__ct__13ToolRoomSceneFll"
+      ],
+      "exports": {
+        "__ct__13ToolRoomSceneFll": "fn_2_868"
+      },
+      "imports": {
+        "__ct__11ConsoleBaseFl": "ConstructSceneState",
+        "__vt__13ToolRoomScene": "lbl_2_data_D0",
+        "@214": "lbl_2_data_50",
+        "__ct__11ConsoleToolFv": "ConstructEffectManager",
+        "Select__13ToolRoomSceneFl": "fn_2_D2C"
+      }
+    },
+    "Logic_000009CC": {
+      "symbols": [
+        "__dt__13ToolRoomSceneFv"
+      ],
+      "exports": {
+        "__dt__13ToolRoomSceneFv": "fn_2_9CC"
+      },
+      "imports": {
+        "__vt__13ToolRoomScene": "lbl_2_data_D0",
+        "__dt__11ConsoleToolFv": "DestroyEffectManager",
+        "__vt__11ConsoleBase": "lbl_2_data_38"
+      }
+    },
+    "Logic_00000B44": {
+      "symbols": [
+        "Leave__13ToolRoomSceneFv"
+      ],
+      "exports": {
+        "Leave__13ToolRoomSceneFv": "fn_2_B44"
+      },
+      "imports": {
+        "Select__13ToolRoomSceneFl": "fn_2_D2C"
+      }
+    },
+    "Logic_00000D2C": {
+      "symbols": [
+        "Select__13ToolRoomSceneFl"
+      ],
+      "exports": {
+        "Select__13ToolRoomSceneFl": "fn_2_D2C"
+      },
+      "imports": {
+        "@384": "jumptable_2_data_6C",
+        "@214": "lbl_2_data_50",
+        "__ct__19ConsolePage<8,8740>Fv": "fn_2_27BB8",
+        "__ct__20ConsolePage<9,22660>Fv": "fn_2_6774",
+        "__ct__21ConsolePage<10,24404>Fv": "fn_2_429C",
+        "__ct__21StoragePage<11,20284>Fv": "fn_2_11BB4",
+        "__ct__20ConsolePage<12,6488>Fv": "fn_2_298D8"
+      }
+    },
+    "Logic_00000F48": {
+      "symbols": [
+        "__ct__11LivingSceneFll"
+      ],
+      "exports": {
+        "__ct__11LivingSceneFll": "fn_2_F48"
+      },
+      "imports": {
+        "__ct__11ConsoleBaseFl": "ConstructSceneState",
+        "__vt__11LivingScene": "lbl_2_data_180",
+        "Select__11LivingSceneFl": "SelectLivingRoomPage"
+      }
+    },
+    "Logic_000010E4": {
+      "symbols": [
+        "__dt__11LivingSceneFv"
+      ],
+      "exports": {
+        "__dt__11LivingSceneFv": "fn_2_10E4"
+      },
+      "imports": {
+        "__vt__11LivingScene": "lbl_2_data_180",
+        "__vt__11ConsoleBase": "lbl_2_data_38"
+      }
+    },
+    "Logic_000014A0": {
+      "symbols": [
+        "Select__11LivingSceneFl"
+      ],
+      "exports": {
+        "Select__11LivingSceneFl": "SelectLivingRoomPage"
+      },
+      "imports": {
+        "@533": "jumptable_2_data_130",
+        "@532": "lbl_2_data_118",
+        "__ct__21ConsolePage<13,12768>Fv": "ConstructCardSaveMenu",
+        "__ct__21ConsolePage<15,15276>Fv": "fn_2_31BAC",
+        "__ct__21ConsolePage<16,12020>Fv": "fn_2_2F10C",
+        "__ct__20ConsolePage<17,3200>Fv": "fn_2_2D560",
+        "__ct__19ConsolePage<30,704>Fl": "ConstructRoomTelevision",
+        "__ct__21ConsolePage<18,22908>Fv": "fn_2_A520"
+      }
+    },
+    "Logic_000017E4": {
+      "symbols": [
+        "__ct__12KitchenSceneFll"
+      ],
+      "exports": {
+        "__ct__12KitchenSceneFll": "fn_2_17E4"
+      },
+      "imports": {
+        "__ct__11ConsoleBaseFl": "ConstructSceneState",
+        "__vt__12KitchenScene": "lbl_2_data_1B0",
+        "Select__12KitchenSceneFl": "SelectKitchenPage"
+      }
+    },
+    "Logic_000018B0": {
+      "symbols": [
+        "__dt__12KitchenSceneFv"
+      ],
+      "exports": {
+        "__dt__12KitchenSceneFv": "fn_2_18B0"
+      },
+      "imports": {
+        "__vt__12KitchenScene": "lbl_2_data_1B0",
+        "__vt__11ConsoleBase": "lbl_2_data_38"
+      }
+    },
+    "Logic_00001A80": {
+      "symbols": [
+        "Select__12KitchenSceneFl"
+      ],
+      "exports": {
+        "Select__12KitchenSceneFl": "SelectKitchenPage"
+      },
+      "imports": {
+        "@603": "lbl_2_data_198",
+        "__ct__21StoragePage<19,20004>Fv": "fn_2_111E0",
+        "__ct__21ConsolePage<20,24352>Fv": "fn_2_831C"
+      }
+    },
+    "Logic_00001C44": {
+      "symbols": [
+        "__dt__12DigsiteSceneFv"
+      ],
+      "exports": {
+        "__dt__12DigsiteSceneFv": "fn_2_1C44"
+      },
+      "imports": {
+        "__vt__12DigsiteScene": "lbl_2_data_1E0",
+        "__dt__11ConsoleToolFv": "DestroyEffectManager",
+        "__vt__11ConsoleBase": "lbl_2_data_38"
+      }
+    },
+    "Logic_00001D7C": {
+      "symbols": [
+        "__ct__10DiarySceneFl"
+      ],
+      "exports": {
+        "__ct__10DiarySceneFl": "fn_2_1D7C"
+      },
+      "imports": {
+        "__ct__11ConsoleBaseFl": "ConstructSceneState",
+        "__vt__10DiaryScene": "lbl_2_data_210",
+        "__ct__11DiaryFramesFv": "ConstructConsoleDayChange",
+        "@815": "lbl_2_data_1F8",
+        "__ct__18SystemPage<22,584>Fv": "fn_2_30D98"
+      }
+    },
+    "Logic_00001E80": {
+      "symbols": [
+        "__dt__10DiarySceneFv"
+      ],
+      "exports": {
+        "__dt__10DiarySceneFv": "fn_2_1E80"
+      },
+      "imports": {
+        "__vt__10DiaryScene": "lbl_2_data_210",
+        "__vt__11ConsoleBase": "lbl_2_data_38"
+      }
+    },
+    "Logic_00002108": {
+      "symbols": [
+        "__dt__14NameEntrySceneFv"
+      ],
+      "exports": {
+        "__dt__14NameEntrySceneFv": "fn_2_2108"
+      },
+      "imports": {
+        "__vt__14NameEntryScene": "lbl_2_data_244",
+        "__vt__11ConsoleBase": "lbl_2_data_38"
+      }
+    },
+    "Logic_00002224": {
+      "symbols": [
+        "__ct__11SystemSceneFll"
+      ],
+      "exports": {
+        "__ct__11SystemSceneFll": "fn_2_2224"
+      },
+      "imports": {
+        "__ct__11ConsoleBaseFl": "ConstructSceneState",
+        "__vt__11SystemScene": "lbl_2_data_2D4",
+        "Select__11SystemSceneFl": "SelectSystemScenePage"
+      }
+    },
+    "Logic_000023BC": {
+      "symbols": [
+        "__dt__11SystemSceneFv"
+      ],
+      "exports": {
+        "__dt__11SystemSceneFv": "fn_2_23BC"
+      },
+      "imports": {
+        "__vt__11SystemScene": "lbl_2_data_2D4",
+        "__vt__11ConsoleBase": "lbl_2_data_38"
+      }
+    },
+    "Logic_0000279C": {
+      "symbols": [
+        "Select__11SystemSceneFl"
+      ],
+      "exports": {
+        "Select__11SystemSceneFl": "SelectSystemScenePage"
+      },
+      "imports": {
+        "@754": "jumptable_2_data_2A8",
+        "@753": "lbl_2_data_290",
+        "__ct__18SystemPage<24,472>Fv": "fn_2_3E1E0",
+        "__ct__19SystemPage<25,1492>Fv": "fn_2_3CD9C",
+        "__ct__18SystemPage<28,196>Fv": "fn_2_40FDC",
+        "__ct__21ConsolePage<26,12768>Fv": "fn_2_3CA4C",
+        "__ct__21ConsolePage<27,12768>Fv": "fn_2_3CBC4",
+        "__ct__18SystemPage<29,200>Fv": "fn_2_411CC"
+      }
+    },
+    "Logic_00000560Data": {
+      "symbols": [
+        "@195"
+      ],
+      "exports": {
+        "@195": "lbl_2_data_0"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_00000868Data": {
+      "symbols": [
+        "@214",
+        "@384"
+      ],
+      "exports": {
+        "@214": "lbl_2_data_50",
+        "@384": "jumptable_2_data_6C"
+      },
+      "imports": {
+        "Select__13ToolRoomSceneFl": "fn_2_D2C"
+      },
+      "align": {
+        ".data": 4,
+        "@384": 4
+      }
+    },
+    "Logic_000014A0Data": {
+      "symbols": [
+        "@532",
+        "@533"
+      ],
+      "exports": {
+        "@532": "lbl_2_data_118",
+        "@533": "jumptable_2_data_130"
+      },
+      "imports": {
+        "Select__11LivingSceneFl": "SelectLivingRoomPage"
+      },
+      "align": {
+        ".data": 4,
+        "@533": 4
+      }
+    },
+    "Logic_00001A80Data": {
+      "symbols": [
+        "@603"
+      ],
+      "exports": {
+        "@603": "lbl_2_data_198"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_00001D7CData": {
+      "symbols": [
+        "@815"
+      ],
+      "exports": {
+        "@815": "lbl_2_data_1F8"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_0000279CData": {
+      "symbols": [
+        "@753",
+        "@754"
+      ],
+      "exports": {
+        "@753": "lbl_2_data_290",
+        "@754": "jumptable_2_data_2A8"
+      },
+      "imports": {
+        "Select__11SystemSceneFl": "SelectSystemScenePage"
+      },
+      "align": {
+        ".data": 4,
+        "@754": 4
+      }
+    },
+    "Logic_00000000Vtable": {
+      "symbols": [
+        "__vt__18FoodStockRoomScene"
+      ],
+      "exports": {
+        "__vt__18FoodStockRoomScene": "lbl_2_data_20"
+      },
+      "imports": {
+        "EndFrame__11ConsoleBaseFUl": "DefaultConsoleEndFrame",
+        "BeginFrame__11ConsoleBaseFUl": "DefaultConsoleBeginFrame",
+        "Leave__18FoodStockRoomSceneFv": "PollFoodStockRoomScene",
+        "__dt__18FoodStockRoomSceneFv": "fn_2_198"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_00000868Vtable": {
+      "symbols": [
+        "__vt__13ToolRoomScene"
+      ],
+      "exports": {
+        "__vt__13ToolRoomScene": "lbl_2_data_D0"
+      },
+      "imports": {
+        "EndFrame__11ConsoleBaseFUl": "DefaultConsoleEndFrame",
+        "BeginFrame__11ConsoleBaseFUl": "DefaultConsoleBeginFrame",
+        "Leave__13ToolRoomSceneFv": "fn_2_B44",
+        "__dt__13ToolRoomSceneFv": "fn_2_9CC"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_00000F48Vtable": {
+      "symbols": [
+        "__vt__11LivingScene"
+      ],
+      "exports": {
+        "__vt__11LivingScene": "lbl_2_data_180"
+      },
+      "imports": {
+        "EndFrame__11ConsoleBaseFUl": "DefaultConsoleEndFrame",
+        "BeginFrame__11ConsoleBaseFUl": "DefaultConsoleBeginFrame",
+        "Leave__11LivingSceneFv": "PollLivingRoomScene",
+        "__dt__11LivingSceneFv": "fn_2_10E4"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_000017E4Vtable": {
+      "symbols": [
+        "__vt__12KitchenScene"
+      ],
+      "exports": {
+        "__vt__12KitchenScene": "lbl_2_data_1B0"
+      },
+      "imports": {
+        "EndFrame__11ConsoleBaseFUl": "DefaultConsoleEndFrame",
+        "BeginFrame__11ConsoleBaseFUl": "DefaultConsoleBeginFrame",
+        "Leave__12KitchenSceneFv": "PollKitchenScene",
+        "__dt__12KitchenSceneFv": "fn_2_18B0"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_00001C44Vtable": {
+      "symbols": [
+        "__vt__12DigsiteScene"
+      ],
+      "exports": {
+        "__vt__12DigsiteScene": "lbl_2_data_1E0"
+      },
+      "imports": {
+        "EndFrame__11ConsoleBaseFUl": "DefaultConsoleEndFrame",
+        "BeginFrame__11ConsoleBaseFUl": "DefaultConsoleBeginFrame",
+        "Leave__12DigsiteSceneFv": "PollDigsiteScene",
+        "__dt__12DigsiteSceneFv": "fn_2_1C44"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_00001D7CVtable": {
+      "symbols": [
+        "__vt__10DiaryScene"
+      ],
+      "exports": {
+        "__vt__10DiaryScene": "lbl_2_data_210"
+      },
+      "imports": {
+        "EndFrame__10DiarySceneFUl": "EndDiarySceneFrame",
+        "BeginFrame__10DiarySceneFUl": "BeginDiarySceneFrame",
+        "Leave__10DiarySceneFv": "PollDiaryScene",
+        "__dt__10DiarySceneFv": "fn_2_1E80"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_00002108Vtable": {
+      "symbols": [
+        "__vt__14NameEntryScene"
+      ],
+      "exports": {
+        "__vt__14NameEntryScene": "lbl_2_data_244"
+      },
+      "imports": {
+        "EndFrame__11ConsoleBaseFUl": "DefaultConsoleEndFrame",
+        "BeginFrame__11ConsoleBaseFUl": "DefaultConsoleBeginFrame",
+        "Leave__14NameEntrySceneFv": "PollNameEntryScene",
+        "__dt__14NameEntrySceneFv": "fn_2_2108"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_00002224Vtable": {
+      "symbols": [
+        "__vt__11SystemScene"
+      ],
+      "exports": {
+        "__vt__11SystemScene": "lbl_2_data_2D4"
+      },
+      "imports": {
+        "EndFrame__11ConsoleBaseFUl": "DefaultConsoleEndFrame",
+        "BeginFrame__11ConsoleBaseFUl": "DefaultConsoleBeginFrame",
+        "Leave__11SystemSceneFv": "PollSystemScene",
+        "__dt__11SystemSceneFv": "fn_2_23BC"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

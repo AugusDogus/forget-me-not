@@ -1,0 +1,76 @@
+{
+  "source": "game/methods/Logic80159560.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80159560": {
+      "symbols": [
+        "LoadWildlifeResources",
+        "@43"
+      ],
+      "exports": {
+        "@43": "lbl_8025625C"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    },
+    "Logic_801595E0": {
+      "symbols": [
+        "GetWildlifeActorId"
+      ]
+    },
+    "Logic_8015967C": {
+      "symbols": [
+        "__ct__12WildlifeTaskFv"
+      ],
+      "exports": {
+        "__ct__12WildlifeTaskFv": "fn_8015967C"
+      },
+      "imports": {
+        "__vt__12WildlifeTask": "lbl_802C6228"
+      }
+    },
+    "Logic_801597B8": {
+      "symbols": [
+        "__dt__12WildlifeTaskFv"
+      ],
+      "exports": {
+        "__dt__12WildlifeTaskFv": "DestroyWildlifeTask"
+      },
+      "imports": {
+        "__vt__12WildlifeTask": "lbl_802C6228",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "Logic_80159910": {
+      "symbols": [
+        "BeginUpdate__12WildlifeTaskFUl"
+      ],
+      "exports": {
+        "BeginUpdate__12WildlifeTaskFUl": "fn_80159910"
+      }
+    },
+    "WildlifeTaskTable": {
+      "symbols": [
+        "__vt__12WildlifeTask"
+      ],
+      "exports": {
+        "__vt__12WildlifeTask": "lbl_802C6228"
+      },
+      "imports": {
+        "__dt__12WildlifeTaskFv": "DestroyWildlifeTask",
+        "BeginUpdate__12WildlifeTaskFUl": "fn_80159910",
+        "EndUpdate__12WildlifeTaskFUl": "SkipWildlifeTaskEndUpdate",
+        "Tick__12WildlifeTaskFUl": "SkipWildlifeTaskTick",
+        "@24@__dt__12WildlifeTaskFv": "fn_8015C7D4",
+        "@48@__dt__12WildlifeTaskFv": "fn_8015C7DC",
+        "@72@__dt__12WildlifeTaskFv": "fn_8015C7E4"
+      }
+    }
+  }
+}

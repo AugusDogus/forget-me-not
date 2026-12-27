@@ -1,0 +1,177 @@
+{
+  "source": "wlp0/methods/Logic0000394C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0000394C": {
+      "symbols": [
+        "WaitForTombFadeIn"
+      ],
+      "imports": {
+        "sceneTombTable": "lbl_1_data_520"
+      }
+    },
+    "Logic_00003B04": {
+      "symbols": [
+        "FinishTombFadeOut"
+      ],
+      "imports": {
+        "@133": "lbl_1_rodata_B8",
+        "@134": "lbl_1_rodata_D0"
+      }
+    },
+    "Logic_0000402C": {
+      "symbols": [
+        "__dt__12BoardOverlayFv",
+        "lbl_1_rodata_E8",
+        "lbl_1_rodata_F4",
+        "lbl_1_rodata_100",
+        "lbl_1_rodata_10C"
+      ],
+      "exports": {
+        "__dt__12BoardOverlayFv": "DestroyBoardOverlay"
+      },
+      "imports": {
+        "__vt__12BoardOverlay": "lbl_1_data_A8C",
+        "__vt__4Task": "lbl_1_data_244",
+        "__vt__11TaskControl": "lbl_1_data_294",
+        "__vt__10UpdateTask": "lbl_1_data_2A0",
+        "__vt__22ListNode<10UpdateTask>": "lbl_1_data_2B4",
+        "Detach__22ListNode<10UpdateTask>Fv": "DetachMinigameUpdateNode",
+        "__vt__8DrawTask": "lbl_1_data_2C0",
+        "__vt__19ListNode<8DrawTask>": "lbl_1_data_2D4",
+        "Detach__19ListNode<8DrawTask>Fv": "DetachMinigameDrawNode",
+        "__vt__13ScheduledTask": "lbl_1_data_2E0",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_1_data_2FC",
+        "Detach__25ListNode<13ScheduledTask>Fv": "DetachMinigameScheduledNode"
+      }
+    },
+    "Logic_000041E0": {
+      "symbols": [
+        "__ct__10BoardSceneFv"
+      ],
+      "exports": {
+        "__ct__10BoardSceneFv": "fn_1_41E0"
+      },
+      "imports": {
+        "__ct__14BoardSceneBaseFl": "ConstructSceneState",
+        "__vt__10BoardScene": "lbl_1_data_A74",
+        "@292": "lbl_1_data_964",
+        "__vt__25ListNode<13ScheduledTask>": "lbl_1_data_2FC",
+        "__vt__13ScheduledTask": "lbl_1_data_2E0",
+        "__vt__19ListNode<8DrawTask>": "lbl_1_data_2D4",
+        "__vt__8DrawTask": "lbl_1_data_2C0",
+        "__vt__22ListNode<10UpdateTask>": "lbl_1_data_2B4",
+        "__vt__10UpdateTask": "lbl_1_data_2A0",
+        "__vt__11TaskControl": "lbl_1_data_294",
+        "__vt__4Task": "lbl_1_data_244",
+        "__vt__12BoardOverlay": "lbl_1_data_A8C",
+        "__ct__11BoardPlayerFsUl": "fn_1_DBDC",
+        "__ct__9BoardGameFv": "fn_1_14BDC",
+        "__ct__12BoardDisplayFb": "fn_1_11980",
+        "__ct__15BoardCameraBaseFv": "fn_8008558C",
+        "__vt__11BoardCamera": "lbl_1_data_38C",
+        "__ct__12BoardControlFb": "fn_1_185E8",
+        "__ct__9BoardTaskFv": "fn_1_19A24"
+      }
+    },
+    "Logic_00004684": {
+      "symbols": [
+        "__dt__10BoardSceneFv"
+      ],
+      "exports": {
+        "__dt__10BoardSceneFv": "fn_1_4684"
+      },
+      "imports": {
+        "__vt__10BoardScene": "lbl_1_data_A74",
+        "__dt__9BoardGameFv": "DestroyBoardGame",
+        "__vt__14BoardSceneBase": "lbl_1_data_668"
+      }
+    },
+    "Logic_000047F0": {
+      "symbols": [
+        "UpdateBoardScene"
+      ]
+    },
+    "Logic_00004834": {
+      "symbols": [
+        "DispatchBoardSceneEvent"
+      ],
+      "imports": {
+        "sceneBoardTable": "lbl_1_data_814"
+      }
+    },
+    "Logic_000051E4": {
+      "symbols": [
+        "UpdateBoardFadeIn"
+      ],
+      "imports": {
+        "sceneBoardTable": "lbl_1_data_814"
+      }
+    },
+    "Logic_000053A4": {
+      "symbols": [
+        "UpdateBoardFadeOut"
+      ],
+      "imports": {
+        "@133": "lbl_1_rodata_11C",
+        "@134": "lbl_1_rodata_124"
+      }
+    },
+    "Logic_0000585C": {
+      "symbols": [
+        "OfferBoardTutorial"
+      ]
+    },
+    "Logic_000059B8": {
+      "symbols": [
+        "BeginBoardMatchIntro"
+      ]
+    },
+    "BoardSceneFilename": {
+      "symbols": [
+        "@292"
+      ],
+      "exports": {
+        "@292": "lbl_1_data_964"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "BoardSceneTables": {
+      "symbols": [
+        "__vt__10BoardScene",
+        "__vt__12BoardOverlay"
+      ],
+      "exports": {
+        "__vt__10BoardScene": "lbl_1_data_A74",
+        "__vt__12BoardOverlay": "lbl_1_data_A8C"
+      },
+      "imports": {
+        "UpdateBoardScene__10BoardSceneFP10StateEvent": "UpdateBoardScene",
+        "fn_1_401C__10BoardSceneFv": "fn_1_401C",
+        "fn_1_4020__10BoardSceneFv": "fn_1_4020",
+        "__dt__10BoardSceneFv": "fn_1_4684",
+        "Unlink__13ScheduledTaskFv": "UnlinkMinigameScheduledTask",
+        "BeginUpdate__12BoardOverlayFUl": "QueueBoardOverlay",
+        "EndUpdate__13ScheduledTaskFUl": "DefaultMinigameEndUpdate",
+        "Tick__13ScheduledTaskFUl": "DefaultMinigameTaskTick",
+        "Unlink__8DrawTaskFv": "UnlinkMinigameDrawTask",
+        "Unlink__10UpdateTaskFv": "UnlinkMinigameUpdateTask",
+        "LateUpdate__10UpdateTaskFUl": "DefaultMinigameLateUpdate",
+        "__dt__12BoardOverlayFv": "DestroyBoardOverlay",
+        "Draw__12BoardOverlayFUl": "DrawBoardOverlay",
+        "@24@Draw__12BoardOverlayFUl": "fn_1_7490",
+        "@24@__dt__12BoardOverlayFv": "fn_1_7498",
+        "@48@__dt__12BoardOverlayFv": "fn_1_74A0",
+        "@72@__dt__12BoardOverlayFv": "fn_1_74A8"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

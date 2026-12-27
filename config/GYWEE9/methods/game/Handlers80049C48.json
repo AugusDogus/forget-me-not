@@ -1,0 +1,28 @@
+{
+  "source": "game/methods/Handlers80049C48.cpp",
+  "units": {
+    "Handlers_80049C48": {
+      "symbols": [
+        "PollFishingReturnFadeOut"
+      ],
+      "imports": {
+        "IsScreenFading": "IsFading__10ScreenFadeCFv",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Handlers_80049D08": {
+      "symbols": [
+        "FinishFishingSessionReturn"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "IsScreenFading": "IsFading__10ScreenFadeCFv",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

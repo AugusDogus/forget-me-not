@@ -1,0 +1,24 @@
+{
+  "source": "wlp2/methods/Actions0000D68C.cpp",
+  "units": {
+    "Actions_0000D68C": {
+      "symbols": [
+        "PromptAnotherHybridCrossing"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    },
+    "Actions_0000DE1C": {
+      "symbols": [
+        "PromptAnotherHybridInspection"
+      ],
+      "imports": {
+        "gClockAlias": "gClock"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

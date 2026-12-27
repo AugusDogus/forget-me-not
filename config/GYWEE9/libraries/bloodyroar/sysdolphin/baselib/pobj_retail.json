@@ -1,0 +1,32 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/pobj.c",
+  "extra_cflags": [
+    "-use_lmw_stmw on"
+  ],
+  "units": {
+    "pobj_retail_8020BFA4": {
+      "symbols": [
+        "get_shape_vertex_xyz"
+      ],
+      "imports": {
+        "@607": "lbl_802E7088",
+        "@258": "lbl_80348DE0",
+        "@610": "lbl_8034C300",
+        "@612": "lbl_8034C308",
+        "@608": "lbl_802E70B8"
+      }
+    },
+    "pobj_retail_8020C330": {
+      "symbols": [
+        "get_shape_normal_xyz"
+      ],
+      "imports": {
+        "@637": "lbl_802E70D4",
+        "@258": "lbl_80348DE0",
+        "@610": "lbl_8034C300",
+        "@612": "lbl_8034C308",
+        "@638": "lbl_802E7104"
+      }
+    }
+  }
+}

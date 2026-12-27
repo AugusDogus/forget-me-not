@@ -1,0 +1,16 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/TRK_MINNOW_DOLPHIN/mem_TRK.c",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "mem_TRK_80003458": {
+      "symbols": [
+        "TRK_memset"
+      ]
+    },
+    "mem_TRK_80003488": {
+      "symbols": [
+        "TRK_memcpy"
+      ]
+    }
+  }
+}

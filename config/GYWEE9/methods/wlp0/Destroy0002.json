@@ -1,0 +1,16 @@
+{
+  "source": "wlp0/methods/Destroy0002.cpp",
+  "units": {
+    "Destroy_00012F20": {
+      "symbols": [
+        "__dt__12Class_1_1D4CFv"
+      ],
+      "imports": {
+        "__vt__12Class_1_1D4C": "lbl_1_data_1D4C"
+      },
+      "exports": {
+        "__dt__12Class_1_1D4CFv": "fn_1_12F20"
+      }
+    }
+  }
+}

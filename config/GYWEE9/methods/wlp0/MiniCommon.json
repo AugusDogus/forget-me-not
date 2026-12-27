@@ -1,0 +1,38 @@
+{
+  "source": "wlp0/states/MiniCommon.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "MiniCommon": {
+      "exports": {
+        "__sinit_MiniCommon_cpp": "__sinit_MiniCommon_cpp",
+        "timerName": "lbl_1_data_C0",
+        "miniSource": "lbl_1_data_C8",
+        "waitName": "lbl_1_data_138",
+        "miniCommonTable0": "lbl_1_data_60",
+        "miniCommonTable1": "lbl_1_data_108",
+        "miniCommonTable2": "lbl_1_data_170"
+      },
+      "imports": {
+        "ResetMinigameTimer__10MiniCommonFv": "ResetMinigameTimer",
+        "IgnoreIdleMinigameTimerEvent__10MiniCommonFP10StateEvent": "IgnoreIdleMinigameTimerEvent",
+        "PauseMinigameTimer__10MiniCommonFv": "PauseMinigameTimer",
+        "IgnorePausedMinigameTimerEvent__10MiniCommonFP10StateEvent": "IgnorePausedMinigameTimerEvent",
+        "StartMinigameTimer__10MiniCommonFv": "StartMinigameTimer",
+        "UpdateMinigameTimer__10MiniCommonFP10StateEvent": "UpdateMinigameTimer",
+        "FinishMinigameTimer__10MiniCommonFv": "FinishMinigameTimer",
+        "IgnoreFinishedMinigameTimerEvent__10MiniCommonFP10StateEvent": "IgnoreFinishedMinigameTimerEvent",
+        "ResetMinigameWaitTimer__10MiniCommonFv": "ResetMinigameWaitTimer",
+        "IgnoreIdleMinigameWaitEvent__10MiniCommonFP10StateEvent": "IgnoreIdleMinigameWaitEvent",
+        "StartMinigameWait__10MiniCommonFv": "StartMinigameWait",
+        "UpdateMinigameWait__10MiniCommonFP10StateEvent": "UpdateMinigameWait",
+        "fn_1_180C__10MiniCommonFv": "fn_1_180C",
+        "fn_1_1810__10MiniCommonFv": "fn_1_1810",
+        "fn_1_1818__10MiniCommonFv": "fn_1_1818",
+        "fn_1_181C__10MiniCommonFv": "fn_1_181C"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

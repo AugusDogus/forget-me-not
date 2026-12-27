@@ -1,0 +1,59 @@
+{
+  "source": "game/methods/Logic80029A5C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80029A5C": {
+      "symbols": [
+        "SelectResidentActionMotion",
+        "@63"
+      ],
+      "exports": {
+        "@63": "jumptable_8029E738"
+      }
+    },
+    "Logic_80029CBC": {
+      "symbols": [
+        "GetResidentMotionIndex",
+        "@78"
+      ],
+      "exports": {
+        "@78": "jumptable_8029E798"
+      }
+    },
+    "Logic_80029D1C": {
+      "symbols": [
+        "UsesResidentMotionTable"
+      ]
+    },
+    "Logic_8002A10C": {
+      "symbols": [
+        "FindResidentMotionBankSlot"
+      ]
+    },
+    "Logic_8002A15C": {
+      "symbols": [
+        "GetResidentVariantForMotionBank",
+        "@243"
+      ],
+      "exports": {
+        "@243": "jumptable_8029E7B4"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_8002A41C": {
+      "symbols": [
+        "GetResidentMotionOverrideColumn"
+      ]
+    },
+    "Logic_8002A908": {
+      "symbols": [
+        "SelectResidentHeldItem"
+      ]
+    }
+  }
+}

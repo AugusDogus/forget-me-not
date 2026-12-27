@@ -1,0 +1,40 @@
+{
+  "source": "wlp2/methods/Updates000031EC.cpp",
+  "units": {
+    "Updates_000031EC": {
+      "symbols": [
+        "DrawDigTileOutline"
+      ],
+      "imports": {
+        "@15": "lbl_3_rodata_6C",
+        "@16": "lbl_3_rodata_70",
+        "digTileCorners": "lbl_3_rodata_60",
+        "digTileColors": "lbl_3_data_BC0"
+      }
+    },
+    "Data_00000BC0": {
+      "symbols": [
+        "digTileColors"
+      ],
+      "exports": {
+        "digTileColors": "lbl_3_data_BC0"
+      }
+    },
+    "Constants_00000060": {
+      "symbols": [
+        "digTileCorners",
+        "@15",
+        "@16"
+      ],
+      "exports": {
+        "digTileCorners": "lbl_3_rodata_60",
+        "@15": "lbl_3_rodata_6C",
+        "@16": "lbl_3_rodata_70"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

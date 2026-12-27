@@ -1,0 +1,178 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/vi/vi.c",
+  "units": {
+    "vi": {
+      "symbols": [
+        "__VIRetraceHandler",
+        "VISetPostRetraceCallback",
+        "getTiming",
+        "__VIInit",
+        "VIInit",
+        "VIWaitForRetrace",
+        "setFbbRegs",
+        "setVerticalRegs",
+        "VIConfigure",
+        "VIFlush",
+        "VISetNextFrameBuffer",
+        "VISetBlack",
+        "VIGetRetraceCount",
+        "GetCurrentDisplayPosition",
+        "getCurrentFieldEvenOdd",
+        "VIGetNextField",
+        "VIGetCurrentLine",
+        "VIGetTvFormat",
+        "__VIDisplayPositionToXY",
+        "__VIGetCurrentPosition"
+      ],
+      "exports": {
+        "__VIRetraceHandler": "__VIRetraceHandler",
+        "getTiming": "getTiming",
+        "setFbbRegs": "setFbbRegs",
+        "setVerticalRegs": "setVerticalRegs",
+        "GetCurrentDisplayPosition": "GetCurrentDisplayPosition",
+        "getCurrentFieldEvenOdd": "getCurrentFieldEvenOdd"
+      },
+      "imports": {
+        "...bss.0": "lbl_80318748",
+        "...data.0": "lbl_802E1088",
+        "@110": "jumptable_802E127C",
+        "@540": "lbl_80348BF4",
+        "@630": "@724",
+        "CurrBufAddr": "CurrBufAddr",
+        "CurrTiming": "CurrTiming",
+        "CurrTvMode": "CurrTvMode",
+        "FBSet": "FBSet",
+        "HorVer": "HorVer",
+        "IsInitialized": "IsInitialized",
+        "NextBufAddr": "NextBufAddr",
+        "OSPanic": "GameDebugReport",
+        "PositionCallback": "PositionCallback",
+        "PostCB": "PostCB",
+        "PreCB": "PreCB",
+        "changeMode": "changeMode",
+        "changed": "changed",
+        "displayOffsetH": "displayOffsetH",
+        "displayOffsetV": "displayOffsetV",
+        "encoderType": "encoderType",
+        "flushFlag": "flushFlag",
+        "message$349": "lbl_803497B4",
+        "retraceCount": "retraceCount",
+        "retraceQueue": "retraceQueue",
+        "shdwChangeMode": "shdwChangeMode",
+        "shdwChanged": "shdwChanged"
+      }
+    },
+    "vi_data_802E1088": {
+      "symbols": [
+        "@21",
+        "timing",
+        "taps",
+        "@110",
+        "@353",
+        "@354",
+        "@355",
+        "@356",
+        "@357",
+        "@358",
+        "@541",
+        "@630"
+      ],
+      "exports": {
+        "@21": "lbl_802E1088",
+        "@110": "jumptable_802E127C",
+        "@353": "lbl_802E12E8",
+        "@630": "@724"
+      },
+      "imports": {
+        "getTiming": "getTiming"
+      },
+      "align": {
+        "@110": 4,
+        "@354": 4,
+        "@355": 4,
+        "@356": 4,
+        "@357": 4,
+        "@358": 4,
+        "@541": 4,
+        "@630": 4
+      }
+    },
+    "vi_bss_80318748": {
+      "symbols": [
+        "regs",
+        "shdwRegs",
+        "HorVer"
+      ],
+      "exports": {
+        "regs": "lbl_80318748",
+        "HorVer": "HorVer"
+      },
+      "align": {
+        "shdwRegs": 4,
+        "HorVer": 4
+      }
+    },
+    "vi_sdata_80348BF0": {
+      "symbols": [
+        "__VIVersion",
+        "@540"
+      ],
+      "exports": {
+        "@540": "lbl_80348BF4"
+      },
+      "imports": {
+        "...data.0": "lbl_802E1088"
+      }
+    },
+    "vi_sbss_80349758": {
+      "symbols": [
+        "IsInitialized",
+        "retraceCount",
+        "flushFlag",
+        "retraceQueue",
+        "PreCB",
+        "PostCB",
+        "PositionCallback",
+        "encoderType",
+        "displayOffsetH",
+        "displayOffsetV",
+        "changeMode",
+        "changed",
+        "shdwChangeMode",
+        "shdwChanged",
+        "CurrTiming",
+        "CurrTvMode",
+        "NextBufAddr",
+        "CurrBufAddr",
+        "FBSet",
+        "message$349"
+      ],
+      "exports": {
+        "IsInitialized": "IsInitialized",
+        "retraceCount": "retraceCount",
+        "flushFlag": "flushFlag",
+        "retraceQueue": "retraceQueue",
+        "PreCB": "PreCB",
+        "PostCB": "PostCB",
+        "PositionCallback": "PositionCallback",
+        "encoderType": "encoderType",
+        "displayOffsetH": "displayOffsetH",
+        "displayOffsetV": "displayOffsetV",
+        "changeMode": "changeMode",
+        "changed": "changed",
+        "shdwChangeMode": "shdwChangeMode",
+        "shdwChanged": "shdwChanged",
+        "CurrTiming": "CurrTiming",
+        "CurrTvMode": "CurrTvMode",
+        "NextBufAddr": "NextBufAddr",
+        "CurrBufAddr": "CurrBufAddr",
+        "FBSet": "FBSet",
+        "message$349": "lbl_803497B4"
+      },
+      "align": {
+        "changed": 8,
+        "shdwChanged": 8
+      }
+    }
+  }
+}

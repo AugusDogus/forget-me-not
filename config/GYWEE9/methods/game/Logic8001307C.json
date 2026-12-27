@@ -1,0 +1,21 @@
+{
+  "source": "game/methods/Logic8001307C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8001307C": {
+      "symbols": [
+        "UpdateChapterTransitionScene",
+        "@164"
+      ],
+      "imports": {
+        "QueueCompressedFileRead": "ReadCompressed__9LoadQueueFPCcP10FileBuffer"
+      },
+      "exports": {
+        "@164": "lbl_80298180"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "source": "wlp2/methods/Logic00009EE4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_00009EE4": {
+      "symbols": [
+        "ClassifyHybridCropResult"
+      ],
+      "imports": {
+        "GetCropSeedId": "SeedId__8CropItemCFv"
+      }
+    }
+  }
+}

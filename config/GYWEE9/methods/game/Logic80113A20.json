@@ -1,0 +1,85 @@
+{
+  "source": "game/methods/Logic80113A20.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80113A20": {
+      "symbols": [
+        "PrepareResidentDialogue",
+        "@44"
+      ],
+      "align": {
+        ".sdata": 4
+      },
+      "imports": {
+        "showDialogueOverlay": "showDialogueMoneyPanel",
+        "actorBlocked": "residentDialogueBlocked",
+        "dialogueMode": "lbl_8034934A",
+        "childDialogueBlocked": "lbl_8034934B",
+        "actionStep": "lbl_8034934C",
+        "priceIndex": "lbl_80349350",
+        "offerItem": "lbl_8034935C",
+        "heldItem": "lbl_80349360",
+        "returnGift": "lbl_80349364",
+        "dialogueEvent": "residentDialogueEventId"
+      }
+    },
+    "Logic_80117390": {
+      "symbols": [
+        "ResolveFirstDialogueReply",
+        "@113"
+      ],
+      "align": {
+        ".sdata": 4
+      },
+      "imports": {
+        "actorBlocked": "residentDialogueBlocked"
+      }
+    },
+    "Logic_8011754C": {
+      "symbols": [
+        "ResolveSecondDialogueReply",
+        "@136"
+      ],
+      "imports": {
+        "@135": "lbl_80253944",
+        "actorBlocked": "residentDialogueBlocked"
+      },
+      "align": {
+        ".sdata": 4
+      }
+    },
+    "DialogueGlobals": {
+      "symbols": [
+        "showDialogueOverlay",
+        "actorBlocked",
+        "dialogueMode",
+        "childDialogueBlocked",
+        "actionStep",
+        "lbl_8034934E",
+        "priceIndex",
+        "lbl_80349354",
+        "actionTimer",
+        "offerItem",
+        "heldItem",
+        "returnGift",
+        "dialogueEvent"
+      ],
+      "exports": {
+        "showDialogueOverlay": "showDialogueMoneyPanel",
+        "actorBlocked": "residentDialogueBlocked",
+        "dialogueMode": "lbl_8034934A",
+        "childDialogueBlocked": "lbl_8034934B",
+        "actionStep": "lbl_8034934C",
+        "priceIndex": "lbl_80349350",
+        "actionTimer": "lbl_80349358",
+        "offerItem": "lbl_8034935C",
+        "heldItem": "lbl_80349360",
+        "returnGift": "lbl_80349364",
+        "dialogueEvent": "residentDialogueEventId"
+      }
+    }
+  }
+}

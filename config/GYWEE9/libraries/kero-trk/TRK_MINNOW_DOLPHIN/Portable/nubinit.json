@@ -1,0 +1,23 @@
+{
+  "source": "libs/kero/src/TRK_MINNOW_DOLPHIN/Portable/nubinit.c",
+  "units": {
+    "nubinit_8022EE60": {
+      "symbols": [
+        "TRKInitializeNub"
+      ]
+    },
+    "nubinit_rodata_80296B00": {
+      "symbols": [
+        "@53"
+      ],
+      "exports": {
+        "@53": "@62"
+      }
+    },
+    "nubinit_bss_80342408": {
+      "symbols": [
+        "gTRKBigEndian"
+      ]
+    }
+  }
+}

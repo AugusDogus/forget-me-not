@@ -1,0 +1,107 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/gd/GDTexture.c",
+  "units": {
+    "GDTexture_801F9B20": {
+      "symbols": [
+        "GDSetTexLookupMode"
+      ],
+      "imports": {
+        "GD2HWFiltConv": "lbl_802E6330",
+        "GDTexMode0Ids": "lbl_80348CE8",
+        "@38": "lbl_8034C220",
+        "GDTexMode1Ids": "lbl_80348CF0",
+        "@39": "lbl_8034C224"
+      }
+    },
+    "GDTexture_801F9D74": {
+      "symbols": [
+        "GDSetTexImgAttr"
+      ],
+      "imports": {
+        "GDTexImage0Ids": "lbl_80348CF8"
+      }
+    },
+    "GDTexture_801F9E74": {
+      "symbols": [
+        "GDSetTexImgPtr"
+      ],
+      "imports": {
+        "GDTexImage3Ids": "lbl_80348D10"
+      }
+    },
+    "GDTexture_801F9F5C": {
+      "symbols": [
+        "GDSetTexCached"
+      ],
+      "imports": {
+        "GDTexImage1Ids": "lbl_80348D00",
+        "GDTexImage2Ids": "lbl_80348D08"
+      }
+    },
+    "GDTexture_801FA160": {
+      "symbols": [
+        "GDSetTexPreLoaded"
+      ],
+      "imports": {
+        "GDTexImage1Ids": "lbl_80348D00",
+        "GDTexImage2Ids": "lbl_80348D08"
+      }
+    },
+    "GDTexture_801FA32C": {
+      "symbols": [
+        "GDSetTexTlut"
+      ],
+      "imports": {
+        "GDTexTlutIds": "lbl_80348D18"
+      }
+    },
+    "GDTexture_801FA41C": {
+      "symbols": [
+        "GDSetTexCoordScale2"
+      ]
+    },
+    "GDTexture_801FA6AC": {
+      "symbols": [
+        "GDLoadTlut"
+      ]
+    },
+    "GDTexture_data_802E6330": {
+      "symbols": [
+        "GD2HWFiltConv"
+      ],
+      "exports": {
+        "GD2HWFiltConv": "lbl_802E6330"
+      }
+    },
+    "GDTexture_sdata_80348CE8": {
+      "symbols": [
+        "GDTexMode0Ids",
+        "GDTexMode1Ids",
+        "GDTexImage0Ids",
+        "GDTexImage1Ids",
+        "GDTexImage2Ids",
+        "GDTexImage3Ids",
+        "GDTexTlutIds"
+      ],
+      "exports": {
+        "GDTexMode0Ids": "lbl_80348CE8",
+        "GDTexMode1Ids": "lbl_80348CF0",
+        "GDTexImage0Ids": "lbl_80348CF8",
+        "GDTexImage1Ids": "lbl_80348D00",
+        "GDTexImage2Ids": "lbl_80348D08",
+        "GDTexImage3Ids": "lbl_80348D10",
+        "GDTexTlutIds": "lbl_80348D18"
+      }
+    },
+    "GDTexture_sdata2_8034C220": {
+      "symbols": [
+        "@38",
+        "@39"
+      ],
+      "exports": {
+        "@38": "lbl_8034C220",
+        "@39": "lbl_8034C224"
+      }
+    }
+  }
+}

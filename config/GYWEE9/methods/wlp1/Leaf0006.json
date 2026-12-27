@@ -1,0 +1,53 @@
+{
+  "source": "wlp1/methods/Leaf0006.cpp",
+  "units": {
+    "Leaf_00030B54": {
+      "symbols": [
+        "FinishCalendarMessage"
+      ]
+    },
+    "Leaf_00030C5C": {
+      "symbols": [
+        "SetDepth__10MenuAnchorFf"
+      ],
+      "exports": {
+        "SetDepth__10MenuAnchorFf": "fn_2_30C5C"
+      }
+    },
+    "Leaf_00030C78": {
+      "symbols": [
+        "Update__10MenuWidgetFP11TaskManager",
+        "GetPass0__10MenuWidgetFv",
+        "GetPass1__10MenuWidgetFv",
+        "GetPass2__10MenuWidgetFv",
+        "GetPass3__10MenuWidgetFv",
+        "GetPass4__10MenuWidgetFv",
+        "GetPass5__10MenuWidgetFv"
+      ],
+      "exports": {
+        "Update__10MenuWidgetFP11TaskManager": "fn_2_30C78",
+        "GetPass0__10MenuWidgetFv": "fn_2_30C80",
+        "GetPass1__10MenuWidgetFv": "fn_2_30C88",
+        "GetPass2__10MenuWidgetFv": "fn_2_30C90",
+        "GetPass3__10MenuWidgetFv": "fn_2_30C98",
+        "GetPass4__10MenuWidgetFv": "fn_2_30CA0",
+        "GetPass5__10MenuWidgetFv": "fn_2_30CA8"
+      }
+    },
+    "Leaf_000329FC": {
+      "symbols": [
+        "DrawAssetsMenu"
+      ]
+    },
+    "Leaf_00032ACC": {
+      "symbols": [
+        "BeginAssetsMenuInput"
+      ]
+    },
+    "Leaf_000362B0": {
+      "symbols": [
+        "DrawCardMenu"
+      ]
+    }
+  }
+}

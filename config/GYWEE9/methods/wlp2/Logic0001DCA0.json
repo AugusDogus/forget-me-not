@@ -1,0 +1,27 @@
+{
+  "source": "wlp2/methods/Logic0001DCA0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0001DCA0": {
+      "symbols": [
+        "BindTelevisionWeatherScreen"
+      ]
+    },
+    "Logic_0001DE0C": {
+      "symbols": [
+        "BindTelevisionRightChannelScreen"
+      ]
+    },
+    "TelevisionForecastImages": {
+      "symbols": [
+        "lbl_3_rodata_1A0C"
+      ],
+      "align": {
+        ".rodata": 4
+      }
+    }
+  }
+}

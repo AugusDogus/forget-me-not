@@ -1,0 +1,69 @@
+{
+  "source": "game/methods/Logic8005A2B0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8005A2B0": {
+      "symbols": [
+        "Collect__18LocationCandidatesFRC12LocationListP12ResidentSaveUlb"
+      ],
+      "exports": {
+        "Collect__18LocationCandidatesFRC12LocationListP12ResidentSaveUlb": "fn_8005A2B0"
+      },
+      "imports": {
+        "Get__12LocationListCFUl": "GetResidentLocationAt",
+        "__ct__12LocationInfoFl": "ConstructResidentLocationInfo",
+        "Category__12LocationInfoCFv": "GetResidentLocationCategory",
+        "__vt__12LocationInfo": "lbl_802A8E9C",
+        "Type__12LocationInfoCFv": "GetResidentLocationType",
+        "Append__14LocationScoresFRC13LocationScore": "AppendResidentLocationScore",
+        "Count__12LocationListCFv": "GetResidentLocationCount"
+      }
+    },
+    "Logic_8005B9F8": {
+      "symbols": [
+        "PlayResidentIndexedMotion"
+      ]
+    },
+    "Logic_8005BA4C": {
+      "symbols": [
+        "PlayResidentIndexedMotionAtSpeed"
+      ]
+    },
+    "Logic_8005BABC": {
+      "symbols": [
+        "SetResidentMotionExpression"
+      ]
+    },
+    "Logic_8005BBF8": {
+      "symbols": [
+        "UpdateResidentLookAt"
+      ],
+      "imports": {
+        "@205": "lbl_8034A408",
+        "@206": "lbl_8034A40C",
+        "@207": "lbl_8034A3D8",
+        "@208": "lbl_8034A410"
+      }
+    },
+    "Logic_8005DC2C": {
+      "symbols": [
+        "StartResidentPartnerDialogue"
+      ]
+    },
+    "Constants_8034A408": {
+      "symbols": [
+        "@205",
+        "@206",
+        "@208"
+      ],
+      "exports": {
+        "@205": "lbl_8034A408",
+        "@206": "lbl_8034A40C",
+        "@208": "lbl_8034A410"
+      }
+    }
+  }
+}

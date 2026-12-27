@@ -1,0 +1,31 @@
+{
+  "source": "wlp0/methods/Updates00010BE4.cpp",
+  "units": {
+    "Updates_00010BE4": {
+      "symbols": [
+        "FreeBoardGraphics"
+      ],
+      "imports": {
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    },
+    "Updates_000114B0": {
+      "symbols": [
+        "ResetBoardGrid"
+      ]
+    },
+    "Updates_00012440": {
+      "symbols": [
+        "ShowBoardPauseOverlay"
+      ],
+      "imports": {
+        "SelectAgcGroup": "Select__8AgcGroupFUlUl",
+        "SelectAgcAnimationRoot": "Select__12AgcAnimationFUl"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "source": "game/methods/Logic8019BF70.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8019BF70": {
+      "symbols": [
+        "GetAsciiKeyFlag"
+      ]
+    }
+  }
+}

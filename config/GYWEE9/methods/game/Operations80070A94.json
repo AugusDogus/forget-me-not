@@ -1,0 +1,54 @@
+{
+  "source": "game/methods/Operations80070A94.cpp",
+  "units": {
+    "Operations_80070A94": {
+      "symbols": [
+        "ConstructEmptyResidentAction"
+      ]
+    },
+    "Operations_80073CF0": {
+      "symbols": [
+        "DestroyArrayBlock"
+      ]
+    },
+    "Operations_800782B4": {
+      "symbols": [
+        "TickResidentActionTimer"
+      ]
+    },
+    "Operations_80079320": {
+      "symbols": [
+        "GetChildSkillInterestLimit"
+      ],
+      "imports": {
+        "childSkillLimits": "lbl_802AAA60"
+      }
+    },
+    "Operations_8007B674": {
+      "symbols": [
+        "ConstructResidentHeldItemSlot"
+      ]
+    },
+    "Operations_8007B798": {
+      "symbols": [
+        "ConstructCharacterModelSlot"
+      ],
+      "imports": {
+        "@113": "lbl_8034A598",
+        "@114": "lbl_8034A59C",
+        "lbl_802979B8": "__vt__19ListNode<8DrawTask>",
+        "lbl_802979A4": "__vt__8DrawTask"
+      }
+    },
+    "Operations_8007F290": {
+      "symbols": [
+        "InitializeEventCharacterPools",
+        "ReleaseEventCharacterPools"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

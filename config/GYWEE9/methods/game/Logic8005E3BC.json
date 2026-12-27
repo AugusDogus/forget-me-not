@@ -1,0 +1,24 @@
+{
+  "source": "game/methods/Logic8005E3BC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8005E3BC": {
+      "symbols": [
+        "StartResidentSleep"
+      ]
+    },
+    "Logic_8005E41C": {
+      "symbols": [
+        "GetFamilyWakeEvent"
+      ]
+    },
+    "Logic_8005E4F0": {
+      "symbols": [
+        "GetFamilyBedtimeEvent"
+      ]
+    }
+  }
+}

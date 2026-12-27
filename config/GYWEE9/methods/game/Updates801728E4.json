@@ -1,0 +1,108 @@
+{
+  "source": "game/methods/Updates801728E4.cpp",
+  "units": {
+    "Updates_801728E4": {
+      "symbols": [
+        "CanFishAtCastPoint"
+      ],
+      "imports": {
+        "gMapWorldAlias": "gMapWorld",
+        "CanFishAtMapPoint": "CanFish__8MapWorldFPC3Vec"
+      }
+    },
+    "Updates_80172FBC": {
+      "symbols": [
+        "BeginReelingFish"
+      ]
+    },
+    "Updates_80174290": {
+      "symbols": [
+        "StartFishingEntryFade"
+      ],
+      "imports": {
+        "@29": "lbl_8034B9D4",
+        "gClockAlias": "gClock",
+        "StartScreenFadeBetweenColors": "Start__10ScreenFadeF8_GXColor8_GXColorfbb",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Updates_80174728": {
+      "symbols": [
+        "StartFishingExitFade"
+      ],
+      "imports": {
+        "@29": "lbl_8034B9D4",
+        "gClockAlias": "gClock",
+        "StartScreenFadeBetweenColors": "Start__10ScreenFadeF8_GXColor8_GXColorfbb",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Updates_80175D90": {
+      "symbols": [
+        "PlayRumblePattern",
+        "rumbleId",
+        "rumblePatterns"
+      ],
+      "exports": {
+        "rumbleId": "lbl_80348968"
+      },
+      "imports": {
+        "longPulse": "lbl_80256B50",
+        "shortPulse": "lbl_80256B5C",
+        "quickPulse": "lbl_80256B68",
+        "biteRumble": "lbl_8034BA00"
+      }
+    },
+    "Updates_8017B690": {
+      "symbols": [
+        "ApplyOrbitCameraProjection"
+      ],
+      "imports": {
+        "BuildPerspectiveMatrix": "C_MTXPerspective"
+      }
+    },
+    "Updates_8017B834": {
+      "symbols": [
+        "UpdateOrbitCameraView"
+      ],
+      "imports": {
+        "BuildLookAtMatrix": "C_MTXLookAt"
+      }
+    },
+    "Updates_8017D9FC": {
+      "symbols": [
+        "SetMotionSequenceDuration"
+      ],
+      "imports": {
+        "GetFrameClockMilliseconds": "GetFrameTime__Fv"
+      }
+    },
+    "Updates_8017E5DC": {
+      "symbols": [
+        "SampleScalarTrack"
+      ]
+    },
+    "Updates_8017E704": {
+      "symbols": [
+        "InitializeFogAnimation"
+      ]
+    },
+    "Updates_8017E948": {
+      "symbols": [
+        "InitializeLightAnimation",
+        "TickLightAnimation",
+        "SetLightAnimationProgress"
+      ]
+    },
+    "Updates_8017F7C4": {
+      "symbols": [
+        "OrientBillboardMatrix",
+        "@248"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

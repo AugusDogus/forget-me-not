@@ -1,0 +1,57 @@
+{
+  "source": "game/methods/Handlers80092BCC.cpp",
+  "units": {
+    "Handlers_80092BCC": {
+      "symbols": [
+        "HasCrowdedCrops"
+      ]
+    },
+    "Handlers_80092E24": {
+      "symbols": [
+        "CheckCropRowVisibility"
+      ],
+      "imports": {
+        "@18": "lbl_80346EE4"
+      }
+    },
+    "Handlers_80092EBC": {
+      "symbols": [
+        "DrawCropDisplayRows",
+        "DrawSmallCropDisplay"
+      ],
+      "imports": {
+        "gCameraAlias": "gCamera",
+        "@29": "lbl_80346ED8",
+        "@18": "lbl_80346EE4",
+        "@30": "lbl_80346EE8",
+        "@31": "lbl_80346EDC",
+        "@32": "lbl_80346EEC",
+        "@33": "lbl_80346EE0",
+        "@34": "lbl_80346EF0",
+        "@41": "lbl_80346EF4",
+        "@42": "lbl_80346EF8",
+        "@43": "lbl_80346EFC"
+      }
+    },
+    "Handlers_80095EB4": {
+      "symbols": [
+        "TryExpireTilledPlot"
+      ]
+    },
+    "Handlers_80096194": {
+      "symbols": [
+        "TryAdvanceTreeGrowthStage2"
+      ]
+    },
+    "Handlers_8009EBB8": {
+      "symbols": [
+        "SetCropPlotState",
+        "SetPreviousCropPlotState"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

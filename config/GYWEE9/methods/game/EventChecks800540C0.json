@@ -1,0 +1,14 @@
+{
+  "source": "game/methods/EventChecks800540C0.cpp",
+  "units": {
+    "EventChecks_800540C0": {
+      "symbols": [
+        "SetAnimalPurchaseOrder"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

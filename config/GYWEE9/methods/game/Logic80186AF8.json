@@ -1,0 +1,46 @@
+{
+  "source": "game/methods/Logic80186AF8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_80186AF8": {
+      "symbols": [
+        "GetVectorLength2D"
+      ],
+      "imports": {
+        "@24": "lbl_8034BBE8",
+        "@25": "lbl_8034BBF0",
+        "@26": "lbl_8034BBF8"
+      }
+    },
+    "Logic_80186B7C": {
+      "symbols": [
+        "ClassifyDirectionSide2D"
+      ],
+      "imports": {
+        "@24": "lbl_8034BBE8"
+      }
+    },
+    "Constants_8034BBE8": {
+      "symbols": [
+        "@24"
+      ],
+      "exports": {
+        "@24": "lbl_8034BBE8"
+      }
+    },
+    "Constants_8034BBF0": {
+      "symbols": [
+        "@25",
+        "@26"
+      ],
+      "exports": {
+        "@25": "lbl_8034BBF0",
+        "@26": "lbl_8034BBF8"
+      }
+    }
+  }
+}

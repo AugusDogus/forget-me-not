@@ -1,0 +1,76 @@
+{
+  "source": "wlp0/methods/Leaf0001.cpp",
+  "units": {
+    "Leaf_00009B98": {
+      "symbols": [
+        "AfterDrinkSceneEvent"
+      ]
+    },
+    "Leaf_0000BAA4": {
+      "symbols": [
+        "fn_1_BAA4",
+        "fn_1_BAB0"
+      ]
+    },
+    "Leaf_0000BACC": {
+      "symbols": [
+        "HoldPausedTombPlayer",
+        "BeginTombPlayerResume"
+      ]
+    },
+    "Leaf_0000CED8": {
+      "symbols": [
+        "HideTombGhost",
+        "fn_1_CEE4",
+        "StartTombGhostFadeIn"
+      ]
+    },
+    "Leaf_0000CF8C": {
+      "symbols": [
+        "StartTombGhostFadeOut"
+      ]
+    },
+    "Leaf_0000D02C": {
+      "symbols": [
+        "MarkTombGhostVisible",
+        "fn_1_D038",
+        "HoldTombGhostForDialogue",
+        "fn_1_D04C"
+      ]
+    },
+    "Leaf_0000D954": {
+      "symbols": [
+        "ClearMiniActorPrompt"
+      ]
+    },
+    "Leaf_0000DBD4": {
+      "symbols": [
+        "HandleDefaultMiniActorEvent"
+      ]
+    },
+    "Leaf_0000E3D8": {
+      "symbols": [
+        "SaveBoardPlayerStateForPause",
+        "fn_1_E3E4",
+        "fn_1_E3EC",
+        "fn_1_E3F0"
+      ]
+    },
+    "Leaf_0000EB5C": {
+      "symbols": [
+        "GetDrinkPlayerAction"
+      ]
+    },
+    "Leaf_0000EE5C": {
+      "symbols": [
+        "fn_1_EE5C"
+      ]
+    },
+    "Leaf_0000EE7C": {
+      "symbols": [
+        "fn_1_EE7C",
+        "StartDrinkPlayerTilt"
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/support/List.c",
+  "units": {
+    "List_801F4904": {
+      "symbols": [
+        "DSInsertListObject"
+      ]
+    },
+    "List_801F4998": {
+      "symbols": [
+        "DSRemoveListObject"
+      ]
+    }
+  }
+}

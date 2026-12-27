@@ -1,0 +1,52 @@
+{
+  "source": "game/Gpl.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-fp_contract off"
+  ],
+  "units": {
+    "Gpl": {
+      "symbols": [
+        "CreateGplHandle__FPP11GplResource",
+        "DestroyGplHandle__FPP11GplResource",
+        "CloseGpl__FPP11GplResource",
+        "LoadGpl__FPP11GplResourcePCc",
+        "LoadTexturedGpl__FPP11GplResourcePCc",
+        "OpenGpl__FPP11GplResourceP10GeoPaletteP4Skin",
+        "Init__11GplResourceFP10GeoPalette",
+        "HasSkin__11GplResourceCFv",
+        "SetSkin__11GplResourceFP4Skin",
+        "LoadGeoPalette__FP10GeoPalette",
+        "Aux__11GplResourceCFv",
+        "Count__11GplResourceCFv",
+        "Aux__11GplResourceCFUl",
+        "handleName",
+        "@332",
+        "@333",
+        "@334",
+        "@335"
+      ],
+      "align": {
+        ".data": 8,
+        "@333": 4,
+        "@334": 4,
+        ".sdata": 8
+      },
+      "imports": {
+        "Bind__11GplResourceFP14TexturePalette": "Bind__11GplResourceFP14TexturePalette",
+        "CreateModifierSequence__FPP16ModifierSequenceP10GeoPalette": "CreateModifierSequence__FPP16ModifierSequenceP10GeoPalette"
+      }
+    },
+    "Gpl_801A427C": {
+      "symbols": [
+        "GplSkinBuffer__FP10GeoPalettePPvPUl"
+      ]
+    },
+    "Gpl_801A5DC0": {
+      "symbols": [
+        "LoadTexturePalette__FPP14TexturePalettePCc",
+        "CloseTexturePalette__FPP14TexturePalette"
+      ]
+    }
+  }
+}

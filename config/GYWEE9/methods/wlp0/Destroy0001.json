@@ -1,0 +1,150 @@
+{
+  "source": "wlp0/methods/Destroy0001.cpp",
+  "units": {
+    "Destroy_00008524": {
+      "symbols": [
+        "__dt__11Class_1_980Fv",
+        "__dt__11Class_1_974Fv",
+        "__dt__11Class_1_9A4Fv",
+        "__dt__11Class_1_9C8Fv",
+        "__dt__11Class_1_9D4Fv",
+        "__dt__11Class_1_9E4Fv",
+        "__dt__11Class_1_9F4Fv"
+      ],
+      "imports": {
+        "__vt__11Class_1_98C": "lbl_1_data_98C",
+        "__vt__11Class_1_980": "lbl_1_data_980",
+        "__vt__11Class_1_9B0": "lbl_1_data_9B0",
+        "__vt__11Class_1_974": "lbl_1_data_974",
+        "__vt__11Class_1_998": "lbl_1_data_998",
+        "__vt__11Class_1_9A4": "lbl_1_data_9A4",
+        "__vt__11Class_1_9BC": "lbl_1_data_9BC",
+        "__vt__11Class_1_9C8": "lbl_1_data_9C8",
+        "__vt__11Class_1_9E4": "lbl_1_data_9E4",
+        "__vt__11Class_1_9D4": "lbl_1_data_9D4",
+        "__vt__11Class_1_9F4": "lbl_1_data_9F4"
+      },
+      "exports": {
+        "__dt__11Class_1_980Fv": "fn_1_8524",
+        "__dt__11Class_1_974Fv": "fn_1_8590",
+        "__dt__11Class_1_9A4Fv": "fn_1_85FC",
+        "__dt__11Class_1_9C8Fv": "fn_1_86A0",
+        "__dt__11Class_1_9D4Fv": "fn_1_8744",
+        "__dt__11Class_1_9E4Fv": "fn_1_87A0",
+        "__dt__11Class_1_9F4Fv": "fn_1_87E8"
+      }
+    },
+    "Destroy_000088F4": {
+      "symbols": [
+        "__dt__11Class_1_A04Fv"
+      ],
+      "imports": {
+        "__vt__11Class_1_9E4": "lbl_1_data_9E4",
+        "__vt__11Class_1_9F4": "lbl_1_data_9F4",
+        "__vt__11Class_1_A04": "lbl_1_data_A04"
+      },
+      "exports": {
+        "__dt__11Class_1_A04Fv": "fn_1_88F4"
+      }
+    },
+    "Destroy_0000B04C": {
+      "symbols": [
+        "__dt__11Class_1_DC0Fv",
+        "__vt__11Class_1_DC0"
+      ],
+      "imports": {
+        "DestroyPackedValue": "__dt__11PackedValueFv"
+      },
+      "exports": {
+        "__dt__11Class_1_DC0Fv": "fn_1_B04C",
+        "__vt__11Class_1_DC0": "lbl_1_data_DC0"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Destroy_0000D054": {
+      "symbols": [
+        "__dt__12Class_1_1188Fv",
+        "__dt__12Class_1_11B4Fv",
+        "__dt__12Class_1_11E0Fv"
+      ],
+      "imports": {
+        "__vt__12Class_1_1188": "lbl_1_data_1188",
+        "__vt__12Class_1_11B4": "lbl_1_data_11B4",
+        "__vt__12Class_1_11E0": "lbl_1_data_11E0"
+      },
+      "exports": {
+        "__dt__12Class_1_1188Fv": "fn_1_D054",
+        "__dt__12Class_1_11B4Fv": "fn_1_D0B0",
+        "__dt__12Class_1_11E0Fv": "fn_1_D10C"
+      }
+    },
+    "Destroy_0000D8F8": {
+      "symbols": [
+        "__dt__12Class_1_127CFv",
+        "__vt__12Class_1_127C",
+        "__vt__12Class_1_1290"
+      ],
+      "exports": {
+        "__dt__12Class_1_127CFv": "fn_1_D8F8",
+        "__vt__12Class_1_127C": "lbl_1_data_127C",
+        "__vt__12Class_1_1290": "lbl_1_data_1290"
+      },
+      "imports": {
+        "Handle__12Class_1_1290FPv": "HandleDefaultMiniActorEvent",
+        "Describe__12Class_1_127CFPv": "ClearMiniActorPrompt",
+        "__dt__12Class_1_1290Fv": "fn_1_DB8C"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Destroy_0000DB8C": {
+      "symbols": [
+        "__dt__12Class_1_1290Fv"
+      ],
+      "imports": {
+        "__vt__12Class_1_1290": "lbl_1_data_1290"
+      },
+      "exports": {
+        "__dt__12Class_1_1290Fv": "fn_1_DB8C"
+      }
+    },
+    "BoardMoveTables": {
+      "symbols": [
+        "__vt__11Class_1_974",
+        "__vt__11Class_1_980",
+        "__vt__11Class_1_98C",
+        "__vt__11Class_1_998",
+        "__vt__11Class_1_9A4",
+        "__vt__11Class_1_9B0",
+        "__vt__11Class_1_9BC",
+        "__vt__11Class_1_9C8"
+      ],
+      "exports": {
+        "__vt__11Class_1_974": "lbl_1_data_974",
+        "__vt__11Class_1_980": "lbl_1_data_980",
+        "__vt__11Class_1_98C": "lbl_1_data_98C",
+        "__vt__11Class_1_998": "lbl_1_data_998",
+        "__vt__11Class_1_9A4": "lbl_1_data_9A4",
+        "__vt__11Class_1_9B0": "lbl_1_data_9B0",
+        "__vt__11Class_1_9BC": "lbl_1_data_9BC",
+        "__vt__11Class_1_9C8": "lbl_1_data_9C8"
+      },
+      "imports": {
+        "__dt__11Class_1_974Fv": "fn_1_8590",
+        "__dt__11Class_1_980Fv": "fn_1_8524",
+        "__dt__11Class_1_98CFv": "fn_1_6AC8",
+        "__dt__11Class_1_998Fv": "fn_1_6B24",
+        "__dt__11Class_1_9A4Fv": "fn_1_85FC",
+        "__dt__11Class_1_9B0Fv": "fn_1_6BB8",
+        "__dt__11Class_1_9BCFv": "fn_1_6C14",
+        "__dt__11Class_1_9C8Fv": "fn_1_86A0"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

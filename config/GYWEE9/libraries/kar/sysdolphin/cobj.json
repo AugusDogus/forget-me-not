@@ -1,0 +1,10 @@
+{
+  "source": "libs/kar/src/sysdolphin/cobj.c",
+  "units": {
+    "cobj": {
+      "symbols": [
+        "HSD_CObjEndCurrent"
+      ]
+    }
+  }
+}

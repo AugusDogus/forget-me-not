@@ -1,0 +1,132 @@
+{
+  "source": "game/methods/Logic800580C0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800580C0": {
+      "symbols": [
+        "Clear__12ProductQueueFv"
+      ],
+      "exports": {
+        "Clear__12ProductQueueFv": "ClearLivestockProductQueue"
+      }
+    },
+    "Logic_80058178": {
+      "symbols": [
+        "DequeueLivestockProduct"
+      ]
+    },
+    "Logic_800581C4": {
+      "symbols": [
+        "PeekLivestockProduct"
+      ]
+    },
+    "Logic_8005BB10": {
+      "symbols": [
+        "ApplyResidentMotionMode"
+      ]
+    },
+    "Logic_8005BCE8": {
+      "symbols": [
+        "CanPlayResidentSpeechMotion"
+      ]
+    },
+    "Logic_8005BD9C": {
+      "symbols": [
+        "CanUseResidentDialogueActions"
+      ]
+    },
+    "Logic_8005BE34": {
+      "symbols": [
+        "IsResidentMotionFinishedOrHeld"
+      ]
+    },
+    "Logic_8005D224": {
+      "symbols": [
+        "IsResidentActivityScoreHigh"
+      ],
+      "imports": {
+        "__ct__15ResidentProfileFl": "fn_801482F0",
+        "Score__15ResidentProfileCFv": "GetResidentActivityScore",
+        "__vt__15ResidentProfile": "lbl_802A8E0C"
+      }
+    },
+    "Logic_8005D27C": {
+      "symbols": [
+        "IsResidentActivityScoreLow"
+      ],
+      "imports": {
+        "__ct__15ResidentProfileFl": "fn_801482F0",
+        "Score__15ResidentProfileCFv": "GetResidentActivityScore",
+        "__vt__15ResidentProfile": "lbl_802A8E0C"
+      }
+    },
+    "Logic_8005D350": {
+      "symbols": [
+        "SetInteractiveChildHoldTicks"
+      ]
+    },
+    "Logic_8005D360": {
+      "symbols": [
+        "SetHeldChildStickUpCount"
+      ]
+    },
+    "Logic_8005D370": {
+      "symbols": [
+        "SetHeldChildYButtonCount"
+      ]
+    },
+    "Logic_8005D380": {
+      "symbols": [
+        "SetHeldChildXButtonCount"
+      ]
+    },
+    "Logic_8005D390": {
+      "symbols": [
+        "SetChildCarryTicks"
+      ]
+    },
+    "Logic_8005DAA0": {
+      "symbols": [
+        "GetPairedActionProfileIndex"
+      ]
+    },
+    "Logic_8005E78C": {
+      "symbols": [
+        "IsResidentLookAtSettled"
+      ]
+    },
+    "Logic_8005E7AC": {
+      "symbols": [
+        "EndResidentLookAt"
+      ]
+    },
+    "Logic_8005E9B4": {
+      "symbols": [
+        "ReleaseResidentMapKey"
+      ]
+    },
+    "Logic_8005F010": {
+      "symbols": [
+        "GetLowMoodMovementResponse"
+      ]
+    },
+    "Logic_8005F028": {
+      "symbols": [
+        "GetNormalMoodMovementResponse"
+      ]
+    },
+    "Logic_8005F040": {
+      "symbols": [
+        "GetHighMoodMovementResponse"
+      ]
+    },
+    "Logic_8005F058": {
+      "symbols": [
+        "GetChildMotionStatType"
+      ]
+    }
+  }
+}

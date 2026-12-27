@@ -1,0 +1,18 @@
+{
+  "source": "game/methods/Effects800C7730.cpp",
+  "units": {
+    "Effects_800C7730": {
+      "symbols": [
+        "GetNextCattleGrowthKind",
+        "@25"
+      ],
+      "exports": {
+        "@25": "jumptable_802B7E18"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned",
+    "-O4,s -opt nocse"
+  ]
+}

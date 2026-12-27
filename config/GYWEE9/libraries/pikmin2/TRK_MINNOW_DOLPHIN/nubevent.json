@@ -1,0 +1,35 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/TRK_MINNOW_DOLPHIN/nubevent.c",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-str reuse,readonly",
+    "-inline deferred",
+    "-sdata 0",
+    "-sdata2 0"
+  ],
+  "units": {
+    "nubevent": {
+      "symbols": [
+        "TRKDestructEvent"
+      ]
+    },
+    "nubevent_2": {
+      "symbols": [
+        "TRKPostEvent",
+        "TRKGetNextEvent",
+        "TRKInitializeEventQueue"
+      ],
+      "imports": {
+        "gTRKEventQueue": "lbl_803423E0"
+      }
+    },
+    "nubevent_bss_803423E0": {
+      "symbols": [
+        "gTRKEventQueue"
+      ],
+      "exports": {
+        "gTRKEventQueue": "lbl_803423E0"
+      }
+    }
+  }
+}

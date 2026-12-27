@@ -1,0 +1,123 @@
+{
+  "source": "game/methods/Logic800DFD50.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_800DFD50": {
+      "symbols": [
+        "StepItemMotionToGround"
+      ],
+      "imports": {
+        "@6": "lbl_802512C0",
+        "@5": "lbl_802512CC"
+      }
+    },
+    "Logic_800DFE88": {
+      "symbols": [
+        "SetJumpArcForDistance"
+      ],
+      "imports": {
+        "@25": "lbl_8034ACAC",
+        "@26": "lbl_8034ACB0"
+      }
+    },
+    "Logic_800DFEE4": {
+      "symbols": [
+        "InitFishingArc"
+      ],
+      "imports": {
+        "@36": "lbl_8034ACA8",
+        "@37": "lbl_8034ACB4"
+      }
+    },
+    "Logic_800DFF48": {
+      "symbols": [
+        "SetFishingArcVelocity"
+      ],
+      "imports": {
+        "@36": "lbl_8034ACA8",
+        "@26": "lbl_8034ACB0",
+        "@45": "lbl_8034ACC0",
+        "@43": "lbl_8034ACB8"
+      }
+    },
+    "Logic_800E003C": {
+      "symbols": [
+        "StepTimedFishingArc"
+      ],
+      "imports": {
+        "@6": "lbl_802512D8",
+        "@5": "lbl_802512E4"
+      }
+    },
+    "Logic_800E0130": {
+      "symbols": [
+        "StepFishingCast"
+      ],
+      "imports": {
+        "@83": "lbl_8034ACC8",
+        "@6": "lbl_802512F0",
+        "@5": "lbl_802512FC"
+      }
+    },
+    "Constants_8034ACA8": {
+      "symbols": [
+        "@36",
+        "@25",
+        "@26",
+        "@37",
+        "@43"
+      ],
+      "exports": {
+        "@36": "lbl_8034ACA8",
+        "@25": "lbl_8034ACAC",
+        "@26": "lbl_8034ACB0",
+        "@37": "lbl_8034ACB4",
+        "@43": "lbl_8034ACB8"
+      }
+    },
+    "Constants_8034ACC0": {
+      "symbols": [
+        "@45",
+        "@83"
+      ],
+      "exports": {
+        "@45": "lbl_8034ACC0",
+        "@83": "lbl_8034ACC8"
+      }
+    },
+    "GroundStopVectors": {
+      "symbols": [
+        "@6",
+        "@5"
+      ],
+      "exports": {
+        "@6": "lbl_802512C0",
+        "@5": "lbl_802512CC"
+      }
+    },
+    "TimedStopVectors": {
+      "symbols": [
+        "@6",
+        "@5"
+      ],
+      "exports": {
+        "@6": "lbl_802512D8",
+        "@5": "lbl_802512E4"
+      }
+    },
+    "FishingStopVectors": {
+      "symbols": [
+        "@6",
+        "@5"
+      ],
+      "exports": {
+        "@6": "lbl_802512F0",
+        "@5": "lbl_802512FC"
+      }
+    }
+  }
+}

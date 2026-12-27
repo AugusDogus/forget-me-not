@@ -1,0 +1,42 @@
+{
+  "source": "game/methods/States800B2AF4.cpp",
+  "units": {
+    "States_800B2AF4": {
+      "symbols": [
+        "EndCompanionUpdate"
+      ],
+      "imports": {
+        "animalStates800BAF24Table": "companionStateTable"
+      }
+    },
+    "States_800B2FC4": {
+      "symbols": [
+        "AdvanceCompanionState"
+      ],
+      "imports": {
+        "animalStates800BAF24Table": "companionStateTable"
+      }
+    },
+    "States_800BD8C4": {
+      "symbols": [
+        "TickBirdState",
+        "EndBirdUpdate"
+      ],
+      "imports": {
+        "animalStates800C3C20Table": "birdStateTable"
+      }
+    },
+    "States_800BDCF0": {
+      "symbols": [
+        "AdvanceBirdState"
+      ],
+      "imports": {
+        "animalStates800C3C20Table": "birdStateTable"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "source": "game/methods/Logic800AE7C4.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800AEB7C": {
+      "symbols": [
+        "ScheduleHorseDailyTimers"
+      ]
+    },
+    "Logic_800AECE8": {
+      "symbols": [
+        "ResolveHorseIllnessCountdown"
+      ]
+    },
+    "Logic_800AEDBC": {
+      "symbols": [
+        "ShouldHorseApproachPlayer"
+      ],
+      "imports": {
+        "@145": "lbl_8034A974"
+      }
+    },
+    "Logic_800AEEC0": {
+      "symbols": [
+        "RollHorseRestDuration"
+      ]
+    },
+    "Logic_800AF06C": {
+      "symbols": [
+        "ApplyHorseHandFeeding"
+      ]
+    },
+    "Logic_800AF398": {
+      "symbols": [
+        "ApplyHorseAutoFeeding"
+      ]
+    },
+    "Logic_800AF578": {
+      "symbols": [
+        "ApplyHorseBrushing"
+      ]
+    },
+    "Logic_800AF708": {
+      "symbols": [
+        "ApplyHorseWashing"
+      ]
+    },
+    "Logic_800AF888": {
+      "symbols": [
+        "ApplyHorseMedicine"
+      ]
+    },
+    "Logic_800AF9D4": {
+      "symbols": [
+        "ResolveHorseAffectionInteraction"
+      ]
+    },
+    "Logic_800B0008": {
+      "symbols": [
+        "SetHorseAffectionReaction"
+      ]
+    },
+    "Logic_800B0164": {
+      "symbols": [
+        "SetHorseAnnoyanceReaction"
+      ]
+    },
+    "Logic_800B0314": {
+      "symbols": [
+        "CanHorseReactToShownItem"
+      ]
+    },
+    "Logic_800B0374": {
+      "symbols": [
+        "ResolveHorseShownItemReaction"
+      ]
+    },
+    "Logic_800B055C": {
+      "symbols": [
+        "ApplyHorseAnnoyancePenalty"
+      ]
+    },
+    "Logic_800B07EC": {
+      "symbols": [
+        "ChooseHorseStaminaMotion"
+      ]
+    },
+    "Logic_800B08C4": {
+      "symbols": [
+        "ChooseSickHorseMotion"
+      ]
+    },
+    "Constants_8034A974": {
+      "symbols": [
+        "@145"
+      ],
+      "exports": {
+        "@145": "lbl_8034A974"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    }
+  }
+}

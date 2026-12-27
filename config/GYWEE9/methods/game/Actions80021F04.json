@@ -1,0 +1,175 @@
+{
+  "source": "game/methods/Actions80021F04.cpp",
+  "units": {
+    "Actions_800228EC": {
+      "symbols": [
+        "ConstructLightAnimation"
+      ],
+      "imports": {
+        "@37": "lbl_8034A0B0",
+        "@38": "lbl_8034A0B4"
+      }
+    },
+    "Actions_800229E0": {
+      "symbols": [
+        "LoadMapLightTable",
+        "LoadMapAmbientData",
+        "LoadMapFogData"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "LoadManagedFile": "Load__11FileManagerFPCc"
+      }
+    },
+    "Actions_80022DA4": {
+      "symbols": [
+        "BeginWorldLightingUpdate"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterUpdateTask": "Register__11UpdateQueueFP10UpdateTaskUl"
+      }
+    },
+    "Actions_8002384C": {
+      "symbols": [
+        "LoadMapDoorTree",
+        "ReleaseMapDoorTree"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "RelocateObjectTreeData": "Relocate__14ObjectTreeDataFv",
+        "LoadManagedFile": "Load__11FileManagerFPCc",
+        "ReleaseManagedFile": "Release__11FileManagerFPv"
+      }
+    },
+    "Actions_80027564": {
+      "symbols": [
+        "GetRoomObjectParentPosition"
+      ]
+    },
+    "Actions_80027644": {
+      "symbols": [
+        "BuildRoomObjectMatrix"
+      ],
+      "imports": {
+        "BuildAxisRotationMatrix": "PSMTXRotRad"
+      }
+    },
+    "Actions_800286A8": {
+      "symbols": [
+        "SelectPoultryMotionByKind"
+      ]
+    },
+    "Actions_80028864": {
+      "symbols": [
+        "SelectPlayerMotionForState",
+        "SelectPlayerMotionWithDefaultMode"
+      ]
+    },
+    "Actions_80029210": {
+      "symbols": [
+        "GetPlayerModeMotionColumn"
+      ]
+    },
+    "Actions_80029354": {
+      "symbols": [
+        "SelectHorseMotionForState"
+      ]
+    },
+    "Actions_8002940C": {
+      "symbols": [
+        "GetHorseMotionColumn"
+      ]
+    },
+    "Actions_80029450": {
+      "symbols": [
+        "SelectCowMotionForState"
+      ]
+    },
+    "Actions_80029538": {
+      "symbols": [
+        "SelectSheepGoatMotionForState"
+      ]
+    },
+    "Actions_8002A374": {
+      "symbols": [
+        "GetResidentMotionOverrideGroup",
+        "GetResidentMotionOverrideRow"
+      ]
+    },
+    "Actions_8002ABBC": {
+      "symbols": [
+        "GetResidentMotionVariant",
+        "SelectHybridPlantMotionForState"
+      ]
+    },
+    "Actions_8002AE68": {
+      "symbols": [
+        "SelectCatMotionForState"
+      ]
+    },
+    "Actions_8002B0CC": {
+      "symbols": [
+        "SelectLizardMotionForState"
+      ]
+    },
+    "Actions_8002B220": {
+      "symbols": [
+        "SelectMouseMotionForState"
+      ]
+    },
+    "Actions_8002B308": {
+      "symbols": [
+        "SelectTanukiMotionForState"
+      ]
+    },
+    "Actions_8002B470": {
+      "symbols": [
+        "SelectTurtleMotionForState"
+      ]
+    },
+    "Actions_8002B5F4": {
+      "symbols": [
+        "GetDefaultOwlMotion"
+      ]
+    },
+    "Actions_8002E2EC": {
+      "symbols": [
+        "ReleaseCharacterModel"
+      ],
+      "imports": {
+        "ReleaseGplInstance": "ReleaseDisplayObject__FPP11GplInstance",
+        "ReleaseActorModel": "ReleaseModel__FPP10ActorModel"
+      }
+    },
+    "Actions_8002E5D4": {
+      "symbols": [
+        "GetLivestockModelScale"
+      ]
+    },
+    "Actions_8002F340": {
+      "symbols": [
+        "ReleaseSharedFaceAnimations",
+        "InitializeCharacterFace"
+      ]
+    },
+    "Actions_8002F6D4": {
+      "symbols": [
+        "AdvanceCharacterFaceAnimation"
+      ]
+    },
+    "Actions_8002F9E4": {
+      "symbols": [
+        "InitializeCatFace"
+      ]
+    },
+    "Actions_8002FB68": {
+      "symbols": [
+        "AdvanceCatFaceAnimation"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

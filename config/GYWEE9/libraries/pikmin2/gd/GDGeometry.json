@@ -1,0 +1,22 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/gd/GDGeometry.c",
+  "units": {
+    "GDGeometry": {
+      "symbols": [
+        "GDSetVtxDescv",
+        "GDSetArray"
+      ],
+      "imports": {
+        "@138": "jumptable_802E6260"
+      }
+    },
+    "GDGeometry_data_802E6260": {
+      "symbols": [
+        "@138"
+      ],
+      "exports": {
+        "@138": "jumptable_802E6260"
+      }
+    }
+  }
+}

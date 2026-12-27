@@ -1,0 +1,106 @@
+{
+  "source": "game/methods/Leaf800E.cpp",
+  "units": {
+    "Leaf_800E0AD8": {
+      "symbols": [
+        "OnMenuGraphicsLoaded"
+      ]
+    },
+    "Leaf_800E0C1C": {
+      "symbols": [
+        "SetConsoleIconDepth"
+      ]
+    },
+    "Leaf_800E0CB0": {
+      "symbols": [
+        "SetConsoleIconVisible"
+      ]
+    },
+    "Leaf_800E1480": {
+      "symbols": [
+        "OnConsoleSceneExit"
+      ]
+    },
+    "Leaf_800E3948": {
+      "symbols": [
+        "SetMenuLabelColors"
+      ]
+    },
+    "Leaf_800E3FA0": {
+      "symbols": [
+        "GetClippedLabelHeight",
+        "GetClippedLabelDepth"
+      ]
+    },
+    "Leaf_800E417C": {
+      "symbols": [
+        "SetClippedLabelHorizontalBounds",
+        "SetClippedLabelVerticalBounds"
+      ]
+    },
+    "Leaf_800E484C": {
+      "symbols": [
+        "SetMenuCaptionAmount"
+      ]
+    },
+    "Leaf_800E4C64": {
+      "symbols": [
+        "SetMenuSeasonLabelColors"
+      ]
+    },
+    "Leaf_800E51E4": {
+      "symbols": [
+        "SetMenuDayNumberColors",
+        "SetMenuDaySuffixColors"
+      ]
+    },
+    "Leaf_800E69EC": {
+      "symbols": [
+        "SetMoneyCounterColors"
+      ]
+    },
+    "Leaf_800E6FE8": {
+      "symbols": [
+        "SetNumberCounterColors"
+      ]
+    },
+    "Leaf_800EB6B4": {
+      "symbols": [
+        "SetMenuPanelTextColors"
+      ]
+    },
+    "Leaf_800ED1D0": {
+      "symbols": [
+        "SetNumberPickerTextColors",
+        "EnableNumberPickerCentering"
+      ]
+    },
+    "Leaf_800ED288": {
+      "symbols": [
+        "GetNumberPickerValue"
+      ]
+    },
+    "Leaf_800EDDFC": {
+      "symbols": [
+        "SetSpinnerTextColors"
+      ]
+    },
+    "Leaf_800EEA5C": {
+      "symbols": [
+        "SetListMenuLabelColors",
+        "SetListMenuDetailColors",
+        "SetListMenuSuffixColors"
+      ]
+    },
+    "Leaf_800EEF60": {
+      "symbols": [
+        "GetListMenuSelection"
+      ]
+    },
+    "Leaf_800EFD1C": {
+      "symbols": [
+        "GetMenuYearLabels"
+      ]
+    }
+  }
+}

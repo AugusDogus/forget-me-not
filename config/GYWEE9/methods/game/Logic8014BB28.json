@@ -1,0 +1,151 @@
+{
+  "source": "game/methods/Logic8014BB28.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8014BB28": {
+      "symbols": [
+        "UpdateAnimationEvents"
+      ]
+    },
+    "Logic_8014BC40": {
+      "symbols": [
+        "FindAnimationEventFrame"
+      ]
+    },
+    "Logic_8014BC84": {
+      "symbols": [
+        "DispatchAnimationFrameEvents"
+      ],
+      "imports": {
+        "@103": "jumptable_802C49C0"
+      }
+    },
+    "AnimationEventSwitch": {
+      "symbols": [
+        "@103"
+      ],
+      "exports": {
+        "@103": "jumptable_802C49C0"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "AnimationEventTracks": {
+      "symbols": [
+        "frames00",
+        "frames01",
+        "effect02",
+        "frames02",
+        "effect03",
+        "effect04",
+        "frames03",
+        "frames04",
+        "effect20",
+        "frames20",
+        "effect05",
+        "events05",
+        "frames05",
+        "frames06",
+        "effect07",
+        "frames07",
+        "effect08",
+        "frames08",
+        "effect09",
+        "frames09",
+        "effect10",
+        "frames10",
+        "effect11",
+        "frames11",
+        "effect12",
+        "effect13",
+        "frames12",
+        "frames13",
+        "frames14",
+        "frames15",
+        "frames16",
+        "frames17",
+        "frames18",
+        "frames19",
+        "frames21",
+        "frames22",
+        "effect24",
+        "frames23",
+        "frames24",
+        "frames25",
+        "frames26",
+        "frames27",
+        "frames28",
+        "frames29",
+        "frames30",
+        "frames31",
+        "frames32",
+        "frames33",
+        "frames34",
+        "frames35",
+        "frames36",
+        "animationTracks"
+      ],
+      "exports": {
+        "frames00": "lbl_802C49F8",
+        "frames01": "lbl_802C4A10",
+        "effect02": "lbl_802C4A28",
+        "frames02": "lbl_802C4A44",
+        "effect03": "lbl_802C4A50",
+        "effect04": "lbl_802C4A6C",
+        "frames03": "lbl_802C4A88",
+        "frames04": "lbl_802C4AA0",
+        "effect20": "lbl_802C4AB8",
+        "frames20": "lbl_802C4AD4",
+        "effect05": "lbl_802C4AE0",
+        "events05": "lbl_802C4AFC",
+        "frames05": "lbl_802C4B08",
+        "frames06": "lbl_802C4B14",
+        "effect07": "lbl_802C4B2C",
+        "frames07": "lbl_802C4B48",
+        "effect08": "lbl_802C4B60",
+        "frames08": "lbl_802C4B7C",
+        "effect09": "lbl_802C4B88",
+        "frames09": "lbl_802C4BA4",
+        "effect10": "lbl_802C4BB0",
+        "frames10": "lbl_802C4BCC",
+        "effect11": "lbl_802C4BD8",
+        "frames11": "lbl_802C4BF4",
+        "effect12": "lbl_802C4C0C",
+        "effect13": "lbl_802C4C24",
+        "frames12": "lbl_802C4C40",
+        "frames13": "lbl_802C4C4C",
+        "frames14": "lbl_802C4C58",
+        "frames15": "lbl_802C4C64",
+        "frames16": "lbl_802C4C7C",
+        "frames17": "lbl_802C4C88",
+        "frames18": "lbl_802C4C94",
+        "frames19": "lbl_802C4CB8",
+        "frames21": "lbl_802C4CDC",
+        "frames22": "lbl_802C4CE8",
+        "effect24": "lbl_802C4CF4",
+        "frames23": "lbl_802C4D10",
+        "frames24": "lbl_802C4D1C",
+        "frames25": "lbl_802C4D28",
+        "frames26": "lbl_802C4D34",
+        "frames27": "lbl_802C4D40",
+        "frames28": "lbl_802C4D4C",
+        "frames29": "lbl_802C4D58",
+        "frames30": "lbl_802C4D64",
+        "frames31": "lbl_802C4D70",
+        "frames32": "lbl_802C4D7C",
+        "frames33": "lbl_802C4D88",
+        "frames34": "lbl_802C4D94",
+        "frames35": "lbl_802C4DA0",
+        "frames36": "lbl_802C4DAC",
+        "animationTracks": "lbl_802C4DB8"
+      },
+      "align": {
+        ".data": 8
+      }
+    }
+  }
+}

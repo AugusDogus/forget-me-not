@@ -1,0 +1,44 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/gx/GXPixel.c",
+  "units": {
+    "GXPixel_801D1B9C": {
+      "symbols": [
+        "GXInitFogAdjTable"
+      ],
+      "imports": {
+        "@185": "lbl_8034BFE8",
+        "@145": "lbl_8034BFB4",
+        "@186": "lbl_8034BFF0",
+        "@190": "lbl_8034C008",
+        "@148": "lbl_8034BFC8",
+        "@144": "lbl_8034BFB0",
+        "@149": "lbl_8034BFD0",
+        "@187": "lbl_8034BFF8",
+        "@188": "lbl_8034C000"
+      }
+    },
+    "GXPixel_sdata2_8034BFE8": {
+      "symbols": [
+        "@185",
+        "@186",
+        "@187",
+        "@188",
+        "@190"
+      ],
+      "exports": {
+        "@185": "lbl_8034BFE8",
+        "@186": "lbl_8034BFF0",
+        "@187": "lbl_8034BFF8",
+        "@188": "lbl_8034C000",
+        "@190": "lbl_8034C008"
+      },
+      "align": {
+        "@187": 8,
+        "@190": 8
+      }
+    }
+  },
+  "extra_cflags": [
+    "-fp_contract off"
+  ]
+}

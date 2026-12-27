@@ -1,0 +1,88 @@
+{
+  "source": "game/methods/Adjust8001.cpp",
+  "units": {
+    "Adjust_800113C4": {
+      "symbols": [
+        "@24@16@Dispatch__14Entry_800113C4Fv",
+        "@24@16@Dispatch__14Entry_800113D8Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_800113C4Fv": "ReceiveMissingActorMessage",
+        "Dispatch__14Entry_800113D8Fv": "DestroyMissingActor"
+      },
+      "exports": {
+        "@24@16@Dispatch__14Entry_800113C4Fv": "fn_800113C4",
+        "@24@16@Dispatch__14Entry_800113D8Fv": "fn_800113D8"
+      }
+    },
+    "Adjust_80011C28": {
+      "symbols": [
+        "@24@Dispatch__14Entry_80011C28Fv",
+        "@196@16@Dispatch__14Entry_80011C30Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_80011C28Fv": "DestroyTimerActor",
+        "Dispatch__14Entry_80011C30Fv": "HandleTimerActorMessage"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_80011C28Fv": "fn_80011C28",
+        "@196@16@Dispatch__14Entry_80011C30Fv": "fn_80011C30"
+      }
+    },
+    "Adjust_8001A7AC": {
+      "symbols": [
+        "@24@Dispatch__14Entry_8001A7ACFv",
+        "@24@Dispatch__14Entry_8001A7B4Fv",
+        "@48@Dispatch__14Entry_8001A7BCFv",
+        "@48@Dispatch__14Entry_8001A7C4Fv",
+        "@72@Dispatch__14Entry_8001A7CCFv",
+        "@76@Dispatch__14Entry_8001A7D4Fv",
+        "@76@Dispatch__14Entry_8001A7DCFv",
+        "@76@Dispatch__14Entry_8001A7E4Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_8001A7ACFv": "DrawMapObjects",
+        "Dispatch__14Entry_8001A7B4Fv": "DestroyMapObjects",
+        "Dispatch__14Entry_8001A7BCFv": "LateUpdateMapObjects",
+        "Dispatch__14Entry_8001A7C4Fv": "DestroyMapObjects",
+        "Dispatch__14Entry_8001A7CCFv": "DestroyMapObjects",
+        "Dispatch__14Entry_8001A7D4Fv": "ClearMapObjectPalette",
+        "Dispatch__14Entry_8001A7DCFv": "BindMapObjectPalette",
+        "Dispatch__14Entry_8001A7E4Fv": "DestroyMapObjects"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_8001A7ACFv": "fn_8001A7AC",
+        "@24@Dispatch__14Entry_8001A7B4Fv": "fn_8001A7B4",
+        "@48@Dispatch__14Entry_8001A7BCFv": "fn_8001A7BC",
+        "@48@Dispatch__14Entry_8001A7C4Fv": "fn_8001A7C4",
+        "@72@Dispatch__14Entry_8001A7CCFv": "fn_8001A7CC",
+        "@76@Dispatch__14Entry_8001A7D4Fv": "fn_8001A7D4",
+        "@76@Dispatch__14Entry_8001A7DCFv": "fn_8001A7DC",
+        "@76@Dispatch__14Entry_8001A7E4Fv": "fn_8001A7E4"
+      }
+    },
+    "Adjust_8001B954": {
+      "symbols": [
+        "@24@Dispatch__14Entry_8001B954Fv",
+        "@24@Dispatch__14Entry_8001B95CFv",
+        "@48@Dispatch__14Entry_8001B964Fv",
+        "@48@Dispatch__14Entry_8001B96CFv",
+        "@72@Dispatch__14Entry_8001B974Fv"
+      ],
+      "imports": {
+        "Dispatch__14Entry_8001B954Fv": "DrawMapParticles",
+        "Dispatch__14Entry_8001B95CFv": "DestroyMapParticleTask",
+        "Dispatch__14Entry_8001B964Fv": "LateUpdateMapParticles",
+        "Dispatch__14Entry_8001B96CFv": "DestroyMapParticleTask",
+        "Dispatch__14Entry_8001B974Fv": "DestroyMapParticleTask"
+      },
+      "exports": {
+        "@24@Dispatch__14Entry_8001B954Fv": "fn_8001B954",
+        "@24@Dispatch__14Entry_8001B95CFv": "fn_8001B95C",
+        "@48@Dispatch__14Entry_8001B964Fv": "fn_8001B964",
+        "@48@Dispatch__14Entry_8001B96CFv": "fn_8001B96C",
+        "@72@Dispatch__14Entry_8001B974Fv": "fn_8001B974"
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/card/CARDMount.c",
+  "units": {
+    "CARDMount": {
+      "symbols": [
+        "IsCard",
+        "CARDProbeEx",
+        "DoMount",
+        "__CARDMountCallback",
+        "CARDMountAsync",
+        "CARDMount",
+        "DoUnmount",
+        "CARDUnmount"
+      ],
+      "exports": {
+        "IsCard": "IsCard",
+        "DoMount": "DoMount",
+        "DoUnmount": "DoUnmount"
+      },
+      "imports": {
+        "LatencyTable": "LatencyTable",
+        "SectorSizeTable": "SectorSizeTable",
+        "__CARDBlock": "lbl_803188E0"
+      }
+    },
+    "CARDMount_data_802E1900": {
+      "symbols": [
+        "SectorSizeTable",
+        "LatencyTable"
+      ],
+      "exports": {
+        "SectorSizeTable": "SectorSizeTable",
+        "LatencyTable": "LatencyTable"
+      }
+    }
+  }
+}

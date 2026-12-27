@@ -1,0 +1,19 @@
+{
+  "source": "game/methods/Destroy800D.cpp",
+  "units": {
+    "Destroy_800D60A4": {
+      "symbols": [
+        "__dt__14Class_802B9F54Fv"
+      ],
+      "imports": {
+        "__vt__14Class_80297B38": "__vt__10PackedBits",
+        "__vt__14Class_80297B2C": "__vt__10BitMask<3>",
+        "__vt__14Class_802B9F54": "lbl_802B9F54",
+        "DestroyPackedArray": "__dt__11PackedArrayFv"
+      },
+      "exports": {
+        "__dt__14Class_802B9F54Fv": "fn_800D60A4"
+      }
+    }
+  }
+}

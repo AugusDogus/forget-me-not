@@ -1,0 +1,86 @@
+{
+  "source": "game/methods/Logic80128218.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80128218": {
+      "symbols": [
+        "CheckRequiredEventActors"
+      ]
+    },
+    "Logic_80129284": {
+      "symbols": [
+        "__ct__10CameraTaskFv"
+      ],
+      "exports": {
+        "__ct__10CameraTaskFv": "fn_80129284"
+      },
+      "imports": {
+        "__ct__11OrbitCameraFv": "fn_80107CA0",
+        "__vt__10CameraTask": "lbl_802C0D70"
+      }
+    },
+    "Logic_801293DC": {
+      "symbols": [
+        "__dt__10CameraTaskFv",
+        "__vt__10CameraTask"
+      ],
+      "exports": {
+        "__dt__10CameraTaskFv": "DestroyCameraTask",
+        "__vt__10CameraTask": "lbl_802C0D70"
+      },
+      "imports": {
+        "__dt__11OrbitCameraFv": "DestroyOrbitCamera",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask",
+        "@24@__dt__10CameraTaskFv": "fn_80129890",
+        "@24@Draw__10CameraTaskFUl": "fn_80129888",
+        "@48@__dt__10CameraTaskFv": "fn_801298A0",
+        "@48@LateUpdate__10CameraTaskFUl": "fn_80129898",
+        "@72@__dt__10CameraTaskFv": "fn_801298A8",
+        "@76@__dt__10CameraTaskFv": "fn_801298B0",
+        "Draw__10CameraTaskFUl": "ApplyCameraTaskView",
+        "LateUpdate__10CameraTaskFUl": "UpdateCameraTaskView",
+        "BeginUpdate__10CameraTaskFUl": "QueueCameraTaskPasses"
+      },
+      "align": {
+        ".data": 8
+      }
+    },
+    "Logic_801295BC": {
+      "symbols": [
+        "ApplyOrbitCameraState"
+      ],
+      "imports": {
+        "@345": "lbl_8034B070"
+      }
+    },
+    "Logic_801297B4": {
+      "symbols": [
+        "LateUpdate__10CameraTaskFUl"
+      ],
+      "exports": {
+        "LateUpdate__10CameraTaskFUl": "UpdateCameraTaskView"
+      },
+      "imports": {
+        "SetView__6CameraFPA4_f": "SetCameraView"
+      }
+    },
+    "Logic_80128488": {
+      "symbols": [
+        "CheckEventRoomExclusions"
+      ]
+    },
+    "Constants_8034B070": {
+      "symbols": [
+        "@345"
+      ],
+      "exports": {
+        "@345": "lbl_8034B070"
+      }
+    }
+  }
+}

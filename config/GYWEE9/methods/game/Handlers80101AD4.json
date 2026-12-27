@@ -1,0 +1,85 @@
+{
+  "source": "game/methods/Handlers80101AD4.cpp",
+  "units": {
+    "Handlers_80101AD4": {
+      "symbols": [
+        "EndShaderEffect"
+      ]
+    },
+    "Handlers_80101B28": {
+      "symbols": [
+        "BeginShaderEffect"
+      ]
+    },
+    "Handlers_801024E4": {
+      "symbols": [
+        "UpdateDialogueWindowPlayback"
+      ],
+      "imports": {
+        "gTasksAlias": "gTasks",
+        "RegisterDrawTask": "Register__9DrawQueueFP8DrawTaskUl"
+      }
+    },
+    "Handlers_801038B8": {
+      "symbols": [
+        "RevealMessageSpace"
+      ]
+    },
+    "Handlers_80103A00": {
+      "symbols": [
+        "HandleMessagePageBreak",
+        "PlayMessageSoundEffect"
+      ],
+      "imports": {
+        "GetNextMessageToken": "Next__7MessageCFPCUc",
+        "GetMessageTokenArgument": "Argument__7MessageCFPCUcl"
+      }
+    },
+    "Handlers_80104414": {
+      "symbols": [
+        "CheckMessageToken51Pause"
+      ]
+    },
+    "Handlers_80105874": {
+      "symbols": [
+        "TryOpenPagedItemMenu",
+        "UpdatePagedItemMenu",
+        "DrawPagedItemMenu",
+        "ResetPagedItemMenu"
+      ],
+      "imports": {
+        "@73": "lbl_8034AF40",
+        "@74": "lbl_8034AF44"
+      }
+    },
+    "Handlers_8010595C": {
+      "symbols": [
+        "IsPagedItemMenuIdle"
+      ]
+    },
+    "Handlers_801073FC": {
+      "symbols": [
+        "FinishChoiceLayout"
+      ]
+    },
+    "Handlers_801074C0": {
+      "symbols": [
+        "MeasureChoiceToken02"
+      ]
+    },
+    "Constants_8034AF40": {
+      "symbols": [
+        "@73",
+        "@74"
+      ],
+      "exports": {
+        "@73": "lbl_8034AF40",
+        "@74": "lbl_8034AF44"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

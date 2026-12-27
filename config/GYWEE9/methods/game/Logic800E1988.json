@@ -1,0 +1,56 @@
+{
+  "source": "game/methods/Logic800E1988.cpp",
+  "compiler": "GC/1.3",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800E1988": {
+      "symbols": [
+        "__ct__11ConsoleItemFP3AgcUsUsUcP8AgcFrame"
+      ],
+      "exports": {
+        "__ct__11ConsoleItemFP3AgcUsUsUcP8AgcFrame": "ConstructConsoleItem"
+      },
+      "imports": {
+        "__vt__14ConsoleElement": "lbl_802BB15C",
+        "__vt__11ConsoleItem": "lbl_802BB108",
+        "...rodata.0": "lbl_802513B0",
+        "__vt__12ItemDrawTask": "lbl_802BB148",
+        "@113": "lbl_8034ACE0",
+        "@114": "lbl_8034ACE4",
+        "@115": "lbl_8034ACDC",
+        "@116": "lbl_8034ACF0",
+        "@117": "lbl_8034ACF4",
+        "@118": "lbl_8034ACF8"
+      }
+    },
+    "Constants_8034ACDC": {
+      "symbols": [
+        "@115",
+        "@113",
+        "@114"
+      ],
+      "exports": {
+        "@115": "lbl_8034ACDC",
+        "@113": "lbl_8034ACE0",
+        "@114": "lbl_8034ACE4"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Constants_8034ACF0": {
+      "symbols": [
+        "@116",
+        "@117",
+        "@118"
+      ],
+      "exports": {
+        "@116": "lbl_8034ACF0",
+        "@117": "lbl_8034ACF4",
+        "@118": "lbl_8034ACF8"
+      }
+    }
+  }
+}

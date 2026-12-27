@@ -1,0 +1,19 @@
+{
+  "source": "wlp0/methods/Updates00002CF4.cpp",
+  "units": {
+    "Updates_00002CF4": {
+      "symbols": [
+        "PauseTombGame"
+      ]
+    },
+    "Updates_00002DFC": {
+      "symbols": [
+        "ResumeTombGame"
+      ]
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

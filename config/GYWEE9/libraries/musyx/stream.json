@@ -1,0 +1,51 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/stream.c",
+  "units": {
+    "stream": {
+      "symbols": [
+        "streamInit",
+        "SetHWMix",
+        "streamHandle",
+        "streamCorrectLoops",
+        "streamKill",
+        "GetPrivateIndex",
+        "sndStreamARAMUpdate",
+        "CheckOutputMode",
+        "SetupVolumeAndPan",
+        "streamOutputModeChanged",
+        "sndStreamAllocEx",
+        "sndStreamAllocLength",
+        "sndStreamADPCMParameter",
+        "sndStreamMixParameterEx",
+        "sndStreamFrq",
+        "sndStreamFree",
+        "sndStreamActivate",
+        "sndStreamDeactivate",
+        "streamInfo",
+        "nextPublicID",
+        "streamCallDelay",
+        "streamCallCnt",
+        "@35",
+        "@38",
+        "@171"
+      ],
+      "imports": {
+        "synthFlags": "lbl_80349954",
+        "synthVoice": "lbl_80349958"
+      },
+      "exports": {
+        "CheckOutputMode": "CheckOutputMode",
+        "GetPrivateIndex": "GetPrivateIndex",
+        "SetHWMix": "SetHWMix",
+        "SetupVolumeAndPan": "SetupVolumeAndPan",
+        "nextPublicID": "lbl_80349970",
+        "streamCallCnt": "lbl_80349975",
+        "streamCallDelay": "lbl_80349974",
+        "streamInfo": "lbl_80328550"
+      },
+      "align": {
+        "@38": 8
+      }
+    }
+  }
+}

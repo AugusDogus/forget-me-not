@@ -1,0 +1,130 @@
+{
+  "source": "game/methods/Actions800F0330.cpp",
+  "units": {
+    "Actions_800F04D4": {
+      "symbols": [
+        "GetMenuLabelPosition",
+        "DrawConsoleItemIcon"
+      ]
+    },
+    "Actions_800F0728": {
+      "symbols": [
+        "GetIconGaugePosition"
+      ]
+    },
+    "Actions_800F0768": {
+      "symbols": [
+        "GetListMenuPosition",
+        "GetSpinnerPosition"
+      ]
+    },
+    "Actions_800F0798": {
+      "symbols": [
+        "GetNumberPickerPosition"
+      ]
+    },
+    "Actions_800F0884": {
+      "symbols": [
+        "GetMenuTabPosition",
+        "GetMenuIconPosition",
+        "GetModelPreviewPosition",
+        "GetClockLabelPosition",
+        "GetNumberCounterPosition"
+      ]
+    },
+    "Actions_800F0A74": {
+      "symbols": [
+        "GetMoneyCounterPosition",
+        "GetIconElementPosition"
+      ]
+    },
+    "Actions_800F0AA4": {
+      "symbols": [
+        "GetSplitLabelPosition",
+        "GetCounterLabelPosition"
+      ]
+    },
+    "Actions_800F0B3C": {
+      "symbols": [
+        "GetConsoleItemPosition"
+      ]
+    },
+    "Actions_800F12A8": {
+      "symbols": [
+        "QueueMenuDialog"
+      ]
+    },
+    "Actions_800F1354": {
+      "symbols": [
+        "CancelMenuDialog"
+      ]
+    },
+    "Actions_800F1428": {
+      "symbols": [
+        "ShowMenuDialog"
+      ]
+    },
+    "Actions_800F1F74": {
+      "symbols": [
+        "PollRucksackMenuResult"
+      ]
+    },
+    "Actions_800F21D8": {
+      "symbols": [
+        "GetRucksackPageCount"
+      ],
+      "imports": {
+        "GetRucksackPageCapacity": "Size__8RucksackCFUl"
+      }
+    },
+    "Actions_800F3524": {
+      "symbols": [
+        "ReleaseRucksackResources"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    },
+    "Actions_800F449C": {
+      "symbols": [
+        "UpdateRucksackWindowWidgets"
+      ]
+    },
+    "Actions_800F5AA8": {
+      "symbols": [
+        "ReleaseMapMenuResources"
+      ],
+      "imports": {
+        "gFilesAlias": "gFiles",
+        "ReleaseManagedFile": "Release__11FileManagerFPv",
+        "CloseDisplayTexturePalette": "CloseTexturePalette__FPP14TexturePalette"
+      }
+    },
+    "Actions_800F602C": {
+      "symbols": [
+        "PollMapMenuResult"
+      ]
+    },
+    "Actions_800F6134": {
+      "symbols": [
+        "UpdateMapCursorAnimation"
+      ]
+    },
+    "Actions_800FB64C": {
+      "symbols": [
+        "MeasureLiteralMessageToken",
+        "MeasureFarmCropNameToken",
+        "MeasureItemNameToken"
+      ],
+      "imports": {
+        "GetMessageTokenLength": "Length__7MessageCFPCUc",
+        "GetMessageTokenArgument": "Argument__7MessageCFPCUcl"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "source": "wlp1/methods/Adjust0008.cpp",
+  "units": {
+    "Adjust_00040F8C": {
+      "symbols": [
+        "@24@Dispatch__13Entry_2_40F8CFv",
+        "@24@Dispatch__13Entry_2_40F94Fv",
+        "@48@Dispatch__13Entry_2_40F9CFv",
+        "@72@Dispatch__13Entry_2_40FA4Fv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_2_40F8CFv": "DrawConsoleMovieTask",
+        "Dispatch__13Entry_2_40F94Fv": "DestroyConsoleMovie",
+        "Dispatch__13Entry_2_40F9CFv": "DestroyConsoleMovie",
+        "Dispatch__13Entry_2_40FA4Fv": "DestroyConsoleMovie"
+      },
+      "exports": {
+        "@24@Dispatch__13Entry_2_40F8CFv": "fn_2_40F8C",
+        "@24@Dispatch__13Entry_2_40F94Fv": "fn_2_40F94",
+        "@48@Dispatch__13Entry_2_40F9CFv": "fn_2_40F9C",
+        "@72@Dispatch__13Entry_2_40FA4Fv": "fn_2_40FA4"
+      }
+    },
+    "Adjust_000411B4": {
+      "symbols": [
+        "@24@Dispatch__13Entry_2_411B4Fv",
+        "@48@Dispatch__13Entry_2_411BCFv",
+        "@72@Dispatch__13Entry_2_411C4Fv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_2_411B4Fv": "DestroyDemoMovie",
+        "Dispatch__13Entry_2_411BCFv": "DestroyDemoMovie",
+        "Dispatch__13Entry_2_411C4Fv": "DestroyDemoMovie"
+      },
+      "exports": {
+        "@24@Dispatch__13Entry_2_411B4Fv": "fn_2_411B4",
+        "@48@Dispatch__13Entry_2_411BCFv": "fn_2_411BC",
+        "@72@Dispatch__13Entry_2_411C4Fv": "fn_2_411C4"
+      }
+    },
+    "Adjust_0004146C": {
+      "symbols": [
+        "@24@Dispatch__13Entry_2_4146CFv",
+        "@48@Dispatch__13Entry_2_41474Fv",
+        "@72@Dispatch__13Entry_2_4147CFv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_2_4146CFv": "DestroyStaffRollMovie",
+        "Dispatch__13Entry_2_41474Fv": "DestroyStaffRollMovie",
+        "Dispatch__13Entry_2_4147CFv": "DestroyStaffRollMovie"
+      },
+      "exports": {
+        "@24@Dispatch__13Entry_2_4146CFv": "fn_2_4146C",
+        "@48@Dispatch__13Entry_2_41474Fv": "fn_2_41474",
+        "@72@Dispatch__13Entry_2_4147CFv": "fn_2_4147C"
+      }
+    },
+    "Adjust_000416BC": {
+      "symbols": [
+        "@24@Dispatch__13Entry_2_416BCFv",
+        "@48@Dispatch__13Entry_2_416C4Fv",
+        "@72@Dispatch__13Entry_2_416CCFv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_2_416BCFv": "DestroyDreamMovie",
+        "Dispatch__13Entry_2_416C4Fv": "DestroyDreamMovie",
+        "Dispatch__13Entry_2_416CCFv": "DestroyDreamMovie"
+      },
+      "exports": {
+        "@24@Dispatch__13Entry_2_416BCFv": "fn_2_416BC",
+        "@48@Dispatch__13Entry_2_416C4Fv": "fn_2_416C4",
+        "@72@Dispatch__13Entry_2_416CCFv": "fn_2_416CC"
+      }
+    },
+    "Adjust_00042CA4": {
+      "symbols": [
+        "@156@8@Dispatch__13Entry_2_42CA4Fv",
+        "@156@8@Dispatch__13Entry_2_42CB8Fv",
+        "@156@8@Dispatch__13Entry_2_42CCCFv",
+        "@156@8@Dispatch__13Entry_2_42CE0Fv",
+        "@156@8@Dispatch__13Entry_2_42CF4Fv"
+      ],
+      "imports": {
+        "Dispatch__13Entry_2_42CA4Fv": "PeekSaveDataBytes",
+        "Dispatch__13Entry_2_42CB8Fv": "TransferSaveDataBytes",
+        "Dispatch__13Entry_2_42CCCFv": "TransferSaveDataInt",
+        "Dispatch__13Entry_2_42CE0Fv": "TransferSaveDataBits",
+        "Dispatch__13Entry_2_42CF4Fv": "DestroySaveDataManager"
+      },
+      "exports": {
+        "@156@8@Dispatch__13Entry_2_42CA4Fv": "fn_2_42CA4",
+        "@156@8@Dispatch__13Entry_2_42CB8Fv": "fn_2_42CB8",
+        "@156@8@Dispatch__13Entry_2_42CCCFv": "fn_2_42CCC",
+        "@156@8@Dispatch__13Entry_2_42CE0Fv": "fn_2_42CE0",
+        "@156@8@Dispatch__13Entry_2_42CF4Fv": "fn_2_42CF4"
+      }
+    }
+  }
+}

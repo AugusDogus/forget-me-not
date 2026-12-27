@@ -1,0 +1,23 @@
+{
+  "source": "shared/methods/Logic80380634.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0001F694": {
+      "symbols": [
+        "PlaceRoomObjects"
+      ],
+      "imports": {
+        "roomArchives": "lbl_1_data_4794",
+        "__vt__13RoomPieceFlag": "lbl_1_data_DC0",
+        "__vc__14RoomPieceFlagsFUl": "GetRoomPieceFlag",
+        "roomPlacements": "lbl_1_data_3FC0",
+        "@521": "lbl_1_data_4B6C",
+        "__ct__15RoomPlacedEntryFllPC3VecPC3VecffP9RoomPieceP11GplResource": "fn_1_2258C",
+        "Append__25IntrusiveList<9RoomEntry>FP20ListNode<9RoomEntry>": "fn_1_20910"
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "source": "wlp0/states/ObjectSyoMini.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "ObjectSyoMini": {
+      "exports": {
+        "__sinit_ObjectSyoMini_cpp": "__sinit_ObjectSyoMini_cpp",
+        "miniPlayerSource": "lbl_1_data_F00",
+        "objectSyoMiniTable0": "lbl_1_data_E70",
+        "objectSyoMiniTable1": "lbl_1_data_F8C"
+      },
+      "imports": {
+        "fn_1_BAA4__13ObjectSyoMiniFv": "fn_1_BAA4",
+        "fn_1_BAB0__13ObjectSyoMiniFP10StateEvent": "fn_1_BAB0",
+        "PauseTombPlayer__13ObjectSyoMiniFv": "PauseTombPlayer",
+        "HoldPausedTombPlayer__13ObjectSyoMiniFP10StateEvent": "HoldPausedTombPlayer",
+        "BeginTombPlayerResume__13ObjectSyoMiniFv": "BeginTombPlayerResume",
+        "UpdateTombPlayerResume__13ObjectSyoMiniFP10StateEvent": "UpdateTombPlayerResume",
+        "EnterTombPlayerReady__13ObjectSyoMiniFv": "EnterTombPlayerReady",
+        "UpdateTombPlayerReady__13ObjectSyoMiniFP10StateEvent": "UpdateTombPlayerReady",
+        "BeginTombPlayerStep__13ObjectSyoMiniFv": "BeginTombPlayerStep",
+        "UpdateTombPlayerStep__13ObjectSyoMiniFP10StateEvent": "UpdateTombPlayerStep",
+        "BeginTombPlayerStepBack__13ObjectSyoMiniFv": "BeginTombPlayerStepBack",
+        "UpdateTombPlayerStepBack__13ObjectSyoMiniFP10StateEvent": "UpdateTombPlayerStepBack",
+        "HideTombGhost__10MiniActionFv": "HideTombGhost",
+        "fn_1_CEE4__10MiniActionFP10StateEvent": "fn_1_CEE4",
+        "StartTombGhostFadeIn__10MiniActionFv": "StartTombGhostFadeIn",
+        "UpdateTombGhostFadeIn__10MiniActionFP10StateEvent": "UpdateTombGhostFadeIn",
+        "StartTombGhostFadeOut__10MiniActionFv": "StartTombGhostFadeOut",
+        "UpdateTombGhostFadeOut__10MiniActionFP10StateEvent": "UpdateTombGhostFadeOut",
+        "MarkTombGhostVisible__10MiniActionFv": "MarkTombGhostVisible",
+        "fn_1_D038__10MiniActionFP10StateEvent": "fn_1_D038",
+        "HoldTombGhostForDialogue__10MiniActionFv": "HoldTombGhostForDialogue",
+        "fn_1_D04C__10MiniActionFP10StateEvent": "fn_1_D04C"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

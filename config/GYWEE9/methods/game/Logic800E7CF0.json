@@ -1,0 +1,181 @@
+{
+  "source": "game/methods/Logic800E7CF0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800E7CF0": {
+      "symbols": [
+        "__ct__12ModelPreviewFf"
+      ],
+      "exports": {
+        "__ct__12ModelPreviewFf": "ConstructModelPreview"
+      },
+      "imports": {
+        "__vt__14ConsoleElement": "lbl_802BB15C",
+        "__vt__12ModelPreview": "lbl_802BAD5C",
+        "__vt__13PreviewUpdate": "lbl_802BADD0",
+        "__vt__14PreviewDraw<0>": "lbl_802BADBC",
+        "__vt__14PreviewDraw<1>": "lbl_802BADA8",
+        "__vt__14PreviewDraw<2>": "lbl_802BAD94",
+        "@80": "lbl_8034ACE4",
+        "@81": "lbl_8034AD50",
+        "@82": "lbl_8034AD54",
+        "@83": "lbl_8034AD58"
+      }
+    },
+    "Logic_800E80A4": {
+      "symbols": [
+        "__dt__12ModelPreviewFv"
+      ],
+      "exports": {
+        "__dt__12ModelPreviewFv": "fn_800E80A4"
+      },
+      "imports": {
+        "__vt__12ModelPreview": "lbl_802BAD5C",
+        "__vt__14PreviewDraw<2>": "lbl_802BAD94",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "__vt__14PreviewDraw<1>": "lbl_802BADA8",
+        "__vt__14PreviewDraw<0>": "lbl_802BADBC",
+        "__vt__13PreviewUpdate": "lbl_802BADD0",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask"
+      }
+    },
+    "Logic_800E822C": {
+      "symbols": [
+        "SetModelPreviewRotation"
+      ],
+      "imports": {
+        "@147": "lbl_8025150C"
+      }
+    },
+    "Logic_800E827C": {
+      "symbols": [
+        "RotateModelPreviewY"
+      ],
+      "imports": {
+        "@159": "lbl_8034AD04",
+        "@160": "lbl_8034AD08"
+      }
+    },
+    "Logic_800E82C8": {
+      "symbols": [
+        "SetItemModelPreview"
+      ],
+      "imports": {
+        "@80": "lbl_8034ACE4"
+      }
+    },
+    "Logic_800E8348": {
+      "symbols": [
+        "SetActorModelPreview"
+      ]
+    },
+    "Logic_800E8498": {
+      "symbols": [
+        "CreateCharacterPreview"
+      ],
+      "imports": {
+        "@209": "lbl_802BAAC8",
+        "__ct__12PreviewModelFv": "ConstructCharacterModelSlot"
+      }
+    },
+    "Logic_800E8730": {
+      "symbols": [
+        "CreateLargeAnimalPreview"
+      ],
+      "imports": {
+        "@209": "lbl_802BAAC8",
+        "__ct__12PreviewModelFv": "ConstructCharacterModelSlot",
+        "__vt__16LargeAnimalModel": "lbl_802AAC74",
+        "@226": "lbl_8034ACDC",
+        "@80": "lbl_8034ACE4"
+      }
+    },
+    "Logic_800E8844": {
+      "symbols": [
+        "CreateSmallAnimalPreview"
+      ],
+      "imports": {
+        "@209": "lbl_802BAAC8",
+        "__ct__12PreviewModelFv": "ConstructCharacterModelSlot",
+        "__vt__16SmallAnimalModel": "lbl_802AAC60",
+        "@226": "lbl_8034ACDC",
+        "@80": "lbl_8034ACE4"
+      }
+    },
+    "Constants_8034AD50": {
+      "symbols": [
+        "@81",
+        "@82",
+        "@83"
+      ],
+      "exports": {
+        "@81": "lbl_8034AD50",
+        "@82": "lbl_8034AD54",
+        "@83": "lbl_8034AD58"
+      }
+    },
+    "Logic_800E7EB4": {
+      "symbols": [
+        "__dt__14PreviewDraw<2>Fv",
+        "__dt__14PreviewDraw<1>Fv",
+        "__dt__14PreviewDraw<0>Fv",
+        "__dt__13PreviewUpdateFv"
+      ],
+      "imports": {
+        "__vt__14PreviewDraw<2>": "lbl_802BAD94",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "__vt__14PreviewDraw<1>": "lbl_802BADA8",
+        "__vt__14PreviewDraw<0>": "lbl_802BADBC",
+        "__vt__13PreviewUpdate": "lbl_802BADD0",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask"
+      },
+      "exports": {
+        "__dt__14PreviewDraw<2>Fv": "fn_800E7EB4",
+        "__dt__14PreviewDraw<1>Fv": "fn_800E7F30",
+        "__dt__14PreviewDraw<0>Fv": "fn_800E7FAC",
+        "__dt__13PreviewUpdateFv": "fn_800E8028"
+      }
+    },
+    "ModelPreviewTables": {
+      "symbols": [
+        "__vt__12ModelPreview",
+        "__vt__14PreviewDraw<2>",
+        "__vt__14PreviewDraw<1>",
+        "__vt__14PreviewDraw<0>",
+        "__vt__13PreviewUpdate"
+      ],
+      "exports": {
+        "__vt__12ModelPreview": "lbl_802BAD5C",
+        "__vt__14PreviewDraw<2>": "lbl_802BAD94",
+        "__vt__14PreviewDraw<1>": "lbl_802BADA8",
+        "__vt__14PreviewDraw<0>": "lbl_802BADBC",
+        "__vt__13PreviewUpdate": "lbl_802BADD0"
+      },
+      "imports": {
+        "Draw__14PreviewDraw<0>FUl": "DrawQueuedModelPreview",
+        "Draw__14PreviewDraw<1>FUl": "DrawModelPreviewParticles",
+        "Draw__14PreviewDraw<2>FUl": "DrawQueuedPreviewGround",
+        "FifthPass__14ConsoleElementFv": "fn_800F0760",
+        "FirstPass__14ConsoleElementFv": "fn_800F0740",
+        "FourthPass__12ModelPreviewFv": "GetModelPreviewBackgroundPass",
+        "FramePass__14ConsoleElementFv": "fn_800F0790",
+        "GetPosition__12ModelPreviewFP5Point": "GetModelPreviewPosition",
+        "LateUpdate__13PreviewUpdateFUl": "UpdateModelPreviewPose",
+        "MarkerPass__14ConsoleElementFv": "fn_800F0748",
+        "Register__12ModelPreviewFP11TaskManager": "RegisterModelPreviewTasks",
+        "SetDepth__12ModelPreviewFf": "SetModelPreviewDepth",
+        "SetPosition__12ModelPreviewFPC5Point": "SetModelPreviewPosition",
+        "SetState__14ConsoleElementFl": "fn_800F073C",
+        "TextPass__14ConsoleElementFv": "fn_800F0750",
+        "__dt__12ModelPreviewFv": "fn_800E80A4",
+        "__dt__13PreviewUpdateFv": "fn_800E8028",
+        "__dt__14PreviewDraw<0>Fv": "fn_800E7FAC",
+        "__dt__14PreviewDraw<1>Fv": "fn_800E7F30",
+        "__dt__14PreviewDraw<2>Fv": "fn_800E7EB4"
+      }
+    }
+  }
+}

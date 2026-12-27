@@ -1,0 +1,135 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/dvd/dvdlow.c",
+  "units": {
+    "dvdlow": {
+      "symbols": [
+        "__DVDInitWA",
+        "__DVDInterruptHandler",
+        "AlarmHandler",
+        "AlarmHandlerForTimeout",
+        "Read",
+        "SeekTwiceBeforeRead",
+        "DVDLowRead",
+        "DVDLowSeek",
+        "DVDLowWaitCoverClose",
+        "DVDLowReadDiskID",
+        "DVDLowStopMotor",
+        "DVDLowRequestError",
+        "DVDLowInquiry",
+        "DVDLowAudioStream",
+        "DVDLowRequestAudioStatus",
+        "DVDLowAudioBufferConfig",
+        "DVDLowReset",
+        "DVDLowBreak",
+        "DVDLowClearCallback",
+        "__DVDLowSetWAType",
+        "__DVDLowTestAlarm"
+      ],
+      "exports": {
+        "__DVDInitWA": "__DVDInitWA",
+        "__DVDInterruptHandler": "__DVDInterruptHandler",
+        "AlarmHandler": "AlarmHandler_801B97E4",
+        "Read": "Read",
+        "SeekTwiceBeforeRead": "SeekTwiceBeforeRead",
+        "DVDLowRead": "DVDLowRead",
+        "DVDLowSeek": "DVDLowSeek",
+        "DVDLowWaitCoverClose": "DVDLowWaitCoverClose",
+        "DVDLowReadDiskID": "DVDLowReadDiskID",
+        "DVDLowStopMotor": "DVDLowStopMotor",
+        "DVDLowRequestError": "DVDLowRequestError",
+        "DVDLowInquiry": "DVDLowInquiry",
+        "DVDLowAudioStream": "DVDLowAudioStream",
+        "DVDLowRequestAudioStatus": "DVDLowRequestAudioStatus",
+        "DVDLowAudioBufferConfig": "DVDLowAudioBufferConfig",
+        "DVDLowReset": "DVDLowReset",
+        "DVDLowBreak": "DVDLowBreak",
+        "DVDLowClearCallback": "DVDLowClearCallback",
+        "__DVDLowSetWAType": "__DVDLowSetWAType"
+      },
+      "imports": {
+        "...bss.0": "CommandList",
+        "AlarmForBreak": "AlarmForBreak",
+        "AlarmForTimeout": "AlarmForTimeout",
+        "Breaking": "Breaking",
+        "Callback": "Callback",
+        "CommandList": "CommandList",
+        "FirstRead": "FirstRead",
+        "LastCommandWasRead": "LastCommandWasRead",
+        "LastLength": "LastLength",
+        "LastReadFinished": "LastReadFinished",
+        "LastReadIssued": "LastReadIssued",
+        "LastResetEnd": "LastResetEnd",
+        "NextCommandNumber": "NextCommandNumber",
+        "ResetCoverCallback": "ResetCoverCallback",
+        "ResetOccurred": "ResetOccurred",
+        "StopAtNextInt": "StopAtNextInt",
+        "WaitingCoverClose": "WaitingCoverClose",
+        "WorkAroundSeekLocation": "WorkAroundSeekLocation",
+        "WorkAroundType": "WorkAroundType"
+      }
+    },
+    "dvdlow_bss_80318550": {
+      "symbols": [
+        "CommandList",
+        "AlarmForWA",
+        "AlarmForTimeout",
+        "AlarmForBreak",
+        "Prev",
+        "Curr"
+      ],
+      "exports": {
+        "CommandList": "CommandList",
+        "AlarmForTimeout": "AlarmForTimeout",
+        "AlarmForBreak": "AlarmForBreak"
+      },
+      "align": {
+        "AlarmForWA": 8
+      }
+    },
+    "dvdlow_sdata_80348BB8": {
+      "symbols": [
+        "FirstRead"
+      ],
+      "exports": {
+        "FirstRead": "FirstRead"
+      }
+    },
+    "dvdlow_sbss_80349690": {
+      "symbols": [
+        "StopAtNextInt",
+        "LastLength",
+        "Callback",
+        "ResetCoverCallback",
+        "LastResetEnd",
+        "ResetOccurred",
+        "WaitingCoverClose",
+        "Breaking",
+        "WorkAroundType",
+        "WorkAroundSeekLocation",
+        "LastReadFinished",
+        "LastReadIssued",
+        "LastCommandWasRead",
+        "NextCommandNumber"
+      ],
+      "exports": {
+        "StopAtNextInt": "StopAtNextInt",
+        "LastLength": "LastLength",
+        "Callback": "Callback",
+        "ResetCoverCallback": "ResetCoverCallback",
+        "LastResetEnd": "LastResetEnd",
+        "ResetOccurred": "ResetOccurred",
+        "WaitingCoverClose": "WaitingCoverClose",
+        "Breaking": "Breaking",
+        "WorkAroundType": "WorkAroundType",
+        "WorkAroundSeekLocation": "WorkAroundSeekLocation",
+        "LastReadFinished": "LastReadFinished",
+        "LastReadIssued": "LastReadIssued",
+        "LastCommandWasRead": "LastCommandWasRead",
+        "NextCommandNumber": "NextCommandNumber"
+      },
+      "align": {
+        "LastReadFinished": 8
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "source": "libs/mkdd/libs/dolphin/thp/THPDec.c",
+  "units": {
+    "THPDec": {
+      "symbols": [
+        "THPVideoDecode",
+        "__THPSetupBuffers",
+        "__THPReadFrameHeader",
+        "__THPReadScaneHeader",
+        "__THPReadQuantizationTable",
+        "__THPReadHuffmanTableSpecification",
+        "__THPHuffGenerateSizeTable",
+        "__THPHuffGenerateCodeTable",
+        "__THPHuffGenerateDecoderTables",
+        "__THPRestartDefinition",
+        "__THPPrepBitStream",
+        "__THPDecompressYUV",
+        "__THPDecompressiMCURow512x448",
+        "__THPDecompressiMCURow640x480",
+        "__THPDecompressiMCURowNxN",
+        "__THPHuffDecodeDCTCompY",
+        "__THPHuffDecodeDCTCompU",
+        "__THPHuffDecodeDCTCompV",
+        "THPInit"
+      ],
+      "exports": {
+        "__THPSetupBuffers": "__THPSetupBuffers",
+        "__THPHuffGenerateSizeTable": "__THPHuffGenerateSizeTable",
+        "__THPHuffGenerateCodeTable": "__THPHuffGenerateCodeTable",
+        "__THPHuffGenerateDecoderTables": "__THPHuffGenerateDecoderTables",
+        "__THPRestartDefinition": "__THPRestartDefinition",
+        "__THPDecompressYUV": "__THPDecompressYUV"
+      },
+      "imports": {
+        "...bss.0": "lbl_80341220",
+        "...rodata.0": "lbl_802969C8",
+        "@200": "lbl_8034C228",
+        "@636": "lbl_8034C230",
+        "@637": "lbl_8034C234",
+        "@638": "lbl_8034C238",
+        "@639": "lbl_8034C23C",
+        "@640": "lbl_8034C240",
+        "Gbase": "Gbase",
+        "Gq": "lbl_80349C20",
+        "Gwid": "Gwid",
+        "Uachuff": "Uachuff",
+        "Udchuff": "Udchuff",
+        "Vachuff": "Vachuff",
+        "Vdchuff": "Vdchuff",
+        "Yachuff": "Yachuff",
+        "Ydchuff": "Ydchuff",
+        "__THPHuffmanBits": "__THPHuffmanBits",
+        "__THPHuffmanCodeTab": "__THPHuffmanCodeTab",
+        "__THPHuffmanSizeTab": "__THPHuffmanSizeTab",
+        "__THPInfo": "__THPInfo",
+        "__THPInitFlag": "__THPInitFlag",
+        "__THPJpegNaturalOrder": "lbl_802969C8",
+        "__THPMCUBuffer": "__THPMCUBuffer",
+        "__THPOldGQR5": "__THPOldGQR5",
+        "__THPOldGQR6": "__THPOldGQR6",
+        "__THPWorkArea": "__THPWorkArea"
+      }
+    },
+    "THPDec_rodata_802969C8": {
+      "symbols": [
+        "__THPJpegNaturalOrder",
+        "__THPAANScaleFactor"
+      ],
+      "exports": {
+        "__THPJpegNaturalOrder": "lbl_802969C8"
+      }
+    },
+    "THPDec_data_802E6348": {
+      "symbols": [
+        "@3"
+      ],
+      "exports": {
+        "@3": "lbl_802E6348"
+      }
+    },
+    "THPDec_bss_80341220": {
+      "symbols": [
+        "__THPIDCTWorkspace",
+        "__THPLCWork512",
+        "__THPLCWork672",
+        "__THPMCUBuffer"
+      ],
+      "exports": {
+        "__THPIDCTWorkspace": "lbl_80341220",
+        "__THPMCUBuffer": "__THPMCUBuffer"
+      }
+    },
+    "THPDec_sdata_80348D28": {
+      "symbols": [
+        "__THPVersion"
+      ],
+      "imports": {
+        "...data.0": "lbl_802E6348"
+      }
+    },
+    "THPDec_sbss_80349B20": {
+      "symbols": [
+        "Ydchuff",
+        "Udchuff",
+        "Vdchuff",
+        "Yachuff",
+        "Uachuff",
+        "Vachuff",
+        "__THPHuffmanBits",
+        "__THPHuffmanSizeTab",
+        "__THPHuffmanCodeTab",
+        "Gbase",
+        "Gwid",
+        "Gq",
+        "__THPOldGQR5",
+        "__THPOldGQR6",
+        "__THPWorkArea",
+        "__THPInfo",
+        "__THPInitFlag"
+      ],
+      "exports": {
+        "Ydchuff": "Ydchuff",
+        "Udchuff": "Udchuff",
+        "Vdchuff": "Vdchuff",
+        "Yachuff": "Yachuff",
+        "Uachuff": "Uachuff",
+        "Vachuff": "Vachuff",
+        "__THPHuffmanBits": "__THPHuffmanBits",
+        "__THPHuffmanSizeTab": "__THPHuffmanSizeTab",
+        "__THPHuffmanCodeTab": "__THPHuffmanCodeTab",
+        "Gbase": "Gbase",
+        "Gwid": "Gwid",
+        "Gq": "lbl_80349C20",
+        "__THPOldGQR5": "__THPOldGQR5",
+        "__THPOldGQR6": "__THPOldGQR6",
+        "__THPWorkArea": "__THPWorkArea",
+        "__THPInfo": "__THPInfo",
+        "__THPInitFlag": "__THPInitFlag"
+      },
+      "align": {
+        "Udchuff": 32,
+        "Vdchuff": 32,
+        "Yachuff": 32,
+        "Uachuff": 32,
+        "Vachuff": 32,
+        "Gbase": 32,
+        "Gwid": 32,
+        "Gq": 32
+      }
+    },
+    "THPDec_sdata2_8034C228": {
+      "symbols": [
+        "@200",
+        "@636",
+        "@637",
+        "@638",
+        "@639",
+        "@640"
+      ],
+      "exports": {
+        "@200": "lbl_8034C228",
+        "@636": "lbl_8034C230",
+        "@637": "lbl_8034C234",
+        "@638": "lbl_8034C238",
+        "@639": "lbl_8034C23C",
+        "@640": "lbl_8034C240"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "libs/kero/src/MSL/ansi_files.c",
+  "units": {
+    "ansi_files_802366F8": {
+      "symbols": [
+        "__close_all"
+      ],
+      "imports": {
+        "free": "FreeKernelArray"
+      }
+    }
+  }
+}

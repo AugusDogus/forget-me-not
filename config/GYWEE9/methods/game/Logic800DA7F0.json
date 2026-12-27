@@ -1,0 +1,73 @@
+{
+  "source": "game/methods/Logic800DA7F0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800DA7F0": {
+      "symbols": [
+        "UpdateCloudParticle",
+        "firstCloudTexture",
+        "lastCloudTexture",
+        "minimumCloudOpacity",
+        "maximumCloudOpacity"
+      ],
+      "align": {
+        ".sdata": 8
+      },
+      "imports": {
+        "@85": "lbl_8034AC30",
+        "@86": "lbl_8034AC34",
+        "@87": "lbl_8034AC24",
+        "@88": "lbl_8034AC14",
+        "@89": "lbl_8034AC38",
+        "@91": "lbl_8034AC28"
+      }
+    },
+    "Logic_800DB3DC": {
+      "symbols": [
+        "Create__9CloudTaskFUcf",
+        "Release__9CloudTaskFP19ListNode<8Particle>"
+      ],
+      "imports": {
+        "@114": "lbl_802BA218",
+        "@87": "lbl_8034AC24",
+        "@88": "lbl_8034AC14",
+        "@91": "lbl_8034AC28",
+        "Append__24IntrusiveList<8Particle>FP19ListNode<8Particle>": "AppendWeatherParticleNode",
+        "Detach__19ListNode<8Particle>Fv": "DetachWeatherParticleNode"
+      }
+    },
+    "CloudAllocationMessage": {
+      "symbols": [
+        "@114"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "@114": "lbl_802BA218"
+      }
+    },
+    "CloudPositionConstants": {
+      "symbols": [
+        "@87",
+        "@91",
+        "@85",
+        "@86",
+        "@89"
+      ],
+      "align": {
+        ".sdata2": 4
+      },
+      "exports": {
+        "@87": "lbl_8034AC24",
+        "@91": "lbl_8034AC28",
+        "@85": "lbl_8034AC30",
+        "@86": "lbl_8034AC34",
+        "@89": "lbl_8034AC38"
+      }
+    }
+  }
+}

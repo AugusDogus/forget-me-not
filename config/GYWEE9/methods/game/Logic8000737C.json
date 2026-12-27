@@ -1,0 +1,58 @@
+{
+  "source": "game/methods/Logic8000737C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_8000737C": {
+      "symbols": [
+        "SpawnRoomMapDrops"
+      ],
+      "imports": {
+        "@67": "lbl_80297228"
+      }
+    },
+    "Logic_8000743C": {
+      "symbols": [
+        "SpawnMapItem"
+      ],
+      "imports": {
+        "@67": "lbl_80297228"
+      }
+    },
+    "Logic_800074C4": {
+      "symbols": [
+        "SpawnTimedMapItem"
+      ],
+      "imports": {
+        "@67": "lbl_80297228"
+      }
+    },
+    "Logic_8000754C": {
+      "symbols": [
+        "SpawnMapDrop"
+      ],
+      "imports": {
+        "@67": "lbl_80297228"
+      }
+    },
+    "Logic_800075D8": {
+      "symbols": [
+        "RequestMapItemDespawn"
+      ],
+      "imports": {
+        "__vt__14MapItemMessage": "lbl_802971C8",
+        "@120": "lbl_80349E48"
+      }
+    },
+    "Constants_80349E48": {
+      "symbols": [
+        "@120"
+      ],
+      "exports": {
+        "@120": "lbl_80349E48"
+      }
+    }
+  }
+}

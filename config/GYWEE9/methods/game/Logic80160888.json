@@ -1,0 +1,390 @@
+{
+  "source": "game/methods/Logic80160888.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "PetAffinityRanges": {
+      "symbols": [
+        "@961"
+      ],
+      "exports": {
+        "@961": "lbl_80256340"
+      }
+    },
+    "PetJumpVectors": {
+      "symbols": [
+        "@639",
+        "@635"
+      ],
+      "exports": {
+        "@639": "lbl_80256350",
+        "@635": "lbl_8025635C"
+      }
+    },
+    "Logic_80160888": {
+      "symbols": [
+        "CanCatReachTarget"
+      ]
+    },
+    "Logic_801609D8": {
+      "symbols": [
+        "ClassifyCatTargetDistance"
+      ],
+      "imports": {
+        "@961": "lbl_80256340",
+        "@978": "lbl_8034B81C",
+        "@979": "lbl_8034B7E4"
+      }
+    },
+    "Logic_80161880": {
+      "symbols": [
+        "StartCatRetreat"
+      ],
+      "imports": {
+        "@264": "lbl_8034B830",
+        "@261": "lbl_8034B828",
+        "@262": "lbl_8034B82C"
+      }
+    },
+    "Logic_80161B64": {
+      "symbols": [
+        "StartDelayedCatWalk"
+      ]
+    },
+    "Logic_80161D1C": {
+      "symbols": [
+        "UpdateDelayedCatWalk"
+      ],
+      "imports": {
+        "@264": "lbl_8034B830",
+        "@261": "lbl_8034B828",
+        "@262": "lbl_8034B82C"
+      }
+    },
+    "Logic_80161F2C": {
+      "symbols": [
+        "StartCatTargetReaction"
+      ],
+      "imports": {
+        "@411": "lbl_8034B824"
+      }
+    },
+    "Logic_80162204": {
+      "symbols": [
+        "StartCatFoodApproach"
+      ],
+      "imports": {
+        "@262": "lbl_8034B82C"
+      }
+    },
+    "Logic_801623C0": {
+      "symbols": [
+        "AdvanceCatFoodApproach"
+      ],
+      "imports": {
+        "@508": "lbl_8034B838"
+      }
+    },
+    "Logic_80162B10": {
+      "symbols": [
+        "StartCatPickupMotion"
+      ]
+    },
+    "Logic_80162D28": {
+      "symbols": [
+        "PlaceCarriedCat"
+      ]
+    },
+    "Logic_80162EB4": {
+      "symbols": [
+        "FacePlayerForCatOffer"
+      ]
+    },
+    "Logic_80163054": {
+      "symbols": [
+        "FinishCatOfferReaction"
+      ],
+      "imports": {
+        "__vt__11MotionEvent": "lbl_802971C8",
+        "@629": "lbl_8034B83C"
+      }
+    },
+    "Logic_80163148": {
+      "symbols": [
+        "StartCatJump"
+      ],
+      "imports": {
+        "@639": "lbl_80256350",
+        "@629": "lbl_8034B83C",
+        "@696": "lbl_8034B844",
+        "@697": "lbl_8034B848",
+        "@635": "lbl_8025635C"
+      }
+    },
+    "Logic_80163358": {
+      "symbols": [
+        "UpdateCatJump"
+      ]
+    },
+    "Logic_801633FC": {
+      "symbols": [
+        "StartCatWalkAfterLanding"
+      ],
+      "imports": {
+        "@262": "lbl_8034B82C"
+      }
+    },
+    "Logic_8016354C": {
+      "symbols": [
+        "AdvanceCatWalkAfterLanding"
+      ],
+      "imports": {
+        "__vt__11MotionEvent": "lbl_802971C8",
+        "@629": "lbl_8034B83C"
+      }
+    },
+    "Logic_80163628": {
+      "symbols": [
+        "CheckCatWalkArrivalAfterLanding"
+      ],
+      "imports": {
+        "__vt__11MotionEvent": "lbl_802971C8",
+        "@629": "lbl_8034B83C"
+      }
+    },
+    "Logic_801636F4": {
+      "symbols": [
+        "StartCatTargetApproach"
+      ],
+      "imports": {
+        "@262": "lbl_8034B82C"
+      }
+    },
+    "Logic_80163854": {
+      "symbols": [
+        "UpdateCatTargetApproach"
+      ]
+    },
+    "Logic_80163AD0": {
+      "symbols": [
+        "HandleCatMotionRequest"
+      ],
+      "imports": {
+        "@902": "jumptable_802C74D8"
+      }
+    },
+    "Logic_80163DD8": {
+      "symbols": [
+        "SelectWeightedCatMotion"
+      ]
+    },
+    "Logic_80163E94": {
+      "symbols": [
+        "RollCatMotionChoice"
+      ]
+    },
+    "Constants_8034B81C": {
+      "symbols": [
+        "@978"
+      ],
+      "exports": {
+        "@978": "lbl_8034B81C"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Constants_8034B82C": {
+      "symbols": [
+        "@262",
+        "@264",
+        "@508",
+        "@629"
+      ],
+      "exports": {
+        "@262": "lbl_8034B82C",
+        "@264": "lbl_8034B830",
+        "@508": "lbl_8034B838",
+        "@629": "lbl_8034B83C"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Constants_8034B844": {
+      "symbols": [
+        "@696",
+        "@697"
+      ],
+      "exports": {
+        "@696": "lbl_8034B844",
+        "@697": "lbl_8034B848"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "VariantMotionStates": {
+      "exports": {
+        "__sinit_Logic80160888_cpp": "__sinit_VariantMotionStates_cpp",
+        "variantMotionStatesTable": "lbl_802C6CE0",
+        "...data.0": "lbl_802C64E8",
+        "@902": "jumptable_802C74D8"
+      },
+      "imports": {
+        "StartVariant1__19VariantMotionStatesFl": "StartVariant1__FP13VariantMotion",
+        "AdvanceCatWander__19VariantMotionStatesFP10StateEvent": "AdvanceCatWander",
+        "CheckCatWanderEnd__19VariantMotionStatesFP10StateEvent": "CheckCatWanderEnd",
+        "fn_80160D68__19VariantMotionStatesFP10StateEvent": "fn_80160D68",
+        "HandleCatMotionRequest__19VariantMotionStatesFP10StateEvent": "HandleCatMotionRequest",
+        "StartVariant0__19VariantMotionStatesFl": "StartVariant0__FP13VariantMotion",
+        "fn_80160DF8__19VariantMotionStatesFP10StateEvent": "fn_80160DF8",
+        "CheckCatVariant0Timeout__19VariantMotionStatesFP10StateEvent": "CheckCatVariant0Timeout",
+        "fn_80160E48__19VariantMotionStatesFP10StateEvent": "fn_80160E48",
+        "StartVariant2__19VariantMotionStatesFl": "StartVariant2__FP13VariantMotion",
+        "fn_80160ED8__19VariantMotionStatesFP10StateEvent": "fn_80160ED8",
+        "CheckCatVariant2Timeout__19VariantMotionStatesFP10StateEvent": "CheckCatVariant2Timeout",
+        "fn_80160F28__19VariantMotionStatesFP10StateEvent": "fn_80160F28",
+        "StartVariant4__19VariantMotionStatesFl": "StartVariant4__FP13VariantMotion",
+        "fn_80160FB8__19VariantMotionStatesFP10StateEvent": "fn_80160FB8",
+        "CheckCatVariant4Timeout__19VariantMotionStatesFP10StateEvent": "CheckCatVariant4Timeout",
+        "fn_80161008__19VariantMotionStatesFP10StateEvent": "fn_80161008",
+        "StartVariant5__19VariantMotionStatesFl": "StartVariant5__FP13VariantMotion",
+        "fn_80161098__19VariantMotionStatesFP10StateEvent": "fn_80161098",
+        "CheckCatVariant5Timeout__19VariantMotionStatesFP10StateEvent": "CheckCatVariant5Timeout",
+        "fn_801610E8__19VariantMotionStatesFP10StateEvent": "fn_801610E8",
+        "StartVariant6__19VariantMotionStatesFl": "StartVariant6__FP13VariantMotion",
+        "fn_80161178__19VariantMotionStatesFP10StateEvent": "fn_80161178",
+        "CheckCatVariant6Timeout__19VariantMotionStatesFP10StateEvent": "CheckCatVariant6Timeout",
+        "fn_801611C8__19VariantMotionStatesFP10StateEvent": "fn_801611C8",
+        "StartVariant7__19VariantMotionStatesFl": "StartVariant7__FP13VariantMotion",
+        "fn_80161258__19VariantMotionStatesFP10StateEvent": "fn_80161258",
+        "CheckCatVariant7Timeout__19VariantMotionStatesFP10StateEvent": "CheckCatVariant7Timeout",
+        "fn_801612B4__19VariantMotionStatesFP10StateEvent": "fn_801612B4",
+        "StartVariant8__19VariantMotionStatesFl": "StartVariant8__FP13VariantMotion",
+        "fn_80161344__19VariantMotionStatesFP10StateEvent": "fn_80161344",
+        "CheckCatVariant8Timeout__19VariantMotionStatesFP10StateEvent": "CheckCatVariant8Timeout",
+        "fn_801613A0__19VariantMotionStatesFP10StateEvent": "fn_801613A0",
+        "StartVariant9__19VariantMotionStatesFl": "StartVariant9__FP13VariantMotion",
+        "fn_80161430__19VariantMotionStatesFP10StateEvent": "fn_80161430",
+        "CheckCatVariant9Timeout__19VariantMotionStatesFP10StateEvent": "CheckCatVariant9Timeout",
+        "fn_80161480__19VariantMotionStatesFP10StateEvent": "fn_80161480",
+        "StartVariant12__19VariantMotionStatesFl": "StartVariant12__FP13VariantMotion",
+        "fn_80161520__19VariantMotionStatesFP10StateEvent": "fn_80161520",
+        "CheckCatVariant12Timeout__19VariantMotionStatesFP10StateEvent": "CheckCatVariant12Timeout",
+        "fn_80161570__19VariantMotionStatesFP10StateEvent": "fn_80161570",
+        "StartVariant13__19VariantMotionStatesFl": "StartVariant13__FP13VariantMotion",
+        "fn_80161610__19VariantMotionStatesFP10StateEvent": "fn_80161610",
+        "CheckCatVariant13Timeout__19VariantMotionStatesFP10StateEvent": "CheckCatVariant13Timeout",
+        "fn_80161660__19VariantMotionStatesFP10StateEvent": "fn_80161660",
+        "StartVariant14__19VariantMotionStatesFl": "StartVariant14__FP13VariantMotion",
+        "fn_801616F0__19VariantMotionStatesFP10StateEvent": "fn_801616F0",
+        "CheckCatVariant14Timeout__19VariantMotionStatesFP10StateEvent": "CheckCatVariant14Timeout",
+        "fn_80161740__19VariantMotionStatesFP10StateEvent": "fn_80161740",
+        "StartVariant3__19VariantMotionStatesFl": "StartVariant3__FP13VariantMotion",
+        "AdvanceFastCatWander__19VariantMotionStatesFP10StateEvent": "AdvanceFastCatWander",
+        "CheckFastCatWanderEnd__19VariantMotionStatesFP10StateEvent": "CheckFastCatWanderEnd",
+        "fn_80161878__19VariantMotionStatesFP10StateEvent": "fn_80161878",
+        "StartCatRetreat__19VariantMotionStatesFl": "StartCatRetreat",
+        "AdvanceCatRetreat__19VariantMotionStatesFP10StateEvent": "AdvanceCatRetreat",
+        "CheckCatRetreatEnd__19VariantMotionStatesFP10StateEvent": "CheckCatRetreatEnd",
+        "fn_80161B5C__19VariantMotionStatesFP10StateEvent": "fn_80161B5C",
+        "StartDelayedCatWalk__19VariantMotionStatesFl": "StartDelayedCatWalk",
+        "AdvanceDelayedCatWalk__19VariantMotionStatesFP10StateEvent": "AdvanceDelayedCatWalk",
+        "UpdateDelayedCatWalk__19VariantMotionStatesFP10StateEvent": "UpdateDelayedCatWalk",
+        "fn_80161F24__19VariantMotionStatesFP10StateEvent": "fn_80161F24",
+        "StartCatTargetReaction__19VariantMotionStatesFl": "StartCatTargetReaction",
+        "fn_801620F0__19VariantMotionStatesFP10StateEvent": "fn_801620F0",
+        "FinishCatTargetReaction__19VariantMotionStatesFP10StateEvent": "FinishCatTargetReaction",
+        "fn_8016215C__19VariantMotionStatesFP10StateEvent": "fn_8016215C",
+        "StartVariant2Alt__19VariantMotionStatesFl": "StartVariant2Alt__FP13VariantMotion",
+        "fn_801621EC__19VariantMotionStatesFP10StateEvent": "fn_801621EC",
+        "fn_801621F4__19VariantMotionStatesFP10StateEvent": "fn_801621F4",
+        "fn_801621FC__19VariantMotionStatesFP10StateEvent": "fn_801621FC",
+        "StartCatFoodApproach__19VariantMotionStatesFl": "StartCatFoodApproach",
+        "AdvanceCatFoodApproach__19VariantMotionStatesFP10StateEvent": "AdvanceCatFoodApproach",
+        "CheckCatFoodAvailability__19VariantMotionStatesFP10StateEvent": "CheckCatFoodAvailability",
+        "fn_801625B4__19VariantMotionStatesFP10StateEvent": "fn_801625B4",
+        "StartVariant10__19VariantMotionStatesFl": "StartVariant10__FP13VariantMotion",
+        "fn_801629B8__19VariantMotionStatesFP10StateEvent": "fn_801629B8",
+        "CheckCatCarryLimit__19VariantMotionStatesFP10StateEvent": "CheckCatCarryLimit",
+        "fn_80162A08__19VariantMotionStatesFP10StateEvent": "fn_80162A08",
+        "PrepareCatPickup__19VariantMotionStatesFl": "PrepareCatPickup",
+        "fn_80162AF8__19VariantMotionStatesFP10StateEvent": "fn_80162AF8",
+        "fn_80162B00__19VariantMotionStatesFP10StateEvent": "fn_80162B00",
+        "fn_80162B08__19VariantMotionStatesFP10StateEvent": "fn_80162B08",
+        "AdvanceCatPickupOrPutDown__19VariantMotionStatesFP10StateEvent": "AdvanceCatPickupOrPutDown",
+        "StartCatPickupMotion__19VariantMotionStatesFl": "StartCatPickupMotion",
+        "fn_80162BC8__19VariantMotionStatesFP10StateEvent": "fn_80162BC8",
+        "EnterCarriedCatState__19VariantMotionStatesFP10StateEvent": "EnterCarriedCatState",
+        "fn_80162C00__19VariantMotionStatesFP10StateEvent": "fn_80162C00",
+        "IgnoreCatMotionRequest__19VariantMotionStatesFP10StateEvent": "IgnoreCatMotionRequest",
+        "ResumeVariant10__19VariantMotionStatesFl": "ResumeVariant10__FP13VariantMotion",
+        "fn_80162C90__19VariantMotionStatesFP10StateEvent": "fn_80162C90",
+        "TickVariant2__19VariantMotionStatesFP10StateEvent": "TickVariant2__FP13VariantMotion",
+        "fn_80162D20__19VariantMotionStatesFP10StateEvent": "fn_80162D20",
+        "PlaceCarriedCat__19VariantMotionStatesFl": "PlaceCarriedCat",
+        "fn_80162E40__19VariantMotionStatesFP10StateEvent": "fn_80162E40",
+        "FinishCatPutDown__19VariantMotionStatesFP10StateEvent": "FinishCatPutDown",
+        "fn_80162EAC__19VariantMotionStatesFP10StateEvent": "fn_80162EAC",
+        "FacePlayerForCatOffer__19VariantMotionStatesFl": "FacePlayerForCatOffer",
+        "fn_80162F9C__19VariantMotionStatesFP10StateEvent": "fn_80162F9C",
+        "fn_80162FA4__19VariantMotionStatesFP10StateEvent": "fn_80162FA4",
+        "fn_80162FAC__19VariantMotionStatesFP10StateEvent": "fn_80162FAC",
+        "AdvanceCatOfferOrJump__19VariantMotionStatesFP10StateEvent": "AdvanceCatOfferOrJump",
+        "ResumeVariant13__19VariantMotionStatesFl": "ResumeVariant13__FP13VariantMotion",
+        "fn_80163044__19VariantMotionStatesFP10StateEvent": "fn_80163044",
+        "fn_8016304C__19VariantMotionStatesFP10StateEvent": "fn_8016304C",
+        "FinishCatOfferReaction__19VariantMotionStatesFP10StateEvent": "FinishCatOfferReaction",
+        "StartVariant11__19VariantMotionStatesFl": "StartVariant11__FP13VariantMotion",
+        "fn_80162658__19VariantMotionStatesFP10StateEvent": "fn_80162658",
+        "fn_80162660__19VariantMotionStatesFP10StateEvent": "fn_80162660",
+        "TickCatFeedingDelay__19VariantMotionStatesFP10StateEvent": "TickCatFeedingDelay",
+        "StartVariant11_1__19VariantMotionStatesFl": "StartVariant11_1__FP13VariantMotion",
+        "CheckCatFeedingTimeout__19VariantMotionStatesFP10StateEvent": "CheckCatFeedingTimeout",
+        "fn_80162790__19VariantMotionStatesFP10StateEvent": "fn_80162790",
+        "fn_80162798__19VariantMotionStatesFP10StateEvent": "fn_80162798",
+        "StartVariant11_2__19VariantMotionStatesFl": "StartVariant11_2__FP13VariantMotion",
+        "fn_80162828__19VariantMotionStatesFP10StateEvent": "fn_80162828",
+        "FinishCatFeeding__19VariantMotionStatesFP10StateEvent": "FinishCatFeeding",
+        "fn_80162910__19VariantMotionStatesFP10StateEvent": "fn_80162910",
+        "StartVariant17__19VariantMotionStatesFl": "StartVariant17__FP13VariantMotion",
+        "fn_80162AB8__19VariantMotionStatesFP10StateEvent": "fn_80162AB8",
+        "fn_80162AC0__19VariantMotionStatesFP10StateEvent": "fn_80162AC0",
+        "fn_80162AC8__19VariantMotionStatesFP10StateEvent": "fn_80162AC8",
+        "fn_8016312C__19VariantMotionStatesFl": "fn_8016312C",
+        "fn_80163130__19VariantMotionStatesFP10StateEvent": "fn_80163130",
+        "fn_80163138__19VariantMotionStatesFP10StateEvent": "fn_80163138",
+        "fn_80163140__19VariantMotionStatesFP10StateEvent": "fn_80163140",
+        "StartCatJump__19VariantMotionStatesFl": "StartCatJump",
+        "UpdateCatJump__19VariantMotionStatesFP10StateEvent": "UpdateCatJump",
+        "CheckCatLanding__19VariantMotionStatesFP10StateEvent": "CheckCatLanding",
+        "fn_801633F4__19VariantMotionStatesFP10StateEvent": "fn_801633F4",
+        "StartCatWalkAfterLanding__19VariantMotionStatesFl": "StartCatWalkAfterLanding",
+        "AdvanceCatWalkAfterLanding__19VariantMotionStatesFP10StateEvent": "AdvanceCatWalkAfterLanding",
+        "CheckCatWalkArrivalAfterLanding__19VariantMotionStatesFP10StateEvent": "CheckCatWalkArrivalAfterLanding",
+        "fn_801636EC__19VariantMotionStatesFP10StateEvent": "fn_801636EC",
+        "StartCatTargetApproach__19VariantMotionStatesFl": "StartCatTargetApproach",
+        "UpdateCatTargetApproach__19VariantMotionStatesFP10StateEvent": "UpdateCatTargetApproach",
+        "fn_801639D8__19VariantMotionStatesFP10StateEvent": "fn_801639D8",
+        "fn_801639E0__19VariantMotionStatesFP10StateEvent": "fn_801639E0",
+        "StartVariant5Alt__19VariantMotionStatesFl": "StartVariant5Alt__FP13VariantMotion",
+        "fn_80163A70__19VariantMotionStatesFP10StateEvent": "fn_80163A70",
+        "CheckCatVariant5AltTimeout__19VariantMotionStatesFP10StateEvent": "CheckCatVariant5AltTimeout",
+        "fn_80163AC0__19VariantMotionStatesFP10StateEvent": "fn_80163AC0",
+        "__dt__11MotionEventFv": "fn_800063F4"
+      },
+      "symbols": [
+        "__sinit_Logic80160888_cpp",
+        ".ctors",
+        ".data"
+      ],
+      "pooled_data": true,
+      "weak_exports": {
+        "__vt__11MotionEvent": "lbl_802971C8"
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "source": "game/methods/Actions800F1414.cpp",
+  "units": {
+    "Actions_800F1414": {
+      "symbols": [
+        "IsDialogueWindowActive"
+      ]
+    },
+    "Actions_800FB748": {
+      "symbols": [
+        "MeasureLivestockNameToken",
+        "MeasureSavedNameToken24",
+        "MeasurePersonNameToken",
+        "MeasureDogNameToken",
+        "MeasureCatNameToken"
+      ],
+      "imports": {
+        "GetMessageTokenArgument": "Argument__7MessageCFPCUcl"
+      }
+    },
+    "Actions_800FBB9C": {
+      "symbols": [
+        "MeasureAlternatePlayerNameToken"
+      ]
+    },
+    "Actions_800FBE84": {
+      "symbols": [
+        "WriteFarmCropNameToken",
+        "WriteItemNameToken",
+        "WriteLivestockNameToken",
+        "WriteSavedNameToken24",
+        "WritePersonNameToken",
+        "WriteDogNameToken",
+        "WriteCatNameToken"
+      ],
+      "imports": {
+        "GetMessageTokenArgument": "Argument__7MessageCFPCUcl"
+      }
+    },
+    "Actions_800FC2C8": {
+      "symbols": [
+        "WriteAlternatePlayerNameToken"
+      ]
+    },
+    "Actions_800FC6CC": {
+      "symbols": [
+        "WriteNumberFieldSpace"
+      ]
+    },
+    "Actions_800FCA64": {
+      "symbols": [
+        "FormatNumberField"
+      ]
+    },
+    "Actions_800FCBB8": {
+      "symbols": [
+        "AssignTextBufferMessage",
+        "CopyTextBuffer"
+      ]
+    },
+    "Actions_800FCD14": {
+      "symbols": [
+        "AllocateTextBufferData",
+        "ReleaseTextBufferData"
+      ],
+      "imports": {
+        "@147": "lbl_802BC640",
+        "AllocateLowArenaBlock": "Allocate__FUlPCcl",
+        "FreeLowArenaBlock": "Release__FPv"
+      }
+    },
+    "Actions_800FD0C4": {
+      "symbols": [
+        "AllocateTemporaryTextBufferData",
+        "ReleaseTemporaryTextBufferData"
+      ],
+      "imports": {
+        "@147": "lbl_802BC640"
+      }
+    },
+    "Actions_800FD200": {
+      "symbols": [
+        "MeasureMessageNumberBytes"
+      ]
+    },
+    "Actions_800FECF8": {
+      "symbols": [
+        "GetSavedLivestockName"
+      ]
+    },
+    "Actions_800FF358": {
+      "symbols": [
+        "GetSavedNameForToken24",
+        "GetSavedDogName",
+        "GetSavedCatName"
+      ]
+    },
+    "MessageSourceFile": {
+      "symbols": [
+        "@147"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "@147": "lbl_802BC640"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

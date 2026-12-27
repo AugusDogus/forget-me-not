@@ -1,0 +1,63 @@
+{
+  "source": "game/methods/Logic800606F8.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_800606F8": {
+      "symbols": [
+        "__dt__13ResidentSleepFv"
+      ],
+      "exports": {
+        "__dt__13ResidentSleepFv": "fn_800606F8"
+      },
+      "imports": {
+        "__vt__13ResidentSleep": "lbl_802A9070",
+        "__ct__14ResidentTraitsFl": "fn_801482F0",
+        "WakeChance__14ResidentTraitsCFv": "ReadThirdResidentTraitScore",
+        "Scheduled__14ResidentTraitsCFRC8GameTime": "IsResidentScheduledDay",
+        "Baseline__14ResidentTraitsCFv": "GetResidentMoodBaseline",
+        "__ct__12ScheduleListFl": "ConstructResidentScheduleList",
+        "Get__12ScheduleListCFUl": "GetResidentScheduleDay",
+        "__ct__16ResidentScheduleFRC16ResidentSchedule": "CopyResidentScheduleDay",
+        "__vt__16ResidentSchedule": "lbl_802A8E90",
+        "__vt__12ScheduleList": "lbl_802A8E84",
+        "Empty__16ResidentScheduleCFv": "IsResidentScheduleEmpty",
+        "Count__16ResidentScheduleCFv": "GetResidentVisitCount",
+        "Entry__16ResidentScheduleCFUl": "GetResidentScheduleVisit",
+        "__ct__13ScheduleEntryFRC13ScheduleEntry": "CopyResidentScheduleVisit",
+        "At__13ScheduleEntryCFRC8GameTime": "GetResidentVisitEnd",
+        "__vt__13ScheduleEntry": "lbl_802A8E78",
+        "AddGameTimeHours": "AddHours__8GameTimeFUl",
+        "__ct__9ResidenceFl": "ConstructResidentLocations",
+        "Default__9ResidenceCFv": "GetResidentHome",
+        "__ct__11DefaultRoomFRC11DefaultRoom": "CopyResidentHome",
+        "__vt__11DefaultRoom": "lbl_802A8E6C",
+        "__vt__9Residence": "lbl_802A8E60",
+        "Room__11DefaultRoomCFv": "GetResidentHomeRoom",
+        "__vt__11MapResource": "lbl_802A8EB4",
+        "__vt__12MapSelection": "lbl_802A8EA8",
+        "__ct__12ResidentModeFll": "MakeResidentStateMotion",
+        "Location__11DefaultRoomCFv": "GetResidentHomeLocation",
+        "__vt__14ResidentTraits": "lbl_802A8E0C",
+        "__vt__12ResidentTask": "lbl_802A90A8"
+      }
+    },
+    "ResidentSleepVtable": {
+      "symbols": [
+        "__vt__13ResidentSleep"
+      ],
+      "exports": {
+        "__vt__13ResidentSleep": "lbl_802A9070"
+      },
+      "imports": {
+        "__dt__13ResidentSleepFv": "fn_800606F8",
+        "Update__13ResidentSleepFUl": "UpdateResidentSleep",
+        "Finish__13ResidentSleepFUl": "CheckResidentWakeUp",
+        "Interrupt__12ResidentTaskFUl": "InterruptResidentTask",
+        "Event__12ResidentTaskFPv": "HandleResidentTaskEvent"
+      }
+    }
+  }
+}

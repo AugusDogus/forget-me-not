@@ -1,0 +1,13 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/os/__start.c",
+  "units": {
+    "__start_801B7C74": {
+      "symbols": [
+        "InitMetroTRK_BBA"
+      ],
+      "exports": {
+        "InitMetroTRK_BBA": "InitMetroTRK_BBA"
+      }
+    }
+  }
+}

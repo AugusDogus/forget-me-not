@@ -1,0 +1,20 @@
+{
+  "source": "wlp1/methods/ListsLinked.cpp",
+  "units": {
+    "Lists_00004200": {
+      "symbols": [
+        "Detach__25ListNode<13Item_803A1DC0>Fv",
+        "Detach__25ListNode<13Item_803A1DF4>Fv",
+        "Detach__25ListNode<13Item_803A1E28>Fv"
+      ],
+      "exports": {
+        "Detach__25ListNode<13Item_803A1DC0>Fv": "DetachConsoleUpdateTask",
+        "Detach__25ListNode<13Item_803A1DF4>Fv": "DetachConsoleDrawTask",
+        "Detach__25ListNode<13Item_803A1E28>Fv": "DetachConsoleScheduledTask"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-inline noauto"
+  ]
+}

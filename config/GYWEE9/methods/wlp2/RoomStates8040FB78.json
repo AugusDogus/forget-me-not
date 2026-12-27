@@ -1,0 +1,33 @@
+{
+  "source": "wlp2/states/RoomStates8040FB78.cpp",
+  "compiler": "GC/1.3.2",
+  "units": {
+    "RoomStates8040FB78": {
+      "exports": {
+        "__sinit_RoomStates8040FB78_cpp": "__sinit_RoomStates8040FB78_cpp",
+        "roomStates8040FB78Table": "lbl_3_data_7C70"
+      },
+      "imports": {
+        "PlayRoomPropIdleMotion__18RoomStates8040FB78Fv": "PlayRoomPropIdleMotion",
+        "fn_3_2101C__18RoomStates8040FB78FP10StateEvent": "fn_3_2101C",
+        "fn_3_21024__18RoomStates8040FB78FP10StateEvent": "fn_3_21024",
+        "fn_3_2102C__18RoomStates8040FB78FP10StateEvent": "fn_3_2102C",
+        "HandleRoomPropInteractionRequest__18RoomStates8040FB78FP10StateEvent": "HandleRoomPropInteractionRequest",
+        "fn_3_21034__18RoomStates8040FB78Fv": "fn_3_21034",
+        "fn_3_21038__18RoomStates8040FB78FP10StateEvent": "fn_3_21038",
+        "fn_3_21040__18RoomStates8040FB78FP10StateEvent": "fn_3_21040",
+        "fn_3_21048__18RoomStates8040FB78FP10StateEvent": "fn_3_21048",
+        "HandleRoomPropDialogueTrigger__18RoomStates8040FB78FP10StateEvent": "HandleRoomPropDialogueTrigger",
+        "OpenRoomPropDialogue__18RoomStates8040FB78Fv": "OpenRoomPropDialogue",
+        "fn_3_21098__18RoomStates8040FB78FP10StateEvent": "fn_3_21098",
+        "PollRoomPropDialogue__18RoomStates8040FB78FP10StateEvent": "PollRoomPropDialogue",
+        "fn_3_21108__18RoomStates8040FB78FP10StateEvent": "fn_3_21108",
+        "IgnoreRoomPropInteraction__18RoomStates8040FB78FP10StateEvent": "IgnoreRoomPropInteraction",
+        "fn_3_21110__18RoomStates8040FB78Fv": "fn_3_21110",
+        "fn_3_21114__18RoomStates8040FB78FP10StateEvent": "fn_3_21114",
+        "fn_3_2111C__18RoomStates8040FB78FP10StateEvent": "fn_3_2111C",
+        "FinishRoomPropInteraction__18RoomStates8040FB78FP10StateEvent": "FinishRoomPropInteraction"
+      }
+    }
+  }
+}

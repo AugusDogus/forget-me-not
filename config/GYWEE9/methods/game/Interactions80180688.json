@@ -1,0 +1,64 @@
+{
+  "source": "game/methods/Interactions80180688.cpp",
+  "units": {
+    "Interactions_80180688": {
+      "symbols": [
+        "ConstructParticleHandle"
+      ]
+    },
+    "Interactions_80184A88": {
+      "symbols": [
+        "GetWindowAnimationProgress"
+      ],
+      "imports": {
+        "@55": "lbl_8034BB78",
+        "@53": "lbl_8034BB9C"
+      }
+    },
+    "Interactions_80184FE0": {
+      "symbols": [
+        "BeginMessageLayout"
+      ],
+      "imports": {
+        "@75": "lbl_8034BBE0",
+        "@73": "lbl_8034BBC4"
+      }
+    },
+    "Interactions_80185584": {
+      "symbols": [
+        "RestoreMessageFont"
+      ],
+      "imports": {
+        "@75": "lbl_8034BBE0"
+      }
+    },
+    "Interactions_8018FB88": {
+      "symbols": [
+        "AppendPathScore"
+      ]
+    },
+    "Constants_8034BB9C": {
+      "symbols": [
+        "@53"
+      ],
+      "exports": {
+        "@53": "lbl_8034BB9C"
+      },
+      "align": {
+        ".sdata2": 4
+      }
+    },
+    "Constants_8034BBE0": {
+      "symbols": [
+        "@75"
+      ],
+      "exports": {
+        "@75": "lbl_8034BBE0"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

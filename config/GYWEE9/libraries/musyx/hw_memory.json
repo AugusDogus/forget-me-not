@@ -1,0 +1,11 @@
+{
+  "source": "libs/musyx/src/musyx/runtime/hw_memory.c",
+  "units": {
+    "hw_memory": {
+      "symbols": [
+        "salMalloc",
+        "salFree"
+      ]
+    }
+  }
+}

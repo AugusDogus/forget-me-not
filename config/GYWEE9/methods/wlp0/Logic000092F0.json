@@ -1,0 +1,44 @@
+{
+  "source": "wlp0/methods/Logic000092F0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_000092F0": {
+      "symbols": [
+        "StartDrinkOpponent",
+        "@14",
+        "@93",
+        "@94"
+      ],
+      "exports": {
+        "@14": "lbl_1_rodata_1B0",
+        "@93": "lbl_1_rodata_1BC",
+        "@94": "lbl_1_rodata_1C0"
+      }
+    },
+    "Logic_000095F4": {
+      "symbols": [
+        "UpdateDrinkOpponent"
+      ],
+      "imports": {
+        "@14": "lbl_1_rodata_1B0",
+        "@93": "lbl_1_rodata_1BC",
+        "@94": "lbl_1_rodata_1C0"
+      }
+    },
+    "Logic_0000A024": {
+      "symbols": [
+        "UpdateDrinkRound",
+        "lbl_1_bss_0"
+      ],
+      "imports": {
+        "@14": "lbl_1_rodata_1B0",
+        "@93": "lbl_1_rodata_1BC",
+        "@94": "lbl_1_rodata_1C0",
+        "sceneDrinkTable": "lbl_1_data_C98"
+      }
+    }
+  }
+}

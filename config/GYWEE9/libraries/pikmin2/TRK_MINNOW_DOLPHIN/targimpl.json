@@ -1,0 +1,108 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/TRK_MINNOW_DOLPHIN/targimpl.c",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-str reuse,readonly",
+    "-inline deferred",
+    "-sdata 0",
+    "-sdata2 0"
+  ],
+  "units": {
+    "targimpl": {
+      "symbols": [
+        "__TRK_get_MSR",
+        "__TRK_set_MSR",
+        "TRK_ppc_memcpy",
+        "TRKInterruptHandler",
+        "TRKExceptionHandler",
+        "TRKSwapAndGo",
+        "TRKInterruptHandlerEnableInterrupts",
+        "TRKTargetSetInputPendingPtr"
+      ],
+      "exports": {
+        "TRK_ppc_memcpy": "TRK_ppc_memcpy",
+        "TRKExceptionHandler": "TRKExceptionHandler"
+      },
+      "imports": {
+        "TRK_saved_exceptionID": "TRK_saved_exceptionID",
+        "gTRKExceptionStatus": "gTRKExceptionStatus"
+      }
+    },
+    "targimpl_2": {
+      "symbols": [
+        "TRKTargetStop",
+        "TRKTargetSetStopped",
+        "TRKTargetStopped"
+      ]
+    },
+    "targimpl_3": {
+      "symbols": [
+        "TRKTargetGetPC"
+      ]
+    },
+    "targimpl_4": {
+      "symbols": [
+        "TRKTargetAccessExtended2",
+        "TRKTargetAccessExtended1"
+      ],
+      "imports": {
+        "@259": "lbl_80296B50",
+        "@266": "lbl_80296B78",
+        "TRKvalue128_temp": "lbl_80344354",
+        "gTRKExceptionStatus": "gTRKExceptionStatus"
+      }
+    },
+    "targimpl_5": {
+      "symbols": [
+        "TRKTargetAccessDefault",
+        "TRKTargetAccessMemory"
+      ],
+      "imports": {
+        "TRK_ppc_memcpy": "TRK_ppc_memcpy",
+        "gTRKExceptionStatus": "gTRKExceptionStatus"
+      }
+    },
+    "targimpl_rodata_80296B40": {
+      "symbols": [
+        "gTRKMemMap",
+        "@259",
+        "@266"
+      ],
+      "exports": {
+        "gTRKMemMap": "lbl_80296B40",
+        "@259": "lbl_80296B50",
+        "@266": "lbl_80296B78"
+      }
+    },
+    "targimpl_data_802E86D8": {
+      "symbols": [
+        "gTRKRestoreFlags",
+        "gTRKExceptionStatus",
+        "gTRKStepStatus"
+      ],
+      "exports": {
+        "gTRKExceptionStatus": "gTRKExceptionStatus",
+        "gTRKStepStatus": "lbl_802E86F4"
+      },
+      "align": {
+        "gTRKExceptionStatus": 4
+      }
+    },
+    "targimpl_bss_80343DE8": {
+      "symbols": [
+        "TRK_saved_exceptionID",
+        "gTRKState",
+        "gTRKCPUState",
+        "gTRKSaveState",
+        "TRKvalue128_temp"
+      ],
+      "exports": {
+        "TRK_saved_exceptionID": "TRK_saved_exceptionID",
+        "TRKvalue128_temp": "lbl_80344354"
+      },
+      "align": {
+        "gTRKState": 4
+      }
+    }
+  }
+}

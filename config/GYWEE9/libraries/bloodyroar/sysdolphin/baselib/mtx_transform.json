@@ -1,0 +1,50 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/mtx_transform.c",
+  "units": {
+    "mtx_transform_802154AC": {
+      "symbols": [
+        "HSD_MtxGetRotation"
+      ],
+      "imports": {
+        "@101": "lbl_8034C440",
+        "@102": "lbl_8034C448",
+        "@103": "lbl_8034C450",
+        "@104": "lbl_8034C458",
+        "@105": "lbl_8034C444",
+        "@106": "lbl_8034C45C",
+        "@107": "lbl_8034C460",
+        "@108": "lbl_8034C464"
+      }
+    },
+    "mtx_transform_80216134": {
+      "symbols": [
+        "HSD_MtxSRT"
+      ],
+      "imports": {
+        "@120": "lbl_8034C480"
+      }
+    },
+    "mtx_transform_sdata2_8034C440": {
+      "symbols": [
+        "@101",
+        "@105",
+        "@102",
+        "@103",
+        "@104",
+        "@106",
+        "@107",
+        "@108"
+      ],
+      "exports": {
+        "@101": "lbl_8034C440",
+        "@105": "lbl_8034C444",
+        "@102": "lbl_8034C448",
+        "@103": "lbl_8034C450",
+        "@104": "lbl_8034C458",
+        "@106": "lbl_8034C45C",
+        "@107": "lbl_8034C460",
+        "@108": "lbl_8034C464"
+      }
+    }
+  }
+}

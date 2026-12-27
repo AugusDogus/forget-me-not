@@ -1,0 +1,15 @@
+{
+  "symbols": [
+    "Run__9SchedulerFUlM13ScheduledTaskFPCvPvUl_l",
+    "Schedule__25TaskList<13ScheduledTask>FP13ScheduledTaskUl",
+    "Dispatch__19TaskList<8DrawTask>FUlM8DrawTaskFPCvPvUl_l",
+    "ForEach__19TaskList<8DrawTask>FM8DrawTaskFPCvPv_v",
+    "Schedule__19TaskList<8DrawTask>FP8DrawTaskUl",
+    "Dispatch__22TaskList<10UpdateTask>FUlM10UpdateTaskFPCvPvUl_l",
+    "ForEach__22TaskList<10UpdateTask>FM10UpdateTaskFPCvPv_v",
+    "Schedule__22TaskList<10UpdateTask>FP10UpdateTaskUl",
+    "Insert__22TaskList<10UpdateTask>FP22ListNode<10UpdateTask>P10UpdateTask",
+    "Insert__19TaskList<8DrawTask>FP19ListNode<8DrawTask>P8DrawTask",
+    "Insert__25TaskList<13ScheduledTask>FP25ListNode<13ScheduledTask>P13ScheduledTask"
+  ]
+}

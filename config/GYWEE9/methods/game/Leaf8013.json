@@ -1,0 +1,34 @@
+{
+  "source": "game/methods/Leaf8013.cpp",
+  "units": {
+    "Leaf_80130360": {
+      "symbols": [
+        "GetEnvironmentShadeColor",
+        "SetEnvironmentBrightness",
+        "GetEnvironmentBrightness"
+      ]
+    },
+    "Leaf_80130834": {
+      "symbols": [
+        "GetEnvironmentAmbientColor"
+      ]
+    },
+    "Leaf_80130864": {
+      "symbols": [
+        "GetEnvironmentSunlightColor"
+      ]
+    },
+    "Leaf_80130C60": {
+      "symbols": [
+        "GetLivestockOrderIndex",
+        "GetPoultryOrderIndex",
+        "GetLivestockKindFromOrderIndex"
+      ]
+    },
+    "Leaf_80135A9C": {
+      "symbols": [
+        "GetDeliveredAnimalId"
+      ]
+    }
+  }
+}

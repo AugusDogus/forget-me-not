@@ -1,0 +1,26 @@
+{
+  "source": "libs/bloodyroar/src/sysdolphin/baselib/psdisptev.c",
+  "units": {
+    "psdisptev": {
+      "symbols": [
+        "psSetupTevCommon"
+      ]
+    },
+    "psdisptev_2": {
+      "symbols": [
+        "psSetupTev"
+      ],
+      "imports": {
+        "psTevState": "lbl_80349DE8"
+      }
+    },
+    "psdisptev_sbss_80349DE8": {
+      "symbols": [
+        "psTevState"
+      ],
+      "exports": {
+        "psTevState": "lbl_80349DE8"
+      }
+    }
+  }
+}

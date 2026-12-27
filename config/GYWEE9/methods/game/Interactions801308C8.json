@@ -1,0 +1,20 @@
+{
+  "source": "game/methods/Interactions801308C8.cpp",
+  "units": {
+    "Interactions_801308C8": {
+      "symbols": [
+        "ShouldLightMapLamps"
+      ],
+      "imports": {
+        "gClockAlias": "gClock",
+        "GetGameTimeHour": "Hour__8GameTimeCFv",
+        "GetGameTimeMinute": "Minute__8GameTimeCFv",
+        "GetGameTimeSecond": "Second__8GameTimeCFv"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

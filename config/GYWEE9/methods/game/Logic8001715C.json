@@ -1,0 +1,491 @@
+{
+  "source": "game/methods/Logic8001715C.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80015F34": {
+      "symbols": [
+        "EvaluateMapObjectCondition"
+      ],
+      "imports": {
+        "@213": "jumptable_80299098"
+      }
+    },
+    "Logic_8001715C": {
+      "symbols": [
+        "OpenEnvironmentMapObjects",
+        ".rodata",
+        "mapNorth",
+        "mapSouth",
+        "mapWest",
+        "mapEast",
+        "drawDistances",
+        "triggerSettings",
+        "@84",
+        "@85",
+        "@86",
+        "@87",
+        "@88",
+        "@89",
+        "@90",
+        "@91",
+        "@92",
+        "@93",
+        "@94",
+        "@95",
+        "@96",
+        "@97",
+        "@98",
+        "@99",
+        "@100",
+        "@101",
+        "@102",
+        "@103",
+        "@104",
+        "@105",
+        "@106",
+        "@107",
+        "@108",
+        "@109",
+        "@110",
+        "@111",
+        "@112",
+        "@113",
+        "@114",
+        "@115",
+        "@116",
+        "@117",
+        "@118",
+        "@119",
+        "@120",
+        "@121",
+        "@122",
+        "@123",
+        "@124",
+        "@125",
+        "@126",
+        "@127",
+        "@128",
+        "@129",
+        "@130",
+        "@131",
+        "@132",
+        "@133",
+        "@134",
+        "@135",
+        "@136",
+        "@137",
+        "@138",
+        "@139",
+        "@140",
+        "@141",
+        "@142",
+        "@143",
+        "@144",
+        "chapters",
+        "@213",
+        "@611",
+        "@612",
+        "@613",
+        "@614",
+        "@615",
+        "@616",
+        "@775",
+        "@840",
+        "@899"
+      ],
+      "align": {
+        ".data": 4,
+        "@85": 4,
+        "@86": 4,
+        "@87": 4,
+        "@88": 4,
+        "@89": 4,
+        "@90": 4,
+        "@91": 4,
+        "@92": 4,
+        "@93": 4,
+        "@94": 4,
+        "@95": 4,
+        "@96": 4,
+        "@97": 4,
+        "@98": 4,
+        "@99": 4,
+        "@100": 4,
+        "@101": 4,
+        "@102": 4,
+        "@103": 4,
+        "@104": 4,
+        "@105": 4,
+        "@106": 4,
+        "@107": 4,
+        "@108": 4,
+        "@109": 4,
+        "@110": 4,
+        "@111": 4,
+        "@112": 4,
+        "@113": 4,
+        "@116": 4,
+        "@117": 4,
+        "@118": 4,
+        "@119": 4,
+        "@120": 4,
+        "@123": 4,
+        "@124": 4,
+        "@125": 4,
+        "@126": 4,
+        "@127": 4,
+        "@130": 4,
+        "@131": 4,
+        "@132": 4,
+        "@133": 4,
+        "@134": 4,
+        "@137": 4,
+        "@138": 4,
+        "@139": 4,
+        "@140": 4,
+        "@141": 4,
+        "@144": 4,
+        "chapters": 4,
+        "@612": 4,
+        "@613": 4,
+        "@614": 4,
+        "@615": 4,
+        "@840": 4
+      },
+      "exports": {
+        "...rodata.0": "lbl_8023E6F0",
+        "...data.0": "lbl_80298708",
+        "drawDistances": "mapObjectDrawDistances",
+        "@213": "jumptable_80299098",
+        "@775": "lbl_80299114",
+        "@840": "jumptable_80299120",
+        "@899": "jumptable_8029914C"
+      },
+      "imports": {
+        "__ct__13CollisionTreeFPv": "fn_80019CE8",
+        "__ct__9MapMotionFv": "fn_80151978",
+        "__ct__13PlantGraphicsFv": "fn_801436F4",
+        "__ct__8MapWaterFv": "fn_80100170",
+        "Load__8MapWaterFP14ObjectTreeDataP11GplResource": "LoadMapWater",
+        "__ct__7MapLampFv": "fn_800F965C",
+        "__ct__11MapParticleFv": "fn_8001A848",
+        "__vt__17GeometryTable<27>": "lbl_8029932C",
+        "__vt__17GeometryTable<25>": "lbl_80299320",
+        "@617": "lbl_80349F74",
+        "__ct__15InteractionTaskFllP3VecPC3Vecff": "fn_8016F3F0",
+        "LateUpdate__10MapObjectsFUl": "LateUpdateMapObjects"
+      }
+    },
+    "Logic_80017D74": {
+      "symbols": [
+        "CloseEnvironmentMapObjects"
+      ]
+    },
+    "Logic_80018180": {
+      "symbols": [
+        "RefreshMapObjectConditions"
+      ],
+      "imports": {
+        "@840": "jumptable_80299120"
+      }
+    },
+    "Logic_800182E4": {
+      "symbols": [
+        "BeginUpdate__10MapObjectsFUl"
+      ],
+      "exports": {
+        "BeginUpdate__10MapObjectsFUl": "fn_800182E4"
+      }
+    },
+    "Logic_8001838C": {
+      "symbols": [
+        "LateUpdate__10MapObjectsFUl"
+      ],
+      "exports": {
+        "LateUpdate__10MapObjectsFUl": "LateUpdateMapObjects"
+      },
+      "imports": {
+        "@899": "jumptable_8029914C"
+      }
+    },
+    "Logic_8001852C": {
+      "symbols": [
+        "Draw__10MapObjectsFUl"
+      ],
+      "exports": {
+        "Draw__10MapObjectsFUl": "DrawMapObjects"
+      },
+      "imports": {
+        "@1192": "lbl_80349F70"
+      }
+    },
+    "Logic_8001864C": {
+      "symbols": [
+        "GetChapterMapObjectModel"
+      ]
+    },
+    "Logic_800186CC": {
+      "symbols": [
+        "ShouldDrawMapObstacle"
+      ]
+    },
+    "Logic_80018760": {
+      "symbols": [
+        "DrawMapObstacle"
+      ]
+    },
+    "Logic_80018820": {
+      "symbols": [
+        "DrawMapObstacleTree"
+      ]
+    },
+    "Logic_80018C84": {
+      "symbols": [
+        "DrawMapBillboardTree"
+      ]
+    },
+    "Logic_80019CE8": {
+      "symbols": [
+        "__ct__13CollisionTreeFPv"
+      ],
+      "exports": {
+        "__ct__13CollisionTreeFPv": "fn_80019CE8"
+      },
+      "imports": {
+        "__vt__13CollisionTree": "lbl_80299308",
+        "@775": "lbl_80299114",
+        "__ct__13CollisionItemFv": "fn_80019DF8",
+        "__dt__13CollisionItemFv": "fn_80019D6C"
+      }
+    },
+    "Logic_80019D6C": {
+      "symbols": [
+        "__dt__13CollisionItemFv"
+      ],
+      "exports": {
+        "__dt__13CollisionItemFv": "fn_80019D6C"
+      },
+      "imports": {
+        "__dt__16VisibilityObjectFv": "DestroyVisibilityObject",
+        "__vt__8ObjectId": "lbl_802992FC"
+      }
+    },
+    "Logic_80019DF8": {
+      "symbols": [
+        "__ct__13CollisionItemFv"
+      ],
+      "exports": {
+        "__ct__13CollisionItemFv": "fn_80019DF8"
+      },
+      "imports": {
+        "__vt__8ObjectId": "lbl_802992FC",
+        "__ct__16VisibilityObjectFv": "ConstructVisibilityObject"
+      }
+    },
+    "Logic_80019EAC": {
+      "symbols": [
+        "__dt__13CollisionTreeFv"
+      ],
+      "exports": {
+        "__dt__13CollisionTreeFv": "fn_80019EAC"
+      },
+      "imports": {
+        "__vt__13CollisionTree": "lbl_80299308",
+        "__dt__13CollisionItemFv": "fn_80019D6C"
+      }
+    },
+    "Logic_80019FD0": {
+      "symbols": [
+        "__dt__17GeometryTable<25>Fv"
+      ],
+      "exports": {
+        "__dt__17GeometryTable<25>Fv": "fn_80019FD0"
+      },
+      "imports": {
+        "__vt__17GeometryTable<25>": "lbl_80299320"
+      }
+    },
+    "Logic_8001A038": {
+      "symbols": [
+        "__dt__17GeometryTable<27>Fv"
+      ],
+      "exports": {
+        "__dt__17GeometryTable<27>Fv": "fn_8001A038"
+      },
+      "imports": {
+        "__vt__17GeometryTable<27>": "lbl_8029932C"
+      }
+    },
+    "Logic_8001A12C": {
+      "symbols": [
+        "__dt__10MapObjectsFv"
+      ],
+      "exports": {
+        "__dt__10MapObjectsFv": "DestroyMapObjects"
+      },
+      "imports": {
+        "...data.0": "lbl_80298708",
+        "__vt__14FieldActorList": "lbl_802992F0",
+        "__vt__34IntrusiveList<17InteractableActor>": "lbl_802992E4",
+        "ClearLinks__34IntrusiveList<17InteractableActor>Fv": "ClearInteractableActorLinks",
+        "__vt__29ListNode<17InteractableActor>": "lbl_802982A4",
+        "Detach__29ListNode<17InteractableActor>Fv": "DetachInteractableActor",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "__dt__11MapListenerFv": "fn_8001C334",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "Logic_8001A538": {
+      "symbols": [
+        "__sinit_Logic8001715C_cpp",
+        ".ctors"
+      ],
+      "exports": {
+        "__sinit_Logic8001715C_cpp": "fn_8001A538"
+      },
+      "align": {
+        ".ctors": 4
+      },
+      "imports": {
+        "__vt__13ColorPassBase": "lbl_80299338",
+        "...data.0": "lbl_80298708",
+        "__vt__9ColorPass": "lbl_802DFC3C",
+        "__dt__9ColorPassFv": "fn_8001A7EC",
+        "@1188": "lbl_802E9044"
+      }
+    },
+    "MapOverlayPass": {
+      "symbols": [
+        "__vt__14MapOverlayPass",
+        "__vt__19ListNode<8DrawTask>",
+        "__vt__8DrawTask"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__14MapOverlayPass": "lbl_80299178"
+      },
+      "imports": {
+        "__dt__14MapOverlayPassFv": "fn_800191D8",
+        "Draw__14MapOverlayPassFUl": "DrawMapBillboardPass"
+      },
+      "pooled_data": true
+    },
+    "MapObjectsTables": {
+      "symbols": [
+        "__vt__11MapMainPass",
+        "__vt__10MapObjects",
+        "__vt__25ListNode<13ScheduledTask>",
+        "__vt__13ScheduledTask",
+        "__vt__22ListNode<10UpdateTask>",
+        "__vt__10UpdateTask",
+        "__vt__11TaskControl",
+        "__vt__4Task",
+        "__vt__29ListNode<17InteractableActor>"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__11MapMainPass": "lbl_802991AC",
+        "__vt__10MapObjects": "lbl_802991C0"
+      },
+      "imports": {
+        "__dt__11MapMainPassFv": "fn_8001A0B0",
+        "Draw__11MapMainPassFUl": "DrawMapObstaclePass",
+        "__dt__10MapObjectsFv": "DestroyMapObjects",
+        "BeginUpdate__10MapObjectsFUl": "fn_800182E4",
+        "EndUpdate__10MapObjectsFUl": "EndMapObjectsUpdate",
+        "Tick__10MapObjectsFUl": "TickMapObjects",
+        "@24@__dt__10MapObjectsFv": "fn_8001A7B4",
+        "@24@Draw__10MapObjectsFUl": "fn_8001A7AC",
+        "@48@__dt__10MapObjectsFv": "fn_8001A7C4",
+        "@48@LateUpdate__10MapObjectsFUl": "fn_8001A7BC",
+        "@72@__dt__10MapObjectsFv": "fn_8001A7CC",
+        "@76@__dt__10MapObjectsFv": "fn_8001A7E4",
+        "@76@Open__10MapObjectsFv": "fn_8001A7DC",
+        "@76@Close__10MapObjectsFv": "fn_8001A7D4",
+        "LateUpdate__10MapObjectsFUl": "LateUpdateMapObjects",
+        "Draw__10MapObjectsFUl": "DrawMapObjects",
+        "Open__10MapObjectsFv": "BindMapObjectPalette",
+        "Close__10MapObjectsFv": "ClearMapObjectPalette",
+        "__dt__29ListNode<17InteractableActor>Fv": "fn_80015334"
+      },
+      "pooled_data": true,
+      "weak_exports": {
+        "__vt__29ListNode<17InteractableActor>": "lbl_802982A4"
+      }
+    },
+    "MapCollisionTables": {
+      "symbols": [
+        "__vt__34IntrusiveList<17InteractableActor>",
+        "__vt__14FieldActorList",
+        "__vt__8ObjectId",
+        "__vt__13CollisionTree"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__34IntrusiveList<17InteractableActor>": "lbl_802992E4",
+        "__vt__14FieldActorList": "lbl_802992F0",
+        "__vt__8ObjectId": "lbl_802992FC",
+        "__vt__13CollisionTree": "lbl_80299308"
+      },
+      "imports": {
+        "__dt__34IntrusiveList<17InteractableActor>Fv": "fn_8001A3C8",
+        "__dt__14FieldActorListFv": "fn_8001A668",
+        "__dt__8ObjectIdFv": "fn_80019F88",
+        "__dt__13CollisionTreeFv": "fn_80019EAC"
+      }
+    },
+    "MapGeometryTables": {
+      "symbols": [
+        "__vt__17GeometryTable<25>",
+        "__vt__17GeometryTable<27>",
+        "__vt__13ColorPassBase"
+      ],
+      "align": {
+        ".data": 4
+      },
+      "exports": {
+        "__vt__17GeometryTable<25>": "lbl_80299320",
+        "__vt__17GeometryTable<27>": "lbl_8029932C",
+        "__vt__13ColorPassBase": "lbl_80299338"
+      },
+      "imports": {
+        "__dt__17GeometryTable<25>Fv": "fn_80019FD0",
+        "__dt__17GeometryTable<27>Fv": "fn_8001A038",
+        "__dt__13ColorPassBaseFv": "fn_8001A764",
+        "Begin__13ColorPassBaseFv": "BeginDrawModifier",
+        "End__13ColorPassBaseFv": "EndDrawModifier"
+      }
+    },
+    "MapObjectsStorage": {
+      "symbols": [
+        "mapObjectModels",
+        "lbl_802E9038",
+        "@1188",
+        ".sbss",
+        "@1192",
+        "@617"
+      ],
+      "align": {
+        ".bss": 4,
+        "@1188": 4,
+        ".sbss": 4,
+        ".sdata2": 4
+      },
+      "exports": {
+        "@1188": "lbl_802E9044",
+        "@1192": "lbl_80349F70",
+        "@617": "lbl_80349F74"
+      }
+    }
+  }
+}

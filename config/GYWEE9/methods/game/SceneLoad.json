@@ -1,0 +1,53 @@
+{
+  "source": "game/SceneLoad.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "SceneLoad": {
+      "symbols": [
+        "Load__15SceneControllerFi"
+      ],
+      "imports": {
+        "...data.0": "directions_802C9A60",
+        "__ct__10WorldStateFv": "fn_8000D250",
+        "__ct__9WorldModeFv": "fn_8000F7A4",
+        "__ct__6Scene1Fv": "ConstructShutdownScene",
+        "__ct__6Scene4FUl": "fn_80013F60",
+        "__ct__7Scene17Fii": "fn_800E0250"
+      }
+    },
+    "SceneLoadFiles": {
+      "symbols": [
+        "@263",
+        "@264",
+        "@265",
+        "@266",
+        "__vt__25ListNode<13ScheduledTask>",
+        "__vt__19ListNode<8DrawTask>",
+        "__vt__22ListNode<10UpdateTask>",
+        "__vt__11TaskControl",
+        "__vt__4Task",
+        "__vt__9WorldMode"
+      ],
+      "exports": {
+        "@263": "lbl_802C9A90"
+      },
+      "weak_exports": {
+        "__vt__9WorldMode": "lbl_80297CF8"
+      },
+      "imports": {
+        "__dt__9WorldModeFv": "fn_8000FA78"
+      },
+      "align": {
+        ".data": 4,
+        "@264": 4,
+        "@265": 4,
+        "@266": 4,
+        "__vt__25ListNode<13ScheduledTask>": 4
+      },
+      "pooled_data": true
+    }
+  }
+}

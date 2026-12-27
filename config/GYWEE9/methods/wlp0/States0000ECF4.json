@@ -1,0 +1,17 @@
+{
+  "source": "wlp0/methods/States0000ECF4.cpp",
+  "units": {
+    "States_0000ECF4": {
+      "symbols": [
+        "EnterDrinkPlayerState"
+      ],
+      "imports": {
+        "objectSyoDrinkTable0": "lbl_1_data_14E0"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

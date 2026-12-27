@@ -1,0 +1,20 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/card/CARDWrite.c",
+  "units": {
+    "CARDWrite": {
+      "symbols": [
+        "WriteCallback",
+        "EraseCallback",
+        "CARDWriteAsync",
+        "CARDWrite"
+      ],
+      "exports": {
+        "WriteCallback": "WriteCallback_801CA4A8",
+        "EraseCallback": "EraseCallback_801CA618"
+      },
+      "imports": {
+        "__CARDBlock": "lbl_803188E0"
+      }
+    }
+  }
+}

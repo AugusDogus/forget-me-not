@@ -1,0 +1,79 @@
+{
+  "source": "shared/methods/Logic80384FEC.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_0002404C": {
+      "symbols": [
+        "StartMiniFacilityAnimation"
+      ],
+      "imports": {
+        "@56": "lbl_1_rodata_1E94",
+        "DestroyPackedValue": "__dt__11PackedValueFv"
+      }
+    },
+    "Logic_000247F0": {
+      "symbols": [
+        "RequestMiniLivingScene"
+      ]
+    },
+    "Logic_00025090": {
+      "symbols": [
+        "UpdateMiniTelevisionSession"
+      ],
+      "imports": {
+        "@136": "lbl_1_rodata_1EC0",
+        "@149": "lbl_1_rodata_1EA8",
+        "miniObjectFacilityTable": "lbl_1_data_63F0"
+      }
+    },
+    "Logic_0002715C": {
+      "symbols": [
+        "StartMiniDepositAnimation"
+      ],
+      "imports": {
+        "@56": "lbl_1_rodata_1E94",
+        "DestroyPackedValue": "__dt__11PackedValueFv"
+      }
+    },
+    "Logic_000271F8": {
+      "symbols": [
+        "ReverseMiniDepositAnimation"
+      ],
+      "imports": {
+        "@79": "lbl_1_rodata_1E90",
+        "DestroyPackedValue": "__dt__11PackedValueFv"
+      }
+    },
+    "Logic_00027E78": {
+      "symbols": [
+        "ReverseMiniLivestockProductAnimation"
+      ],
+      "imports": {
+        "@91": "lbl_1_rodata_1EFC",
+        "DestroyPackedValue": "__dt__11PackedValueFv"
+      }
+    },
+    "FacilityPromptColor": {
+      "symbols": [
+        "@136"
+      ],
+      "exports": {
+        "@136": "lbl_1_rodata_1EC0"
+      }
+    },
+    "FacilityPromptOffset": {
+      "symbols": [
+        "@91"
+      ],
+      "exports": {
+        "@91": "lbl_1_rodata_1EFC"
+      },
+      "align": {
+        ".rodata": 4
+      }
+    }
+  }
+}

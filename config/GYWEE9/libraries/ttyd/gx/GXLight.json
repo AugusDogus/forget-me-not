@@ -1,0 +1,93 @@
+{
+  "source": "libs/ttyd/libs/dolsdk2004/src/gx/GXLight.c",
+  "units": {
+    "GXLight_801CF030": {
+      "symbols": [
+        "GXInitLightAttn"
+      ]
+    },
+    "GXLight_801CF04C": {
+      "symbols": [
+        "GXInitLightSpot"
+      ],
+      "imports": {
+        "@47": "lbl_8034BF28",
+        "@48": "lbl_8034BF2C",
+        "@49": "lbl_8034BF30",
+        "@50": "lbl_8034BF34",
+        "cosf": "fn_80226FB4",
+        "@58": "jumptable_802E1DD0",
+        "@51": "lbl_8034BF38",
+        "@52": "lbl_8034BF3C",
+        "@53": "lbl_8034BF40",
+        "@54": "lbl_8034BF44",
+        "@55": "lbl_8034BF48",
+        "@56": "lbl_8034BF4C",
+        "@57": "lbl_8034BF50"
+      }
+    },
+    "GXLight_801CF2D8": {
+      "symbols": [
+        "GXInitSpecularDir"
+      ],
+      "imports": {
+        "@53": "lbl_8034BF40",
+        "@47": "lbl_8034BF28",
+        "@90": "lbl_8034BF58",
+        "@91": "lbl_8034BF60",
+        "@92": "lbl_8034BF68"
+      }
+    },
+    "GXLight_data_802E1DD0": {
+      "symbols": [
+        "@58"
+      ],
+      "exports": {
+        "@58": "jumptable_802E1DD0"
+      }
+    },
+    "GXLight_sdata2_8034BF28": {
+      "symbols": [
+        "@47",
+        "@48",
+        "@49",
+        "@50",
+        "@51",
+        "@52",
+        "@53",
+        "@54",
+        "@55",
+        "@56",
+        "@57"
+      ],
+      "exports": {
+        "@47": "lbl_8034BF28",
+        "@48": "lbl_8034BF2C",
+        "@49": "lbl_8034BF30",
+        "@50": "lbl_8034BF34",
+        "@51": "lbl_8034BF38",
+        "@52": "lbl_8034BF3C",
+        "@53": "lbl_8034BF40",
+        "@54": "lbl_8034BF44",
+        "@55": "lbl_8034BF48",
+        "@56": "lbl_8034BF4C",
+        "@57": "lbl_8034BF50"
+      }
+    },
+    "GXLight_sdata2_8034BF58": {
+      "symbols": [
+        "@90",
+        "@91",
+        "@92"
+      ],
+      "exports": {
+        "@90": "lbl_8034BF58",
+        "@91": "lbl_8034BF60",
+        "@92": "lbl_8034BF68"
+      }
+    }
+  },
+  "extra_cflags": [
+    "-fp_contract off"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "source": "libs/pikmin2/src/Dolphin/os/OSAlarm.c",
+  "units": {
+    "OSAlarm": {
+      "symbols": [
+        "OSInitAlarm",
+        "OSCreateAlarm",
+        "InsertAlarm",
+        "OSSetAlarm",
+        "OSCancelAlarm",
+        "DecrementerExceptionCallback",
+        "DecrementerExceptionHandler",
+        "OnReset"
+      ],
+      "exports": {
+        "OnReset": "OnReset"
+      },
+      "imports": {
+        "AlarmQueue": "AlarmQueue",
+        "ResetFunctionInfo": "ResetFunctionInfo_802DFE80"
+      }
+    },
+    "OSAlarm_data_802DFE80": {
+      "symbols": [
+        "ResetFunctionInfo"
+      ],
+      "exports": {
+        "ResetFunctionInfo": "ResetFunctionInfo_802DFE80"
+      },
+      "imports": {
+        "OnReset": "OnReset"
+      }
+    },
+    "OSAlarm_sbss_80349600": {
+      "symbols": [
+        "AlarmQueue"
+      ],
+      "exports": {
+        "AlarmQueue": "AlarmQueue"
+      }
+    }
+  }
+}

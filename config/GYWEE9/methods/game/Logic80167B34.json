@@ -1,0 +1,41 @@
+{
+  "source": "game/methods/Logic80167B34.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned",
+    "-fp_contract off"
+  ],
+  "units": {
+    "Logic_80167B34": {
+      "symbols": [
+        "CheckDogActorReactions"
+      ],
+      "imports": {
+        "@150": "lbl_8034B898",
+        "@151": "lbl_8034B878",
+        "@152": "lbl_8034B8A0",
+        "@153": "lbl_8034B8A8",
+        "@154": "lbl_8034B888",
+        "@155": "lbl_8034B88C"
+      }
+    },
+    "Constants_8034B898": {
+      "symbols": [
+        "@150"
+      ],
+      "exports": {
+        "@150": "lbl_8034B898"
+      }
+    },
+    "Constants_8034B8A0": {
+      "symbols": [
+        "@152",
+        "@153"
+      ],
+      "exports": {
+        "@152": "lbl_8034B8A0",
+        "@153": "lbl_8034B8A8"
+      }
+    }
+  }
+}

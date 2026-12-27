@@ -1,0 +1,224 @@
+{
+  "source": "wlp0/methods/Destroy0000.cpp",
+  "units": {
+    "Destroy_00001934": {
+      "symbols": [
+        "__dt__11Class_1_2A0Fv",
+        "__dt__11Class_1_2C0Fv",
+        "__dt__11Class_1_2E0Fv"
+      ],
+      "imports": {
+        "__vt__11Class_1_2B4": "lbl_1_data_2B4",
+        "__vt__11Class_1_2A0": "lbl_1_data_2A0",
+        "__vt__11Class_1_2D4": "lbl_1_data_2D4",
+        "__vt__11Class_1_2C0": "lbl_1_data_2C0",
+        "__vt__11Class_1_2FC": "lbl_1_data_2FC",
+        "__vt__11Class_1_2E0": "lbl_1_data_2E0"
+      },
+      "exports": {
+        "__dt__11Class_1_2A0Fv": "fn_1_1934",
+        "__dt__11Class_1_2C0Fv": "fn_1_19A0",
+        "__dt__11Class_1_2E0Fv": "fn_1_1A0C"
+      }
+    },
+    "Destroy_00001C30": {
+      "symbols": [
+        "__dt__11Class_1_294Fv",
+        "__dt__11Class_1_2B4Fv",
+        "__dt__11Class_1_2D4Fv",
+        "__dt__11Class_1_2FCFv"
+      ],
+      "imports": {
+        "__vt__11Class_1_294": "lbl_1_data_294",
+        "__vt__11Class_1_2B4": "lbl_1_data_2B4",
+        "__vt__11Class_1_2D4": "lbl_1_data_2D4",
+        "__vt__11Class_1_2FC": "lbl_1_data_2FC"
+      },
+      "exports": {
+        "__dt__11Class_1_294Fv": "fn_1_1C30",
+        "__dt__11Class_1_2B4Fv": "fn_1_1C78",
+        "__dt__11Class_1_2D4Fv": "fn_1_1CD4",
+        "__dt__11Class_1_2FCFv": "fn_1_1D30"
+      }
+    },
+    "Destroy_00002154": {
+      "symbols": [
+        "__dt__11Class_1_328Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802CA0E4": "lbl_802CA0E4",
+        "__vt__11Class_1_328": "lbl_1_data_328"
+      },
+      "exports": {
+        "__dt__11Class_1_328Fv": "fn_1_2154"
+      }
+    },
+    "Destroy_0000233C": {
+      "symbols": [
+        "__dt__11Class_1_308Fv"
+      ],
+      "imports": {
+        "__vt__11Class_1_308": "lbl_1_data_308"
+      },
+      "exports": {
+        "__dt__11Class_1_308Fv": "fn_1_233C"
+      }
+    },
+    "Destroy_00003FD4": {
+      "symbols": [
+        "__dt__11Class_1_668Fv",
+        "__vt__11Class_1_668"
+      ],
+      "exports": {
+        "__dt__11Class_1_668Fv": "fn_1_3FD4",
+        "__vt__11Class_1_668": "lbl_1_data_668"
+      },
+      "imports": {
+        "Update__11Class_1_668FP10StateEvent": "DefaultMinigameSceneUpdate",
+        "fn_1_401C__11Class_1_668Fv": "fn_1_401C",
+        "fn_1_4020__11Class_1_668Fv": "fn_1_4020"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Destroy_00006AC8": {
+      "symbols": [
+        "__dt__11Class_1_98CFv",
+        "__dt__11Class_1_998Fv",
+        "__dt__11Class_1_9B0Fv",
+        "__dt__11Class_1_9BCFv",
+        "__dt__11Class_1_A2CFv",
+        "__dt__11Class_1_A38Fv",
+        "__dt__11Class_1_A50Fv",
+        "__dt__11Class_1_A5CFv"
+      ],
+      "imports": {
+        "__vt__11Class_1_98C": "lbl_1_data_98C",
+        "__vt__11Class_1_998": "lbl_1_data_998",
+        "__vt__11Class_1_9B0": "lbl_1_data_9B0",
+        "__vt__11Class_1_9BC": "lbl_1_data_9BC",
+        "__vt__11Class_1_A2C": "lbl_1_data_A2C",
+        "__vt__11Class_1_A38": "lbl_1_data_A38",
+        "__vt__11Class_1_A50": "boardEdgeListNodeVtable",
+        "__vt__11Class_1_A5C": "lbl_1_data_A5C"
+      },
+      "exports": {
+        "__dt__11Class_1_98CFv": "fn_1_6AC8",
+        "__dt__11Class_1_998Fv": "fn_1_6B24",
+        "__dt__11Class_1_9B0Fv": "fn_1_6BB8",
+        "__dt__11Class_1_9BCFv": "fn_1_6C14",
+        "__dt__11Class_1_A2CFv": "fn_1_6CA8",
+        "__dt__11Class_1_A38Fv": "fn_1_6D04",
+        "__dt__11Class_1_A50Fv": "fn_1_6D98",
+        "__dt__11Class_1_A5CFv": "fn_1_6DF4"
+      }
+    },
+    "Destroy_000076E4": {
+      "symbols": [
+        "__dt__11Class_1_A44Fv",
+        "__dt__11Class_1_A20Fv",
+        "__dt__11Class_1_A14Fv",
+        "__dt__11Class_1_A68Fv"
+      ],
+      "imports": {
+        "__vt__11Class_1_A2C": "lbl_1_data_A2C",
+        "__vt__11Class_1_A38": "lbl_1_data_A38",
+        "__vt__11Class_1_A44": "lbl_1_data_A44",
+        "__vt__11Class_1_A20": "lbl_1_data_A20",
+        "__vt__11Class_1_A50": "boardEdgeListNodeVtable",
+        "__vt__11Class_1_A14": "lbl_1_data_A14",
+        "__vt__11Class_1_A5C": "lbl_1_data_A5C",
+        "__vt__11Class_1_A68": "lbl_1_data_A68"
+      },
+      "exports": {
+        "__dt__11Class_1_A44Fv": "DestroyBoardBorderList",
+        "__dt__11Class_1_A20Fv": "DestroyBoardBorderLink",
+        "__dt__11Class_1_A14Fv": "DestroyBoardEdgeLink",
+        "__dt__11Class_1_A68Fv": "fn_1_7860"
+      }
+    },
+    "BoardEdgeTables": {
+      "symbols": [
+        "__vt__11Class_1_A14",
+        "__vt__11Class_1_A20",
+        "__vt__11Class_1_A2C",
+        "__vt__11Class_1_A38",
+        "__vt__11Class_1_A44",
+        "__vt__11Class_1_A50",
+        "__vt__11Class_1_A5C",
+        "__vt__11Class_1_A68"
+      ],
+      "exports": {
+        "__vt__11Class_1_A14": "lbl_1_data_A14",
+        "__vt__11Class_1_A20": "lbl_1_data_A20",
+        "__vt__11Class_1_A2C": "lbl_1_data_A2C",
+        "__vt__11Class_1_A38": "lbl_1_data_A38",
+        "__vt__11Class_1_A44": "lbl_1_data_A44",
+        "__vt__11Class_1_A50": "boardEdgeListNodeVtable",
+        "__vt__11Class_1_A5C": "lbl_1_data_A5C",
+        "__vt__11Class_1_A68": "lbl_1_data_A68"
+      },
+      "imports": {
+        "__dt__11Class_1_A14Fv": "DestroyBoardEdgeLink",
+        "__dt__11Class_1_A20Fv": "DestroyBoardBorderLink",
+        "__dt__11Class_1_A2CFv": "fn_1_6CA8",
+        "__dt__11Class_1_A38Fv": "fn_1_6D04",
+        "__dt__11Class_1_A44Fv": "DestroyBoardBorderList",
+        "__dt__11Class_1_A50Fv": "fn_1_6D98",
+        "__dt__11Class_1_A5CFv": "fn_1_6DF4",
+        "__dt__11Class_1_A68Fv": "fn_1_7860"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "CommonTaskTables": {
+      "symbols": [
+        "__vt__11Class_1_294",
+        "__vt__11Class_1_2A0",
+        "__vt__11Class_1_2B4",
+        "__vt__11Class_1_2C0",
+        "__vt__11Class_1_2D4",
+        "__vt__11Class_1_2E0",
+        "__vt__11Class_1_2FC",
+        "__vt__11Class_1_308",
+        "__vt__11Class_1_328"
+      ],
+      "exports": {
+        "__vt__11Class_1_294": "lbl_1_data_294",
+        "__vt__11Class_1_2A0": "lbl_1_data_2A0",
+        "__vt__11Class_1_2B4": "lbl_1_data_2B4",
+        "__vt__11Class_1_2C0": "lbl_1_data_2C0",
+        "__vt__11Class_1_2D4": "lbl_1_data_2D4",
+        "__vt__11Class_1_2E0": "lbl_1_data_2E0",
+        "__vt__11Class_1_2FC": "lbl_1_data_2FC",
+        "__vt__11Class_1_308": "lbl_1_data_308",
+        "__vt__11Class_1_328": "lbl_1_data_328"
+      },
+      "imports": {
+        "__dt__11Class_1_294Fv": "fn_1_1C30",
+        "__dt__11Class_1_2A0Fv": "fn_1_1934",
+        "Unlink__11Class_1_2A0Fv": "UnlinkMinigameUpdateTask",
+        "LateUpdate__11Class_1_2A0FUl": "DefaultMinigameLateUpdate",
+        "__dt__11Class_1_2B4Fv": "fn_1_1C78",
+        "__dt__11Class_1_2C0Fv": "fn_1_19A0",
+        "Unlink__11Class_1_2C0Fv": "UnlinkMinigameDrawTask",
+        "Draw__11Class_1_2C0FUl": "DefaultMinigameTaskDraw",
+        "__dt__11Class_1_2D4Fv": "fn_1_1CD4",
+        "__dt__11Class_1_2E0Fv": "fn_1_1A0C",
+        "Unlink__11Class_1_2E0Fv": "UnlinkMinigameScheduledTask",
+        "EndUpdate__11Class_1_2E0FUl": "DefaultMinigameEndUpdate",
+        "Tick__11Class_1_2E0FUl": "DefaultMinigameTaskTick",
+        "__dt__11Class_1_2FCFv": "fn_1_1D30",
+        "__dt__11Class_1_308Fv": "fn_1_233C",
+        "fn_1_2384__11Class_1_308Fv": "fn_1_2384",
+        "__dt__11Class_1_328Fv": "fn_1_2154",
+        "Draw__14Class_802CA0E4FP3Agc": "fn_801827AC"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  }
+}

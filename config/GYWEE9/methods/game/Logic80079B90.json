@@ -1,0 +1,80 @@
+{
+  "source": "game/methods/Logic80079B90.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80079B90": {
+      "symbols": [
+        "CheckResident9MapSound"
+      ]
+    },
+    "Logic_8007AAA0": {
+      "symbols": [
+        "FinishResidentActionsForSceneExit"
+      ],
+      "imports": {
+        "__vc__12ResidentMaskFUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "Logic_8007AD00": {
+      "symbols": [
+        "SetResident4Bedtime"
+      ],
+      "imports": {
+        "__ct__17ResidentLocationsFl": "ConstructResidentLocations",
+        "Default__17ResidentLocationsCFv": "GetResidentHome",
+        "Location__15DefaultLocationCFv": "GetResidentHomeLocation",
+        "__vt__15DefaultLocation": "lbl_802A8E6C",
+        "__vt__17ResidentLocations": "lbl_802A8E60"
+      }
+    },
+    "Logic_8007AE50": {
+      "symbols": [
+        "InitializeChapterResidents"
+      ]
+    },
+    "Logic_8007AEBC": {
+      "symbols": [
+        "ClearResidentLookTarget"
+      ]
+    },
+    "Logic_8007B058": {
+      "symbols": [
+        "TryReserveResidentRoute"
+      ],
+      "imports": {
+        "__vc__12ResidentMaskFUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "Logic_8007B160": {
+      "symbols": [
+        "ReleaseResidentRouteReservation"
+      ],
+      "imports": {
+        "__vc__12ResidentMaskFUl": "__vc__12PriorityMaskFUl"
+      }
+    },
+    "Logic_8007B2D4": {
+      "symbols": [
+        "CanAnimateResidentDialogue"
+      ]
+    },
+    "Logic_8007B320": {
+      "symbols": [
+        "CanStartResidentDialogue"
+      ]
+    },
+    "Logic_8007B36C": {
+      "symbols": [
+        "GetResidentActionState"
+      ]
+    },
+    "Logic_8007B3B8": {
+      "symbols": [
+        "GetResidentExpression"
+      ]
+    }
+  }
+}

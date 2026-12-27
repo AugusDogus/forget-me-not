@@ -1,0 +1,152 @@
+{
+  "source": "game/methods/Handlers80032348.cpp",
+  "units": {
+    "Handlers_80032348": {
+      "symbols": [
+        "TryStowHeldItem"
+      ],
+      "imports": {
+        "HasRucksackItem": "HasItem__8RucksackCFl",
+        "CanChangeRucksackItem": "CanChange__8RucksackCFll",
+        "HasRucksackSpace": "HasSpace__8RucksackCFv"
+      }
+    },
+    "Handlers_800336C0": {
+      "symbols": [
+        "FinishPlayerItemPickup"
+      ]
+    },
+    "Handlers_80034234": {
+      "symbols": [
+        "StowPlayerItemBeforeShortcut"
+      ],
+      "imports": {
+        "ChangeRucksackItem": "Change__8RucksackFlll"
+      }
+    },
+    "Handlers_80034368": {
+      "symbols": [
+        "FinishPlayerItemStow"
+      ],
+      "imports": {
+        "ChangeRucksackItem": "Change__8RucksackFlll"
+      }
+    },
+    "Handlers_80034448": {
+      "symbols": [
+        "FinishPlayerItemEquip"
+      ]
+    },
+    "Handlers_80034594": {
+      "symbols": [
+        "CompletePlayerShortRestMotion"
+      ]
+    },
+    "Handlers_80034604": {
+      "symbols": [
+        "StartPlayerShortRestFade"
+      ],
+      "imports": {
+        "@112": "lbl_8034A208",
+        "StartScreenFadeBetweenColors": "Start__10ScreenFadeF8_GXColor8_GXColorfbb",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Handlers_80034650": {
+      "symbols": [
+        "RequestPlayerShortRestScene"
+      ],
+      "imports": {
+        "RequestSceneChange": "Request__15SceneControllerFib",
+        "IsScreenFading": "IsFading__10ScreenFadeCFv",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Handlers_8003484C": {
+      "symbols": [
+        "FinishPlayerItemConsumption"
+      ]
+    },
+    "Handlers_80034928": {
+      "symbols": [
+        "RequestPlayerRucksackAfterFade"
+      ],
+      "imports": {
+        "RequestSceneChange": "Request__15SceneControllerFib",
+        "IsScreenFading": "IsFading__10ScreenFadeCFv",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Handlers_80034968": {
+      "symbols": [
+        "RequestPlayerMapMenuAfterFade"
+      ],
+      "imports": {
+        "RequestSceneChange": "Request__15SceneControllerFib",
+        "IsScreenFading": "IsFading__10ScreenFadeCFv",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Handlers_8003504C": {
+      "symbols": [
+        "AdvanceAfterAnimalCallMotion"
+      ]
+    },
+    "Handlers_80035094": {
+      "symbols": [
+        "FadeOutAnimalCallCloseUp"
+      ],
+      "imports": {
+        "@160": "lbl_8034A218",
+        "StartScreenFadeBetweenColors": "Start__10ScreenFadeF8_GXColor8_GXColorfbb",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Handlers_80035450": {
+      "symbols": [
+        "FinishPlayerCallInPlace"
+      ]
+    },
+    "Handlers_80035894": {
+      "symbols": [
+        "MaintainPlayerDialogueGaze"
+      ],
+      "imports": {
+        "@184": "lbl_8034A210"
+      }
+    },
+    "Handlers_80037A4C": {
+      "symbols": [
+        "FinishPlayerItemToss"
+      ]
+    },
+    "Constants_8034A208": {
+      "symbols": [
+        "@112"
+      ],
+      "exports": {
+        "@112": "lbl_8034A208"
+      }
+    },
+    "Constants_8034A210": {
+      "symbols": [
+        "@184"
+      ],
+      "exports": {
+        "@184": "lbl_8034A210"
+      }
+    },
+    "Constants_8034A218": {
+      "symbols": [
+        "@160"
+      ],
+      "exports": {
+        "@160": "lbl_8034A218"
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

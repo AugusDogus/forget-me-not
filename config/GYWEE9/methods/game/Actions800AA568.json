@@ -1,0 +1,13 @@
+{
+  "source": "game/methods/Actions800AA568.cpp",
+  "units": {
+    "Actions_800AA568": {
+      "symbols": [
+        "HandleMountedHorseMessage"
+      ]
+    }
+  },
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}

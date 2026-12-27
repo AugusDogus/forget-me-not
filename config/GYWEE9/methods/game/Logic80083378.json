@@ -1,0 +1,131 @@
+{
+  "source": "game/methods/Logic80083378.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_80083378": {
+      "symbols": [
+        "UpdateCommandSlotIcon"
+      ],
+      "imports": {
+        "...rodata.0": "lbl_8024F638",
+        "@145": "lbl_8034A5F0",
+        "@139": "lbl_8034A5D8",
+        "@140": "lbl_8034A5E0",
+        "@141": "lbl_8034A5E4",
+        "@142": "lbl_8034A5E8",
+        "@143": "lbl_8034A5EC"
+      }
+    },
+    "Logic_800835E0": {
+      "symbols": [
+        "UpdateSelectedCommandIcon"
+      ],
+      "imports": {
+        "...rodata.0": "lbl_8024F638",
+        "@145": "lbl_8034A5F0",
+        "@139": "lbl_8034A5D8",
+        "@140": "lbl_8034A5E0",
+        "@141": "lbl_8034A5E4",
+        "@174": "lbl_8034A5F8",
+        "@175": "lbl_8034A5FC"
+      }
+    },
+    "Logic_80083814": {
+      "symbols": [
+        "AdvanceCommandSlotAnimations"
+      ]
+    },
+    "Logic_800838D8": {
+      "symbols": [
+        "DrawCommandSlots"
+      ]
+    },
+    "Logic_80086044": {
+      "symbols": [
+        "__ct__16ScreenProjectionFv"
+      ],
+      "imports": {
+        "__vt__16ScreenProjection": "lbl_802ABA5C"
+      }
+    },
+    "Logic_8008626C": {
+      "symbols": [
+        "InitializeScreenProjection"
+      ],
+      "imports": {
+        "@145": "lbl_8034A660"
+      }
+    },
+    "Logic_80086368": {
+      "symbols": [
+        "__dt__16ScreenProjectionFv"
+      ],
+      "exports": {
+        "__dt__16ScreenProjectionFv": "fn_80086368"
+      },
+      "imports": {
+        "__vt__16ScreenProjection": "lbl_802ABA5C",
+        "Detach__22ListNode<10UpdateTask>Fv": "Detach_UpdateTask",
+        "Detach__19ListNode<8DrawTask>Fv": "Detach_DrawTask",
+        "Detach__25ListNode<13ScheduledTask>Fv": "Detach_ScheduledTask"
+      }
+    },
+    "Logic_8008660C": {
+      "symbols": [
+        "@24@Draw__16ScreenProjectionFUl",
+        "@24@__dt__16ScreenProjectionFv",
+        "@48@LateUpdate__16ScreenProjectionFUl",
+        "@48@__dt__16ScreenProjectionFv",
+        "@72@__dt__16ScreenProjectionFv",
+        "Tick__16ScreenProjectionFUl",
+        "EndUpdate__16ScreenProjectionFUl",
+        "__vt__16ScreenProjection"
+      ],
+      "exports": {
+        "__vt__16ScreenProjection": "lbl_802ABA5C"
+      },
+      "imports": {
+        "Draw__16ScreenProjectionFUl": "DispatchScreenProjectionDraw",
+        "__dt__16ScreenProjectionFv": "fn_80086368",
+        "LateUpdate__16ScreenProjectionFUl": "ApplyScreenProjection",
+        "BeginUpdate__16ScreenProjectionFUl": "QueueScreenProjection"
+      }
+    },
+    "PlayerCommandIcons": {
+      "symbols": [
+        "heightBlock",
+        "normalBlock",
+        "colorBlock",
+        "indexBlock",
+        "@43",
+        "commandGroups",
+        "@116",
+        "@154",
+        "@140",
+        "@141",
+        "@142",
+        "@143",
+        "@145",
+        "@174",
+        "@175"
+      ],
+      "exports": {
+        "heightBlock": "lbl_8024F638",
+        "@43": "lbl_8024F688",
+        "@140": "lbl_8034A5E0",
+        "@141": "lbl_8034A5E4",
+        "@142": "lbl_8034A5E8",
+        "@143": "lbl_8034A5EC",
+        "@145": "lbl_8034A5F0",
+        "@174": "lbl_8034A5F8",
+        "@175": "lbl_8034A5FC"
+      },
+      "align": {
+        "@116": 4
+      }
+    }
+  }
+}

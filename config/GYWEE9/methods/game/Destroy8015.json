@@ -1,0 +1,72 @@
+{
+  "source": "game/methods/Destroy8015.cpp",
+  "units": {
+    "Destroy_801510DC": {
+      "symbols": [
+        "__dt__14Class_802C54C0Fv",
+        "__dt__14Class_802C54A8Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802C54C0": "lbl_802C54C0",
+        "__vt__14Class_802C54A8": "lbl_802C54A8"
+      },
+      "exports": {
+        "__dt__14Class_802C54C0Fv": "fn_801510DC",
+        "__dt__14Class_802C54A8Fv": "fn_80151138"
+      }
+    },
+    "Destroy_801513B8": {
+      "symbols": [
+        "__dt__14Class_802C54D0Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802C54D0": "lbl_802C54D0"
+      },
+      "exports": {
+        "__dt__14Class_802C54D0Fv": "fn_801513B8"
+      }
+    },
+    "Destroy_80151E70": {
+      "symbols": [
+        "__dt__14Class_802C55E0Fv"
+      ],
+      "imports": {
+        "__vt__14Class_80297B38": "__vt__10PackedBits",
+        "__vt__14Class_80297B2C": "__vt__10BitMask<3>",
+        "__vt__14Class_802C55E0": "lbl_802C55E0",
+        "DestroyPackedArray": "__dt__11PackedArrayFv"
+      },
+      "exports": {
+        "__dt__14Class_802C55E0Fv": "fn_80151E70"
+      }
+    },
+    "Destroy_80153D1C": {
+      "symbols": [
+        "__dt__14Class_802C58C8Fv",
+        "__dt__14Class_802C5810Fv"
+      ],
+      "imports": {
+        "__vt__14Class_802C58C8": "lbl_802C58C8",
+        "__vt__14Class_802C5810": "lbl_802C5810"
+      },
+      "exports": {
+        "__dt__14Class_802C58C8Fv": "fn_80153D1C",
+        "__dt__14Class_802C5810Fv": "fn_80153D78"
+      }
+    },
+    "WindEffectTable": {
+      "symbols": [
+        "__vt__14Class_802C54D0"
+      ],
+      "exports": {
+        "__vt__14Class_802C54D0": "lbl_802C54D0"
+      },
+      "imports": {
+        "__dt__14Class_802C54D0Fv": "fn_801513B8"
+      },
+      "align": {
+        ".data": 8
+      }
+    }
+  }
+}

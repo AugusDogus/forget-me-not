@@ -1,0 +1,96 @@
+{
+  "source": "game/methods/Logic801320C0.cpp",
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ],
+  "units": {
+    "Logic_801320C0": {
+      "symbols": [
+        "__ct__12UpgradeOrderFv"
+      ],
+      "exports": {
+        "__ct__12UpgradeOrderFv": "fn_801320C0"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__12UpgradeOrder": "lbl_802C1830"
+      }
+    },
+    "Logic_80132118": {
+      "symbols": [
+        "__dt__12UpgradeOrderFv",
+        "__vt__12UpgradeOrder"
+      ],
+      "exports": {
+        "__dt__12UpgradeOrderFv": "DestroyUpgradeOrder",
+        "__vt__12UpgradeOrder": "lbl_802C1830"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "Serialize__12UpgradeOrderFPv": "SerializeUpgradeOrder",
+        "@16@4@__dt__12UpgradeOrderFv": "fn_80132470",
+        "@16@4@Serialize__12UpgradeOrderFPv": "fn_8013245C"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_80132288": {
+      "symbols": [
+        "TickFacilityUpgrade"
+      ]
+    },
+    "Logic_80132B50": {
+      "symbols": [
+        "GetOrderNoticeAnimalId"
+      ]
+    },
+    "Logic_80132D70": {
+      "symbols": [
+        "__ct__12PendingOrderFv"
+      ],
+      "exports": {
+        "__ct__12PendingOrderFv": "fn_80132D70"
+      },
+      "imports": {
+        "__vt__9SaveEntry": "saveRecordVTable",
+        "__vt__12PendingOrder": "lbl_802C19B0"
+      }
+    },
+    "Logic_80132DE8": {
+      "symbols": [
+        "__dt__12PendingOrderFv"
+      ],
+      "exports": {
+        "__dt__12PendingOrderFv": "DestroyPendingOrder"
+      },
+      "imports": {
+        "__vt__12PendingOrder": "lbl_802C19B0",
+        "__vt__9SaveEntry": "saveRecordVTable"
+      }
+    },
+    "PendingOrderVtable": {
+      "symbols": [
+        "__vt__12PendingOrder"
+      ],
+      "exports": {
+        "__vt__12PendingOrder": "lbl_802C19B0"
+      },
+      "imports": {
+        "__dt__12PendingOrderFv": "DestroyPendingOrder",
+        "Serialize__12PendingOrderFPv": "SerializePendingAnimalOrder",
+        "@32@4@__dt__12PendingOrderFv": "fn_801368BC",
+        "@32@4@Serialize__12PendingOrderFPv": "fn_801368A8"
+      },
+      "align": {
+        ".data": 4
+      }
+    },
+    "Logic_801323A4": {
+      "symbols": [
+        "QueueFacilityUpgradeEvent"
+      ]
+    }
+  }
+}

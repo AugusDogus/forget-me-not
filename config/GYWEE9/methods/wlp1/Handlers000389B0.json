@@ -1,0 +1,87 @@
+{
+  "source": "wlp1/methods/Handlers000389B0.cpp",
+  "units": {
+    "Handlers_000389B0": {
+      "symbols": [
+        "CheckCardMenuLoadSlot"
+      ]
+    },
+    "Handlers_00038A9C": {
+      "symbols": [
+        "PromptCardMenuSlotOverwrite"
+      ]
+    },
+    "Handlers_00038B34": {
+      "symbols": [
+        "PrepareCardMenuSlotWrite"
+      ]
+    },
+    "Handlers_00039194": {
+      "symbols": [
+        "UpdateCardMenuDialog"
+      ]
+    },
+    "Handlers_00039488": {
+      "symbols": [
+        "QueueCardTransferGauge",
+        "HandleCardChannelSelection"
+      ]
+    },
+    "Handlers_0003B044": {
+      "symbols": [
+        "HandleCardMenuFileAttributeError"
+      ]
+    },
+    "Handlers_0003DBD8": {
+      "symbols": [
+        "AwaitTitleScreenFadeIn"
+      ],
+      "imports": {
+        "IsScreenFading": "IsFading__10ScreenFadeCFv",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Handlers_0003DFF4": {
+      "symbols": [
+        "FinishTitleScreenFadeOut"
+      ],
+      "imports": {
+        "RequestSceneChange": "Request__15SceneControllerFib",
+        "IsScreenFading": "IsFading__10ScreenFadeCFv",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Handlers_0003E638": {
+      "symbols": [
+        "UpdateLogoScreen"
+      ],
+      "imports": {
+        "@199": "jumptable_2_data_4118"
+      }
+    },
+    "Handlers_0003E874": {
+      "symbols": [
+        "AwaitLogoFadeIn"
+      ],
+      "imports": {
+        "IsScreenFading": "IsFading__10ScreenFadeCFv",
+        "gScreenEffectsAlias": "gScreenEffects"
+      }
+    },
+    "Handlers_0003E638Data": {
+      "symbols": [
+        "@199"
+      ],
+      "exports": {
+        "@199": "jumptable_2_data_4118"
+      },
+      "align": {
+        ".data": 4
+      }
+    }
+  },
+  "compiler": "GC/1.3.2",
+  "extra_cflags": [
+    "-char unsigned"
+  ]
+}
