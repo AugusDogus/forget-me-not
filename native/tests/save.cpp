@@ -17,6 +17,7 @@
 #include "wlp1/SaveSlot.h"
 
 #include <cassert>
+#include <cstddef>
 #include <cstdlib>
 #include <cstring>
 #include <filesystem>
@@ -91,6 +92,10 @@ void populate(SaveGame& save) {
     bird.stress.value = 18;
     std::memcpy(save.names.names[0], "Anna", 5);
     std::memcpy(save.names.names[3], "Farm", 5);
+    // 529 ten-bit entries leave six unused bits in the final byte.
+    auto& quantities = save.ledger.stocks[15].quantities;
+    quantities[Stock::Count - 1] = 1023;
+    quantities.storage[sizeof(quantities.storage) - 1] |= 0xfc;
     save.report.total = 82;
     save.crops[209].seed = 271;
     save.savedFlags[63].value = -2;
@@ -153,6 +158,9 @@ void checkSlot(SaveDataManager& file, SaveGame& restored, int i, s32 used) {
     assert(LoadSaveSlotData(&file, i));
     assert(file.cursor == GetSaveSlotBuffer(&file, i) + used && gClock->ticks == header.ticks);
     assert(restored.spouse == 2 + i && restored.money.amount.value == 3500 + i);
+    const auto& quantities = restored.ledger.stocks[15].quantities;
+    assert(quantities.Get(Stock::Count - 1) == 1023);
+    assert(quantities.storage[sizeof(quantities.storage) - 1] == 0x03);
     assert(restored.report.total == 82 && restored.crops[209].seed == 271);
     assert(restored.cropLedger.timer == 1 && restored.recordPlayer.recordIndex == (i == 0 ? 3 : -1));
     assert(gWind->speed.target == 2 && gWind->direction.target == 7);
@@ -186,6 +194,35 @@ void checkSlot(SaveDataManager& file, SaveGame& restored, int i, s32 used) {
     assert(next && next->id == 15 && next->room == 8 && next->expiry.ticks == 0xffffffff);
     assert(drop && drop->id == 12 && drop->room == 5 && drop->position.z == 30);
     assert(!GetMapItemRecord(&items, 2) && !GetMapDropRecord(&items, 1));
+}
+
+void checkBarnStalls() {
+    SaveGame save;
+    SaveDataManager file;
+    assert(InitializeEmptySaveFile(&file));
+    auto& stalls = save.barn.stalls;
+    stalls[0] = {41, 1, {1, 2, 3}, 0, 2, {4, 5, 6}, {7, 8}};
+    stalls[1].mode = 0; // Empty, even if an older card retained a feeding mode.
+    stalls[2].animal = 66;
+    stalls[3].animal = 67;
+    stalls[3].count = 1;
+    assert(SerializeSaveSlot(&file, 0));
+    assert(SerializeSaveSlot(&file, 1));
+
+    // GYWEE9 WLP1 stall block directly follows the barn feed amount.
+    constexpr int offset = 0x8c5;
+    auto* data = GetSaveSlotBuffer(&file, 0) + offset;
+    const Barn::Stall expected{41, 1, {}, 0, 2, {}, {7, 8}};
+    assert(!std::memcmp(data, &expected, sizeof(expected)));
+    auto* counts = data + offsetof(Barn::Stall, count);
+    counts[sizeof(Barn::Stall)] = 67;
+    counts[2 * sizeof(Barn::Stall)] = 65;
+    assert(LoadSaveSlotData(&file, 0));
+    assert(stalls[1].count == 0 && stalls[2].count == 0 && stalls[3].count == 1);
+    counts[0] = 3;
+    assert(!LoadSaveSlotData(&file, 0));
+    assert(LoadSaveSlotData(&file, 1));
+    assert(!std::memcmp(&stalls[0], &expected, sizeof(expected)));
 }
 
 void checkInvalidRecords(const std::vector<u8>& bytes, int used) {
@@ -255,6 +292,7 @@ int main(int argc, char** argv) {
         file.buffer[GetSaveSlotWriteOffset(&file, slot) + 123] ^= 1;
         assert(!VerifySaveFileChecksum(&file));
     }
+    checkBarnStalls();
     checkInvalidRecords(bytes, used);
     gDayTimer = nullptr;
 }
