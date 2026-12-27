@@ -54,8 +54,19 @@ def choose(candidates):
     return None
 
 
+def source_name(path):
+    return Path(path).with_suffix("").as_posix().rsplit("/src/", 1)[1]
+
+
+def object_symbols(response, files):
+    for line in run("llvm-nm", "--format=posix", "-A", "@" + str(response)).splitlines():
+        path, rest = line.split(": ", 1)
+        symbol, kind, *_ = rest.split()
+        yield source_name(path), symbol, kind
+
+
 class Image:
-    def __init__(self, name, folder):
+    def __init__(self, name, folder, read_symbols=object_symbols):
         self.name = name
         self.units = units(name)
         self.files = {}
@@ -72,8 +83,7 @@ class Image:
         self.cw = set()
         response = folder / f"{name}.objects"
         for line in response.read_text().splitlines():
-            source = line.rsplit("/src/", 1)[1].removesuffix(".o")
-            self.files[source] = Path(line)
+            self.files[source_name(line)] = Path(line)
         if self.files.keys() != self.units.keys():
             raise ValueError(f"Stale object list for {name}. Reconfigure CMake.")
         for source, records in self.units.items():
@@ -92,10 +102,7 @@ class Image:
                         record.get("weak_exports", {}).get(original, original))
                     self.exports[alias][source].add(original)
                     self.cw.update((original, alias))
-        for line in run("llvm-nm", "--format=posix", "-A", "@" + str(response)).splitlines():
-            path, rest = line.split(": ", 1)
-            source = path.rsplit("/src/", 1)[1].removesuffix(".o")
-            symbol, kind, *_ = rest.split()
+        for source, symbol, kind in read_symbols(response, self.files):
             if kind.islower() and kind not in WEAK:
                 if kind in "drbt" and symbol.startswith("_ZL"):
                     self.local[source][symbol].add(symbol)
@@ -246,10 +253,16 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=Path)
     parser.add_argument("--cw", required=True)
+    parser.add_argument("--cxxfilt", default="llvm-cxxfilt")
+    parser.add_argument("--compiler", help="Lower relocatable LLVM IR for statically linked scenes")
     args = parser.parse_args()
-    images = [Image(k, args.folder) for k in IMAGES]
+    read_symbols = object_symbols
+    if args.compiler:
+        import static_images
+        read_symbols = static_images.symbols
+    images = [Image(k, args.folder, read_symbols) for k in IMAGES]
     names = set.union(*(i.symbols for i in images))
-    host = {n: key(s) for n, s in demangle("llvm-cxxfilt", names).items()}
+    host = {n: key(s) for n, s in demangle(args.cxxfilt, names).items()}
     originals = set.union(*(i.cw for i in images))
     cw = {n: key(s) for n, s in demangle(args.cw, originals).items()}
     for name, normalized in host.items():
@@ -266,7 +279,10 @@ def main():
                         if extra.setdefault(source, target) != target:
                             raise ValueError(f"Conflicting {image.name} binding for {source} in {path}")
         image.bind(host, cw, images[0], extra)
-        image.write(args.folder)
+        if args.compiler:
+            static_images.write(image, args.folder, args.compiler)
+        else:
+            image.write(args.folder)
 
 
 if __name__ == "__main__":

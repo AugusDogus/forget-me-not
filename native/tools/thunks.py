@@ -17,7 +17,7 @@ def parse(name):
     return None
 
 
-def emit(path, thunks, destructors):
+def definitions(thunks, destructors):
     """Forward remaining arguments unchanged, including floats and stack args."""
     lines = []
     declared = set()
@@ -51,7 +51,11 @@ def emit(path, thunks, destructors):
             '  ret i64 %result',
             '}',
         ])
+    return "\n".join(lines) + "\n"
+
+
+def emit(path, thunks, destructors):
     ir = path.with_suffix(".ll")
-    ir.write_text("\n".join(lines) + "\n")
+    ir.write_text(definitions(thunks, destructors))
     subprocess.run(["clang", "-x", "ir", "-O2", "-fPIC", "-ffunction-sections",
                     "-Wno-override-module", "-c", ir, "-o", path], check=True)

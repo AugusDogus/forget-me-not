@@ -1,24 +1,79 @@
 find_program(CARGO cargo REQUIRED)
-foreach(tool clang ld.lld llvm-nm llvm-objcopy llvm-cxxfilt)
-    find_program(tool_${tool} ${tool} REQUIRED)
-endforeach()
+get_filename_component(compiler_bin "${CMAKE_CXX_COMPILER}" DIRECTORY)
+find_program(tool_llvm-cxxfilt llvm-cxxfilt HINTS "${compiler_bin}" REQUIRED)
+if(WIN32 OR APPLE)
+    set(AWL_STATIC_MODULES ON)
+endif()
+if(AWL_STATIC_MODULES)
+    # COFF and Mach-O lack ELF's objcopy visibility and partial link support.
+    # Bind Clang IR before lowering it to the target's native object format.
+    foreach(image game wlp0 wlp1 wlp2)
+        target_compile_options(${image}-objects PRIVATE -S -emit-llvm -Wno-unused-command-line-argument)
+        if(NOT image STREQUAL "game")
+            target_compile_options(${image}-objects PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:-fno-use-cxa-atexit>")
+        endif()
+    endforeach()
+    if(APPLE AND mac_arch STREQUAL "arm64")
+        # Darwin ARM64 chooses a different vtable owner for out-of-line
+        # inline destructors. Preserve Clang's native vtable layout until
+        # the binder can connect the methods recovered as C functions.
+        set_property(SOURCE "${root}/src/game/EventCommands.cpp"
+            "${root}/src/game/methods/Logic8001715C.cpp"
+            "${root}/src/game/methods/Logic801057D0.cpp"
+            "${root}/src/game/methods/Logic80184ADC.cpp"
+            APPEND PROPERTY COMPILE_OPTIONS -fforce-emit-vtables -Xclang -disable-llvm-passes)
+    endif()
+    target_compile_definitions(awl-platform PRIVATE AWL_STATIC_MODULES=1)
+    set(bind_flags --compiler "${CMAKE_CXX_COMPILER}")
+    set(image_ext rsp)
+else()
+    foreach(tool clang ld.lld llvm-nm llvm-objcopy)
+        find_program(tool_${tool} ${tool} REQUIRED)
+    endforeach()
+    set(image_ext o)
+endif()
 
 set(out "${CMAKE_CURRENT_BINARY_DIR}")
 set(cw "${out}/tools/release/awl-cw")
+if(CMAKE_HOST_WIN32)
+    string(APPEND cw ".exe")
+endif()
 add_custom_command(OUTPUT "${cw}"
     COMMAND "${CARGO}" build --locked --release --manifest-path "${CMAKE_CURRENT_SOURCE_DIR}/tools/cw/Cargo.toml"
             --target-dir "${out}/tools"
     DEPENDS tools/cw/Cargo.toml tools/cw/Cargo.lock tools/cw/main.rs VERBATIM)
 file(GLOB bindings CONFIGURE_DEPENDS tools/*.bindings)
-set(images "${out}/game.o" "${out}/wlp0.o" "${out}/wlp1.o" "${out}/wlp2.o")
+set(images)
+foreach(image game wlp0 wlp1 wlp2)
+    list(APPEND images "${out}/${image}.${image_ext}")
+endforeach()
 add_custom_command(OUTPUT ${images}
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/bind.py" "${out}" --cw "${cw}"
-    DEPENDS "${cw}" tools/units.py tools/bind.py tools/thunks.py tools/bindings.txt ${bindings}
+            --cxxfilt "${tool_llvm-cxxfilt}" ${bind_flags}
+    DEPENDS "${cw}" tools/units.py tools/bind.py tools/static_images.py tools/thunks.py tools/bindings.txt sdk/wlp2.exports ${bindings}
             ${manifests} ${splits} ${out}/game.objects ${out}/wlp0.objects ${out}/wlp1.objects ${out}/wlp2.objects
             $<TARGET_OBJECTS:game-objects> $<TARGET_OBJECTS:wlp0-objects>
             $<TARGET_OBJECTS:wlp1-objects> $<TARGET_OBJECTS:wlp2-objects>
     VERBATIM)
 add_custom_target(awl-bind DEPENDS ${images})
+if(AWL_STATIC_MODULES)
+    function(awl_link_static_images target)
+        add_dependencies(${target} awl-bind)
+        target_link_libraries(${target} PRIVATE awl-platform)
+        if(APPLE)
+            target_link_options(${target} PRIVATE -Wl,-dead_strip)
+        endif()
+        foreach(image IN LISTS images)
+            target_link_options(${target} PRIVATE "-Wl,@${image}")
+        endforeach()
+        set_property(TARGET ${target} APPEND PROPERTY LINK_DEPENDS ${images})
+    endfunction()
+
+    add_executable(hmawl main.cpp trace.cpp)
+    awl_link_static_images(hmawl)
+    return()
+endif()
+
 set_source_files_properties(${images} PROPERTIES EXTERNAL_OBJECT TRUE GENERATED TRUE)
 # The console REL import tables for modules 0 and 1 both name module 2.
 foreach(image wlp2 wlp0 wlp1)

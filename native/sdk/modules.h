@@ -8,8 +8,8 @@ struct GplResource;
 struct OrbitView;
 struct Task;
 
-// The executable owns one descriptor while the scene is live. Each native
-// library provides its own zero-initialized BSS and REL entry points.
+// The executable owns one descriptor while the scene is live. Each image
+// gets its original data, zero-initialized BSS and independent REL entry points.
 struct SceneModule {
     explicit SceneModule(const char* path) : name(path), handle(NULL), prolog(NULL), epilog(NULL) {}
 
