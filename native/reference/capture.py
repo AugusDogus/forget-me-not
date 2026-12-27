@@ -12,6 +12,7 @@ from PIL import Image
 from tools.setup_disc import ROOT, extract
 
 from .dolphin import Debugger, run
+from .xfb import decode
 
 # DOL addresses in config/GYWEE9/symbols.txt, plus two return sites in main
 # and HSD_PadRenewRawStatus. No instructions or data are patched in the guest.
@@ -262,14 +263,9 @@ def pad_sample(debug: Debugger, stack: int) -> str:
 
 def save_xfb(debug: Debugger, address: int, path: Path) -> None:
     # NTSC 640x480 with 16 lines of overscan removed at each edge.
-    # XFB packs Y0 Cb Y1 Cr in BT.601 limited range.
     raw = debug.read(address, 640 * 448 * 2)
-    pixels = np.frombuffer(raw, dtype=np.uint8).astype(np.int32).reshape(448, 640, 2)
-    y = 298 * (pixels[:, :, 0] - 16)
-    u = np.repeat(pixels[:, ::2, 1], 2, axis=1) - 128
-    v = np.repeat(pixels[:, 1::2, 1], 2, axis=1) - 128
-    rgb = np.stack((y + 409 * v, y - 100 * u - 208 * v, y + 516 * u), axis=2)
-    Image.fromarray(np.clip((rgb + 128) >> 8, 0, 255).astype(np.uint8)).save(path)
+    pixels = np.frombuffer(raw, dtype=np.uint8).reshape(448, 640, 2)
+    Image.fromarray(decode(pixels)).save(path)
 
 
 def game_state(debug: Debugger) -> dict[str, int | float]:
