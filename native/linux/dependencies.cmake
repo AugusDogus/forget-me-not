@@ -1,4 +1,5 @@
 find_program(AWL_WAYLAND_SCANNER wayland-scanner REQUIRED)
+add_compile_options("-fmacro-prefix-map=${CMAKE_SOURCE_DIR}/=")
 include("${CMAKE_CURRENT_LIST_DIR}/../dependencies.cmake")
 
 # The compatibility functions in dawn_glibc.c apply to this exact build.

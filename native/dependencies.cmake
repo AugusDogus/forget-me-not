@@ -38,7 +38,7 @@ elseif(AWL_LINUX_SYSROOT)
     set(ffmpeg_jobs "${AWL_LINUX_JOBS}")
     set(ffmpeg_toolchain "${CMAKE_SYSROOT}")
     set(ffmpeg_options --target-os=linux --arch=x86_64 --enable-cross-compile
-        "--cc=clang --sysroot=toolchain --gcc-install-dir=toolchain/${AWL_LINUX_GCC}"
+        "--cc=clang --sysroot=toolchain --gcc-toolchain=toolchain/${AWL_LINUX_GCC}"
         "--extra-ldflags=-fuse-ld=lld -static-libgcc")
     set(ffmpeg_libraries "${ffmpeg}/lib/libavcodec.so.63" "${ffmpeg}/lib/libavutil.so.61")
     set(ffmpeg_runtime ${ffmpeg_libraries})
