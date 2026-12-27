@@ -5,7 +5,7 @@ set(test_platform awl-platform)
 if(AWL_AURORA)
     get_target_property(test_sources awl-platform SOURCES)
     add_library(awl-headless OBJECT ${test_sources})
-    target_link_libraries(awl-headless PUBLIC OpenSSL::Crypto PkgConfig::THP SDL3::SDL3 ${CMAKE_DL_LIBS})
+    target_link_libraries(awl-headless PUBLIC PkgConfig::THP SDL3::SDL3 ${CMAKE_DL_LIBS})
     set(test_platform awl-headless)
 endif()
 

@@ -24,7 +24,7 @@ argument and launch with `--iso PATH`.
 
 Install Clang and LLVM (including LLD, llvm-nm, llvm-cxxfilt and llvm-objcopy),
 CMake 3.25 or later, Ninja, Cargo, Python 3.10 or later, pkg-config and the
-development packages for SDL3, OpenSSL, libpng, libavcodec and libavutil.
+development packages for SDL3, libpng, libavcodec and libavutil.
 FFmpeg needs the THP, ADPCM THP and ADPCM DTK decoders.
 The first build downloads [Aurora](https://github.com/encounter/aurora), its
 graphics dependencies and the Rust demangler. Use a Vulkan-capable driver.

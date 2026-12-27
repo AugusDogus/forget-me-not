@@ -1,4 +1,8 @@
 cmake_minimum_required(VERSION 3.25)
+if(CMAKE_HOST_APPLE AND NOT CMAKE_TOOLCHAIN_FILE)
+    set(CMAKE_OSX_DEPLOYMENT_TARGET 13.0 CACHE STRING "Oldest macOS version")
+    set(CMAKE_OSX_SYSROOT macosx CACHE STRING "macOS SDK")
+endif()
 project(ForgetMeNot LANGUAGES C CXX)
 
 # The standalone project builds a playable client by default. Configuring the

@@ -52,7 +52,7 @@ The character pipeline in doshin-decomp informed the ACT skeleton layout. Its BÃ
 
 The Linux port follows the approach used for [Tak 2](https://github.com/AugusDogus/tak2). It compiles the recovered game and scene code with native pointers and replaces the console services underneath them. The [renderer configuration](native/aurora.cmake) pins [Aurora](https://github.com/encounter/aurora/tree/f77492f74b0a81895511220bafa6bdc7e8bb9734) (MIT) for GX rendering and window management. The [linker helper](native/tools/cw) uses [cwdemangle 1.0.0](https://github.com/encounter/cwdemangle) (MIT or Apache 2.0) to read CodeWarrior names.
 
-The port links the system copies of [SDL3](https://www.libsdl.org/) for controllers and sound output, [FFmpeg](https://ffmpeg.org/) for THP video, movie audio and DVD audio (ADPCM DTK), [libpng](http://www.libpng.org/pub/png/libpng.html) for frame captures and [OpenSSL](https://www.openssl.org/) for disc verification. The [reference tools](native/reference) use [Dolphin](https://dolphin-emu.org/) to compare gameplay with the GameCube build.
+The port links the system copies of [SDL3](https://www.libsdl.org/) for controllers and sound output, [FFmpeg](https://ffmpeg.org/) for disc verification, THP video, movie audio and DVD audio (ADPCM DTK), and [libpng](http://www.libpng.org/pub/png/libpng.html) for frame captures. The [reference tools](native/reference) use [Dolphin](https://dolphin-emu.org/) to compare gameplay with the GameCube build.
 
 ## Build and analysis
 

@@ -15,7 +15,7 @@ A native Linux port of *Harvest Moon: A Wonderful Life* for GameCube. Forget-Me-
 
 ## Play on Linux
 
-Install Clang and LLVM tools (LLD, llvm-nm, llvm-cxxfilt and llvm-objcopy), CMake 3.25+, Ninja, Cargo, Python 3.10+, pkg-config and the development packages for SDL3, OpenSSL, libpng, libavcodec and libavutil. Use a Vulkan-capable driver. The first build downloads Aurora, its graphics dependencies and the Rust demangler.
+Install Clang and LLVM tools (LLD, llvm-nm, llvm-cxxfilt and llvm-objcopy), CMake 3.25+, Ninja, Cargo, Python 3.10+, pkg-config and the development packages for SDL3, libpng, libavcodec and libavutil. Use a Vulkan-capable driver. The first build downloads Aurora, its graphics dependencies and the Rust demangler.
 
 From this directory, run the following commands. Replace the quoted ISO path with your own.
 

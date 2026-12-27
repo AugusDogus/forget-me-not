@@ -2,7 +2,10 @@
 
 #include "dolphin/arc.h"
 
-#include <openssl/sha.h>
+extern "C" {
+#include <libavutil/mem.h>
+#include <libavutil/sha.h>
+}
 #include <sys/mman.h>
 #include <sys/stat.h>
 
@@ -23,7 +26,7 @@ u8 __lower_map[256];
 namespace awl {
 namespace {
 constexpr std::size_t discSize = 1'459'978'240;
-constexpr std::array<unsigned char, SHA_DIGEST_LENGTH> discSha1 = {
+constexpr std::array<unsigned char, 20> discSha1 = {
     0x8d, 0x0f, 0x26, 0x06, 0x3d, 0x0e, 0xbf, 0x2e, 0xa3, 0xe7,
     0xa1, 0x8e, 0x86, 0xde, 0x01, 0xb8, 0xcc, 0x1e, 0x51, 0x91,
 };
@@ -179,10 +182,12 @@ Disc::Disc(const std::filesystem::path& path) : image(std::make_unique<Image>(pa
 Disc::~Disc() = default;
 
 void Disc::verify() const {
-    std::array<unsigned char, SHA_DIGEST_LENGTH> digest{};
-    if (!SHA1(image->bytes.data(), image->bytes.size(), digest.data())) {
-        throw std::runtime_error("OpenSSL could not calculate the disc SHA-1.");
-    }
+    std::array<unsigned char, 20> digest{};
+    std::unique_ptr<AVSHA, decltype(&av_free)> hash(av_sha_alloc(), av_free);
+    if (!hash || av_sha_init(hash.get(), 160) != 0)
+        throw std::runtime_error("Could not initialize the disc SHA-1 check.");
+    av_sha_update(hash.get(), image->bytes.data(), image->bytes.size());
+    av_sha_final(hash.get(), digest.data());
     if (digest != discSha1) {
         throw std::runtime_error("Disc SHA-1 differs from GYWEE9 revision 0. Check your ISO dump.");
     }
