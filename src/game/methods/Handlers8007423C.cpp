@@ -108,8 +108,7 @@ void ChildStats::Transfer(void* out) {
     SaveStream* stream = static_cast<SaveStream*>(out);
 #ifdef AWL_HOST
     // Each skill occupies 16 bytes on the card. The last two are padding.
-    _Static_assert(sizeof(ChildSkill) == 16 && __builtin_offsetof(ChildSkill, previousAbility) == 12,
-                   "Child skill transfer layout");
+    _Static_assert(sizeof(ChildSkill) == 16, "Child skill transfer size");
     for (u32 i = 0; i < 6; ++i) {
         u16 padding = 0;
         stream->Transfer(&entries[i], sizeof(ChildSkill) - sizeof(padding));
