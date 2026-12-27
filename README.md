@@ -26,7 +26,7 @@ build/linux/hmawl
 
 The script checks your disc, links it at `orig/GYWEE9/game.iso` and builds the game. Run `./build-linux.sh` again to rebuild. You can also pass `--iso PATH` directly to the game. Keep the three `libwlp*.so` files beside the executable. The game loads them as you move between scenes.
 
-**Start with a gamepad or keyboard.** Move with WASD, press Space to confirm and Shift to cancel. X opens the shortcut menu, Q and E change categories, and Enter presses Start. F11 toggles fullscreen. See [all controls](native/README.md#controls).
+**Start with a gamepad or keyboard.** On the title screen, use W and S to choose New Game or Continue. Press Space to confirm and Shift to cancel. Move with WASD. X opens the shortcut menu, Q and E change categories, and Enter presses Start. F11 toggles fullscreen. See [all controls](native/README.md#controls).
 
 **Save from the diary by the bed.** Creating a file at New Game prepares the card. The first diary entry records your progress. Choose Continue next time. Both diary entries live in `~/.local/share/forget-me-not/GYWEE9.awlcard` (under `$XDG_DATA_HOME` if set). To use another card, pass `--card DIRECTORY`. Keep native saves separate from Dolphin cards.
 

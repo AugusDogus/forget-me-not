@@ -94,6 +94,10 @@ build/linux/hmawl --card "$field" --replay build/linux/field.tape --take-over
 
 ### Controls
 
+Use W and S or the left stick to move between New Game and Continue.
+Press Space or the south face button to confirm. The arrow keys control
+the D-pad and C stick.
+
 | GameCube | Keyboard | SDL gamepad |
 | --- | --- | --- |
 | Control stick | W A S D | Left stick |
