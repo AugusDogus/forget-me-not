@@ -73,6 +73,39 @@ struct Playback {
     }
 };
 
+void checkDelayedDraw() {
+    check(PrepareMoviePlayback(0, MoviePlayer::Loop, 0) && StartMoviePlayback(),
+          "Could not restart the movie for a delayed draw");
+    const auto start = retraces;
+    VIWaitForRetrace();
+    RecycleUsedMovieFrames();
+
+    // The first sleep has a six-retrace gap between draws. Two new pictures
+    // fill the remaining buffers, so the third must wait for a draw.
+    for (int i = 0; i < 4; ++i) VIWaitForRetrace();
+    const auto* held = moviePlayer.display;
+    const u64 samples = moviePlayer.audioSamples;
+    check(held && held->number == 2, "The decoder did not fill all three picture buffers");
+    VIWaitForRetrace();
+    VIWaitForRetrace();
+    check(GetMoviePlayerState() == MoviePlayer::Playing && retraces == start + 7 &&
+              moviePlayer.count == 3 && moviePlayer.display == held && held->number == 2 &&
+              moviePlayer.videoFrame == 3 && moviePlayer.audioFrame == (moviePlayer.hasAudio ? 3 : 0) &&
+              moviePlayer.audioSamples == samples,
+          "The player did not hold picture and sound while all three buffers were in use");
+
+    RecycleUsedMovieFrames();
+    VIWaitForRetrace();
+    VIWaitForRetrace();
+    check(retraces == start + 9 && moviePlayer.count == 4 && moviePlayer.display &&
+              moviePlayer.display->number == 3 &&
+              moviePlayer.videoFrame == 4 && moviePlayer.audioFrame == (moviePlayer.hasAudio ? 4 : 0) &&
+              (moviePlayer.hasAudio ? moviePlayer.audioSamples > samples : !moviePlayer.audioSamples),
+          "Recycling used buffers did not resume picture and sound at the next frame");
+    StopMoviePlayback();
+    checkStopped();
+}
+
 void play(const char* path, u32 frames, BOOL preload, bool loop, u32 samples = 0) {
     check(InitializeMoviePlayer(2), "Movie initialization required an audio callback");
     check(OpenMovieFile(path, preload) && moviePlayer.header.frameCount == frames,
@@ -121,6 +154,7 @@ void play(const char* path, u32 frames, BOOL preload, bool loop, u32 samples = 0
     check(remaining >= 0 && remaining < MovieDmaSamples, "Video finished before the soundtrack");
     StopMoviePlayback();
     checkStopped();
+    checkDelayedDraw();
     check(CloseMovieFile(), "Could not close the stopped movie");
     ShutdownMoviePlayer();
 }
