@@ -121,7 +121,7 @@ add_custom_command(OUTPUT "${exports}"
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/imports.py" "${exports}"
             $<TARGET_FILE:wlp0> $<TARGET_FILE:wlp1> $<TARGET_FILE:wlp2>
     DEPENDS wlp0 wlp1 wlp2 tools/imports.py VERBATIM)
-add_executable(hmawl main.cpp "${out}/game.o" "${exports}")
+add_executable(hmawl main.cpp trace.cpp "${out}/game.o" "${exports}")
 add_dependencies(hmawl awl-bind)
 target_link_libraries(hmawl PRIVATE awl-platform)
 target_link_options(hmawl PRIVATE "-Wl,--export-dynamic-symbol-list=${exports}")

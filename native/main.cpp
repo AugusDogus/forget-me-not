@@ -1,9 +1,5 @@
 #include "disc.h"
-#include "game/EventInterpreter.h"
 #include "game/Frame.h"
-#include "game/FrameEvents.h"
-#include "game/Random.h"
-#include "game/SaveGame.h"
 #include "game/Scene.h"
 #include "input.h"
 #include "sdk/boot.h"
@@ -14,10 +10,10 @@
 #include "sdk/os.h"
 #include "sdk/vi.h"
 #include "tape.h"
+#include "trace.h"
 
 #include <SDL3/SDL_init.h>
 
-#include <algorithm>
 #include <charconv>
 #include <chrono>
 #include <cstdio>
@@ -30,7 +26,6 @@
 
 // The only renamed entry point in src/game/Main.cpp.
 void awl_main();
-extern "C" AnimalRecord* GetCowRecordByIndex(AnimalData*, u32);
 
 namespace {
 namespace fs = std::filesystem;
@@ -105,54 +100,6 @@ u32 frameEvents;
 const char* capturePath;
 u32 captureFrame;
 
-void trace(const awl::vi::Frame& frame) {
-    const auto& scene = *gSceneController;
-    const auto gx = awl::gx::stats();
-    const auto& pad = frame.pad;
-    std::printf("frame=%u vi=%u scene=%d mode=%d next=%d events=%u elapsed_ms=%u buttons=%u "
-                "pressed=%u released=%u repeat=%u interval=%u flips=%u draws=%zu vertices=%zu copies=%zu rng=%u",
-                GetFrameCount(), frame.retraces, scene.currentScene, scene.currentMode, scene.nextScene,
-                frameEvents, GetFrameTime(), pad.held, pad.pressed, pad.released, pad.repeat, scene.interval,
-                frame.flips, gx.draws, gx.vertices, gx.copies, AwlRandomState());
-    // Chapter initialization has not yet finished setting up the scene.
-    if (gEventManager && gSaveGame && gClock && scene.currentScene != 0) {
-        const auto& event = *gEventManager;
-        const auto& script = event.script;
-        const auto& position = gSaveGame->positions[0];
-        const auto* cow = GetCowRecordByIndex(&gSaveGame->animals, 0);
-        const auto& order = gSaveGame->orderSelection;
-        unsigned tilled = 0, wet = 0, planted = 0, wateredCrops = 0;
-        u16 water = 0;
-        for (const auto& plot : gSaveGame->crops) {
-            tilled += plot.field07 == 2;
-            planted += plot.seed != 0;
-            wet += plot.water != 0;
-            wateredCrops += plot.seed != 0 && plot.water != 0;
-            water = std::max(water, plot.water);
-        }
-        std::printf(" event=%d trigger=%d first=%d second=%d state=%d pc=%u status=%d"
-                    " message=%d reply=%d ticks=%u room=%d x=%.9g y=%.9g z=%.9g item=%d"
-                    " tilled=%u hoe_uses=%d can=%d can_uses=%d wet=%u water=%d planted=%u"
-                    " wet_crops=%u seeds=%d shelf_seeds=%d milk=%d herbs=%d cooking_xp=%d"
-                    " bin_milk=%d payment=%d money=%d order_item=%d order_qty=%d"
-                    " shelf_medicine=%d order_animal=%d reserved_stall=%d"
-                    " cow_affection=%d stall_feed=%d",
-                    event.eventId, event.type, event.first, event.second, event.state,
-                    script.pc, script.status, script.message, script.reply, gClock->ticks,
-                    gSaveGame->rooms[0], position.x, position.y, position.z, gSaveGame->player.item,
-                    tilled, gSaveGame->player.hoeUses[0].value, gSaveGame->counts[0],
-                    gSaveGame->player.wateringCanUses[0].value, wet, water, planted,
-                    wateredCrops, gSaveGame->rucksack.Quantity(FirstSeed), gSaveGame->shelf.Quantity(FirstSeed),
-                    gSaveGame->rucksack.Quantity(8), gSaveGame->rucksack.Quantity(1075),
-                    gSaveGame->player.cookingSkill.points,
-                    gSaveGame->productStorage.Quantity(8), gSaveGame->field11A4C.amount.value,
-                    gSaveGame->money.amount.value, order.slots[0].item, order.slots[0].quantity,
-                    gSaveGame->shelf.Quantity(5), order.data.purchase, gSaveGame->barn.Find(0x42),
-                    cow ? cow->Affection() : -1, gSaveGame->barn.stalls[0].feed[1]);
-    }
-    std::putchar('\n');
-    std::fflush(stdout);
-}
 } // namespace
 
 extern "C" void AwlObserveFrame(unsigned events) {
@@ -212,7 +159,7 @@ int main(int argc, char** argv) try {
             return sample;
         },
         .frame = [&](const awl::vi::Frame& frame) {
-            if (opts.trace) trace(frame);
+            if (opts.trace) awl::trace(frame, frameEvents);
             if (recorder) recorder->append(sample);
             if (frame.number == opts.frames || awl::gx::shouldQuit()) {
                 if (recorder) recorder->finish();
