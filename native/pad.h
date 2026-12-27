@@ -17,6 +17,9 @@ enum PadButton : std::uint32_t {
 inline constexpr std::uint32_t PadPhysicalMask = PadLeft | PadRight | PadDown | PadUp | PadZ |
                                                  PadR | PadL | PadA | PadB | PadX | PadY | PadStart;
 
+// HAL updates the first port's motor immediately before sampling its input.
+bool padMotorRunning();
+
 // Host axes are in [-1, 1], positive up and right. Triggers are in [0, 1].
 struct PadInput {
     std::uint32_t buttons{};

@@ -1,10 +1,19 @@
 #include "input.h"
+#include "dolphin/pad.h"
+#include "hsd/Controller.h"
+#include "sdk/vi.h"
 
 #include <SDL3/SDL_hints.h>
 #include <SDL3/SDL_init.h>
 
 #include <iostream>
 #include <stdexcept>
+
+extern "C" {
+void HSD_PadReset();
+void HSD_PadRumbleRemoveAll();
+s32 HSD_PadRumbleAdd(u8, s32, s32, u8, void*);
+}
 
 namespace {
 using namespace awl;
@@ -70,7 +79,65 @@ void pump(Input& input) {
     }
 }
 
+struct Motor {
+    Uint16 low{}, high{};
+    static bool SDLCALL rumble(void* user, Uint16 low, Uint16 high) {
+        auto& motor = *static_cast<Motor*>(user);
+        motor.low = low;
+        motor.high = high;
+        return true;
+    }
+};
+
+void vibration(Input& input, const Motor& motor) {
+    PadSample queue[4]{};
+    RumbleEntry entries[2]{};
+    HSD_PadInit(4, queue, 2, entries);
+    vi::configure({.input = [&](u32) { return input.poll(); }});
+    struct Command { u16 op : 3; u16 frames : 13; };
+    Command pulse[] = {{1, 2}, {2, 1}, {1, 1}, {0, 0}};
+    check(HSD_PadRumbleAdd(1, 1, -2, 0, pulse), "Could not queue port two rumble");
+    HSD_PadRenewStatus();
+    check(!motor.low && !motor.high, "Port two vibrated the port one gamepad");
+    check(HSD_PadRumbleAdd(0, 2, -2, 0, pulse), "Could not queue port one rumble");
+    HSD_PadRenewStatus();
+    check(motor.low && motor.high, "Game rumble did not reach the SDL gamepad");
+    HSD_PadRenewStatus();
+    check(motor.low && motor.high, "Game rumble ended one frame early");
+    HSD_PadRenewStatus();
+    check(!motor.low && !motor.high, "Motor off did not stop SDL rumble");
+    HSD_PadRenewStatus();
+    check(motor.low && motor.high, "Second motor pulse did not restart SDL rumble");
+    HSD_PadRenewStatus();
+    check(!motor.low && !motor.high, "End of rumble script left the motor running");
+    check(HSD_PadRumbleAdd(0, 3, -2, 0, pulse), "Could not queue another pulse");
+    HSD_PadRenewStatus();
+    check(motor.low && motor.high, "New rumble script did not start");
+    HSD_PadRumbleRemoveAll();
+    HSD_PadRenewStatus();
+    check(!motor.low && !motor.high, "Canceling rumble left the motor running");
+    PADControlMotor(0, PAD_MOTOR_RUMBLE);
+    input.poll();
+    check(motor.low && motor.high, "Direct motor command did not start rumble");
+    SDL_Event focus{};
+    focus.type = SDL_EVENT_WINDOW_FOCUS_LOST;
+    input.event(focus);
+    check(!motor.low && !motor.high, "Losing focus left the motor running");
+    input.poll();
+    check(!motor.low && !motor.high, "A background window restarted rumble");
+    focus.type = SDL_EVENT_WINDOW_FOCUS_GAINED;
+    input.event(focus);
+    input.poll();
+    check(motor.low && motor.high, "Focus gain did not resume an active motor command");
+    PADControlMotor(0, PAD_MOTOR_STOP_HARD);
+    input.poll();
+    check(!motor.low && !motor.high, "Hard stop left the motor running");
+    HSD_PadReset();
+    vi::configure({});
+}
+
 void gamepads() {
+    Motor motor;
     SDL_VirtualJoystickDesc desc;
     SDL_INIT_INTERFACE(&desc);
     desc.type = SDL_JOYSTICK_TYPE_GAMEPAD;
@@ -79,6 +146,8 @@ void gamepads() {
     desc.naxes = SDL_GAMEPAD_AXIS_COUNT;
     desc.nbuttons = SDL_GAMEPAD_BUTTON_DPAD_RIGHT + 1;
     desc.name = "AWL input test";
+    desc.Rumble = Motor::rumble;
+    desc.userdata = &motor;
     const auto first = SDL_AttachVirtualJoystick(&desc);
     check(first != 0, "Cannot attach virtual controller");
     Input input;
@@ -112,6 +181,8 @@ void gamepads() {
     check(state.stickX == 0 && state.stickY == 1 && state.buttons == PadA,
           "Keyboard and controller state interfered");
     key(input, SDL_SCANCODE_W, false);
+    check(SDL_IsJoystickVirtual(first), "Refusing to test rumble on a physical device");
+    vibration(input, motor);
     check(SDL_DetachVirtualJoystick(first), "Cannot disconnect controller");
     pump(input);
     check(input.poll() == PadInput{}, "Disconnect left a controller button pressed");
@@ -122,6 +193,8 @@ void gamepads() {
           "Hot-plugged controller was not opened");
     pump(input);
     check(input.poll().buttons == PadUp, "Hot-plugged D-pad state missing");
+    check(SDL_IsJoystickVirtual(second), "Refusing to test rumble on a physical device");
+    vibration(input, motor);
     check(SDL_DetachVirtualJoystick(second), "Cannot detach second controller");
     pump(input);
     keyboard(input);

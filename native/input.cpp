@@ -1,6 +1,7 @@
 #include "input.h"
 
 #include <SDL3/SDL_log.h>
+#include <SDL3/SDL_properties.h>
 
 #include <algorithm>
 
@@ -32,6 +33,8 @@ Input::Input() {
     connect();
 }
 
+Input::~Input() { rumble(false); }
+
 void Input::connect() {
     int count = 0;
     auto* ids = SDL_GetGamepads(&count);
@@ -46,6 +49,22 @@ void Input::connect() {
         }
     }
     SDL_free(ids);
+    if (gamepad && SDL_GetBooleanProperty(SDL_GetGamepadProperties(gamepad.get()),
+                                           SDL_PROP_GAMEPAD_CAP_RUMBLE_BOOLEAN, false)) {
+        motor = Motor::Stopped;
+    }
+}
+
+void Input::rumble(bool enabled) {
+    if (motor == Motor::Unavailable || (!enabled && motor == Motor::Stopped)) return;
+    // Renew the single GameCube motor while active. A stalled game cannot leave it running.
+    const Uint16 strength = enabled ? SDL_MAX_UINT16 : 0;
+    if (!SDL_RumbleGamepad(gamepad.get(), strength, strength, enabled ? 150 : 0)) {
+        SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "Gamepad rumble failed. %s", SDL_GetError());
+        motor = Motor::Unavailable;
+        return;
+    }
+    motor = enabled ? Motor::Running : Motor::Stopped;
 }
 
 void Input::event(const SDL_Event& event) {
@@ -60,6 +79,11 @@ void Input::event(const SDL_Event& event) {
     }
     case SDL_EVENT_WINDOW_FOCUS_LOST:
         keys.fill(false);
+        focused = false;
+        rumble(false);
+        break;
+    case SDL_EVENT_WINDOW_FOCUS_GAINED:
+        focused = true;
         break;
     case SDL_EVENT_GAMEPAD_ADDED:
         if (!gamepad) {
@@ -68,6 +92,7 @@ void Input::event(const SDL_Event& event) {
         break;
     case SDL_EVENT_GAMEPAD_REMOVED:
         if (gamepad && event.gdevice.which == SDL_GetGamepadID(gamepad.get())) {
+            motor = Motor::Unavailable;
             gamepad.reset();
             connect();
         }
@@ -75,7 +100,8 @@ void Input::event(const SDL_Event& event) {
     }
 }
 
-PadInput Input::poll() const {
+PadInput Input::poll() {
+    rumble(focused && padMotorRunning());
     PadInput input;
     auto* controller = gamepad.get();
     for (const auto& button : buttons) {

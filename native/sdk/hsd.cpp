@@ -46,6 +46,7 @@ namespace {
 // pointer into the game's 32-byte RumbleEntry storage.
 std::vector<hal::HSD_PadRumbleListData> motors;
 std::vector<hal::HSD_PadData> samples;
+bool motorRunning;
 constexpr auto settingsSize = offsetof(hal::PadLibData, rumble_info) -
                               offsetof(hal::PadLibData, repeat_start);
 static_assert(offsetof(PadLibData, repeatStart) == offsetof(hal::PadLibData, repeat_start));
@@ -66,15 +67,22 @@ u8 trigger(float axis) {
 
 } // namespace
 
+bool awl::padMotorRunning() { return motorRunning; }
+
 extern "C" {
 
 PadLibData HSD_PadLibData;
 awl::PadState padStatus[4], padCopyStatus[4];
 
-BOOL PADInit() { return TRUE; }
-BOOL PADReset(u32) { return TRUE; }
-BOOL PADRecalibrate(u32) { return TRUE; }
-void PADControlMotor(s32, u32) {} // No physical motor on the virtual controller.
+BOOL PADReset(u32 mask) {
+    if (mask & PAD_CHAN0_BIT) motorRunning = false;
+    return TRUE;
+}
+BOOL PADInit() { return PADReset(PAD_CHAN0_BIT); }
+BOOL PADRecalibrate(u32 mask) { return PADReset(mask); }
+void PADControlMotor(s32 channel, u32 command) {
+    if (channel == 0) motorRunning = command == PAD_MOTOR_RUMBLE;
+}
 
 u32 PADRead(PADStatus* pads) {
     const auto input = awl::vi::readPad();
