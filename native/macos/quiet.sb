@@ -1,0 +1,11 @@
+; Give headless tests access to Metal while denying windows, audio and real inputs.
+(version 1)
+(allow default)
+(deny mach-lookup
+    (global-name-regex #"^com\.apple\.(windowserver|window_proxies|audio\.|GameController)")
+    (global-name "com.apple.coreservices.appleevents")
+    (global-name "com.apple.dock.server")
+    (global-name "com.apple.pasteboard.1"))
+(deny iokit-open
+    (iokit-user-client-class "IOHIDLibUserClient")
+    (iokit-user-client-class "IOHIDParamUserClient"))

@@ -1,0 +1,72 @@
+#!/bin/bash
+set -euo pipefail
+
+usage() {
+    echo "Usage: tools/mac [--universal] [--check game.iso]"
+    echo "Build Forget-Me-Not.app for this Mac, or for both Apple Silicon and Intel."
+    echo "--check runs the packaged player offscreen with a temporary card and no sound."
+}
+
+arches=()
+disc=
+while [ "$#" -gt 0 ]; do
+    case $1 in
+        --universal) arches=(arm64 x86_64) ;;
+        --check)
+            if [ "$#" -lt 2 ] || [ ! -f "$2" ]; then
+                echo "Pass an existing US revision 0 disc image after --check." >&2
+                exit 2
+            fi
+            disc=$(python3 -c 'import os, sys; print(os.path.abspath(sys.argv[1]))' "$2")
+            shift ;;
+        --help|-h) usage; exit ;;
+        *) usage >&2; exit 2 ;;
+    esac
+    shift
+done
+cd "$(dirname "$0")/.."
+jobs=${JOBS:-4}
+case $jobs in
+    0*|*[!0-9]*) echo "JOBS must be a positive whole number." >&2; exit 2 ;;
+esac
+export CMAKE_BUILD_PARALLEL_LEVEL=$jobs CARGO_BUILD_JOBS=$jobs
+if [ "$(uname -s)" = Darwin ]; then
+    if [ ${#arches[@]} -eq 0 ]; then arches=("$(uname -m)"); fi
+    flags=(-DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
+           -DCMAKE_OBJC_COMPILER=/usr/bin/clang -DCMAKE_OBJCXX_COMPILER=/usr/bin/clang++)
+else
+    if [ -n "$disc" ]; then
+        echo "Only a Mac can run --check. Cross-compilation still checks the bundle's libraries." >&2
+        exit 2
+    fi
+    if [ ${#arches[@]} -eq 0 ]; then arches=(arm64); fi
+    flags=("-DCMAKE_TOOLCHAIN_FILE=$PWD/native/macos/clang.cmake" "-DCMAKE_OSX_SYSROOT=${SDKROOT:?Set SDKROOT to your MacOSX.sdk path}")
+fi
+
+builds=()
+for arch in "${arches[@]}"; do
+    build="$PWD/build/mac-$arch"
+    builds+=("$build")
+    cmake -S . -B "$build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="$arch" \
+        -DAWL_AURORA=ON -DBUILD_TESTING=ON -DAWL_MACOS_JOBS="$jobs" "${flags[@]}"
+    # FFmpeg runs its own parallel make.
+    cmake --build "$build" --target macos-ffmpeg -j 1
+    cmake --build "$build" --target awl-tests -j "$jobs"
+done
+python3 native/macos/package.py "${builds[@]}"
+
+if [ -n "$disc" ]; then
+    host="$PWD/build/mac-$(uname -m)"
+    bundle=$host
+    if [ ${#arches[@]} -eq 2 ]; then bundle="$PWD/build/mac-universal"; fi
+    player="$bundle/Forget-Me-Not.app/Contents/MacOS/hmawl"
+    work=$(mktemp -d "$host/check.XXXXXX")
+    trap 'rm -rf "$work"' EXIT
+    export HOME="$work" XDG_CACHE_HOME="$work/cache" XDG_DATA_HOME="$work/data" SDL_AUDIO_DRIVER=dummy
+    quiet() { sandbox-exec -f "$PWD/native/macos/quiet.sb" "$@"; }
+    quiet ctest --test-dir "$host" --output-on-failure
+    for route in new_game attract; do
+        quiet python3 -B "native/tests/$route.py" "$player" "$disc"
+    done
+    echo "Scene modules, new game and title movie passed."
+fi
