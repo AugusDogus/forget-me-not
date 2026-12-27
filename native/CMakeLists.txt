@@ -100,7 +100,8 @@ set_source_files_properties(sdk/math.cpp PROPERTIES
     INCLUDE_DIRECTORIES "${root}/libs/fzero/include;${CMAKE_CURRENT_SOURCE_DIR}/sdk/math")
 include(nod.cmake)
 file(GLOB platform CONFIGURE_DEPENDS sdk/*.cpp data/*.cpp)
-add_library(awl-platform OBJECT ${platform} disc.cpp disc_image.cpp input.cpp launch.cpp options.cpp options_draw.cpp settings.cpp tape.cpp
+add_library(awl-platform OBJECT ${platform} button_pictures.cpp disc.cpp disc_image.cpp hints.cpp input.cpp launch.cpp
+            options.cpp options_draw.cpp settings.cpp tape.cpp
             "${sdk}/src/support/List.c" "${root}/src/sdk/Arc.cpp" ${kernels})
 awl_enable_aurora(awl-platform)
 target_link_libraries(awl-platform PUBLIC PkgConfig::THP SDL3::SDL3 ${CMAKE_DL_LIBS})

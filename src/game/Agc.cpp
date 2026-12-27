@@ -202,6 +202,10 @@ static inline u32 ClampAlpha(u8 alpha, s16 delta) {
     return Positive(alpha + delta) > 255U ? 255U : Positive(delta + alpha);
 }
 
+#ifdef AWL_HOST
+extern "C" bool AwlBindButtonPicture(Agc*, const AgcQuadData*, AgcQuadData*);
+#endif
+
 void AgcQuad::Draw() {
     AgcQuadData* quad = entry;
     Mtx model, turn;
@@ -225,6 +229,13 @@ void AgcQuad::Draw() {
 
     Agc* atlas = resource;
     u32 index = quad->texture;
+#ifdef AWL_HOST
+    AgcQuadData hint;
+    if (AwlBindButtonPicture(atlas, quad, &hint)) {
+        quad = &hint;
+        atlas->textureLoaded = false;
+    } else
+#endif
     if (!atlas->textureLoaded || atlas->lastTexture != index) {
         atlas->lastTexture = index;
         atlas->textureLoaded = true;

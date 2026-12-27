@@ -50,7 +50,7 @@ function(awl_test name)
     endif()
 endfunction()
 
-foreach(name aram card gx input math mtx musyx os settings tape vi)
+foreach(name aram card gx hints input math mtx musyx os settings tape vi)
     awl_test(${name})
 endforeach()
 # A missed wakeup at device shutdown would otherwise block the suite.

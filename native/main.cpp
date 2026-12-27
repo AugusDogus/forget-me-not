@@ -2,6 +2,7 @@
 #include "disc.h"
 #include "game/Frame.h"
 #include "game/Scene.h"
+#include "hints.h"
 #include "input.h"
 #include "launch.h"
 #include "options.h"
@@ -359,6 +360,7 @@ int main(int argc, char** argv) try {
             }
             if (input && !tape) menu.run(*input);
             sample = tape ? tape->at(index) : input ? input->poll() : awl::PadInput{};
+            if (input && !tape) awl::hints::update(settings.controls, input->activeGamepad());
             return sample;
         },
         .frame = [&](const awl::vi::Frame& frame) {

@@ -8,6 +8,7 @@
 #include "game/Screen.h"
 #include "game/ScreenProjection.h"
 #include "game/SlotDisplay.h"
+#include "hints.h"
 #include "sdk/aram.h"
 #include "sdk/dvd.h"
 #include "sdk/gx.h"
@@ -91,12 +92,24 @@ void checkOverlay() {
     }
     check(overlay.selectionIcon.group.entry == atlas->GroupAt(1, 26), "Incorrect selection icon");
     drawFrame(overlay, 17, 42, 71);
+    // Live hints move the action art off the keys without changing the
+    // original slot selection, game resources or animated draw counts.
+    awl::hints::update({}, nullptr);
     overlay.slots[0] = 4;
     overlay.Refresh();
     check(overlay.previous[0] == 4 && overlay.icons[0].fadeCounter == 14,
           "Changing to an action with the same icon restarted the fade");
     for (int i = 1; i < 15; ++i) drawFrame(overlay, 17, 42, 71);
     drawFrame(overlay, 17, 43, 67);
+    for (int i = 0; i < 4; ++i) {
+        auto* frame = atlas->FrameAt(0, i, 0);
+        const auto& button = overlay.buttons[i].group.position;
+        const auto& action = overlay.icons[i].group.position;
+        check(button.x + frame->x == action.x && button.y + frame->y - action.y >= 30,
+              "Action and keycap are misaligned or overlap");
+        check(overlay.icons[i].group.entry == atlas->GroupAt(1, groups[i]),
+              "Desktop controls changed a command icon");
+    }
     check(overlay.icons[0].active && overlay.icons[0].scaleCounter == 15 &&
               !overlay.icons[1].active && overlay.icons[1].scale.x == 1.2f,
           "Only the first command icon should repeat its animation");

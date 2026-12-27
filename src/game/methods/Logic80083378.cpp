@@ -131,9 +131,16 @@ void AdvanceCommandSlotAnimations(CommandSlots* self) {
     }
 }
 
+#ifdef AWL_HOST
+void AwlPositionGuideActions(CommandSlots*);
+#endif
+
 void DrawCommandSlots(CommandSlots* self) {
     s32 i;
     TaskManager* tasks = TaskManager::Instance();
+#ifdef AWL_HOST
+    AwlPositionGuideActions(self);
+#endif
     QueueMenuBlending(tasks);
     QueueMenuDepthTests(tasks);
     QueueMenuAgcPass(tasks);
