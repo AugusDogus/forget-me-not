@@ -32,11 +32,25 @@ namespace fs = std::filesystem;
 using Clock = std::chrono::steady_clock;
 
 struct Options {
-    fs::path disc = "orig/GYWEE9/game.iso";
+    fs::path disc;
     fs::path replay, record, screenshot, card;
     u32 frames{};
     bool headless{}, fullscreen{}, trace{}, takeOver{};
 };
+
+fs::path defaultDisc() {
+    constexpr auto disc = "orig/GYWEE9/game.iso";
+    if (fs::exists(disc)) return disc;
+    // Both build/linux and build/port/<mode> can be launched outside the checkout.
+    std::error_code error;
+    auto dir = fs::read_symlink("/proc/self/exe", error).parent_path();
+    while (dir.has_relative_path() && dir.filename() != "build") dir = dir.parent_path();
+    if (dir.filename() == "build") {
+        const auto candidate = dir.parent_path() / disc;
+        if (fs::exists(candidate)) return candidate;
+    }
+    return disc;
+}
 
 bool sameFile(const fs::path& first, const fs::path& second) {
     if (first.empty() || second.empty()) return false;
@@ -65,7 +79,8 @@ Options parse(int argc, char** argv) {
             std::puts("Usage: hmawl [--iso PATH] [--headless | --fullscreen] [--frames N] [--trace]\n"
                       "             [--replay TAPE [--take-over]] [--record TAPE] [--screenshot PNG]\n"
                       "             [--card DIRECTORY | --no-card]\n"
-                      "The default input is orig/GYWEE9/game.iso. Screenshots use the last requested frame.\n"
+                      "Looks for orig/GYWEE9/game.iso in the working directory, then the build's project.\n"
+                      "Screenshots use the last requested frame.\n"
                       "Live play saves to $XDG_DATA_HOME/forget-me-not or ~/.local/share/forget-me-not.\n"
                       "Headless runs and replays use an empty card slot unless you specify --card.\n"
                       "Use --take-over to switch to live controls after a windowed replay.\n"
@@ -97,6 +112,7 @@ Options parse(int argc, char** argv) {
         throw std::runtime_error("Use --frames N to select the screenshot frame after taking over.");
     if (noCard && !opts.card.empty())
         throw std::runtime_error("Choose either --card or --no-card.");
+    if (opts.disc.empty()) opts.disc = defaultDisc();
     // A recording can contain a diary overwrite. Only mount personal saves for live play.
     if (!noCard && opts.card.empty() && !opts.headless && opts.replay.empty())
         opts.card = defaultCard();

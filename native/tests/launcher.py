@@ -1,4 +1,4 @@
-"""Check launcher safety before opening a disc or any output file."""
+"""Check disc lookup and launcher safety without starting the game."""
 
 import os
 import subprocess
@@ -13,6 +13,24 @@ def reject(*options: str | Path, reason: str, window: bool = False, **env: str) 
                          capture_output=True, text=True, env={**os.environ, **env})
     if run.returncode != 1 or reason not in run.stderr:
         sys.exit(f"Expected {reason!r} for {options}, got {run.returncode} and {run.stderr!r}")
+
+
+# A file manager can launch the game from the build directory or elsewhere.
+# Use a short stand-in to stop before opening a window or writing any output.
+with tempfile.TemporaryDirectory(dir=Path(sys.argv[1]).resolve().parent) as directory:
+    root = Path(directory)
+    binary = root / "build/linux/hmawl"
+    binary.parent.mkdir(parents=True)
+    binary.hardlink_to(Path(sys.argv[1]).resolve())
+    disc = root / "orig/GYWEE9/game.iso"
+    disc.parent.mkdir(parents=True)
+    disc.write_bytes(b"test disc")
+    for args, expected in (([], "got 9 bytes"), (["--iso", "other.iso"], "Cannot open ISO other.iso"),
+                           (["--record", disc], "overwrite an input file")):
+        run = subprocess.run([binary, "--headless", "--frames", "1", *args],
+                             cwd=binary.parent, capture_output=True, text=True)
+        if run.returncode != 1 or expected not in run.stderr:
+            sys.exit(f"Disc lookup for {args} expected {expected!r}, got {run.stderr!r}")
 
 
 with tempfile.TemporaryDirectory() as directory:

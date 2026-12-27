@@ -17,9 +17,10 @@ audio tracks and DVD audio. Headless replays have no audio output.
 Start at the repository root. You need a full [US revision 0 ISO](../docs/contributing.md#disc-image).
 The [Linux build script](../build-linux.sh) takes a path to the ISO, verifies
 it and links it at `orig/GYWEE9/game.iso`. It preserves existing files and
-links. The launcher checks the disc and opens it read-only. To keep the image
-elsewhere without creating a link, build without an argument and launch
-with `--iso PATH`.
+links. The launcher looks for that path in the working directory and then
+in the project containing the build. It checks the disc and opens it read-only.
+To keep the image elsewhere without creating a link, build without an
+argument and launch with `--iso PATH`.
 
 Install Clang and LLVM (including LLD, llvm-nm, llvm-cxxfilt and llvm-objcopy),
 CMake 3.25 or later, Ninja, Cargo, Python 3.10 or later, pkg-config and the
