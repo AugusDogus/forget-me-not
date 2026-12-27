@@ -1,5 +1,21 @@
 #include "dolphin/mtx.h"
 
+#ifdef AWL_HOST
+#include "game/EventCharacter.h"
+
+extern "C" void StartEventActorPath(Cast::Actor* actor, f32 speed) {
+    if (actor->waypointCount && actor->state != 2) {
+        actor->speed = speed;
+        actor->Enter(2);
+    }
+}
+
+extern "C" void ClearEventActorPath(Cast::Actor* actor) {
+    actor->path.Reset();
+    actor->waypointCount = 0;
+    if (actor->state == 2) actor->Enter(1);
+}
+#else
 struct EventCharacter {
     enum State { Idle = 1, FollowingPath = 2 };
 
@@ -32,3 +48,4 @@ void ClearEventActorPath(EventCharacter* actor) {
     }
 }
 }
+#endif

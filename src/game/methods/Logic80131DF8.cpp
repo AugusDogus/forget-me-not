@@ -2,6 +2,34 @@
 #include "game/Memory.h"
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/LivestockRecord.h"
+#include "game/SaveGame.h"
+
+extern "C" {
+u32 CountLivestockByKind(AnimalData*, s32);
+AnimalRecord* GetCowRecordByIndex(AnimalData*, u32);
+s32 IsCowPregnant(Livestock*);
+u32 GetCowPregnancyDays(const Livestock*);
+bool IsLivestockOrderKind(s32);
+
+s32 CheckBarnOrderCapacity(s32 excluded) {
+    const OrderList::Data& orders = gSaveGame->statement.orders.data;
+    AnimalData* records = &gSaveGame->animals;
+    u32 used = CountLivestock(records);
+    if (orders.purchase != OrderList::NoKind && IsLivestockOrderKind(orders.purchase)) ++used;
+    if (orders.service.slot != -1) ++used;
+    if (used >= 8) return 1;
+    u32 count = CountLivestockByKind(records, 1);
+    for (u32 i = 0; i < count; ++i) {
+        Livestock* cow = static_cast<Livestock*>(GetCowRecordByIndex(records, i));
+        if (cow && cow->id != excluded && IsCowPregnant(cow) &&
+            (cow->orderedPregnancy || GetCowPregnancyDays(cow) > 2)) ++used;
+    }
+    return used >= 8 ? 2 : 0;
+}
+}
+#else
 extern "C" {
 extern u8* gSaveGame;
 s32 CountLivestock(void*);
@@ -40,6 +68,8 @@ s32 CheckBarnOrderCapacity(s32 excluded) {
     return 0 >= 8 - used ? 2 : 0;
 }
 }
+
+#endif
 
 extern "C" void UnsetGameTime(GameTime*);
 extern "C" void* memset(void*, int, size_t);

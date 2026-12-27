@@ -4,6 +4,12 @@
 #include "game/Memory.h"
 #include "game/Task.h"
 #include "dolphin/gx/GXPixel.h"
+#ifdef AWL_HOST
+#include "game/List.inl"
+#include "game/RoomPiece.h"
+typedef RoomPiece RoomObject;
+typedef RoomPieces RoomObjects;
+#else
 
 struct RoomFlags : BitMask<1> {
     RoomFlags() {
@@ -48,6 +54,7 @@ struct RoomObjects : Singleton<RoomObjects, &gRoomObjects>, IntrusiveList<RoomOb
     RoomObjects();
     virtual ~RoomObjects();
 };
+#endif
 
 extern "C" {
 MtxPtr GetCameraView(Camera*);
@@ -58,13 +65,21 @@ void DrawRoomObjectGeometry(RoomObject*);
 void DeleteRoomObjects(RoomObjects*);
 }
 
+#ifdef AWL_HOST
+RoomPiece::RoomPiece(s32 number)
+#else
 RoomObject::RoomObject(s32 number)
+#endif
     : ListNode<RoomObject>(this), id(number), index(0), parent(NULL), geometry(NULL), models(NULL),
       finished(0), alpha(0), position(origin), rotation(origin), velocity(origin), spin(origin) {
     flags.Fill(0);
 }
 
+#ifdef AWL_HOST
+RoomPiece::~RoomPiece() {}
+#else
 RoomObject::~RoomObject() {}
+#endif
 
 extern "C" void SetRoomObjectAnimationRate(RoomObject* self, f32 rate, u8 reset) {
     ActorModel* model = self->CurrentModel();
@@ -155,9 +170,15 @@ extern "C" void DrawRoomObjectGeometry(RoomObject* self) {
     }
 }
 
+#ifdef AWL_HOST
+RoomPieces::RoomPieces() : Singleton<RoomPieces, &gRoomObjects>(this) {}
+
+RoomPieces::~RoomPieces() {
+#else
 RoomObjects::RoomObjects() : Singleton<RoomObjects, &gRoomObjects>(this) {}
 
 RoomObjects::~RoomObjects() {
+#endif
     DeleteRoomObjects(this);
 }
 

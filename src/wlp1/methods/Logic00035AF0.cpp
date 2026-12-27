@@ -5,14 +5,27 @@
 #include "game/Memory.h"
 #include "game/Task.h"
 
-extern AgcKeys<19> frameKeys_Wlp1_3748;
 extern Agc saveLoadGraphics;
+#ifndef AWL_HOST
+extern AgcKeys<19> frameKeys_Wlp1_3748;
 extern const u32 labelBlack;
 extern const u32 labelWhite;
+#endif
 extern void* gSoundManager;
 extern u32 padCopyStatus[];
 
+#ifdef AWL_HOST
+#include "game/Agc.inl"
+#include "wlp1/CardConsole.h"
+#endif
+
 namespace CardConsole {
+#ifdef AWL_HOST
+typedef AgcFrame Frame;
+typedef MenuTextLabel Label;
+typedef ClippedLabel Cursor;
+typedef CardChannelWidget Channel;
+#else
 struct Point {
     f32 x, y;
 };
@@ -99,128 +112,13 @@ struct Slot {
     Label time;
 };
 
-struct Dialog {
-    Dialog();
-    virtual ~Dialog();
-    virtual void Show(s32 message, s32 channel, s32 slot);
-    virtual void Close();
-    virtual void Dispatch();
-    virtual bool HandleInput(u32, u32);
-    virtual void Open(s32, s32, s32, s32);
-    virtual void OnStart(const void*);
-    virtual void OnFinish(const void*);
-    u8 data[0x1C];
-};
-
-struct Transition {
-    s32 scene, mode, field08;
-    s32 parameters[3];
-
-    Transition() : scene(0x20), mode(0x20), field08(0) {
-        parameters[0] = parameters[1] = parameters[2] = 0;
-    }
-};
-
-struct Menu : Task, virtual Dialog {
-    Menu();
-    virtual ~Menu();
-    virtual s32 BeginUpdate(u32);
-    virtual s32 Draw(u32);
-    virtual void Queue();
-    virtual s32 Begin();
-    virtual s32 Probe();
-    virtual s32 ShowChannels();
-    virtual s32 SelectChannel(u32, u32);
-    virtual s32 Mount();
-    virtual s32 WaitMount(u32, u32);
-    virtual s32 Check();
-    virtual s32 WaitCheck(u32, u32);
-    virtual s32 PromptFormat();
-    virtual s32 Format();
-    virtual s32 WaitFormat(u32, u32);
-    virtual s32 OpenFile();
-    virtual s32 WaitOpen(u32, u32);
-    virtual s32 CheckSpace();
-    virtual s32 WaitSpace(u32, u32);
-    virtual s32 PromptCreate();
-    virtual s32 Create();
-    virtual s32 WaitCreate(u32, u32);
-    virtual s32 SetAttributes();
-    virtual s32 WaitAttributes(u32, u32);
-    virtual s32 WriteFile();
-    virtual s32 WaitWrite(u32, u32);
-    virtual s32 SetStatus();
-    virtual s32 WaitStatus(u32, u32);
-    virtual s32 ReadFile();
-    virtual s32 WaitRead(u32, u32);
-    virtual s32 Verify();
-    virtual s32 WaitVerify(u32, u32);
-    virtual s32 ResetFile();
-    virtual s32 WaitReset(u32, u32);
-    virtual s32 ShowSlots();
-    virtual s32 SelectSlot(u32, u32);
-    virtual s32 BeginSave();
-    virtual s32 WaitSave(u32, u32);
-    virtual s32 WriteSlot();
-    virtual s32 WaitWriteSlot(u32, u32);
-    virtual s32 ReadSlot();
-    virtual s32 WaitReadSlot(u32, u32);
-    virtual s32 LoadSlot();
-    virtual s32 WaitLoadSlot(u32, u32);
-    virtual s32 SaveSlot();
-    virtual s32 WaitSaveSlot(u32, u32);
-    virtual s32 Confirm();
-    virtual s32 WaitConfirm(u32, u32);
-    virtual s32 Finalize();
-    virtual s32 WaitFinalize(u32, u32);
-    virtual s32 WaitDialog(u32, u32);
-    virtual s32 Shutdown(u32, u32);
-    virtual s32 MountError(s32);
-    virtual s32 FormatError(s32);
-    virtual s32 OpenError(s32);
-    virtual s32 CreateError(s32);
-    virtual s32 WriteError(s32);
-    virtual s32 AttributeError(s32);
-    virtual s32 StatusError(s32);
-    virtual s32 ReadError(s32);
-    virtual s32 SaveError(s32);
-    virtual void Reserved13C();
-    virtual void Reserved140();
-    virtual void OnStart(const void*);
-    virtual void OnFinish(const void*);
-    virtual void Open(s32, s32, s32, s32);
-
-    Sprite background;
-    Cursor cursor;
-    Label title;
-    Channel channels[2];
-    Slot slots[2];
-    Panel panel;
-    MemoryCards::Manager* cards;
-    SaveDataManager* file;
-    void* sound;
-    s32 phase;
-    s32 mode;
-    s32 state;
-    s32 selection;
-    s32 channel;
-    s32 slot;
-    u16 changes;
-    u16 changedChannels;
-    Transition next;
-    bool finished;
-    s32 transferred;
-    s32 total;
-    bool active;
-    s32 mountResult;
-    bool selected;
-    bool mounted;
-    bool formatting;
-    bool creating;
-    bool skipStatus;
-};
-
 #include "game/AgcElement.h"
+#endif
+} // namespace CardConsole
+
+#include "wlp1/CardConsole.h"
+
+namespace CardConsole {
 
 extern "C" {
 extern Menu* activeCardMenu;
@@ -235,13 +133,24 @@ void QueueMenuBlending(TaskManager*);
 void QueueMenuAgcPass(TaskManager*);
 void InitializeCardMenuLayout(Menu*);
 void QueueCardTransferGauge(Menu*, TaskManager*);
+#ifdef AWL_HOST
+void ConfigureConsoleItem(ConsoleItem*, Agc*, u16, u16, u8, AgcFrame*);
+#else
 void SelectCardMenuFrame(Frame*, u32);
+#endif
 void SetCardChannelPresence(Menu*, Channel*, bool);
 }
 
 Menu::Menu()
+#ifdef AWL_HOST
+    : dialog(this), background(NULL), title(0), cards(NULL), file(NULL), sound(gSoundManager),
+      phase(0), mode(4), state(0), selection(0), channel(0), slot(0), changes(0), changedChannels(0),
+      finished(false), transferred(0), total(0), active(false), mountResult(0), selected(false),
+      mounted(false), formatting(false), creating(false), skipStatus(false) {
+#else
     : cards(NULL), file(NULL), sound(gSoundManager), phase(0), mode(4), state(0), selection(0),
       channel(0), slot(0), finished(false), active(false), selected(false), skipStatus(false) {
+#endif
     ResetMenuAudio();
     MuteMapAudioForMenu();
     InitializeCardMenuLayout(this);
@@ -422,6 +331,15 @@ extern "C" s32 UpdateCardMenuActions(Menu* menu) {
         menu->state = menu->Shutdown(held, pressed);
         break;
     case 45:
+#ifdef AWL_HOST
+        menu->transition.mode = 0x22;
+        menu->transition.arg0 = 0;
+        menu->phase = 4;
+        break;
+    default:
+        menu->transition.mode = menu->mode == 1 ? 0x20 : 0x21;
+        menu->transition.arg0 = 0;
+#else
         menu->next.mode = 0x22;
         menu->next.parameters[0] = 0;
         menu->phase = 4;
@@ -433,6 +351,7 @@ extern "C" s32 UpdateCardMenuActions(Menu* menu) {
             menu->next.mode = 0x21;
         }
         menu->next.parameters[0] = 0;
+#endif
         menu->phase = 4;
         break;
     }
@@ -449,6 +368,16 @@ extern "C" void InitializeCardMenuLayout(Menu* menu) {
     Point point;
     point.x = frame.entry->x;
     point.y = frame.entry->y;
+#ifdef AWL_HOST
+    menu->title.SetPosition(&point);
+    menu->title.SetDepth(300.0f);
+    menu->cursor.SetDepth(60.0f);
+    menu->cursor.enabled = false;
+    HideClippedLabel(&menu->cursor);
+    Point start = {-160.0f, 0.0f};
+    menu->gauge.SetPosition(&start);
+    menu->gauge.SetDepth(60.0f);
+#else
     menu->title.SetPosition(point);
     menu->title.SetDepth(300.0f);
     menu->cursor.SetDepth(60.0f);
@@ -457,6 +386,7 @@ extern "C" void InitializeCardMenuLayout(Menu* menu) {
     Point start = {-160.0f, 0.0f};
     menu->panel.SetPosition(start);
     menu->panel.SetDepth(60.0f);
+#endif
 }
 
 extern "C" void QueueCardMenuDraw(Menu* menu) {
@@ -464,6 +394,35 @@ extern "C" void QueueCardMenuDraw(Menu* menu) {
     QueueMenuBlending(tasks);
     QueueMenuAgcPass(tasks);
     QueueCardTransferGauge(menu, tasks);
+#ifdef AWL_HOST
+    if (menu->state == SelectChannel) {
+        menu->cursor.Register(tasks);
+        for (int i = 0; i < 2; ++i) {
+            CardChannelWidget& channel = menu->channels[i];
+            if (channel.present) {
+                channel.highlight.Register(tasks);
+            }
+            channel.icon.Register(tasks);
+            channel.name.Register(tasks);
+        }
+    }
+    if (menu->state >= SelectSlot && menu->state < WriteSlot) {
+        menu->cursor.Register(tasks);
+        for (int i = 0; i < 2; ++i) {
+            CardSlotWidget& slot = menu->slots[i];
+            slot.panel.Register(tasks);
+            slot.player.Register(tasks);
+            slot.chapter.Register(tasks);
+            slot.farm.Register(tasks);
+            slot.year.Register(tasks);
+            slot.season.Register(tasks);
+            slot.day.Register(tasks);
+            slot.time.Register(tasks);
+        }
+    }
+    menu->title.Register(tasks);
+    menu->background.Register(tasks);
+#else
     if (menu->state >= SelectChannel && menu->state < Mount) {
         menu->cursor.Queue(tasks);
         for (int i = 0; i < 2; ++i) {
@@ -489,6 +448,7 @@ extern "C" void QueueCardMenuDraw(Menu* menu) {
     }
     menu->title.Queue(tasks);
     menu->background.Queue(tasks);
+#endif
 }
 
 extern "C" s32 ProbeCardMenuChannels(Menu* menu) {

@@ -3,6 +3,7 @@
 #include "dolphin/gx/GXTransform.h"
 #include "game/Directions.h"
 #include "game/Message.h"
+#include "game/Preload.h"
 
 struct TextLayout {
     virtual ~TextLayout();
@@ -99,19 +100,6 @@ bool SetMessageFontFromToken(MessageLayoutVisitor* visitor, const u8* token) {
 }
 }
 
-struct PreloadGroups;
-
-struct GlyphTexture {
-    u8 data[0x14];
-    GXTexObj object;
-};
-
-extern "C" {
-extern PreloadGroups* gPreloadManager;
-GlyphTexture* GetPreloadedTexture(PreloadGroups*, s32, s32);
-void BindPreloadedTexture(GlyphTexture*, GXTexMapID);
-}
-
 static inline void LoadGlyphMatrix(MessageLayout* layout, u32 id, f32 x, f32 y, f32 z) {
     Mtx matrix;
     PSMTXScale(matrix, layout->width - 1.0f, layout->height - 1.0f, 1.0f);
@@ -137,13 +125,19 @@ static inline void PositionGlyph(MessageLayout* layout) {
 }
 
 extern "C" bool PrepareOutlinedMessageGlyph(MessageLayoutVisitor* visitor, const u16* token) {
-    GlyphTexture* texture = GetPreloadedTexture(gPreloadManager, 0, visitor->layout->font);
-    s32 textureWidth = GXGetTexObjWidth(&texture->object);
-    s32 textureHeight = GXGetTexObjHeight(&texture->object);
+    PreloadTexture* texture = GetPreloadedTexture(gPreloadManager, 0, visitor->layout->font);
+    s32 textureWidth = GXGetTexObjWidth(&texture->texture);
+    s32 textureHeight = GXGetTexObjHeight(&texture->texture);
     f32 width = visitor->layout->Width();
     f32 height = visitor->layout->Height();
     BindPreloadedTexture(texture, GX_TEXMAP0);
+#ifdef AWL_HOST
+    // MES stores wide glyphs as two big-endian bytes at arbitrary offsets.
+    const u8* bytes = reinterpret_cast<const u8*>(token);
+    s32 offset = (s32)width * (((bytes[0] & 0xF) << 8) | bytes[1]);
+#else
     s32 offset = (s32)width * (*token & 0xFFF);
+#endif
     PositionGlyph(visitor->layout);
 
     Mtx matrix;

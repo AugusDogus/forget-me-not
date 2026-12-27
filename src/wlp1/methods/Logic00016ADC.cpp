@@ -1,3 +1,38 @@
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#include "game/SoundPlayback.h"
+#include "wlp1/ShopMenu.h"
+
+extern "C" {
+extern const ShopButton inventoryButtons[ShopMenu::ButtonCount];
+void ResetMenuAudio();
+void InitializeShopMenu(ShopMenu*);
+void FormatRegisterSeasonLabels(ShopMenu*);
+s32 UpdateShopMenu(ShopMenu*);
+}
+
+ShopMenu::ShopMenu()
+    : current(NULL), left(1, NULL, 0, 0, 0, NULL), right(1, NULL, 0, 0, 0, NULL),
+      money(12, 500.0f), price(12, 500.0f), total(12, 500.0f), yearLabel(0), seasonLabel(0),
+      dayLabel(3, 0), selector(tabs, 3), ledger(&gSaveGame->ledger), audio(gSoundManager), state(0),
+      records(NULL), count(0), page(0), category(Register::Daily), lastYear(0), lastSeason(0),
+      lastDay(0), year(0), season(0), day(0), result(), finished(false) {
+    for (u32 i = 0; i < ButtonCount; ++i) entries[i] = inventoryButtons[i];
+    result.current = result.next = 0x20;
+    ResetMenuAudio();
+    InitializeShopMenu(this);
+    FormatRegisterSeasonLabels(this);
+}
+
+ShopMenu::~ShopMenu() {
+    delete[] records;
+}
+
+s32 ShopMenu::BeginUpdate(u32) {
+    return UpdateShopMenu(this);
+}
+
+#else
 #include "game/Agc.h"
 #include "game/Task.h"
 #include "game/Virtual.h"
@@ -251,3 +286,4 @@ ShopMenu::~ShopMenu() {
         items = NULL;
     }
 }
+#endif

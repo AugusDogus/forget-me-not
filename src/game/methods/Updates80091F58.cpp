@@ -38,8 +38,13 @@ void DrawCropTileOutline(const Vec* point, MtxPtr view) {
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, GX_INDEX8);
     GXSetVtxDesc(GX_VA_CLR0, GX_INDEX8);
+#ifdef AWL_HOST
+    AWLGXSetArray(GX_VA_POS, outlineVertices, sizeof(outlineVertices), sizeof(OutlineVertex));
+    AWLGXSetArray(GX_VA_CLR0, outlineColors, sizeof(outlineColors), sizeof(GXColor));
+#else
     GXSetArray(GX_VA_POS, outlineVertices, sizeof(OutlineVertex));
     GXSetArray(GX_VA_CLR0, outlineColors, sizeof(GXColor));
+#endif
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_U8, 0);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
     GXSetNumChans(1);

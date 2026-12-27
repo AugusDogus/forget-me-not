@@ -3,6 +3,11 @@
 #include "game/Field.h"
 #include "game/RoomActors.h"
 #include "game/Task.h"
+#ifdef AWL_HOST
+#include "data/dialogue.h"
+#include "game/EventInterpreter.h"
+#include "game/SaveGame.h"
+#endif
 
 u8 showDialogueOverlay;
 bool actorBlocked;
@@ -19,16 +24,22 @@ s32 returnGift;
 s32 dialogueEvent;
 
 extern "C" {
+#ifdef AWL_HOST
+extern DialogueTopic residentDialogueTopics[kDialogueTopicCount];
+const void* GetEventDialogueScript(EventManager* scripts, s32 asset);
+#else
 extern DialogueTopic residentDialogueTopics[];
-extern u32 lbl_802FBBE4[6];
-extern u8* gEventManager;
 extern void* gSaveGame;
+extern u8* gEventManager;
+const void* GetEventDialogueScript(void* scripts, s32 asset);
+#endif
+extern u32 lbl_802FBBE4[6];
 
 s32 FindResidentDialogueAsset(s32 actor);
-const void* GetEventDialogueScript(void* scripts, s32 asset);
 bool CanStartResidentDialogue(RoomActors*, s32 actor);
 }
 
+#ifndef AWL_HOST
 static inline u8 IsPending(u32 offset, u32 bit) {
     return Field<PackedArray>(gSaveGame, offset).Get(bit) ? 1 : 0;
 }
@@ -36,6 +47,7 @@ static inline u8 IsPending(u32 offset, u32 bit) {
 static inline bool CounterAbove(const s32& limit) {
     return Field<s16>(gSaveGame, 0x29C6C) > limit;
 }
+#endif
 
 static inline void ResetDialogue() {
     childDialogueBlocked = 0;
@@ -47,12 +59,25 @@ static inline void ResetDialogue() {
     lbl_802FBBE4[2] = 0;
     showDialogueOverlay = 0;
     offerItem = 0;
+#ifdef AWL_HOST
+    heldItem = gSaveGame->player.item;
+#else
     heldItem = Field<s32>(gSaveGame, 0x11CC4);
+#endif
     returnGift = 0;
     dialogueEvent = 406;
 }
 
 extern "C" void PrepareResidentDialogue(s32 actor, u8 mode) {
+#ifdef AWL_HOST
+    LimitedValue<s16>& dishes = gSaveGame->pendingDishes;
+    if (actor == 25 && dishes.value > 0 && !gSaveGame->eventFlags.greetings.Test(1)) {
+        gSaveGame->eventFlags.greetings.Set(1);
+        dishes.Set(dishes.value - 1);
+    }
+    const void* packed = GetEventDialogueScript(gEventManager, FindResidentDialogueAsset(actor));
+    awl::data::decodeDialogue(residentDialogueTopics, packed);
+#else
     if (actor == 25 && CounterAbove(0) && !IsPending(0x12394, 1)) {
         Field<PriorityMask>(gSaveGame, 0x12394)[1].Set();
         s16& value = Field<s16>(gSaveGame, 0x29C6C);
@@ -63,6 +88,7 @@ extern "C" void PrepareResidentDialogue(s32 actor, u8 mode) {
 
     void* scripts = gEventManager;
     DecodeClz(residentDialogueTopics, GetEventDialogueScript(scripts, FindResidentDialogueAsset(actor)));
+#endif
     bool blocked = !CanStartResidentDialogue(roomActors, actor);
     dialogueMode = mode;
     actorBlocked = blocked;
@@ -80,6 +106,13 @@ void DeclineMuumuuProposal(s32* bank, s32* message);
 void DeclineNamiProposal(s32* bank, s32* message);
 }
 
+#ifdef AWL_HOST
+static void AdvanceDialogueCounter() {
+    LimitedValue<s16>& counter = gSaveGame->dialogueCounter;
+    counter.Set(counter.value + 1);
+    gSaveGame->eventFlags.pending.PackedArray::operator[](1).value = 0;
+}
+#else
 static inline void ClearPending(const PriorityBit& bit) {
     const_cast<PriorityBit&>(bit).value = 0;
 }
@@ -106,6 +139,7 @@ struct DialogueCounter {
         }
     }
 };
+#endif
 
 extern "C" void ResolveFirstDialogueReply(s32 actor, u32 selection, s32* bank, s32* message) {
     s32 topic = selection / 6;
@@ -113,8 +147,12 @@ extern "C" void ResolveFirstDialogueReply(s32 actor, u32 selection, s32* bank, s
     if (topic == 72) {
         *bank = 28;
         *message = 150;
+#ifdef AWL_HOST
+        AdvanceDialogueCounter();
+#else
         Field<DialogueCounter>(gSaveGame, 0x29C72).Add(1);
         ClearPending(Field<PriorityMask>(gSaveGame, 0x123B4)[1]);
+#endif
         return;
     }
     u8 action = residentDialogueTopics[topic].initial[index].action[1];
@@ -151,9 +189,14 @@ extern "C" void ResolveSecondDialogueReply(s32 actor, u32 selection, s32* bank, 
     if (topic == 72) {
         u8 responses[] = {151, 153, 155, 157, 159, 161, 163, 165, 167, 169, 150};
         *bank = 28;
+#ifdef AWL_HOST
+        *message = responses[gSaveGame->dialogueCounter.value];
+        AdvanceDialogueCounter();
+#else
         *message = responses[Field<DialogueCounter>(gSaveGame, 0x29C72).value];
         Field<DialogueCounter>(gSaveGame, 0x29C72).Add(1);
         ClearPending(Field<PriorityMask>(gSaveGame, 0x123B4)[1]);
+#endif
         return;
     }
     u8 action = residentDialogueTopics[topic].initial[index].action[2];

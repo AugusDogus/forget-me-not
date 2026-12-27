@@ -3,13 +3,20 @@
 #include "game/Field.h"
 #include "game/RoomActors.h"
 #include "game/Task.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
 
 extern "C" {
 extern DialogueTopic residentDialogueTopics[];
+#ifdef AWL_HOST
+bool HasResidentSeenGreeting(ResidentSave*, s32 index);
+#else
 extern void* gSaveGame;
 u8 HasResidentSeenGreeting(ResidentSave*, s32 index);
-u32 ResidentProfileValue(const ResidentSave*, s32 index);
 void IncrementResidentTalkCount(ResidentSave*);
+#endif
+u32 ResidentProfileValue(const ResidentSave*, s32 index);
 void MarkResidentGreetingLineSeen(ResidentSave*, s32 index);
 s32 SelectResidentTopicLine(s32 actor, s32 topic, s32* bank, s32* message);
 void SetResidentDialogueArguments(s32 actor, s32 topic);
@@ -63,12 +70,18 @@ extern "C" s32 SelectResidentGreeting(s32 actor, s32 topic, s32* bank, s32* mess
 }
 
 static inline u8 EventFlag(u32 bit) {
+#ifdef AWL_HOST
+    return gSaveGame->eventFlags.active.Test(bit);
+#else
     return Field<PackedArray>(gSaveGame, 0x1213C).Get(bit) ? 1 : 0;
+#endif
 }
 
+#ifndef AWL_HOST
 static inline void ClearPending(const PriorityBit& bit) {
     const_cast<PriorityBit&>(bit).value = 0;
 }
+#endif
 
 extern "C" s32 SelectResidentEventDialogue(s32 actor, s32* bank, s32* message) {
     s32 i;
@@ -91,6 +104,12 @@ extern "C" s32 SelectResidentEventDialogue(s32 actor, s32* bank, s32* message) {
     if (result != -1) {
         IncrementResidentTalkCount(SavedResident(gSaveGame, actor));
         SetResidentDialogueArguments(actor, eventDialogue[i].topic);
+#ifdef AWL_HOST
+        const s32 flag = eventDialogue[i].flag;
+        if ((flag >= 3 && flag <= 7) || (flag >= 255 && flag <= 286)) {
+            gSaveGame->eventFlags.active.Set(flag, false);
+        }
+#else
         s32 flag = Field<s32>(&eventDialogue[i], 0);
         switch (flag) {
         case 3:
@@ -106,6 +125,7 @@ extern "C" s32 SelectResidentEventDialogue(s32 actor, s32* bank, s32* message) {
             }
             break;
         }
+#endif
     } else {
         *bank = 42;
         *message = 0;

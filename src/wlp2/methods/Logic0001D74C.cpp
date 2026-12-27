@@ -4,6 +4,15 @@
 #include "game/Virtual.h"
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/Agc.inl"
+#include "game/Weather.h"
+#include "wlp2/RoomTelevision.h"
+#include "wlp2/TelevisionDisplay.h"
+typedef Point RoomIconPosition;
+typedef MenuTab RoomIcon;
+typedef RoomTelevision ChannelMenu;
+#else
 struct RoomIconPosition {
     f32 x, y;
 };
@@ -19,8 +28,10 @@ struct ChannelMenu {
     u8 field00[0x5C];
     RoomIcon icons[4];
 };
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 extern Agc televisionGraphics;
 extern const Vec unitScaleVector;
 
@@ -29,6 +40,7 @@ struct RoomKeyTable {
     AgcKey channels[4][2];
     AgcKey backgrounds[3];
 };
+#endif
 
 RoomKeyTable televisionFrameKeys = {
     {
@@ -53,6 +65,7 @@ extern const RoomIconPosition lbl_3_rodata_19E8[4] = {
 void ConfigureMenuTab(RoomIcon*, Agc*, u32, u32);
 }
 
+#ifndef AWL_HOST
 struct RoomAgcNode {
     virtual ~RoomAgcNode() {}
 
@@ -85,18 +98,33 @@ struct RoomAgcFrame : RoomAgcElement {
 
     void Draw();
 };
+#endif
 
 extern "C" void InitializeTelevisionChannelIcons(ChannelMenu* self) {
     s32 i;
+#ifdef AWL_HOST
+    Agc& televisionGraphics = TelevisionDisplay::Instance().graphics;
+    AgcFrame frame(&televisionGraphics);
+#else
     RoomAgcFrame frame(&televisionGraphics);
+#endif
     for (i = 0; i < 4; ++i) {
         ConfigureMenuTab(&self->icons[i], &televisionGraphics, televisionFrameKeys.channels[i][0].root,
                     televisionFrameKeys.channels[i][0].group);
+#ifdef AWL_HOST
+        self->icons[i].SetPosition(&lbl_3_rodata_19E8[i]);
+#else
         self->icons[i].SetPosition(lbl_3_rodata_19E8[i]);
+#endif
+
         self->icons[i].SetDepth(20.0f);
     }
 }
 
+#ifdef AWL_HOST
+typedef MenuDialog ChannelDialog;
+typedef RoomTelevision ChannelSelection;
+#else
 struct ChannelDialog : VirtualSlots<0, 0x10> {
     virtual void Close() = 0;
 };
@@ -124,6 +152,7 @@ struct ChannelSelection {
     s32 next;
     s32 region;
 };
+#endif
 
 extern "C" {
 extern RoomAudio* gSoundManager;
@@ -133,11 +162,16 @@ void BindTelevisionBottomChannelScreen(void*);
 void BindTelevisionLeftChannelScreen(void*);
 void BindTelevisionIdleScreen(void*);
 void QueueTelevisionChannelReport(void*, s32*);
+#ifdef AWL_HOST
+void MarkCurrentBroadcastWatched(BroadcastSchedule*, bool);
+bool IsDialogueWindowActive();
+#else
 void* MarkWeatherForecastViewed(void*, s32);
 void MarkCurrentBroadcastWatched(void*, s32);
-bool IsDialogueWindowActive(ChannelDialog*);
 s32 GetSoundStreamPrefix(s32);
 void* FindNextStreamGroupByName(void*, s32, s32);
+bool IsDialogueWindowActive(ChannelDialog*);
+#endif
 void SetStreamChannelVolume(void*, s32, s16);
 
 void SelectRoomTelevisionChannel(ChannelSelection* self, s32 channel) {
@@ -169,15 +203,32 @@ void SelectRoomTelevisionChannel(ChannelSelection* self, s32 channel) {
         break;
     }
 
+#ifdef AWL_HOST
+    // Channel 5 is the idle screen. It has no icon.
+    for (s32 i = 0; i < 4; ++i) {
+        self->icons[i].SetSelected(i == channel);
+    }
+    self->channel = self->nextChannel = channel;
+#else
     Field<ChannelButton>(reinterpret_cast<u8*>(self) + self->current * sizeof(ChannelButton), 0x5C)
         .selected = false;
     (&Field<ChannelButton>(self, 0x5C))[channel].selected = true;
     self->current = channel;
     self->next = channel;
+#endif
+
+#ifdef AWL_HOST
+    if (IsDialogueWindowActive()) {
+#else
     if (IsDialogueWindowActive(self->dialog)) {
+#endif
         self->dialog->Close();
     }
+#ifdef AWL_HOST
+    QueueTelevisionChannelReport(self, &self->nextChannel);
+#else
     QueueTelevisionChannelReport(self, &self->next);
+#endif
 
     audio = gSoundManager;
     for (s16 i = 0; i < 4; ++i) {

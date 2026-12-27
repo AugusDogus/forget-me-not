@@ -4,6 +4,14 @@
 #include "wlp2/DigTile.h"
 #include "wlp2/states/DigGroundStates.h"
 #include "wlp2/states/RoomStates803F907C.h"
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+
+s32 DigTile::Receive(ItemMessage* message) {
+    FieldStateEvent event(*reinterpret_cast<const FieldEvent*>(message));
+    return (this->*digGroundStatesTable[state].handlers[1])(&event);
+}
+#endif
 
 struct HybridPlant : LinkedActor, Task {};
 
@@ -12,6 +20,12 @@ bool ResolveDigAttempt(DigTile*);
 void RegisterUpdateTask(UpdateQueue&, UpdateTask*, u32 priority);
 extern TaskManager* gTasksAlias;
 
+#ifdef AWL_HOST
+void UpdateDigTile(DigGroundStates* self, u32) {
+    (self->*digGroundStatesTable[self->state].handlers[0])(NULL);
+    self->active = 0;
+}
+#else
 s32 UpdateDigTile(DigGroundStates* self, StateEvent* event) {
     s32 result = (self->*digGroundStatesTable[self->state].handlers[0])(event);
     reinterpret_cast<DigTile*>(self)->active = 0;
@@ -21,6 +35,7 @@ s32 UpdateDigTile(DigGroundStates* self, StateEvent* event) {
 s32 DispatchDigTileInteraction(DigGroundStates* self, StateEvent* event) {
     return (self->*digGroundStatesTable[self->state].handlers[1])(event);
 }
+#endif
 
 s32 EnterDigTileState(DigGroundStates* self, s32 state) {
     self->state = state;
@@ -28,7 +43,11 @@ s32 EnterDigTileState(DigGroundStates* self, s32 state) {
 }
 
 s32 HandleDigTileEvent(DigGroundStates* self, StateEvent* event) {
+#ifdef AWL_HOST
+    DigTile* tile = static_cast<DigTile*>(self);
+#else
     DigTile* tile = reinterpret_cast<DigTile*>(self);
+#endif
     s32 result = 3;
     switch (event->kind) {
     case 45:

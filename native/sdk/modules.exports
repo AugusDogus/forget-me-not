@@ -1,0 +1,4 @@
+{
+    global: _prolog; _epilog; _unresolved;
+    local: *;
+};

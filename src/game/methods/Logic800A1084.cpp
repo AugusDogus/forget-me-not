@@ -4,6 +4,10 @@
 #include "game/Field.h"
 #include "game/Texture.h"
 #include "game/GameTime.h"
+#ifdef AWL_HOST
+#include "game/RideAnimal.h"
+#include "sdk/grass.h"
+#endif
 
 extern "C" s32 GetCropHandlerIndex(const CropItem* crop) {
     switch (crop->Kind()) {
@@ -52,8 +56,18 @@ void* GetGrassPatchRecord(void*, s32);
 u32 GetGrassGrowth(const void*);
 u16 SetGrassGrowth(void*, u32);
 s32 GetDailyGrassGrowth();
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 
+#ifdef AWL_HOST
+void ApplyDailyGrassGrowth(FieldMarker* self, u32 flags) {
+    if (flags & 0x10) {
+        GrassRecord* record = self->Record();
+        SetGrassGrowth(record, record->growth + GetDailyGrassGrowth());
+    }
+}
+#else
 void ApplyDailyGrassGrowth(const void* self, u32 flags) {
     if (flags & 0x10) {
         void* record = GetGrassPatchRecord(gSaveGame, Field<u16>(self, 0x72));
@@ -62,10 +76,15 @@ void ApplyDailyGrassGrowth(const void* self, u32 flags) {
         SetGrassGrowth(record, current + amount);
     }
 }
+#endif
 }
 
 extern "C" s32 GetGrassGrowthStage(const void* self) {
+#ifdef AWL_HOST
+    u32 amount = static_cast<const GrassRecord*>(self)->growth;
+#else
     u32 amount = Field<u16>(self, 4);
+#endif
     if (amount < 150) {
         return 0;
     }
@@ -83,7 +102,11 @@ extern "C" {
 
 void UpdateSavedHorseStateFlag(const void* self) {
     u8 enabled = 1;
+#ifdef AWL_HOST
+    switch (static_cast<const RideAnimal*>(self)->state) {
+#else
     switch (Field<s32>(self, 0xD4)) {
+#endif
     case 0:
     case 1:
     case 3:
@@ -96,9 +119,19 @@ void UpdateSavedHorseStateFlag(const void* self) {
         enabled = 0;
         break;
     }
+#ifdef AWL_HOST
+    gSaveGame->player.horseStateFlag = enabled;
+#else
     Field<u8>(gSaveGame, 0x11CFC) = enabled;
+#endif
 }
 
+#ifdef AWL_HOST
+bool IsHorseBeingRidden(const RideAnimal*);
+u8 ShouldPauseRidingForEvent(const RideAnimal* self) {
+    return IsHorseBeingRidden(self) && !gEventManager->script.Idle();
+}
+#else
 extern void* gEventManager;
 
 u8 ShouldPauseRidingForEvent(const void* self) {
@@ -121,4 +154,5 @@ u8 ShouldPauseRidingForEvent(const void* self) {
     }
     return 0;
 }
+#endif
 }

@@ -1,5 +1,41 @@
 #include "dolphin/types.h"
 
+#ifdef AWL_HOST
+#include "game/LinkProtocol.h"
+
+LinkStage virtualCommandsTable0 = {
+    &LinkProtocol::EnterConnect, &LinkProtocol::UpdateConnect, &LinkProtocol::SetupConnect,
+    &LinkProtocol::PollConnect, &LinkProtocol::DrawConnect,
+};
+LinkStage virtualCommandsTable1 = {
+    &LinkProtocol::EnterExchangeHeader, &LinkProtocol::UpdateExchangeHeader,
+    &LinkProtocol::SetupExchangeHeader, &LinkProtocol::PollExchangeHeader, &LinkProtocol::DrawExchangeHeader,
+};
+LinkStage virtualCommandsTable2 = {
+    &LinkProtocol::EnterCheckReply, &LinkProtocol::UpdateCheckReply, &LinkProtocol::SetupCheckReply,
+    &LinkProtocol::PollCheckReply, &LinkProtocol::DrawCheckReply,
+};
+LinkStage virtualCommandsTable3 = {
+    &LinkProtocol::EnterConfirm, &LinkProtocol::UpdateConfirm, &LinkProtocol::SetupConfirm,
+    &LinkProtocol::PollConfirm, &LinkProtocol::DrawConfirm,
+};
+LinkStage virtualCommandsTable4 = {
+    &LinkProtocol::EnterSendDecision, &LinkProtocol::UpdateSendDecision, &LinkProtocol::SetupSendDecision,
+    &LinkProtocol::PollSendDecision, &LinkProtocol::DrawSendDecision,
+};
+LinkStage virtualCommandsTable5 = {
+    &LinkProtocol::EnterExchangeData, &LinkProtocol::UpdateExchangeData, &LinkProtocol::SetupExchangeData,
+    &LinkProtocol::PollExchangeData, &LinkProtocol::DrawExchangeData,
+};
+LinkStage virtualCommandsTable6 = {
+    &LinkProtocol::EnterFinished, &LinkProtocol::UpdateFinished, &LinkProtocol::SetupFinished,
+    &LinkProtocol::PollFinished, &LinkProtocol::DrawFinished,
+};
+LinkStage virtualCommandsTable7 = {
+    &LinkProtocol::EnterError, &LinkProtocol::UpdateError, &LinkProtocol::SetupError,
+    &LinkProtocol::PollError, &LinkProtocol::DrawError,
+};
+#else
 struct VirtualCommands {
     virtual s32 slot08();
     virtual s32 slot0C();
@@ -99,3 +135,4 @@ Command virtualCommandsTable6[] = {
 Command virtualCommandsTable7[] = {
     &VirtualCommands::slotF0, &VirtualCommands::slotF4, &VirtualCommands::slotF8, &VirtualCommands::slotFC, &VirtualCommands::slot100,
 };
+#endif

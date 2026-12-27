@@ -3,6 +3,14 @@
 
 #include "game/Item.h"
 
+// CodeWarrior sign-extends the short return value for callers. Native
+// declarations must keep the short so Clang extends the returned register.
+#ifdef AWL_HOST
+typedef s16 CropItemShort;
+#else
+typedef s32 CropItemShort;
+#endif
+
 enum SeedTraits {
     NormalSeed = 0,
     AnySoil = 1,

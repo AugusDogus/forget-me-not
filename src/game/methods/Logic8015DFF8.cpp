@@ -1,114 +1,13 @@
-#include "game/PetSave.h"
+#include "game/PetController.h"
 #include "game/Field.h"
 #include "game/MapWorld.h"
-#include "game/Task.h"
 
-struct EventSource {
-    virtual ~EventSource() {}
-
-    virtual s32 Handle(void*);
-};
-
-struct ActorEvents : EventSource {
-    ActorEvents() : first(-1), second(-1), third(-1) {}
-
-    virtual ~ActorEvents() {}
-
-    virtual void Query(void*);
-    s32 first;
-    s32 second;
-    s32 third;
-};
-
-template <int N> struct ActorLink : ListNode<ActorLink<N> >, virtual ActorEvents {
-    virtual ~ActorLink();
-};
-
-struct ActorBase : ActorLink<0>, ActorLink<1>, ActorLink<2> {
-    ActorBase(s32 id, s32 kind, s32 flags);
-    virtual ~ActorBase();
-    u8 field48[4];
-    Vec position;
-    Vec heading;
-    s32 room;
-    f32 cosAngle;
-    f32 radiusSquared;
-};
-
-struct PetController;
-
-struct PetMapObject : MapObjectBase {
-    PetMapObject() : pose(NULL) {}
-
-    void Attach();
-    void Detach();
-    s32 Kind();
-    Vec* Position();
-    Vec* Heading();
-    void Matrices(Mtx world, Mtx inv);
-    PetController* pose;
-};
-
-struct PetArc {
-    Vec position;
-    Vec velocity;
-    Vec acceleration;
-    f32 speed;
-    bool active;
-    s32 timer;
-    s32 interval;
-
-    PetArc()
-        : position(origin), velocity(origin), acceleration(origin), speed(0.2f), active(true),
-          timer(0), interval(0) {}
-};
-
-struct PetController : ActorBase, Task {
-    PetController(s32 modelId, s32 actor, bool persistent, u8 index);
-    virtual ~PetController();
-    virtual s32 BeginUpdate(u32 events);
-    virtual s32 EndUpdate(u32 events);
-    virtual s32 Tick(u32 events);
-    virtual s32 LateUpdate(u32 events);
-    virtual s32 Draw(u32 events);
-    virtual s32 Handle(void* event);
-    virtual void Query(void* result);
-
-    s32 id;
-    void* model;
-    PetMapObject object;
-    bool saved;
-    s32 mode;
-    s32 phase;
-    Vec point;
-    Vec target;
-    s32 field120;
-    Vec step;
-    Vec offset;
-    f32 speed;
-    PetArc arc;
-    u32 frames;
-    s32 animation;
-    s32 animationMode;
-    f32 rate;
-    s32 variation;
-    PetPose status;
-    bool hidden;
-    s32 state;
-    s32 field64;
-    s32 field68;
-    s32 timer;
-    s32 interval;
-    u32 elapsed;
-    u32 limit;
-    u8 variant;
-    bool expired;
-    bool field1FE;
-    GameTime time;
-
-    void Load(const PetSave& pet);
-};
-
+#ifdef AWL_HOST
+#include "game/FieldActor.inl"
+#include "game/ResidentSlot.h"
+#include "game/SaveGame.h"
+#include "sdk/pets.h"
+#else
 struct PetActorState {
     u8 data[0x3EC];
     s32 field3EC;
@@ -127,14 +26,24 @@ struct PetGameData {
     s32 rooms[65];
 };
 
+#endif
+
 extern "C" {
+#ifndef AWL_HOST
 extern PetActorState* gRuntimeState;
 extern PetGameData* gSaveGame;
+#endif
 extern void* gResidentManager;
 void ResetActorPath(PetPose*);
 void AdvanceCatTimers(PetController*);
+#ifdef AWL_HOST
+s32 SetActorLocation(ItemGroup59&, s32, const Vec&);
+ResidentSlot* GetCatModelSlot(void*, s32);
+void StorePetActorState(const PetController*, bool, u8);
+#else
 bool SetActorLocation(ActorLink<2>&, s32, const Vec&);
 void* GetCatModelSlot(void*, s32);
+#endif
 void LoadCatModelSlot(void*, s32);
 void SetActorPathCollider(PetPose*, MapObjectBase*);
 s32 CalculateActorPathHeading(PetPose*, Vec);
@@ -172,15 +81,23 @@ static inline Vec Direction(const PetPose& pose) {
 }
 
 PetController::PetController(s32 modelId, s32 actor, bool persistent, u8 index)
+#ifdef AWL_HOST
+    : PositionedActor(actor, 1, 0), object(), saved(persistent) {
+#else
     : ActorBase(actor, 1, 0), object(), saved(persistent) {
+#endif
     id = modelId;
     ResetActorPath(&status);
     if (saved) {
         Load(gSaveGame->pet);
     } else {
+#ifdef AWL_HOST
+        Load(AwlTemporaryPet(index));
+#else
         Load(gRuntimeState->pets[index]);
+#endif
     }
-    Vec adjusted = Position(status);
+    Vec adjusted = ::Position(status);
     adjusted.y = gMapWorld->RoomHeight(status.room, &adjusted);
     status.SetPosition(adjusted);
     AdvanceCatTimers(this);
@@ -196,8 +113,12 @@ PetController::PetController(s32 modelId, s32 actor, bool persistent, u8 index)
     animationMode = 0;
     variation = 0;
     rate = 1.0f;
-    SetActorLocation(*this, status.room, Position(status));
-    heading = Direction(status);
+    SetActorLocation(*this, status.room, ::Position(status));
+#ifdef AWL_HOST
+    direction = ::Direction(status);
+#else
+    heading = ::Direction(status);
+#endif
     model = GetCatModelSlot(gResidentManager, id);
     LoadCatModelSlot(model, id);
     object.ConfigureById(id);
@@ -205,20 +126,53 @@ PetController::PetController(s32 modelId, s32 actor, bool persistent, u8 index)
     object.Attach();
     SetActorPathCollider(&status, &object);
 
+#ifdef AWL_HOST
+    s32 carried = gSaveGame->player.carried;
+#else
     s32 carried = gSaveGame->carried;
+#endif
     if ((carried == 60 && id == 43) || (carried == 58 && id == 41) || (carried == 59 && id == 42)) {
+#ifdef AWL_HOST
+        AwlSetCarriedPetModel(model->resources.model);
+#else
         gRuntimeState->field3EC = Field<s32>(model, 0x14);
+#endif
         status.room = gSaveGame->rooms[0];
+#ifdef AWL_HOST
+        SetDirection(status, gSaveGame->directions[0]);
+#else
         SetDirection(status, gSaveGame->headings[0]);
+#endif
         status.SetPosition(gSaveGame->positions[0]);
         state = 35;
         SetPetMotionState(this, 18, 10, 10);
-        SetActorLocation(*this, status.room, Position(status));
-        heading = Direction(status);
+        SetActorLocation(*this, status.room, ::Position(status));
+#ifdef AWL_HOST
+        direction = ::Direction(status);
+#else
+        heading = ::Direction(status);
+#endif
     } else {
         s32 previous = state;
         state = 35;
         SetPetMotionState(this, previous, 10, 10);
     }
+#ifdef AWL_HOST
+    cosine = cos(3.14159274f);
+#else
     cosAngle = cos(3.14159274f);
+#endif
 }
+
+#ifdef AWL_HOST
+s32 PetMapObject::Kind() { return pose->room; }
+Vec* PetMapObject::Position() { return &pose->position; }
+Vec* PetMapObject::Heading() { return &pose->direction; }
+
+PetController::~PetController() {
+    model->Release();
+    object.Detach();
+    StorePetActorState(this, saved, id != 41);
+    CopyCurrentGameTime(&AwlPetLastUpdate());
+}
+#endif

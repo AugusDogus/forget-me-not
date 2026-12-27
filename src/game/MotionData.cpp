@@ -371,6 +371,11 @@ extern const u8 childCondition8Variants[3] = {31, 34, 34};
 extern const u8 childCondition9Variants[3] = {32, 35, 35};
 extern const u8 resident13Condition13Variants[4] = {10, 10, 10, 9};
 extern const u8 childCondition15Variants[3][2] = {{21, 22}, {24, 25}, {24, 25}};
+#ifdef AWL_HOST
+// The fourth bank reads the trailing zero from the original four-byte table.
+extern const u8 resident13Condition18Variants[4] = {7, 7, 7, 0};
+#else
 extern const u8 resident13Condition18Variants[3] = {7, 7, 7};
+#endif
 extern const u8 resident13Condition19Variants[4] = {9, 9, 9};
 }

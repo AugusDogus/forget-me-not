@@ -7,15 +7,35 @@ struct CookingData;
 struct SceneModule;
 
 struct Scene {
+#ifdef AWL_HOST
+    explicit Scene(s32 scene = -1);
+    s32 id;
+    u32 state;
+    void (Scene::*callback)();
+    void Idle();
+    void WaitForFade();
+    virtual ~Scene();
+    virtual s32 Leave();
+#else
     u8 data[0x14];
 
     virtual ~Scene();
     virtual void Leave();
+#endif
     virtual void BeginFrame(u32 events);
     virtual void EndFrame(u32 events);
 };
 
+#ifdef AWL_HOST
+struct SceneController;
+extern "C" SceneController* gSceneController;
+struct SceneController : Task, Singleton<SceneController, &gSceneController> {
+    virtual ~SceneController();
+    s32 EndUpdate(u32 events);
+    s32 Tick(u32 events);
+#else
 struct SceneController : Task {
+#endif
     SceneController();
     s32 BeginUpdate(u32 events);
     void Update(u32 events);

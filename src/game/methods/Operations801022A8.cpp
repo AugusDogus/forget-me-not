@@ -1,10 +1,15 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#endif
 
+#ifndef AWL_HOST
 struct CameraAngles {
     u8 reserved[0x2C];
     f32 pitch;
     f32 yaw;
 };
+#endif
 
 struct ChoiceMenu;
 struct DialogWindow;
@@ -55,7 +60,9 @@ void DrawMoneyPanel(MoneyPanel*);
 void ConstructStandardItemMenuPanel(PagedMenu*);
 void ConstructIdleItemMenuState(PagedMenu*);
 bool ComputeOrbitAngleStep(f32*, f32, f32, f32);
+#ifndef AWL_HOST
 void RecomputeOrbitCameraEye(CameraAngles*);
+#endif
 void ClearEventActors(EventState*);
 void ProcessPendingEventMinutes();
 s32 ResetEventCameraTask(EventView*);
@@ -68,7 +75,11 @@ void ShowMenuFrame(MenuFrame*);
 void HideMenuFrame(MenuFrame*);
 void UpdateAgcWindowTransition(MenuFrame*);
 void StopScriptTask(EventState*);
+#ifdef AWL_HOST
+s32 BeginScriptTaskUpdate(ScriptTask*);
+#else
 s32 BeginScriptTaskUpdate(EventState*);
+#endif
 void ClearPackedArray(PackedArray*);
 u16 PopSoundArchiveGroup(SoundArchives*);
 extern u8 lbl_802BD530[];
@@ -83,6 +94,7 @@ extern void* gSoundManager;
 extern void* gTasksAlias;
 extern u32 pendingEventMinutes;
 
+#ifndef AWL_HOST
 void CloseDialogueWindow(DialogWindow* self) {
     s32& state = Field<s32>(self, 0x48);
     if (state == 1 || state == 2 || state == 3) {
@@ -90,6 +102,7 @@ void CloseDialogueWindow(DialogWindow* self) {
         BeginClosingAgcWindow(Field<MenuFrame*>(self, 0x5C));
     }
 }
+#endif
 
 MenuFrame* ConstructStandardMessagePanel(MenuFrame* self) {
     ConstructAgcWindow(self, -1, 0, 3, 0, 0, -280.0f, 0.0f, 560.0f, 96.0f, 0.5f);
@@ -103,6 +116,7 @@ MenuFrame* ConstructAlternateMessagePanel(MenuFrame* self) {
     return self;
 }
 
+#ifndef AWL_HOST
 void UpdateChoiceMenuOpening(ChoiceMenu* self) {
     MenuPanel*& panel = Field<MenuPanel*>(self, 0x1C);
     UpdateAgcWindowTransition(panel);
@@ -110,12 +124,17 @@ void UpdateChoiceMenuOpening(ChoiceMenu* self) {
         Field<ChoiceHandler*>(self, 0x34) = choiceMenuStateHandlers[2];
     }
 }
+#endif
 
 PagedMenu* ConstructPagedItemMenu(PagedMenu* self) {
+#ifndef AWL_HOST
     self->vtable = lbl_802BD7F8;
+#endif
     self->selected = 0;
     self->cancel = 0;
+#ifndef AWL_HOST
     self->lines.vtable = lbl_802BD804;
+#endif
     self->lines.offset = 0;
     self->lines.count = 0;
     self->lines.blocks = 0;
@@ -126,6 +145,15 @@ PagedMenu* ConstructPagedItemMenu(PagedMenu* self) {
     return self;
 }
 
+#ifdef AWL_HOST
+bool StepOrbitCameraPitch(OrbitCamera* self, f32 target, f32 step) {
+    f32 delta;
+    bool done = ComputeOrbitAngleStep(&delta, self->rotation.x, target, step);
+    self->rotation.x = done ? target : self->rotation.x + delta;
+    RecomputeOrbitCameraEye(self);
+    return done;
+}
+#else
 bool StepOrbitCameraPitch(CameraAngles* self, f32 target, f32 step) {
     f32 delta;
     bool done = ComputeOrbitAngleStep(&delta, self->pitch, target, step);
@@ -138,12 +166,23 @@ bool StepOrbitCameraPitch(CameraAngles* self, f32 target, f32 step) {
     }
     return done;
 }
+#endif
 
+#ifdef AWL_HOST
+s32 UpdateEventScene(EventInterpreter* self, u32 events) {
+#else
 s32 UpdateEventScene(EventState* self, u32 events) {
+#endif
     if (events & 0x400) {
         return 0;
     }
     s32 result = 0;
+#ifdef AWL_HOST
+    if (self->status != ScriptStopped) {
+        result = BeginScriptTaskUpdate(self);
+        if (self->Idle()) self->Reset();
+    }
+#else
     if (Field<ScriptStatus>(self, 0x52C) != ScriptStopped) {
         result = BeginScriptTaskUpdate(self);
         if (Field<ScriptStatus>(self, 0x52C) == ScriptStopped && Field<s32>(self, 0x620) == -1) {
@@ -159,18 +198,31 @@ s32 UpdateEventScene(EventState* self, u32 events) {
             }
         }
     }
+#endif
     if (pendingEventMinutes != 0) {
         SetGameFrameCallback(&ProcessPendingEventMinutes);
     }
+#ifdef AWL_HOST
+    if (self->drawOverlay) {
+        gTasks->DrawQueue::Register(&lbl_802F3A84, 0xD003);
+    }
+#else
     if (Field<u8>(self, 0x628) == 1) {
         RegisterDrawTask(&Field<DrawQueue>(gTasksAlias, 0x48), &lbl_802F3A84, 0xD003);
     }
+#endif
     return result;
 }
 
+#ifdef AWL_HOST
+void SetEventMoneyPanelVisible(EventInterpreter* self, u8 visible) {
+    self->drawOverlay = visible != 0;
+    if (self->drawOverlay) {
+#else
 void SetEventMoneyPanelVisible(EventState* self, u8 visible) {
     Field<u8>(self, 0x628) = visible;
     if (Field<u8>(self, 0x628) == 1) {
+#endif
         eventMoneyPanel.x = 20.0f;
         eventMoneyPanel.y = -180.0f;
         ShowMenuFrame(&eventMoneyPanel);

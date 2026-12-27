@@ -1,6 +1,9 @@
 #include "game/Field.h"
 #include "game/IdMapController.h"
 #include "game/RoomActors.h"
+#ifdef AWL_HOST
+#include "game/ResidentRoute.h"
+#endif
 
 struct ActionData {
     s32 kind;
@@ -34,19 +37,29 @@ extern const ActionData defaultResidentActionData;
 void UpdateResidentActionEffects(void*, s32, s32);
 }
 
+#ifdef AWL_HOST
+static inline bool ChangeAction(ResidentRoute* self, u32 flags) {
+#else
 static inline bool ChangeAction(void* self, u32 flags) {
+#endif
     ActionEntryData value = emptyResidentActionEvent;
     value.entry.flag = 0;
     value.entry.data = defaultResidentActionData;
     ActionArgs args(value);
     if (flags & 0x800) {
+#ifdef AWL_HOST
+        Resident* resident = self->resident;
+        ReplaceResidentAction(16, resident->priorityStorage, resident, &args);
+#else
         u8* resident = Field<u8*>(self, 8);
         ReplaceResidentAction(16, resident + 0x2B8, resident, &args);
+#endif
         return true;
     }
     return false;
 }
 
+#ifndef AWL_HOST
 struct RouteSearch {
     u8 data[0x88];
 };
@@ -70,13 +83,16 @@ struct ResidentRoute {
     StartSearch search;
     RouteSearch path;
 };
+#endif
 
 extern "C" {
 bool HasResidentRouteSearchLock(Resident*);
 bool TryAcquireResidentRouteSearchLock(Resident*);
+#ifndef AWL_HOST
 IdHistory* GetResidentMapHistory(Resident*);
 void ReserveResidentMapKey(Resident*, s32, u32);
 s32 StepRouteStartSearch(StartSearch*);
+#endif
 void SetRouteSearchMap(RouteSearch*, const IdMapController*);
 bool SetRouteSearchStart(RouteSearch*, u32);
 bool SetRouteSearchGoal(RouteSearch*, u32);
@@ -105,8 +121,13 @@ static inline void BeginPath(ResidentRoute* self) {
     state = 4;
     next = 2;
     SetRouteSearchMap(&self->path, &self->map);
+#ifdef AWL_HOST
+    if (SetRouteSearchStart(&self->path, self->search.best)) {
+        s32 location = self->action.location;
+#else
     if (SetRouteSearchStart(&self->path, self->search.start)) {
         s32 location = self->location;
+#endif
         key = self->map.Select(location, GetResidentMapHistory(self->resident));
         if (SetRouteSearchGoal(&self->path, FindRoutePointOffset(&self->map, key))) {
             if (self->map.ValueForKey(key) == -1) {
@@ -137,7 +158,11 @@ static inline bool FindPath(ResidentRoute* self, bool immediate) {
     return false;
 }
 
+#ifdef AWL_HOST
+extern "C" bool StepResidentRouteSearch(ResidentRoute* self, u32 flags) {
+#else
 extern "C" s32 StepResidentRouteSearch(ResidentRoute* self, u32 flags) {
+#endif
     if (!ChangeAction(self, flags)) {
         UpdateResidentActionEffects(self->resident, flags, -1);
         bool ready = HasResidentRouteSearchLock(self->resident);

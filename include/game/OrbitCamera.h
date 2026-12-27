@@ -42,6 +42,14 @@ struct Turn : OrbitCamera {
 
 // Field views store the projection preset and the resulting camera pose.
 struct OrbitView {
+#ifdef AWL_HOST
+    OrbitView();
+    void SetYaw(f32 yaw) {
+        if (enabled) {
+            settings.rotation.y = yaw;
+        }
+    }
+#endif
     struct Position {
         Vec value;
     };

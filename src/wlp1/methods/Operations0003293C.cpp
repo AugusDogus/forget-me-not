@@ -1,5 +1,8 @@
 #include "game/Field.h"
 #include "game/Virtual.h"
+#ifdef AWL_HOST
+#include "wlp1/CardConsole.h"
+#endif
 
 extern "C" {
 s32 StartAssetsMenuFadeIn(void*);
@@ -64,7 +67,11 @@ s32 UpdateCardMenu(void* self) {
 
     value2 = 1;
     UpdateCardMenuCursor(self);
+#ifdef AWL_HOST
+    value = static_cast<CardConsole::Menu*>(self)->phase;
+#else
     value = Field<u32>(self, 0x316C);
+#endif
     switch (value) {
     case 0:
         StartCardMenuFadeIn(self);
@@ -93,7 +100,11 @@ s32 UpdateCardMenu(void* self) {
         break;
     }
     if (value2 != 0) {
+#ifdef AWL_HOST
+        static_cast<CardConsole::Menu*>(self)->Queue();
+#else
         reinterpret_cast<Method0<0x10, 0x54, void>*>(self)->Invoke();
+#endif
     }
     return 0;
 }

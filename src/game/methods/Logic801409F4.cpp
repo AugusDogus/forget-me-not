@@ -18,6 +18,9 @@ struct EffectArchive : Singleton<EffectArchive, &gPathDataArchive> {
 
 EffectArchive::EffectArchive() : Singleton<EffectArchive, &gPathDataArchive>(this) {}
 
+#ifdef AWL_HOST
+#include "game/EraseManager.h"
+#else
 struct Class_80299338 {
     virtual ~Class_80299338() {}
 };
@@ -28,10 +31,12 @@ struct Class_802DFC00 : Class_80299338 {
 
 struct EraseManager;
 extern EraseManager* gEraseManager;
+#endif
 extern Vec lbl_802FC258;
 extern Vec lbl_802FC264;
 bool lbl_803493F0;
 
+#ifndef AWL_HOST
 struct EraseManager : Task, Singleton<EraseManager, &gEraseManager> {
     EraseManager();
     virtual ~EraseManager();
@@ -48,6 +53,7 @@ struct EraseManager : Task, Singleton<EraseManager, &gEraseManager> {
     u8 field209;
     bool enabled;
 };
+#endif
 
 extern "C" {
 void SetEraseTargetCheck(EraseManager*, bool);
@@ -62,7 +68,11 @@ EraseManager::EraseManager() : Singleton<EraseManager, &gEraseManager>(this) {
     lbl_803493F0 = false;
     CopyVector(&lbl_802FC258, &origin);
     CopyVector(&lbl_802FC264, &origin);
+#ifdef AWL_HOST
+    reset = true;
+#else
     enabled = true;
+#endif
     SetEraseTargetCheck(this, true);
     SetEraseTargetActor(this, 0);
 }
@@ -91,13 +101,28 @@ extern "C" void InitializeEraseManager(EraseManager* self, f32 fov, f32 aspect, 
 
     f32 height = depth * (f32)tan(0.017453292f * (fov / 2.0f));
     f32 width = height * aspect;
+#ifdef AWL_HOST
+    SetPoint(self->local[0], 0.0f, 0.0f, 0.0f);
+    SetPoint(self->local[1], -width, height, -depth);
+    SetPoint(self->local[2], width, height, -depth);
+    SetPoint(self->local[3], width, -height, -depth);
+    SetPoint(self->local[4], -width, -height, -depth);
+#else
     SetPoint(self->center, 0.0f, 0.0f, 0.0f);
     SetPoint(self->corners[0], -width, height, -depth);
     SetPoint(self->corners[1], width, height, -depth);
     SetPoint(self->corners[2], width, -height, -depth);
     SetPoint(self->corners[3], -width, -height, -depth);
+#endif
     gTasks->Register(self, 0x101);
 }
 
 static FileBuffer firstBuffer;
 static FileBuffer secondBuffer;
+
+#ifdef AWL_HOST
+#include "sdk/boot.h"
+extern "C" void AwlCreateEraseManager(const char* source, int line) {
+    new (source, line) EraseManager;
+}
+#endif

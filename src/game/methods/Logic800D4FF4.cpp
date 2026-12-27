@@ -4,38 +4,18 @@
 #include "game/LivestockRecord.h"
 #include "game/Memory.h"
 #include "game/Task.h"
+#include "game/AnimalActors.h"
 
-struct AnimalActorLink {
-    s32 actor;
-    s32 animal;
-};
+#ifdef AWL_HOST
+#include "game/ObjectPool.h"
+#include "game/RideAnimal.h"
+#include "sdk/libc.h"
+#include <new>
 
-struct AnimalActors;
-extern AnimalActors* gAnimalActors;
-
-struct AnimalActors : Singleton<AnimalActors, &gAnimalActors> {
-    AnimalActors();
-    AnimalActorLink birds[8];
-    AnimalActorLink livestock[8];
-
-    s32 FindActor(s32 animal) {
-        enum { SlotsPerGroup = sizeof(birds) / sizeof(birds[0]) };
-        AnimalActorLink* link = birds;
-        for (s32 i = 0; i < SlotsPerGroup; ++i, ++link) {
-            if (link->animal == animal) {
-                return link->actor;
-            }
-        }
-        link = livestock;
-        for (s32 i = 0; i < SlotsPerGroup; ++i, ++link) {
-            if (link->animal == animal) {
-                return link->actor;
-            }
-        }
-        return 0;
-    }
-};
-
+static inline AnimalData* SavedAnimals() {
+    return &gSaveGame->animals;
+}
+#else
 struct AnimalGame {
     u8 field00[0x27E60];
     AnimalData animals;
@@ -44,6 +24,8 @@ struct AnimalGame {
         return &animals;
     }
 };
+
+#define SavedAnimals() gSaveGame->Animals()
 
 struct AnimalIdentity {
     virtual ~AnimalIdentity();
@@ -90,6 +72,7 @@ struct AnimalMessage {
 
     virtual ~AnimalMessage() {}
 };
+#endif
 
 struct BirdLocation {
     s32 room;
@@ -104,9 +87,14 @@ struct BirdSpawn {
 };
 
 extern "C" {
+#ifdef AWL_HOST
+extern ObjectPool birdActorPool;
+extern ObjectPool barnActorPool;
+#else
 extern u8 birdActorPool[];
 extern u8 barnActorPool[];
 extern AnimalGame* gSaveGame;
+#endif
 
 #pragma push
 #pragma section const_type ".data"
@@ -118,7 +106,9 @@ BirdSpawn birdSpawns[] = {
     {2.92f, -6.81f}, {1.21f, -2.75f},  {2.28f, -1.28f},  {0.62f, -1.50f},
 };
 
+#ifndef AWL_HOST
 void* AllocateRingBufferSlot(void*, const char*, s32);
+#endif
 s32 SendActorMessage(AnimalMessage*);
 void RollHatchlingTraits(s32*, s32*, s32*);
 void QueueLivestockPalette(s32, s32, u8, s32, u8);
@@ -136,6 +126,17 @@ Livestock* GetCowRecordByIndex(AnimalData*, u32);
 void PlaceBirdAtCoopSpawn(AnimalActors*, s32);
 }
 
+#ifdef AWL_HOST
+template <class Actor, class Record>
+static void ScheduleAnimal(ObjectPool& pool, Record* data, u32 priority = 0x8000) {
+    _Static_assert(sizeof(Actor) <= 0x400, "Animal must fit the actor pool slot");
+    void* memory = AllocateRingBufferSlot(&pool);
+    if (!memory) {
+        AwlGameAssert(__FILE__, __LINE__, "Animal actor pool exhausted during spawn or restore");
+    }
+    gTasks->Scheduler::Schedule(new (memory) Actor(data), priority);
+}
+#else
 struct BirdActor : AnimalActor, Task {
     BirdActor(BirdData*);
     virtual s32 BeginUpdate(u32);
@@ -165,18 +166,23 @@ struct HorseActor : BarnActor {
     HorseActor(Horse*);
     virtual s32 BeginUpdate(u32);
 };
+#endif
 
 extern "C" {
 static inline s32 RegisterBird(AnimalActors* self, BirdData* bird, s32 id) {
+#ifdef AWL_HOST
+    ScheduleAnimal<SmallAnimal>(birdActorPool, bird);
+#else
     BirdActor* actor = new (managerFileName, 177) BirdActor(bird);
     gTasks->Register(actor, 0x8000);
+#endif
     s32 target = self->FindActor(id);
     PlaceBirdAtCoopSpawn(self, target);
     return target;
 }
 
 s32 SpawnBirdActor(AnimalActors* self, s32 variant, s32 sex, s32 parent, s32 grade) {
-    BirdData* bird = CreateBirdRecord(gSaveGame->Animals(), variant, sex, parent, grade, -1, 6);
+    BirdData* bird = CreateBirdRecord(SavedAnimals(), variant, sex, parent, grade, -1, 6);
     s32 id = bird->id;
     return RegisterBird(self, bird, id);
 }
@@ -195,7 +201,7 @@ void PlaceBirdAtCoopSpawn(AnimalActors*, s32 actor) {
 
 static inline s32 HatchBird(AnimalActors* self, s32 parent, s32 variant, s32 sex, s32 grade) {
     s32 id;
-    BirdData* bird = CreateBirdRecord(gSaveGame->Animals(), variant, sex, parent, grade, -1, 6);
+    BirdData* bird = CreateBirdRecord(SavedAnimals(), variant, sex, parent, grade, -1, 6);
     id = bird->id;
     return RegisterBird(self, bird, id);
 }
@@ -216,33 +222,49 @@ static inline void SetAnimalState(AnimalRecord* data) {
 
 extern "C" {
 s32 SpawnLivestockActor(AnimalActors* self, s32 kind) {
+#ifndef AWL_HOST
     TaskManager* tasks = gTasks;
+#endif
     s32 id;
     switch (kind) {
     default: {
-        Livestock* data = CreateCowRecord(gSaveGame->Animals(), kind, -1, 6);
+        Livestock* data = CreateCowRecord(SavedAnimals(), kind, -1, 6);
         SetAnimalState(data);
+#ifdef AWL_HOST
+        ScheduleAnimal<LargeAnimal>(barnActorPool, data);
+        id = data->Id();
+#else
         LargeAnimal* actor = new (managerFileName, 285) LargeAnimal(data);
         id = data->Id();
         tasks->Register(actor, 0x8000);
+#endif
         break;
     }
     case 24:
     case 25:
     case 26: {
-        CompanionData* data = CreateSheepOrGoatRecord(gSaveGame->Animals(), kind, -1, 6);
+        CompanionData* data = CreateSheepOrGoatRecord(SavedAnimals(), kind, -1, 6);
         SetAnimalState(data);
+#ifdef AWL_HOST
+        ScheduleAnimal<CompanionActor>(barnActorPool, data);
+        id = data->Id();
+#else
         CompanionActor* actor = new (managerFileName, 301) CompanionActor(data);
         id = data->Id();
         tasks->Register(actor, 0x8000);
+#endif
         break;
     }
     case 27: {
-        Horse* data = CreateHorseRecord(gSaveGame->Animals(), -1, 6);
+        Horse* data = CreateHorseRecord(SavedAnimals(), -1, 6);
         id = data->Id();
         SetAnimalState(data);
+#ifdef AWL_HOST
+        ScheduleAnimal<RideAnimal>(barnActorPool, data);
+#else
         HorseActor* actor = new (managerFileName, 316) HorseActor(data);
         tasks->Register(actor, 0x8000);
+#endif
         break;
     }
     }
@@ -250,26 +272,35 @@ s32 SpawnLivestockActor(AnimalActors* self, s32 kind) {
 }
 
 s32 SpawnCalfActor(AnimalActors* self, s32 parentId) {
-    AnimalData* animals = gSaveGame->Animals();
+    AnimalData* animals = SavedAnimals();
     Livestock* parent = FindCowRecordById(animals, parentId);
     Livestock* calf = CreateCowRecord(animals, 4, -1, 6);
     RollCalfTraits(calf, parent->field1A8, parent->kind, parent->field1A4);
     SetAnimalState(calf);
+#ifdef AWL_HOST
+    ScheduleAnimal<LargeAnimal>(barnActorPool, calf);
+    s32 id = calf->id;
+#else
     LargeAnimal* actor = new (managerFileName, 346) LargeAnimal(calf);
     s32 id = calf->id;
     gTasks->Register(actor, 0x8000);
+#endif
     return self->FindActor(id);
 }
 
 void RestoreAnimalActors(AnimalActors*) {
-    AnimalData* animals = gSaveGame->Animals();
+    AnimalData* animals = SavedAnimals();
     BirdData* chicken;
     for (s32 i = 0; i < 8U; ++i) {
         chicken = GetBirdRecordByIndex(animals, 0, i);
         if (!chicken) {
             break;
         }
+#ifdef AWL_HOST
+        ScheduleAnimal<SmallAnimal>(birdActorPool, chicken);
+#else
         gTasks->Register(new (managerFileName, 370) BirdActor(chicken), 0x8000);
+#endif
     }
     BirdData* duck;
     for (s32 i = 0; i < 8U; ++i) {
@@ -277,7 +308,11 @@ void RestoreAnimalActors(AnimalActors*) {
         if (!duck) {
             break;
         }
+#ifdef AWL_HOST
+        ScheduleAnimal<SmallAnimal>(birdActorPool, duck);
+#else
         gTasks->Register(new (managerFileName, 378) BirdActor(duck), 0x8000);
+#endif
     }
     CompanionData* sheep;
     for (s32 i = 0; i < 8U; ++i) {
@@ -285,7 +320,11 @@ void RestoreAnimalActors(AnimalActors*) {
         if (!sheep) {
             break;
         }
+#ifdef AWL_HOST
+        ScheduleAnimal<CompanionActor>(barnActorPool, sheep);
+#else
         gTasks->Register(new (managerFileName, 386) CompanionActor(sheep), 0x8000);
+#endif
     }
     CompanionData* goat;
     for (s32 i = 0; i < 8U; ++i) {
@@ -293,11 +332,19 @@ void RestoreAnimalActors(AnimalActors*) {
         if (!goat) {
             break;
         }
+#ifdef AWL_HOST
+        ScheduleAnimal<CompanionActor>(barnActorPool, goat);
+#else
         gTasks->Register(new (managerFileName, 394) CompanionActor(goat), 0x8000);
+#endif
     }
     Horse* horse = FindHorseRecord(animals);
     if (horse) {
+#ifdef AWL_HOST
+        ScheduleAnimal<RideAnimal>(barnActorPool, horse, 0x5001);
+#else
         gTasks->Register(new (managerFileName, 403) HorseActor(horse), 0x5001);
+#endif
     }
     Livestock* cow;
     for (s32 i = 0; i < 8U; ++i) {
@@ -305,7 +352,11 @@ void RestoreAnimalActors(AnimalActors*) {
         if (!cow) {
             break;
         }
+#ifdef AWL_HOST
+        ScheduleAnimal<LargeAnimal>(barnActorPool, cow);
+#else
         gTasks->Register(new (managerFileName, 411) LargeAnimal(cow), 0x8000);
+#endif
     }
 }
 

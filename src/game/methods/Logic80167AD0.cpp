@@ -4,20 +4,26 @@
 #include "game/Random.h"
 #include "game/states/SimpleMotionStates.h"
 
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+typedef SimpleMotionStates TimedMotionStates;
+#else
 struct TimedMotionStates : SimpleMotionStates {
     s32 previous;
     u8 pad15C[12];
-    u32 elapsed;
-    u32 delay;
-    bool field170;
-    bool field171;
-    GameTime end;
-    bool field17C;
+    u32 hours;
+    u32 hourLimit;
+    bool pending;
+    bool flag;
+    GameTime time;
+    bool variant;
 
     Vec Position() const {
         return Field<Vec>(this, 0x100);
     }
 };
+#endif
 
 extern "C" {
 
@@ -36,11 +42,11 @@ bool CanHideDog(TimedMotionStates* self) {
 static inline void Begin(TimedMotionStates* self, s32 state, u32 minimum, u32 maximum) {
     if (state == 43)
         return;
-    self->end = *gClock;
-    self->end.AddMinutes(minimum + NextRandom() % (maximum - minimum + 1));
+    self->time = *gClock;
+    self->time.AddMinutes(minimum + NextRandom() % (maximum - minimum + 1));
     self->previous = self->state;
     self->state = state;
-    self->field171 = false;
+    self->flag = false;
     (self->*simpleMotionStatesTable[self->state].enter)(0x16);
 }
 
@@ -55,31 +61,47 @@ struct MotionLocation {
 };
 
 extern MotionLocation dogMotionLocations[];
+#ifndef AWL_HOST
 extern void* gSaveGame;
 extern void* gRuntimeState;
+#endif
 u8 IsDogWithinActiveHours(TimedMotionStates*);
 u8 IsBadWeatherForDog(TimedMotionStates*);
 u8 IsWithinActorPathRadius(void*, Vec, Vec, f32);
 u8 IsActorPathBearingInRange(void*, Vec, Vec, s32, s32);
 u8 CheckDogActorReactions(TimedMotionStates*);
 
+#ifdef AWL_HOST
+#define DOG_PATH(actor) (&(actor)->pose)
+#else
+#define DOG_PATH(actor) ((actor)->data + 0xFC)
+#endif
+
 u8 TryStartDogReaction(TimedMotionStates* self) {
-    if (!self->field17C) {
+    if (!self->variant) {
+#ifdef AWL_HOST
+        Vec current = self->pose.position;
+#else
         Vec current = self->Position();
+#endif
         Vec target = dogMotionLocations[1].position;
         if ((!IsDogWithinActiveHours(self) || IsBadWeatherForDog(self) == 1) &&
-            IsWithinActorPathRadius(self->data + 0xFC, target, current, 5.0f) == 1 &&
-            !IsActorPathBearingInRange(self->data + 0xFC, target, current, 90, 270)) {
+            IsWithinActorPathRadius(DOG_PATH(self), target, current, 5.0f) == 1 &&
+            !IsActorPathBearingInRange(DOG_PATH(self), target, current, 90, 270)) {
             Begin(self, 34, 20, 20);
             return 1;
         }
+#ifdef AWL_HOST
+        if (gSaveGame->petFoodAvailable && !gRuntimeState->field3F5) {
+#else
         if (Field<u8>(gSaveGame, 0x299AA) == 1 && !Field<u8>(gRuntimeState, 0x3F5)) {
+#endif
             target.x = dogMotionLocations[0].position.x;
             target.y = dogMotionLocations[0].position.y;
             target.z = dogMotionLocations[0].position.z;
-            if (!self->field170 && self->delay <= self->elapsed &&
-                IsWithinActorPathRadius(self->data + 0xFC, target, current, 5.0f) == 1 &&
-                !IsActorPathBearingInRange(self->data + 0xFC, target, current, 20, 160)) {
+            if (!self->pending && self->hourLimit <= self->hours &&
+                IsWithinActorPathRadius(DOG_PATH(self), target, current, 5.0f) == 1 &&
+                !IsActorPathBearingInRange(DOG_PATH(self), target, current, 20, 160)) {
                 Begin(self, 5, 10, 10);
                 return 1;
             }
@@ -90,4 +112,5 @@ u8 TryStartDogReaction(TimedMotionStates* self) {
     }
     return 0;
 }
+#undef DOG_PATH
 }

@@ -15,28 +15,7 @@ void SetListMenuDetailColors(ListMenu*, u32, u32);
 void SetListMenuSuffixColors(ListMenu*, u32, u32);
 }
 
-struct Spinner : ConsoleElement {
-    Spinner();
-    virtual ~Spinner();
-    void SetPosition(const Point*);
-    void GetPosition(Point*);
-    void SetDepth(f32);
-    bool Register(TaskManager*);
-    DrawTask* MarkerPass();
-    DrawTask* TextPass();
-    void SetOptions(MenuTextBuffer*, s32);
-
-    Point position;
-    f32 depth;
-    s32 width;
-    MenuTextBuffer* options;
-    s32 count, selected;
-    Overlay up, down;
-    MenuRenderer renderer;
-    bool enabled;
-    MenuDrawTask<Spinner, 0> arrows;
-    MenuDrawTask<Spinner, 1> label;
-};
+#include "game/Spinner.h"
 
 Spinner::Spinner()
     : position(lbl_8034CE48), depth(900.0f), options(NULL), count(0), selected(0), up(10, 900.0f),
@@ -82,37 +61,7 @@ inline MenuTextLabel::MenuTextLabel(s32 font)
 
 inline MenuTextLabel::~MenuTextLabel() {}
 
-struct ListMenu : ConsoleElement {
-    ListMenu();
-    virtual ~ListMenu();
-    void SetPosition(const Point*);
-    void GetPosition(Point*);
-    void SetDepth(f32);
-    bool Register(TaskManager*);
-    DrawTask* FramePass();
-    DrawTask* MarkerPass();
-    DrawTask* TextPass();
-
-    void Center();
-    void MeasureColumns();
-    void Layout();
-    void DrawLabels();
-
-    LabelFrame box;
-    ConsoleIcon marker;
-    MenuTextLabel label, detail, suffix;
-    Point position, offset;
-    f32 depth;
-    s32 width, height;
-    s32 firstWidth, totalWidth;
-    MenuTextBuffer* values;
-    MenuTextBuffer* details;
-    s32 count, selected;
-    bool active, hasValues, hasDetails, showMarker, showFrame, flag;
-    MenuDrawTask<ListMenu, 0> frameTask;
-    MenuDrawTask<ListMenu, 1> markerTask;
-    MenuDrawTask<ListMenu, 2> textTask;
-};
+#include "game/ListMenu.h"
 
 ListMenu::ListMenu()
     : box(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1, 0, LabelFrame::Closed, 0x100, 0x33), marker(0, 660.0f), label(0),
@@ -127,6 +76,13 @@ ListMenu::ListMenu()
 }
 
 ListMenu::~ListMenu() {}
+
+#ifdef AWL_HOST
+void ListMenu::GetPosition(Point* output) { *output = position; }
+DrawTask* ListMenu::FramePass() { return &frameTask; }
+DrawTask* ListMenu::MarkerPass() { return &markerTask; }
+DrawTask* ListMenu::TextPass() { return &textTask; }
+#endif
 
 void ListMenu::Center() {
     s32 x = width >> 1;

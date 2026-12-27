@@ -1,5 +1,8 @@
 #include "game/Field.h"
 #include "wlp1/NameEntry.h"
+#ifdef AWL_HOST
+#include "game/SoundPlayback.h"
+#endif
 
 extern "C" {
 void SelectMenuTab(NameTabGroup*, s32);
@@ -59,7 +62,12 @@ void AppendNameEntryCharacter(NameEntry* self) {
     if (self->input.length < self->limit) {
         u16 code = self->keys[self->index].code;
         if (code >> 15) {
+#ifdef AWL_HOST
+            self->input.end[0] = code >> 8;
+            self->input.end[1] = code & 0xFF;
+#else
             Field<u16>(self->input.end, 0) = code;
+#endif
             self->input.end += 2;
             self->input.widths[self->input.length] += 2;
         } else {

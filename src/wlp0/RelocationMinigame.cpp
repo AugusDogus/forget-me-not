@@ -3,6 +3,11 @@
 
 extern "C" void CreateMinigameScene();
 
+#ifdef AWL_HOST
+// The state tables and room placements are native C++ static initializers.
+ModuleCallback _ctors[] = {0};
+#endif
+
 extern "C" void _prolog() {
     for (ModuleCallback* entry = _ctors; *entry; ++entry) {
         (*entry)();

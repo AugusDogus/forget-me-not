@@ -6,6 +6,9 @@
 #include "game/TevSetup.h"
 #include "dolphin/gx.h"
 
+#ifdef AWL_HOST
+#include "game/TextureRenderer.h"
+#else
 struct TextureRenderer : DrawTask {
     TextureRenderer();
     ~TextureRenderer();
@@ -27,6 +30,7 @@ struct TextureRenderer : DrawTask {
 };
 
 extern "C" void ReleaseTextureRenderer(TextureRenderer* renderer);
+#endif
 
 TextureRenderer::TextureRenderer() : active(false) {}
 

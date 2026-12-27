@@ -14,6 +14,10 @@ extern char mainSource[];
 void InitializeReset();
 void InitializeGraphics();
 
+#ifdef AWL_HOST
+#include "game/DvdErrorScreen.h"
+#include "sdk/boot.h"
+#else
 struct DvdErrorScreen { DvdErrorScreen(); u8 state[12]; };
 struct Task8014E150 : Task {
     Task8014E150();
@@ -23,7 +27,11 @@ struct Task8014E150 : Task {
 struct ParticleManager { ParticleManager(); u8 state[0x804]; };
 struct SoundManager { SoundManager(); u8 state[0x180]; };
 struct Text { Text(int); u8 state[0x11EC0]; };
+#endif
 
+#ifdef AWL_HOST
+#include "game/ItemGroups.h"
+#else
 struct ItemGroup;
 struct ItemGroup14;
 struct ItemGroup59;
@@ -49,6 +57,7 @@ struct ItemGroups : Singleton<ItemGroups, &gItemGroups> {
     GroupTable<ItemGroup14, 14> first;
     GroupTable<ItemGroup59, 59> second;
 };
+#endif
 
 void InitializeGame() {
     InitializeReset();
@@ -78,12 +87,25 @@ void InitializeGame() {
     new (mainSource, 298) ItemGroups;
     new (mainSource, 299) Camera;
     new (mainSource, 300) MapWorld;
+#ifdef AWL_HOST
+    AwlCreateSoundListener(mainSource, 301);
+#else
     new (mainSource, 301) Task8014E150;
+#endif
     GameClock* clock = new (mainSource, 302) GameClock;
     clock->Set(0, 0, 0, 0, 5, 0, 0);
 
+#ifdef AWL_HOST
+    AwlCreateParticleManager(mainSource, 307);
+#else
     new (mainSource, 307) ParticleManager;
+#endif
     new (mainSource, 309) ScreenEffectTask;
+#ifdef AWL_HOST
+    AwlCreateSoundManager(mainSource, 310);
+    AwlCreateText(mainSource, 311, 0);
+#else
     new (mainSource, 310) SoundManager;
     new (mainSource, 311) Text(0);
+#endif
 }

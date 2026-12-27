@@ -3,7 +3,12 @@
 
 #include "game/State.h"
 
+#ifdef AWL_HOST
+#include "game/FieldActor.h"
+struct States8008A3D8 : FieldActor<78> {
+#else
 struct States8008A3D8 : StateObject<0xD0> {
+#endif
     s32 SyncPetFoodAvailability();
     s32 fn_8008A014(StateEvent*);
     s32 fn_8008A00C(StateEvent*);

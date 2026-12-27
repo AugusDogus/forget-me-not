@@ -5,6 +5,9 @@
 #include "game/RoomActors.h"
 #include "game/MenuRenderer.h"
 
+#ifdef AWL_HOST
+#include "game/MessagePlayer.h"
+#else
 struct ConversationWindow {
     u8 reserved[0x58];
     s32 kind;
@@ -54,8 +57,10 @@ struct MessagePlayer : Message {
     u8 fields110[0x23C - 0x110];
     MessageState state;
 };
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 extern MessageState messagePlaybackHandlers[];
 extern void* gEventManager;
 void* FindDialogueSpeakerActor(void*, s32);
@@ -65,6 +70,7 @@ s32 GetResidentExpression(RoomActors*, s32);
 void PlayResidentVisualMotion(void*, s32, s32, s32, s32, s32);
 void PlayActorStateMotion(void*, s32, s32, s32, s32);
 void SetActorDisplaySpeaking(void*, s32);
+#endif
 void DrawChoiceMenu(ChoiceWindow*);
 s32 DrawOutlinedText(MenuRenderer*, const u8*, u32 maxCount, u32 maxLines, u32 columns);
 void BeginAgcDrawPass();
@@ -74,6 +80,7 @@ void GXProject(f32 x, f32 y, f32 z, const Mtx matrix, const f32* projection, con
                f32* sx, f32* sy, f32* sz);
 }
 
+#ifndef AWL_HOST
 static inline void UpdateSpeaker(ConversationWindow* window, bool speaking) {
     if (window->id != -1) {
         void* actor = FindDialogueSpeakerActor(gEventManager, window->id);
@@ -99,6 +106,15 @@ static inline void ChangeState(MessagePlayer* self, s32 state) {
 static inline s32 WindowMode(ConversationWindow* window) {
     return window->panel != &window->embeddedPanel ? 1 : 0;
 }
+#else
+static inline void ChangeState(MessagePlayer* self, s32 state) {
+    EnterMessageState(self, state);
+}
+
+static inline s32 WindowMode(ConversationWindow* window) {
+    return window->dialog.panel != &window->dialog.standard ? 1 : 0;
+}
+#endif
 
 struct ScissorRegion {
     u32 left, top, width, height;

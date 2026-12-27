@@ -58,6 +58,11 @@ extern "C" {
 void LoadGoatModel(s32 character) {
     AnimalModelSlot index;
     switch (character) {
+#ifdef AWL_HOST
+    case 0x19:
+        index = Goat1Slot;
+        break;
+#endif
     case Goat2:
         index = Goat2Slot;
         break;

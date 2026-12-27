@@ -5,6 +5,9 @@
 #include "game/Field.h"
 #include "game/List.h"
 #include "game/TevSetup.h"
+#ifdef AWL_HOST
+#include "game/WeatherParticles.h"
+#endif
 
 extern "C" {
 GXTexObj lbl_802FC270;
@@ -49,9 +52,15 @@ static inline void SetupSnow(const GXColor& color) {
     setup.Apply();
 }
 
+#ifdef AWL_HOST
+s32 SnowTask::Draw(u32) {
+    void* buffer = TryAcquireDropDisplayList(region);
+    u32 bytes = GetDropDisplayListSize(region);
+#else
 s32 DrawSnowflakes(void* self, u32) {
     void* buffer = TryAcquireDropDisplayList(Field<void*>(self, 0x68));
     u32 bytes = GetDropDisplayListSize(Field<void*>(self, 0x68));
+#endif
     if (!buffer) {
         return 0;
     }
@@ -82,11 +91,17 @@ s32 DrawSnowflakes(void* self, u32) {
     }
     DCInvalidateRange(buffer, bytes);
     BeginDisplayListRecording(buffer, bytes);
+#ifdef AWL_HOST
+    for (Node* node = active.head.next; node != &active.tail; node = node->next) {
+        DrawSnowflake(this, node->value);
+    }
+#else
     typedef ListNode<void> Node;
     for (Node* node = Field<Node*>(self, 0x20); node != &Field<Node>(self, 0x30);
          node = node->next) {
         DrawSnowflake(self, node->value);
     }
+#endif
     u32 length = EndDisplayListRecording();
     GXCallDisplayList(buffer, length);
     GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);

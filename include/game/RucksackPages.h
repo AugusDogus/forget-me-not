@@ -3,6 +3,9 @@
 
 #include "game/RucksackNavigation.h"
 #include "game/Task.h"
+#ifdef AWL_WLP1
+#include "game/MenuIcon.h"
+#endif
 
 namespace RucksackPages {
 struct Request;
@@ -62,8 +65,13 @@ struct Menu : Task, virtual Dialog {
     virtual void Open(Request*);
     virtual void Close(s32*);
     virtual void Show(s32, s32, s32, s32);
+#ifdef AWL_HOST
+    virtual void FinishRequest(const s32* event, void* context) = 0;
+    virtual void FinishClear(const s32* event) = 0;
+#else
     virtual void FinishRequest(const s32* event, void* context);
     virtual void FinishClear(const s32* event);
+#endif
 
     RucksackButton buttons[RucksackButton::Count];
     RucksackButton* selected;
@@ -99,6 +107,13 @@ struct Quantity {
     u8 data[0x570];
 };
 
+#ifdef AWL_WLP1
+struct Label : MenuTextLabel {
+    Label() : MenuTextLabel(0) {}
+};
+typedef MenuTextBuffer Text;
+typedef MenuIcon Icon;
+#else
 struct Label {
     Label(const void* text = NULL);
     ~Label();
@@ -116,6 +131,7 @@ struct Icon {
     ~Icon();
     u8 data[0x250];
 };
+#endif
 
 struct Digsite : Menu {
     Digsite();

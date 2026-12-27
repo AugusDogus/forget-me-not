@@ -7,6 +7,11 @@ struct FacilityResource {
     u16 id;
 };
 
+#ifdef AWL_HOST
+#include "game/MessagePlayer.h"
+typedef ChoiceMenu FacilityMenu;
+typedef MenuPoint MenuPosition;
+#else
 struct MenuPosition {
     f32 x, y;
 };
@@ -19,33 +24,54 @@ struct FacilityMenu : Polymorphic<0> {
     u8* state;
     u8 field38[0x114];
 };
+#endif
 
+#ifdef AWL_HOST
+#include "game/Memory.h"
+#else
 void* operator new(u32, const char*, s32);
+#endif
 
 extern "C" {
 extern const FacilityResource facilityMenuTree[23];
 extern const MenuPosition lbl_1_rodata_1F70;
 extern void* gMessageBank;
+#ifndef AWL_HOST
 extern u8 choiceMenuStateHandlers[];
+#endif
 
+#ifdef AWL_HOST
+const u8* GetMessageText(void*, u8, u32);
+#else
 const void* GetMessageText(void*, s32, s32);
+#endif
 s32 CountMessageLines(const void*);
+#ifndef AWL_HOST
 void TryOpenChoiceMenu(FacilityMenu*, s32, s32, const void*, s32, s32, s32, f32, f32);
 void PositionChoiceMenuAboveAnchor(FacilityMenu*, const MenuPosition*);
+#endif
 
 void OpenMiniFacilityTreeMenu(MiniObjectFacility* self) {
-    u32& index = Field<u32>(self, 0x108);
+    u32& index = FACILITY_SELECTION(self);
     u32 selection = index >> 16;
     index &= 0xFFFF;
     u16 id = facilityMenuTree[index].id;
+#ifdef AWL_HOST
+    const u8* text = GetMessageText(gMessageBank, 0x33, id);
+#else
     const void* text = GetMessageText(gMessageBank, 0x33, id);
-    FacilityMenu*& menu = Field<FacilityMenu*>(self, 0xD8);
+#endif
+    FacilityMenu*& menu = FACILITY_MENU(self);
     if (menu == NULL) {
         menu = new ("ObjectFacility.cpp", 0xE4A) FacilityMenu;
     }
     TryOpenChoiceMenu(menu, 0, CountMessageLines(text), text, selection, 1, 0, 0.0f, 0.0f);
     MenuPosition position = lbl_1_rodata_1F70;
+#ifdef AWL_HOST
+    PositionChoiceMenuAboveAnchor(menu, position);
+#else
     PositionChoiceMenuAboveAnchor(menu, &position);
+#endif
 }
 
 static inline void EnterState(MiniObjectFacility* self, s32 next) {
@@ -54,18 +80,26 @@ static inline void EnterState(MiniObjectFacility* self, s32 next) {
 }
 
 static inline u8 MenuReady(FacilityMenu* menu) {
+#ifdef AWL_HOST
+    return menu->IsIdle();
+#else
     return menu->state == choiceMenuStateHandlers;
+#endif
 }
 
 s32 HandleMiniFacilityTreeChoice(MiniObjectFacility* self, StateEvent*) {
-    FacilityMenu*& menu = Field<FacilityMenu*>(self, 0xD8);
+    FacilityMenu*& menu = FACILITY_MENU(self);
     u8 ready = MenuReady(menu);
     if (!ready) {
         return 0;
     }
-    u32& index = Field<u32>(self, 0x108);
+    u32& index = FACILITY_SELECTION(self);
     u16 group = facilityMenuTree[index].group;
+#ifdef AWL_HOST
+    const s32 selection = menu->result;
+#else
     const s32 selection = menu->selection;
+#endif
     s32 remaining = selection;
     delete menu;
     menu = NULL;

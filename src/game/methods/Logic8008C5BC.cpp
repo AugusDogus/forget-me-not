@@ -5,6 +5,12 @@
 #include "game/FieldActor.h"
 #include "game/Directions.h"
 
+#ifdef AWL_HOST
+#include "game/RoomObjects.h"
+#include "game/SaveGame.h"
+typedef RoomPiece DoorMotion;
+typedef SaveGame DoorSave;
+#else
 struct DoorMotion {
     u8 field00[0xB4];
     Vec rotation;
@@ -21,20 +27,33 @@ struct DoorSave {
     Vec directions[65];
     s32 rooms[65];
 };
+#endif
+
+#ifdef AWL_HOST
+#define DOOR_SPEED(door) ((door)->spin.y)
+#else
+#define DOOR_SPEED(door) ((door)->speed)
+#endif
 
 struct MessageWindow;
 
 extern "C" {
+#ifndef AWL_HOST
 extern DoorSave* gSaveGame;
+extern void* gRoomObjects;
+DoorMotion* FindRoomObjectById(void*, u32);
+#endif
 extern SceneController* gSceneController;
 extern StateEntry<DoorActor, 5, s32 (DoorActor::*)(), s32 (DoorActor::*)(u32)> lbl_802AD7F8[];
 extern void* gMapMotion;
-extern void* gRoomObjects;
 extern void* gSoundManager;
 extern MessageWindow* gDialogTask;
 extern s32 lbl_80349120, lbl_80349124;
+#ifdef AWL_HOST
+#include "game/DialoguePrompt.h"
+#else
 s32 TryOpenDialogueWindow(void*, s32, s32, s32, s32, s32, s32, s32);
-DoorMotion* FindRoomObjectById(void*, u32);
+#endif
 void PlayPositionalSoundEffect(void*, s32, const Vec*, s32, s32, s32, f32);
 void SetMapMotionTarget(const void*, u32, f32, f32);
 void ResetMapMotionTarget(const void*, u32);
@@ -60,10 +79,18 @@ s32 DoorActor::BeginUpdate(u32 flags) {
         u8 available;
         switch (point.Room()) {
         case 8:
+#ifdef AWL_HOST
+            available = save->facility2;
+#else
             available = save->room8;
+#endif
             break;
         case 11:
+#ifdef AWL_HOST
+            available = save->facility1;
+#else
             available = save->room11;
+#endif
             break;
         default:
             available = 1;
@@ -135,11 +162,11 @@ bool StartDoorSwing(DoorActor* self, bool sound, f32 angle, f32 duration) {
         f32 speed = (self->angle - current) / (30.0f * duration);
         if (0.0f == current)
             opening = true;
-        door->speed = speed;
+        DOOR_SPEED(door) = speed;
         if (index == 116) {
             DoorMotion* other = FindRoomObjectById(gRoomObjects, 117);
             if (other)
-                other->speed = -speed;
+                DOOR_SPEED(other) = -speed;
         }
     }
     if (self->sound && opening) {
@@ -188,7 +215,7 @@ s32 UpdateDoorSwing(DoorActor* self, StateEvent*) {
     } else {
         DoorMotion* door = FindRoomObjectById(gRoomObjects, index);
         Vec rotation = door->rotation;
-        f32 speed = door->speed;
+        f32 speed = DOOR_SPEED(door);
         rotation.y += speed;
         if (speed > 0.0f)
             done = rotation.y >= self->angle;
@@ -197,14 +224,14 @@ s32 UpdateDoorSwing(DoorActor* self, StateEvent*) {
         if (done) {
             rotation.y = self->angle;
             door->rotation = rotation;
-            door->speed = 0.0f;
+            DOOR_SPEED(door) = 0.0f;
             if (index == 116) {
                 DoorMotion* other = FindRoomObjectById(gRoomObjects, 117);
                 if (other) {
                     rotation = other->rotation;
                     rotation.y = -self->angle;
                     other->rotation = rotation;
-                    other->speed = 0.0f;
+                    DOOR_SPEED(other) = 0.0f;
                 }
             }
         }

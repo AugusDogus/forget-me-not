@@ -238,3 +238,18 @@ extern "C" s32 FindVisibilityCell(const VisibilityMap* map, const Vec* point) {
     }
     return -1;
 }
+
+#ifdef AWL_HOST
+#include "sdk/boot.h"
+extern "C" void AwlCreateOcclusionManager(const char* source, int line) {
+    new (source, line) OcclusionManager;
+}
+
+extern "C" bool HasVisibilityMap(OcclusionManager*) {
+    return visibilityMap.data != NULL;
+}
+
+extern "C" void SetOcclusionActive(OcclusionManager* self, bool active) {
+    self->active = active;
+}
+#endif

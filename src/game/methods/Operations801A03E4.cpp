@@ -4,6 +4,10 @@
 #include "game/LinkWorker.h"
 #include "game/RoomDialogue.h"
 
+#ifdef AWL_HOST
+#include "game/MotionSequence.h"
+#include <new>
+#else
 struct MotionBlend {
     u32 elapsed, duration;
     Playback* player;
@@ -14,6 +18,7 @@ struct MotionBlend {
     u8 reserved[0x3C - 0x1C];
     s32* vtable;
 };
+#endif
 
 struct DigItem {
     s32 id;
@@ -24,6 +29,9 @@ struct DigItem {
     u8 enabled;
 };
 
+#ifdef AWL_HOST
+#include "sdk/water.h"
+#else
 struct WaterShader;
 
 struct WaveLayer {
@@ -40,6 +48,7 @@ struct WaveLayer {
     s32 mode;
     Mtx projection;
 };
+#endif
 
 struct ShaderTileEdge;
 
@@ -68,7 +77,11 @@ extern MtxPtr materialTextureMatrices[8];
 extern u32 materialShaderOptions[8];
 
 MotionBlend* ConstructMotionBlend(MotionBlend* self) {
+#ifdef AWL_HOST
+    new (self) MotionBlend;
+#else
     self->vtable = lbl_802CB770;
+#endif
     self->elapsed = 0;
     self->duration = 0;
     self->depth = 0;
@@ -170,6 +183,7 @@ void ApplyWaveLayer(WaveLayer* self) {
     materialShaderOptions[0] = self->mode;
 }
 
+#ifndef AWL_HOST
 ShaderReceiver* ConstructShadowShader(ShaderReceiver* self) {
     self->vtable = lbl_80299338;
     self->vtable = lbl_802DFB64;
@@ -180,6 +194,7 @@ ShaderReceiver* ConstructShadowShader(ShaderReceiver* self) {
     self->edge = NULL;
     return self;
 }
+#endif
 }
 
 LinkProtocol::LinkProtocol() {

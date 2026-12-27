@@ -1,9 +1,14 @@
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/SoundPlayback.h"
+#include "wlp1/ShopMenu.h"
+#else
 namespace Register {
 struct Menu;
 struct Record;
 } // namespace Register
+#endif
 
 namespace OrderChoices {
 struct OrderMenu;
@@ -22,21 +27,37 @@ struct DestructorEntry;
 typedef void (*Destructor)(void*, s32);
 
 extern "C" {
+#ifdef AWL_HOST
+void OpenRegisterDatePicker(ShopMenu*);
+#else
 void __dl__FPv(void*);
 void OpenRegisterDatePicker(Register::Menu*);
+#endif
 void OpenAnimalOrderChoices(OrderMenu*);
 void OpenOrderItemSlotChoices(OrderMenu*);
 void OpenFacilityOrderChoices(OrderMenu*);
 void OpenAnimalSaleChoices(OrderMenu*);
+#ifdef AWL_HOST
+void RequestOrderSummary(OrderMenu*);
+OrderMenu* SwitchFromOrdersToRegister(OrderMenu*);
+void ShowOrderButtonHelp(OrderMenu*);
+#else
 s32 RequestOrderSummary(OrderMenu*);
 void* SwitchFromOrdersToRegister(OrderMenu*);
 void* ShowOrderButtonHelp(OrderMenu*);
+#endif
 void DestroyConsoleAgc(void*, s32);
 void* RegisterConsoleModuleDestructor(void*, Destructor, DestructorEntry*);
+#ifdef AWL_HOST
+void UpdateConsoleItemAnimation(ConsoleItem*);
+void UpdateMenuArrowAnimation(IconElement*);
+MoneyCounter* SetMoneyCounterValue(MoneyCounter*, s32);
+#else
 void UpdateConsoleItemAnimation(void*);
 void UpdateMenuArrowAnimation(void*);
 void SetMoneyCounterValue(void*, s32);
 s32 PlaySoundEffect(void*, s32, s32);
+#endif
 Agc* ConstructAgcResource(Agc*);
 void SetAgcResources(Agc*, AgcHeader*, TexturePalette*);
 void ConstructAgcGroup(AgcGroup*, AgcAnimation&, u32);
@@ -51,6 +72,45 @@ extern TexturePalette* commonIconTextures;
 extern DestructorEntry lbl_2_bss_210;
 extern Agc commonIconGraphics;
 extern FileManager* gFilesAlias;
+
+#ifdef AWL_HOST
+void UpdateShopMenuAnimations(ShopMenu* menu) {
+    UpdateMenuArrowAnimation(&menu->left);
+    UpdateMenuArrowAnimation(&menu->right);
+    UpdateConsoleItemAnimation(&menu->cursor);
+}
+
+void RefreshRegisterTotals(ShopMenu* self) {
+    if (self->category == Register::Daily) {
+        SetMoneyCounterValue(&self->money, self->daily.income);
+        SetMoneyCounterValue(&self->price, self->daily.expenses);
+        SetMoneyCounterValue(&self->total, self->daily.total);
+    } else {
+        SetMoneyCounterValue(&self->money, self->summary.income);
+        SetMoneyCounterValue(&self->price, self->summary.expenses);
+        SetMoneyCounterValue(&self->total, self->summary.total);
+    }
+}
+
+void ActivateRegisterDateField(ShopMenu* menu) {
+    OpenRegisterDatePicker(menu);
+}
+
+void RequestRegisterCropShipment(ShopMenu* self) {
+    self->CloseTo(4);
+    PlaySoundEffect(gSoundManager, 3, NULL);
+}
+
+void RequestRegisterDairyShipment(ShopMenu* self) {
+    self->CloseTo(5);
+    PlaySoundEffect(gSoundManager, 3, NULL);
+}
+
+void RequestRegisterOrderMenu(ShopMenu* self) {
+    self->CloseTo(6);
+    PlaySoundEffect(gSoundManager, 3, NULL);
+}
+#else
 extern void* gSoundManager;
 
 void UpdateShopMenuAnimations(u8* menu) {
@@ -95,6 +155,7 @@ s32 RequestRegisterOrderMenu(Register::Menu* self) {
     Field<s32>(self, 0x7984) = 4;
     return PlaySoundEffect(gSoundManager, 3, 0);
 }
+#endif
 
 void InitializeShopMenuAgcObjects() {
     RegisterConsoleModuleDestructor(ConstructAgcResource(&registerGraphics),
@@ -103,6 +164,7 @@ void InitializeShopMenuAgcObjects() {
                                     &DestroyConsoleAgc, &lbl_2_bss_1E4);
 }
 
+#ifndef AWL_HOST
 Register::Record* DestroyRegisterRecord(Register::Record* record, s16 deleteFlag) {
     if (record) {
         u8* name = Field<u8*>(record, 4);
@@ -116,6 +178,7 @@ Register::Record* DestroyRegisterRecord(Register::Record* record, s16 deleteFlag
     }
     return record;
 }
+#endif
 
 void GetConsoleAgcAnimationGroup(AgcGroup* group, AgcAnimation& animation, u32 index) {
     ConstructAgcGroup(group, animation, index);

@@ -5,6 +5,10 @@
 #include "game/SaveDataManager.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/EventCharacter.h"
+typedef Cast::Actor EventCharacter;
+#else
 struct EventCharacter : VirtualSlots<0x10, 0xB4> {
     virtual f32 GetSpeed() = 0;
     virtual void SetMotion(s32) = 0;
@@ -19,6 +23,7 @@ struct EventCharacter : VirtualSlots<0x10, 0xB4> {
     u8 field1C5[0x214 - 0x1C5];
     s32 mode;
 };
+#endif
 
 extern "C" {
 void UnsetGameTime(GameTime*);
@@ -111,6 +116,13 @@ void ChildStats::Transfer(void* out) {
 }
 
 extern "C" {
+#ifdef AWL_HOST
+void StartEventActorPath(Cast::Actor*, f32);
+
+void StartEventActorPathAtScaledSpeed(EventCharacter* self, f32 scale) {
+    StartEventActorPath(self, scale * self->Speed());
+}
+#else
 void StartEventActorPathAtScaledSpeed(EventCharacter* self, f32 scale) {
     f32 speed = scale * self->GetSpeed();
     if (self->count && self->mode != 2) {
@@ -118,14 +130,22 @@ void StartEventActorPathAtScaledSpeed(EventCharacter* self, f32 scale) {
         EnterEventActorState(self, 2);
     }
 }
+#endif
 
 void SetEventActorMotion(EventCharacter* self, s32 motion) {
     self->SetMotion(motion);
 }
 
 s32 PlayEventActorAction(EventCharacter* self, s32 action) {
+#ifdef AWL_HOST
+    self->suppress = false;
+    self->Enter(4);
+    self->Play(action, 1.0f);
+    return 0;
+#else
     self->fieldF1 = 0;
     EnterEventActorState(self, 4);
     return reinterpret_cast<Method2<0x10, 0x88, s32, s32, f32>*>(self)->Invoke(action, 1.0f);
+#endif
 }
 }

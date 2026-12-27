@@ -29,6 +29,9 @@ extern "C" void MarkResidentGreetingLineSeen(ResidentRecord* resident, s32 index
     resident->options[index].Set();
 }
 
+#ifdef AWL_HOST
+typedef Resident ResidentActor;
+#else
 struct EventSource {
     virtual ~EventSource() {}
 
@@ -121,6 +124,12 @@ struct ResidentActor : ActorBase, Task {
     u8 action[0x360];
 };
 
+#endif
+
+#ifdef AWL_HOST
+typedef ResidentHeldItem HeldItem;
+typedef IdHistory ResidentHistory;
+#else
 struct ResidentMask : BitMask<5> {
     ResidentMask() {
         Clear();
@@ -151,19 +160,26 @@ struct ResidentHistory {
     void Clear();
     IdRecord records[IdHistory::Capacity];
 };
+#endif
 
 struct ResidentManager;
 extern "C" ResidentManager* roomActorsAlias;
 
+#ifdef AWL_HOST
+struct ResidentManager : RoomActors, Singleton<ResidentManager, &roomActorsAlias> {
+#else
 struct ResidentManager : Singleton<ResidentManager, &roomActorsAlias> {
+#endif
     ResidentManager();
     ~ResidentManager();
 
+#ifndef AWL_HOST
     ResidentActor* residents[34];
     u32 flag88, flag8C, flag90, flag94, flag98, flag9C, flagA0;
     ResidentMask mask;
     ResidentGroupMask groups;
     HeldItem items[2];
+#endif
     ResidentHistory history;
 };
 
@@ -177,17 +193,38 @@ void DestroyResidentActors(ResidentManager*);
 }
 
 ResidentManager::ResidentManager()
+#ifdef AWL_HOST
+    : RoomActors(), Singleton<ResidentManager, &roomActorsAlias>(this) {
+#else
     : Singleton<ResidentManager, &roomActorsAlias>(this), flag88(0), flag8C(0), flag90(0), flag94(0),
       flag98(0), flag9C(0), flagA0(0) {
+#endif
     for (s32 i = 0; i < 34; ++i)
         residents[i] = NULL;
     mask.Clear();
     groups.Clear();
+#ifdef AWL_HOST
+    history.Clear();
+#endif
 }
 
 ResidentManager::~ResidentManager() {
     DestroyResidentActors(this);
 }
+
+#ifdef AWL_HOST
+IdHistory& AwlResidentMapHistory() {
+    return roomActorsAlias->history;
+}
+
+extern "C" void AwlCreateRoomActors(const char* source, int line) {
+    new (source, line) ResidentManager;
+}
+
+extern "C" void AwlDestroyRoomActors() {
+    delete roomActorsAlias;
+}
+#endif
 
 extern "C" {
 void CreateResidentActors(ResidentManager* self, s32 arg) {

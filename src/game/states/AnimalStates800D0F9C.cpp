@@ -80,6 +80,24 @@ CommandStateEntry<AnimalStates800D0F9C> animalStates800D0F9CTable[] = {
 
 #include "game/AnimalMovement.h"
 
+#ifdef AWL_HOST
+#include "game/EventCharacter.h"
+#include "game/LivestockRecord.h"
+#include "game/ResidentSlots.h"
+#include "game/SaveGame.h"
+typedef Livestock LivestockData;
+
+struct GuideRequest {
+    Vec position;
+    Vec direction;
+    s32 mode;
+};
+
+struct LivestockActor : AnimalControllerLinks, TaskLinks {
+    LivestockData* data;
+    s32 state;
+    AnimalDisplay* model;
+#else
 struct LivestockRecord {
     s32 kind;
     s32 variant;
@@ -132,6 +150,7 @@ struct LivestockActor {
     LivestockData* data;
     s32 state;
     u8* model;
+#endif
     LinkedMapObject collision;
     s32 previous;
     s32 recipient;
@@ -140,16 +159,39 @@ struct LivestockActor {
     LivestockAction action;
     s32 result;
     LivestockGuide guide;
+#ifndef AWL_HOST
     u8 data154[8];
+#endif
     s32 timer;
     Vec heading;
     s32 exit;
     bool paused;
+#ifdef AWL_HOST
+    Cast::Path route;
+#else
     u8 data171[3];
     u8 route[0x70];
+#endif
 
     s32 SendTo(s32 code, s32 id);
 };
+
+#ifdef AWL_HOST
+static inline void SetLivestockGuideRequest(LivestockGuide* guide, const GuideRequest& request) {
+    guide->position = request.position;
+    guide->direction = request.direction;
+    guide->mode = request.mode;
+}
+
+static inline s32 CowId(const LivestockActor* self) { return self->id; }
+static inline s32& CowGroup(LivestockActor* self) { return self->group; }
+static inline ItemGroup59* CowLocation(LivestockActor* self) { return self; }
+#else
+typedef LivestockGuide GuideRequest;
+#define CowId(self) (self)->identity->id
+#define CowGroup(self) ((self)->identity->group)
+#define CowLocation(self) (self)->location
+#endif
 
 struct LivestockEvent {
     s32 sender;
@@ -181,7 +223,12 @@ extern "C" {
 extern ItemGroups* gItemGroups;
 extern void* gEventManager;
 extern void* gDialogTask;
+#ifdef AWL_HOST
+Barn* GetEventBarn(SaveGame*);
+bool IsDialogueWindowActive();
+#else
 extern u8* gSaveGame;
+#endif
 
 void EnqueueLivestock(void*, s32, s32);
 u32 GetRemainingMapMilkCapacity(void*);
@@ -193,14 +240,20 @@ u8 FindNearestActorTarget(ItemGroups*, s32*, s32*, void*, Vec*, Vec*, s32*, s32,
 s32 SendActorMessage(const LivestockEvent&);
 s32 GetAnimalItemReaction(const ItemInfo**, s32);
 u8 IsMilkItem(s32, u8);
+#ifdef AWL_HOST
+u8 FindNearbyMapPlacement(MapWorld*, Vec*, s32, Vec, u8, s32, s32, s32, Vec, f32, f32, f32);
+#else
 void FindNearbyMapPlacement(MapWorld*, Vec*, s32, Vec, s32, s32, s32, s32, f32, f32, f32, Vec);
+#endif
 void QueueLivestockPalette(s32, s32, u8, s32, u8);
 void LoadPendingLivestockPalettes();
 f32 GetLivestockModelScale(s32);
 void PlayCowActionMotionAtSpeed(void*, s32, s32, u8, f32);
 void SetLivestockModelTextureFrame(void*, s32, s32);
 void RefreshLivestockModelTextures(void*);
+#ifndef AWL_HOST
 void SetLivestockGuideRequest(LivestockGuide*, LivestockGuide);
+#endif
 void AdvanceLivestockGuide(LivestockGuide*, MapObjectBase*, Vec*, Vec*, const Vec*, const Vec*);
 u8 FindLivestockGuideExit(LivestockGuide*, u8, s32*, Vec*, Vec*, const Vec*, const Vec*, s32*);
 void ResetLivestockGuideCounters(LivestockGuide*);
@@ -242,7 +295,7 @@ void BeginCowWalk(LivestockActor* self) {
     f32 speed = self->data->movement.speed;
     f32 rate = 30.0f * speed / (1.5f * GetLivestockModelScale(kind));
     PlayCowActionMotionAtSpeed(self->model, kind, 1, self->data->Sick(), rate);
-    PlanCowMovement(self->data, &self->position, &self->direction, self->room, 1, self->identity->id);
+    PlanCowMovement(self->data, &self->position, &self->direction, self->room, 1, CowId(self));
 }
 
 void AdvanceCowWalk(LivestockActor* self) {
@@ -251,22 +304,30 @@ void AdvanceCowWalk(LivestockActor* self) {
         return;
     }
     Vec position = self->data->movement.position;
-    SetActorPosition(self->location, &position);
+    SetActorPosition(CowLocation(self), &position);
     CopyVector(&self->direction, &self->data->movement.direction);
 }
 }
 
 inline s32 LivestockActor::SendTo(s32 code, s32 id) {
+#ifdef AWL_HOST
+    return SendActorMessage(LivestockEvent(this->id, code, id));
+#else
     return SendActorMessage(LivestockEvent(identity->id, code, id));
+#endif
 }
 
 extern "C" {
 void TickCowWalk(LivestockActor* self) {
     if (!self->data->movement.arrived && self->data->movement.mode != 21) {
-        UpdateCowMovementTargets(self->data, &self->position, &self->direction, self->room, 1, self->identity->id);
+        UpdateCowMovementTargets(self->data, &self->position, &self->direction, self->room, 1, CowId(self));
     }
 
+#ifdef AWL_HOST
+    SaveGame* save;
+#else
     u8* save;
+#endif
     LivestockData* cow = self->data;
     if (!cow->movement.arrived) {
         switch (cow->movement.mode) {
@@ -299,9 +360,15 @@ void TickCowWalk(LivestockActor* self) {
         SetLargeAnimalState(self, 10);
         break;
     case 6:
+#ifdef AWL_HOST
+        if (save->calfFeedPending) {
+            self->item = 3;
+            save->calfFeedPending = false;
+#else
         if (save[0x299B0]) {
             self->item = 3;
             save[0x299B0] = 0;
+#endif
             SetLargeAnimalState(self, 6);
         } else {
             SetLargeAnimalState(self, 7);
@@ -311,9 +378,13 @@ void TickCowWalk(LivestockActor* self) {
         stall = s8(cow->movement.stall);
         goto feed;
     case 13:
+#ifdef AWL_HOST
+        stall = GetEventBarn(save)->Find(cow->id);
+#else
         stall = Field<Barn>(save, 0x123D0).Find(cow->id);
+#endif
     feed:
-        if (TryTakeBarnFeed(self, &self->feedTarget, &self->item, self->identity->id, stall)) {
+        if (TryTakeBarnFeed(self, &self->feedTarget, &self->item, CowId(self), stall)) {
             SetLargeAnimalState(self, 6);
             break;
         }
@@ -323,7 +394,7 @@ void TickCowWalk(LivestockActor* self) {
         s32 id;
         s32 group = 4;
         s32 status = 3;
-        if (FindNearestActorTarget(gItemGroups, &id, &group, NULL, NULL, NULL, NULL, self->identity->group, 0,
+        if (FindNearestActorTarget(gItemGroups, &id, &group, NULL, NULL, NULL, NULL, CowGroup(self), 0,
                         &self->position, &self->direction, 0.7853982f, 0.0f, 3.0f)) {
             status = self->SendTo(21, id);
         }
@@ -357,20 +428,24 @@ void UpdateCowMeal(LivestockActor* self) {
         self->SendTo(28, self->feedTarget);
     }
     ++self->timer;
+#ifdef AWL_HOST
+    if (IsCurrentMotionFinished(&self->model->playback)) {
+#else
     if (IsCurrentMotionFinished(self->model + 0x54)) {
+#endif
         self->SendTo(27, self->feedTarget);
         SetLargeAnimalState(self, 0);
     }
 }
 
 void BeginGuidedCowExitApproach(LivestockActor* self) {
-    s32 source = self->identity->id;
+    s32 source = CowId(self);
     LivestockEvent event(source, 46, MapChangePoint(self->exit).ObjectId());
     SendActorMessage(event);
 }
 
 static inline void SignalExit(LivestockActor* animal, s32 type) {
-    s32 id = animal->identity->id;
+    s32 id = CowId(animal);
     SendActorMessage(LivestockEvent(id, type, MapChangePoint(animal->exit).ObjectId()));
 }
 
@@ -392,22 +467,31 @@ void CompleteCowRoomChange(LivestockActor* animal) {
     Vec position = exit.record->position;
     s32 room = exit.Room();
     position.y = gMapWorld->RoomHeight(room, &position);
-    SetActorLocation(animal->location, room, &position);
+    SetActorLocation(CowLocation(animal), room, &position);
     animal->direction = exit.record->direction;
-    s32 id = animal->identity->id;
+    s32 id = CowId(animal);
     SendActorMessage(LivestockEvent(id, 47, exit.ObjectId()));
-    id = animal->identity->id;
+    id = CowId(animal);
     SendActorMessage(LivestockEvent(id, 27, exit.ObjectId()));
     Vec target = position;
     if (animal->exit != 6 && animal->exit != 48) {
+#ifdef AWL_HOST
+        FindNearbyMapPlacement(gMapWorld, &target, animal->room, position, 10, 2, 4, 0, unitZ,
+                               2.0f, 10.0f, 1.0f);
+#else
         FindNearbyMapPlacement(gMapWorld, &target, animal->room, position, 10, 2, 4, 0, 2.0f, 10.0f, 1.0f,
                     unitZ);
+#endif
     }
     target.y = gMapWorld->RoomHeight(room, &target);
-    SetActorPosition(animal->location, &target);
+    SetActorPosition(CowLocation(animal), &target);
     ResetAnimalMovement(&animal->data->movement);
     if (animal->exit == 6 || animal->exit == 48) {
+#ifdef AWL_HOST
+        gSaveGame->queue.Enqueue(animal->data->id, previousRoom);
+#else
         EnqueueLivestock(&Field<u8>(gSaveGame, 0x118F4), animal->data->id, previousRoom);
+#endif
         SetLargeAnimalState(animal, 14);
         animal->data->moved = true;
     } else {
@@ -418,7 +502,7 @@ void CompleteCowRoomChange(LivestockActor* animal) {
 static inline void PlayRoute(LivestockActor* animal) {
     s32 kind = animal->data->kind;
     f32 stride = 1.5f * GetLivestockModelScale(kind);
-    f32 speed = 30.0f * GetWaypointPathSpeed(animal->route) / stride;
+    f32 speed = 30.0f * GetWaypointPathSpeed(&animal->route) / stride;
     PlayCowActionMotionAtSpeed(animal->model, kind, 1, animal->data->Sick(), speed);
 }
 
@@ -427,15 +511,15 @@ void BeginCowMilkingQueueWalk(LivestockActor* animal) {
 }
 
 void AdvanceCowMilkingRoute(LivestockActor* animal) {
-    AdvanceWaypointPath(animal->route, 1);
-    Vec position = *GetWaypointPathPosition(animal->route);
+    AdvanceWaypointPath(&animal->route, 1);
+    Vec position = *GetWaypointPathPosition(&animal->route);
     if (animal->room == 1) {
         position.y = gMapWorld->GroundHeight(&position);
     } else {
         position.y = 0.0f;
     }
-    SetActorPosition(animal->location, &position);
-    animal->direction = *GetWaypointPathHeading(animal->route);
+    SetActorPosition(CowLocation(animal), &position);
+    animal->direction = *GetWaypointPathHeading(&animal->route);
 }
 
 void BeginCowMilkingReturnWalk(LivestockActor* animal) {
@@ -453,7 +537,7 @@ void BeginCowMilkingReturnWalk(LivestockActor* animal) {
 }
 
 void FinishCowMilkingReturnWalk(LivestockActor* animal) {
-    if (!IsWaypointPathFinished(animal->route)) {
+    if (!IsWaypointPathFinished(&animal->route)) {
         return;
     }
     SignalExit(animal, 47);
@@ -462,16 +546,20 @@ void FinishCowMilkingReturnWalk(LivestockActor* animal) {
     Vec position;
     const Vec* current = &animal->position;
     animal->collision.Move(&position, current, current);
-    SetActorPosition(animal->location, &position);
+    SetActorPosition(CowLocation(animal), &position);
 }
 
 static inline void NotifyOwner(LivestockActor* animal, s32 type, const void* parameter = NULL) {
     s32 recipient = animal->recipient;
-    SendActorMessage(LivestockEvent(animal->identity->id, type, recipient, parameter));
+    SendActorMessage(LivestockEvent(CowId(animal), type, recipient, parameter));
 }
 
 void AdvanceCowStatusDialogue(LivestockActor* animal) {
+#ifdef AWL_HOST
+    if (IsDialogueWindowActive()) {
+#else
     if (Field<s32>(gDialogTask, 0x48) != 0) {
+#endif
         return;
     }
     if (animal->result >= 0) {
@@ -486,7 +574,11 @@ void AdvanceCowStatusDialogue(LivestockActor* animal) {
 }
 
 static inline void RefreshAnimal(LivestockActor* animal, s32 kind, s32 id, u8 status) {
+#ifdef AWL_HOST
+    QueueLivestockPalette(id - 49, kind, animal->data->State(), 2, status);
+#else
     QueueLivestockPalette(id - 49, kind, animal->data->Type(), 2, status);
+#endif
 }
 
 void BeginCowWashReaction(LivestockActor* animal) {
@@ -501,14 +593,22 @@ void BeginCowWashReaction(LivestockActor* animal) {
 }
 
 static inline bool AnimationDone(LivestockActor* animal) {
+#ifdef AWL_HOST
+    return IsCurrentMotionFinished(&animal->model->playback) != 0;
+#else
     return IsCurrentMotionFinished(&Field<u8>(animal->model, 0x54)) != 0;
+#endif
 }
 
 void SendCowMilkProduct(LivestockActor* animal) {
     if (!AnimationDone(animal)) {
         return;
     }
+#ifdef AWL_HOST
+    u32 capacity = GetRemainingMapMilkCapacity(&gSaveGame->mapItems);
+#else
     u32 capacity = GetRemainingMapMilkCapacity(&Field<u8>(gSaveGame, 0x27E58));
+#endif
     AnimalProduct product;
     product.kind = GetCowMilkItem(animal->data);
     if (product.kind == 6) {
@@ -524,11 +624,19 @@ void SendCowMilkProduct(LivestockActor* animal) {
 }
 
 static inline u8 SavedFlag() {
+#ifdef AWL_HOST
+    return gSaveGame->eventFlags.active.Test(304);
+#else
     return Field<PackedArray>(gSaveGame, 0x1213C).Get(304) ? 1 : 0;
+#endif
 }
 
 void FinishCowCalvingDialogue(LivestockActor* animal) {
+#ifdef AWL_HOST
+    if (IsDialogueWindowActive()) {
+#else
     if (Field<s32>(gDialogTask, 0x48) != 0) {
+#endif
         return;
     }
     NotifyOwner(animal, 28);
@@ -564,7 +672,7 @@ void UpdateGuidedCowMovement(LivestockActor* animal) {
     Vec position, direction;
     AdvanceLivestockGuide(&animal->guide, &animal->collision, &position, &direction, &animal->position,
                 &animal->direction);
-    SetActorPosition(animal->location, &position);
+    SetActorPosition(CowLocation(animal), &position);
     animal->direction = direction;
 }
 
@@ -572,7 +680,7 @@ void TryStartGuidedCowExit(LivestockActor* animal) {
     Vec position, direction;
     const Vec* current;
     if (FindLivestockGuideExit(&animal->guide, IsCowMilkingWindowOpen(animal->data), &animal->exit, &position, &direction,
-                    (current = &animal->position), &animal->direction, &animal->identity->group)) {
+                    (current = &animal->position), &animal->direction, &CowGroup(animal))) {
         SetAnimalPointTarget(&animal->data->movement, &position, animal->room, current);
         animal->heading = direction;
         SetLargeAnimalState(animal, 11);
@@ -596,7 +704,7 @@ void BeginCalfOfferApproach(LivestockActor* animal) {
 
 s32 HandleCowGuideEvent(LivestockActor* animal, const LivestockEvent* event) {
     if (event->type == 44) {
-        SetLivestockGuideRequest(&animal->guide, *static_cast<const LivestockGuide*>(event->parameter));
+        SetLivestockGuideRequest(&animal->guide, *static_cast<const GuideRequest*>(event->parameter));
         return 0;
     }
     SetLargeAnimalState(animal, animal->previous);
@@ -605,15 +713,15 @@ s32 HandleCowGuideEvent(LivestockActor* animal, const LivestockEvent* event) {
 
 s32 HandleCowGuideTurnEvent(LivestockActor* animal, const LivestockEvent* event) {
     if (event->type == 44) {
-        SetLivestockGuideRequest(&animal->guide, *static_cast<const LivestockGuide*>(event->parameter));
+        SetLivestockGuideRequest(&animal->guide, *static_cast<const GuideRequest*>(event->parameter));
         ResetLivestockGuideCounters(&animal->guide);
         return 0;
     }
     return 3;
 }
 
-static inline LivestockGuide Guide(const LivestockEvent* event) {
-    LivestockGuide guide = *static_cast<const LivestockGuide*>(event->parameter);
+static inline GuideRequest Guide(const LivestockEvent* event) {
+    GuideRequest guide = *static_cast<const GuideRequest*>(event->parameter);
     return guide;
 }
 
@@ -758,7 +866,7 @@ s32 HandleCowInteraction(LivestockActor* animal, const LivestockEvent* event) {
         if (!CanGuideLargeAnimal(animal)) {
             return 3;
         }
-        const LivestockGuide& request = Guide(event);
+        const GuideRequest& request = Guide(event);
         SetLivestockGuideRequest(&animal->guide, request);
         if (request.mode == 0) {
             SetLargeAnimalState(animal, 47);

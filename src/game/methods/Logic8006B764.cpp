@@ -4,6 +4,40 @@
 #include "game/Room.h"
 #include "game/RoomActors.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentRoomChange.h"
+#include "game/Scene.h"
+
+struct ActionArgs {
+    s32 type;
+    RoomAction room;
+    s32 unused;
+};
+
+extern "C" void BeginTurnTowardPoint(void*, const Vec*, const Vec*, const Vec*);
+
+Class_802A9608::Class_802A9608(Resident* actor, const ActionArgs& args)
+    : ResidentRoomChange(Exiting, actor, args.room), facing() {
+    BeginTurnTowardPoint(&facing, &unitZ, &origin, &unitZ);
+    if (state == Refused || !MapChangePoint(action.target).Check(actor->id, NULL, NULL)) {
+        state = Refused;
+    } else if (actor->room != gSceneController->currentMode) {
+        state = Complete;
+    } else {
+        Vec target;
+        if (action.target == 13 || action.target == 81) {
+            PSVECScale(&axisSouth, &target, 2.0f);
+            time.AddSeconds(90);
+        } else {
+            const MapChangePoint other(MapChangePoint(action.target).record->link);
+            PSVECScale(&other.record->direction, &target, -2.0f);
+        }
+        PSVECAdd(&actor->position, &target, &target);
+        BeginTurnTowardPoint(&facing, &target, &actor->position, &actor->direction);
+    }
+    PlayResidentStateMotion(actor, 0, 0);
+}
+#else
 extern "C" {
 struct ActiveRoom {
     u8 data[0x68];
@@ -106,3 +140,4 @@ Class_802A9608::Class_802A9608(Resident* actor, const ActionArgs& args)
     }
     PlayResidentStateMotion(resident, 0, 0);
 }
+#endif

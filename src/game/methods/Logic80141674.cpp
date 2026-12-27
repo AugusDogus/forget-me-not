@@ -7,6 +7,13 @@
 #include "game/Texture.h"
 #include "game/Wind.h"
 
+#ifdef AWL_HOST
+#include "game/WeatherParticles.h"
+typedef Particle SnowFlake;
+typedef ParticleList::Node SnowNode;
+typedef ParticlePool SnowPool;
+typedef ObjectDrop SnowRegion;
+#else
 struct SnowFlake {
     Vec position;
     s32 start;
@@ -53,6 +60,7 @@ struct SnowTask : DrawTask, WeatherParticles {
     Vec field5C;
     SnowRegion* region;
 };
+#endif
 
 extern "C" {
 extern GXTexObj lbl_802FC270;
@@ -115,7 +123,12 @@ SnowTask::~SnowTask() {
 }
 
 extern "C" {
+#ifdef AWL_HOST
+void SnowTask::Update() {
+    SnowTask* self = this;
+#else
 void UpdateSnowflakes(SnowTask* self) {
+#endif
     Vec direction;
     GetWindDirectionVector(&Wind::Manager::Instance()->direction, &direction);
     PSVECScale(&direction, &lbl_802FC290, GetInterpolatedWindSpeed(&Wind::Manager::Instance()->speed));
@@ -125,7 +138,11 @@ void UpdateSnowflakes(SnowTask* self) {
         if (UpdateSnowflake(self, node->value)) {
             SnowNode* expired = node;
             node = node->next;
+#ifdef AWL_HOST
+            self->Release(expired);
+#else
             self->Recycle(expired);
+#endif
         } else {
             node = node->next;
         }
@@ -153,12 +170,20 @@ bool UpdateSnowflake(SnowTask* self, SnowFlake* flake) {
         case SnowFlake::Steady:
             break;
         case SnowFlake::FadeIn:
+#ifdef AWL_HOST
+            if (GetDayTimerProgress(gDayTimer, flake->start, snow->settings.duration) >= 1.0f) {
+#else
             if (GetDayTimerProgress(gDayTimer, flake->start, snow->duration) >= 1.0f) {
+#endif
                 flake->phase = SnowFlake::Steady;
             }
             break;
         case SnowFlake::FadeOut:
+#ifdef AWL_HOST
+            if (GetDayTimerProgress(gDayTimer, flake->start, snow->settings.duration) >= 1.0f) {
+#else
             if (GetDayTimerProgress(gDayTimer, flake->start, snow->duration) >= 1.0f) {
+#endif
                 expired = true;
             }
             break;
@@ -197,7 +222,11 @@ u32 GetSnowflakeCount(SnowTask*, s32 level) {
 }
 }
 
+#ifdef AWL_HOST
+void SnowTask::Create(u8 phase, f32 offset) {
+#else
 void SnowTask::Emit(SnowFlake::Phase phase, f32 offset) {
+#endif
     SnowNode* node = TakeFlake(GetDropParticlePool(region));
     if (!node) {
         OSReport("failed to allocate snow node.\n");
@@ -211,11 +240,19 @@ void SnowTask::Emit(SnowFlake::Phase phase, f32 offset) {
     flake->position.z = RandomPosition(snow->min.z, snow->max.z, 1000.0f);
     flake->direction = NextRandom() % (lbl_803484B0 + 1);
     flake->sway = NextRandom() % (lbl_803484B4 + 1);
+#ifdef AWL_HOST
+    flake->start = RandomizeDayTimerStart(gDayTimer, region->settings.duration, offset);
+#else
     flake->start = RandomizeDayTimerStart(gDayTimer, region->duration, offset);
+#endif
     flake->phase = phase;
 }
 
+#ifdef AWL_HOST
+void SnowTask::Release(SnowNode* node) {
+#else
 void SnowTask::Recycle(SnowNode* node) {
+#endif
     SnowPool* pool = GetDropParticlePool(region);
     DetachWeatherParticleNode(node);
     AppendWeatherParticleNode(&pool->freeList, node);

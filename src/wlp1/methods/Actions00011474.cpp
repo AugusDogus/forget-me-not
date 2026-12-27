@@ -103,11 +103,13 @@ void ReleaseNameEntryMenuResources() {
     ReleaseAlternateMenuGraphics();
 }
 
+#ifndef AWL_HOST
 s32 DrawEnteredName(u8* entry) {
     TextRenderer& font = Field<TextRenderer>(entry, 0xE34);
     const u8* name = entry + 0x10F0;
     return DrawOutlinedText(&font, name, 0, 0, 0);
 }
+#endif
 
 void ReleaseShopMenuResources() {
     if (registerHeader) {

@@ -6,6 +6,13 @@
 
 void* operator new(size_t, void*);
 
+#ifdef AWL_HOST
+#include "game/MapItemData.h"
+#include "game/ObjectPool.h"
+#include "game/StoredMapItem.h"
+extern "C" RingBuffer mapItemRecordPool;
+typedef StoredMapItem MapItemData;
+#else
 extern "C" {
 extern u8 mapItemRecordPool[];
 void* AllocateRingBufferSlot(void*, const char*, s32);
@@ -27,15 +34,25 @@ struct MapItemData {
         UnsetGameTime(&expiry);
     }
 };
+#endif
 
 extern "C" MapItemData* CreateMapItemRecord(void* self, s32 id, s32 room, const Vec& position,
                                     const Vec& rotation) {
     if (!id) {
         return NULL;
     }
+#ifdef AWL_HOST
+    if (id < 0 || id > LastItem) return NULL;
+    void* data = AllocateRingBufferSlot(&mapItemRecordPool);
+    if (!data) return NULL;
+    if (itemTable[id].category == 19) {
+        ++static_cast<MapItemDataManager*>(self)->count;
+    }
+#else
     void* data = AllocateRingBufferSlot(mapItemRecordPool, "MapItemDataManager.cpp", 353);
     if (static_cast<s32>(itemTable[id].category) == 19) {
         ++Field<u32>(self, 4);
     }
+#endif
     return new (data) MapItemData(id, room, position, rotation);
 }

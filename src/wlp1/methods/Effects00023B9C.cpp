@@ -1,3 +1,17 @@
+#ifdef AWL_HOST
+#include "wlp1/OrderScreen.h"
+
+namespace OrderChoices {
+extern "C" {
+void FormatSupplyOrderQuote(OrderMenu*);
+
+void RefreshSupplyOrderQuote(OrderMenu* self) {
+    FormatSupplyOrderQuote(self);
+    SetListMenuEntries(&self->choices, self->labels, self->prices, self->steps[self->depth].count);
+}
+}
+} // namespace OrderChoices
+#else
 #include "game/Field.h"
 
 extern "C" {
@@ -10,3 +24,4 @@ void RefreshSupplyOrderQuote(u8* self) {
                 Field<u8>((self + (Field<s32>(self, 0x4780) * 0x10)), 0x467E));
 }
 }
+#endif

@@ -26,7 +26,7 @@ u8 IsCurrentMotionFinished(void*);
 extern GameTime* gClockAlias;
 
 void ResumeBirdMovementAfterAction(BirdController* self) {
-    if (IsCurrentMotionFinished(self->display->animation)) {
+    if (IsCurrentMotionFinished(AnimalPlayback(self->display))) {
         SetBirdState(self, 0);
     }
 }
@@ -39,7 +39,7 @@ void CheckBirdNightRestDeadline(BirdController* self) {
 }
 
 void FinishBirdArrivalMotion(BirdController* self) {
-    if (IsCurrentMotionFinished(self->display->animation)) {
+    if (IsCurrentMotionFinished(AnimalPlayback(self->display))) {
         SetBirdState(self, 6);
     }
 }
@@ -66,13 +66,13 @@ void CheckCarriedBirdNightRestDeadline(BirdController* self) {
 }
 
 void FinishCarriedBirdInteraction(BirdController* self) {
-    if (IsCurrentMotionFinished(self->display->animation)) {
+    if (IsCurrentMotionFinished(AnimalPlayback(self->display))) {
         SetBirdState(self, 7);
     }
 }
 
 void FinishRestingBirdInteraction(BirdController* self) {
-    if (IsCurrentMotionFinished(self->display->animation)) {
+    if (IsCurrentMotionFinished(AnimalPlayback(self->display))) {
         SetBirdState(self, self->previous);
     }
 }
@@ -95,7 +95,7 @@ s32 TryPlanPriorityCowMovement(CowController* self) {
         return 0;
     }
     ResetAnimalMovement(&self->animal->movement);
-    PlanCowMovement(self->animal, &self->position, &self->direction, self->room, 1, self->owner->id);
+    PlanCowMovement(self->animal, &self->position, &self->direction, self->room, 1, self->ActorNumber());
     Livestock* cow = self->animal;
     s32 mode = cow->movement.mode;
     if (IsCalfKind(cow->kind) && mode == 7) {
@@ -146,7 +146,7 @@ void PlayCowWalkInterruption(CowController* self, s32 motion) {
 }
 
 void ResumeCowWalkAfterMotion(CowController* self) {
-    if (IsCurrentMotionFinished(self->display->animation)) {
+    if (IsCurrentMotionFinished(AnimalPlayback(self->display))) {
         SetLargeAnimalState(self, 4);
     }
 }
@@ -184,7 +184,7 @@ void BeginCowFeedSearchFailure(CowController* self) {
 }
 
 void CheckCowFeedSearchMotion(CowController* self) {
-    if (IsCurrentMotionFinished(self->display->animation)) {
+    if (IsCurrentMotionFinished(AnimalPlayback(self->display))) {
         AdvanceLargeAnimalState(self);
     }
 }

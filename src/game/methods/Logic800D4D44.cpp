@@ -1,3 +1,10 @@
+#ifdef AWL_HOST
+#include "game/AnimalActors.h"
+#include "game/ObjectPool.h"
+
+static ObjectPool birds;
+static ObjectPool livestock;
+#else
 #include "dolphin/types.h"
 #include "game/Singleton.h"
 
@@ -14,11 +21,14 @@ struct AnimalActors : Singleton<AnimalActors, &gAnimalActors> {
     AnimalActorLink birds[8];
     AnimalActorLink livestock[8];
 };
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 extern u8 birdActorPool[];
 extern u8 barnActorPool[];
 void InitializeRingBuffer(void*, void*, u32, u32, void*);
+#endif
 void InitializeAnimalActorLinks(AnimalActors*, AnimalActorLink*, u32, s32);
 AnimalActorLink* FindFreeAnimalActorLink(AnimalActors*, AnimalActorLink*, u32);
 s32 BindAnimalToActorLink(AnimalActors*, AnimalActorLink*, s32);
@@ -27,9 +37,21 @@ s32 BindAnimalToActorLink(AnimalActors*, AnimalActorLink*, s32);
 AnimalActors::AnimalActors() : Singleton<AnimalActors, &gAnimalActors>(this) {
     InitializeAnimalActorLinks(this, birds, 8, 0x30);
     InitializeAnimalActorLinks(this, livestock, 8, 0x28);
+#ifdef AWL_HOST
+    InitializeRingBuffer(&::birds, NULL, 8, 0x400, NULL);
+    InitializeRingBuffer(&::livestock, NULL, 8, 0x400, NULL);
+#else
     InitializeRingBuffer(birdActorPool, NULL, 8, 0x400, NULL);
     InitializeRingBuffer(barnActorPool, NULL, 8, 0x400, NULL);
+#endif
 }
+
+#ifdef AWL_HOST
+AnimalActors::~AnimalActors() {
+    ReleaseRingBufferStorage(&::birds);
+    ReleaseRingBufferStorage(&::livestock);
+}
+#endif
 
 extern "C" {
 s32 AllocateAnimalActorId(AnimalActors* self, s32 animal) {
@@ -114,6 +136,7 @@ AnimalActorLink* FindFreeAnimalActorLink(AnimalActors*, AnimalActorLink* link, u
 }
 }
 
+#ifndef AWL_HOST
 struct AnimalPool {
     AnimalPool();
     ~AnimalPool();
@@ -122,3 +145,4 @@ struct AnimalPool {
 
 static AnimalPool birds;
 static AnimalPool livestock;
+#endif

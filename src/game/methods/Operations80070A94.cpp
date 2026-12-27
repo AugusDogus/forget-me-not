@@ -21,6 +21,7 @@ struct HeldItem {
     GplInstance* instance;
 };
 
+#ifndef AWL_HOST
 struct ResidentTrack {
     void* sequence;
     u32 field04;
@@ -48,6 +49,7 @@ struct CharacterModelSlot {
     u8 resources[0x28];
     DrawTask draw;
 };
+#endif
 
 extern "C" {
 s32 GetItemModelSize();
@@ -68,6 +70,7 @@ extern s32 lbl_802C6278[];
 extern RingBuffer lbl_802F320C;
 extern RingBuffer lbl_802F323C;
 
+#ifndef AWL_HOST
 ResidentAction* ConstructEmptyResidentAction(void* storage, Resident* resident) {
     ResidentAction* action = static_cast<ResidentAction*>(PlacementNew(sizeof(ResidentAction), storage));
     if (action != NULL) {
@@ -79,6 +82,7 @@ ResidentAction* ConstructEmptyResidentAction(void* storage, Resident* resident) 
     }
     return action;
 }
+#endif
 
 ArrayBlock* DestroyArrayBlock(ArrayBlock* block, s16 release) {
     if (block != NULL) {
@@ -91,11 +95,15 @@ ArrayBlock* DestroyArrayBlock(ArrayBlock* block, s16 release) {
 }
 
 ResidentSave* TickResidentActionTimer(ResidentSave* save) {
+#ifdef AWL_HOST
+    save->elapsed = save->elapsed < save->duration ? save->elapsed + 1 : save->duration;
+#else
     ResidentActionTimer& timer = Field<ResidentActionTimer>(save, 0x18);
     ++timer.elapsed;
     if (timer.elapsed > timer.limit) {
         timer.elapsed = timer.limit;
     }
+#endif
     return save;
 }
 
@@ -111,6 +119,7 @@ HeldItem* ConstructResidentHeldItemSlot(HeldItem* slot) {
     return slot;
 }
 
+#ifndef AWL_HOST
 CharacterModelSlot* ConstructCharacterModelSlot(CharacterModelSlot* slot) {
     slot->vtable = lbl_802AAC88;
     DrawTask& draw = slot->draw;
@@ -145,9 +154,15 @@ CharacterModelSlot* ConstructCharacterModelSlot(CharacterModelSlot* slot) {
     ConstructTaskQueueItem(&Field<ResidentLink>(slot, 0x160));
     return slot;
 }
+#endif
 
 void InitializeEventCharacterPools(u32 capacity) {
+#ifdef AWL_HOST
+    extern const u32 AwlEventActorSize;
+    InitializeRingBuffer(&lbl_802F320C, NULL, capacity, AwlEventActorSize, NULL);
+#else
     InitializeRingBuffer(&lbl_802F320C, NULL, capacity, 0x238, NULL);
+#endif
     InitializeRingBuffer(&lbl_802F323C, NULL, capacity, GetItemModelSize(), NULL);
 }
 

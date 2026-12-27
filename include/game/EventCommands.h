@@ -3,7 +3,12 @@
 
 #include "dolphin/types.h"
 
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+typedef EventInterpreter EventState;
+#else
 struct EventState;
+#endif
 
 struct EventArgs {
     union Argument {
@@ -13,21 +18,25 @@ struct EventArgs {
     } values[8];
 };
 
+#ifdef AWL_HOST
+typedef ScriptState CommandStack;
+#else
 struct CommandStack {
     u8 field00[0x14];
-    u32 lastString;
-    const u32* offsets;
-    const char* text;
-    s32 words[100];
+    u32 stringCount;
+    const u32* stringOffsets;
+    const char* stringData;
+    s32 stack[100];
     u8 depth;
     s32 shift;
 
-    void Pop() {
+    void Drop() {
         if (depth) {
             --depth;
         }
     }
 };
+#endif
 
 extern "C" {
 void ReadEventArgs(CommandStack* stack, s32 command, EventArgs* out);

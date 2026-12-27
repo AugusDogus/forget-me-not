@@ -1,5 +1,8 @@
 #include "game/Directions.h"
 
+#ifdef AWL_HOST
+Vec directions[4] = {axisNorth, axisSouth, axisWest, axisEast};
+#else
 // The compiler pooled these constants at the start of the animal data.
 struct AnimalConstants {
     s32 values[26];
@@ -15,3 +18,4 @@ struct AnimalConstants {
 extern const AnimalConstants animalConstants;
 
 Vec directions[4] = {animalConstants.north, animalConstants.south, animalConstants.west, animalConstants.east};
+#endif

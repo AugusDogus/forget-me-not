@@ -4,6 +4,10 @@
 #include "game/Directions.h"
 #include "game/Task.h"
 #include "game/Virtual.h"
+#ifdef AWL_HOST
+#include "game/ModelPreview.h"
+#include "game/SaveGame.h"
+#endif
 
 namespace Preview {
 struct RenderTask : DrawTask {
@@ -13,6 +17,13 @@ struct RenderTask : DrawTask {
     void* context;
 };
 
+#ifdef AWL_HOST
+typedef ResidentResources Render;
+typedef ResidentPlayback Playback;
+typedef ResidentSlot Character;
+typedef SmallResidentSlot Animal;
+typedef LargeResidentSlot Guest;
+#else
 struct Render {
     s32 state;
     ActorModel* model;
@@ -60,7 +71,11 @@ struct Guest : Character {
     void Draw();
     u8 face[0x30];
 };
+#endif
 
+#ifdef AWL_HOST
+typedef AnimalRecord Record;
+#else
 struct RecordFields : ProfileRecord {
     u8 data[0x18];
 };
@@ -68,46 +83,51 @@ struct RecordFields : ProfileRecord {
 struct Record : RecordFields {
     virtual s32 GetVariant();
 };
+#endif
 
+#ifdef AWL_HOST
+typedef ModelPreview View;
+typedef PreviewUpdate ViewUpdate;
+#else
 struct View;
 
 struct ViewUpdate : UpdateTask {
-    View* preview;
+    View* owner;
 };
 
 struct View : VirtualSlots<4, 0x2C> {
     virtual DrawTask* GetDrawTask();
     f32 x;
     f32 y;
-    Vec angles;
+    Vec rotation;
     ViewUpdate update;
     u8 data38[0x1C];
-    RenderTask backdrop;
+    RenderTask draw;
     RenderTask foreground;
     s32 id;
     s32 kind;
-    s32 mode;
+    s32 variant;
     s32 field98;
-    Character* character;
+    Character* actor;
     Animal* animal;
-    Guest* guest;
+    Guest* pet;
     u8 dataA8[8];
-    GplInstance* object;
+    GplInstance* item;
     f32 depth;
-    f32 scale;
-    f32 height;
     f32 width;
+    f32 height;
+    f32 scale;
     f32 fov;
     f32 zoom;
-    bool updateRender;
+    bool active;
     bool fieldCD;
     bool usePreset;
 
     template <class T> T* Part(T Character::* member) {
         switch (kind) {
         case 1:
-            if (character) {
-                return &(character->*member);
+            if (actor) {
+                return &(actor->*member);
             }
             break;
         case 2:
@@ -117,8 +137,8 @@ struct View : VirtualSlots<4, 0x2C> {
             }
             break;
         case 4:
-            if (guest) {
-                return &(guest->*member);
+            if (pet) {
+                return &(pet->*member);
             }
             break;
         }
@@ -128,9 +148,11 @@ struct View : VirtualSlots<4, 0x2C> {
     void Clear() {
         id = -1;
         kind = 6;
-        mode = 6;
+        variant = 6;
     }
 };
+
+#endif
 
 struct Effect {
     s32 flags;
@@ -161,7 +183,9 @@ struct Clip {
 };
 
 extern "C" {
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 extern void* gEffectManager;
 extern void* gSoundManager;
 
@@ -189,7 +213,9 @@ void PlayActorMotionSequence(Character*, const MotionStep*);
 void SetLivestockModelTextureFrame(Animal*, s32, s32);
 void SetBirdModelTextureFrame(Animal*, s32, s32);
 void SetDogModelTextureFrame(Animal*, s32, s32);
+#ifndef AWL_HOST
 Record* FindAnimalRecord(void*, s32);
+#endif
 void CreateEffectOnJoint(void*, s32, ActorModel*, u32, Vec*, Vec*, f32);
 void ReleasePreviewGround(View*);
 s32 DrawActorModelPreview(View*, u32);
@@ -201,17 +227,29 @@ bool IsMotionSequenceComplete(Playback*);
 }
 
 extern "C" Render* GetPreviewActorRender(View* self) {
+#ifdef AWL_HOST
+    return self->Part(&Character::resources);
+#else
     return self->Part(&Character::render);
+#endif
 }
 
 extern "C" void SetPreviewAnimalTextureFrame(View* self, s32 action) {
+#ifdef AWL_HOST
+    Record* record = FindAnimalRecord(&gSaveGame->animals, self->id);
+#else
     Record* record = FindAnimalRecord(gSaveGame + 0x27E60, self->id);
+#endif
     if (!record && self->id >= 49 && self->id <= 64) {
         return;
     }
     if (record) {
         s32 kind = record->kind;
+#ifdef AWL_HOST
+        s32 subtype = record->variant;
+#else
         s32 subtype = record->subtype;
+#endif
         if (kind == 29) {
             SetBirdModelTextureFrame(self->animal, subtype, action);
         } else {
@@ -225,19 +263,29 @@ extern "C" void SetPreviewAnimalTextureFrame(View* self, s32 action) {
 extern "C" void PlayPreviewActorMotion(View* self, s32 action, f32 speed) {
     switch (self->kind) {
     case 1:
-        PlayActorStateMotionAtSpeed(self->character, self->id, action, 0, 0, speed);
+        PlayActorStateMotionAtSpeed(self->actor, self->id, action, 0, 0, speed);
         break;
     case 2: {
+#ifdef AWL_HOST
+        Record* record = FindAnimalRecord(&gSaveGame->animals, self->id);
+#else
         Record* record = FindAnimalRecord(gSaveGame + 0x27E60, self->id);
+#endif
         if (!record && self->id >= 49 && self->id <= 64) {
             return;
         }
         s32 kind = record->kind;
         if (kind == 29) {
+#ifdef AWL_HOST
+            PlayBirdStateMotionAtSpeed(self->animal, record->variant, action, record->Sick(), 0, speed);
+        } else {
+            PlayLivestockStateMotionAtSpeed(self->animal, kind, action, record->Sick(), speed);
+#else
             s32 subtype = record->subtype;
             PlayBirdStateMotionAtSpeed(self->animal, subtype, action, record->GetVariant(), 0, speed);
         } else {
             PlayLivestockStateMotionAtSpeed(self->animal, kind, action, record->GetVariant(), speed);
+#endif
         }
         break;
     }
@@ -245,21 +293,21 @@ extern "C" void PlayPreviewActorMotion(View* self, s32 action, f32 speed) {
         PlayActorStateMotionAtSpeed(self->animal, self->id, action, 0, 0, speed);
         break;
     case 4:
-        PlayActorStateMotionAtSpeed(self->guest, self->id, action, 0, 0, speed);
+        PlayActorStateMotionAtSpeed(self->pet, self->id, action, 0, 0, speed);
         break;
     }
 }
 
 extern "C" void PlayCriticalStaminaPreviewMotion(View* self, f32 speed) {
     if (self->kind == 1) {
-        PlayActorMotionSequence(self->character, previewMotionA);
+        PlayActorMotionSequence(self->actor, previewMotionA);
         SetMotionSequenceSpeed(self->Part(&Character::playback), speed);
     }
 }
 
 extern "C" void PlayLowStaminaPreviewMotion(View* self, f32 speed) {
     if (self->kind == 1) {
-        PlayActorMotionSequence(self->character, previewMotionB);
+        PlayActorMotionSequence(self->actor, previewMotionB);
         SetMotionSequenceSpeed(self->Part(&Character::playback), speed);
     }
 }
@@ -267,8 +315,8 @@ extern "C" void PlayLowStaminaPreviewMotion(View* self, f32 speed) {
 extern "C" bool IsPreviewMotionFinished(View* self) {
     switch (self->kind) {
     case 1:
-        if (self->character) {
-            return IsMotionSequenceComplete(&self->character->playback);
+        if (self->actor) {
+            return IsMotionSequenceComplete(&self->actor->playback);
         }
         break;
     case 2:
@@ -278,8 +326,8 @@ extern "C" bool IsPreviewMotionFinished(View* self) {
         }
         break;
     case 4:
-        if (self->guest) {
-            return IsMotionSequenceComplete(&self->guest->playback);
+        if (self->pet) {
+            return IsMotionSequenceComplete(&self->pet->playback);
         }
         break;
     }
@@ -293,7 +341,11 @@ static inline void PlayEffect(View* self, s32 id) {
     Effect* effect = event->effect;
     sound = event->sound;
     if (self->kind == 1) {
+#ifdef AWL_HOST
+        CreateEffectOnJoint(manager, effect->kind, GetPreviewActorRender(self)->model, effect->joint,
+#else
         CreateEffectOnJoint(manager, effect->kind, self->Part(&Character::render)->model, effect->joint,
+#endif
                     &effect->offset, NULL, effect->time);
         PlaySoundEffect(gSoundManager, sound->id, 0);
     }
@@ -308,10 +360,10 @@ extern "C" void PlaySleepyPreviewEffect(View* self) {
 }
 
 extern "C" void ClearModelPreview(View* self) {
-    if (self->character) {
-        self->character->Release();
-        delete self->character;
-        self->character = NULL;
+    if (self->actor) {
+        self->actor->Release();
+        delete self->actor;
+        self->actor = NULL;
         self->Clear();
     }
     if (self->animal) {
@@ -324,25 +376,25 @@ extern "C" void ClearModelPreview(View* self) {
         self->animal = NULL;
         self->Clear();
     }
-    if (self->guest) {
-        self->guest->Release();
-        delete self->guest;
+    if (self->pet) {
+        self->pet->Release();
+        delete self->pet;
         if (self->id != 43) {
             ReleaseCatPalettes(self->id);
         }
-        self->guest = NULL;
+        self->pet = NULL;
         self->Clear();
     }
-    self->object->Initialize();
+    self->item->Initialize();
     self->id = 0;
     self->kind = 6;
-    self->mode = 6;
+    self->variant = 6;
     ReleasePreviewGround(self);
 }
 
 extern "C" s32 DrawModelPreview(View* self, u32 events) {
     if (self->kind != 6) {
-        if (IsEmpty(self->object)) {
+        if (IsEmpty(self->item)) {
             return DrawActorModelPreview(self, events);
         }
         return DrawItemModelPreview(self, events);
@@ -355,7 +407,11 @@ extern "C" s32 RegisterModelPreviewTasks(View* self, TaskManager* tasks) {
     if (!update->owner) {
         tasks->UpdateQueue::Register(update, 0x1000);
     }
+#ifdef AWL_HOST
+    DrawTask* draw = self->FourthPass();
+#else
     DrawTask* draw = self->GetDrawTask();
+#endif
     if (!draw->owner) {
         tasks->DrawQueue::Register(draw, 0x2001);
     }
@@ -363,7 +419,7 @@ extern "C" s32 RegisterModelPreviewTasks(View* self, TaskManager* tasks) {
     if (!draw->owner) {
         tasks->DrawQueue::Register(draw, 0xCF02);
     }
-    draw = &self->backdrop;
+    draw = &self->draw;
     if (!draw->owner) {
         tasks->DrawQueue::Register(draw, 0xC603);
     }
@@ -371,24 +427,39 @@ extern "C" s32 RegisterModelPreviewTasks(View* self, TaskManager* tasks) {
 }
 
 extern "C" s32 UpdateModelPreviewPose(ViewUpdate* task, u32) {
-    View* self = task->preview;
+    View* self = task->owner;
     bool visible = false;
     if (self->kind != 0 && self->kind != 6) {
         visible = true;
     }
     if (visible) {
         Vec position = origin;
+#ifdef AWL_HOST
+        Render* render = GetPreviewActorRender(self);
+#else
         Render* render = self->Part(&Character::render);
-        render->model->Pose()->SetEuler(57.29578f * self->angles.x, 57.29578f * self->angles.y,
-                                        57.29578f * self->angles.z);
+#endif
+        render->model->Pose()->SetEuler(57.29578f * self->rotation.x, 57.29578f * self->rotation.y,
+                                        57.29578f * self->rotation.z);
         render->model->Pose()->SetTranslation(position.x, position.y - self->height / 2.0f,
                                               position.z);
-        f32 scale = self->scale;
-        render->model->Pose()->SetScale(scale, scale, scale);
+        f32 width = self->width;
+        render->model->Pose()->SetScale(width, width, width);
         render->model->Update();
         switch (self->kind) {
         case 1:
-            ApplyCharacterFaceTextures(self->character->face, render->model, render->palette, render->overlay,
+#ifdef AWL_HOST
+            ApplyCharacterFaceTextures(&self->actor->face, render->model, render->eyes, render->mouth,
+                                       NULL);
+            break;
+        case 2:
+        case 3:
+            ApplyAnimalEyeTexture(&self->animal->expression, render->model, render->eyes);
+            break;
+        case 4:
+            ApplyCatFaceTextures(&self->pet->expression, render->model, render->eyes, render->mouth);
+#else
+            ApplyCharacterFaceTextures(self->actor->face, render->model, render->palette, render->overlay,
                         NULL);
             break;
         case 2:
@@ -396,10 +467,11 @@ extern "C" s32 UpdateModelPreviewPose(ViewUpdate* task, u32) {
             ApplyAnimalEyeTexture(self->animal->face, render->model, render->palette);
             break;
         case 4:
-            ApplyCatFaceTextures(self->guest->face, render->model, render->palette, render->overlay);
+            ApplyCatFaceTextures(self->pet->face, render->model, render->palette, render->overlay);
+#endif
             break;
         }
-        if (self->updateRender) {
+        if (self->active) {
             RegisterActorShadowDraw(render);
         }
     }

@@ -2,6 +2,69 @@
 #include "game/FrameEvents.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/OrderManager.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+
+extern "C" {
+bool ResetPendingFarmOrders(OrderManager*);
+bool PrepareFarmShipment(OrderManager*);
+bool ProcessOrderedAnimalSale(OrderManager*);
+s32 StageScheduledAnimalOrders(OrderManager*);
+bool SettleFarmShipment(OrderManager*);
+bool ClearShipmentSettlementEvent(void*);
+bool TryStartEventIfAllowed(EventManager*, s32, s32, s32);
+s32 PollAnimalOrderEvent(PendingOrder*);
+
+s32 UpdateScheduledFarmOrders(OrderManager* self, u32 events) {
+    if (!(events & 4)) return 0;
+    SaveGame* save = gSaveGame;
+    OrderSchedule& schedule = save->orderSchedule;
+    const GameTime& now = *gClock;
+    if (schedule.reset && schedule.pickupStart <= now) {
+        ResetPendingFarmOrders(self);
+        schedule.reset = false;
+    }
+    if (schedule.enabled[0] && schedule.saleStart <= now) {
+        PrepareFarmShipment(self);
+        schedule.enabled[0] = false;
+    }
+    if (schedule.enabled[1] && schedule.saleEnd <= now) {
+        ProcessOrderedAnimalSale(self);
+        schedule.enabled[1] = false;
+    }
+    if (schedule.enabled[2] && schedule.delivery <= now) {
+        StageScheduledAnimalOrders(self);
+        schedule.enabled[2] = false;
+    }
+    if (schedule.enabled[3] && schedule.settlementStart <= now) {
+        SettleFarmShipment(self);
+        schedule.enabled[3] = false;
+    }
+    if (schedule.enabled[4] && schedule.settlementEnd <= now) {
+        ClearShipmentSettlementEvent(self);
+        schedule.enabled[4] = false;
+    }
+    if (schedule.enabled[5] && schedule.pickupStart <= now) {
+        if (save->rooms[0] == 10 && save->rooms[7] != 10 && !gRuntimeState->field3F0) {
+            TryStartEventIfAllowed(gEventManager, 0x136, 0, 0);
+        }
+        schedule.enabled[5] = false;
+    }
+    if (schedule.enabled[6]) {
+        if (schedule.pickupEnd <= now) {
+            save->eventFlags.story.Set(0x3A, false);
+            save->eventFlags.story.Set(0x3B, false);
+            schedule.enabled[6] = false;
+        }
+        PollAnimalOrderEvent(&save->pendingOrder);
+    }
+    return 0;
+}
+}
+#else
 struct DailyOrders {
     u8 prefix[0x1B10];
     GameTime dates[7];
@@ -80,3 +143,4 @@ s32 UpdateScheduledFarmOrders(PendingOrders* self, u32 events) {
     return 0;
 }
 }
+#endif

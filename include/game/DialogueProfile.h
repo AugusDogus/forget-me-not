@@ -4,7 +4,12 @@
 #include "dolphin/types.h"
 
 struct ItemInfo;
+#ifdef AWL_HOST
+struct ResidentRecord;
+typedef ResidentRecord ResidentSave;
+#else
 struct ResidentSave;
+#endif
 
 namespace ResidentLocationData {
 struct Traits;

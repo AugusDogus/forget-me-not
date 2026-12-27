@@ -6,6 +6,16 @@
 #include "game/VectorMath.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/FieldEvent.h"
+#include "game/SaveGame.h"
+#include "wlp2/states/RoomStates8040E9F8.h"
+#include "wlp2/states/RoomStates8040FB78.h"
+typedef RoomStates8040E9F8 RoomCharacter;
+typedef RoomStates8040FB78 RoomProp;
+typedef FieldEvent PlacementEvent;
+#else
 struct RoomModel {
     virtual void Release();
     virtual void Update();
@@ -73,10 +83,13 @@ struct CharacterLocations {
     s32 maps[65];
 };
 
+#endif
+
 struct DurationRange {
     s32 min, max;
 };
 
+#ifndef AWL_HOST
 struct RoomAction {
     RoomAction(s32 action, s32 type, s32 target)
         : action(action), type(type), field08(0), field0C(0), target(target), field14(-1),
@@ -101,24 +114,41 @@ template <class T> struct RoomState {
     s32 (T::*interact)(const PlacementEvent&);
 };
 
+#endif
+
 extern "C" {
+#ifndef AWL_HOST
 extern RoomState<RoomProp> lbl_3_data_7C70[];
 extern RoomState<RoomCharacter> lbl_3_data_795C[];
+#endif
 extern const DurationRange lbl_3_rodata_1B24[] = {
     {4, 6}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {4, 6}, {2, 4}, {2, 4}, {3, 5},
 };
+#ifdef AWL_HOST
+bool IsActorControlledByEvent(EventInterpreter*, s32);
+s32 SetActorLocation(ItemGroup59&, s32, const Vec*);
+#else
 extern CharacterLocations* gSaveGame;
 extern u8* gEventManager;
 extern SceneController* gSceneController;
 bool IsActorControlledByEvent(void*, s32);
 void SetActorLocation(void*, s32, const Vec*);
 s32 SendActorMessage(const RoomAction&);
+#endif
 
 static inline int CurrentMap(const SceneController* scene) {
     return scene->currentMode;
 }
 
 s32 BeginRoomPropUpdate(RoomProp* self, u32 events) {
+#ifdef AWL_HOST
+    if (IsActorControlledByEvent(&gEventManager->script, 0x25) ||
+        CurrentMap(gSceneController) != self->room) {
+        return 0;
+    }
+    gTasks->UpdateQueue::Register(self, 0x1025);
+    return (self->*roomStates8040FB78Table[self->state].handlers[0])(NULL);
+#else
     if (IsActorControlledByEvent(gEventManager + 0x60, 0x25)) {
         return 0;
     }
@@ -127,36 +157,54 @@ s32 BeginRoomPropUpdate(RoomProp* self, u32 events) {
     }
     gTasks->UpdateQueue::Register(self, 0x1025);
     return (self->*lbl_3_data_7C70[self->state].begin)(events);
+#endif
 }
 
 extern const Vec lbl_3_rodata_1BA8;
 extern const Vec lbl_3_rodata_1BB4;
 
 s32 QueueVisibleRoomPropDraw(RoomProp* self) {
+#ifdef AWL_HOST
+    if (!IsActorControlledByEvent(&gEventManager->script, 0x25) &&
+        self->model->Update(&self->position, &self->direction, &lbl_3_rodata_1BA8,
+                            &lbl_3_rodata_1BB4, 0.0f)) {
+#else
     if (IsActorControlledByEvent(gEventManager + 0x60, 0x25)) {
         return 0;
     }
     if (self->model->Visible(self->position, self->heading, lbl_3_rodata_1BA8, lbl_3_rodata_1BB4,
                              0.0f)) {
+#endif
         gTasks->DrawQueue::Register(self, 0x2003);
     }
     return 0;
 }
 
 s32 FinishRoomPropInteraction(RoomProp* self) {
+#ifdef AWL_HOST
+    NotifyFieldChange(self);
+    self->state = 0;
+    (self->*roomStates8040FB78Table[0].enter)();
+#else
     SendActorMessage(RoomAction(self->ids->id, 0x1C, 1));
     self->state = 0;
     (self->*lbl_3_data_7C70[self->state].enter)();
+#endif
     return 0;
 }
 
 s32 QueueVisibleRoomCharacterDraw(RoomCharacter* self) {
     Vec min = {-1.0f, 0.0f, -1.0f};
     Vec max = {1.0f, 2.0f, 1.0f};
+#ifdef AWL_HOST
+    if (!IsActorControlledByEvent(&gEventManager->script, self->id) &&
+        self->model->Update(&self->path.position, &self->path.direction, &min, &max, 0.0f)) {
+#else
     if (IsActorControlledByEvent(gEventManager + 0x60, self->id)) {
         return 0;
     }
     if (self->model->Visible(self->currentPosition, self->currentHeading, min, max, 0.0f) == true) {
+#endif
         gTasks->DrawQueue::Register(self, 0x2003);
     }
     return 0;
@@ -177,7 +225,11 @@ void SetTimedRoomCharacterState(RoomCharacter* self, s32 state) {
         self->previous = self->state;
         self->state = state;
         if (self->previous != self->state) {
+#ifdef AWL_HOST
+            (self->*roomStates8040E9F8Table[self->state].enter)();
+#else
             (self->*lbl_3_data_795C[self->state].enter)();
+#endif
         }
     }
 }
@@ -206,6 +258,15 @@ extern "C" s32 DispatchRoomCharacterEvent(RoomCharacter* self, const PlacementEv
     s32 result = HandleActorEvent(self, event, self->model->id);
     if (result == 3) {
         if (event.kind == 0x1F) {
+#ifdef AWL_HOST
+            const RoomActorPlacement& placement = *reinterpret_cast<const RoomActorPlacement*>(event.data);
+            SetActorLocation(*self, placement.map, &placement.position);
+            self->direction = placement.heading;
+            const s32 id = self->model->id;
+            gSaveGame->rooms[id] = placement.map;
+            gSaveGame->positions[id] = placement.position;
+            gSaveGame->directions[id] = placement.heading;
+#else
             CharacterLocations* save = gSaveGame;
             const RoomPlacement& placement = *event.placement;
             s32 map = placement.map;
@@ -223,9 +284,15 @@ extern "C" s32 DispatchRoomCharacterEvent(RoomCharacter* self, const PlacementEv
             save->headings[id].x = heading.x;
             save->headings[id].y = heading.y;
             save->headings[id].z = heading.z;
+#endif
             return 0;
         }
+#ifdef AWL_HOST
+        FieldStateEvent input(event);
+        return (self->*roomStates8040E9F8Table[self->state].handlers[3])(&input);
+#else
         return (self->*lbl_3_data_795C[self->state].interact)(event);
+#endif
     }
     return result;
 }

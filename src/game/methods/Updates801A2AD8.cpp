@@ -97,6 +97,9 @@ void SetupGameLinkErrorDialog(GameLink* link) {
 #include "game/DisplayObject.h"
 #include "game/DrawModifier.h"
 
+#ifdef AWL_HOST
+#include "sdk/water.h"
+#else
 struct FoamSurface : DrawModifier {
     virtual ~FoamSurface() {}
     void Apply();
@@ -104,6 +107,7 @@ struct FoamSurface : DrawModifier {
     s32 field04;
     GXTexObj texture;
 };
+#endif
 
 struct LampShader : DrawModifier {
     virtual ~LampShader();

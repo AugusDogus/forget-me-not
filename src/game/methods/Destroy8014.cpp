@@ -6,11 +6,15 @@ extern "C" {
 void DestroyPackedArray(void*, int);
 }
 
+#ifdef AWL_HOST
+#include "game/EraseManager.h"
+#else
 struct Class_802DFC00 : DrawModifier {
     virtual ~Class_802DFC00();
     void Apply();
     void Reset();
 };
+#endif
 
 Class_802DFC00::~Class_802DFC00() {}
 

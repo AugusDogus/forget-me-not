@@ -3,6 +3,44 @@
 #include "game/states/AnimalStates800BAF24.h"
 #include "game/states/AnimalStates800C3C20.h"
 
+#ifdef AWL_HOST
+#include "game/AnimalRecord.h"
+
+extern "C" {
+s32 EndCompanionUpdate(CompanionActor* self) {
+    if (!self->paused) {
+        (self->*companionStateTable[self->state].end)();
+    }
+    return 0;
+}
+
+s32 AdvanceCompanionState(CompanionActor* self) {
+    ++self->state;
+    (self->*companionStateTable[self->state].enter)(0x1D);
+    return 0;
+}
+
+s32 TickBirdState(SmallAnimal* self) {
+    if (!self->paused) {
+        (self->*birdStateTable[self->state].tick)();
+    }
+    return 0;
+}
+
+s32 EndBirdUpdate(SmallAnimal* self) {
+    if (!self->paused) {
+        (self->*birdStateTable[self->state].end)();
+    }
+    return 0;
+}
+
+s32 AdvanceBirdState(SmallAnimal* self) {
+    ++self->state;
+    (self->*birdStateTable[self->state].enter)(0x13);
+    return 0;
+}
+}
+#else
 extern "C" {
 
 s32 EndCompanionUpdate(AnimalStates800BAF24* self) {
@@ -39,3 +77,4 @@ s32 AdvanceBirdState(AnimalStates800C3C20* self) {
     return (self->*animalStates800C3C20Table[self->state].enter)(0x13);
 }
 }
+#endif

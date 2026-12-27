@@ -3,6 +3,9 @@
 #include "game/states/States8008B098.h"
 #include "game/states/States8008BFF0.h"
 #include "game/states/States8008D5F8.h"
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+#endif
 
 struct MessageWindow;
 struct ScreenFade;
@@ -12,10 +15,21 @@ bool StartDoorSwing(States8008D5F8* door, bool sound, f32 angle, f32 duration);
 u32 GetFrameClockMilliseconds();
 bool IsScreenFading(const ScreenFade*);
 extern ScreenFade* gScreenEffectsAlias;
+#ifdef AWL_HOST
+struct ConversationWindow;
+extern ConversationWindow* gDialogTask;
+bool IsDialogueWindowActive();
+s32 GetEventMessageAnswer(const ConversationWindow*);
+#else
 extern MessageWindow* gDialogTask;
+#endif
 
 s32 AwaitCalfFeedDialogue(States8008B098* self) {
+#ifdef AWL_HOST
+    if (IsDialogueWindowActive()) {
+#else
     if (Field<s32>(gDialogTask, 0x48) != 0) {
+#endif
         return 0;
     }
     self->state = 3;
@@ -75,15 +89,29 @@ s32 EnterFieldActor80State(States8008BFF0* self, s32 state) {
     return (self->*states8008BFF0Table[self->state].enter)();
 }
 
+#ifdef AWL_HOST
+s32 ReceiveLivestockTransferMessage(States8008BFF0* self, const FieldEvent* message) {
+    FieldStateEvent input(*message);
+    StateEvent* event = &input;
+#else
 s32 ReceiveLivestockTransferMessage(States8008BFF0* self, StateEvent* event) {
+#endif
     return (self->*states8008BFF0Table[self->state].handlers[3])(event);
 }
 
 s32 ResolveLivestockTransferPrompt(States8008BFF0* self) {
+#ifdef AWL_HOST
+    if (IsDialogueWindowActive()) {
+#else
     if (Field<s32>(gDialogTask, 0x48) != 0) {
+#endif
         return 0;
     }
+#ifdef AWL_HOST
+    if (GetEventMessageAnswer(gDialogTask) == 0) {
+#else
     if (Field<s32>(gDialogTask, 0x1C0) == 0) {
+#endif
         ++self->state;
         (self->*states8008BFF0Table[self->state].enter)();
     } else {
@@ -102,7 +130,11 @@ s32 PollLivestockTransferFadeOut(States8008BFF0* self) {
 }
 
 s32 PollLivestockSoundDelay(States8008BFF0* self) {
+#ifdef AWL_HOST
+    if (self->deadline < GetFrameClockMilliseconds()) {
+#else
     if (Field<u32>(self, 0xD4) < GetFrameClockMilliseconds()) {
+#endif
         ++self->state;
         (self->*states8008BFF0Table[self->state].enter)();
     }
@@ -143,10 +175,24 @@ s32 EndDoorActorUpdate(States8008D5F8* self, StateEvent* event) {
     return (self->*states8008D5F8Table[self->state].handlers[2])(event);
 }
 
+#ifdef AWL_HOST
+#define DOOR_VISITOR(self) ((self)->visitor)
+#else
+#define DOOR_VISITOR(self) Field<s32>(self, 0xD8)
+#endif
+
+#ifdef AWL_HOST
+// The actor message has a native virtual pointer before its payload. The
+// state handlers consume only the sender, event kind and optional parameter.
+s32 ReceiveDoorActorMessage(States8008D5F8* self, const FieldEvent* message) {
+    FieldStateEvent input(*message);
+    StateEvent* event = &input;
+#else
 s32 ReceiveDoorActorMessage(States8008D5F8* self, StateEvent* event) {
+#endif
     if (event->kind == 0x1B) {
-        if (Field<s32>(event, 0) == Field<s32>(self, 0xD8)) {
-            Field<s32>(self, 0xD8) = -1;
+        if (Field<s32>(event, 0) == DOOR_VISITOR(self)) {
+            DOOR_VISITOR(self) = -1;
             return 0;
         }
         return 3;
@@ -155,7 +201,7 @@ s32 ReceiveDoorActorMessage(States8008D5F8* self, StateEvent* event) {
 }
 
 s32 HandleIdleDoorEvent(States8008D5F8* self, StateEvent* event) {
-    s32 visitor = Field<s32>(self, 0xD8);
+    s32 visitor = DOOR_VISITOR(self);
     if ((visitor >= 1 || visitor < -1) && visitor != Field<s32>(event, 0)) {
         return 3;
     }
@@ -179,7 +225,7 @@ s32 HandleIdleDoorEvent(States8008D5F8* self, StateEvent* event) {
             f32 duration = Field<f32>(swing, 4);
             started = StartDoorSwing(self, sound, angle, duration);
         }
-        Field<s32>(self, 0xD8) = Field<s32>(event, 0);
+        DOOR_VISITOR(self) = Field<s32>(event, 0);
         if (!started) {
             return 1;
         }
@@ -188,7 +234,7 @@ s32 HandleIdleDoorEvent(States8008D5F8* self, StateEvent* event) {
         return 0;
     }
     case 47:
-        Field<s32>(self, 0xD8) = Field<s32>(event, 0);
+        DOOR_VISITOR(self) = Field<s32>(event, 0);
         if (!StartDoorSwing(self, true, 0.0f, 1.0f)) {
             return 1;
         }

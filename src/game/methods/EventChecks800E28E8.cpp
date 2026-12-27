@@ -1,12 +1,36 @@
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/ConsoleItem.h"
+#else
 struct ConsoleItem;
+#endif
 
 extern "C" {
 extern s32 consoleFadeFlag;
 
 ConsoleItem* ConfigureConsoleItemFade(ConsoleItem* self, bool enabled, s32 frames, f32 start,
                                       f32 end, bool mode) {
+#ifdef AWL_HOST
+    if (enabled) {
+        self->flags |= consoleFadeFlag;
+        self->alpha = start;
+        self->alphaStep = end != start ? (end - start) / frames : 0.0f;
+        self->fadeCounter = frames;
+        self->active = mode;
+        self->fading = true;
+        self->fadeFrames = frames;
+        self->startAlpha = start;
+        self->finalAlpha = end;
+        self->fadeMode = mode;
+    } else {
+        self->flags &= ~2;
+        if (self->restore) self->alpha = 0.0f;
+        self->alphaStep = 0.0f;
+        self->fadeCounter = 0;
+        self->active = false;
+    }
+#else
     f32 delta;
 
     if (enabled != 0) {
@@ -34,6 +58,7 @@ ConsoleItem* ConfigureConsoleItemFade(ConsoleItem* self, bool enabled, s32 frame
     Field<f32>(self, 0x12C) = 0.0f;
     Field<s16>(self, 0x130) = 0;
     Field<bool>(self, 0x135) = false;
+#endif
     return self;
 }
 }

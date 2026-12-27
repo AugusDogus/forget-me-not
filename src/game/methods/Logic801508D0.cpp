@@ -1,11 +1,16 @@
 #include "game/Field.h"
 #include "game/Scene.h"
 #include "game/SoundPlayback.h"
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#endif
 
 extern "C" {
 extern u8 mapSoundPool[];
 extern SceneController* gSceneController;
+#ifndef AWL_HOST
 extern void* gEventManager;
+#endif
 extern MapSoundListener* gMapSoundListener;
 void* AllocateRingBufferSlot(void*, const char*, s32);
 void UpdateMapSoundListener(MapSoundListener*);
@@ -116,10 +121,14 @@ s32 ScheduleMapSoundListenerUpdate(MapSoundListenerTask* self, u32) {
 }
 
 s32 LateUpdateMapSoundListener(MapSoundListener* self, u32) {
+#ifdef AWL_HOST
+    const bool idle = gEventManager->script.Idle();
+#else
     bool idle = false;
     if (Field<s32>(gEventManager, 0x680) == -1 && Field<s32>(gEventManager, 0x58C) == 0) {
         idle = true;
     }
+#endif
     if (!idle) {
         self->delay = 0;
     } else if (1.0f != self->volume.target) {

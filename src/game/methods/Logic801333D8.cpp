@@ -1,3 +1,21 @@
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/RoomActors.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+
+extern "C" bool TryStartEventIfAllowed(EventManager*, s32, s32, s32);
+
+extern "C" void TryQueueFoodStockRoomDelivery(PendingOrder*) {
+    const s32* rooms = gSaveGame->rooms;
+    if (rooms[0] == 10 && rooms[7] != 10 && !gRuntimeState->field3F0) {
+        u8 schedule = SavedResident(gSaveGame, 7)->dailySchedule;
+        if (schedule < 8) {
+            TryStartEventIfAllowed(gEventManager, 0x138, 0, 0);
+        }
+    }
+}
+#else
 #include "game/Field.h"
 
 extern "C" {
@@ -20,3 +38,4 @@ void TryQueueFoodStockRoomDelivery(void* self) {
     }
 }
 }
+#endif

@@ -1,4 +1,4 @@
-#include "game/Field.h"
+#include "game/PlayerFields.h"
 
 extern "C" {
 void ChangePlayerState(void*, s32);
@@ -10,7 +10,7 @@ void CheckPlayerShortcutHold(void* self) {
         ChangePlayerState(self, 0);
         return;
     }
-    if (Field<u32>(self, 0x1368) >= 0x3CU) {
+    if (PLAYER_FIELD(self, timer, u32, 0x1368) >= 0x3C) {
         AdvancePlayerState(self);
     }
 }

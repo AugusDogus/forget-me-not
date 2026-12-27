@@ -6,6 +6,23 @@ extern "C" void AppendResidentScheduleFilter(IdCandidates* self, const u32& key)
     ++self->count;
 }
 
+#ifdef AWL_HOST
+#include "game/ResidentBehavior.h"
+
+extern "C" {
+void QueryActiveResidentAction(ResidentMode* self, void* result) {
+    GetActiveResidentAction(self)->Query(result);
+}
+
+u8 AdvanceActiveResidentAction(ResidentMode* self, bool enabled) {
+    return GetActiveResidentAction(self)->Advance(enabled);
+}
+
+u8 TestActiveResidentAction(ResidentMode* self) {
+    return GetActiveResidentAction(self)->Test();
+}
+}
+#else
 extern "C" {
 void* GetActiveResidentAction(void*);
 
@@ -24,3 +41,4 @@ u8 TestActiveResidentAction(void* self) {
     return static_cast<Action*>(GetActiveResidentAction(self))->Invoke();
 }
 }
+#endif

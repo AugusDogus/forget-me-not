@@ -99,11 +99,15 @@ struct CompanionController : AnimalController<CompanionData> {
     s32 feedTarget;
     s32 item;
     AnimalAction action;
-    u8 field134[8];
+    s32 dialogueStep;
+    u8 field138[4];
     LivestockGuide guide;
     s32 changePoint;
     Vec exitDirection;
     u32 timer;
+#ifdef AWL_HOST
+    u8 notified;
+#endif
 };
 
 #endif

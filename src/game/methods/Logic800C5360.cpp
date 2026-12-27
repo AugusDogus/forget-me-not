@@ -3,6 +3,15 @@
 #include "game/Field.h"
 #include "game/FrameEvents.h"
 
+#ifdef AWL_HOST
+void* AnimalPlayback(AnimalDisplay* display) { return &display->playback; }
+
+AnimalBody::~AnimalBody() {}
+s32 AnimalBody::Kind() { return pose->room; }
+Vec* AnimalBody::Position() { return &pose->position; }
+Vec* AnimalBody::Heading() { return &pose->direction; }
+#endif
+
 struct RouteRequest {
     const Vec* route;
     u16 point;
@@ -45,9 +54,11 @@ void FreeRingBufferSlot(void*, void*);
 
 extern "C" f64 cos(f64);
 
+#ifndef AWL_HOST
 inline AnimalEventListener::~AnimalEventListener() {}
 
 inline AnimalIdentity::~AnimalIdentity() {}
+#endif
 
 inline AnimalActor::AnimalActor(s32 id)
     : AnimalLocation(id, 9, 0), removed(false), hidden(false), disabled(false) {
@@ -66,8 +77,13 @@ LargeAnimal::LargeAnimal(Livestock* animal)
       paused(false) {
     s32 index = data->Id();
     AnimalSave* save = gSaveGame;
+#ifdef AWL_HOST
+    ItemGroup59::SetLocation(save->rooms[index], &save->positions[index]);
+    direction = save->directions[index];
+#else
     AnimalLink<2>::Move(save->Room(index), save->Position(index));
     direction = *save->Direction(index);
+#endif
     model = GetAnimalModelSlot(gResidentManager, index);
     LoadLivestockModelSlot(model, index, data->kind, 2);
     collision.ConfigureBySlot(data->kind);
@@ -78,7 +94,11 @@ LargeAnimal::LargeAnimal(Livestock* animal)
 }
 
 LargeAnimal::~LargeAnimal() {
+#ifdef AWL_HOST
+    model->Release();
+#else
     model->Reset();
+#endif
     ReleaseAnimalActorId(gAnimalActors, id);
     collision.Detach();
 }
@@ -105,10 +125,18 @@ s32 LargeAnimal::Tick(u32 events) {
 }
 
 s32 LargeAnimal::LateUpdate(u32 events) {
+#ifdef AWL_HOST
+    if (IsAnimalInEvent(data)) {
+#else
     if (IsActorControlledByEvent(gEventManager + 0x60, data->id)) {
+#endif
         return 0;
     }
+#ifdef AWL_HOST
+    if (model->Update(&position, &direction, &largeAnimalBoundsMin, &largeAnimalBoundsMax, 0.0f)) {
+#else
     if (model->Display(&position, &direction, largeAnimalBoundsMin, largeAnimalBoundsMax, 0.0f)) {
+#endif
         gTasks->DrawQueue::Register(this, 0x2003);
     }
     return 0;
@@ -124,7 +152,7 @@ void ResumeLargeAnimalWalkMotion(LargeAnimal* self) {
     }
 }
 
-s32 DispatchLargeAnimalEvent(LargeAnimal* self, StateEvent* event) {
+s32 DispatchLargeAnimalEvent(LargeAnimal* self, AnimalMessage* event) {
     s32 result = HandleAnimalLifecycleEvent(self, event, self->data->id);
     if (result != 3) {
         return result;
@@ -138,7 +166,11 @@ s32 DispatchLargeAnimalEvent(LargeAnimal* self, StateEvent* event) {
         return result;
     }
     if (event->kind == 48) {
+#ifdef AWL_HOST
+        const RouteRequest* request = reinterpret_cast<const RouteRequest*>(event->data);
+#else
         const RouteRequest* request = Field<const RouteRequest*>(event, 8);
+#endif
         ResetWaypointPath(&self->route);
         SetWaypointPathData(&self->route, 30.0f * self->data->movement.speed, request->route, request->point);
         StartWaypointPath(&self->route, request->route);
@@ -189,7 +221,11 @@ void DispatchLargeAnimalCommand(LargeAnimal* self, s32 command) {
     if (command == 7) {
         return;
     }
+#ifdef AWL_HOST
+    s32 next = largeAnimalTransitions[self->state][command];
+#else
     s32 next = largeAnimalTransitions[Field<s32>(self, 0xD4)][command];
+#endif
     s32 mode;
     switch (command) {
     default:

@@ -4,6 +4,18 @@
 #include "game/RoomActors.h"
 #include "game/GameTime.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentRoomChange.h"
+extern "C" void RestartResidentRouteFromWalk(ResidentWalk* self) {
+    RestartResidentRoute(self->resident, self->action);
+}
+
+ResidentRoomChange::~ResidentRoomChange() {}
+
+Class_802A9608::~Class_802A9608() {
+    resident->flags[3].value = 0;
+}
+#else
 struct RoomAction {
     u8 flags;
     s32 id;
@@ -92,3 +104,4 @@ struct Class_802A9608 : ResidentAction {
 Class_802A9608::~Class_802A9608() {
     Field<PriorityMask>(resident, 0x15C)[3].value = 0;
 }
+#endif

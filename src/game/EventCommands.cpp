@@ -20,6 +20,7 @@
 #include "game/ToolRack.h"
 #include "game/Virtual.h"
 
+#ifndef AWL_HOST
 struct ActorBit : PackedValue {
     virtual ~ActorBit();
     void operator=(bool value);
@@ -37,8 +38,8 @@ struct EventState {
     u8 field538[0x550 - 0x538];
     u8 view[0x59C - 0x550];
     u8 camera[0x620 - 0x59C];
-    s32 field620;
-    s32 field624;
+    s32 pending;
+    s32 parameter;
     u8 field628[0x658 - 0x628];
     ActorMask actorMask;
     bool soundLoaded;
@@ -46,11 +47,25 @@ struct EventState {
     u8 soundBuffer[0x4480 - 0x680];
 };
 
+#endif
+
+#ifdef AWL_HOST
+#include "game/EventCharacter.h"
+
+static inline OrbitCamera* CommandCamera(EventState* event) { return &event->view; }
+static inline ItemGroup59* ActorPlacement(void* actor) {
+    return static_cast<Cast::Actor*>(actor);
+}
+#else
+#define CommandCamera(event) ((event)->camera)
+#define ActorPlacement(actor) ((actor) + 0x30)
+#endif
+
 struct EventTask : Task {
     EventTask();
     virtual ~EventTask();
     s32 BeginUpdate(u32 events);
-    u8 data[0x6C - sizeof(Task)];
+    u8 data[0x6C - 0x4C];
 };
 
 struct RoomChange {
@@ -67,12 +82,12 @@ struct DoorMotion {
 };
 
 struct EventAction {
-    EventAction(s32 actor, s32 mode, s32 action, u32 arg, u32 value);
+    EventAction(s32 actor, s32 mode, s32 action, uaddr arg, u32 value);
     s32 Send();
 
     s32 mode;
     s32 action;
-    u32 arg;
+    uaddr arg;
     u32 value;
     s32 actor;
     s32 field14;
@@ -94,6 +109,11 @@ struct QuantityMenuDraw : DrawTask {
     virtual s32 Draw(u32);
 };
 
+#ifdef AWL_HOST
+#include "game/ItemMenu.h"
+#include "game/QuantityMenu.h"
+typedef PagedMenu ItemMenu;
+#else
 struct ItemMenu {
     u8 state[0x23C];
     ItemMenu();
@@ -105,6 +125,7 @@ struct QuantityMenu {
     QuantityMenu();
     ~QuantityMenu();
 };
+#endif
 
 struct EventPoint {
     s32 active;
@@ -134,7 +155,13 @@ static QuantityMenu quantityMenu;
 static QuantityMenuDraw quantityDraw;
 
 // Placement points used when restoring the two assigned animals.
+#ifdef AWL_HOST
+__attribute__((used))
+#endif
 static EventPoint firstPoint = {1, {169.995697f, 0.0f, 119.068901f}, unitZ, 0.0f};
+#ifdef AWL_HOST
+__attribute__((used))
+#endif
 static EventPoint secondPoint = {1, {167.845795f, 0.0f, 122.049896f}, unitZ, 0.0f};
 
 extern "C" {
@@ -251,7 +278,9 @@ void SetEventCameraEye(void*, Vec*);
 void BindOrbitCameraTarget(void*, Vec*);
 void SetEventCameraOffset(void*, Vec*);
 void SetOrbitCameraCenter(void*, Vec*);
+#ifndef AWL_HOST
 void SetOrbitCameraDistance(void*, f32);
+#endif
 void SetOrbitCameraDistanceFromEye(void*, f32);
 void SetOrbitCameraAngles(void*, f32, f32);
 void SetOrbitCameraAnglesFromEye(void*, f32, f32);
@@ -327,8 +356,13 @@ f32* SwapEventBounds(f32*, f32*);
 void ConstructDialogueItem(const ItemInfo**, s32);
 bool TestEventItemGroup(const ItemInfo**, s32);
 ObjectBoxStorage* GetEventFoodStock(void*);
+#ifdef AWL_HOST
+BoxOwner* GetEventCropStorage(void*);
+BoxOwner* GetEventDairyStorage(void*);
+#else
 Method3<4, 0x1C, bool, s32, s32, s32>* GetEventCropStorage(void*);
 Method3<4, 0x1C, bool, s32, s32, s32>* GetEventDairyStorage(void*);
+#endif
 
 void* GetEventPlayerData(void*);
 s32 GetEventHeldItem(void*);
@@ -495,7 +529,11 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
     EventArgs local;
     s32 turnDone;
     if (!args) {
+#ifdef AWL_HOST
+        ReadEventArgs(event, command, &local);
+#else
         ReadEventArgs(&event->interpreter, command, &local);
+#endif
         args = &local;
     }
 
@@ -504,8 +542,8 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
     case 0:
         return 1;
     case 1:
-        event->field620 = IntArg(args, 0);
-        event->field624 = IntArg(args, 1);
+        event->pending = IntArg(args, 0);
+        event->parameter = IntArg(args, 1);
         return 1;
     case 2: {
         u32 low = IntArg(args, 0);
@@ -737,65 +775,65 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
     }
     case 16:
         if (IsEventFishingActive(EventRuntimeState())) {
-            ApplyOrbitCameraState(event->view, GetEventFishingActor(GetEventFishingData(EventRuntimeState())));
+            ApplyOrbitCameraState(&event->view, GetEventFishingActor(GetEventFishingData(EventRuntimeState())));
         } else {
-            ApplyOrbitCameraState(event->view, EventFieldView());
+            ApplyOrbitCameraState(&event->view, EventFieldView());
         }
-        ActivateCameraTask(event->view, 3);
+        ActivateCameraTask(&event->view, 3);
         break;
     case 17: {
         s32 mode = IntArg(args, 0);
-        SetEventCameraFlags(event->camera, mode);
+        SetEventCameraFlags(CommandCamera(event), mode);
         break;
     }
     case 18: {
         s32 actor = IntArg(args, 0);
         Vec eye = {0, 0, 0};
         eye.y = GetCharacterEyeHeight(actor);
-        PSVECAdd(&eye, ActorPosition(EventActor(event, actor) + 0x30), &eye);
-        SetEventCameraEye(event->camera, &eye);
+        PSVECAdd(&eye, ActorPosition(ActorPlacement(EventActor(event, actor))), &eye);
+        SetEventCameraEye(CommandCamera(event), &eye);
         break;
     }
     case 19: {
         s32 actor = IntArg(args, 0);
         Vec offset = {0, 0, 0};
         offset.y = GetCharacterEyeHeight(actor);
-        BindOrbitCameraTarget(event->camera, ActorPosition(EventActor(event, actor) + 0x30));
-        SetEventCameraOffset(event->camera, &offset);
+        BindOrbitCameraTarget(CommandCamera(event), ActorPosition(ActorPlacement(EventActor(event, actor))));
+        SetEventCameraOffset(CommandCamera(event), &offset);
         break;
     }
     case 20: {
         Vec value = (Vec){FloatArg(args, 0), FloatArg(args, 1), FloatArg(args, 2)};
-        SetEventCameraEye(event->camera, &value);
+        SetEventCameraEye(CommandCamera(event), &value);
         break;
     }
     case 21: {
         Vec value = (Vec){FloatArg(args, 0), FloatArg(args, 1), FloatArg(args, 2)};
-        SetOrbitCameraCenter(event->camera, &value);
+        SetOrbitCameraCenter(CommandCamera(event), &value);
         break;
     }
     case 22:
-        SetOrbitCameraDistance(event->camera, FloatArg(args, 0));
+        SetOrbitCameraDistance(CommandCamera(event), FloatArg(args, 0));
         break;
     case 23:
-        SetOrbitCameraDistanceFromEye(event->camera, FloatArg(args, 0));
+        SetOrbitCameraDistanceFromEye(CommandCamera(event), FloatArg(args, 0));
         break;
     case 24: {
         f32 angle = radians * FloatArg(args, 0);
         f32 pitch = radians * FloatArg(args, 1);
-        SetOrbitCameraAngles(event->camera, angle, pitch);
+        SetOrbitCameraAngles(CommandCamera(event), angle, pitch);
         break;
     }
     case 25: {
         f32 angle = radians * FloatArg(args, 0);
         f32 pitch = radians * FloatArg(args, 1);
-        SetOrbitCameraAnglesFromEye(event->camera, angle, pitch);
+        SetOrbitCameraAnglesFromEye(CommandCamera(event), angle, pitch);
         break;
     }
     case 26: {
         Vec value = (Vec){FloatArg(args, 0), FloatArg(args, 1), FloatArg(args, 2)};
         f32 step = PerFrame(FloatArg(args, 3));
-        PushBool(event, MoveOrbitCameraEyeToward(event->camera, &value, step));
+        PushBool(event, MoveOrbitCameraEyeToward(CommandCamera(event), &value, step));
         break;
     }
     case 27: {
@@ -804,11 +842,11 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
         Vec offset = {0, 0, 0};
         offset.y = GetCharacterEyeHeight(actor);
         Vec target;
-        PSVECAdd(ActorPosition(EventActor(event, actor) + 0x30), &offset, &target);
-        bool done = MoveOrbitCameraCenterToward(event->camera, &target, step);
+        PSVECAdd(ActorPosition(ActorPlacement(EventActor(event, actor))), &offset, &target);
+        bool done = MoveOrbitCameraCenterToward(CommandCamera(event), &target, step);
         if (done) {
-            BindOrbitCameraTarget(event->camera, ActorPosition(EventActor(event, actor) + 0x30));
-            SetEventCameraOffset(event->camera, &offset);
+            BindOrbitCameraTarget(CommandCamera(event), ActorPosition(ActorPlacement(EventActor(event, actor))));
+            SetEventCameraOffset(CommandCamera(event), &offset);
         }
         PushBool(event, done);
         break;
@@ -816,16 +854,16 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
     case 28: {
         Vec value = (Vec){FloatArg(args, 0), FloatArg(args, 1), FloatArg(args, 2)};
         f32 step = PerFrame(FloatArg(args, 3));
-        PushBool(event, MoveOrbitCameraCenterToward(event->camera, &value, step));
+        PushBool(event, MoveOrbitCameraCenterToward(CommandCamera(event), &value, step));
         break;
     }
     case 29: {
         f32 target = FloatArg(args, 0);
         f32 step = PerFrame(FloatArg(args, 1));
         bool done = false;
-        f32 current = GetEventCameraDistance(event->camera);
+        f32 current = GetEventCameraDistance(CommandCamera(event));
         if (0.0f == step) {
-            SetOrbitCameraDistance(event->camera, current);
+            SetOrbitCameraDistance(CommandCamera(event), current);
             done = true;
         } else {
             f32 change;
@@ -837,7 +875,7 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
             } else {
                 change = -step;
             }
-            AdjustEventCameraDistance(event->camera, change);
+            AdjustEventCameraDistance(CommandCamera(event), change);
         }
         PushBool(event, done);
         break;
@@ -845,36 +883,36 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
     case 30: {
         f32 angle = radians * FloatArg(args, 0);
         f32 step = PerFrame(radians * FloatArg(args, 1));
-        bool done = StepOrbitCameraPitch(event->camera, angle, step);
+        bool done = StepOrbitCameraPitch(CommandCamera(event), angle, step);
         PushBool(event, done);
         break;
     }
     case 31: {
         f32 angle = radians * FloatArg(args, 0);
         f32 step = PerFrame(radians * FloatArg(args, 1));
-        bool done = StepOrbitCameraYaw(event->camera, angle, step);
+        bool done = StepOrbitCameraYaw(CommandCamera(event), angle, step);
         PushBool(event, done);
         break;
     }
     case 32: {
         f32 angle = radians * FloatArg(args, 0);
         f32 step = PerFrame(radians * FloatArg(args, 1));
-        bool done = StepOrbitCameraPitchFromEye(event->camera, angle, step);
+        bool done = StepOrbitCameraPitchFromEye(CommandCamera(event), angle, step);
         PushBool(event, done);
         break;
     }
     case 33: {
         f32 angle = radians * FloatArg(args, 0);
         f32 step = PerFrame(radians * FloatArg(args, 1));
-        bool done = StepOrbitCameraYawFromEye(event->camera, angle, step);
+        bool done = StepOrbitCameraYawFromEye(CommandCamera(event), angle, step);
         PushBool(event, done);
         break;
     }
     case 34:
-        TranslateOrbitCameraVertically(event->camera, PerFrame(FloatArg(args, 0)));
+        TranslateOrbitCameraVertically(CommandCamera(event), PerFrame(FloatArg(args, 0)));
         break;
     case 35:
-        StrafeOrbitCamera(event->camera, PerFrame(FloatArg(args, 0)));
+        StrafeOrbitCamera(CommandCamera(event), PerFrame(FloatArg(args, 0)));
         break;
     case 39: {
         f32 x = FloatArg(args, 0);
@@ -904,7 +942,7 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
             break;
         }
         RoomChange change = {room, *GetSavedActorPosition(save, 0), *GetSavedActorDirection(save, 0), false};
-        EventAction(1, 0, 0x1F, reinterpret_cast<u32>(&change), 0).Send();
+        EventAction(1, 0, 0x1F, reinterpret_cast<uaddr>(&change), 0).Send();
         ResetAllEventItemModels(event);
         RemoveTemporaryEventActors(event);
         break;
@@ -915,7 +953,7 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
         f32 speed = FloatArg(args, 2);
         u8 flag = IntArg(args, 3) != 0;
         const DoorMotion& motion = (DoorMotion){angle, speed, flag};
-        s32 response = EventAction(MapChangePoint(door).ObjectId(), 0, 0x2E, reinterpret_cast<u32>(&motion), 0).Send();
+        s32 response = EventAction(MapChangePoint(door).ObjectId(), 0, 0x2E, reinterpret_cast<uaddr>(&motion), 0).Send();
         PushBool(event, response != 3);
         break;
     }
@@ -938,7 +976,12 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
             GetEventSoundGroupPath(sound, id, name);
             DvdFile file(name, 2);
             s32 result;
+#ifdef AWL_HOST
+            if (file.IsOpen() && file.Size() <= sizeof(event->soundBuffer) &&
+                ReadEventDvdFile(&file, event->soundBuffer) >= 0) {
+#else
             if (ReadEventDvdFile(&file, event->soundBuffer) >= 0) {
+#endif
                 event->soundLoaded = true;
                 result = LoadEventSoundGroup(sound, id, event->soundBuffer);
             } else {
@@ -1194,9 +1237,15 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
         } else if (TestEventItemGroup(&info, 2)) {
             success = GetEventShelfStorage(save)->Change(item, 1, -1);
         } else if (TestEventItemGroup(&info, 3)) {
+#ifdef AWL_HOST
+            success = GetEventCropStorage(save)->Change(item, 1, -1);
+        } else if (TestEventItemGroup(&info, 4)) {
+            success = GetEventDairyStorage(save)->Change(item, 1, -1);
+#else
             success = GetEventCropStorage(save)->Invoke(item, 1, -1);
         } else if (TestEventItemGroup(&info, 4)) {
             success = GetEventDairyStorage(save)->Invoke(item, 1, -1);
+#endif
         } else if (TestEventItemGroup(&info, 5)) {
             GetEventToolRack(save)->ActivateItem(item);
         } else if (TestEventItemGroup(&info, 6)) {
@@ -1293,7 +1342,11 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
             end = id + 1;
         }
         for (s32 i = first; i < end; ++i) {
+#ifdef AWL_HOST
+            event->hidden[i].value = !enabled;
+#else
             event->actorMask[i] = !enabled;
+#endif
             actor = FindEventSceneActor(event, i);
             if (actor) {
                 if (!enabled) {
@@ -1465,7 +1518,7 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
         f32 step = PerFrame(radians * FloatArg(args, 3));
         u8* actor = EventActor(event, id);
         u8* target = EventActor(event, targetId);
-        f32 angle = GetEventActorBearing(actor, ActorPosition(target + 0x30));
+        f32 angle = GetEventActorBearing(actor, ActorPosition(ActorPlacement(target)));
         if (0.0f == step) {
             SetEventActorHeading(actor, angle);
             turnDone = 1;
@@ -1475,8 +1528,8 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
             turnDone = 0;
             if (CanStartEventActorMovement(actor)) {
                 Vec delta;
-                PSVECSubtract(ActorPosition(target + 0x30), ActorPosition(actor + 0x30), &delta);
-                PSVECCrossProduct(ActorDirection(actor + 0x30), &delta, &delta);
+                PSVECSubtract(ActorPosition(ActorPlacement(target)), ActorPosition(ActorPlacement(actor)), &delta);
+                PSVECCrossProduct(ActorDirection(ActorPlacement(actor)), &delta, &delta);
                 if ((delta.y > 0.0f && step < 0.0f) || (delta.y < 0.0f && step > 0.0f)) {
                     step *= -1.0f;
                 }
@@ -1567,8 +1620,8 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
         f32 scale = FloatArg(args, 2);
         Vec offset = {0, 0, 0};
         offset.y = GetCharacterModelHeight(id);
-        CreateWorldEffect(EventEffectManager(), effect, ActorPosition(EventActor(event, id) + 0x30),
-                    ActorDirection(EventActor(event, id) + 0x30), &offset, 0, scale);
+        CreateWorldEffect(EventEffectManager(), effect, ActorPosition(ActorPlacement(EventActor(event, id))),
+                    ActorDirection(ActorPlacement(EventActor(event, id))), &offset, 0, scale);
         break;
     }
     case 118: {
@@ -1723,7 +1776,7 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
         PSMTXRotRad(rotation, 'y', angle);
         PSMTXMultVec(rotation, &unitZ, &direction);
         const RoomChange& change = (RoomChange){room, position, direction, true};
-        EventAction(ResolveEventActorId(actor), 0, 0x1F, reinterpret_cast<u32>(&change), 0).Send();
+        EventAction(ResolveEventActorId(actor), 0, 0x1F, reinterpret_cast<uaddr>(&change), 0).Send();
         break;
     }
     case 134: {
@@ -1979,8 +2032,8 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
         offset.y = GetCharacterEyeHeight(0);
         Vec eye = *GetSavedActorPosition(EventSave(), id);
         if (GetEventSceneMode(EventScenes()) == 1) {
-            ApplyOrbitCameraState(event->view, EventFieldView());
-            ActivateCameraTask(event->view, 3);
+            ApplyOrbitCameraState(&event->view, EventFieldView());
+            ActivateCameraTask(&event->view, 3);
             if (GetEventCarriedActor(GetEventPlayerData(EventSave())) != 0 &&
                 GetEventCarriedActor(GetEventPlayerData(EventSave())) != 2) {
                 GetEventCarriedModel(EventRuntimeState())->Hide();
@@ -2007,18 +2060,26 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
                         eye.y = 0.5f + height;
                     }
                 }
-                SetEventCameraEye(event->camera, &eye);
-                BindOrbitCameraTarget(event->camera, ActorPosition(EventActor(event, 0) + 0x30));
-                SetEventCameraOffset(event->camera, &playerOffset);
+                SetEventCameraEye(CommandCamera(event), &eye);
+                BindOrbitCameraTarget(CommandCamera(event), ActorPosition(ActorPlacement(EventActor(event, 0))));
+                SetEventCameraOffset(CommandCamera(event), &playerOffset);
             } else {
+#ifdef AWL_HOST
+                event->hidden[0].value = true;
+#else
                 event->actorMask[0] = true;
+#endif
                 u8* actor = EventActor(event, 0);
                 if (actor) {
                     DisableEventActor(actor);
                 }
                 for (s32 i = 1; i < 65; ++i) {
                     if (i != id) {
+#ifdef AWL_HOST
+                        event->hidden[i].value = true;
+#else
                         event->actorMask[i] = true;
+#endif
                         actor = FindEventSceneActor(event, i);
                         if (actor) {
                             DisableEventActor(actor);
@@ -2040,8 +2101,8 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
                     playerOffset.z = 0.0f;
                     PSVECAdd(&eye, &playerOffset, &eye);
                 }
-                SetEventCameraEye(event->camera, &eye);
-                BindOrbitCameraTarget(event->camera, ActorPosition(EventActor(event, id) + 0x30));
+                SetEventCameraEye(CommandCamera(event), &eye);
+                BindOrbitCameraTarget(CommandCamera(event), ActorPosition(ActorPlacement(EventActor(event, id))));
                 switch (id) {
                 case 26:
                     if (EventRoomActors()->Check26_15()) {
@@ -2059,7 +2120,7 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
                     }
                     break;
                 }
-                SetEventCameraOffset(event->camera, &actorOffset);
+                SetEventCameraOffset(CommandCamera(event), &actorOffset);
             }
             SetEraseTargetCheck(EventEraseManager(), 1);
             SetEraseTargetActor(EventEraseManager(), id);
@@ -2088,7 +2149,7 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
         s32 id = IntArg(args, 0);
         u8* actor = EventActor(event, id);
         f32 angle = GetEventActorYaw(actor);
-        Vec direction = *ActorDirection(actor + 0x30);
+        Vec direction = *ActorDirection(ActorPlacement(actor));
         headingDegrees = degrees * EventAtan2(direction.x, direction.z);
         while (headingDegrees < 0) {
             headingDegrees += 360;
@@ -2105,7 +2166,7 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
         f32 step = PerFrame(radians * FloatArg(args, 3));
         u8* actor = EventActor(event, id);
         f32 current = GetEventActorYaw(actor);
-        Vec direction = *ActorDirection(actor + 0x30);
+        Vec direction = *ActorDirection(ActorPlacement(actor));
         s32 angle = degrees * EventAtan2(direction.x, direction.z);
         while (angle < 0) {
             angle += 360;
@@ -2901,7 +2962,9 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
     return 0;
 }
 
+#ifndef AWL_HOST
 inline ActorBit::~ActorBit() {}
+#endif
 inline EventAction::~EventAction() {}
 
 inline QuantityMenuDraw::~QuantityMenuDraw() {}

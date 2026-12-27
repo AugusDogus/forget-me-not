@@ -10,6 +10,12 @@ struct FacilityResource {
 };
 
 extern "C" {
+#ifdef AWL_HOST
+extern const f32 lbl_1_rodata_1E80 = 0.0f;
+extern const f32 lbl_1_rodata_1EB8 = 3.0f;
+extern const f32 lbl_1_rodata_1EFC = -2.0f;
+extern const char lbl_1_data_7A28[] = "ObjectFacility.cpp";
+#endif
 extern const s32 facilityItems[4] = {0x459, 0x466, 0x468, 0x45A};
 extern const u8 supplySlotOrder[3] = {2, 1, 0};
 

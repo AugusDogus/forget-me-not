@@ -1,6 +1,12 @@
 #include "game/ActorModel.h"
 #include "game/Texture.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentSlots.h"
+typedef ResidentExpression TextureSequence;
+typedef ResidentExpressions PairedTextures;
+typedef AnimationPair TexturePair;
+#else
 struct TextureAnimation {
     u8 data[0x10];
 };
@@ -23,15 +29,24 @@ struct PairedTextures {
     TextureAnimation first;
     TextureAnimation second;
 };
+#endif
 
 extern "C" {
+#ifdef AWL_HOST
+void TickIndexTrack(IndexTrack*);
+s32 SampleIndexTrack(IndexTrack*);
+u32 StartIndexTrack(IndexTrack*, FrameArchive*, u32, u32);
+extern FrameArchive* animalEyes;
+extern FrameArchive* animalMouth;
+#else
 void TickIndexTrack(void*);
 s32 SampleIndexTrack(void*);
 s32 StartIndexTrack(void*, s32, s32, s32);
-extern const s32* lbl_8029FC8C[];
-extern const TexturePair* lbl_8029FCB4[];
 extern s32 animalEyes;
 extern s32 animalMouth;
+#endif
+extern const s32* lbl_8029FC8C[];
+extern const TexturePair* lbl_8029FCB4[];
 
 void SetPetOrWildAnimalEyeExpression(TextureSequence* self, s32 character, s32 frame) {
     if (frame != 11) {
@@ -64,10 +79,18 @@ void SetCatFaceExpression(PairedTextures* self, s32 frame) {
         self->textures = lbl_8029FCB4[self->character - 0x29];
         const TexturePair& pair = self->textures[self->frame];
         if (pair.first >= 20) {
+#ifdef AWL_HOST
+            StartIndexTrack(&self->eyes, animalEyes, pair.first - 20, 0);
+#else
             StartIndexTrack(&self->first, animalEyes, pair.first - 20, 0);
+#endif
         }
         if (pair.second >= 20) {
+#ifdef AWL_HOST
+            StartIndexTrack(&self->mouth, animalMouth, pair.second - 20, 0);
+#else
             StartIndexTrack(&self->second, animalMouth, pair.second - 20, 0);
+#endif
         }
     }
 }

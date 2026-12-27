@@ -6,6 +6,9 @@
 #include "game/RuntimeTexture.h"
 #include "game/TevSetup.h"
 
+#ifdef AWL_HOST
+#include "sdk/shadow_receiver.h"
+#else
 struct ShaderReceiver : MaterialHook {
     virtual ~ShaderReceiver();
     virtual void Begin();
@@ -33,6 +36,7 @@ struct ShaderDepthReceiver : ShaderReceiver {
     RuntimeTexture* mask;
     Mtx maskMatrix;
 };
+#endif
 
 extern "C" {
 extern GXTexObj* materialTextureSlots[8];
@@ -53,7 +57,11 @@ ShaderDepthReceiver::~ShaderDepthReceiver() {
     Release();
 }
 
+#ifdef AWL_HOST
+void ShaderDepthReceiver::Initialize() {
+#else
 void ShaderDepthReceiver::Init() {
+#endif
     if (!initialized) {
         initialized = true;
         mask =
@@ -71,7 +79,12 @@ void ShaderDepthReceiver::Release() {
     }
 }
 
+#ifdef AWL_HOST
+void ShaderDepthReceiver::Apply() {
+    const bool channel = sampleGreen;
+#else
 void ShaderDepthReceiver::Activate() {
+#endif
     if (enabled) {
         SetMaterialCallback(ConfigureDepthReceiverMaterial);
         materialTextureSlots[0] = &texture;
@@ -177,6 +190,15 @@ extern "C" void ConfigureDepthReceiverMaterial(MaterialState* material) {
 
 extern "C" void ConfigureLampOverlayMaterial(MaterialState* material) {
     TevSetup setup(false);
+#ifdef AWL_HOST
+    // A window's lamp hook can remain active for the next primitive. A leading
+    // mode 5 uses vertex color only, so that primitive supplies no TEX0 to sample.
+    if ((material->mode & 15) == 5) {
+        setup.AddMaterial(material);
+        ApplyStages(&setup, material);
+        return;
+    }
+#endif
     GXTevStageID stage;
     GXTexCoordID coord = setup.Coord();
     GXTexMapID base = setup.Texture();

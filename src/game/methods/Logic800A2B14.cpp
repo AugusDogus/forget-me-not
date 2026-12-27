@@ -12,8 +12,16 @@ void* GetFarmWorkModelStorage(void*, int);
 void* GetFarmWorkDisplayStorage(void*, int, int);
 void ReleaseFarmWorkVertexBuffer(void*, void**);
 s32 GetCropLayerTextureIndex(const CropItem*, u32);
-s32 GetCropSpecies(const CropItem*);
+CropItemShort GetCropSpecies(const CropItem*);
+#ifdef AWL_HOST
+s32 AdjustTreeFruitJoint(u32, Mtx, CropGraphic*);
+
+static void ApplyFruitJoint(u32 joint, Mtx matrix, void* context) {
+    AdjustTreeFruitJoint(joint, matrix, static_cast<CropGraphic*>(context));
+}
+#else
 void AdjustTreeFruitJoint(u32, Mtx, void*);
+#endif
 Quantity GetFruitMaskEntry(PackedArray*, u32);
 extern const s8 lbl_8034A804[4];
 extern const s8 lbl_8034A808[4];
@@ -57,7 +65,11 @@ inline void CropGraphic::BuildTree(TreeModels& trees, int index, int growth, f32
     CreateModel(&model, trees.trees[index], 0, GetFarmWorkModelStorage(memory, 1));
     PlaceDisplayObjectWithTextures(&object, trees.treeGeometry[index], 0, 2,
                                    GetFarmWorkDisplayStorage(memory, 1, 0));
+#ifdef AWL_HOST
+    model->SetCallback(ApplyFruitJoint, this);
+#else
     model->SetCallback(AdjustTreeFruitJoint, this);
+#endif
     int texture;
     switch (growth) {
     case 1:

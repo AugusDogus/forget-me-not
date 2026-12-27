@@ -100,12 +100,16 @@ struct EffectEntry {
     u8 flags;
 };
 
+#ifdef AWL_HOST
+#include "sdk/particles.h"
+#else
 struct ParticleGenerator {
     u8 data[0x19];
     u8 bank;
     u8 field1A[2];
     u16 id;
 };
+#endif
 
 struct ParticleHandle {
     ParticleGenerator* generator;
@@ -214,9 +218,24 @@ void psKillAllParticles();
 void psKillAllGenerators();
 extern ParticleBank* gParticleManager;
 void psKillGenerator(ParticleGenerator*);
+#ifdef AWL_HOST
+void psKillFamily(u16, s32);
+#else
 void psKillFamily(u16, u8);
+#endif
 }
 
+#ifdef AWL_HOST
+#include "game/ObjectPool.h"
+struct EffectPool : ObjectPool {
+    void Initialize(u8** slots, u32 capacity, u32 stride, u8* storage) {
+        InitializeRingBuffer(this, slots, capacity, stride, storage);
+    }
+    void Clear() { ReleaseRingBufferStorage(this); }
+    void* Allocate(const char*, s32) { return AllocateRingBufferSlot(this); }
+    bool Release(void* memory) { return FreeRingBufferSlot(this, static_cast<u8*>(memory)); }
+};
+#else
 struct EffectPool {
     u8** slots;
     u32 capacity;
@@ -235,6 +254,7 @@ struct EffectPool {
     void* Allocate(const char*, s32);
     bool Release(void*);
 };
+#endif
 
 static EffectPool effectPool;
 
@@ -282,7 +302,11 @@ EffectManager::~EffectManager() {
     CloseTexturePalette(&brownPalette);
     ReleaseModel(&cricketModel);
     CloseAnimation(&cricketAnimation);
+#ifdef AWL_HOST
+    AwlClearParticleBank(bank);
+#else
     gParticleManager[bank].Clear();
+#endif
     effectPool.Clear();
 }
 
@@ -551,7 +575,11 @@ inline void ParticleEffect::Stop() {
     if (!(entry->flags & EffectEntry::KillFamily)) {
         psKillGenerator(particle.generator);
     } else {
+#ifdef AWL_HOST
+        psKillFamily(particle.generator->id, particle.generator->link);
+#else
         psKillFamily(particle.generator->id, particle.generator->bank);
+#endif
     }
 }
 
@@ -656,6 +684,18 @@ inline void ParticleEffect::SetTransform(const Vec* position, const Vec* offset,
     ApplyTransform(particle, position, offset, forward, rotated);
 }
 
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/SaveGame.h"
+#include "game/Scene.h"
+
+extern "C" {
+bool IsEventActorVisible(EventInterpreter*, s32);
+bool IsActorControlledByEvent(EventInterpreter*, s32);
+Vec* GetEventSceneActorFacing(EventInterpreter*, s32);
+Vec* GetEventSceneActorPosition(EventInterpreter*, s32);
+}
+#else
 struct EventScene {
     bool IsVisible(s32);
     bool IsControlled(s32);
@@ -683,6 +723,7 @@ struct RoomData {
 };
 
 extern RoomData* gSceneController;
+#endif
 
 s32 LinkedEffect::BeginUpdate(u32) {
     SetTransform(position, &offset, facing, &direction);
@@ -702,14 +743,25 @@ s32 SharedEffect::BeginUpdate(u32) {
     Vec* offsetPtr;
     Vec* position;
     bool visible;
+#ifdef AWL_HOST
+    if (IsEventActorVisible(&events->script, 5)) {
+        visible = true;
+    } else if (IsActorControlledByEvent(&events->script, 5)) {
+#else
     if (events->scene.IsVisible(5)) {
         visible = true;
     } else if (events->scene.IsControlled(5)) {
+#endif
         visible = false;
     } else {
+#ifdef AWL_HOST
+        if (gSaveGame->rooms[5] == gSceneController->currentMode &&
+            SavedResident(gSaveGame, 5)->taskType != 1) {
+#else
         RoomId room = gSceneController->room;
         if (gSaveGame->room == room &&
             static_cast<s32>(SavedResident(gSaveGame, 5)->field00[6]) != 1) {
+#endif
             visible = true;
         } else {
             visible = false;
@@ -731,10 +783,18 @@ s32 SharedEffect::BeginUpdate(u32) {
                 generatorId = 0xffff;
             }
         }
+#ifdef AWL_HOST
+        facing = GetEventSceneActorFacing(&events->script, 5);
+#else
         facing = events->scene.Facing(5);
+#endif
         Vec offset = sharedEffectOffset;
         offsetPtr = &offset;
+#ifdef AWL_HOST
+        position = GetEventSceneActorPosition(&events->script, 5);
+#else
         position = events->scene.Position(5);
+#endif
         SetTransform(position, offsetPtr, facing, NULL);
     }
     return 0;
@@ -743,3 +803,15 @@ s32 SharedEffect::BeginUpdate(u32) {
 s32 SharedEffect::Tick(u32) {
     return 0;
 }
+
+#ifdef AWL_HOST
+#include "sdk/world.h"
+
+EffectManager* AwlCreateWorldEffects() {
+    return new ("SceneWorldMap.cpp", 110) EffectManager;
+}
+
+void AwlDestroyWorldEffects(EffectManager* object) {
+    delete object;
+}
+#endif

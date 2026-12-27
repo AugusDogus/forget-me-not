@@ -1,6 +1,33 @@
 #include "game/Field.h"
 #include "game/RoomActors.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentSequence.h"
+
+extern "C" {
+void PlayResidentStateMotion(Resident*, s32, s32);
+void PlayResidentIndexedMotion(Resident*, s32, s32);
+void TryTakeFamilyBoxItem(ResidentSequenceMotion*, s32);
+}
+
+Class_802A9788::Class_802A9788(Resident* actor)
+    : ResidentAction(12, actor), elapsed(0), duration(0), timer(0), interval(0), minimum(0) {
+    const ResidentSequence step(actor);
+    const ResidentMotion::Move* move = step.Movement();
+    if (move) {
+        duration = move->maxDuration;
+        minimum = move->minDuration;
+        interval = move->interval;
+    }
+    const s32 action = step.Action(false);
+    if (action != -1) {
+        PlayResidentIndexedMotion(resident, action, 0);
+        TryTakeFamilyBoxItem(this, action);
+    } else {
+        PlayResidentStateMotion(resident, 0, 0);
+    }
+}
+#else
 struct Class_802A9854 {
     Class_802A9854(const Class_802A9854&);
 
@@ -112,3 +139,4 @@ Class_802A9788::Class_802A9788(Resident* actor) : Class_802A9AC4(12, actor), mod
         PlayResidentStateMotion(resident, 0, 0);
     }
 }
+#endif

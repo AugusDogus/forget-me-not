@@ -38,6 +38,29 @@ extern const u8 defaultActionTripleThird;
 void* ReplaceResidentAction(s32, void*, void*, void*);
 }
 
+#ifdef AWL_HOST
+#include "game/ResidentTarget.h"
+
+extern "C" bool AdvanceResidentTargetAction(ResidentTargetAction* self, bool option) {
+    Resident* actor = self->resident;
+    if (self->target.flags & 1) {
+        ActionArgs args;
+        ReplaceResidentAction(0, actor->secondaryStorage, actor, &args);
+        return false;
+    }
+    if (self->target.flags & 2) {
+        ActionTriple value = {};
+        value.data.pair.first = 1;
+        value.third = option;
+        ActionArgs args(value);
+        ReplaceResidentAction(13, actor->mainStorage, actor, &args);
+    } else {
+        ActionArgs args;
+        ReplaceResidentAction(14, actor->mainStorage, actor, &args);
+    }
+    return true;
+}
+#else
 static inline u8* Storage(void* self) {
     return Field<u8*>(self, 8) + 0x1B8;
 }
@@ -67,3 +90,4 @@ extern "C" s32 AdvanceResidentTargetAction(void* self, u8 option) {
     ReplaceResidentAction(0, resident + 0x2D8, resident, &args);
     return 0;
 }
+#endif

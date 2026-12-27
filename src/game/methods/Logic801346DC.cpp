@@ -1,6 +1,32 @@
 #include "game/Barn.h"
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/OrderManager.h"
+#include "game/SaveGame.h"
+
+extern "C" {
+void SendAnimalSaleEvent(void*, s32);
+}
+
+bool OrderManager::ReassignStall(s32 reservation, s32 animal) {
+    FeedBarn& barn = gSaveGame->barn;
+    const s32 slot = barn.Find(reservation);
+    if (slot == -1) return false;
+    barn.Assign(slot, animal);
+    return true;
+}
+
+extern "C" bool ProcessOrderedAnimalSale(OrderManager* self) {
+    Sale& sale = gSaveGame->statement.orders.data.sale;
+    if (sale.slot != -1) {
+        SendAnimalSaleEvent(self, sale.slot);
+        sale.slot = -1;
+    }
+    self->ReassignStall(0x42, 0x43);
+    return true;
+}
+#else
 struct AnimalOrder {
     u8 prefix[0x13];
     s8 id;
@@ -26,3 +52,4 @@ bool ProcessOrderedAnimalSale(void* self) {
     return true;
 }
 }
+#endif

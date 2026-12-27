@@ -3,6 +3,12 @@
 #include "game/Memory.h"
 #include "wlp1/SaveSlot.h"
 
+#ifdef AWL_HOST
+#include "game/ConsoleDream.h"
+#include "game/SaveGame.h"
+#include "wlp1/CardMenu.h"
+#endif
+
 struct Task;
 struct TaskManager;
 
@@ -17,6 +23,14 @@ void RegisterScheduledTask(TaskManager*, Task*, u32);
 extern TaskManager* gTasksAlias;
 
 void OpenDreamCardMenu(ConsoleDream::Scene* scene) {
+#ifdef AWL_HOST
+    if (!scene->cardMenu) {
+        LoadCardMenuGraphics();
+        scene->cardMenu = CreateCardSaveMenu("SceneConsoleDream.cpp", 212);
+        gTasks->Register(scene->cardMenu, 0xE001);
+        scene->state = 13;
+    }
+#else
     if (!Field<Task*>(scene, 0x1C)) {
         LoadCardMenuGraphics();
         Task* menu = static_cast<Task*>(operator new(0x31E0, "SceneConsoleDream.cpp", 212));
@@ -27,6 +41,7 @@ void OpenDreamCardMenu(ConsoleDream::Scene* scene) {
         RegisterScheduledTask(gTasksAlias, Field<Task*>(scene, 0x1C), 0xE001);
         Field<s32>(scene, 0x2C) = 13;
     }
+#endif
 }
 }
 
@@ -35,18 +50,19 @@ void OpenDreamCardMenu(ConsoleDream::Scene* scene) {
 #include "game/Scene.h"
 #include "wlp1/MoviePlayer.h"
 
-namespace ConsoleMovie {
-struct StaffRoll : Movie {
-    s32 delay;
-};
-}
-
 struct DvdErrorScreen;
 typedef void* OSMessage;
 
 extern "C" {
 void DrawConsoleMovie(ConsoleMovie::Movie*);
 s32 BeginConsoleMovieFadeOut(ConsoleMovie::Movie*);
+#ifdef AWL_HOST
+void ClearDailyLedgerAtSeasonStart(Ledger*);
+void TryNaturalCowBreeding(AnimalData*);
+void ResetDailyDigTileCounts(ReportRecord*);
+bool TickFacilityUpgrade(UpgradeOrder*);
+s32 PlaySoundEffect(void*, s32, s32);
+#else
 void ClearDailyLedgerAtSeasonStart(void*);
 void RefreshBroadcastSchedule(void*);
 void TryNaturalCowBreeding(void*);
@@ -54,17 +70,28 @@ void ResetDailyDigTileCounts(void*);
 void AdvanceDiaryEventFlags(void*);
 s32 PlaySoundEffect(void*, s32, s32);
 void TickFacilityUpgrade(void*);
+#endif
 void RequestSceneChange(SceneController*, int, bool);
 void HandleDvdDriveErrors(DvdErrorScreen*, bool);
 extern u32 padCopyStatus[];
 extern DvdErrorScreen* lbl_8034915C;
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 extern void* gSoundManager;
 extern SceneController* gSceneController;
 void* memcpy(void*, const void*, size_t);
 void* memset(void*, int, size_t);
 
 void ApplyConsoleDayChange() {
+#ifdef AWL_HOST
+    ResetDailyDigTileCounts(&gSaveGame->report);
+    gSaveGame->broadcast.Refresh();
+    TickFacilityUpgrade(&gSaveGame->upgradeOrder);
+    ClearDailyLedgerAtSeasonStart(&gSaveGame->ledger);
+    TryNaturalCowBreeding(&gSaveGame->animals);
+    AdvanceDiaryEventFlags(&gSaveGame->eventFlags);
+#else
     u8* save = gSaveGame;
     ResetDailyDigTileCounts(save + 0x14C04);
     RefreshBroadcastSchedule(save + 0x27DE4);
@@ -72,6 +99,7 @@ void ApplyConsoleDayChange() {
     ClearDailyLedgerAtSeasonStart(save + 0x1578);
     TryNaturalCowBreeding(save + 0x27E60);
     AdvanceDiaryEventFlags(save + 0x12078);
+#endif
 }
 
 s32 DrawConsoleMovieTask(ConsoleMovie::Movie* movie, u32) {
@@ -182,6 +210,9 @@ s32 InitializeEmptySaveFile(SaveDataManager* self) {
 s32 LoadSaveSlotData(SaveDataManager* self, s32 slot) {
     self->cursor = GetSaveSlotBuffer(self, GetSaveSlotIndex(self, slot)) + sizeof(SaveSlot::Header);
     TransferGameSaveSections(self, SaveStream::Read);
+#ifdef AWL_HOST
+    if (self->mode == SaveStream::Rejected) return 0;
+#endif
     RestoreSaveSlotClock(self, slot);
     return 1;
 }
@@ -307,5 +338,9 @@ void SaveDataManager::TransferBits(PackedArray* bits) {
     case Measure:
         size += length;
         return;
+#ifdef AWL_HOST
+    case Rejected:
+        return;
+#endif
     }
 }

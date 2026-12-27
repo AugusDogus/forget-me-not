@@ -197,10 +197,15 @@ u32 CropModels::TreeBytes() {
     return max.bytes;
 }
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+typedef CropSlot FruitSlot;
+typedef CropSave FruitTree;
+#else
 struct FruitSlot {
-    s8 stage;
-    s8 joint;
-    u16 timer;
+    s8 type;
+    s8 location;
+    u16 age;
     u32 data04;
 };
 
@@ -208,14 +213,15 @@ struct FruitTree {
     u8 data00[4];
     s16 seed;
     u8 data06[0x56];
-    FruitSlot fruit[32];
+    FruitSlot slots[32];
 };
+#endif
 
 extern "C" {
 Quantity GetFruitMaskEntry(PackedArray*, u32);
 // These accessors return sign-extended IDs in r3. The crop renderer consumes the full word.
-s32 GetCropProduceId(const CropItem&);
-s32 GetCropSpecies(const CropItem*);
+CropItemShort GetCropProduceId(const CropItem&);
+CropItemShort GetCropSpecies(const CropItem*);
 PriorityBit GetPriorityMaskBit(PackedArray*, u32);
 Vec GetTreeFruitDropPosition(CropGraphic*, s32);
 }
@@ -227,24 +233,26 @@ extern "C" {
 FruitMask BuildTreeFruitMask(const FruitTree* tree) {
     FruitMask values(0);
     for (u32 i = 0; i < 32; ++i) {
-        const FruitSlot& fruit = tree->fruit[i];
-        switch (fruit.stage) {
+        const FruitSlot& fruit = tree->slots[i];
+        switch (fruit.type) {
         case 3:
-            GetFruitMaskEntry(&values, fruit.joint) = 1;
+            GetFruitMaskEntry(&values, fruit.location) = 1;
             break;
         case 4:
         case 5:
-            GetFruitMaskEntry(&values, fruit.joint) = 2;
+            GetFruitMaskEntry(&values, fruit.location) = 2;
             break;
         default:
-            GetFruitMaskEntry(&values, fruit.joint) = 0;
+            GetFruitMaskEntry(&values, fruit.location) = 0;
             break;
         }
     }
     return values;
 }
 
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 extern void* gMapItemObjects;
 extern void* gSoundManager;
 extern s32 lbl_80346F20, lbl_80346F24, lbl_80346F28;
@@ -252,11 +260,15 @@ bool HasFreeMapItemSlot(void*);
 void SpawnTimedMapItem(void*, s32, s32, const Vec&, const Vec&, const GameTime&);
 
 void DropReadyTreeFruit(FruitTree* tree, CropGraphic* graphic) {
+#ifdef AWL_HOST
+    void* fruitStorage = &gSaveGame->mapItems;
+#else
     void* fruitStorage = gSaveGame + 0x27e58;
+#endif
     void* drops = gMapItemObjects;
     for (u32 i = 0; i < 32; ++i) {
-        FruitSlot& fruit = tree->fruit[i];
-        if (fruit.stage == 5 && HasFreeMapItemSlot(fruitStorage)) {
+        FruitSlot& fruit = tree->slots[i];
+        if (fruit.type == 5 && HasFreeMapItemSlot(fruitStorage)) {
             Mtx rotation;
             Vec direction;
             s32 angle = NextRandom() % (lbl_80346F20 + 1);
@@ -266,20 +278,20 @@ void DropReadyTreeFruit(FruitTree* tree, CropGraphic* graphic) {
             s32 minimum = lbl_80346F24;
             time.AddMinutes(minimum + NextRandom() % (lbl_80346F28 - minimum + 1));
             s32 seed = tree->seed;
-            SpawnTimedMapItem(drops, GetCropProduceId(CropItem(seed)), 1, GetTreeFruitDropPosition(graphic, fruit.joint),
+            SpawnTimedMapItem(drops, GetCropProduceId(CropItem(seed)), 1, GetTreeFruitDropPosition(graphic, fruit.location),
                         direction, time);
-            fruit.stage = 0;
-            fruit.timer = 0;
+            fruit.type = 0;
+            fruit.age = 0;
         }
     }
 }
 
 void RollTreeFruitDrops(FruitTree* tree, u8 chance) {
     for (u32 i = 0; i < 32; ++i) {
-        FruitSlot& fruit = tree->fruit[i];
-        if (chance > NextRandom() % 100 && fruit.stage == 4) {
-            fruit.stage = 5;
-            fruit.timer = 0;
+        FruitSlot& fruit = tree->slots[i];
+        if (chance > NextRandom() % 100 && fruit.type == 4) {
+            fruit.type = 5;
+            fruit.age = 0;
         }
     }
 }
@@ -496,7 +508,10 @@ static ResourceArchive cropArchive;
 
 extern "C" void ResetCropGraphic(CropGraphic*);
 
-inline CropGraphic::~CropGraphic() {
+#ifndef AWL_HOST
+inline
+#endif
+CropGraphic::~CropGraphic() {
     ResetCropGraphic(this);
 }
 

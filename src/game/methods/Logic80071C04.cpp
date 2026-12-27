@@ -1,6 +1,9 @@
 #include "game/Field.h"
 #include "game/Memory.h"
 #include "game/RoomActors.h"
+#ifdef AWL_HOST
+#include "game/ResidentBehavior.h"
+#endif
 #include "dolphin/mtx.h"
 
 void* operator new(size_t, void*);
@@ -54,6 +57,7 @@ struct ActionArgs {
     }
 };
 
+#ifndef AWL_HOST
 struct ResidentAction {
     s32 type;
     virtual ~ResidentAction();
@@ -73,6 +77,8 @@ struct ResidentAction {
 
     ResidentAction(s32 kind, Resident* actor) : type(kind), resident(actor) {}
 };
+
+#endif
 
 struct EmptyAction : ResidentAction {
     EmptyAction(Resident* actor) : ResidentAction(0, actor) {}
@@ -113,13 +119,35 @@ static inline ActionTargetData MakeTarget(s32 id) {
 }
 
 static inline void* MainSlot(Resident* resident) {
+#ifdef AWL_HOST
+    return resident->mainStorage;
+#else
     return &Field<u8>(resident, 0x1B8);
+#endif
 }
 
 static inline void InitAction(void* slot, Resident* resident) {
     new (slot) EmptyAction(resident);
 }
 
+#ifdef AWL_HOST
+ResidentMode::ResidentMode(s32 kind, Resident* actor) : type(kind), resident(actor) {
+    InitAction(resident->mainStorage, resident);
+    InitAction(resident->secondaryStorage, resident);
+    InitAction(resident->priorityStorage, resident);
+}
+
+ResidentMode::~ResidentMode() {
+    GetResidentMainAction(resident)->~ResidentAction();
+    GetResidentSecondaryAction(resident)->~ResidentAction();
+    GetResidentPriorityAction(resident)->~ResidentAction();
+}
+
+void ResidentMode::Start(s32 id) {
+    ActionArgs args;
+    ReplaceResidentAction(id, resident->mainStorage, resident, args);
+}
+#else
 struct ResidentMode {
     s32 type;
 
@@ -154,6 +182,8 @@ struct ResidentMode {
         ReplaceResidentAction(id, MainSlot(resident), resident, args);
     }
 };
+
+#endif
 
 struct IdleMode : ResidentMode {
     IdleMode(Resident* actor) : ResidentMode(0, actor) {
@@ -241,3 +271,44 @@ TargetMode::~TargetMode() {}
 RoomMode::~RoomMode() {}
 
 IdleMode::~IdleMode() {}
+
+#ifdef AWL_HOST
+extern "C" IdleMode* ConstructIdleResidentMode(void* storage, Resident* actor) {
+    return new (storage) IdleMode(actor);
+}
+
+extern "C" ResidentMode* GetResidentBehavior(Resident* actor) {
+    return reinterpret_cast<ResidentMode*>(actor->behaviorStorage);
+}
+
+extern "C" const s32* GetResidentBehaviorType(Resident* actor) {
+    return &GetResidentBehavior(actor)->type;
+}
+
+ResidentMode& ResidentTask::Mode() const {
+    return *GetResidentBehavior(resident);
+}
+
+ResidentTask::~ResidentTask() {
+    GetResidentBehavior(resident)->~ResidentMode();
+}
+
+s32 ResidentTask::Update(u32 events) {
+    GetResidentBehavior(resident)->Handle(events);
+    return 0;
+}
+
+s32 ResidentTask::Finish(u32 events) {
+    GetResidentBehavior(resident)->Change(events);
+    return 0;
+}
+
+s32 ResidentTask::Interrupt(u32 events) {
+    GetResidentBehavior(resident)->Interrupt(events);
+    return 0;
+}
+
+s32 ResidentTask::Event(void* event) {
+    return GetResidentBehavior(resident)->Event(event);
+}
+#endif

@@ -2,7 +2,10 @@
 #include "game/Field.h"
 #include "game/Screen.h"
 #include "game/SkyTasks.h"
-
+#ifdef AWL_HOST
+#include "game/DvdErrorScreen.h"
+#include "game/TextureRenderer.h"
+#else
 struct TextureRenderer : DrawTask {
     bool active;
     f32 projection[4][4];
@@ -13,6 +16,7 @@ struct TextureRenderer : DrawTask {
     GXTexFmt format;
     u8* pixels;
 };
+#endif
 
 struct OcclusionManager : Task {
     bool active;
@@ -107,7 +111,11 @@ s32 QueueOcclusionLateUpdate(OcclusionManager* manager, u32) {
 
 s32 PollDvdDriveStatus(DvdErrorScreen* screen) {
     s32 status = DVDGetDriveStatus();
+#ifdef AWL_HOST
+    screen->status = status;
+#else
     Field<s32>(screen, 4) = status;
+#endif
     return status;
 }
 
@@ -118,7 +126,11 @@ void SubmitSkySample(SkySample* sample, s32 x, s32 y) {
 }
 
 void ClearScreenRequestQueue(Screen::Queue* queue) {
+#ifdef AWL_HOST
+    queue->requests.ClearLinks();
+#else
     ClearScreenRequestLinks(&Field<IntrusiveList<SkySample> >(queue, 4));
+#endif
 }
 
 void InitializeGameGraphics() {

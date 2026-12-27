@@ -3,7 +3,11 @@
 #include "game/Field.h"
 #include "game/IdMap.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#else
 extern void* gSaveGame;
+#endif
 extern void* gMapWorldAlias;
 
 // Keep the map ID pairs interleaved with their location lists. CodeWarrior
@@ -158,7 +162,11 @@ s32 MapForRoom(s32 room, const Vec* position) {
     if (map == 5 && expanded) {
         return 48;
     }
+#ifdef AWL_HOST
+    if (map == 13 && gSaveGame->flag299AE) {
+#else
     if (map == 13 && Field<bool>(gSaveGame, 0x299AE)) {
+#endif
         return 49;
     }
     if (map == 39) {
@@ -258,7 +266,11 @@ u32 MapForLocation(s32 id) {
         if (HasLocation(locations12, id)) {
             return 12;
         }
+#ifdef AWL_HOST
+        if (gSaveGame->flag299AE) {
+#else
         if (Field<bool>(gSaveGame, 0x299AE)) {
+#endif
             if (HasLocation(locations13, id)) {
                 return 13;
             }

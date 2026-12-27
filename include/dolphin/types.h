@@ -16,6 +16,20 @@ typedef unsigned long u32;
 #endif
 typedef unsigned long long u64;
 
+// Some command operands carry either an integer or an address. CodeWarrior
+// uses a 32-bit long. On the LP64 host these must hold the entire pointer.
+typedef signed long saddr;
+typedef unsigned long uaddr;
+#ifdef AWL_HOST
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern u32 __OSBusClock;
+#ifdef __cplusplus
+}
+#endif
+#endif
+
 typedef volatile u8 vu8;
 typedef volatile u16 vu16;
 typedef volatile u32 vu32;

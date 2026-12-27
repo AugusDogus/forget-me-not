@@ -4,6 +4,14 @@
 
 struct AnimationPlayer;
 
+#ifdef AWL_HOST
+#include "game/ResidentSlots.h"
+typedef ResidentSlot Character;
+typedef SmallResidentSlot GroupCharacter;
+typedef LargeResidentSlot ExtraCharacter;
+typedef RingBuffer CharacterPool;
+typedef ResidentSlots CharData;
+#else
 template <int Size> struct CharacterSlot {
     virtual void Release();
     virtual void Update();
@@ -32,19 +40,20 @@ struct CharacterPool {
 
 struct CharData {
     u8 field00[0x4C];
-    Character characters[39];
+    Character residents[39];
     Character variants[2];
-    GroupCharacter group[27];
+    GroupCharacter animals[27];
     GroupCharacter fallback;
-    ExtraCharacter base;
+    ExtraCharacter primary;
     ExtraCharacter* extras[2];
-    u8* buffer;
-    u8* extraBuffers[2];
-    u8* groupBuffer;
+    u8* catStorage;
+    u8* extraStorage[2];
+    u8* dogStorage;
     CharacterPool pools[2];
     bool allocated;
     PriorityMask selected;
 };
+#endif
 
 extern "C" {
 s32 GetAlternateModelCharacterId(s32);
@@ -71,18 +80,18 @@ Character* FindSelectedResidentModel(CharData* self, s32 id, bool strict) {
         }
     }
     if (strict) {
-        Character* slot = &self->characters[id];
+        Character* slot = &self->residents[id];
         if (variant == slot->variant) {
             return slot;
         }
         return NULL;
     }
-    return &self->characters[id];
+    return &self->residents[id];
 }
 
 Character* FindResidentModelByVariant(CharData* self, s32 id, s32 variant) {
     if (variant == -1) {
-        return &self->characters[id];
+        return &self->residents[id];
     }
     for (u32 i = 0; i < 2; ++i) {
         Character* slot = &self->variants[i];
@@ -109,7 +118,7 @@ static inline Character* SelectedCharacter(CharData* self, s32 id) {
             }
         }
     }
-    return &self->characters[id];
+    return &self->residents[id];
 }
 
 Character* SelectResidentModelVariant(CharData* self, s32 id, s32 variant) {
@@ -148,7 +157,7 @@ GroupCharacter* FindDogModelSlot(CharData* self, s32 id) {
         break;
     case 75:
     case 76:
-        GroupCharacter* slot = self->group;
+        GroupCharacter* slot = self->animals;
         for (u32 i = 0; i < 27; ++i, ++slot) {
             if (!slot->active) {
                 return slot;
@@ -169,8 +178,8 @@ void AllocateAnimalModelStorage(CharData* self) {
         u32 extra = GetModelBufferOverhead();
         InitializeRingBuffer(&self->pools[0], NULL, 8, first + extra, NULL);
         InitializeRingBuffer(&self->pools[1], NULL, 8, second + extra, NULL);
-        self->buffer = new ("CharData.cpp", 1178) u8[size + extra];
-        self->groupBuffer = new ("CharData.cpp", 1179) u8[groupSize + extra];
+        self->catStorage = new ("CharData.cpp", 1178) u8[size + extra];
+        self->dogStorage = new ("CharData.cpp", 1179) u8[groupSize + extra];
     }
 }
 
@@ -181,7 +190,7 @@ u8* GetDogModelStorage(CharData* self, s32 id) {
     case 39:
     case 40:
     default:
-        return self->groupBuffer;
+        return self->dogStorage;
     case 75:
         index = 1;
         break;
@@ -200,16 +209,39 @@ template <class T> void UpdateCharacters(T* slots, s32 count) {
     for (s32 i = 0; i < count; ++i) {
         slot = &slots[i];
         if (slot->active) {
+#ifdef AWL_HOST
+            slot->Advance();
+            player = static_cast<AnimationPlayer*>(slot->playback.effect);
+            if (player) {
+                SetAnimationEventTime(player, slot->resources.model->Position());
+                UpdateAnimationEvents(player);
+            }
+#else
             slot->Update();
             player = slot->player;
             if (player) {
                 SetAnimationEventTime(player, slot->model->Position());
                 UpdateAnimationEvents(slot->player);
             }
+#endif
         }
     }
 }
 
+#ifdef AWL_HOST
+extern "C" void UpdateCatModelSlots(ExtraCharacter* slots, s32 count) {
+    UpdateCharacters(slots, count);
+}
+
+extern "C" void UpdateAnimalModelSlots(GroupCharacter* slots, s32 count) {
+    UpdateCharacters(slots, count);
+}
+
+extern "C" void UpdateResidentModelSlots(Character* slots, s32 count) {
+    UpdateCharacters(slots, count);
+}
+#else
 template void UpdateCharacters(ExtraCharacter*, s32);
 template void UpdateCharacters(GroupCharacter*, s32);
 template void UpdateCharacters(Character*, s32);
+#endif

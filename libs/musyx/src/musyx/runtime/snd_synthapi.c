@@ -118,19 +118,19 @@ u32 sndFXStartKey(u16 fxid, u8 key, u8 vol, u8 pan, u8 studio) {
 
 
 
-
-
-
-
-
 */
+#if MUSY_TARGET == MUSY_TARGET_PC
+SND_VOICEID sndFXStartPara(SND_FXID fid, u8 vol, u8 pan, u8 studio, int numPara, ...) {
+  if (numPara < 0 || numPara > UINT8_MAX)
+    return UINT32_MAX;
+#else
 SND_VOICEID sndFXStartPara(SND_FXID fid, u8 vol, u8 pan, u8 studio, u8 numPara, ...) {
+#endif
   u32 vid;
   u8 i;
   va_list args;
   u32 value;
   u8 ctrl;
-
   MUSY_ASSERT_MSG(sndActive != 0, "Sound system is not initialized.");
 
   hwDisableIrq();

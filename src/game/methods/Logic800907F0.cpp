@@ -7,14 +7,18 @@
 #include "dolphin/mtx.h"
 #include "dolphin/types.h"
 
+#ifdef AWL_HOST
+typedef CropSave FarmPlot;
+#else
 struct FarmPlot {
     u8 prefix[4];
     s16 seed;
     s8 stage;
-    s8 state;
+    s8 field07;
     u8 data[0x24 - 8];
     PriorityMask flags;
 };
+#endif
 
 struct FarmLabel {
     s32 group;
@@ -32,7 +36,7 @@ FarmPlot* GetSavedCropRecord(void*, s32);
 void SpawnTimedMapItem(void*, s16, s32, const Vec*, const Vec*, const GameTime*);
 
 void GetCropActorTarget(ObjectFarm* self, FarmLabel* label) {
-    s32 state = GetSavedCropRecord(gSaveGame, self->index)->state;
+    s32 state = GetSavedCropRecord(gSaveGame, self->index)->field07;
     s32 group = lbl_8024FB30[state];
     s32 index = lbl_8024FB64[state];
     FarmPlot* plot = GetSavedCropRecord(gSaveGame, self->index);
@@ -63,7 +67,11 @@ void GetCropActorTarget(ObjectFarm* self, FarmLabel* label) {
 }
 
 void DropCropProduce(ObjectFarm* self) {
+#ifdef AWL_HOST
+    Vec position = self->position;
+#else
     Vec position = Field<Vec>(self, 0x4C);
+#endif
     Vec rotation = {0.0f, 0.0f, 0.0f};
     position.x += 0.1f;
     position.y += 0.3f;
@@ -78,6 +86,18 @@ void DropCropProduce(ObjectFarm* self) {
 }
 }
 
+#ifdef AWL_HOST
+typedef CropGroup FarmGrid;
+typedef ObjectFarm FarmCell;
+
+inline ObjectFarm* CropGroup::Cell(s32 row, s32 column) {
+    return &plots[column + row * depth];
+}
+
+inline s32 CropGroup::CellId(s32 row, s32 column) {
+    return Cell(row, column)->id;
+}
+#else
 struct FarmHandle {
     u32 type;
     s32 id;
@@ -90,29 +110,31 @@ struct FarmCell {
 };
 
 struct FarmGrid {
-    s32 rows;
-    s32 columns;
+    s32 width;
+    s32 depth;
     s32 count;
     FarmCell* cells;
 
     s32 CellId(s32 row, s32 column) {
-        return cells[column + row * columns].handle->id;
+        return cells[column + row * depth].handle->id;
     }
 
     FarmCell* Cell(s32 row, s32 column) {
-        return &cells[column + row * columns];
+        return &cells[column + row * depth];
     }
 };
+
+#endif
 
 extern "C" bool IsTreeCrowdingNeighbor(FarmCell*);
 
 extern "C" s32 GetNeighboringFarmPlotId(FarmGrid* self, s32 index, u32 direction) {
-    s32 row = index / self->columns;
-    s32 col = index % self->columns;
-    bool down = row < self->rows - 1;
+    s32 row = index / self->depth;
+    s32 col = index % self->depth;
+    bool down = row < self->width - 1;
     bool up = row > 0;
     bool left = col > 0;
-    bool right = col < self->columns - 1;
+    bool right = col < self->depth - 1;
     switch (direction) {
     case 0:
         if (down) {
@@ -159,12 +181,12 @@ extern "C" s32 GetNeighboringFarmPlotId(FarmGrid* self, s32 index, u32 direction
 }
 
 extern "C" bool HasAdjacentTree(FarmGrid* self, s32 index) {
-    s32 row = index / self->columns;
-    s32 col = index % self->columns;
-    bool down = row < self->rows - 1;
+    s32 row = index / self->depth;
+    s32 col = index % self->depth;
+    bool down = row < self->width - 1;
     bool up = row > 0;
     bool left = col > 0;
-    bool right = col < self->columns - 1;
+    bool right = col < self->depth - 1;
     if (left && IsTreeCrowdingNeighbor(self->Cell(row, col - 1))) {
         return true;
     }

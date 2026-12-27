@@ -39,7 +39,24 @@ struct AnimalRecord {
 };
 
 struct AnimalSlot {
+#ifdef AWL_HOST
+    // A native Livestock is larger than the console payload. Keep the slot
+    // stride and the type/id offsets used by the save and removal routines.
+    u8* storage __attribute__((packed, aligned(4)));
+    u8 reserved[0x1AC - sizeof(u8*)];
+
+    AnimalSlot();
+    ~AnimalSlot();
+    void ClearStorage();
+
+private:
+    AnimalSlot(const AnimalSlot&);
+    AnimalSlot& operator=(const AnimalSlot&);
+
+public:
+#else
     u8 storage[0x1AC];
+#endif
     s32 type;
     s32 id;
 

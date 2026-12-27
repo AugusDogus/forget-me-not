@@ -138,8 +138,14 @@ struct Bird : AnimalRecord {
     virtual s32 Affection() const;
 };
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
+
 extern "C" {
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 void UnsetGameTime(GameTime*);
 u8 IsGameTimeUnset(const GameTime*);
 void ScheduleBirdRestDeadlines(Bird*);
@@ -204,7 +210,11 @@ void UpdateBirdMinuteStats(Bird* self, u32 events, u8 ready, s32 room) {
     }
     if (!ready || !self->sex) {
         if (room == 9) {
+#ifdef AWL_HOST
+            if (gSaveGame->coopFeed.feed.value != gSaveGame->coopFeed.feed.minimum) {
+#else
             if (!Field<AnimalStat>(gSaveGame, 0x124A8).Empty()) {
+#endif
                 self->feed.Increment();
             } else {
                 self->feed.Decrement();
@@ -260,8 +270,16 @@ void FinishBirdRest(Bird* self) {
         }
         self->treated = 0;
     } else if (self->illness.Full()) {
+#ifdef AWL_HOST
+        gSaveGame->eventFlags.story[self->id - 45].Set();
+#else
         Field<PriorityMask>(gSaveGame, 0x1207C)[self->id - 45].Set();
+#endif
+#ifdef AWL_HOST
+        gSaveGame->eventFlags.story[self->id - 29].Assign(false);
+#else
         Field<PriorityMask>(gSaveGame, 0x1207C)[self->id - 29].value = 0;
+#endif
     }
     if (self->variant == 1 && self->illness.Empty()) {
         if (self->count.Full() || !IsGameTimeUnset(&self->incubationTimer)) {
@@ -444,7 +462,11 @@ void ChooseBirdMovementTarget(Bird* self, const Vec* position, const Vec* direct
 }
 
 void RollHatchlingTraits(s32* variant, s32* type, s32* grade) {
+#ifdef AWL_HOST
+    if (GetDuckPairHatchCounter(&gSaveGame->animals) >= 5 && Roll(lbl_80347448, lbl_8034744C) >= 30) {
+#else
     if (GetDuckPairHatchCounter(gSaveGame + 0x27E60) >= 5 && Roll(lbl_80347448, lbl_8034744C) >= 30) {
+#endif
         *variant = 4;
     } else {
         *variant = 2;

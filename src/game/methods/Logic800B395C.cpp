@@ -2,6 +2,10 @@
 #include "game/FrameEvents.h"
 #include "game/Random.h"
 #include "game/Task.h"
+#ifdef AWL_HOST
+#include "game/AnimalData.h"
+#include "game/AnimalMovement.h"
+#endif
 
 namespace {
 struct Stat {
@@ -79,6 +83,10 @@ struct Stat {
     }
 };
 
+#ifdef AWL_HOST
+struct CompanionStats : AnimalRecord {
+    AnimalMovement movement;
+#else
 struct Age {
     u32 ticks;
     virtual ~Age();
@@ -92,6 +100,7 @@ struct CompanionStats {
     s32 sex;
     Age age;
     u8 field18[0x54];
+#endif
     Stat stat6C;
     Stat stat78;
     Stat stat84;
@@ -106,7 +115,11 @@ struct CompanionStats {
     Stat statC4;
     Stat statD0;
     Stat statDC;
+#ifdef AWL_HOST
+    GameTime timeE8;
+#else
     u8 fieldE8[8];
+#endif
     GameTime timer;
     GameTime deadline;
     GameTime lastInteraction;
@@ -117,7 +130,11 @@ struct CompanionStats {
     Stat stat134;
     Stat stat140;
     Stat stat14C;
+#ifdef AWL_HOST
+    AnimalDate elapsed;
+#else
     Age elapsed;
+#endif
 
     Stat& Mutable110() {
         return stat110;
@@ -129,9 +146,15 @@ inline s32 Draw(const s32& minimum, const s32& maximum) {
 }
 } // namespace
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
+
 extern "C" {
 extern const s8 lbl_802502E0[];
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 extern s32 lbl_8034714C;
 extern s32 lbl_80347150;
 extern s32 lbl_80347154;
@@ -212,7 +235,11 @@ void UpdateCompanionNoonStats(CompanionStats* self, s32 room) {
         self->stat78.Subtract(lbl_80347154);
     }
     if (room == 7) {
+#ifdef AWL_HOST
+        if (self->stat90.Get() <= u32(gSaveGame->barn.feed.value)) {
+#else
         if (self->stat90.Get() <= Field<u32>(gSaveGame, 0x123D4)) {
+#endif
             self->stat90.Subtract(lbl_80347158);
         } else {
             ReduceCompanionCleanlinessInBarn(self);
@@ -229,7 +256,11 @@ void UpdateCompanionMidnightStats(CompanionStats* self, s32 room) {
         self->stat78.Subtract(lbl_80347154);
     }
     if (room == 7) {
+#ifdef AWL_HOST
+        u32 limit = u32(gSaveGame->barn.feed.value);
+#else
         u32 limit = Field<u32>(gSaveGame, 0x123D4);
+#endif
         if (self->stat90.Get() <= limit) {
             self->stat90.Subtract(lbl_80347158);
         } else {
@@ -251,7 +282,11 @@ void UpdateCompanionMidnightStats(CompanionStats* self, s32 room) {
     }
     self->flagC0 = 0;
     self->statA8.Reset();
+#ifdef AWL_HOST
+    if (self->elapsed.Days(NULL) >= 10) {
+#else
     if (self->elapsed.Count(0) >= 10) {
+#endif
         MarkSheepWoolReady(self);
     }
     UpdateSheepWoolGrade(self);
@@ -295,11 +330,19 @@ void CheckCompanionIllnessAtRest(CompanionStats* self) {
         self->statC4.Set(Draw(lbl_80347198, lbl_8034719C));
         self->flagC1 = 0;
     }
+#ifdef AWL_HOST
+    if (!self->stat78.Empty() && self->birthday.Days(NULL) <= 40) {
+#else
     if (!self->stat78.Empty() && self->age.Count(0) <= 40) {
+#endif
         self->flagC3 = 0;
     }
     if (self->stat110.Get() >= lbl_803471A0 && self->stat11C.Empty() && RollCompanionUntreatedIllnessAlert(self)) {
+#ifdef AWL_HOST
+        gSaveGame->eventFlags.story[self->id - 45].Set();
+#else
         Field<PriorityMask>(gSaveGame, 0x1207C)[self->id - 45].Set();
+#endif
     }
     // The original resets the same timestamp twice.
     UnsetGameTime(&self->lastInteraction);

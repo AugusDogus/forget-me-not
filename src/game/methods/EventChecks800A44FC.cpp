@@ -1,4 +1,24 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "sdk/grass.h"
+
+extern "C" {
+s32 GetElapsedGameSeconds(void*, s32);
+s32 GetGrassGrowthStage(const GrassRecord*);
+s32 SetGrassGrowthStage(GrassRecord*, s32);
+
+void UpdateGrassGrazing(FieldMarker* self, s32 events) {
+    if (events & 1) {
+        u32 elapsed = GetElapsedGameSeconds(&self->time, 0);
+        if (self->phase <= elapsed) {
+            GrassRecord* record = self->Record();
+            if (SetGrassGrowthStage(record, GetGrassGrowthStage(record) - 1) == 0)
+                self->state = 0;
+        }
+    }
+}
+}
+#else
 
 extern "C" {
 s32 GetGrassPatchRecord(s32, s32);
@@ -20,3 +40,4 @@ void UpdateGrassGrazing(u8* self, s32 events) {
     }
 }
 }
+#endif

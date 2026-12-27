@@ -1,6 +1,7 @@
 #include "game/ObjectTree.h"
 #include "game/Field.h"
 #include "game/Message.h"
+#include "game/SaveGame.h"
 #include "game/Virtual.h"
 #include "dolphin/types.h"
 
@@ -49,17 +50,15 @@ void DrawLampReflectionNode(void* self, const ObjectNode* node) {
     }
 }
 
-extern void* gSaveGame;
-
 s32 ResolveSavedNameIndex(s32 id) {
-    void* save = gSaveGame;
+    SaveGame* save = gSaveGame;
     if (id >= 0x31 && id <= 0x40) {
         return id - 0xC;
     }
-    if (id == Field<s32>(save, 0x29A60)) {
+    if (id == save->dogId) {
         return 0x35;
     }
-    if (id == Field<s32>(save, 0x29A64)) {
+    if (id == save->catId) {
         return 0x36;
     }
     switch (id) {
@@ -101,6 +100,9 @@ extern "C" bool WriteMessageTerminator(MessageWriter* self, const u8* token) {
     return false;
 }
 
+#ifdef AWL_HOST
+#include "game/TextBuffer.h"
+#else
 struct TextBuffer {
     TextBuffer() : capacity(0), data(NULL) {}
 
@@ -111,6 +113,7 @@ struct TextBuffer {
     u32 capacity;
     u8* data;
 };
+#endif
 
 extern "C" void ClearTextBuffer(TextBuffer*);
 
@@ -126,6 +129,11 @@ extern "C" void ClearTextBuffer(TextBuffer* self) {
     }
 }
 
+#ifdef AWL_HOST
+extern "C" void ReserveTextBuffer(TextBuffer* self, u32 size) {
+    self->Reserve(size);
+}
+#else
 extern "C" void ReserveTextBuffer(void* self, u32 size) {
     u32 capacity = (size + 31) & ~31u;
     if (Field<u32>(self, 4) < capacity) {
@@ -147,6 +155,7 @@ struct TemporaryTextBuffer : TextBuffer {
     virtual u8* Allocate(u32 size);
     virtual void Release(u8* data);
 };
+#endif
 
 TemporaryTextBuffer::TemporaryTextBuffer() {}
 
@@ -154,6 +163,14 @@ extern "C" {
 u32 CountMessageBytes(const u8*);
 void CopyMessageTokens(u8*, const u8*, s32);
 
+#ifdef AWL_HOST
+void SetTextBufferMessage(TextBuffer*, const u8*);
+
+TemporaryTextBuffer* AssignTemporaryTextMessage(TemporaryTextBuffer* self, const u8* message) {
+    SetTextBufferMessage(self, message);
+    return self;
+}
+#else
 void* AssignTemporaryTextMessage(void* self, const u8* message) {
     if (message) {
         u32 size = CountMessageBytes(message);
@@ -173,4 +190,5 @@ void* AssignTemporaryTextMessage(void* self, const u8* message) {
     }
     return self;
 }
+#endif
 }

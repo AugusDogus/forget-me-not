@@ -5,6 +5,10 @@
 #include "game/Task.h"
 #include "game/VectorMath.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+typedef SaveGame ResidentLocations;
+#else
 struct ResidentLocations {
     u8 field00[0x2A290];
     s32 rooms[65];
@@ -15,6 +19,7 @@ struct ResidentLocations {
 };
 
 extern "C" ResidentLocations* gSaveGame;
+#endif
 
 static inline s32 ExpandRooms(s32 room, s32* output) {
     s32 id;
@@ -62,7 +67,11 @@ extern "C" bool CheckRequiredEventActors(u32 roomA, u32 roomB, u32 actorA, u32 a
 
     if (actorCount && roomCount) {
         for (i = 0; i < actorCount; ++i) {
+#ifdef AWL_HOST
+            s32 room = gSaveGame->rooms[actors[i]];
+#else
             s32 room = gSaveGame->Room(actors[i]);
+#endif
             for (j = 0; j < roomCount; ++j) {
                 if (room == rooms[j]) {
                     break;
@@ -106,7 +115,11 @@ extern "C" bool CheckEventRoomExclusions(u32 roomA, u32 roomB, u32 actorA, u32 a
         ResidentLocations* save = SavedLocations();
         if (!exclusive) {
             for (i = 0; i < actorCount; ++i) {
+#ifdef AWL_HOST
+                room = save->rooms[actors[i]];
+#else
                 room = save->Room(actors[i]);
+#endif
                 for (j = 0; j < roomCount; ++j) {
                     if (room == rooms[j]) {
                         return false;
@@ -115,7 +128,11 @@ extern "C" bool CheckEventRoomExclusions(u32 roomA, u32 roomB, u32 actorA, u32 a
             }
         } else {
             for (s32 actor = 1; actor < 39; ++actor) {
+#ifdef AWL_HOST
+                room = save->rooms[actor];
+#else
                 room = save->Room(actor);
+#endif
                 for (j = 0; j < roomCount; ++j) {
                     if (room == rooms[j]) {
                         for (i = 0; i < actorCount; ++i) {

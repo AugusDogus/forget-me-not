@@ -12,7 +12,13 @@
 
 extern "C" void* __memcpy(void*, const void*, u32);
 
+#ifdef AWL_HOST
+#include "game/WildlifeActor.h"
+#include "game/SaveGame.h"
+#include "game/EventInterpreter.h"
+#else
 namespace Wildlife {
+typedef s32 Clip;
 
 struct EventTarget {
     virtual ~EventTarget() {}
@@ -129,21 +135,27 @@ struct Actor : PositionedActor, Task {
     Object* collision;
 };
 
+} // namespace Wildlife
+#endif
+
+namespace Wildlife {
 struct OcclusionManager;
 
 extern "C" {
 extern const Vec wildlifeHomePositions[5];
+#ifndef AWL_HOST
 extern u8* gEventManager;
+#endif
 extern OcclusionManager* gOcclusionManager;
 extern s32 lbl_80348878, lbl_8034887C;
 
 f64 atan2(f64, f64);
 AnimationBank* GetMotionSlots();
-s32 SelectLizardMotion(u8*, u32, u8);
-s32 SelectMouseMotion(u8*, u32);
-s32 SelectTanukiMotion(u8*, u32, u8, u8);
-s32 SelectTurtleMotion(u8*, u32, u8);
-s32 SelectOwlMotion(u8*, u32);
+Clip SelectLizardMotion(u8*, u32, u8);
+Clip SelectMouseMotion(u8*, u32);
+Clip SelectTanukiMotion(u8*, u32, u8, u8);
+Clip SelectTurtleMotion(u8*, u32, u8);
+Clip SelectOwlMotion(u8*, u32);
 void CreateCharacterModel(Model*, s32, s32);
 void ReleaseCharacterModel(Model*);
 f32 GetCharacterModelScale(s32);
@@ -154,7 +166,16 @@ void RegisterActorShadowDraw(Model*);
 bool IsWildlifeVisible(Actor*);
 void UpdateWildlifeBehavior(Actor*);
 u8 GetWildlifeTextureFrame(Actor*, Motion*);
+#ifdef AWL_HOST
+void StartModelMotionSequence(Animation*, ActorModel**, AnimationBank*, Clip, void*);
+void ConstructMotionSequence(Animation*);
+void ReleaseMotionModels(Animation*);
+s32 SetActorPosition(ItemGroup59*, Vec*);
+s32 SetActorLocation(ItemGroup59*, s32, Vec*);
+void SetPetOrWildAnimalEyeExpression(TextureSequence*, s32, s32);
+#else
 void StartModelMotionSequence(Animation*, ActorModel**, AnimationBank*, s32, s32);
+#endif
 bool IsCurrentMotionFinished(Animation*);
 void UpdateMotionSequence(Animation*);
 bool AreBoundsVisible(OcclusionManager*, const Bounds*);
@@ -177,7 +198,7 @@ static inline s32 Mode(Species species) {
     }
 }
 
-static inline void SelectClip(Actor* self, Motion& motion, s32& clip) {
+static inline void SelectClip(Actor* self, Motion& motion, Clip& clip) {
     // The field selects one of the five wildlife IDs 0x2C through 0x30.
     switch (motion.mode) {
     case 3:
@@ -199,7 +220,7 @@ static inline void SelectClip(Actor* self, Motion& motion, s32& clip) {
 }
 
 extern "C" s32 BeginWildlifeActorUpdate(PositionedActor* actor, u32 events) {
-    s32 clip;
+    Clip clip;
     Actor* self = static_cast<Actor*>(actor);
     if (!self->active) {
         gTasks->UpdateQueue::Register(self, 0x2003);
@@ -213,10 +234,19 @@ extern "C" s32 BeginWildlifeActorUpdate(PositionedActor* actor, u32 events) {
                 --self->motion.cooldown;
         }
         UpdateWildlifeBehavior(self);
+#ifdef AWL_HOST
+        self->Step();
+#else
         Field<ActorMovement>(self, 0).Step();
+#endif
     }
+#ifdef AWL_HOST
+    SetActorPosition(self, &self->motion.location);
+    CopyVector(&self->direction, &self->motion.heading);
+#else
     self->ActorLink<2>::SetPosition(&self->motion.location);
     CopyVector(&self->transform.direction, &self->motion.heading);
+#endif
     gTasks->UpdateQueue::Register(self, 0x2003);
     if (self->motion.phase < 3) {
         UpdateMotionSequence(&self->animation);
@@ -235,6 +265,9 @@ extern "C" s32 BeginWildlifeActorUpdate(PositionedActor* actor, u32 events) {
     return 0;
 }
 
+#ifdef AWL_HOST
+typedef SaveGame WildlifeSave;
+#else
 struct WildlifeSave {
     u8 data[0x27E54];
     s32 spouse;
@@ -242,6 +275,7 @@ struct WildlifeSave {
     Vec positions[130];
     s32 rooms[130];
 };
+#endif
 
 struct ScorePair {
     u32 outer, inner;
@@ -254,7 +288,9 @@ struct ResidentPair {
 extern "C" {
 extern const ScorePair lbl_8034CF60;
 extern const ResidentPair lbl_8034B798;
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 extern s32 lbl_802C6080[37];
 // Each wildlife mode has an outer radius followed by an inner radius.
 extern const f32 lbl_802558E4[10];

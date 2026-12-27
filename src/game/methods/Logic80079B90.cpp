@@ -3,6 +3,9 @@
 #include "game/RoomActors.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+typedef RoomActors ResidentMasks;
+#else
 struct ResidentMask : BitMask<5> {
     PriorityBit operator[](u32 index);
 };
@@ -11,7 +14,11 @@ struct ResidentMasks : RoomActors {
     u32 flags[7];
     ResidentMask mask;
 };
+#endif
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#else
 struct ResidentChapterSave;
 extern "C" ResidentChapterSave* gSaveGame;
 
@@ -19,11 +26,14 @@ struct ResidentChapterSave : Singleton<ResidentChapterSave, &gSaveGame> {
     u8 prefix[0x14A68];
     u8 skills[];
 };
+#endif
 
 extern "C" {
 ResidentSave* GetResidentSave(Resident*);
 const s32* GetResidentBehaviorType(Resident*);
+#ifndef AWL_HOST
 void UpdateChildSkillsForChapter(void*, u32);
+#endif
 void ResetChapterResidentRecord(ResidentSave*, u32);
 void ResetResidentLookAt(Resident*);
 bool CanPlayResidentSpeechMotion(Resident*);
@@ -39,8 +49,13 @@ bool CheckResident9MapSound(RoomActors* self) {
 }
 
 void InitializeChapterResidents(RoomActors*, u32 chapter) {
+#ifdef AWL_HOST
+    SaveGame* save = gSaveGame;
+    UpdateChildSkillsForChapter(&save->childStats, chapter);
+#else
     ResidentChapterSave* save = ResidentChapterSave::Instance();
     UpdateChildSkillsForChapter(save->skills, chapter);
+#endif
     for (s32 slot = 1; slot < 34; ++slot)
         ResetChapterResidentRecord(SavedResident(save, RoomActors::ActorId(slot)), chapter);
 }

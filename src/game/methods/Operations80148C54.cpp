@@ -4,6 +4,9 @@
 #include "game/ResidentTargetActions.h"
 #include "game/Virtual.h"
 #include "game/Wind.h"
+#ifdef AWL_HOST
+#include <new>
+#endif
 
 struct WindSway;
 
@@ -29,7 +32,12 @@ struct MotionRouteData;
 
 struct MotionRoute;
 
+#ifdef AWL_HOST
+struct ResidentLocationInfo {
+    virtual ~ResidentLocationInfo() {}
+#else
 struct ResidentLocationInfo : Polymorphic<0> {
+#endif
     const ResidentLocationData::Record* location;
 };
 
@@ -110,11 +118,17 @@ Wind::Manager::Manager() : Singleton<Wind::Manager, &gWind>(this) {
 
 extern "C" {
 ResidentLocationInfo* ConstructResidentLocationInfo(ResidentLocationInfo* self, s32 index) {
+#ifdef AWL_HOST
+    new (self) ResidentLocationInfo();
+    self->location = &residentLocations[index];
+#else
     Field<s32*>(self, 0) = lbl_802A8E9C;
     self->location = &lbl_802942A0[index];
+#endif
     return self;
 }
 
+#ifndef AWL_HOST
 MapSound* ConstructMapSound(MapSound* self) {
     Field<s32*>(self, 0x10) = lbl_802C54C0;
     self->prev = NULL;
@@ -127,4 +141,5 @@ MapSound* ConstructMapSound(MapSound* self) {
     ResetMapSound(self);
     return self;
 }
+#endif
 }

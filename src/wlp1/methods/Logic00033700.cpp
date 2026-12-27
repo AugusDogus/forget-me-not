@@ -1,6 +1,9 @@
 #include "game/Directions.h"
 #include "game/FrameSelection.h"
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "game/GameTime.h"
+#endif
 
 extern AgcKeys<89> frameKeys_Wlp1_34E8;
 extern Agc assetsGraphics;
@@ -47,6 +50,9 @@ struct Menu {
 
 #include "game/AgcElement.h"
 
+#ifdef AWL_HOST
+typedef GameTime Time;
+#else
 struct TimeBase {
     TimeBase() : ticks(0) {}
 
@@ -60,6 +66,7 @@ struct Time : TimeBase {
 
     virtual void Update();
 };
+#endif
 
 struct Record {
     s32 id;
@@ -143,8 +150,13 @@ template <s32 First> static void AnimalRows(Menu* menu) {
     ShowRows(menu, count);
 }
 
+#ifdef AWL_HOST
+extern "C" void BuildBarnStatusRows(Menu* menu) { AnimalRows<49>(menu); }
+extern "C" void BuildCoopStatusRows(Menu* menu) { AnimalRows<57>(menu); }
+#else
 template void AnimalRows<49>(Menu*);
 template void AnimalRows<57>(Menu*);
+#endif
 
 static inline s32 RowCount(Menu* menu) {
     s32 count = 11;

@@ -12,13 +12,13 @@ static inline s32 CheckFacilityEvent(MiniObjectFacility* self, StateEvent* event
     if (event->kind != 10) {
         return 3;
     }
-    if (Field<s32>(self, 0x104) == 0) {
+    if (FACILITY_MESSAGE(self) == 0) {
         return 3;
     }
-    switch (Field<s32>(self, 0xD0)) {
+    switch (FACILITY_KIND(self)) {
     case 0:
     case 3:
-        if (Field<s32>(event, 8) == 0) {
+        if (FacilityArgument(event) == 0) {
             return 3;
         }
         break;
@@ -33,19 +33,19 @@ static inline s32 CheckFacilityEvent(MiniObjectFacility* self, StateEvent* event
 s32 DispatchMiniFacilityInteraction(MiniObjectFacility* self, StateEvent* event) {
     s32 eventKind = event->kind;
     if (CheckFacilityEvent(self, event) == 0) {
-        Field<s32>(self, 0x108) = Field<s32>(event, 8);
+        FACILITY_ITEM(self) = FacilityArgument(event);
         EnterState(self, 1);
         return 0;
     }
     if (eventKind == 2) {
-        switch (Field<s32>(self, 0xD0)) {
+        switch (FACILITY_KIND(self)) {
         case 10:
         case 11:
             EnterState(self, 0x2F);
             return 0;
         }
     }
-    s32 index = Field<s32>(self, 0xD0);
+    s32 index = FACILITY_KIND(self);
     const FacilityConfig& config = facilityInteractionConfigs[index];
     s32 configKind = config.kind;
     s32 kind = configKind == 4 ? config.parameter : 10;
@@ -65,7 +65,7 @@ s32 DispatchMiniFacilityInteraction(MiniObjectFacility* self, StateEvent* event)
         break;
     case 3:
         if (config.parameter == 0x99) {
-            Field<s32>(self, 0x108) = 0;
+            FACILITY_ITEM(self) = 0;
             EnterState(self, 0xC);
         } else {
             EnterState(self, 0x12);

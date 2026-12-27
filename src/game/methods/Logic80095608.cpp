@@ -3,6 +3,13 @@
 #include "game/FrameEvents.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+#include "game/states/ObjectFarm.h"
+typedef ObjectFarm CropController;
+typedef CropSave CropPlot;
+typedef FarmRequest CropEvent;
+#else
 struct CropGraphic;
 
 struct CropHandlers {
@@ -30,7 +37,7 @@ struct CropController {
     u8 field18[0x74];
     PriorityMask flags;
     u8 fieldA8[4];
-    CropGraphic graphic;
+    CropGraphic visual;
     u8 field174[0xC1];
     u8 state;
     u8 field236[0x1A];
@@ -62,6 +69,7 @@ struct CropEvent {
 
     virtual ~CropEvent() {}
 };
+#endif
 
 extern "C" {
 CropPlot* GetCropActorSave(CropController*);
@@ -71,7 +79,7 @@ bool SetFarmPlotSeed(CropController*, s32);
 bool IsTreeShakeFinished(CropGraphic*);
 s32 SendActorMessage(const CropEvent&);
 // ProduceId returns the signed halfword already extended to a full register.
-s32 GetCropProduceId(const CropItem&);
+CropItemShort GetCropProduceId(const CropItem&);
 void DispatchPendingFarmEvents(CropController*, u32);
 }
 
@@ -80,9 +88,13 @@ static inline void ClearHarvest(CropController* self) {
 }
 
 static inline void OnHarvest(CropController* self, u32 events) {
-    if (self->flags[0].value != 0 && IsTreeShakeFinished(&self->graphic)) {
+    if (self->flags[0].value != 0 && IsTreeShakeFinished(&self->visual)) {
         GetCropActorSave(self);
+#ifdef AWL_HOST
+        bool accepted = FieldEvent(1, 28, self->id).Send() == 0;
+#else
         bool accepted = SendActorMessage(CropEvent(1, 28, self->handle->id, 0)) == 0;
+#endif
         if (accepted) {
             ClearHarvest(self);
         }
@@ -121,7 +133,13 @@ static inline s32 OnTools(CropController* self, const CropEvent* event) {
 
 static inline void SendProduce(CropController* self, const CropEvent* event, CropPlot* plot) {
     s32 produce = GetCropProduceId(CropItem(plot->seed));
+#ifdef AWL_HOST
+    FieldEvent reply(event->field00, 29, self->id);
+    reply.item = produce;
+    reply.Send();
+#else
     SendActorMessage(CropEvent(event->sender, 29, self->handle->id, produce));
+#endif
     BeginFarmAction(self, 6);
 }
 
@@ -291,6 +309,7 @@ s32 HandleFinalRootCropRequest(CropController* self, const CropEvent* event) {
 }
 }
 
+#ifndef AWL_HOST
 struct LayerBits : BitMask<2> {
     LayerBits() {
         Clear();
@@ -329,6 +348,8 @@ struct FruitMask : FruitValues {
     }
 };
 
+#endif
+
 extern "C" {
 void SetCropGrowthStage(CropPlot*, s32);
 void ResetCropGraphic(CropGraphic*);
@@ -354,32 +375,36 @@ static inline bool Mark(CropPlot* plot, u32 index, bool value) {
 }
 
 static inline void SetStage(CropController* self, s32 stage) {
-    (self->graphic.*self->graphic.handlers->setStage)(stage);
+    (self->visual.*self->visual.handlers->setStage)(stage);
 }
 
 static inline void SetSeason(CropController* self, const GameTime* time) {
-    (self->graphic.*self->graphic.handlers->setSeason)(GetTreeSeasonIndex(time));
+    (self->visual.*self->visual.handlers->setSeason)(GetTreeSeasonIndex(time));
 }
 
 static inline void ClearLayers(CropController* self) {
-    (self->graphic.*self->graphic.handlers->setLayers)(LayerMask(false));
+    (self->visual.*self->visual.handlers->setLayers)(LayerMask(false));
 }
 
 static inline void ClearFruit(CropController* self) {
-    (self->graphic.*self->graphic.handlers->setFruit)(FruitMask(0));
+    (self->visual.*self->visual.handlers->setFruit)(FruitMask(0));
 }
 
 static inline void SetLayers(CropController* self, CropPlot* plot) {
-    (self->graphic.*self->graphic.handlers->setLayers)(GetTreeLayerSnapshot(plot));
+    (self->visual.*self->visual.handlers->setLayers)(GetTreeLayerSnapshot(plot));
 }
 
 static inline void SetFruit(CropController* self, CropPlot* plot) {
-    (self->graphic.*self->graphic.handlers->setFruit)(BuildTreeFruitMask(plot));
+    (self->visual.*self->visual.handlers->setFruit)(BuildTreeFruitMask(plot));
 }
 
 static inline void Activate(CropController* self) {
+#ifdef AWL_HOST
+    self->Activate();
+#else
     self->state = 2;
     self->active = true;
+#endif
 }
 
 extern "C" {
@@ -389,7 +414,7 @@ void EnterRipeRootCrop(CropController* self, bool resume) {
         SetCropGrowthStage(plot, 6);
         Mark(plot, 2, true);
     }
-    (self->graphic.*self->graphic.handlers->setLayers)(LayerMask(false));
+    (self->visual.*self->visual.handlers->setLayers)(LayerMask(false));
     SetStage(self, 5);
     Activate(self);
 }
@@ -411,7 +436,7 @@ void EnterTreeSeedStage(CropController* self, bool resume) {
         Mark(plot, 0, false);
         Mark(plot, 3, false);
     }
-    ResetCropGraphic(&self->graphic);
+    ResetCropGraphic(&self->visual);
     Activate(self);
 }
 
@@ -421,7 +446,7 @@ void EnterTreeSproutStage(CropController* self, bool resume) {
         SetCropGrowthStage(plot, 1);
         Mark(plot, 3, true);
         CropItem crop(plot->seed);
-        (self->graphic.*self->graphic.handlers->setCrop)(crop);
+        (self->visual.*self->visual.handlers->setCrop)(crop);
     }
     SetStage(self, 1);
     Activate(self);
@@ -433,9 +458,15 @@ void EnterTreeGrowthStage2(CropController* self, bool resume) {
         SetCropGrowthStage(plot, 2);
     }
     SetStage(self, 2);
+#ifdef AWL_HOST
+    self->ground.state = 2;
+    CheckCropTreeCrowding(self);
+    self->collision.enabled = true;
+#else
     self->state = 2;
     CheckCropTreeCrowding(self);
     self->active = true;
+#endif
 }
 
 void EnterTreeGrowthStage3(CropController* self, bool resume) {
@@ -511,7 +542,7 @@ void UpdateFruitingTreeSeason(CropController* self, u32 events) {
         return;
     }
     if (events & 1) {
-        DropReadyTreeFruit(plot, &self->graphic);
+        DropReadyTreeFruit(plot, &self->visual);
         SetFruit(self, plot);
     }
     if (events & 4) {

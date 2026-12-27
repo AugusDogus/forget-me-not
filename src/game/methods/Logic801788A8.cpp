@@ -43,8 +43,12 @@ struct ArenaBlock {
 
     ArenaBlock* Release(ArenaBlock* previous, ArenaBlock* spare) {
         state = Free;
-        // The original allocator expects a trailing block.
+#ifdef AWL_HOST
+        // An exact fit consumes the trailing free block.
+        bool available = next && next->IsFree();
+#else
         bool available = next->IsFree();
+#endif
         ArenaBlock* head = available ? Merge(spare) : spare;
         if (previous && previous->IsFree()) {
             head = previous->Merge(head);
@@ -126,6 +130,10 @@ LowBlock lowBlocks[128];
 MemoryArena lowArena;
 HighBlock highBlocks[4096];
 MemoryArena highMemoryArena;
+#ifdef AWL_HOST
+extern u32 lowArenaAllocationCount;
+extern u32 lbl_80349490;
+#endif
 extern u32 highArenaAllocationCount;
 extern u32 peakHighArenaAllocationCount;
 }
@@ -162,16 +170,36 @@ void MemoryArena::Reset() {
     block->Reset(NULL);
 }
 
+#ifdef AWL_HOST
+// Both lists cover the same arena. The last block of the opposing list
+// bounds the shared space, including when that list has no free tail.
+static bool Fits(const MemoryArena* arena, const ArenaBlock* block, u32 bytes) {
+    const bool low = arena == &lowArena;
+    const ArenaBlock* other = low ? highMemoryArena.last : lowArena.last;
+    u8* limit = other->base;
+    if (!other->IsFree()) {
+        limit = low ? limit - other->size : limit + other->size;
+    }
+    return low ? block->base + bytes <= limit : block->base - bytes >= limit;
+}
+#endif
+
 void* MemoryArena::Allocate(u32 bytes, const char* file, s32 line) {
     if (bytes == 0) {
         return NULL;
     }
+#ifdef AWL_HOST
+    if (bytes > ~31U) return NULL;
+#endif
     const u32 aligned = (bytes + 31) & ~31U;
     ArenaBlock* block = first;
     ArenaBlock* remainder;
     void* result = NULL;
     for (; block; block = block->next) {
         if (block->IsFree()) {
+#ifdef AWL_HOST
+            if (block->size >= aligned && !Fits(this, block, aligned)) break;
+#endif
             if (block->size == aligned) {
                 result = block->Take(marked);
                 break;
@@ -189,6 +217,12 @@ void* MemoryArena::Allocate(u32 bytes, const char* file, s32 line) {
     }
     if (result != NULL) {
         block->stamp = OSGetTick();
+#ifdef AWL_HOST
+        // Count only successful allocations and releases on the host.
+        u32& live = this == &lowArena ? lowArenaAllocationCount : highArenaAllocationCount;
+        u32& peak = this == &lowArena ? lbl_80349490 : peakHighArenaAllocationCount;
+        if (++live > peak) peak = live;
+#endif
     } else {
         GameDebugReport("Memory.cpp", 0x4D7, "allocate error\nfile:%s\nline:%d\nsize:%d\n", file,
                         line, aligned);
@@ -199,15 +233,23 @@ void* MemoryArena::Allocate(u32 bytes, const char* file, s32 line) {
 inline void MemoryArena::ReleaseBlock(ArenaBlock* const& block, ArenaBlock* const& previous) {
     if (block != NULL) {
         // Merging can replace the links of either neighbor.
+#ifndef AWL_HOST
         ArenaBlock* after = block->next;
+#endif
         ArenaBlock* unused = spare;
         ArenaBlock* before = previous;
         spare = block->Release(before, unused);
+#ifdef AWL_HOST
+        // A three-way merge leaves the preceding free block as the new tail.
+        ArenaBlock* merged = before && before->IsFree() ? before : block;
+        if (!merged->next) last = merged;
+#else
         if (last == block) {
             last = previous;
         } else if (last == after) {
             last = block;
         }
+#endif
     }
 }
 
@@ -218,6 +260,11 @@ void MemoryArena::Release(void* address) {
     ArenaBlock* block;
     ArenaBlock* previous;
     Find(address, &block, &previous);
+#ifdef AWL_HOST
+    if (!block || block->IsFree()) return;
+    u32& live = this == &lowArena ? lowArenaAllocationCount : highArenaAllocationCount;
+    --live;
+#endif
     ReleaseBlock(block, previous);
 }
 
@@ -251,11 +298,17 @@ void MemoryArena::Find(void* address, ArenaBlock** match, ArenaBlock** previous)
 
 // The address must name a non-null allocation.
 bool MemoryArena::Contains(void* address, u8* point) {
+#ifdef AWL_HOST
+    if (!address) return false;
+#endif
     ArenaBlock* block;
     Find(address, &block, NULL);
     if (!block) {
         return false;
     }
+#ifdef AWL_HOST
+    if (block->IsFree()) return false;
+#endif
     u8* start = block->Address();
     u8* end = start + block->size;
     return start <= point && point < end;
@@ -274,6 +327,18 @@ bool MemoryArena::Fragmented() {
     return false;
 }
 
+#ifdef AWL_HOST
+extern "C" void* AllocateHighArenaBlock(u32, const char*, s32);
+
+void* operator new(size_t size, const char* file, long line) throw() {
+    if (size > ~31U) return NULL;
+    return AllocateHighArenaBlock(static_cast<u32>(size), file, static_cast<s32>(line));
+}
+
+void* operator new[](size_t size, const char* file, long line) throw() {
+    return operator new(size, file, line);
+}
+#else
 void* operator new(size_t size, const char* file, long line) {
     if (peakHighArenaAllocationCount < ++highArenaAllocationCount) {
         peakHighArenaAllocationCount = highArenaAllocationCount;
@@ -295,6 +360,7 @@ void operator delete(void* address) {
 void operator delete[](void* address) {
     operator delete(address);
 }
+#endif
 
 ArenaBlock::~ArenaBlock() {}
 

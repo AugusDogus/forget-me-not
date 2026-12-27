@@ -12,6 +12,15 @@
 #include "game/ScreenEffect.h"
 #include "game/TaskCallbacks.inl"
 #include "game/Virtual.h"
+#ifdef AWL_HOST
+#include "data/files.h"
+#include "game/EventCharacter.h"
+#include "game/EventInterpreter.h"
+#include "game/List.inl"
+#include "game/RuntimeState.h"
+#include "sdk/boot.h"
+#include "sdk/pets.h"
+#endif
 
 struct ChapterPaths {
     char* scripts;
@@ -49,6 +58,7 @@ static char dialogue6[] = "NPC_NormalTalk_6.arc";
 static char* dialoguePaths[] = {dialogue1, dialogue2, dialogue3, dialogue4, dialogue5, dialogue6};
 static char source[] = "Event.cpp";
 
+#ifndef AWL_HOST
 struct Script {
     virtual ~Script();
     virtual s32 Execute(s32 command) = 0;
@@ -87,17 +97,68 @@ struct HiddenActors : BitMask<9> {
 };
 
 struct EventInterpreter;
+#endif
 extern "C" {
 extern void* gEraseManager;
 extern void* gSoundManager;
+#ifdef AWL_HOST
+void PlaceItemModel(GplInstance**, void*);
+void StopScriptTask(ScriptTask*);
+void ResetEventCameraTask(Task*);
+s32 ExecuteEventSceneCommand(EventInterpreter*, s32);
+s32 UpdateEventScene(EventInterpreter*, u32);
+s32 DrawEventSceneModels(EventInterpreter*, u32);
+u16 PopSoundArchiveGroup(void*);
+#else
 void PlaceItemModel(GplInstance**, s32);
+void PopSoundArchiveGroup(void*);
+#endif
 void SetEraseTargetCheck(void*, u32);
 void SetEraseTargetActor(void*, s32);
-void PopSoundArchiveGroup(void*);
 void InitializeEventCharacterPools(s32);
 void ReleaseEventCharacterPools();
 }
 
+#ifdef AWL_HOST
+EventInterpreter::EventInterpreter()
+    : message(-1), reply(-1), actorCount(65), pending(-1), parameter(0), drawOverlay(false),
+      soundLoaded(false) {
+    hidden.Clear();
+    for (u32 i = 0; i < 5; ++i) {
+        PlaceItemModel(&models[i], NULL);
+    }
+}
+
+EventInterpreter::~EventInterpreter() {
+    Reset();
+    for (u32 i = 0; i < 5; ++i) {
+        ReleaseDisplayObject(&models[i]);
+    }
+}
+
+s32 EventInterpreter::Execute(s32 command) { return ExecuteEventSceneCommand(this, command); }
+s32 EventInterpreter::BeginUpdate(u32 events) { return UpdateEventScene(this, events); }
+s32 EventInterpreter::Draw(u32 events) { return DrawEventSceneModels(this, events); }
+
+void EventInterpreter::DeleteActors() {
+    while (actors.head.next != &actors.tail) {
+        delete actors.head.next->value;
+    }
+}
+
+void EventInterpreter::Reset() {
+    StopScriptTask(this);
+    ResetEventCameraTask(&view);
+    DeleteActors();
+    hidden.Clear();
+    SetEraseTargetCheck(gEraseManager, 1);
+    SetEraseTargetActor(gEraseManager, 0);
+    if (soundLoaded) {
+        soundLoaded = false;
+        PopSoundArchiveGroup(AwlGetSoundArchives(gSoundManager));
+    }
+}
+#else
 struct EventInterpreter : ScriptTask {
     s32 message;
     s32 reply;
@@ -185,6 +246,7 @@ struct EventManager : Task, Singleton<EventManager, &gEventManager> {
     s32 state;
     bool paused;
 };
+#endif
 
 EventManager::EventManager()
     : Singleton<EventManager, &gEventManager>(this), chapter(-1), buffer(NULL), conditions(NULL),
@@ -236,16 +298,29 @@ bool LoadChapterEventArchives(EventManager* self, u32 chapter) {
     self->buffer = new (source, 1375) u8[size];
 
     DvdFile conditions(chapterPaths[self->chapter].conditions, 2);
+#ifdef AWL_HOST
+    if (!conditions.IsOpen()) return false;
+#endif
     u32 bytes = conditions.Size();
     self->conditions = new (source, 1389) u8[bytes];
     bool read = conditions.Read(self->conditions, conditions.Size(), 0) >= 0;
+#ifdef AWL_HOST
+    // This direct DVD read bypasses FileManager. The ARC directory needs
+    // native offsets, but each 32-byte condition is a packed bit stream.
+    if (read) {
+        awl::data::convertInPlace(self->conditions, conditions.DataSize(),
+                                  chapterPaths[self->chapter].conditions);
+    }
+#endif
     bool dialogue = self->dialogue.Load(dialoguePaths[gClock->Chapter()]);
     return loaded && read && dialogue;
 }
 }
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gRuntimeState;
+#endif
 extern s32 lbl_80349330;
 bool TryStartEventById(EventManager*, s32, s32, s32);
 bool LoadScriptTask(EventInterpreter*, void*, s32);
@@ -266,12 +341,22 @@ static inline void* LoadScript(EventManager* self, s32 id) {
     if (!self->script.Idle()) {
         return self->buffer;
     }
+#ifdef AWL_HOST
+    if (index <= 0 || u32(index) >= archive->handle.entryNum) return NULL;
+    const u32 bytes = DecodeClz(self->buffer, archive->Address(index));
+    awl::data::convertInPlace(self->buffer, bytes, "event.sb");
+#else
     DecodeClz(self->buffer, archive->Address(index));
+#endif
     return self->buffer;
 }
 
 static inline bool StartScript(EventInterpreter* script, void* data) {
+#ifdef AWL_HOST
+    if (!data || script->status) {
+#else
     if (script->running) {
+#endif
         return false;
     }
     script->message = -1;
@@ -281,6 +366,9 @@ static inline bool StartScript(EventInterpreter* script, void* data) {
     return LoadScriptTask(script, data, 0);
 }
 
+#ifdef AWL_HOST
+extern "C" s32 FindMatchingEventId(ResourceDirectory*, s32, u32, u32, u8*);
+#else
 struct EventDirectory {
     ARCHandle handle;
     void* buffer;
@@ -291,12 +379,20 @@ struct EventDirectory {
     EventDirectory(void* data);
     s32 Find(s32 type, s32 first, s32 second, bool* repeatable);
 };
+#endif
 
 extern "C" {
 bool TryStartMatchingEvent(EventManager* controller, s32 type, s32 first, s32 second) {
+#ifdef AWL_HOST
+    u8 repeatable;
+    ResourceDirectory directory;
+    if (!controller->conditions || !directory.Open(controller->conditions)) return false;
+    s32 id = FindMatchingEventId(&directory, type, first, second, &repeatable);
+#else
     bool repeatable;
     EventDirectory directory(controller->conditions);
     s32 id = directory.Find(type, first, second, &repeatable);
+#endif
     if (id == -1) {
         return false;
     }
@@ -320,15 +416,24 @@ extern "C" bool TryStartEventById(EventManager* self, s32 id, s32 first, s32 sec
     }
     bool started = StartScript(&self->script, LoadScript(self, id));
     if (started) {
+#ifdef AWL_HOST
+        gRuntimeState->field1C = 59;
+        gRuntimeState->field24 = -1;
+#else
         void* player = gRuntimeState;
         Field<s32>(player, 0x1C) = 59;
         Field<s32>(player, 0x24) = -1;
+#endif
         SetScriptDrawPriority(&self->script, 0x2011);
         ActivateScriptTask(&self->script);
         gClock->running = false;
         self->paused = true;
         if (gSaveGame->player.carried) {
+#ifdef AWL_HOST
+            AwlGetCarriedPetModel()->Show();
+#else
             Field<ActorModel*>(gRuntimeState, 0x3EC)->Show();
+#endif
         }
     }
     if (started) {
@@ -375,7 +480,11 @@ s32 UpdateEventManager(EventManager* self, u32 events) {
     if (events & 0x100) {
         ResetScenePairEventFlags(&gSaveGame->eventFlags);
     }
+#ifdef AWL_HOST
+    if (!self->script.status) {
+#else
     if (!self->script.running) {
+#endif
         s32 id = self->script.pending;
         if (id != -1) {
             s32 parameter = self->script.parameter;
@@ -386,7 +495,11 @@ s32 UpdateEventManager(EventManager* self, u32 events) {
         }
         if (self->paused && !gScreenEffects->fade.IsFading()) {
             self->paused = false;
+#ifdef AWL_HOST
+            if (!gRuntimeState->field49) {
+#else
             if (!Field<bool>(gRuntimeState, 0x49)) {
+#endif
                 gClock->running = true;
             }
         }
@@ -420,7 +533,11 @@ s32 UpdateEventManager(EventManager* self, u32 events) {
             TryStartEventById(self, lbl_80251B64[chapter], 0, 0);
             break;
         case 4:
+#ifdef AWL_HOST
+            if (gRuntimeState->field56C) {
+#else
             if (Field<bool>(gRuntimeState, 0x56C)) {
+#endif
                 ClearSceneTaskRestriction(gSceneController);
                 return 0;
             }

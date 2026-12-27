@@ -1,3 +1,73 @@
+#ifdef AWL_HOST
+#include "game/Item.h"
+#include "game/OrderCatalog.h"
+#include "wlp1/OrderPrices.h"
+
+extern "C" {
+extern Agc commonIconGraphics;
+extern void* gMessageBank;
+const u8* GetMessageText(void*, u32, u32);
+void ConfigureConsoleItem(ConsoleItem*, Agc*, u16, u16, u8, AgcFrame*);
+s32 GetAnimalOrderSalePrice(s32);
+s32 GetFacilityPurchasePrice(s32);
+const FarmOrders::CatalogEntry* GetAnimalCatalogEntry(s32);
+const FarmOrders::CatalogEntry* GetFacilityLabelEntry(s32);
+}
+
+namespace OrderChoices {
+void ModelPriceSlot::Init(Agc* resource, s32 index) {
+    InitIcon(resource, 18 + index);
+}
+
+void ProductPriceSlot::Init(Agc* resource, s32) {
+    InitIcon(resource, 21);
+}
+
+void AlternatePriceSlot::Init(Agc* resource, s32) {
+    InitIcon(resource, 22);
+}
+
+void ModelPriceSlot::Clear(Agc* resource) {
+    InventorySlot::Clear(resource);
+    quantity = 0;
+}
+
+void ProductPriceSlot::SetItem(s32 facility, Agc* resource) {
+    const FarmOrders::CatalogEntry* key = GetFacilityLabelEntry(facility);
+    if (!key) return;
+    id = facility;
+    value = GetFacilityPurchasePrice(id);
+    ConfigureConsoleItem(&picture, &commonIconGraphics, key->root, key->group, key->frame, NULL);
+    name.SetText(GetMessageText(gMessageBank, key->messageBank, key->messageIndex));
+    ShowIcon(resource);
+}
+
+void AlternatePriceSlot::SetItem(const OrderList* orders, Agc* resource) {
+    const Sale& sale = orders->data.sale;
+    if (sale.slot == -1 || sale.kind == OrderList::NoKind) return;
+    id = sale.kind;
+    value = GetAnimalOrderSalePrice(id);
+    const FarmOrders::CatalogEntry* key = GetAnimalCatalogEntry(id);
+    ConfigureConsoleItem(&picture, &commonIconGraphics, key->root, key->group, key->frame, NULL);
+    SetOrderName(sale.name);
+    ShowIcon(resource);
+}
+
+void ModelPriceSlot::SetItem(s32 item, s16 count, Agc* resource) {
+    if (item == NoItem) return;
+    id = item;
+    quantity = count;
+    // This display treats the signed table field as an unsigned price.
+    value = quantity * (static_cast<u16>(itemTable[id].price) * 10);
+    SetMenuIconItem(&model, id);
+    MenuFormatter formatter;
+    TemporaryMenuText format(GetMessageText(gMessageBank, 0x41, 0x33));
+    formatter.numbers[0] = quantity;
+    formatter.Format(name.text, format);
+    ShowIcon(resource);
+}
+} // namespace OrderChoices
+#else
 #include "game/Item.h"
 #include "game/Field.h"
 #include "game/FrameSelection.h"
@@ -255,3 +325,4 @@ extern "C" void SetProductPriceSlotPosition(u8* self, IconPosition& origin) {
 extern "C" void SetAlternatePriceSlotPosition(u8* self, IconPosition& origin) {
     PositionContent<0x360, 0x4B4, 0x54C>(self, origin);
 }
+#endif

@@ -2,13 +2,29 @@
 #include "game/GameTime.h"
 #include "game/FrameSelection.h"
 
-extern AgcKeys<19> frameKeys_Wlp1_3748;
 extern Agc saveLoadGraphics;
+#ifdef AWL_HOST
+#include "game/Agc.inl"
+#include "wlp1/CardConsole.h"
+#include "wlp1/SaveSlot.h"
+#else
+extern AgcKeys<19> frameKeys_Wlp1_3748;
 extern const u32 labelBlack;
 extern const u32 labelWhite;
+#endif
 extern void* gMessageBank;
 
 namespace SaveSlot {
+#ifdef AWL_HOST
+typedef CardConsole::Menu Menu;
+typedef CardSlotWidget View;
+typedef ConsoleItem Sprite;
+typedef MenuTextLabel Label;
+typedef TemporaryMenuText Buffer;
+typedef MenuFormatter Formatter;
+typedef AgcFrame Frame;
+typedef Header Info;
+#else
 struct Point {
     f32 x, y;
 };
@@ -47,6 +63,7 @@ struct View {
     Label day;
     Label time;
 };
+#endif
 
 struct Layout {
     u32 panel;
@@ -55,10 +72,10 @@ struct Layout {
 
 extern "C" const Layout lbl_2_rodata_16EC[];
 
+#ifndef AWL_HOST
 struct Info {
     u8 header[8];
-    u8 player[15];
-    u8 farm[15];
+    u8 names[2][15];
     u32 ticks;
 };
 
@@ -72,7 +89,7 @@ struct Formatter {
 
     virtual ~Formatter() {}
 
-    const u8* strings[8];
+    const u8* text[8];
     u32 numbers[8];
     u32 values[8];
     u32 count;
@@ -82,9 +99,14 @@ struct Formatter {
 
 extern "C" {
 void SelectCardMenuFrame(Frame*, u32);
+#else
+extern "C" {
+void ConfigureConsoleItem(ConsoleItem*, Agc*, u16, u16, u8, AgcFrame*);
+#endif
 void SetMenuLabelText(Label*, const void*);
 void SetMenuLabelColors(Label*, u32, u32);
 const u8* GetMessageText(void*, u32, u32);
+#ifndef AWL_HOST
 s32 CopySaveSlotHeader(void*, Info*, s32);
 bool IsSaveSlotOccupied(void*, s32);
 void AssignTemporaryTextMessage(Buffer*, const u8*);
@@ -93,6 +115,7 @@ void ReserveTextBuffer(Buffer*, u32);
 void ClearTextBuffer(Buffer*);
 u32 MeasureFormattedMessageBytes(Formatter*, const u8*);
 u8* FormatMessageIntoBuffer(Formatter*, u8*, const u8*);
+#endif
 }
 
 inline void SetSprite(Sprite* sprite, const AgcKey& key) {
@@ -105,7 +128,11 @@ inline void Format(Label& label, Formatter& format, Buffer& source, Buffer& dest
 }
 
 inline void Place(Label& label, Point& point) {
+#ifdef AWL_HOST
+    label.SetPosition(&point);
+#else
     label.SetPosition(point);
+#endif
     label.SetDepth(200.0f);
 }
 
@@ -116,7 +143,11 @@ extern "C" void PopulateCardSaveSlot(Menu* self, View* view, s32 slot) {
     SelectCardMenuFrame(&frame, lbl_2_rodata_16EC[slot].panel);
     base.x = frame.entry->x;
     base.y = frame.entry->y;
+#ifdef AWL_HOST
+    view->panel.SetPosition(&base);
+#else
     view->panel.SetPosition(base);
+#endif
     view->panel.SetDepth(300.0f);
 
     SelectCardMenuFrame(&frame, lbl_2_rodata_16EC[slot].text);
@@ -136,14 +167,14 @@ extern "C" void PopulateCardSaveSlot(Menu* self, View* view, s32 slot) {
         time.ticks = info.ticks;
 
         AssignTemporaryTextMessage(&source, GetMessageText(messages, 0x29, 0x6F));
-        format.strings[0] = info.player;
+        format.text[0] = info.names[0];
         Format(view->player, format, source, dest);
         point.x = base.x;
         point.y = base.y;
         Place(view->player, point);
 
         AssignTemporaryTextMessage(&source, GetMessageText(messages, 0x29, 0x71));
-        format.strings[0] = info.farm;
+        format.text[0] = info.names[1];
         Format(view->farm, format, source, dest);
         point.x = base.x;
         point.y = base.y;
@@ -151,7 +182,7 @@ extern "C" void PopulateCardSaveSlot(Menu* self, View* view, s32 slot) {
         Place(view->farm, point);
 
         AssignTemporaryTextMessage(&source, GetMessageText(messages, 0x29, 0x70));
-        format.strings[0] = GetMessageText(messages, 0x41, time.Chapter() + 4);
+        format.text[0] = GetMessageText(messages, 0x41, time.Chapter() + 4);
         Format(view->chapter, format, source, dest);
         point.x = base.x;
         point.y = base.y;
@@ -168,7 +199,7 @@ extern "C" void PopulateCardSaveSlot(Menu* self, View* view, s32 slot) {
         Place(view->year, point);
 
         AssignTemporaryTextMessage(&source, GetMessageText(messages, 0x29, 0x73));
-        format.strings[0] = GetMessageText(messages, 0x41, time.Season());
+        format.text[0] = GetMessageText(messages, 0x41, time.Season());
         Format(view->season, format, source, dest);
         point.x = base.x;
         point.y = base.y;

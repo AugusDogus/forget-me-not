@@ -2,6 +2,15 @@
 #include "game/ResidentAction.h"
 #include "game/RoomActors.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentSequence.h"
+#include "game/RuntimeState.h"
+
+Class_802A981C::~Class_802A981C() {
+    if (!active && resident->id == 36 && GetResidentSave(resident)->location == 0x81)
+        gRuntimeState->field3F3 = true;
+}
+#else
 extern "C" {
 extern void* gRuntimeState;
 ResidentSave* GetResidentSave(Resident*);
@@ -21,3 +30,4 @@ Class_802A981C::~Class_802A981C() {
         Field<u8>(gRuntimeState, 0x3F3) = 1;
     }
 }
+#endif

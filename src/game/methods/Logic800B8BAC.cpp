@@ -1,3 +1,9 @@
+#ifdef AWL_HOST
+#include "game/BirdRecord.h"
+typedef AnimalDisplay CompanionModel;
+typedef CompanionController CompanionActor;
+typedef CompanionData AnimalType;
+#else
 #include "game/AnimalAction.h"
 
 struct CompanionModel;
@@ -6,8 +12,9 @@ struct CompanionActor {
     u8 field00[0xD0];
     AnimalType* animal;
     s32 state;
-    CompanionModel* model;
+    CompanionModel* display;
 };
+#endif
 
 extern "C" {
 void QueueLivestockPalette(s32, s32, u8, s32, u8);
@@ -22,10 +29,10 @@ u8 IsSheepWoolReady(const AnimalType*);
 bool HasPartialSheepWool(const AnimalType*);
 
 void BeginCompanionFeedFallback(CompanionActor* self) {
-    SetLivestockModelTextureFrame(self->model, self->animal->kind, 0);
+    SetLivestockModelTextureFrame(self->display, self->animal->kind, 0);
     AnimalType* animal = self->animal;
     s32 kind = animal->kind;
-    PlaySheepActionMotion(self->model, kind, 5, animal->Sick());
+    PlaySheepActionMotion(self->display, kind, 5, animal->Sick());
     AfterCompanionFeedFallback(self->animal);
 }
 
@@ -50,6 +57,6 @@ void BeginCompanionWashing(CompanionActor* self) {
     id = animal->id;
     QueueLivestockPalette(id - 0x31, kind, animal->State(), wool, 0);
     LoadPendingLivestockPalettes();
-    RefreshLivestockModelTextures(self->model);
+    RefreshLivestockModelTextures(self->display);
 }
 }

@@ -26,15 +26,15 @@ static inline u8* ArenaBase(u8* hi, u32 size) {
 }
 
 void Memory::InitializeWithArena(u8* lo, u32 loSize, u8* hi, u32 hiSize) {
-    const u32 mask = 31;
-    u8* start = reinterpret_cast<u8*>((reinterpret_cast<u32>(lo) + mask) & ~mask);
+    const size_t mask = 31;
+    u8* start = reinterpret_cast<u8*>((reinterpret_cast<size_t>(lo) + mask) & ~mask);
     loSize -= start - lo;
     InitializeMemoryArena(&lowMemoryArena, start, loSize & ~mask, lbl_802FC8C4, 128);
     lowArenaAllocationCount = 0;
     lbl_80349490 = 0;
 
     u8* bottom = ArenaBase(hi, hiSize);
-    u8* endStart = reinterpret_cast<u8*>((reinterpret_cast<u32>(start) + mask) & ~mask);
+    u8* endStart = reinterpret_cast<u8*>((reinterpret_cast<size_t>(start) + mask) & ~mask);
     hiSize -= endStart - bottom;
     hiSize &= ~mask;
     InitializeMemoryArena(&highMemoryArena, endStart + hiSize, hiSize, lbl_802FD4FC, 4096);
@@ -43,16 +43,20 @@ void Memory::InitializeWithArena(u8* lo, u32 loSize, u8* hi, u32 hiSize) {
 }
 
 void* Allocate(u32 size, const char* file, s32 line) {
+#ifndef AWL_HOST
     if (lbl_80349490 < ++lowArenaAllocationCount) {
         lbl_80349490 = lowArenaAllocationCount;
     }
+#endif
     return AllocateMemoryArenaBlock(&lowMemoryArena, size, file, line);
 }
 
 extern "C" void* AllocateHighArenaBlock(u32 size, const char* file, s32 line) {
+#ifndef AWL_HOST
     if (peakHighArenaAllocationCount < ++highArenaAllocationCount) {
         peakHighArenaAllocationCount = highArenaAllocationCount;
     }
+#endif
     return AllocateMemoryArenaBlock(&highMemoryArena, size, file, line);
 }
 
@@ -60,6 +64,11 @@ extern "C" void* AllocateArrayBlock(u32 size, const char* file, s32 line) {
     return Allocate(size, file, line);
 }
 
+#ifdef AWL_HOST
+// The host C++ library owns standard placement new.
+extern "C" void* PlacementNew(u32, void* storage) {
+#else
 void* operator new(size_t, void* storage) {
+#endif
     return storage;
 }

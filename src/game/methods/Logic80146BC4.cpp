@@ -1,8 +1,14 @@
 #include "game/Field.h"
 #include "game/FrameEvents.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
+
 extern "C" {
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 
 static inline s32 SelectVariant(bool alternate, s32 value, s32 other) {
     if (alternate) {
@@ -12,7 +18,11 @@ static inline s32 SelectVariant(bool alternate, s32 value, s32 other) {
 }
 
 s32 GetResidentHomeIndex(s32 actor) {
+#ifdef AWL_HOST
+    const bool spouse = actor == gSaveGame->spouse;
+#else
     bool spouse = !(actor != Field<s32>(gSaveGame, 0x27E54));
+#endif
     s32 chapter = gClock->Chapter();
     bool second = chapter >= 1;
     bool third = chapter >= 2;

@@ -18,6 +18,11 @@ void InitializeGame();
 void DispatchReset(bool enabled);
 
 // Allocation sizes and line numbers are retained by the game's debug allocator.
+#ifdef AWL_HOST
+#include "game/Preload.h"
+#include "sdk/boot.h"
+struct Environment { Environment(); void* table; };
+#else
 struct Task801548A4 : Task {
     Task801548A4();
     s32 BeginUpdate(u32 events);
@@ -34,6 +39,7 @@ struct Task8017617C : Task {
 };
 
 extern Task8017617C* gTask8017617C;
+#endif
 
 void main() {
     InitializeGame();
@@ -42,18 +48,31 @@ void main() {
     TaskManager* tasks = gTasks;
     tasks->Register(new (mainSource, 117) ScreenProjection, 0xE000);
     SceneController* scenes = new (mainSource, 120) SceneController;
+#ifdef AWL_HOST
+    AwlCreateFileUpdater(mainSource, 121);
+    AwlCreateEraseManager(mainSource, 124);
+#else
     new (mainSource, 121) Task801548A4;
     new (mainSource, 124) EraseManager;
+#endif
     new (mainSource, 125) Environment;
     new (mainSource, 126) ShadowManager;
+#ifdef AWL_HOST
+    AwlCreateOcclusionManager(mainSource, 127);
+#else
     new (mainSource, 127) OcclusionManager;
+#endif
     new (mainSource, 128) PreloadManager;
     new (mainSource, 129) Weather;
     new (mainSource, 130) Wind::Manager;
     Wind::Manager::Instance()->SetSpeed(1);
     Wind::Manager::Instance()->SetDirection(0);
+#ifdef AWL_HOST
+    gTasks->Register(AwlCreateTaskQueues(mainSource, 133), 0x101);
+#else
     new (mainSource, 133) Task8017617C;
     gTasks->Register(gTask8017617C, 0x101);
+#endif
     scenes->Request(41, false);
     tasks->Register(scenes, 1);
 
@@ -66,6 +85,9 @@ void main() {
         CheckDvdErrors(gDvdErrorScreen, false);
 
         events &= ~0x10;
+#ifdef AWL_HOST
+        AwlObserveFrame(events);
+#endif
         scenes->Update(events);
         tasks->BeginUpdate(events);
         tasks->Update(events);

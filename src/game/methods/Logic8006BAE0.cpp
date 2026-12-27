@@ -3,6 +3,35 @@
 #include "game/RoomActors.h"
 #include "game/Directions.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentRoomChange.h"
+#include "game/FieldEvent.h"
+
+extern "C" {
+s32 SendActorMessage(FieldEvent*);
+s32 ResolveEventActorId(s32);
+}
+
+s32 ResidentRoomChange::Send(s32 kind) const {
+    const s32 index = type == Entering ? MapChangePoint(action.target).record->link : action.target;
+    FieldEvent event(MapChangePoint(index).ObjectId(), kind, ResolveEventActorId(resident->id));
+    return SendActorMessage(&event);
+}
+
+void ResidentRoomChange::CloseDoor() const {
+    Send(0x2F);
+    Send(0x1B);
+}
+
+void ResidentRoomChange::Restart() {
+    if (state != Opening && state != Complete && state != Refused) CloseDoor();
+    RestartResidentRoute(resident, action);
+}
+
+extern "C" void RestartResidentRouteFromRoomExit(ResidentRoomExit* self) {
+    self->Restart();
+}
+#else
 struct RoomAction {
     u8 flags;
     s32 id;
@@ -94,3 +123,4 @@ extern "C" void RestartResidentRouteFromRoomExit(void* self) {
     u8* resident = Field<u8*>(self, 8);
     ReplaceResidentAction(2, resident + 0x1B8, resident, &args);
 }
+#endif

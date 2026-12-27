@@ -76,6 +76,23 @@ Weights::Weights(u32 offset, u32 length, const Data* source)
     }
 }
 
+#ifdef AWL_HOST
+extern "C" u32 SelectResidentWeight(const u8* weights, u32 count) {
+    const u32 low = lbl_803484C8;
+    const u32 roll = low + NextRandom() % (lbl_803484CC - low + 1);
+    u32 sum = 0;
+    for (u32 i = 0; i < count; ++i) {
+        sum += weights[i];
+        if (sum >= roll) return i;
+    }
+    return count;
+}
+
+extern "C" u32 SelectWeightedMotionIndex(const Weights* choice) {
+    if (choice->Empty()) return choice->count;
+    return SelectResidentWeight(choice->weights, choice->count);
+}
+#else
 extern "C" u32 SelectWeightedMotionIndex(const Weights* choice) {
     if (!choice->Empty()) {
         const u8* weights = choice->weights;
@@ -90,6 +107,8 @@ extern "C" u32 SelectWeightedMotionIndex(const Weights* choice) {
     }
     return choice->count;
 }
+
+#endif
 
 struct Source {
     u32 table;

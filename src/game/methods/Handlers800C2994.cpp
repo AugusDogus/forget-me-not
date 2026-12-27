@@ -1,3 +1,93 @@
+#ifdef AWL_HOST
+#include "game/AnimalRecord.h"
+#include "game/FrameEvents.h"
+#include "game/LivestockRecord.h"
+
+extern "C" {
+void PlayCowActionMotion(AnimalModel*, s32, s32, u8);
+void DispatchLargeAnimalCommand(LargeAnimal*, s32);
+s32 TryPlanPriorityCowMovement(LargeAnimal*);
+void HandFeedLivestock(Livestock*, s32);
+void FinishCowNightRest(Livestock*);
+u8 IsCowNearCalving(Livestock*);
+s32 ChooseIdleCowActivity(Livestock*);
+s32 ChooseAlternateIdleCowActivity(Livestock*);
+bool IsWaypointPathFinished(AnimalRoute*);
+u8 IsCurrentMotionFinished(const void*);
+
+void FinishBirdPickup(SmallAnimal* self) {
+    if (IsCurrentMotionFinished(&self->model->playback)) {
+        SetBirdState(self, self->previous == 2 ? 8 : self->previous == 3 ? 9 : 7);
+    }
+}
+
+void FinishBirdPlacement(SmallAnimal* self) {
+    if (IsCurrentMotionFinished(&self->model->playback)) {
+        SetBirdState(self, self->previous == 9 ? 3 : self->previous == 8 ? 2 : 5);
+    }
+}
+
+u8 IsCowMilkingWindowOpen(Livestock* self) {
+    if (!IsGameTimeUnset(&self->calving) && self->calving.Days(NULL) >= 42) {
+        return 0;
+    }
+    return !IsCowNearCalving(self) && !self->milked && self->nextMilking <= *gClock;
+}
+
+void TickAlternateCowIdle(LargeAnimal* self) {
+    if (TryPlanPriorityCowMovement(self)) {
+        SetLargeAnimalState(self, 4);
+    } else {
+        DispatchLargeAnimalCommand(self, ChooseAlternateIdleCowActivity(self->data));
+    }
+}
+
+void CheckCowWakeTime(LargeAnimal* self) {
+    if (self->data->wakeTime <= *gClock) {
+        FinishCowNightRest(self->data);
+        if (self->data->Sick()) {
+            DispatchLargeAnimalCommand(self, ChooseIdleCowActivity(self->data));
+        } else {
+            SetLargeAnimalState(self, 1);
+        }
+    }
+}
+
+static inline void FinishCowReaction(LargeAnimal* self, s32 next) {
+    if (IsCurrentMotionFinished(&self->model->playback)) {
+        SetLargeAnimalState(self, next);
+    }
+}
+
+void FinishCowMissingFeedReaction(LargeAnimal* self) { FinishCowReaction(self, 0); }
+void FinishCowArrivalReaction(LargeAnimal* self) { FinishCowReaction(self, 0); }
+void FinishCowTalkReaction(LargeAnimal* self) { FinishCowReaction(self, self->previous); }
+void FinishCowPettingReaction(LargeAnimal* self) { FinishCowReaction(self, self->previous); }
+void FinishCowWashReaction(LargeAnimal* self) { FinishCowReaction(self, self->previous); }
+void FinishCowBrushReaction(LargeAnimal* self) { FinishCowReaction(self, self->previous); }
+void FinishCowAnnoyanceReaction(LargeAnimal* self) { FinishCowReaction(self, self->previous); }
+
+void CheckCowMilkingQueueArrival(LargeAnimal* self) {
+    if (IsWaypointPathFinished(&self->route)) {
+        gSaveGame->queue.Arrive(self->data->id);
+        SetLargeAnimalState(self, 14);
+    }
+}
+
+void EnterCowMilkingQueueIdle(LargeAnimal* self) {
+    PlayCowActionMotion(self->model, self->data->kind, 0, self->data->Sick());
+}
+
+void PlayCowMilkingMotion(LargeAnimal* self) {
+    EnterCowMilkingQueueIdle(self);
+}
+
+void BeginCowHandFeeding(CowController* self) {
+    PlayCowActionMotion(self->display, self->animal->kind, 4, self->animal->Sick());
+    HandFeedLivestock(self->animal, self->item);
+}
+}
+#else
 #include "game/Field.h"
 #include "game/Virtual.h"
 
@@ -174,3 +264,4 @@ void FinishCowAnnoyanceReaction(void* self) {
     }
 }
 }
+#endif

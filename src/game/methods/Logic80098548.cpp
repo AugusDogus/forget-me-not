@@ -2,6 +2,10 @@
 #include "game/Task.h"
 #include "game/TextureBlocks.h"
 
+#ifdef AWL_HOST
+#include "game/states/ObjectFarm.h"
+typedef FarmRequest CropEvent;
+#else
 struct CropSave;
 
 struct CropPosition {
@@ -39,6 +43,8 @@ struct CropActor {
     u8 fieldA8[4];
     CropVisual visual;
 };
+
+#endif
 
 static const Vec defaultPosition = {0.0f, 0.0f, 0.0f};
 

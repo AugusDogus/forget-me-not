@@ -9,7 +9,13 @@ template <u32 bytes> struct EventBits : BitMask<bytes> {
         this->Clear();
     }
 
+#ifdef AWL_HOST
+    PriorityBit operator[](u32 index) {
+        return PriorityBit(PackedArray::operator[](index));
+    }
+#else
     PriorityBit operator[](u32 index);
+#endif
 
     void Set(u32 index, bool enabled = true) {
         (*this)[index].Assign(enabled);

@@ -1,5 +1,9 @@
 #include "game/Memory.h"
 #include "game/Field.h"
+#include "game/List.h"
+#ifdef AWL_HOST
+#include "game/RouteSearch.h"
+#endif
 
 extern "C" {
 extern u8 lbl_8031568C[];
@@ -30,7 +34,11 @@ struct EffectVoice : EffectLink {
     u32 id;
     u32* output;
 
+#ifdef AWL_HOST
+    void* operator new(size_t, const char* file, s32 line) throw() {
+#else
     void* operator new(size_t, const char* file, s32 line) {
+#endif
         return AllocateRingBufferSlot(lbl_8031568C, file, line);
     }
 
@@ -91,11 +99,19 @@ struct SequenceVoice : SequenceLink {
     u8 active;
     u8 pad35;
     u8 field36;
+#ifdef AWL_HOST
+    void* field38;
+#else
     u32 field38;
+#endif
     u8 field3C;
     u32 field40;
 
+#ifdef AWL_HOST
+    void* operator new(size_t, const char* file, s32 line) throw() {
+#else
     void* operator new(size_t, const char* file, s32 line) {
+#endif
         return AllocateRingBufferSlot(lbl_803156BC, file, line);
     }
 
@@ -131,6 +147,11 @@ SequenceVoice::~SequenceVoice() {
 }
 
 extern "C" {
+#ifdef AWL_HOST
+extern const u32 AwlEffectVoiceSize = sizeof(EffectVoice);
+extern const u32 AwlSequenceVoiceSize = sizeof(SequenceVoice);
+#endif
+
 EffectVoice* CreateSoundEffectVoice(void* self, u16 effect, u32* out) {
     EffectVoice* voice = new ("SoundControlManager.cpp", 1933) EffectVoice(effect, out);
     if (voice) {
@@ -142,7 +163,7 @@ EffectVoice* CreateSoundEffectVoice(void* self, u16 effect, u32* out) {
 SequenceVoice* CreateSequenceVoice(u8* self, SequenceInfo* info, u32* out) {
     SequenceVoice* voice = new ("SoundControlManager.cpp", 2024) SequenceVoice(info, out);
     if (voice) {
-        AppendSequenceVoice(self + 0x2C, voice);
+        AppendSequenceVoice(self + sizeof(IntrusiveList<void>), voice);
     }
     return voice;
 }
@@ -155,6 +176,25 @@ EmitterVoice* CreateEmitterVoice(void* self, u16 effect, u32* out) {
     return voice;
 }
 
+#ifdef AWL_HOST
+void CompleteRouteSearch(RouteSearch* self) {
+    RouteQueue* path = self->Queue(1);
+    self->path.Reset();
+    for (u32 i = 0; i < path->count; ++i) {
+        self->path.Append(path->At(i).point);
+    }
+    self->ClearBranches();
+    self->result = 1;
+}
+
+u32 FindPathNodeOffsetIndex(PathBlocks<u32>* self, const RouteStep& node, u8 reverse) {
+    for (u32 i = 0; i < self->count; ++i) {
+        u32 index = reverse ? self->count - 1 - i : i;
+        if (self->At(index) == node.point) return index;
+    }
+    return self->count + 1;
+}
+#else
 void ClearPathNodeOffsetBlocks(void*);
 void ClearPathRecordBlocks(void*);
 const u32* GetPathEntry(void*, u32);
@@ -195,4 +235,5 @@ u32 FindPathNodeOffsetIndex(void* self, const u32* node, bool reverse) {
     }
     return Field<u32>(self, 8) + 1;
 }
+#endif
 }

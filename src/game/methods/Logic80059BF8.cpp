@@ -7,6 +7,28 @@
 #include "game/SavedPositions.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentRoute.h"
+
+extern "C" {
+void SetResidentRoomAndPosition(Resident*, s32, const Vec&, bool);
+
+void PlaceResidentAtLocation(Resident* self, s32 location) {
+    const u32 map = MapForLocation(location);
+    const s32 room = RoomForMap(map);
+    IdMapController selection = {};
+    SetRouteMap(&selection, map);
+    if (!selection.resource) return;
+    ReleaseResidentMapKey(self);
+    const u32 key = selection.Select(location, &AwlResidentMapHistory());
+    const u32 offset = FindRoutePointOffset(&selection, key);
+    if (offset % sizeof(PathNode) || offset / sizeof(PathNode) >= selection.resource->nodeCount) return;
+    const Vec point = selection.NodeAt(offset)->Position();
+    ReserveResidentMapKey(self, map, key);
+    SetResidentRoomAndPosition(self, room, point, true);
+}
+}
+#else
 extern "C" {
 extern void* gSceneController;
 extern const ContactTarget lbl_8024EF20;
@@ -83,3 +105,4 @@ extern "C" void PlaceResidentAtLocation(Resident* self, s32 location) {
     ReserveResidentMapKey(self, map, key);
     SetPosition(self, room, point, true);
 }
+#endif

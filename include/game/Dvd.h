@@ -40,6 +40,12 @@ private:
 public:
     DvdFile(char* name, s32 priority);
     u32 Size() const { return alignedSize; }
+#ifdef AWL_HOST
+    // DVD transfers are cache-line padded. Disc-format offsets use the file length.
+    u32 DataSize() const { return info.length; }
+    bool IsOpen() const { return open; }
+    s32 ReadArchive(void* dest, const char* path);
+#endif
     void SetCallback(DvdCallback* value) { callback = value; }
     bool Open(char* name);
     bool Close();

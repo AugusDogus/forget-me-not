@@ -32,6 +32,10 @@ GXTexRegionCallback GXSetTexRegionCallback(GXTexRegionCallback callback);
 void GXInitTlutRegion(GXTlutRegion* region, u32 addr, GXTlutSize size);
 GXTlutRegionCallback GXSetTlutRegionCallback(GXTlutRegionCallback callback);
 void GXInvalidateTexRegion(const GXTexRegion* region);
+#ifdef AWL_HOST
+void AWLGDSetTexture(GXTexMapID map, const void* data, u16 width, u16 height, u32 format, GXBool mipmap);
+void AWLGDLoadTlut(const void* data, GXTlutFmt format, u16 entries);
+#endif
 
 #ifdef __cplusplus
 }

@@ -10,7 +10,9 @@ extern void* gRuntimeState;
 Digsite::~Digsite() {}
 Storage::~Storage() {}
 Inventory::~Inventory() {}
+#ifndef AWL_HOST
 Cooking::~Cooking() {}
+#endif
 Breeding::~Breeding() {}
 
 Inventory::Inventory() : group(tabs, 7) {

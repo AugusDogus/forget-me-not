@@ -12,6 +12,9 @@ SaveDataManager::~SaveDataManager() {
 
 void SaveDataManager::Peek(void* data, u32 length) {
     switch (mode) {
+#ifdef AWL_HOST
+    case Rejected:
+#endif
     case Measure:
         break;
     case Write:

@@ -1,9 +1,13 @@
 #ifndef WLP2_STATES_ROOMOBJECTFACILITY_H
 #define WLP2_STATES_ROOMOBJECTFACILITY_H
 
-#include "game/State.h"
+#include "game/FacilityState.h"
 
+#ifdef AWL_HOST
+struct RoomObjectFacility : FacilityObject {
+#else
 struct RoomObjectFacility : StateObject<0xD4> {
+#endif
     s32 fn_3_11D68();
     s32 fn_3_11D6C(StateEvent*);
     s32 fn_3_11D74(StateEvent*);

@@ -1,8 +1,17 @@
 #include "game/ActorModel.h"
 #include "game/Task.h"
 #include "game/VectorMath.h"
+#ifdef AWL_HOST
+#include "game/FieldActor.h"
+#include "game/Memory.h"
+#include "sdk/modules.h"
+extern "C" s32 SetActorLocation(ItemGroup59&, s32, Vec*);
+#endif
 
 namespace Hybrid {
+#ifdef AWL_HOST
+typedef PositionedActor MapObject;
+#else
 struct Interaction {
     virtual ~Interaction() {}
 
@@ -41,6 +50,7 @@ struct MapObject : Link<0>, Link<1>, Link<2> {
     MapObject(s32 first, s32 second, s32 third);
     virtual ~MapObject();
 };
+#endif
 
 struct Character {
     u8 data[0x10];
@@ -161,8 +171,13 @@ struct Plant : MapObject, Task {
     s32 EndUpdate(u32 events);
     s32 LateUpdate(u32 events);
     s32 Draw(u32 events);
+#ifdef AWL_HOST
+    s32 Receive(ItemMessage*);
+    void GetTarget(TargetId*);
+#else
     s32 Interact(u32 events);
     void GetIds(s32* out);
+#endif
 
     Character* character;
     s32 fieldC0;
@@ -180,11 +195,22 @@ struct Plant : MapObject, Task {
 Plant::Plant()
     : MapObject(39, 1, 0), character(FindSelectedResidentModel(gResidentManager, 38, 0)), location(start),
       direction(forward), fieldE0(0), fieldE4(0) {
+#ifdef AWL_HOST
+    SetActorLocation(*this, 13, &location);
+    CopyVector(&this->ItemGroup59::direction, &direction);
+#else
     SetRoom(13, &location);
     CopyVector(&heading, &direction);
+#endif
     SetActorDisplayExpression(character, 0);
     EnterHybridPlantState(this, 0);
 }
 
 Plant::~Plant() {}
 } // namespace Hybrid
+
+#ifdef AWL_HOST
+extern "C" Task* AwlCreateRoomActor39() {
+    return new ("RoomObject.cpp", 472) Hybrid::Plant;
+}
+#endif

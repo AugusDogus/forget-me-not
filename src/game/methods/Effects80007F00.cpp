@@ -1,5 +1,19 @@
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/MapItemEntity.h"
+#include "game/Scene.h"
+
+s32 MapItemEntity::LateUpdate(u32) {
+    if (data->room == gSceneController->currentMode) gTasks->DrawQueue::Register(this, 0x2006);
+    return 0;
+}
+
+s32 StoredItem::LateUpdate(u32) {
+    if (data->room == gSceneController->currentMode) gTasks->DrawQueue::Register(this, 0x2006);
+    return 0;
+}
+#else
 extern "C" {
 void RegisterDrawTask(s32, void*, s32);
 extern u8* gSceneController;
@@ -33,3 +47,4 @@ u8* QueueStoredItemDraw(u8* self) {
     return value;
 }
 }
+#endif

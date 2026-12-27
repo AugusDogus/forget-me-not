@@ -11,6 +11,10 @@ void SetMapWaterColor(void*, GXColor color) {
 }
 }
 
+#ifdef AWL_HOST
+#include "game/MessagePlayer.h"
+#include "game/TextBuffer.h"
+#else
 struct MessageBuffer {
     void* vtable;
     u32 capacity;
@@ -18,18 +22,35 @@ struct MessageBuffer {
 };
 
 typedef void (*MessageCallback)(u32);
+#endif
 
 extern "C" {
 const u8* GetMessageText(void*, u32, u32);
 void ResetMessageFormat(void*);
 u32 MeasureFormattedMessageBytes(void*, const u8*);
 u8* FormatMessageIntoBuffer(void*, u8*, const u8*);
+#ifndef AWL_HOST
 u8* GetTextBufferData(const MessageBuffer*);
 void ConstructSizedTemporaryTextBuffer(MessageBuffer*, u32);
 void DestroyTemporaryTextBuffer(MessageBuffer*, s16);
+#endif
 void StartMessagePlayback(void*, const u8*, MessageCallback, u8, f32);
 extern void* gMessageBank;
 
+#ifdef AWL_HOST
+void FormatAndStartDialogueMessage(ConversationWindow* self, u32 group, u32 index, s32 option,
+                                    MessageCallback callback, u8 flags) {
+    DialogContents& dialog = self->dialog;
+    const u8* message = GetMessageText(gMessageBank, static_cast<u8>(group), index);
+    if (option >= 0) {
+        dialog.formatter.field64 = option;
+    }
+    TemporaryTextBuffer buffer(MeasureFormattedMessageBytes(&dialog.formatter, message));
+    u8* text = FormatMessageIntoBuffer(&dialog.formatter, buffer.data, message);
+    StartMessagePlayback(&dialog.playback, text, callback, flags, dialog.y);
+    ResetMessageFormat(&dialog.formatter);
+}
+#else
 void FormatAndStartDialogueMessage(u8* self, u32 group, u32 index, s32 option, MessageCallback callback, u8 flags) {
     u8 bank = group;
     const u8* message = GetMessageText(gMessageBank, bank, index);
@@ -43,16 +64,31 @@ void FormatAndStartDialogueMessage(u8* self, u32 group, u32 index, s32 option, M
     DestroyTemporaryTextBuffer(&buffer, -1);
     ResetMessageFormat(self + 0x64);
 }
+#endif
 }
 
 struct MessagePlayer;
 typedef bool (MessagePlayer::*MessageHandler)();
 
 extern "C" bool UpdateMessagePlayback(MessagePlayer* self) {
+#ifdef AWL_HOST
+    return (self->*self->state)();
+#else
     return (self->*Field<MessageHandler>(self, 0x23C))();
+#endif
 }
 
 extern "C" bool InvokeMessagePlaybackCallback(Message* self, const u8* token) {
+#ifdef AWL_HOST
+    if (self->Unhandled(token)) {
+        return true;
+    }
+    MessagePlayer* playback = static_cast<MessagePlayer*>(self);
+    if (playback->callback) {
+        playback->callback(self->Argument(token, 0));
+    }
+    return false;
+#else
     typedef void (*Callback)(u32);
 
     if (!self->Unhandled(token)) {
@@ -63,8 +99,32 @@ extern "C" bool InvokeMessagePlaybackCallback(Message* self, const u8* token) {
         return false;
     }
     return true;
+#endif
 }
 
+#ifdef AWL_HOST
+
+extern "C" {
+void ClearTextBuffer(MenuLine*);
+void UpdateAgcWindowTransition(MenuFrame*);
+
+void UpdateChoiceMenu(ChoiceMenu* menu) {
+    menu->state->update(menu);
+}
+
+void DrawChoiceMenu(ChoiceMenu* menu) {
+    menu->state->draw(menu);
+}
+
+void UpdateChoiceMenuClosing(ChoiceMenu* menu) {
+    UpdateAgcWindowTransition(menu->panel);
+    if (menu->panel->state == MenuFrame::Closed) {
+        ClearTextBuffer(&menu->text);
+        menu->state = choiceMenuStateHandlers;
+    }
+}
+}
+#else
 struct MessageWindow;
 typedef void (MessageWindow::*WindowHandler)();
 
@@ -91,7 +151,9 @@ void UpdateChoiceMenuClosing(u8* self) {
     }
 }
 }
+#endif
 
+#ifndef AWL_HOST
 struct CameraState {
     Vec eye;
     const Vec* target;
@@ -141,3 +203,4 @@ void TranslateOrbitCameraVertically(CameraState* self, f32 delta) {
     self->changed = true;
 }
 }
+#endif

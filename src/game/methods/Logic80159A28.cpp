@@ -6,8 +6,18 @@
 #include "game/Random.h"
 #include "game/Task.h"
 #include "game/VectorMath.h"
+#ifdef AWL_HOST
+#include "game/Memory.h"
+#include "game/WildlifeTask.h"
+#endif
 
+#ifdef AWL_HOST
+#include "game/WildlifeActor.h"
+#include "game/SaveGame.h"
+#include "game/EventInterpreter.h"
+#else
 namespace Wildlife {
+typedef s32 Clip;
 
 struct EventTarget {
     virtual ~EventTarget() {}
@@ -96,7 +106,7 @@ struct Motion {
     s32 mode;
     u32 state, previousState, phase;
     s32 timer, cooldown, angle;
-    Vec heading, location, target, offset;
+    Vec heading, location, target, nextHeading;
     u32 field60;
     u8 variant, alternate;
 };
@@ -124,21 +134,27 @@ struct Actor : PositionedActor, Task {
     Object* collision;
 };
 
+} // namespace Wildlife
+#endif
+
+namespace Wildlife {
 struct OcclusionManager;
 
 extern "C" {
 extern const Vec wildlifeHomePositions[5];
+#ifndef AWL_HOST
 extern u8* gEventManager;
+#endif
 extern OcclusionManager* gOcclusionManager;
 extern s32 lbl_80348878, lbl_8034887C;
 
 f64 atan2(f64, f64);
 AnimationBank* GetMotionSlots();
-s32 SelectLizardMotion(u8*, u32, u8);
-s32 SelectMouseMotion(u8*, u32);
-s32 SelectTanukiMotion(u8*, u32, u8, u8);
-s32 SelectTurtleMotion(u8*, u32, u8);
-s32 SelectOwlMotion(u8*, u32);
+Clip SelectLizardMotion(u8*, u32, u8);
+Clip SelectMouseMotion(u8*, u32);
+Clip SelectTanukiMotion(u8*, u32, u8, u8);
+Clip SelectTurtleMotion(u8*, u32, u8);
+Clip SelectOwlMotion(u8*, u32);
 void CreateCharacterModel(Model*, s32, s32);
 void ReleaseCharacterModel(Model*);
 f32 GetCharacterModelScale(s32);
@@ -149,7 +165,16 @@ void RegisterActorShadowDraw(Model*);
 bool IsWildlifeVisible(Actor*);
 void UpdateWildlifeBehavior(Actor*);
 u8 GetWildlifeTextureFrame(Actor*, Motion*);
+#ifdef AWL_HOST
+void StartModelMotionSequence(Animation*, ActorModel**, AnimationBank*, Clip, void*);
+void ConstructMotionSequence(Animation*);
+void ReleaseMotionModels(Animation*);
+s32 SetActorPosition(ItemGroup59*, Vec*);
+s32 SetActorLocation(ItemGroup59*, s32, Vec*);
+void SetPetOrWildAnimalEyeExpression(TextureSequence*, s32, s32);
+#else
 void StartModelMotionSequence(Animation*, ActorModel**, AnimationBank*, s32, s32);
+#endif
 bool IsCurrentMotionFinished(Animation*);
 void UpdateMotionSequence(Animation*);
 bool AreBoundsVisible(OcclusionManager*, const Bounds*);
@@ -172,7 +197,7 @@ static inline s32 Mode(s32 species) {
     }
 }
 
-static inline void SelectClip(Actor* self, Motion& motion, s32& clip) {
+static inline void SelectClip(Actor* self, Motion& motion, Clip& clip) {
     // The field selects one of the five wildlife IDs 0x2C through 0x30.
     switch (motion.mode) {
     case 3:
@@ -194,7 +219,14 @@ static inline void SelectClip(Actor* self, Motion& motion, s32& clip) {
 }
 
 Actor::Actor(Species speciesId, s32 actorId)
+#ifdef AWL_HOST
+    : PositionedActor(actorId, 1, 0), species(speciesId), body() {
+    body.draw.character = &body;
+    ConstructMotionSequence(&animation);
+    SetPetOrWildAnimalEyeExpression(&texture, speciesId, 0);
+#else
     : PositionedActor(actorId, 1, 0), species(speciesId), texture(speciesId) {
+#endif
     active = true;
     Motion& m = motion;
     m.visible = true;
@@ -206,8 +238,13 @@ Actor::Actor(Species speciesId, s32 actorId)
     if (m.mode != 4) {
         m.location.y = gMapWorld->GroundHeight(&m.location);
     }
+#ifdef AWL_HOST
+    SetActorPosition(this, &m.location);
+    SetActorLocation(this, m.room, &m.location);
+#else
     ActorLink<2>::SetPosition(&m.location);
     ActorLink<2>::SetLocation(m.room, &m.location);
+#endif
     m.timer = 0;
     m.cooldown = 0;
     m.field02 = false;
@@ -236,15 +273,23 @@ Actor::Actor(Species speciesId, s32 actorId)
     }
     angle %= 360;
     m.angle = angle;
+#ifdef AWL_HOST
+    CopyVector(&direction, &m.heading);
+#else
     CopyVector(&transform.direction, &m.heading);
+#endif
     CreateCharacterModel(&body, species, 0);
     body.model->Pose()->flags = 0;
-    s32 clip;
+    Clip clip;
     SelectClip(this, m, clip);
     StartModelMotionSequence(&animation, &body.model, GetMotionSlots(), clip, 0);
+#ifdef AWL_HOST
+    ApplyAnimalEyeTexture(&texture, body.model, body.eyes);
+#else
     ApplyAnimalEyeTexture(&texture, body.model, body.palette);
+#endif
     CopyVector(&m.target, &origin);
-    CopyVector(&m.offset, &origin);
+    CopyVector(&m.nextHeading, &origin);
     object.ConfigureById(species);
     object.actor = this;
     object.Attach();
@@ -254,16 +299,31 @@ Actor::Actor(Species speciesId, s32 actorId)
 Actor::~Actor() {
     ReleaseCharacterModel(&body);
     object.Detach();
+#ifdef AWL_HOST
+    ReleaseMotionModels(&animation);
+#endif
 }
 
 extern "C" s32 PrepareWildlifeActorDraw(Actor* self, u32) {
+#ifdef AWL_HOST
+    if (IsActorControlledByEvent(&gEventManager->script, self->species))
+#else
     if (IsActorControlledByEvent(gEventManager + 0x60, self->species))
+#endif
         return 0;
+#ifdef AWL_HOST
+    f32 dx = self->direction.x;
+    f32 dz = self->direction.z;
+    f32 x = self->position.x;
+    f32 y = self->position.y;
+    f32 z = self->position.z;
+#else
     f32 dx = self->transform.direction.x;
     f32 dz = self->transform.direction.z;
     f32 x = self->transform.position.x;
     f32 y = self->transform.position.y;
     f32 z = self->transform.position.z;
+#endif
     f32 scale = GetCharacterModelScale(self->species);
     f32 angle = atan2(dx, dz);
     self->body.model->Pose()->SetEuler(0.0f, 57.29578f * angle, 0.0f);
@@ -289,3 +349,17 @@ extern "C" bool IsWildlifeVisible(Actor* self) {
     return AreBoundsVisible(gOcclusionManager, &bounds);
 }
 } // namespace Wildlife
+
+#ifdef AWL_HOST
+Task* WildlifeTask::CreateActor(s32 species, s32 id) {
+    actor = new ("SceneWorldMap.cpp", 148) Wildlife::Actor(static_cast<Wildlife::Species>(species), id);
+    return actor;
+}
+
+void WildlifeTask::SetActive(bool value) {
+    if (!actor->motion.visible) {
+        actor->active = value;
+        actor->object.enabled = value;
+    }
+}
+#endif

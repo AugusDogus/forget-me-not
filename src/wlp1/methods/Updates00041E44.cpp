@@ -45,8 +45,12 @@ void ShutdownMoviePlayer() {
 void StopMoviePlayback() {
     if (moviePlayer.open && moviePlayer.state != MoviePlayer::Stopped) {
         moviePlayer.state = moviePlayer.internalState = MoviePlayer::Stopped;
+#ifdef AWL_HOST
+        VISetPostRetraceCallback(lbl_2_bss_AD0);
+#else
         // This module imports the post-retrace setter under the pre-retrace name.
         VISetPreRetraceCallback(lbl_2_bss_AD0);
+#endif
         if (!moviePlayer.preload) {
             DVDCancel(&moviePlayer.file.cb);
             CancelMovieReadThread();

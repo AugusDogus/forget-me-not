@@ -46,9 +46,9 @@ extern u8 lbl_803156EC[];
 void AllocateMonoStream(STMControlMono*, s32, void*);
 void ApplyMonoStreamMix(void*);
 bool PrimeMonoStream(STMControlMono*, bool);
-u32 RefillMonoStream(void*, u32, void*, u32, u32);
+u32 RefillMonoStream(void*, u32, void*, u32, uaddr);
 u32 sndStreamAllocEx(u8, void*, u32, u32, u8, u8, u8, u8, u8, u8, u32,
-                     u32 (*)(void*, u32, void*, u32, u32), u32, void*);
+                     u32 (*)(void*, u32, void*, u32, uaddr), uaddr, void*);
 void sndStreamFree(u32);
 void sndStreamDeactivate(u32);
 bool sndStreamActivate(u32);
@@ -161,6 +161,41 @@ struct STMControlMono : ListNode<STMControlMono>, DvdCallback {
     }
 };
 
+#ifdef AWL_HOST
+extern "C" const u32 AwlMonoStreamSize = sizeof(STMControlMono);
+
+extern "C" void AwlSetMonoStreamPan(STMControlMono* stream, u8 value) {
+    stream->pan = value;
+    stream->Mix();
+}
+
+extern "C" void ApplyMonoStreamMix(void* stream) {
+    static_cast<STMControlMono*>(stream)->Mix();
+}
+
+extern "C" bool AwlMonoStreamFinished(const STMControlMono* stream) {
+    return stream->state == STREAM_IDLE || stream->state == STREAM_FAILED;
+}
+
+extern "C" void SetAllStreamChannelVolumes(StreamList* group, u8 volume) {
+    for (ListNode<STMControlMono>* node = group->head.next; node != &group->tail; node = node->next) {
+        node->value->volume = volume;
+        node->value->Mix();
+    }
+}
+
+extern "C" void EnableStreamLooping(StreamList* group) {
+    for (ListNode<STMControlMono>* node = group->head.next; node != &group->tail; node = node->next) {
+        node->value->loop = true;
+    }
+}
+
+extern "C" void AbortMonoStream(STMControlMono* stream) {
+    StopMonoStream(stream);
+    stream->error = true;
+}
+#endif
+
 inline void StreamList::StartReady() {
     ListNode<STMControlMono>* first = head.next;
     ListNode<STMControlMono>* end = &tail;
@@ -197,7 +232,11 @@ bool AreAllStreamChannelsNonIdle(StreamList* self) {
     bool ready = false;
     for (ListNode<STMControlMono>* node = self->head.next; node != end; node = node->next) {
         ready = true;
+#ifdef AWL_HOST
+        if (AwlMonoStreamFinished(node->value)) {
+#else
         if (node->value->state == STREAM_IDLE) {
+#endif
             return false;
         }
     }
@@ -264,7 +303,11 @@ STMControlMono::STMControlMono(char* path, StreamList* owner, DspHeader* dsp, s1
     if (!output) {
         output = &stream;
     }
+#ifdef AWL_HOST
+    if (!file.IsOpen()) {
+#else
     if (!Field<bool>(&file, 0x54)) {
+#endif
         state = STREAM_FAILED;
         error = true;
         return;
@@ -280,6 +323,15 @@ STMControlMono::~STMControlMono() {
 }
 
 extern "C" void AllocateMonoStream(STMControlMono* self, s32 size, void* buffer) {
+#ifdef AWL_HOST
+    if (!self->file.IsOpen() || size <= 0 ||
+        self->file.DataSize() <= 0x40 + self->channels * sizeof(DspHeader)) {
+        self->state = STREAM_FAILED;
+        self->error = true;
+        *self->output = 0xFFFFFFFF;
+        return;
+    }
+#endif
     if (!self->externalBuffer) {
         delete[] self->buffer;
     } else {
@@ -305,7 +357,7 @@ extern "C" void AllocateMonoStream(STMControlMono* self, s32 size, void* buffer)
     u32 flags = self->header->format == 0 ? 0x30001 : 0x30000;
     *self->output = self->stream = sndStreamAllocEx(
         255, self->buffer, self->samples, self->header->rate, self->volume, self->pan, 0, 0, 0, 0,
-        flags, RefillMonoStream, reinterpret_cast<u32>(self), NULL);
+        flags, RefillMonoStream, reinterpret_cast<uaddr>(self), NULL);
     if (self->stream == 0xFFFFFFFF) {
         self->state = STREAM_FAILED;
         self->error = true;
@@ -316,7 +368,7 @@ extern "C" void AllocateMonoStream(STMControlMono* self, s32 size, void* buffer)
     }
 }
 
-extern "C" u32 RefillMonoStream(void*, u32 len1, void*, u32 len2, u32 user) {
+extern "C" u32 RefillMonoStream(void*, u32 len1, void*, u32 len2, uaddr user) {
     u32 played = len1 + len2;
     STMControlMono* self = reinterpret_cast<STMControlMono*>(user);
     if (self->state == STREAM_STOPPING) {
@@ -404,6 +456,11 @@ static inline void StartList(STMControlMono* self) {
 
 extern "C" bool PrimeMonoStream(STMControlMono* self, bool activate) {
     switch (self->state) {
+#ifdef AWL_HOST
+    case STREAM_FAILED:
+        // The silent host cannot allocate a voice. Avoid issuing a DVD read.
+        return false;
+#endif
     case STREAM_READY:
         if (activate) {
             StartList(self);
@@ -433,6 +490,9 @@ extern "C" bool ActivateMonoStream(STMControlMono* self) {
 }
 
 extern "C" bool StopMonoStream(STMControlMono* self) {
+#ifdef AWL_HOST
+    if (self->stream == 0xFFFFFFFF) return true;
+#endif
     BOOL enabled = OSDisableInterrupts();
     self->volume = 0;
     self->Mix();

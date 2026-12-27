@@ -7,6 +7,30 @@
 #include "game/State.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/FieldActor.h"
+#include "game/PetController.h"
+union MotionVector {
+    Vec vector;
+    f32 component[3];
+};
+
+struct ActorMoveRequest {
+    s32 room;
+    MotionVector position;
+    MotionVector direction;
+    bool active;
+};
+
+struct ActorJumpRequest {
+    MotionVector destination;
+    MotionVector delta;
+    f32 distance;
+};
+struct SmallResidentSlot;
+typedef PositionedActor MotionActorBase;
+typedef SmallResidentSlot MotionModel;
+#else
 struct ActorLocations {
     u8 data[0x11CC8];
     s32 carried;
@@ -70,6 +94,7 @@ struct MotionModel {
     u8 data[0xC];
     void* handle;
 };
+#endif
 
 // The actor owns an inline LinkedMapObject whose pose points back to its base.
 struct MotionCollider : MapObjectBase {
@@ -81,6 +106,9 @@ struct MotionCollider : MapObjectBase {
     virtual Vec* Position();
     virtual Vec* Heading();
     virtual void Matrices(Mtx, Mtx);
+#ifdef AWL_HOST
+    virtual s32 ContactActorId() const { return pose->id; }
+#endif
     MotionActorBase* pose;
 };
 
@@ -92,8 +120,13 @@ struct MotionActor : MotionActorBase, Task {
     virtual s32 EndUpdate(u32);
     virtual s32 LateUpdate(u32);
     virtual s32 Draw(u32);
+#ifdef AWL_HOST
+    virtual s32 Receive(ItemMessage*);
+    virtual void GetTarget(TargetId*);
+#else
     virtual s32 OnEvent(StateEvent*);
     virtual s32 Interact(void*);
+#endif
 
     s32 id;
     MotionModel* model;
@@ -114,6 +147,12 @@ struct MotionActor : MotionActorBase, Task {
     u32 delay;
     u32 interval;
     u8 choice;
+#ifdef AWL_HOST
+    s32 sender;
+    ActorMoveRequest move;
+    ActorJumpRequest jump;
+    PetArc jumpMotion;
+#else
     s32 field18C;
     s32 field190;
     Vec point;
@@ -129,6 +168,7 @@ struct MotionActor : MotionActorBase, Task {
     bool active;
     s32 elapsed;
     s32 duration;
+#endif
     u32 timer;
     s32 animation;
     s32 mode;
@@ -159,6 +199,16 @@ struct MotionActor : MotionActorBase, Task {
     }
 };
 
+#ifdef AWL_HOST
+struct SimpleMotion : MotionActor {
+    SimpleMotion* Motion() { return this; }
+    void Restore();
+    void Play(s32 clip, f32 speed, bool force = false);
+    void SetMode(s32 mode);
+    void Enter(s32 mode, s32 clip);
+};
+#endif
+
 struct MotionStateEntry {
     s32 (MotionActor::*enter)(s32);
     s32 (MotionActor::*update)(u32);
@@ -169,8 +219,9 @@ struct MotionStateEntry {
 
 extern "C" {
 extern MotionStateEntry lbl_802C80C0[];
-extern ActorLocations* gSaveGame;
+#ifndef AWL_HOST
 s32 SetActorLocation(ActorLink<2>&, s32, const Vec*);
+#endif
 }
 
 #endif

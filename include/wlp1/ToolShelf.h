@@ -4,12 +4,21 @@
 #include "game/ConsoleElement.h"
 #include "game/Directions.h"
 #include "game/ToolRack.h"
+#ifdef AWL_HOST
+#include "game/ConsoleMenu.h"
+#include "game/FrameSelection.h"
+#include "game/IconElement.h"
+#include "game/MenuTab.h"
+#endif
 
 struct MenuRequest;
 struct ToolShelf;
 struct SeedMaker;
 struct SeedShelf;
 
+#ifdef AWL_HOST
+typedef MenuDialog ShelfDialog;
+#else
 struct ShelfDialog {
     ShelfDialog();
     virtual ~ShelfDialog();
@@ -23,6 +32,7 @@ struct ShelfDialog {
 
     u8 data[0x1C];
 };
+#endif
 
 struct ShelfWidget : ConsoleElement {
     virtual void SetPosition(const Point*);
@@ -30,6 +40,11 @@ struct ShelfWidget : ConsoleElement {
     virtual void SetDepth(f32);
 };
 
+#ifdef AWL_HOST
+typedef ConsoleItem MenuPicture;
+typedef IconElement MenuArrow;
+typedef NamedLabel ShelfLabel;
+#else
 struct MenuText {
     MenuText();
     ~MenuText();
@@ -93,9 +108,11 @@ struct MenuTab : ShelfWidget {
     MenuTab();
     ~MenuTab();
     u8 data[0x64 - 8];
-    u8 active;
+    u8 selected;
     u8 tail[0x84 - 0x65];
 };
+typedef MenuLabel ShelfLabel;
+#endif
 
 namespace ToolShelfMenu {
 enum Message {
@@ -111,7 +128,7 @@ enum Message {
 }
 
 struct ShelfPlayer {
-    s32 heldItem;
+    s32 item;
     s32 carried;
 };
 
@@ -154,7 +171,7 @@ struct SeedShelf : Task, virtual ShelfDialog {
 
     MenuPicture icons[12];
     MenuPicture cursor, background;
-    MenuLabel label;
+    ShelfLabel label;
     ShelfNumber models[12];
     ShelfSlot slots[12];
     ShelfSlot* entries;
@@ -182,7 +199,7 @@ struct ToolShelf : Task, virtual ShelfDialog {
     static const s32 EntryCount = ToolRack::Count + 1;
     MenuPicture backgrounds[2];
     MenuTab tools[ToolRack::Count];
-    MenuLabel cursor;
+    ShelfLabel cursor;
     MenuArrow left, right;
     ShelfEntry entries[EntryCount];
     ShelfEntry* table;
@@ -205,6 +222,19 @@ extern u8 __vt__8AgcFrame[];
 extern Agc toolShelfGraphics;
 void SelectFrame_Wlp1_2BD74(AgcFrameSlot*, u32);
 
+#ifdef AWL_HOST
+extern AgcKeys<70> frameKeys_Wlp1_2C78;
+struct ShelfFrame {
+    enum { FirstTool = 2, FirstArrow = FirstTool + ToolRack::Count, FirstTab = FirstArrow + 2 };
+
+    void Position(u32 index, Point& point) {
+        const AgcKey& key = frameKeys_Wlp1_2C78.entries[index];
+        const AgcFrameData* frame = toolShelfGraphics.Frame(key.root, key.group, key.frame);
+        point.x = frame->x;
+        point.y = frame->y;
+    }
+};
+#else
 struct ShelfFrameData {
     void* table;
     Agc* resource;
@@ -215,6 +245,7 @@ struct ShelfFrameData {
     ShelfFrameData(Agc* agc)
         : table(consoleAgcNodeVtable), resource(agc), position(origin), scale(unitScaleVector) {}
 };
+#endif
 
 extern "C" {
 void InitializeToolShelfWidgets(ToolShelf*);

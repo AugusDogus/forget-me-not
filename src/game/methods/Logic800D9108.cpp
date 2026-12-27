@@ -1,24 +1,20 @@
+#include "game/Preload.h"
 #include "game/Screen.h"
 #include "game/SkyTasks.h"
 #include "game/TevSetup.h"
 #include "dolphin/gx/GXVert.h"
 #include "dolphin/mtx.h"
 
-struct PreloadGroups;
-
-struct SkyTexture {
-    u8 data[0x14];
-    GXTexObj object;
-};
-
 extern "C" {
 void GXSetNumChans(u8 count);
 void GXSetChanCtrl(GXChannelID, GXBool, GXColorSrc, GXColorSrc, u32, GXDiffuseFn, GXAttnFn);
 void GXSetChanMatColor(GXChannelID, GXColor);
-SkyTexture* GetPreloadedTexture(PreloadGroups*, s32 group, s32 index);
-void BindPreloadedTexture(SkyTexture*, GXTexMapID);
-extern PreloadGroups* gPreloadManager;
+#ifdef AWL_HOST
+// GYWEE9 lbl_8034ABD4 is shared with SunRays::Tip.
+extern const f32 moonGlowRadius = 60.0f;
+#else
 extern const f32 moonGlowRadius;
+#endif
 extern const f32 moonRadius = 15.0f;
 static const s32 flareOffsets[13] = {
     -111, 84, 93, 100, 136, 168, 216, 239, 245, 252, 283, 341, 392,
@@ -81,10 +77,10 @@ s32 SunFlare::Draw(u32) {
     for (u32 i = 0; i < 13; ++i) {
         f32 x = centerX + dx * (flareOffsets[i] - 168) / 168.0f;
         f32 y = centerY + dy * (flareOffsets[i] - 168) / 168.0f;
-        SkyTexture* texture = GetPreloadedTexture(gPreloadManager, 4, i + 1);
+        PreloadTexture* texture = GetPreloadedTexture(gPreloadManager, 4, i + 1);
         BindPreloadedTexture(texture, GX_TEXMAP0);
-        int width = GXGetTexObjWidth(&texture->object);
-        int height = GXGetTexObjHeight(&texture->object);
+        int width = GXGetTexObjWidth(&texture->texture);
+        int height = GXGetTexObjHeight(&texture->texture);
         GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         f32 right, top, left;
         left = x - width;

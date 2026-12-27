@@ -8,6 +8,19 @@
 #include "dolphin/gx/GXTev.h"
 #include "dolphin/gx/GXTransform.h"
 
+#ifdef AWL_HOST
+#include "game/AgcWindow.h"
+
+extern "C" {
+extern Agc* gWindowAtlas;
+
+void DrawAgcWindowIfVisible(AgcWindow* self) {
+    if (self->visible) {
+        self->Draw(gWindowAtlas);
+    }
+}
+}
+#else
 extern "C" {
 extern u8* gWindowAtlas;
 
@@ -26,6 +39,7 @@ struct AgcWindow {
     GXColor color;
     u32 root;
 };
+#endif
 
 extern "C" {
 void GXSetNumChans(u8 count);
@@ -101,7 +115,12 @@ void AgcWindow::Draw(Agc* atlas) {
     GXSetNumChans(1);
     GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE,
                   GX_AF_NONE);
+#ifdef AWL_HOST
+    GXColor tint = {u8(color >> 24), u8(color >> 16), u8(color >> 8), u8(color)};
+    GXSetChanMatColor(GX_COLOR0A0, tint);
+#else
     GXSetChanMatColor(GX_COLOR0A0, color);
+#endif
     GXSetCurrentMtx(GX_PNMTX0);
 
     AgcQuadData* center = atlas->Quad(root, 0, 0, 0);

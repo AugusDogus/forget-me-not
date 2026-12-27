@@ -6,8 +6,13 @@
 extern Vec triggerStart;
 extern Vec triggerEnd;
 extern void* gSceneController;
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#else
 extern void* gSaveGame;
 extern void* gRuntimeState;
+#endif
 
 MapWorld* gMapWorld;
 MapResources* gMapResources;
@@ -71,7 +76,11 @@ bool MapWorld::InObjectArea(s32 room, const Vec* point) {
     if (!gMapResources->Loaded(2)) {
         return false;
     }
+#ifdef AWL_HOST
+    if (gSaveGame->facility0) {
+#else
     if (Field<bool>(gSaveGame, 0x299A4)) {
+#endif
         return gMapResources->Data(2)->Contains(point, 2);
     }
     return false;
@@ -86,7 +95,11 @@ bool MapWorld::InFieldObstacles(s32 room, const Vec* point) {
     }
     u32 mask = 0;
     mask |= 0x80;
+#ifdef AWL_HOST
+    if (gSaveGame->facility0) {
+#else
     if (Field<bool>(gSaveGame, 0x299A4)) {
+#endif
         mask |= 2;
     }
     return gMapResources->Data(2)->Contains(point, mask);
@@ -99,6 +112,21 @@ bool MapWorld::MoveInField(Vec* result, const Vec* from, const Vec* to, u32 flag
     }
     u32 mask = 0;
     mask |= 1;
+#ifdef AWL_HOST
+    if (options & 0x40) {
+        mask |= 0x80;
+        if (gSaveGame->facility0) mask |= 2;
+    }
+    if (options & 0x100) mask |= 0x400;
+    if (options & 0x200) mask |= 0x1000;
+    if (gSaveGame->facility1) mask |= 4;
+    mask |= gSaveGame->facility2 ? 8 : 0x40;
+    if (gSaveGame->flag299A8) mask |= 0x10;
+    if (gSaveGame->flag299A9) mask |= 0x20;
+    if (gRuntimeState->field3F3) mask |= 0x100;
+    if (AwlFishingActive()) mask |= 0x200;
+    if (gSaveGame->calfAreaActive) mask |= 0x800;
+#else
     void* save = gSaveGame;
     void* state = gRuntimeState;
     if (options & 0x40) {
@@ -125,6 +153,7 @@ bool MapWorld::MoveInField(Vec* result, const Vec* from, const Vec* to, u32 flag
     if (Field<bool>(state, 0x3F3)) mask |= 0x100;
     if (Field<bool>(state, 0x3F1)) mask |= 0x200;
     if (Field<bool>(save, 0x299AF)) mask |= 0x800;
+#endif
     return gMapResources->Data(2)->Move(result, from, to, mask, flags, radius);
 }
 

@@ -4,6 +4,10 @@
 #include "game/Scene.h"
 
 struct FieldManager;
+#ifdef AWL_HOST
+#include "game/RideAnimal.h"
+typedef SaveGame GrassSave;
+#else
 struct GrassSave;
 
 struct GrassRecord {
@@ -44,6 +48,7 @@ struct RideAnimal {
     AnimalAction action;
     s32 previousState;
 };
+#endif
 
 extern "C" {
 GrassRecord* GetGrassPatchRecord(GrassSave*, u32);
@@ -58,7 +63,9 @@ void DrawActorModelNodes(ActorModel*);
 void SetGplInstanceTexture(GplInstance*, u32, TextureEntry*);
 void SetDisplayMatrixSlot(u32, const Mtx);
 TextureEntry* GetTexturePaletteEntry(TexturePalette*, u32);
+#ifndef AWL_HOST
 extern GrassSave* gSaveGame;
+#endif
 extern SceneController* gSceneController;
 extern const u8 lbl_8034A828;
 extern const u8 lbl_8034A829;
@@ -219,7 +226,11 @@ bool IsHorseBeingRidden(const RideAnimal* self) {
 
 u8 ShouldPauseRidingForScene(const RideAnimal* self) {
     if (IsHorseBeingRidden(self) == 1) {
+#ifdef AWL_HOST
+        u8 pause = gSceneController->current->id == 1;
+#else
         u8 pause = Field<s32>(gSceneController->current, 4) == 1;
+#endif
         if (pause == 1) {
             return 1;
         }

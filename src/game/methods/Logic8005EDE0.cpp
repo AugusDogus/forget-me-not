@@ -187,6 +187,10 @@ template <u32 Capacity> void LocationScores<Capacity>::Sort(u32 start, u32 end, 
 template struct LocationScores<32>;
 template struct LocationScores<16>;
 
+#ifdef AWL_HOST
+#include "game/ResidentTask.h"
+typedef ResidentTask Class_802A90A8;
+#else
 struct Class_802A90A8 {
     s32 type;
 
@@ -202,6 +206,8 @@ struct Class_802A90A8 {
 inline Class_802A90A8::~Class_802A90A8() {
     Field<Polymorphic<4> >(resident, 0x198).~Polymorphic();
 }
+
+#endif
 
 struct Class_802A908C : Class_802A90A8 {
     virtual ~Class_802A908C();

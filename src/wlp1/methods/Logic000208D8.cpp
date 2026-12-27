@@ -2,6 +2,67 @@
 #include "game/ScreenEffect.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#include "wlp1/OrderScreen.h"
+
+namespace OrderChoices {
+extern "C" {
+extern u8 padCopyStatus[];
+bool HandleOrderChoiceInput(OrderMenu*, u32, u32);
+bool HandleOrderQuantityInput(OrderMenu*, u32, u32);
+void AdjustEventMoneyBalance(void*, s32);
+
+s32 UpdateOrderMenuInput(OrderMenu* self) {
+    const u32 repeat = Field<u32>(padCopyStatus, 0xC);
+    const u32 pressed = Field<u32>(padCopyStatus, 8);
+    self->Dispatch();
+    const bool handled = self->HandleInput(repeat, pressed);
+    if ((self->depth || !handled) && HandleOrderQuantityInput(self, repeat, pressed) &&
+        HandleOrderChoiceInput(self, repeat, pressed)) {
+        HandleOrderMenuNavigation(self, repeat, pressed);
+    }
+    return 0;
+}
+
+s32 FinishOrderMenuExit(OrderMenu* self) {
+    if (gScreenEffects->fade.IsFading()) return 0;
+    RefreshOrderMenuBalance(self);
+    gSaveGame->orderSelection = self->active;
+    gSaveGame->money.amount = self->balance.amount;
+    gRuntimeState->field04 = self->next.scene;
+    gRuntimeState->field08 = self->next.mode;
+    gRuntimeState->field0C = self->next.field08;
+    gRuntimeState->coordinates.x = self->next.timer;
+    gRuntimeState->coordinates.y = self->next.field10;
+    gRuntimeState->coordinates.z = self->next.field14;
+    self->finished = true;
+    self->mode = 6;
+    return 1;
+}
+
+void InitializeOrderMenuBalance(OrderMenu* self) {
+    RefreshOrderMenuSlots(self);
+    self->initialBalance.amount = gSaveGame->money.amount;
+    // The saved balance already includes deductions for orders still on this form.
+    AdjustEventMoneyBalance(&self->initialBalance, -CalculateOrderBalanceDelta(self));
+    RefreshOrderMenuBalance(self);
+}
+
+s32 CalculateOrderBalanceDelta(OrderMenu* self) {
+    s32 total = 0;
+    if (self->itemSlot.occupied) total -= self->itemSlot.value;
+    if (self->named.occupied) total -= self->named.value;
+    for (s32 i = 0; i < 3; ++i) {
+        if (self->models[i].occupied) total -= self->models[i].value;
+    }
+    if (self->product.occupied) total -= self->product.value;
+    return total;
+}
+}
+} // namespace OrderChoices
+#else
 struct InventoryInput : VirtualSlots<0, 0x14> {
     virtual void Update() = 0;
     virtual u8 HandleInput(u32 pressed, u32 buttons) = 0;
@@ -109,3 +170,4 @@ s32 CalculateOrderBalanceDelta(u8* self) {
     return total;
 }
 }
+#endif

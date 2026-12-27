@@ -1,6 +1,9 @@
 #include "game/CameraPreset.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/FieldView.h"
+#else
 struct OrbitView {
     OrbitView();
     CameraPreset settings;
@@ -25,6 +28,8 @@ extern OrbitView* gFieldView;
 void ApplyOrbitCameraSettings(OrbitView*, const CameraPreset*);
 void UpdateOrbitCameraView(OrbitView*);
 }
+
+#endif
 
 static const f32 RADIANS = 0.017453292f;
 
@@ -63,6 +68,15 @@ PanView::PanView() : Singleton<PanView, &gPanView>(this), mode(0), offset(ZeroOf
 }
 
 PanView::~PanView() {}
+
+#ifdef AWL_HOST
+#include "game/Memory.h"
+#include "sdk/modules.h"
+
+extern "C" Task* AwlCreatePanView(const char* source, int line) {
+    return new (source, line) PanView;
+}
+#endif
 
 extern "C" void UpdatePanCameraView(PanView* camera) {
     OrbitView* field = gFieldView;

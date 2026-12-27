@@ -1,10 +1,16 @@
-#include "game/Field.h"
+#include "game/PlayerFields.h"
+
+#ifdef AWL_HOST
+#include "game/FrameEvents.h"
+#endif
 
 extern "C" {
 
+#ifndef AWL_HOST
 extern void* gClock;
+#endif
 
-void TickPlayerItemUseTimer(void* self) { ++Field<u32>(self, 0x1368); }
+void TickPlayerItemUseTimer(void* self) { ++PLAYER_FIELD(self, timer, u32, 0x1368); }
 
 void fn_8003312C() {}
 
@@ -12,7 +18,7 @@ void fn_800333F8() {}
 
 void fn_800333FC() {}
 
-void TickPlayerItemPickupTimer(void* self) { ++Field<u32>(self, 0x1368); }
+void TickPlayerItemPickupTimer(void* self) { ++PLAYER_FIELD(self, timer, u32, 0x1368); }
 
 void fn_800335A4() {}
 
@@ -20,11 +26,11 @@ void fn_800336BC() {}
 
 void fn_80033708() {}
 
-void TickPlayerItemHandoffTimer(void* self) { ++Field<u32>(self, 0x1368); }
+void TickPlayerItemHandoffTimer(void* self) { ++PLAYER_FIELD(self, timer, u32, 0x1368); }
 
 void fn_800337C0() {}
 
-void TickPlayerTreeShakeTimer(void* self) { ++Field<u32>(self, 0x1368); }
+void TickPlayerTreeShakeTimer(void* self) { ++PLAYER_FIELD(self, timer, u32, 0x1368); }
 
 void fn_800339F4() {}
 
@@ -36,9 +42,9 @@ void fn_80033AB8() {}
 
 void fn_80033ABC() {}
 
-void ResetPlayerTreeShakeRetryTimer(void* self) { Field<u32>(self, 0x1368) = 0; }
+void ResetPlayerTreeShakeRetryTimer(void* self) { PLAYER_FIELD(self, timer, u32, 0x1368) = 0; }
 
-void TickPlayerTreeShakeRetryTimer(void* self) { ++Field<u32>(self, 0x1368); }
+void TickPlayerTreeShakeRetryTimer(void* self) { ++PLAYER_FIELD(self, timer, u32, 0x1368); }
 
 void fn_80033ADC() {}
 
@@ -48,9 +54,9 @@ void fn_800340B0() {}
 
 void fn_80034230() {}
 
-void ResetPlayerShortcutHoldTimer(void* self) { Field<u32>(self, 0x1368) = 0; }
+void ResetPlayerShortcutHoldTimer(void* self) { PLAYER_FIELD(self, timer, u32, 0x1368) = 0; }
 
-void TickPlayerShortcutHoldTimer(void* self) { ++Field<u32>(self, 0x1368); }
+void TickPlayerShortcutHoldTimer(void* self) { ++PLAYER_FIELD(self, timer, u32, 0x1368); }
 
 void fn_80034314() {}
 
@@ -102,11 +108,15 @@ void fn_80035574() {}
 
 void fn_800356D4() {}
 
+#ifdef AWL_HOST
+void PauseClockForPlayerEvent() { gClock->running = false; }
+#else
 void PauseClockForPlayerEvent() { Field<u8>(gClock, 8) = 0; }
+#endif
 
 void fn_80035910() {}
 
-void TickPlayerTargetCheck(void* self) { ++Field<u32>(self, 0x1368); }
+void TickPlayerTargetCheck(void* self) { ++PLAYER_FIELD(self, timer, u32, 0x1368); }
 
 void fn_80035CEC() {}
 
@@ -118,7 +128,7 @@ void fn_80035DB0() {}
 
 void fn_80035DB4() {}
 
-void TickPlayerOffer(void* self) { ++Field<u32>(self, 0x1368); }
+void TickPlayerOffer(void* self) { ++PLAYER_FIELD(self, timer, u32, 0x1368); }
 
 void fn_80035E2C() {}
 
@@ -130,11 +140,15 @@ void fn_80035EF0() {}
 
 void fn_80035EF4() {}
 
-void TickPlayerActorPickup(void* self) { ++Field<u32>(self, 0x1368); }
+void TickPlayerActorPickup(void* self) { ++PLAYER_FIELD(self, timer, u32, 0x1368); }
 
 void fn_80035F88() {}
 
+#ifdef AWL_HOST
+void PauseClockForPickupReply() { gClock->running = false; }
+#else
 void PauseClockForPickupReply() { Field<u8>(gClock, 8) = 0; }
+#endif
 
 void fn_80036110() {}
 
@@ -142,7 +156,7 @@ void fn_80036114() {}
 
 void fn_80036118() {}
 
-void TickPlayerPutDown(void* self) { ++Field<u32>(self, 0x1368); }
+void TickPlayerPutDown(void* self) { ++PLAYER_FIELD(self, timer, u32, 0x1368); }
 
 void fn_8003617C() {}
 
@@ -152,11 +166,11 @@ void fn_80036290() {}
 
 void fn_80036294() {}
 
-void TickPlayerPetting(void* self) { ++Field<u32>(self, 0x1368); }
+void TickPlayerPetting(void* self) { ++PLAYER_FIELD(self, timer, u32, 0x1368); }
 
 void fn_80036440() {}
 
-void TickPlayerAnimalWash(void* self) { ++Field<u32>(self, 0x1368); }
+void TickPlayerAnimalWash(void* self) { ++PLAYER_FIELD(self, timer, u32, 0x1368); }
 
 void fn_8003658C() {}
 
@@ -194,11 +208,15 @@ void fn_80036988() {}
 
 void fn_8003698C() {}
 
-void CountPlayerTalkFrames(void* self) { ++Field<u32>(self, 0x1368); }
+void CountPlayerTalkFrames(void* self) { ++PLAYER_FIELD(self, timer, u32, 0x1368); }
 
 void fn_80036A04() {}
 
+#ifdef AWL_HOST
+void PauseClockForPlayerTalk() { gClock->running = false; }
+#else
 void PauseClockForPlayerTalk() { Field<u8>(gClock, 8) = 0; }
+#endif
 
 void fn_80036AD0() {}
 
@@ -234,22 +252,22 @@ void fn_80037008() {}
 
 void fn_8003700C() {}
 
-void CountLivestockGuideContactFrames(void* self) { ++Field<u32>(self, 0x1368); }
+void CountLivestockGuideContactFrames(void* self) { ++PLAYER_FIELD(self, timer, u32, 0x1368); }
 
 void fn_8003709C() {}
 
 void ResetLivestockGuideTracking(void* self) {
-    Field<u32>(self, 0x1368) = 0;
-    Field<u32>(self, 0x14B0) = 0;
+    PLAYER_FIELD(self, timer, u32, 0x1368) = 0;
+    PLAYER_FIELD(self, guidePrevious, u32, 0x14B0) = 0;
 }
 
 void fn_80037560() {}
 
-void CountPlayerTossFrames(void* self) { ++Field<u32>(self, 0x1368); }
+void CountPlayerTossFrames(void* self) { ++PLAYER_FIELD(self, timer, u32, 0x1368); }
 
 void fn_800378E4() {}
 
-void ResetPlayerItemFlightTimer(void* self) { Field<u32>(self, 0x1368) = 0; }
+void ResetPlayerItemFlightTimer(void* self) { PLAYER_FIELD(self, timer, u32, 0x1368) = 0; }
 
 void fn_80037968() {}
 
@@ -259,7 +277,11 @@ void fn_80037A48() {}
 
 void fn_80037A9C() {}
 
+#ifdef AWL_HOST
+void PauseClockForRecordChange() { gClock->running = false; }
+#else
 void PauseClockForRecordChange() { Field<u8>(gClock, 8) = 0; }
+#endif
 
 void fn_80037BD0() {}
 
@@ -281,7 +303,11 @@ void fn_80037E2C() {}
 
 void fn_80037E30() {}
 
+#ifdef AWL_HOST
+void PauseClockForPlayerBoxPickup() { gClock->running = false; }
+#else
 void PauseClockForPlayerBoxPickup() { Field<u8>(gClock, 8) = 0; }
+#endif
 
 void fn_80037FDC() {}
 

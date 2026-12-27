@@ -3,7 +3,7 @@
 
 #include "dolphin/types.h"
 
-#ifdef __MWERKS__
+#if defined(__MWERKS__) || defined(AWL_HOST)
 #include "dolphin/gx/GXVert.h"
 
 static inline void GXPosition2s16(s16 x, s16 y) {

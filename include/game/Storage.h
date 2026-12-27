@@ -42,7 +42,9 @@ struct AnimalSupplies {
     bool Empty() const;
     bool Depleted(s32 slot) const;
 
+#ifndef AWL_HOST
     u8 field00[8];
+#endif
     s8 counts[3];
 };
 

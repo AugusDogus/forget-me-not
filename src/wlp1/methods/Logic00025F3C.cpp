@@ -1,19 +1,27 @@
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#else
 #include "game/Field.h"
 #include "game/ObjectBoxStorage.h"
 #include "game/Storage.h"
 #include "game/Rucksack.h"
+#endif
 #include "wlp1/OrderScreen.h"
 
+#ifdef AWL_HOST
+typedef MenuFormatter OrderFormatter;
+#else
 struct OrderFormatter {
     OrderFormatter();
 
     virtual ~OrderFormatter() {}
 
-    const u8* strings[8];
+    const u8* text[8];
     s32 numbers[8];
     u32 arguments[8];
     u32 flags;
 };
+#endif
 
 namespace OrderChoices {
 enum { OrderMessageBank = 0x41, PriceFormatMessage = 0x1D };
@@ -21,6 +29,10 @@ enum { OrderMessageBank = 0x41, PriceFormatMessage = 0x1D };
 extern "C" {
 const u8* GetItemName(s32);
 void ResetMessageFormat(OrderFormatter*);
+#ifdef AWL_HOST
+u8 IsFacilityOwnedOrUnderConstruction(s32);
+MenuTextBuffer* GetFacilityOrderName(MenuTextBuffer*, s32);
+#else
 u32 MeasureFormattedMessageBytes(OrderFormatter*, const u8*);
 u8* FormatMessageIntoBuffer(OrderFormatter*, u8*, const u8*);
 u8* GetTextBufferData(const OrderText*);
@@ -29,8 +41,9 @@ void ReserveTextBuffer(OrderText*, u32);
 bool IsFacilityOwnedOrUnderConstruction(s32);
 u32 GetPackedArrayValue(void*, s32);
 void GetFacilityOrderName(OrderText*, s32);
-s32 GetFacilityPurchasePrice(s32);
 void SetNumberPickerRange(OrderQuantity*, s32, s32, s32);
+#endif
+s32 GetFacilityPurchasePrice(s32);
 }
 
 static inline void Format(OrderFormatter* formatter, OrderText* text, const u8* source) {
@@ -95,7 +108,11 @@ struct OrderProduct {
     const ItemInfo* info;
 
     explicit OrderProduct(s32 item) : info(&itemTable[item]) {}
+#ifdef AWL_HOST
+    u32 UnitPrice() const { return static_cast<u16>(info->price) * 10; }
+#else
     u32 UnitPrice() const { return reinterpret_cast<const u16&>(info->price) * 10; }
+#endif
 };
 
 extern "C" void ShowFarmToolOrderList(OrderMenu* self, OrderStep* page) {
@@ -143,7 +160,11 @@ extern "C" void ShowFacilityOrderList(OrderMenu* self, OrderStep* page) {
     const u8* price = GetMessageText(gMessageBank, OrderMessageBank, PriceFormatMessage);
     count = 0;
     for (i = 0; i < 4; ++i) {
+#ifdef AWL_HOST
+        if (!IsFacilityOwnedOrUnderConstruction(i) && (i != 3 || gSaveGame->eventFlags.completed.Test(0x131))) {
+#else
         if (!IsFacilityOwnedOrUnderConstruction(i) && (i != 3 || GetPackedArrayValue(gSaveGame + 0x120A4, 0x131))) {
+#endif
             OrderFormatter formatter;
             GetFacilityOrderName(&self->labels[count], i);
             formatter.numbers[0] = GetFacilityPurchasePrice(i);
@@ -183,17 +204,30 @@ extern "C" void FormatSupplyOrderQuote(OrderMenu* self) {
 }
 
 static inline u32 OrderLimit(const OrderMenu* self) {
+#ifdef AWL_HOST
+    const ItemBox* inventory = &gSaveGame->shelf;
+#else
     const ObjectBoxStorage* inventory = &Field<ObjectBoxStorage>(gSaveGame, 0x14D0);
+#endif
     s32 item = self->CurrentItem();
     u32 room = inventory->Limit();
     room -= inventory->Quantity(item);
     const u32 unitPrice = OrderProduct(item).UnitPrice();
+#ifdef AWL_HOST
+    const u32 affordable = self->balance.amount.value / unitPrice;
+    return room < affordable ? room : affordable;
+#else
     return room < self->balance.current / unitPrice ? room : self->balance.current / unitPrice;
+#endif
 }
 
 extern "C" void OpenSupplyOrderQuantityPicker(OrderMenu* self, OrderStep* page) {
     u32 limit = OrderLimit(self);
+#ifdef AWL_HOST
+    self->quantity.SetRange(limit, 1, self->amount);
+#else
     SetNumberPickerRange(&self->quantity, limit, 1, self->amount);
+#endif
     self->quantity.enabled = 1;
     FormatSupplyOrderQuote(self);
     page->count = 1;
@@ -202,8 +236,20 @@ extern "C" void OpenSupplyOrderQuantityPicker(OrderMenu* self, OrderStep* page) 
     self->page = orderPages[page->kind];
 }
 
+#ifdef AWL_HOST
+typedef SavedNames SaleNames;
+extern "C" {
+u32 CountLivestockByKind(AnimalData*, s32);
+u32 CountBirdsBySpecies(AnimalData*, s32);
+AnimalRecord* GetCowRecordByIndex(AnimalData*, u32);
+AnimalRecord* GetSheepOrGoatRecordByIndex(AnimalData*, s32, u32);
+AnimalRecord* GetBirdRecordByIndex(AnimalData*, s32, u32);
+s32 GetBreedingFeeQuote(u32);
+u8 IsOrderAnimalFemale(s32);
+#else
 struct AnimalData;
 struct AnimalNames;
+typedef void SaleNames;
 
 extern "C" {
 s32 CountLivestockByKind(void*, s32);
@@ -211,21 +257,30 @@ s32 CountBirdsBySpecies(void*, s32);
 OrderAnimal* GetCowRecordByIndex(void*, s32);
 OrderAnimal* GetSheepOrGoatRecordByIndex(void*, s32, s32);
 OrderAnimal* GetBirdRecordByIndex(void*, s32, u32);
-s32 GetLivestockSaleQuote(s32);
-s32 GetPoultrySaleQuote(s32);
 s32 GetBreedingFeeQuote(s32);
 bool IsOrderAnimalFemale(s32);
+#endif
+s32 GetLivestockSaleQuote(s32);
+s32 GetPoultrySaleQuote(s32);
 }
 
-static inline void* GetNames() {
+static inline SaleNames* GetNames() {
+#ifdef AWL_HOST
+    return &gSaveGame->names;
+#else
     return gSaveGame + 0x11D00;
+#endif
 }
 
 extern "C" void ShowBreedingAnimalList(OrderMenu* self, OrderStep* page, bool female, bool showKind) {
     s32 i;
     s32 count;
     s32 kinds[8];
+#ifdef AWL_HOST
+    AnimalData* records = &gSaveGame->animals;
+#else
     AnimalData* records = &Field<AnimalData>(gSaveGame, 0x27E60);
+#endif
     count = 0;
     s32 total = CountLivestockByKind(records, 1);
     for (i = 0; i < total; ++i) {
@@ -239,7 +294,11 @@ extern "C" void ShowBreedingAnimalList(OrderMenu* self, OrderStep* page, bool fe
     }
     page->count = count;
     if (page->count != 0) {
+#ifdef AWL_HOST
+        SavedNames* names = GetNames();
+#else
         AnimalNames* names = &Field<AnimalNames>(gSaveGame, 0x11D00);
+#endif
         void* messages = Messages();
         if (!showKind) {
             for (i = 0; i < page->count; ++i) {
@@ -256,8 +315,8 @@ extern "C" void ShowBreedingAnimalList(OrderMenu* self, OrderStep* page, bool fe
                 OrderText type;
                 const u8* text = GetMessageText(messages, OrderMessageBank, 0x1E);
                 GetOrderAnimalDisplayName(&type, kinds[i]);
-                formatter.strings[0] = GetSavedName(names, ResolveSavedNameIndex(page->options[i]));
-                formatter.strings[1] = GetTextBufferData(&type);
+                formatter.text[0] = GetSavedName(names, ResolveSavedNameIndex(page->options[i]));
+                formatter.text[1] = GetTextBufferData(&type);
                 Format(&formatter, &self->labels[i], text);
             }
             self->ShowList(page->count, NULL);
@@ -268,7 +327,11 @@ extern "C" void ShowBreedingAnimalList(OrderMenu* self, OrderStep* page, bool fe
 }
 
 extern "C" void ShowAnimalSaleCategories(OrderMenu* self, OrderStep* page) {
+#ifdef AWL_HOST
+    AnimalData* records = &gSaveGame->animals;
+#else
     AnimalData* records = &Field<AnimalData>(gSaveGame, 0x27E60);
+#endif
     void* messages = gMessageBank;
     s32 count = 0;
     self->page = orderPages[page->kind];
@@ -311,7 +374,11 @@ extern "C" void ShowAnimalSaleCategories(OrderMenu* self, OrderStep* page) {
 
 extern "C" void ShowCattleSaleList(OrderMenu* self, OrderStep* page) {
     s32 i, count;
+#ifdef AWL_HOST
+    AnimalData* records = &gSaveGame->animals;
+#else
     void* records = gSaveGame + 0x27E60;
+#endif
     s32 kinds[8];
     count = 0;
     s32 total = CountLivestockByKind(records, 1);
@@ -327,7 +394,7 @@ extern "C" void ShowCattleSaleList(OrderMenu* self, OrderStep* page) {
     }
     page->count = count;
     if (page->count != 0) {
-        void* names = GetNames();
+        SaleNames* names = GetNames();
         const u8* price = GetMessageText(Messages(), OrderMessageBank, PriceFormatMessage);
         for (i = 0; i < page->count; ++i) {
             OrderFormatter formatter;
@@ -342,7 +409,11 @@ extern "C" void ShowCattleSaleList(OrderMenu* self, OrderStep* page) {
 
 extern "C" void ShowSheepSaleList(OrderMenu* self, OrderStep* page) {
     s32 i, count;
+#ifdef AWL_HOST
+    AnimalData* records = &gSaveGame->animals;
+#else
     void* records = gSaveGame + 0x27E60;
+#endif
     s32 kinds[8];
     count = 0;
     s32 total = CountLivestockByKind(records, 24);
@@ -358,7 +429,7 @@ extern "C" void ShowSheepSaleList(OrderMenu* self, OrderStep* page) {
     }
     page->count = count;
     if (page->count != 0) {
-        void* names = GetNames();
+        SaleNames* names = GetNames();
         const u8* price = GetMessageText(Messages(), OrderMessageBank, PriceFormatMessage);
         for (i = 0; i < page->count; ++i) {
             OrderFormatter formatter;
@@ -374,7 +445,11 @@ extern "C" void ShowSheepSaleList(OrderMenu* self, OrderStep* page) {
 
 extern "C" void ShowPoultrySaleList(OrderMenu* self, OrderStep* page, s32 kind) {
     s32 i, count;
+#ifdef AWL_HOST
+    AnimalData* records = &gSaveGame->animals;
+#else
     void* records = gSaveGame + 0x27E60;
+#endif
     s32 types[3];
     s32 kinds[8];
     switch (kind) {
@@ -409,7 +484,7 @@ extern "C" void ShowPoultrySaleList(OrderMenu* self, OrderStep* page, s32 kind) 
     }
     page->count = count;
     if (page->count != 0) {
-        void* names = GetNames();
+        SaleNames* names = GetNames();
         const u8* price = GetMessageText(Messages(), OrderMessageBank, PriceFormatMessage);
         for (i = 0; i < page->count; ++i) {
             OrderFormatter formatter;

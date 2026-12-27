@@ -70,6 +70,8 @@ static inline void panic(const char* file, int line, const char* msg, ...) {
 #ifndef MUSY_DEBUG
 #ifdef MUSY_BUILD_DEBUG
 #define MUSY_DEBUG MUSY_REPORT
+#elif MUSY_TARGET == MUSY_TARGET_PC
+#define MUSY_DEBUG(...) ((void)0)
 #else
 #define MUSY_DEBUG
 #endif
@@ -78,6 +80,8 @@ static inline void panic(const char* file, int line, const char* msg, ...) {
 #ifndef MUSY_FATAL
 #ifdef MUSY_BUILD_DEBUG
 #define MUSY_FATAL(msg) MUSY_ASSERT_MSG(FALSE, msg)
+#elif MUSY_TARGET == MUSY_TARGET_PC
+#define MUSY_FATAL(msg) ((void)0)
 #else
 #define MUSY_FATAL
 #endif

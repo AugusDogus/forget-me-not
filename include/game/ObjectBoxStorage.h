@@ -9,6 +9,12 @@ struct BoxStream {
     virtual void Transfer(void* data, u32 size) = 0;
 };
 
+#ifdef AWL_HOST
+#include "game/ItemBox.h"
+// All native callers use the class that owns the storage and its virtual bases.
+typedef ItemBox ObjectBoxStorage;
+typedef CollectionBox SpecialItemBox;
+#else
 // The console object holds a base pointer followed by its primary vtable.
 struct BoxBase : VirtualPrefix<4> {
     virtual ~BoxBase() {}
@@ -42,5 +48,6 @@ struct ObjectBoxStorage : BoxBase {
 struct SpecialItemBox : ObjectBoxStorage {
     u8 collected[4];
 };
+#endif
 
 #endif

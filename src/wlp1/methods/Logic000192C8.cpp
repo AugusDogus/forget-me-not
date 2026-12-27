@@ -1,6 +1,14 @@
 #include "game/Field.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#include "game/SoundPlayback.h"
+#include "wlp1/ShopMenu.h"
+
+typedef ShopButton InventoryAction;
+typedef ShopMenu InventoryInput;
+#else
 struct InventoryAction {
     u8 id;
     void* widget;
@@ -23,17 +31,36 @@ struct InventoryInput {
     u32 count;
     InventoryAction* current;
 };
+#endif
 
 extern "C" {
 extern u8 padCopyStatus[];
+#ifdef AWL_HOST
+void RefreshRegisterCursorDetails(ShopMenu*);
+#else
 extern void* gSoundManager;
 s32 PlaySoundEffect(void*, s32, s32);
 void SelectRegisterButton(void*, s32);
 void RefreshRegisterCursorDetails(void*);
+#endif
 
 void HandleShopMenuControls(InventoryInput* self, u32 held, u32 pressed) {
     u8 left = padCopyStatus[0x1C];
     u8 right = padCopyStatus[0x1D];
+#ifdef AWL_HOST
+    if (pressed & (0x1000 | 0x200)) {
+        PlaySoundEffect(self->audio, (pressed & 0x1000) ? 3 : 2, NULL);
+        self->CloseTo(32);
+        return;
+    }
+    if (pressed & 0x10) {
+        self->current->buttonZ(self);
+        PlaySoundEffect(gSoundManager, 5, NULL);
+        self->CloseTo(6);
+        PlaySoundEffect(self->audio, 3, NULL);
+        return;
+    }
+#else
     if (pressed & 0x1000) {
         PlaySoundEffect(Field<void*>(self, 0x7980), 3, 0);
         Field<s32>(self, 0x79B4) = 32;
@@ -57,6 +84,7 @@ void HandleShopMenuControls(InventoryInput* self, u32 held, u32 pressed) {
         PlaySoundEffect(Field<void*>(self, 0x7980), 3, 0);
         return;
     }
+#endif
     if (pressed & 0x100) {
         self->current->confirm(self);
         return;
@@ -101,7 +129,13 @@ void HandleShopMenuControls(InventoryInput* self, u32 held, u32 pressed) {
             return;
         }
         if (id == 44) {
+#ifdef AWL_HOST
+            entry = &self->entries[self->category + 37];
+        } else if (id >= ShopMenu::ButtonCount) {
+            return;
+#else
             entry = &self->entries[Field<s32>(self, 0x7994) + 37];
+#endif
         } else {
             entry = &self->entries[id];
         }
@@ -110,11 +144,56 @@ void HandleShopMenuControls(InventoryInput* self, u32 held, u32 pressed) {
     if (id != 45) {
         SelectRegisterButton(self, id);
         RefreshRegisterCursorDetails(self);
+#ifdef AWL_HOST
+        PlaySoundEffect(self->audio, 1, NULL);
+#else
         PlaySoundEffect(Field<void*>(self, 0x7980), 1, 0);
+#endif
     }
 }
 }
 
+#ifdef AWL_HOST
+extern "C" {
+void QueueMenuBlending(TaskManager*);
+void QueueMenuAgcPass(TaskManager*);
+void DrawRegisterOverallPicture(ShopMenu*, TaskManager*);
+void DrawRegisterDateLabels(ShopMenu*, TaskManager*);
+
+void QueueShopMenuDraw(ShopMenu* self) {
+    TaskManager* tasks = TaskManager::Instance();
+    QueueMenuBlending(tasks);
+    QueueMenuAgcPass(tasks);
+    if (self->picker.enabled != 1 && !self->spinner.enabled) {
+        self->cursor.Register(tasks);
+    }
+    self->picker.Register(tasks);
+    self->spinner.Register(tasks);
+    for (u32 i = 0; i < 32; ++i) {
+        self->icons[i].Register(tasks);
+    }
+    for (u32 i = 0; i < 3; ++i) {
+        self->tabs[i].Register(tasks);
+    }
+    self->frame.Register(tasks);
+    self->money.Register(tasks);
+    self->mask.Register(tasks);
+    self->price.Register(tasks);
+    self->highlight.Register(tasks);
+    self->total.Register(tasks);
+    if (gSaveGame->eventFlags.completed.Test(0x135)) {
+        self->first.Register(tasks);
+    }
+    self->second.Register(tasks);
+    self->third.Register(tasks);
+    self->left.Register(tasks);
+    self->right.Register(tasks);
+    DrawRegisterOverallPicture(self, tasks);
+    DrawRegisterDateLabels(self, tasks);
+    self->background.Register(tasks);
+}
+}
+#else
 struct InventoryDrawable {
     u32 field00;
     virtual void SetPosition(const void*);
@@ -183,3 +262,4 @@ void QueueShopMenuDraw(u8* self) {
     DrawWidget(self + 0x9F4, tasks);
 }
 }
+#endif

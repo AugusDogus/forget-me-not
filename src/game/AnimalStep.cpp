@@ -2,6 +2,9 @@
 #include "game/AnimalMovement.h"
 #include "game/Field.h"
 #include "game/MapWorld.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
 #if !defined(__MWERKS__)
 #include <limits>
 #endif
@@ -28,7 +31,9 @@ extern const Limits arrivalLimits[23] = {
     {0.0f, noLimit}, {0.0f, noLimit}, {0.0f, noLimit},
 };
 
+#ifndef AWL_HOST
 extern Save* gSaveGame;
+#endif
 
 static inline void Copy(Vec& to, const Vec& from) {
     to.x = from.x;
@@ -37,8 +42,12 @@ static inline void Copy(Vec& to, const Vec& from) {
 }
 
 static inline const Vec& SavedPosition(s32 index) {
+#ifdef AWL_HOST
+    return gSaveGame->positions[index];
+#else
     index = index * sizeof(Vec) + sizeof(gSaveGame->data) + sizeof(gSaveGame->animals);
     return Field<Vec>(gSaveGame, index);
+#endif
 }
 
 static inline bool Wandering(s32 mode) {

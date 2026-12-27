@@ -7,37 +7,7 @@ struct IndexKey {
     f32 time;
 };
 
-struct ColorKey {
-    GXColor color;
-    f32 time;
-};
-
-struct ScalarKey {
-    f32 value;
-    f32 time;
-    u8 reserved[0x1C];
-};
-
-struct RotationKey {
-    Quaternion rotation;
-    f32 time;
-};
-
-template <class Key> struct KeyTrack {
-    struct Data {
-        u32 count;
-        f32 duration;
-        Key keys[1];
-    };
-
-    Data* data;
-    u32 start;
-    f32 time;
-    f32 speed;
-
-    void Tick();
-    void FindKeys(Key** left, Key** right, f32 t);
-};
+#include "game/KeyTrack.h"
 
 template <class Key> void KeyTrack<Key>::Tick() {
     time = speed * (GetFrameTime() - start) / 1000.0f;

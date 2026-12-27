@@ -1,6 +1,13 @@
 #include "game/FieldActor.h"
 #include "game/ResidentSlot.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentSlots.h"
+typedef SmallResidentSlot AnimalModelSlot;
+typedef LargeResidentSlot CatModelSlot;
+typedef RingBuffer CharacterPool;
+typedef ResidentSlots ResidentManager;
+#else
 struct AnimalModelSlot : ResidentSlot {
     u8 expression[0x18];
     void* storage;
@@ -30,10 +37,10 @@ struct ResidentManager {
     u8* catStorage;
     u8* extraStorage[2];
     u8* dogStorage;
-    CharacterPool livestockPool;
-    CharacterPool birdPool;
+    CharacterPool pools[2];
     bool allocated;
 };
+#endif
 
 struct EventModel;
 
@@ -88,19 +95,19 @@ CatModelSlot* GetCatModelSlot(ResidentManager* self, s32 actor) {
 void FreeAnimalModelStorage(ResidentManager* self) {
     if (self->allocated) {
         self->allocated = false;
-        ReleaseRingBufferStorage(&self->livestockPool);
-        ReleaseRingBufferStorage(&self->birdPool);
+        ReleaseRingBufferStorage(&self->pools[0]);
+        ReleaseRingBufferStorage(&self->pools[1]);
         delete[] self->catStorage;
         delete[] self->dogStorage;
     }
 }
 
 void ReleaseLivestockModelStorage(ResidentManager* self, u8* storage) {
-    FreeRingBufferSlot(&self->livestockPool, storage);
+    FreeRingBufferSlot(&self->pools[0], storage);
 }
 
 void ReleaseBirdModelStorage(ResidentManager* self, u8* storage) {
-    FreeRingBufferSlot(&self->birdPool, storage);
+    FreeRingBufferSlot(&self->pools[1], storage);
 }
 
 s32 BeginResidentModelUpdate(ResidentManager* self) {

@@ -1,4 +1,7 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "game/OrderManager.h"
+#endif
 
 extern "C" {
 
@@ -17,12 +20,22 @@ u32 GetEnvironmentAmbientColor() { return environmentAmbientColor; }
 
 u32 GetEnvironmentSunlightColor() { return environmentSunlightColor; }
 
+#ifdef AWL_HOST
+s32 GetLivestockOrderIndex(s32 kind) { return kind; }
+s32 GetPoultryOrderIndex(s32 variant) { return 25 + variant; }
+s32 GetLivestockKindFromOrderIndex(s32 index) { return index; }
+#else
 void GetLivestockOrderIndex() {}
 
 u8* GetPoultryOrderIndex(u8* self) { return self + 0x19; }
 
 void GetLivestockKindFromOrderIndex() {}
+#endif
 
+#ifdef AWL_HOST
+s32 GetDeliveredAnimalId(const OrderManager* self) { return self->current; }
+#else
 u32 GetDeliveredAnimalId(const void* self) { return Field<u32>(self, 0x370); }
+#endif
 
 } // extern "C"

@@ -99,9 +99,18 @@ s32 ResolveResidentMotionBank(ActionState*, s32 actor, s32 variant) {
 
 #include "game/CharacterArchive.h"
 #include "game/ResidentSlot.h"
+#ifdef AWL_HOST
+#include <new>
+#endif
 
 struct MotionOptions {
+#ifdef AWL_HOST
+    MotionOptions() : kind(0) { parameters[0] = 0; }
+    explicit MotionOptions(s32 variant) : kind(2) { parameters[0] = variant; }
+    virtual ~MotionOptions() {}
+#else
     virtual ~MotionOptions();
+#endif
     s32 kind;
     s32 parameters[2];
 };
@@ -131,23 +140,34 @@ extern const s32 lbl_8029EA6C[];
 extern ArchiveSlot44 lbl_802EC910[5];
 extern ArchiveSlot44 wildAnimalModels[5];
 extern ArchiveSlot34 animalModelSlots[11];
+#ifdef AWL_HOST
+void LoadGoatModel(s32);
+#endif
 extern ArchiveSlot44 lbl_802ECE3C[22];
 extern ArchiveSlot30 lbl_802ED454[9];
 extern ArchiveSlot30 dogPaletteArchives[2];
 extern ArchiveSlot fishModelResources;
 
 MotionOptions* ConstructMotionOptions(MotionOptions* options) {
+#ifdef AWL_HOST
+    return new (options) MotionOptions;
+#else
     Field<const s32*>(options, 0) = lbl_8029EA6C;
     options->kind = 0;
     options->parameters[0] = 0;
     return options;
+#endif
 }
 
 MotionOptions* ConstructVariantMotionOptions(MotionOptions* options, s32 variant) {
+#ifdef AWL_HOST
+    return new (options) MotionOptions(variant);
+#else
     Field<const s32*>(options, 0) = lbl_8029EA6C;
     options->kind = 2;
     options->parameters[0] = variant;
     return options;
+#endif
 }
 
 AnimationBank* GetFishAnimationBank() {
@@ -160,7 +180,11 @@ void CreateFishModel(ResidentResources* self) {
     self->base = fishModelResources.palette;
     CreateActorModel(&self->model, self->skeleton, self->geometry, NULL);
     BindGplTexturePalette(self->model->geometry, self->base);
+#ifdef AWL_HOST
+    self->object = NULL;
+#else
     Field<u32>(self, 0x24) = 0;
+#endif
 }
 
 void DestroyDogPaletteSlots() {
@@ -256,6 +280,12 @@ void CreateLivestockModel(ResidentResources* self, s32 slot, s32 kind, s32 appea
         }
         break;
     case 25:
+#ifdef AWL_HOST
+        // Startup preloads only the female goat. Saved kind 25 uses the other archive.
+        if (!animalModelSlots[Goat1Slot].skeleton) {
+            LoadGoatModel(kind);
+        }
+#endif
         SetLivestockModel(self, animalModelSlots[Goat1Slot]);
         break;
     case 26:
@@ -266,6 +296,9 @@ void CreateLivestockModel(ResidentResources* self, s32 slot, s32 kind, s32 appea
         break;
     }
     CreateSkinnedActorModel(&self->model, self->skeleton, self->geometry, storage);
+#ifdef AWL_HOST
+    self->object = NULL;
+#else
     switch (kind) {
     case 0:
     case 1:
@@ -303,6 +336,7 @@ void CreateLivestockModel(ResidentResources* self, s32 slot, s32 kind, s32 appea
         Field<u32>(self, 0x24) = 0;
         break;
     }
+#endif
     ApplyLivestockPalettes(self, slot);
 }
 

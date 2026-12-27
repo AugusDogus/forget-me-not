@@ -1,4 +1,33 @@
+#ifdef AWL_HOST
+#include "wlp1/StorageWindow.h"
+
+static inline void NotifyStorage(StorageMenu* menu, StorageNotice notice, s32 item) {
+    menu->Queue(notice, item, 0);
+}
+
+static inline bool AcceptsStorageItem(StorageMenu* menu, s32 item, const StoragePanel& panel) {
+    return menu->AcceptsGroup(item, panel.group, panel.alternateGroup);
+}
+
+static inline void RefreshStorage(StorageMenu* menu) {
+    menu->RefreshPanels();
+}
+
+extern "C" {
+void SetMenuIconActor(StorageIcon*, s32);
+StorageIcon* SetMenuIconOverlayVisible(StorageIcon*, bool);
+s32 GetMenuActorPreviewIndex(s32);
+void SetMenuPageCount(PairLabel*, s32);
+void SetMenuPageNumber(PairLabel*, s32);
+void SetClippedLabelItem(ClippedLabel*, s32);
+MenuTextBuffer* GetMenuSlotName(MenuTextBuffer*, s32);
+s32 PlaySoundEffect(SoundManager*, u16, u32*);
+#else
 #include "wlp1/StorageMenu.h"
+
+#define NotifyStorage(menu, notice, item) menu->notifier->Invoke(notice, item, 0)
+#define AcceptsStorageItem(menu, item, panel) menu->Accepts(item, panel.group, panel.alternateGroup)
+#define RefreshStorage(menu) menu->Redraw()
 
 extern "C" {
 void SetMenuIconItem(StorageIcon*, s32);
@@ -16,6 +45,7 @@ const u8* GetMessageText(void*, u8, u32);
 StorageText* AssignTemporaryTextMessage(StorageText*, const u8*);
 void SetNumberPickerRange(void*, s32, s32, s32);
 s32 PlaySoundEffect(void*, s32, s32);
+#endif
 
 void UpdateStoragePages(StorageMenu* self) {
     s32 item, quantity;
@@ -47,7 +77,11 @@ void UpdateStorageHandIcon(StorageMenu* self) {
     s32 item = self->hand->item;
     SetMenuIconItem(&self->held, item);
     if (item == NoItem) {
+#ifdef AWL_HOST
+        s32 tool = self->hand->carried;
+#else
         s32 tool = self->hand->tool;
+#endif
         if (tool) {
             SetMenuIconActor(&self->held, GetMenuActorPreviewIndex(tool));
             SetMenuIconRotation(&self->held, 0.0f, 0.0f, 0.0f);
@@ -59,11 +93,18 @@ void UpdateStorageHandIcon(StorageMenu* self) {
 
 void UpdateStoragePageNumbers(StorageMenu* self) {
     s32 pages = self->BagPages();
+#ifdef AWL_HOST
+    SetMenuPageCount(&self->bagPanel.caption, pages);
+    SetMenuPageNumber(&self->bagPanel.caption, self->bagPanel.page + 1);
+    SetMenuPageCount(&self->boxPanel.caption, self->PageCount());
+    SetMenuPageNumber(&self->boxPanel.caption, self->boxPanel.page + 1);
+#else
     SetMenuPageCount(self->bagPanel.caption, pages);
     SetMenuPageNumber(self->bagPanel.caption, self->bagPanel.page + 1);
     SetMenuPageCount(self->boxPanel.caption,
                 reinterpret_cast<Method0<0x10, 0x140, s32>*>(self)->Invoke());
     SetMenuPageNumber(self->boxPanel.caption, self->boxPanel.page + 1);
+#endif
 }
 
 void HighlightStorageSelection(StorageMenu* self) {
@@ -122,11 +163,15 @@ bool LocateStorageSelection(StorageMenu* self, bool message) {
         item = self->hand->item;
     }
     if (item != NoItem) {
+#ifdef AWL_HOST
+        if (!self->SelectItem(item)) {
+#else
         if (!self->CanTransfer(item)) {
+#endif
             return false;
         }
         self->Locate(item, true, message);
-        self->Redraw();
+        RefreshStorage(self);
     }
     return true;
 }
@@ -181,7 +226,7 @@ bool LocateStorageDestination(StorageMenu* self, s32 item, bool findSpace, bool 
         if (self->bag->HasItem(item)) {
             if (!self->bag->CanChange(item, 1)) {
                 if (message) {
-                    self->notifier->Invoke(StackFull, item, 0);
+                    NotifyStorage(self, StackFull, item);
                 }
                 return false;
             }
@@ -189,7 +234,7 @@ bool LocateStorageDestination(StorageMenu* self, s32 item, bool findSpace, bool 
         } else if (findSpace) {
             if (!self->bag->HasSpace()) {
                 if (message) {
-                    self->notifier->Invoke(NoSpace, item, 0);
+                    NotifyStorage(self, NoSpace, item);
                 }
                 return false;
             }
@@ -197,13 +242,13 @@ bool LocateStorageDestination(StorageMenu* self, s32 item, bool findSpace, bool 
         } else {
             pos = self->BagPosition();
         }
-        if (!self->Accepts(item, self->bagPanel.group, self->bagPanel.alternateGroup)) {
-            self->notifier->Invoke(WrongGroup, item, 0);
+        if (!AcceptsStorageItem(self, item, self->bagPanel)) {
+            NotifyStorage(self, WrongGroup, item);
             return false;
         }
         if (pos < 0) {
             if (message) {
-                self->notifier->Invoke(NoSpace, item, 0);
+                NotifyStorage(self, NoSpace, item);
             }
             return false;
         }
@@ -214,29 +259,37 @@ bool LocateStorageDestination(StorageMenu* self, s32 item, bool findSpace, bool 
         if (self->box->HasItem(item)) {
             if (!self->box->CanChange(item, 1)) {
                 if (message) {
-                    self->notifier->Invoke(StackFull, item, 0);
+                    NotifyStorage(self, StackFull, item);
                 }
                 return false;
             }
+#ifdef AWL_HOST
+            pos = self->box->FindSlot(item);
+#else
             pos = self->box->FindPosition(item);
+#endif
         } else if (findSpace) {
             if (!self->box->CanChange(item, 1)) {
                 if (message) {
-                    self->notifier->Invoke(NoSpace, item, 0);
+                    NotifyStorage(self, NoSpace, item);
                 }
                 return false;
             }
+#ifdef AWL_HOST
+            pos = self->box->FindSlot(NoItem);
+#else
             pos = self->box->FindPosition(NoItem);
+#endif
         } else {
             pos = self->BoxPosition();
         }
-        if (!self->Accepts(item, self->boxPanel.group, self->boxPanel.alternateGroup)) {
-            self->notifier->Invoke(WrongGroup, item, 0);
+        if (!AcceptsStorageItem(self, item, self->boxPanel)) {
+            NotifyStorage(self, WrongGroup, item);
             return false;
         }
         if (pos < 0) {
             if (message) {
-                self->notifier->Invoke(NoSpace, item, 0);
+                NotifyStorage(self, NoSpace, item);
             }
             return false;
         }
@@ -257,14 +310,14 @@ bool ExchangeStorageHandWithBag(StorageMenu* self, s32 held, s32 item, s32 posit
         removed = -1;
     } else {
         if (self->bag->HasItem(held)) {
-            self->notifier->Invoke(StackFull, held, 0);
+            NotifyStorage(self, StackFull, held);
         } else {
-            self->notifier->Invoke(NoSpace, held, 0);
+            NotifyStorage(self, NoSpace, held);
         }
         return false;
     }
-    if (!self->Accepts(held, self->bagPanel.group, self->bagPanel.alternateGroup)) {
-        self->notifier->Invoke(WrongGroup, held, 0);
+    if (!AcceptsStorageItem(self, held, self->bagPanel)) {
+        NotifyStorage(self, WrongGroup, held);
         return false;
     }
     s32 newHeld;
@@ -294,14 +347,14 @@ bool ExchangeStorageHandWithBox(StorageMenu* self, s32 held, s32 item, s32 posit
         removed = -1;
     } else {
         if (self->box->HasItem(held)) {
-            self->notifier->Invoke(StackFull, held, 0);
+            NotifyStorage(self, StackFull, held);
         } else {
-            self->notifier->Invoke(NoSpace, held, 0);
+            NotifyStorage(self, NoSpace, held);
         }
         return false;
     }
-    if (!self->Accepts(held, self->boxPanel.group, self->boxPanel.alternateGroup)) {
-        self->notifier->Invoke(WrongGroup, held, 0);
+    if (!AcceptsStorageItem(self, held, self->boxPanel)) {
+        NotifyStorage(self, WrongGroup, held);
         return false;
     }
     s32 newHeld;
@@ -375,11 +428,16 @@ bool ChooseStorageQuantity(StorageMenu* self, s32 bagItem, s32 boxItem) {
         self->Transfer(&self->transfer);
         self->selection.source = StorageSelection::None;
     } else if (limit >= 1) {
+#ifdef AWL_HOST
+        self->amount.SetRange(limit, 1, limit);
+        self->amount.enabled = true;
+#else
         SetNumberPickerRange(self->amount, limit, 1, limit);
         self->choosing = true;
+#endif
     } else {
         self->selection.source = StorageSelection::None;
-        self->notifier->Invoke(StackFull, item, 0);
+        NotifyStorage(self, StackFull, item);
         return false;
     }
     return true;
@@ -420,7 +478,11 @@ bool CompleteStorageSelection(StorageMenu* self) {
     }
     if (self->OnHand() || self->selection.source == StorageSelection::Hand) {
         s32 held = self->hand->item;
+#ifdef AWL_HOST
+        if (self->hand->carried != 0) {
+#else
         if (self->hand->tool != 0) {
+#endif
             self->selection.source = StorageSelection::None;
             PlaySoundEffect(self->sound, 2, 0);
             success = false;
@@ -478,7 +540,7 @@ bool CompleteStorageSelection(StorageMenu* self) {
         if (self->SameItem(&bagItem, &boxItem)) {
             if (bagItem == NoItem && boxItem == NoItem) {
                 self->selection.source = StorageSelection::None;
-                self->Redraw();
+                RefreshStorage(self);
                 PlaySoundEffect(self->sound, 2, 0);
                 return true;
             }
@@ -506,7 +568,7 @@ bool CompleteStorageSelection(StorageMenu* self) {
             }
             if (!self->Locate(item, findSpace, true)) {
                 self->selection.source = StorageSelection::None;
-                self->Redraw();
+                RefreshStorage(self);
                 PlaySoundEffect(self->sound, 2, 0);
                 return false;
             }
@@ -519,7 +581,7 @@ bool CompleteStorageSelection(StorageMenu* self) {
     if (success) {
         PlaySoundEffect(self->sound, 3, 0);
     }
-    self->Redraw();
+    RefreshStorage(self);
     return true;
 }
 
@@ -532,21 +594,34 @@ void UpdateStorageCaption(StorageMenu* self) {
     if (type != 1) {
         // The hand is slot 20. The bag and box occupy slots 0 through 19.
         if (id == 20 || id <= 19) {
+#ifdef AWL_HOST
+            StorageIcon* icon = static_cast<StorageIcon*>(button->icon);
+#else
             StorageIcon* icon = self->Find(id)->icon;
+#endif
             SetClippedLabelItem(&self->caption, icon->item);
             if (icon->item != NoItem) {
                 self->ShowCaption();
+#ifdef AWL_HOST
+            } else if (icon->actor != -1) {
+                GetMenuSlotName(&text, icon->actor);
+#else
             } else if (icon->slot != -1) {
                 GetMenuSlotName(&text, icon->slot);
+#endif
                 self->ShowCaption(text);
             } else {
                 self->HideCaption();
             }
         }
     } else if (button->key == 1) {
+#ifdef AWL_HOST
+        AssignTemporaryTextMessage(&text, GetMessageText(messages, 0x41, self->Label()));
+#else
         AssignTemporaryTextMessage(&text,
                     GetMessageText(messages, 0x41,
                                 reinterpret_cast<Method0<0x10, 0x130, s32>*>(self)->Invoke()));
+#endif
         self->ShowCaption(text);
     } else {
         self->HideCaption();
@@ -575,7 +650,11 @@ struct StorageBounds {
 #pragma push
 #pragma opt_propagation off
 #endif
+#ifdef AWL_HOST
+extern "C" void PositionStorageIcons(StorageMenu*, StorageIcon* icons, StoragePoint* start, StoragePoint* end) {
+#else
 extern "C" void PositionStorageIcons(StorageMenu*, StoragePanel* panel, StoragePoint* start, StoragePoint* end) {
+#endif
     StorageBounds bounds(*start, *end);
     bounds.Inset(24.0f);
 
@@ -585,7 +664,11 @@ extern "C" void PositionStorageIcons(StorageMenu*, StoragePanel* panel, StorageP
         point.y = start->y + row * 48;
         for (s32 col = 0; col < 5; ++col) {
             point.x = start->x + col * 54;
+#ifdef AWL_HOST
+            icon = &icons[col + row * 5];
+#else
             icon = &panel->icons[col + row * 5];
+#endif
             icon->SetPosition(&point);
             SetMenuIconRotation(icon, -0.5235988f, 0.2617994f, 0.0f);
             icon->SetDepth(900.0f);

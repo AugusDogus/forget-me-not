@@ -8,7 +8,11 @@ void PlayBirdActionMotion(AnimalDisplay*, s32, s32, bool, u8);
 void SetBirdModelTextureFrame(AnimalDisplay*, s32, s32);
 u8 IsBirdInFieldObstacles(BirdController*, s32, const Vec*);
 s32 SelectNextCowStatusMessage(Livestock*, s32*);
+#ifdef AWL_HOST
+#include "game/DialoguePrompt.h"
+#else
 s32 TryOpenDialogueWindow(DialogTask*, s32, s32, s32, s32, s32, s32, s32);
+#endif
 void SetDialogueArgument(DialogTask*, s32, s32);
 u32 NextRandomWord();
 extern s32 lbl_8034759C;

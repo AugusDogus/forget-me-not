@@ -6,7 +6,12 @@
 #include "game/OrderList.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/ObjectBoxStorage.h"
+#include "game/ResidentTask.h"
+#else
 struct ObjectBoxStorage;
+#endif
 struct ResidentDisplay;
 struct ResidentManager;
 
@@ -24,7 +29,11 @@ struct ResidentAction {
 extern "C" {
 ResidentSave* FindSavedResident(void*, s32);
 u32 GetGameTimeChapter(const GameTime*);
+#ifdef AWL_HOST
+static inline s32 TakeRandomBoxItem(ObjectBoxStorage* box) { return box->TakeRandom(); }
+#else
 s32 TakeRandomBoxItem(ObjectBoxStorage*);
+#endif
 void ClearAnimalPurchaseOrder(OrderList*);
 void ClearBreedingOrder(OrderList*);
 void ClearSupplyOrderSlot(OrderList*, s32);
@@ -36,9 +45,14 @@ ResidentSave* GetResidentSave(Resident*);
 ResidentDisplay* GetActiveResidentDisplay(Resident*);
 void ResetResidentLookAt(Resident*);
 void ReleaseResidentMapKey(Resident*);
+#ifdef AWL_HOST
+void QueryResidentInteractionTarget(ResidentTask*, TargetId*);
+s32 SetSavedResidentTaskType(ResidentSave*, s32);
+#else
 void QueryResidentInteractionTarget(void*, s32);
 s32* ReplaceResidentTask(s32, void*, Resident*);
 s8 SetSavedResidentTaskType(ResidentSave*, s32);
+#endif
 u8 SetResidentDailySchedule(ResidentSave*, u8);
 bool TryReserveResidentRoute(RoomActors*, s32);
 bool HasResidentRouteReservation(RoomActors*, s32);
@@ -159,6 +173,21 @@ s32 DrawResidentActor(Resident* resident) {
     return 0;
 }
 
+#ifdef AWL_HOST
+void QueryResidentActorTarget(Resident* resident, TargetId* query) {
+    QueryResidentInteractionTarget(GetResidentTask(resident), query);
+}
+
+bool RegisterResidentLateUpdate(Resident* resident) {
+    gTasks->UpdateQueue::Register(resident, 0x1018);
+    return false;
+}
+
+void ChangeResidentActivity(Resident* resident, s32 kind) {
+    ResidentTask* task = ReplaceResidentTask(kind, resident->taskStorage, resident);
+    SetSavedResidentTaskType(GetResidentSave(resident), task->type);
+}
+#else
 void QueryResidentActorTarget(Resident* resident, s32 query) {
     QueryResidentInteractionTarget(&Field<u8>(resident, 0x178), query);
 }
@@ -176,6 +205,7 @@ void ChangeResidentActivity(Resident* resident, s32 kind) {
     const s32* task = ReplaceResidentTask(kind, &Field<u8>(resident, 0x178), resident);
     SetSavedResidentTaskType(GetResidentSave(resident), *task);
 }
+#endif
 
 void SwitchResidentSchedule(Resident* resident, u8 schedule) {
     SetResidentDailySchedule(GetResidentSave(resident), schedule);
@@ -183,7 +213,11 @@ void SwitchResidentSchedule(Resident* resident, u8 schedule) {
 }
 
 u8 IsResidentInView(Resident* resident) {
+#ifdef AWL_HOST
+    return resident->flags.Get(0) != 0;
+#else
     return GetPackedArrayValue(&Field<PackedArray>(resident, 0x15C), 0) != 0;
+#endif
 }
 
 s32 GetResidentModelVariant(Resident* resident) {
@@ -197,11 +231,19 @@ void SetResidentModelVariant(Resident* resident, s32 variant) {
 }
 
 bool IsResidentMoodHigh(Resident* resident) {
+#ifdef AWL_HOST
+    return GetResidentSave(resident)->mood >= 70;
+#else
     return Field<u8>(FindSavedResident(gSaveGame, resident->id), 7) >= 70;
+#endif
 }
 
 bool IsResidentMoodLow(Resident* resident) {
+#ifdef AWL_HOST
+    return GetResidentSave(resident)->mood <= 30;
+#else
     return Field<u8>(FindSavedResident(gSaveGame, resident->id), 7) <= 30;
+#endif
 }
 
 bool IsChildPastFirstChapter(Resident* resident) {
@@ -312,9 +354,14 @@ void ReleaseResidentRouteSearchLock(Resident* resident) {
 
 u32 ReserveResidentMapKey(Resident* resident, s32 map, u32 key) {
     ReleaseResidentMapKey(resident);
+#ifdef AWL_HOST
+    resident->history = AwlResidentMapHistory().Add(map, key);
+    return resident->history;
+#else
     u32 index = AddResidentMapHistoryKey(&Field<IdHistory>(roomActorsAlias, 0x100), map, key);
     Field<u32>(resident, 0x14C) = index;
     return index;
+#endif
 }
 
 ResidentMode* AssignResidentMotionMode(ResidentMode* mode, ResidentMode* source) {

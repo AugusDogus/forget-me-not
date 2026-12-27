@@ -4,70 +4,25 @@
 #include "game/Field.h"
 #include "game/Item.h"
 #include "game/Task.h"
+#ifdef AWL_HOST
+#include "game/List.inl"
+#include "game/Scene.h"
+#endif
 
-struct FacilityBase {
-    virtual ~FacilityBase() {}
+#include "game/RoomFacility.h"
 
-    virtual s32 Handle(void*);
-};
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+#include "game/SaveGame.h"
+#include "game/RoomObjects.h"
 
-struct FacilityInterface : FacilityBase {
-    FacilityInterface() : id(-1), group(-1), index(-1) {}
+struct ItemMessage : FieldEvent {};
 
-    virtual ~FacilityInterface() {}
-
-    virtual void Describe(void*);
-    s32 id, group, index;
-};
-
-// The three links share the facility's virtual base.
-template <int Index>
-struct FacilityNode : ListNode<FacilityNode<Index> >, virtual FacilityInterface {
-    virtual ~FacilityNode();
-};
-
-struct PositionedFacilityNode : FacilityNode<2> {
-    u8 field18[4];
-    Vec position;
-    Vec direction;
-    s32 field34;
-    f32 facingCosine;
-    f32 distanceSquared;
-};
-
-struct FacilityLinks : FacilityNode<0>, FacilityNode<1>, PositionedFacilityNode {
-    FacilityLinks(s32 id, s32 kind, s32 flags);
-    virtual ~FacilityLinks();
-};
-
-struct FacilityObjectBase : FacilityLinks, ListNode<FacilityObjectBase> {
-    FacilityObjectBase(s32 id) : FacilityLinks(id, 6, 0), ListNode<FacilityObjectBase>(this) {}
-
-    virtual ~FacilityObjectBase();
-};
-
-struct FacilityObject : FacilityObjectBase, Task {
-    FacilityObject(s32 id, s32 kind, Vec* position, const Vec* direction, void* actor, s32 flags,
-                   f32 distance, f32 angle);
-    virtual ~FacilityObject();
-    virtual s32 BeginUpdate(u32);
-    virtual s32 Tick(u32);
-    virtual s32 EndUpdate(u32);
-    virtual s32 Draw(u32);
-    virtual s32 Handle(void*);
-    virtual void Describe(void*);
-    s32 kind;
-    s32 state;
-    GplInstance* display;
-    s32 fieldDC;
-    s32 fieldE0;
-    Vec first;
-    Vec second;
-    void* actor;
-    s32 flags;
-    s32 message;
-    s32 item;
-};
+s32 FacilityObject::Receive(ItemMessage* event) {
+    FieldStateEvent input(*event);
+    return Handle(&input);
+}
+#endif
 
 struct FeedDisplayBit : PackedValue {
     virtual ~FeedDisplayBit() {}
@@ -86,22 +41,40 @@ void SetFacilityAnimationRate(FacilityObject*, f32);
 void RewindFacilityAnimation(FacilityObject*);
 s32 ResetFacilityState(FacilityObject*);
 FeedDisplayBit GetRoomPieceFlag(PackedArray*, u32);
+#ifdef AWL_HOST
+s32 SetActorLocation(ItemGroup59*, s32, Vec*);
+#else
 s32 SetActorLocation(PositionedFacilityNode&, s32, Vec*);
+#endif
 void SetItemDisplayModel(const ItemInfo**, GplInstance**);
 void PlaceItemModel(GplInstance**, s32);
 MtxPtr BuildRoomObjectMatrix(void*, Mtx);
+#ifndef AWL_HOST
 void* FindRoomObjectById(void*, s32);
 extern void* gRoomObjects;
 extern void* gSaveGame;
 extern void* gSceneController;
+#endif
 }
 
 static inline void SetFeedDisplay(FacilityObject* self, u32 base, u32 index, s32 scale, s32 first) {
+#ifdef AWL_HOST
+    bool enabled = self->actor->flags.Get(RoomPiece::Visible) != 0;
+#else
     u8 enabled = Field<PackedArray>(self->actor, 0xD8).Get(0) != 0;
+#endif
     if (enabled) {
+#ifdef AWL_HOST
+        u16 slot = self->actor->id - base;
+#else
         u16 slot = Field<s32>(self->actor, 0x60) - base;
+#endif
         u16 model;
+#ifdef AWL_HOST
+        switch (gSaveGame->barn.stalls[slot].feed[index]) {
+#else
         switch (Field<Barn>(gSaveGame, 0x123D0).Feed(slot, index)) {
+#endif
         case 0:
         default:
             model = 0x13;
@@ -113,28 +86,52 @@ static inline void SetFeedDisplay(FacilityObject* self, u32 base, u32 index, s32
             model = 3;
             break;
         }
+#ifdef AWL_HOST
+        RoomPiece* object = FindRoomObjectById(gRoomObjects, slot * scale + first);
+        object->index = model;
+        object->flags[RoomPiece::Visible].value = model < 4;
+#else
         void* object = FindRoomObjectById(gRoomObjects, slot * scale + first);
         Field<s32>(object, 0x64) = model;
         GetRoomPieceFlag(&Field<PackedArray>(object, 0xD8), 0).Set(model < 4);
+#endif
     }
 }
 
 FacilityObject::FacilityObject(s32 id, s32 type, Vec* location, const Vec* facing, void* object,
-                               s32 options, f32 distance, f32 angle)
+                               FacilityDisplayResource options, f32 distance, f32 angle)
+#ifdef AWL_HOST
+    : FacilityObjectBase(id), kind(type), actor(static_cast<RoomPiece*>(object)), flags(options),
+      message(0), item(0) {
+    SetActorLocation(this, gSceneController->currentMode, location);
+#else
     : FacilityObjectBase(id), kind(type), actor(object), flags(options), message(0), item(0) {
     SetActorLocation(*this, Field<s32>(gSceneController, 0x68), location);
+#endif
     direction.x = facing->x;
     direction.y = facing->y;
     direction.z = facing->z;
     if (distance > 0.0f) {
+#ifdef AWL_HOST
+        rangeSquared = distance * distance;
+#else
         distanceSquared = distance * distance;
+#endif
     }
     if (angle > 0.0f) {
+#ifdef AWL_HOST
+        cosine = cos(angle);
+#else
         facingCosine = cos(angle);
+#endif
     }
     switch (kind) {
     case 4:
+#ifdef AWL_HOST
+        television = NULL;
+#else
         display = NULL;
+#endif
         fieldDC = 0;
         fieldE0 = 0;
         first.x = origin.x;
@@ -171,7 +168,11 @@ FacilityObject::FacilityObject(s32 id, s32 type, Vec* location, const Vec* facin
     case 30: {
         Mtx matrix;
         s32 model;
+#ifdef AWL_HOST
+        switch (actor->id) {
+#else
         switch (Field<s32>(actor, 0x60)) {
+#endif
         case 0x11D:
             model = 0x44F;
             break;
@@ -212,7 +213,11 @@ FacilityObject::FacilityObject(s32 id, s32 type, Vec* location, const Vec* facin
     ResetFacilityState(this);
     switch (kind) {
     case 2:
+#ifdef AWL_HOST
+        if (gSceneController->lastScene == 0x24) {
+#else
         if (Field<s32>(gSceneController, 0x60) == 0x24) {
+#endif
             SetFacilityAnimationRate(this, -1.0f);
             RewindFacilityAnimation(this);
         }

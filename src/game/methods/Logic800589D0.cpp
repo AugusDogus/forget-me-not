@@ -6,6 +6,60 @@
 #include "game/Task.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/FieldActor.inl"
+#include "game/IdMapController.h"
+#include "game/ResidentSlots.h"
+#include "game/ResidentTask.h"
+#include "game/SaveGame.h"
+
+extern "C" {
+void PlayResidentStateMotion(Resident*, s32, s32);
+void ReleaseResidentMapKey(Resident*);
+ResidentSlot* FindSelectedResidentModel(ResidentSlots*, s32, bool);
+s32 ResolveActorSlot(s32);
+ResidentSlot* LoadBaseResidentSlot(ResidentSlots*, s32);
+void SetResidentRoomAndPosition(Resident*, s32, const Vec&, bool);
+void SetResidentHeading(Resident*, const Vec&);
+ResidentPlaybackMode MakeResidentStateMotion(s32 variant, s32 flags);
+f64 cos(f64);
+}
+
+Resident::~Resident() {
+    PlayResidentStateMotion(this, 0, 0);
+    GetResidentTask(this)->~ResidentTask();
+    object.Detach();
+    ReleaseResidentMapKey(this);
+    contact.Remove();
+    ResidentSlot* actor = FindSelectedResidentModel(gResidentManager, id, false);
+    if (actor) {
+        actor->Release();
+    }
+}
+
+Resident::Resident(s32 actor, s32 resume)
+    : PositionedActor(actor, 1, 0), ResidentPlaybackMode(MakeResidentStateMotion(0, 0)),
+      id(ResolveActorSlot(actor)), object(*this), state(0), gaze(), waypointCount(0),
+      history(IdHistory::Capacity), location(0) {
+    time.ticks = gClock->ticks;
+    ResidentRecord* record = SavedResident(gSaveGame, id);
+    LoadBaseResidentSlot(gResidentManager, id);
+    flags[0].Set();
+    SetResidentRoomAndPosition(this, gSaveGame->rooms[id], gSaveGame->positions[id], true);
+    SetResidentHeading(this, gSaveGame->directions[id]);
+    cosine = cos(3.14159274f);
+    rangeSquared = 6.7599993f;
+    object.ConfigureById(id);
+    object.Attach();
+    object.enabled = record->taskType != 0;
+    if (!object.enabled) {
+        contact.Remove();
+        ReleaseResidentMapKey(this);
+    }
+    ResidentTask* current = ConstructResidentTask(record->taskType, taskStorage, this, resume != 0);
+    SetSavedResidentTaskType(record, current->type);
+}
+#else
 struct EventSource {
     virtual ~EventSource() {}
 
@@ -22,6 +76,14 @@ struct ActorEvents : EventSource {
     s32 second;
     s32 third;
 };
+
+#ifdef AWL_HOST
+extern "C" s32 ReceiveDefaultActorMessage();
+extern "C" void GetDefaultActorTarget(void*, void*);
+
+s32 EventSource::Handle(void*) { return ReceiveDefaultActorMessage(); }
+void ActorEvents::Query(void* target) { GetDefaultActorTarget(this, target); }
+#endif
 
 template <int N> struct ActorLink : ListNode<ActorLink<N> >, virtual ActorEvents {
     virtual ~ActorLink();
@@ -164,3 +226,4 @@ ResidentActor::ResidentActor(s32 actor, s32 arg)
     s32* current = ConstructResidentTask(record[6], action, this, arg);
     SetSavedResidentTaskType(record, *current);
 }
+#endif

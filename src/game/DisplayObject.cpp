@@ -248,8 +248,14 @@ void RenderObject(GplInstance* object) {
     // Skinned vertices interleave a signed XYZ position and a normal.
     u8* vertices = DisplayVertices();
     if (vertices) {
+#ifdef AWL_HOST
+        const u32 bytes = object->section->positions->count * 12;
+        AWLGXSetArray(GX_VA_POS, vertices, bytes, 12);
+        AWLGXSetArray(GX_VA_NRM, vertices + 6, bytes > 6 ? bytes - 6 : 0, 12);
+#else
         GXSetArray(GX_VA_POS, vertices, 12);
         GXSetArray(GX_VA_NRM, vertices + 6, 12);
+#endif
     }
     SetObjectColor(object);
     for (u32 i = 0; i < object->modifiers->count; ++i) {

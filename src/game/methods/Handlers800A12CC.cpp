@@ -46,17 +46,19 @@ void SetRootCropPose(CropGraphic* self, const Vec& position, f32 yaw) {
 #include "game/Field.h"
 #include "game/GameTime.h"
 #include "game/ObjectBoxStorage.h"
+#include "game/AnimalStream.h"
 
+#ifdef AWL_HOST
+#include "game/RideAnimal.h"
+typedef AnimalModel LargeAnimalModel;
+typedef MotionSequence CharacterMotion;
+#else
 namespace {
 struct GrassRecord {
     virtual ~GrassRecord();
     virtual void Serialize(BoxStream*);
     u16 growth;
     s8 variant;
-};
-
-struct AnimalStream : BoxStream {
-    virtual void TransferTime(GameTime*) = 0;
 };
 
 struct AnimalRecord {
@@ -92,6 +94,7 @@ struct RideAnimal {
     u32 timer;
 };
 } // namespace
+#endif
 
 extern "C" {
 u8 IsGameTimeAfter(const GameTime*, const GameTime&);
@@ -125,7 +128,11 @@ void SerializeAnimalRecord(AnimalRecord* animal, AnimalStream* stream) {
 }
 
 static inline bool HorseMotionFinished(const RideAnimal* self) {
+#ifdef AWL_HOST
+    return IsCurrentMotionFinished(&self->model->playback) != 0;
+#else
     return IsCurrentMotionFinished(&Field<CharacterMotion>(self->model, 0x54)) != 0;
+#endif
 }
 
 void StartHorseCommandMotion(RideAnimal* self, s32 motion) {

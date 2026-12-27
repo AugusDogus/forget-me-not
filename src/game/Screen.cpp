@@ -1,6 +1,12 @@
 #include "game/Screen.h"
 #include "game/Debug.h"
 #include "game/Memory.h"
+#ifdef AWL_HOST
+#include "game/List.inl"
+
+template struct ListNode<SkySample>;
+template struct IntrusiveList<SkySample>;
+#endif
 
 extern "C" {
 void InitScreenQueue(Screen::Queue* queue);
@@ -14,7 +20,12 @@ static char emptyMessage[8] = {};
 
 Screen::Screen() {
     gScreen = this;
+#ifdef AWL_HOST
+    // The native request list was constructed with the other members.
+    clearColor = GXColor();
+#else
     InitScreenQueue(&queue);
+#endif
     Init();
 }
 

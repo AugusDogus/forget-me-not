@@ -47,8 +47,20 @@ struct MotionBank {
 
 extern "C" {
 void SetMotionFaceAnimation(void*, s32);
+#ifdef AWL_HOST
+struct EventTrack;
+void* SetAnimationEventTrack(void*, EventTrack*);
+EventTrack* GetAnimationEventTrack(s32);
+#else
+#ifdef AWL_HOST
+struct EventTrack;
+void* SetAnimationEventTrack(void*, EventTrack*);
+EventTrack* GetAnimationEventTrack(s32);
+#else
 void SetAnimationEventTrack(void*, u32);
 u32 GetAnimationEventTrack(s32);
+#endif
+#endif
 // These call sites pass an extra selector and use the section index as a u16.
 u16 FindFirstActorModelSection(ActorModel*, u32);
 void SetActorModelFirstObject(ActorModel*, GplInstance*, u32);

@@ -14,6 +14,14 @@ struct MotionSelector {
     MotionSelector() : mode(29) {}
 };
 
+#ifdef AWL_HOST
+#include "game/ResidentSlots.h"
+typedef ResidentResources DisplayModel;
+typedef ResidentPlayback ActorAnimation;
+typedef ResidentFace ActorFace;
+typedef ResidentSlot ActorDisplay;
+typedef const MotionStep* MotionEntry;
+#else
 struct DisplayModel {
     Skeleton* skeleton;
     ActorModel* model;
@@ -39,54 +47,61 @@ struct ActorFace {
 
 struct ActorDisplay {
     u32 field00;
-    s32 actor, variant;
-    bool ready;
-    DisplayModel body;
-    ActorAnimation animation;
+    s32 id, variant;
+    bool active;
+    DisplayModel resources;
+    ActorAnimation playback;
     ActorFace face;
-    bool field15C, field15D, checkOcclusion, visible;
+    bool field15C, field15D, testOcclusion, alternateDraw;
 };
+
+typedef s32 MotionEntry;
+#endif
 
 struct OcclusionManager;
 extern "C" {
 extern OcclusionManager* gOcclusionManager;
 AnimationBank* GetMotionSlots();
-s32 SelectActorMotion(MotionSelector*, s32, s32, s32, s32);
-s32 GetVariantMotionEntry(MotionSelector*, s32, s32);
+MotionEntry SelectActorMotion(MotionSelector*, s32, s32, s32, s32);
+MotionEntry GetVariantMotionEntry(MotionSelector*, s32, s32);
 void CreateCharacterModel(DisplayModel*, s32, void*);
 void CreateAlternateCharacterModel(DisplayModel*, s32);
 f32 GetCharacterModelScale(s32);
 void InitializeCharacterFace(ActorFace*, s32);
 ActorAnimation* ResetMotionSequence(ActorAnimation*);
-void StartModelMotionSequence(ActorAnimation*, ActorModel**, AnimationBank*, s32, ActorFace*);
+void StartModelMotionSequence(ActorAnimation*, ActorModel**, AnimationBank*, MotionEntry, ActorFace*);
 bool AreBoundsInFrustum(OcclusionManager*, const Bounds*);
 bool IsSphereInShadowView(OcclusionManager*, const Vec*, f32);
 bool AreBoundsVisible(OcclusionManager*, const Bounds*);
 
 void InitializeActorDisplay(ActorDisplay* self, s32 actor, s32 variant) {
     MotionSelector motion;
-    if (!self->ready) {
+    if (!self->active) {
         InitializeCharacterFace(&self->face, actor);
-        s32 clip;
+        MotionEntry clip;
         if (variant != -1) {
-            CreateAlternateCharacterModel(&self->body, variant);
+            CreateAlternateCharacterModel(&self->resources, variant);
             clip = GetVariantMotionEntry(&motion, variant, 0);
-            self->actor = actor;
+            self->id = actor;
             self->variant = variant;
         } else {
-            CreateCharacterModel(&self->body, actor, NULL);
+            CreateCharacterModel(&self->resources, actor, NULL);
             clip = SelectActorMotion(&motion, actor, 0, 0, 0);
-            self->actor = actor;
+            self->id = actor;
             self->variant = -1;
         }
-        ResetMotionSequence(&self->animation);
-        self->animation.childStorage = &residentChildModels[actor];
-        StartModelMotionSequence(&self->animation, &self->body.model, GetMotionSlots(), clip, &self->face);
-        self->face.animation = self->body.animation;
-        self->body.model->Pose()->flags = 0;
+        ResetMotionSequence(&self->playback);
+#ifdef AWL_HOST
+        self->SetChildStorage(&residentChildModels[actor]);
+#else
+        self->playback.childStorage = &residentChildModels[actor];
+#endif
+        StartModelMotionSequence(&self->playback, &self->resources.model, GetMotionSlots(), clip, &self->face);
+        self->face.animation = self->resources.animation;
+        self->resources.model->Pose()->flags = 0;
         f32 scale = GetCharacterModelScale(actor);
-        self->body.model->Pose()->SetScale(scale, scale, scale);
-        self->ready = true;
+        self->resources.model->Pose()->SetScale(scale, scale, scale);
+        self->active = true;
     }
 }
 
@@ -95,14 +110,14 @@ bool CheckActorDisplayVisibility(ActorDisplay* self, const Vec* base, const Vec*
     PSVECAdd(base, minimum, &lower);
     PSVECAdd(base, maximum, &upper);
     Bounds bounds(lower.x, lower.y, lower.z, upper.x, upper.y, upper.z);
-    if (self->checkOcclusion) {
+    if (self->testOcclusion) {
         if (!AreBoundsVisible(gOcclusionManager, &bounds))
             return false;
     } else {
         if (!AreBoundsInFrustum(gOcclusionManager, &bounds))
             return false;
     }
-    self->visible = IsSphereInShadowView(gOcclusionManager, &bounds.center, bounds.radius);
+    self->alternateDraw = IsSphereInShadowView(gOcclusionManager, &bounds.center, bounds.radius);
     return true;
 }
 }

@@ -4,6 +4,17 @@
 #include "game/Memory.h"
 #include "game/TaskCallbacks.inl"
 
+#ifdef AWL_HOST
+#include "game/SkyTasks.h"
+#include "game/WeatherParticles.h"
+#include "sdk/modules.h"
+#include "sdk/lighting.h"
+
+extern "C" Task* AwlCreateTerrainManager(const char* file, int line);
+extern "C" Task* AwlCreateMapObjects(const char* file, int line);
+extern "C" void AwlCloseMapObjects(Task* task);
+#endif
+
 struct DayTimerOwner : Singleton<DayTimer, &gDayTimer> {
     virtual ~DayTimerOwner();
 };
@@ -13,6 +24,13 @@ DayTimerOwner::~DayTimerOwner() {}
 struct Item_8001A4D4;
 
 namespace EnvTasks {
+#ifdef AWL_HOST
+typedef Task Sky;
+typedef SunTask Sun;
+typedef MoonTask Moon;
+typedef CloudTask Clouds;
+typedef ObjectDrop Drops;
+#else
 struct Sky : Task {
     Sky();
     virtual ~Sky();
@@ -48,11 +66,17 @@ struct Drops : Task {
     u8 data[0x80 - 0x4C];
 };
 
+#endif
+
 struct Leaves : Task {
     Leaves();
     virtual ~Leaves();
     s32 BeginUpdate(u32);
+#ifdef AWL_HOST
+    void* effect;
+#else
     u8 data[4];
+#endif
 };
 
 struct Stars : Task {
@@ -67,6 +91,11 @@ struct Effect100 : Task {
     s32 BeginUpdate(u32);
 };
 
+#ifdef AWL_HOST
+typedef Task Ground;
+typedef Task Lights;
+typedef Task MapObject;
+#else
 struct MapListener : ListNode<MapListener> {
     MapListener();
     virtual ~MapListener();
@@ -127,6 +156,8 @@ struct MapObject : Task, MapListener {
     s32 scene;
 };
 
+#endif
+
 extern "C" {
 Vec directions_802C1210[4] = {axisNorth, axisSouth, axisWest, axisEast};
 char mapLightFile[12] = "mapenv.llt";
@@ -150,7 +181,11 @@ FarmPlots* environmentFarmPlotsTask;
 extern "C" void CreateEnvironmentTasks(void*, u32 flags) {
     TaskManager* tasks = TaskManager::Instance();
     if (flags & 1) {
+#ifdef AWL_HOST
+        environmentSkyTask = AwlCreateSkyTask("Env.cpp", 214);
+#else
         environmentSkyTask = new ("Env.cpp", 214) Sky;
+#endif
         tasks->Register(environmentSkyTask, 0xD002);
     }
     if (flags & 2) {
@@ -182,17 +217,29 @@ extern "C" void CreateEnvironmentTasks(void*, u32 flags) {
         tasks->Register(environmentWindTask, 0x3001);
     }
     if (flags & 0x200) {
+#ifdef AWL_HOST
+        environmentTerrainTask = AwlCreateTerrainManager("Env.cpp", 256);
+#else
         environmentTerrainTask = new ("Env.cpp", 256) Ground;
+#endif
         tasks->Register(environmentTerrainTask, 0xA000);
     }
     if (flags & 0x400) {
+#ifdef AWL_HOST
+        environmentLightsTask = AwlCreateLightingTask("Env.cpp", 261, mapLightFile, mapAmbientFile, mapFogFile);
+#else
         environmentLightsTask = new ("Env.cpp", 261) Lights;
         environmentLightsTask->Load(mapLightFile, mapAmbientFile, mapFogFile);
+#endif
         tasks->Register(environmentLightsTask, 0x3003);
     }
     if (flags & 0x800) {
+#ifdef AWL_HOST
+        environmentMapObjectTask = AwlCreateMapObjects("Env.cpp", 267);
+#else
         environmentMapObjectTask = new ("Env.cpp", 267) MapObject;
         environmentMapObjectTask->Open(0);
+#endif
         tasks->Register(environmentMapObjectTask, 0xA000);
     }
     if (flags & 0x1000) {
@@ -219,16 +266,26 @@ extern "C" void DestroyEnvironmentTasks(void*) {
     Destroy(environmentWindTask);
     Destroy(environmentTerrainTask);
     if (environmentLightsTask) {
+#ifdef AWL_HOST
+        AwlReleaseLightingTask(environmentLightsTask);
+#else
         environmentLightsTask->Release();
+#endif
         Destroy(environmentLightsTask);
     }
     if (environmentMapObjectTask) {
+#ifdef AWL_HOST
+        AwlCloseMapObjects(environmentMapObjectTask);
+#else
         environmentMapObjectTask->Close();
+#endif
         Destroy(environmentMapObjectTask);
     }
     Destroy(environmentFarmPlotsTask);
 }
 
+#ifndef AWL_HOST
 MapObject::MapObject()
     : field60(NULL), field64(NULL), field68(NULL), field6C(NULL), field70(NULL), scene(0) {}
+#endif
 } // namespace EnvTasks

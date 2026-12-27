@@ -1,5 +1,9 @@
 #include "game/LoadQueue.h"
 #include "game/Memory.h"
+#ifdef AWL_HOST
+#include "data/files.h"
+extern "C" BOOL DVDFastOpen(s32 entry, DVDFileInfo* file);
+#endif
 
 extern "C" void* memcpy(void* dst, const void* src, size_t length);
 extern "C" bool IsAddressInLowArenaBlock(void* block, void* address);
@@ -93,6 +97,23 @@ u32 File::Size() {
     return 0;
 }
 
+#ifdef AWL_HOST
+u32 File::DataSize() {
+    if (source == FileManager::Dvd) return dvd.DataSize();
+    // A cache slot is reserved for the largest possible source. Its alias
+    // identifies the actual file, which can be shorter than the reservation.
+    if (source == FileManager::Aram && aram.entry && aram.entry->alternate >= 0) {
+        DVDFileInfo original = {};
+        if (DVDFastOpen(aram.entry->alternate, &original)) {
+            const u32 length = original.length;
+            DVDClose(&original);
+            if (length <= aram.Size()) return length;
+        }
+    }
+    return Size();
+}
+#endif
+
 bool File::Complete(DvdFile*, s32 result, DvdCommand) {
     if (callback) {
         callback->Complete(result);
@@ -116,13 +137,21 @@ FileManager::~FileManager() {}
 
 void* FileManager::Load(const char* path) {
     File file(0);
+#ifdef AWL_HOST
+    if (!file.Open(path)) return 0;
+#else
     file.Open(path);
+#endif
     void* data;
     if (file.Borrowed()) {
         data = file.Address();
     } else {
         data = Allocate(file.Size(), path);
         file.Read(data);
+#ifdef AWL_HOST
+        // Mounted archives already contain native records, including their children.
+        data = awl::data::convertFile(data, file.DataSize(), path, false);
+#endif
     }
     file.Close();
     return data;
@@ -130,8 +159,15 @@ void* FileManager::Load(const char* path) {
 
 void FileManager::Read(const char* path, void* buffer) {
     File file(0);
+#ifdef AWL_HOST
+    if (!file.Open(path)) return;
+#else
     file.Open(path);
+#endif
     file.Read(buffer);
+#ifdef AWL_HOST
+    if (!file.Borrowed()) awl::data::convertInPlace(buffer, file.DataSize(), path);
+#endif
     file.Close();
 }
 

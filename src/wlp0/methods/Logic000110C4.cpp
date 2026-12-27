@@ -234,7 +234,9 @@ BoardCursor::BoardCursor() : BoardSprite(lbl_1_data_1B1C, 509.0f), player(0) {
     Move(lbl_1_rodata_540);
 }
 
+#ifndef AWL_HOST
 extern u32 __OSBusClock : 0x800000F8;
+#endif
 
 extern "C" {
 void SetBoardCursorPlayer(BoardCursor* self, bool first) {

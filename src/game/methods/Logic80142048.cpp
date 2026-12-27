@@ -2,8 +2,21 @@
 #include "game/FileManager.h"
 #include "game/Gpl.h"
 #include "game/Virtual.h"
+#ifdef AWL_HOST
+#include "game/RecordPlayer.h"
+#include "game/WeatherParticles.h"
+#endif
 
 extern "C" {
+#ifdef AWL_HOST
+u32 GetSnowflakeCount(SnowTask*, s32);
+
+void SnowTask::Configure(const WeatherSettings* settings) {
+    u32 first = GetSnowflakeCount(this, settings->start);
+    u32 second = GetSnowflakeCount(this, settings->end);
+    SetCounts(first, second, settings->offset, settings->duration);
+}
+#else
 void SetWeatherParticleCounts(void*, u32, u32, f32, s32);
 u32 GetSnowflakeCount(void*, s32);
 
@@ -12,6 +25,7 @@ void ConfigureSnowflakeCounts(u8* self, const void* settings) {
     u32 second = GetSnowflakeCount(self, Field<s32>(settings, 4));
     SetWeatherParticleCounts(self + 0x18, first, second, Field<f32>(settings, 8), Field<s32>(settings, 0xC));
 }
+#endif
 
 extern void* backgroundStarFile;
 extern void* seasonalStarFile;
@@ -47,8 +61,13 @@ struct SelectionEntry {
 extern "C" {
 extern const SelectionEntry recordPlayerCatalog[];
 
+#ifdef AWL_HOST
+u16 GetSelectedRecordSong(const RecordPlayer* self) {
+    s32 index = self->selection->recordIndex;
+#else
 u16 GetSelectedRecordSong(const void* const* self) {
     s32 index = Field<s32>(*self, 4);
+#endif
     if (index == -1) {
         return 0xFFFF;
     }

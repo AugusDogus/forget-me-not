@@ -1,8 +1,15 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "sdk/farm_work.h"
+#endif
 
 extern "C" {
 
+#ifdef AWL_HOST
+void SetActorPathCollider(void* self, void* value) { Field<void*>(self, 0x40) = value; }
+#else
 void SetActorPathCollider(void* self, u32 value) { Field<u32>(self, 0x40) = value; }
+#endif
 
 s32 fn_80160D68() { return 0; }
 
@@ -298,12 +305,21 @@ s32 fn_8016C4E0() { return 0; }
 
 s32 IgnoreDogMotionEvent() { return 3; }
 
+#ifdef AWL_HOST
+void BindFarmWorkSlot(FarmWorkSlot* self, FarmWorkPool* owner, u8* storage) {
+    self->owner = owner;
+    self->storage = storage;
+}
+
+void* GetFarmWorkModelStorage(const FarmWorkSlot* self, int) { return self->storage; }
+#else
 void BindFarmWorkSlot(void* self, u32 first, u32 second) {
     Field<u32>(self, 4) = first;
     Field<u32>(self, 8) = second;
 }
 
 u32 GetFarmWorkModelStorage(const void* self) { return Field<u32>(self, 8); }
+#endif
 
 s32 BeginInteractionTaskUpdate() { return 0; }
 

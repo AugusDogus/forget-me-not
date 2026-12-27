@@ -1,4 +1,9 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "wlp1/Calendar.h"
+#include "wlp1/StallMenu.h"
+#include "wlp1/ToolShelf.h"
+#endif
 
 struct Agc;
 struct AgcHeader;
@@ -19,17 +24,21 @@ struct MessageBuffer {
     u8* data;
 };
 
+#ifndef AWL_HOST
 struct StallMenuSlot {
     u8 icon[0x154];
     u8 marker[0x154];
     u8 pending;
     u8 visible;
 };
+#endif
 }
 
 extern "C" {
 void __dl__FPv(void*);
+#ifndef AWL_HOST
 void OpenStallSelectionDialog(void*);
+#endif
 void DestroyConsoleAgc(void*, s32);
 void* RegisterConsoleModuleDestructor(void*, void (*)(void*, s32), DestructorEntry*);
 void OnMenuGraphicsLoaded();
@@ -39,7 +48,11 @@ void DestroyConsoleItem(void*, s16);
 void UpdateConsoleItemAnimation(void*);
 void ShowClippedLabel(void*);
 void SetClippedLabelItem(void*, s32);
+#ifdef AWL_HOST
+void SetMenuCaptionName(NamedLabel*, const MenuTextBuffer*);
+#else
 void SetMenuCaptionName(void*, const MessageBuffer*);
+#endif
 void ApplyMenuCaptionName(void*);
 void UpdateMenuArrowAnimation(void*);
 const u8* GetMessageText(void*, u32, u32);
@@ -58,7 +71,9 @@ extern TexturePalette* seedShelfTextures;
 extern AgcHeader* toolShelfHeader;
 extern TexturePalette* toolShelfTextures;
 extern DestructorEntry lbl_2_bss_288;
+#ifndef AWL_HOST
 extern Agc toolShelfGraphics;
+#endif
 extern AgcHeader* feedBoxHeader;
 extern DestructorEntry lbl_2_bss_2AC;
 extern Agc feedBoxGraphics;
@@ -115,6 +130,30 @@ void LoadToolShelfGraphics() {
     }
 }
 
+#ifdef AWL_HOST
+u8 GetToolShelfResult(ToolShelf* menu, ShelfResult* result) {
+    if (result) *result = menu->result;
+    return menu->closed;
+}
+
+void UpdateToolShelfArrows(ToolShelf* shelf) {
+    UpdateMenuArrowAnimation(&shelf->left);
+    UpdateMenuArrowAnimation(&shelf->right);
+}
+
+void ShowToolShelfCaption(ToolShelf* shelf, s32 item) {
+    NamedLabel& label = shelf->cursor;
+    if (item) {
+        SetClippedLabelItem(&label, item);
+    } else {
+        TemporaryMenuText text(GetMessageText(gMessageBank, 0x41, 0x40));
+        SetMenuCaptionName(&label, &text);
+        ApplyMenuCaptionName(&label);
+    }
+    label.enabled = true;
+    ShowClippedLabel(&label);
+}
+#else
 u8 GetToolShelfResult(void* menu, Transition* result) {
     if (result != NULL) {
         Field<s32>(result, 0) = Field<s32>(menu, 0x1918);
@@ -145,11 +184,17 @@ void ShowToolShelfCaption(u8* shelf, s32 item) {
     Field<s8>(shelf, 0x10A5) = 1;
     ShowClippedLabel(shelf + 0xE50);
 }
+#endif
 
 void InitializeToolShelfAgc() {
     RegisterConsoleModuleDestructor(ConstructAgcResource(&toolShelfGraphics), &DestroyConsoleAgc, &lbl_2_bss_288);
 }
 
+#ifdef AWL_HOST
+void SelectStall(BarnMenu* menu, BarnButton*) {
+    OpenStallSelectionDialog(menu);
+}
+#else
 StallMenuSlot* ConstructStallMenuSlot(StallMenuSlot* slot) {
     ConstructConsoleItem(slot->icon, NULL, 0, 0, 0, NULL);
     ConstructConsoleItem(slot->marker, NULL, 0, 0, 0, NULL);
@@ -173,6 +218,7 @@ StallMenuSlot* DestroyStallMenuSlot(StallMenuSlot* slot, s16 deleteFlag) {
     return slot;
 }
 
+#endif
 void LoadStallMenuGraphics() {
     if (!feedBoxHeader) {
         feedBoxHeader = LoadManagedFile(gFilesAlias, "feedbox2.agc");
@@ -185,6 +231,23 @@ void LoadStallMenuGraphics() {
     }
 }
 
+#ifdef AWL_HOST
+u8 GetStallMenuResult(BarnMenu* menu, Transition* result) {
+    if (result) {
+        result->scene = menu->action;
+        result->mode = menu->next;
+        result->status = menu->field1B94;
+        result->first = menu->timer;
+        result->second = menu->field1B9C;
+        result->third = menu->field1BA0;
+    }
+    return menu->finished;
+}
+
+void UpdateStallMenuCursor(BarnMenu* menu) {
+    UpdateConsoleItemAnimation(&menu->cursor);
+}
+#else
 u8 GetStallMenuResult(void* menu, Transition* result) {
     if (result != NULL) {
         Field<s32>(result, 0) = Field<s32>(menu, 0x1B8C);
@@ -200,6 +263,7 @@ u8 GetStallMenuResult(void* menu, Transition* result) {
 void UpdateStallMenuCursor(u8* menu) {
     UpdateConsoleItemAnimation(menu + 0x378);
 }
+#endif
 
 void InitializeStallMenuGraphics() {
     RegisterConsoleModuleDestructor(ConstructAgcResource(&feedBoxGraphics), &DestroyConsoleAgc, &lbl_2_bss_2AC);
@@ -262,12 +326,19 @@ void ReleaseCalendarGraphics() {
     ReleaseAlternateMenuGraphics();
 }
 
+#ifdef AWL_HOST
+u8 GetCalendarResult(CalendarScreen* menu, CalendarResult* result) {
+    if (result) *result = menu->result;
+    return menu->closed;
+}
+#else
 u8 GetCalendarResult(void* menu, Transition* result) {
     if (result) {
         *result = Field<Transition>(menu, 0x2EB8);
     }
     return Field<u8>(menu, 0x2EB4);
 }
+#endif
 }
 
 typedef void (*ModuleInitializer)();

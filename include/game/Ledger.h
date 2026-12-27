@@ -19,7 +19,11 @@ struct ReportQuantities : PackedStock {
 
     virtual ~ReportQuantities() {}
 
+#ifdef AWL_HOST
+    Quantity operator[](u32 index) { return Quantity(PackedArray::operator[](index)); }
+#else
     Quantity operator[](u32 index);
+#endif
 };
 
 struct ReportStock : virtual SaveEntry {
@@ -32,6 +36,10 @@ struct ReportStock : virtual SaveEntry {
     ReportQuantities quantities;
 
     void Add(ReportStock& other);
+#ifdef AWL_HOST
+    bool HasProducts() const;
+    bool HasCrops() const;
+#endif
 };
 
 struct DailyStatement : virtual SaveEntry {

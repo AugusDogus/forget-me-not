@@ -1,11 +1,10 @@
 #include "dolphin/vi.h"
-#include "game/Field.h"
+#include "wlp1/MoviePlayer.h"
 
 extern "C" {
-extern u8 moviePlayer[];
 
 BOOL IsFirstMovieFieldReady() {
-    u32 flags = Field<u32>(moviePlayer, 0x88);
+    u32 flags = moviePlayer.video.fields;
     if (flags & 1) {
         if (VIGetNextField() == 0) {
             return TRUE;

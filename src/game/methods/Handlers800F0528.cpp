@@ -1,5 +1,16 @@
 #include "game/MenuAnchor.h"
+#ifdef AWL_HOST
+#include "game/MapMenu.h"
+#include "game/RucksackWindow.h"
+#include "game/SoundPlayback.h"
+typedef RucksackMenu RucksackMenuView;
+typedef RucksackMenu RucksackTaskView;
+typedef RucksackMenu RucksackWindow;
+typedef ModelPreview RucksackPreview;
+typedef PairLabel PageLabel;
+#else
 #include "game/RucksackMenu.h"
+#endif
 
 struct Label : MenuWidget {
     virtual ~Label();
@@ -9,6 +20,7 @@ struct Label : MenuWidget {
 
 struct ScreenFade;
 
+#ifndef AWL_HOST
 struct RucksackWindow : RucksackMenuView {
     RucksackPanel left, right;
     RucksackTab tabs[7];
@@ -20,6 +32,7 @@ struct MapMenu {
     MenuPhase state;
     bool finished;
 };
+#endif
 
 extern "C" {
 s32 GetStaminaWarningIconPercent(PlayerStatus*);
@@ -29,7 +42,9 @@ void SetMenuPageNumber(PageLabel*, s32);
 void PlayPreviewCharacterMotion(RucksackPreview*, s32, f32);
 void PlayLowStaminaPreviewEffect(RucksackPreview*);
 void PlaySleepyPreviewEffect(RucksackPreview*);
+#ifndef AWL_HOST
 s32 PlaySoundEffect(SoundManager*, s32, s32);
+#endif
 // The two packed colors are passed by address.
 void StartScreenFadeBetweenColors(ScreenFade*, const u32*, const u32*, f32, bool, bool);
 bool IsScreenFading(const ScreenFade*);
@@ -117,7 +132,11 @@ s32 BeginRucksackMenuUpdate(RucksackMenuView* self, u32) {
         }
         break;
     case Closing:
+#ifdef AWL_HOST
+        self->closing = true;
+#else
         self->SetClosing();
+#endif
         draw = false;
         break;
     default:

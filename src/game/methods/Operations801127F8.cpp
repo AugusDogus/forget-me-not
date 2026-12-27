@@ -1,8 +1,40 @@
 #include "game/Item.h"
 
+#ifdef AWL_HOST
+#include "game/DialogueProfile.h"
+
+extern "C" {
+const ItemInfo** ConstructDialogueItem(const ItemInfo**, s32);
+DialogueItem* AssignDialogueItem(DialogueItem*, s32);
+s32 GetDialogueItemPrice(const ItemInfo**);
+bool HasDialogueItemFlag(const ItemInfo**, s32);
+}
+
+DialogueItem::DialogueItem(s32 item) { ConstructDialogueItem(&data, item); }
+
+DialogueItem& DialogueItem::operator=(s32 item) {
+    return *AssignDialogueItem(this, item);
+}
+
+u32 DialogueItem::Price() const {
+    const ItemInfo* item = data;
+    return GetDialogueItemPrice(&item);
+}
+
+bool DialogueItem::HasFlag(s32 flag) const {
+    const ItemInfo* item = data;
+    return HasDialogueItemFlag(&item, flag);
+}
+
+s32 DialogueItem::Category() const { return data->category; }
+u8 DialogueItem::Trait0() const { return data->field12[0]; }
+u8 DialogueItem::Trait1() const { return data->field12[1]; }
+u8 DialogueItem::Trait2() const { return data->field12[2]; }
+#else
 struct DialogueItem {
     const ItemInfo* data;
 };
+#endif
 
 extern "C" {
 s32 DrawPagedItemMenu(u8*);

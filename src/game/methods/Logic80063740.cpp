@@ -1,6 +1,9 @@
 #include "game/Field.h"
 #include "game/Memory.h"
 #include "game/RoomActors.h"
+#ifdef AWL_HOST
+#include "game/ResidentTask.h"
+#endif
 
 #ifdef __MWERKS__
 void* operator new(size_t, void*);
@@ -75,6 +78,17 @@ struct ActionTimer {
     }
 };
 
+#ifdef AWL_HOST
+typedef ResidentTask Class_802A90A8;
+
+ResidentTask::ResidentTask(s32 kind, Resident* actor) : type(kind), resident(actor) {
+    ConstructIdleResidentMode(resident->behaviorStorage, resident);
+}
+
+void ResidentTask::Start(s32 action) {
+    ReplaceResidentMode(action, resident->behaviorStorage, resident);
+}
+#else
 struct Class_802A90A8 {
     s32 type;
     virtual ~Class_802A90A8();
@@ -92,6 +106,8 @@ struct Class_802A90A8 {
         ReplaceResidentMode(action, &Field<u8>(resident, 0x198), resident);
     }
 };
+
+#endif
 
 struct Class_802A9070 : Class_802A90A8 {
     Class_802A9070(Resident*, bool);
@@ -118,7 +134,11 @@ static inline u32 ActionDuration(ResidentSave* save, const Class_802A8E0C& profi
     u32 stat = ReadFirstResidentTraitScore(&profile);
     f32 base = static_cast<f32>(stat + mood);
     base = 10.0f * base;
+#ifdef AWL_HOST
+    f32 adjustment = 1.5f + -1.0f * (save->energy / 150000.0f);
+#else
     f32 adjustment = 1.5f + -1.0f * (Field<u32>(save, 8) / 150000.0f);
+#endif
     return static_cast<u32>(scale * (base * adjustment));
 }
 
@@ -133,7 +153,11 @@ struct Class_802A9004 : Class_802A90A8 {
             ResidentSave* save = GetResidentSave(resident);
             Class_802A8E0C profile(id);
             f32 scale = GetResidentSchedulePhase(resident) == 1 ? 1.0f : 1 - ReadThirdResidentTraitScore(&profile) / 150;
+#ifdef AWL_HOST
+            mood = save->mood;
+#else
             mood = Field<u8>(save, 7);
+#endif
             ResetResidentActionTimer(save, ActionDuration(save, profile, scale, mood), 0);
             RecordResidentLocation(save, save->location);
         }
@@ -154,7 +178,11 @@ struct Class_802A8FE8 : Class_802A90A8 {
             Class_802A8E0C profile(id);
             u32 minimum = static_cast<u32>(15.0 * ResidentSqrt(ReadFirstResidentTraitScore(&profile)));
             f32 scale = GetResidentSchedulePhase(resident) == 1 ? 1.0f : 1.0f - ReadThirdResidentTraitScore(&profile) / 150.0f;
+#ifdef AWL_HOST
+            ResetResidentActionTimer(save, minimum + ActionDuration(save, profile, scale, save->mood),
+#else
             ResetResidentActionTimer(save, minimum + ActionDuration(save, profile, scale, Field<u8>(save, 7)),
+#endif
                         minimum);
         }
         Start(2);

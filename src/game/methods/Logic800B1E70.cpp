@@ -2,11 +2,14 @@
 #include "game/AnimalMovement.h"
 #include "game/Field.h"
 #include "game/GameTime.h"
-#include "game/ObjectBoxStorage.h"
+#include "game/AnimalStream.h"
 #include "game/MapObject.h"
 #include "game/State.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/Horse.h"
+#else
 struct AnimalRecord {
     s32 kind;
     s32 variant;
@@ -17,24 +20,40 @@ struct AnimalRecord {
     virtual u8 Sick() const = 0;
     AnimalMovement movement;
 };
-
-namespace {
-struct AnimalStream : BoxStream {
-    virtual void TransferTime(GameTime* time) = 0;
-
-    void TransferStat(s32& value) {
-        Transfer(&value, sizeof(value));
-    }
-
-    void TransferFlag(u8& flag) {
-        Transfer(&flag, sizeof(flag));
-    }
-};
-} // namespace
+#endif
 
 extern "C" {
-void SerializeAnimalRecord(AnimalRecord*, AnimalStream*);
+void SerializeAnimalRecord(void*, AnimalStream*);
 
+#ifdef AWL_HOST
+void SerializeHorseRecord(Horse* self, AnimalStream* stream) {
+    SerializeAnimalRecord(self, stream);
+    self->movement.Serialize(stream);
+    stream->TransferStat(self->affection.value);
+    stream->TransferStat(self->training.value);
+    stream->TransferStat(self->energy.value);
+    stream->TransferStat(self->health.value);
+    stream->TransferStat(self->stress.value);
+    stream->TransferStat(self->cleanliness.value);
+    stream->TransferStat(self->stamina.value);
+    stream->TransferStat(self->feedCount.value);
+    stream->TransferStat(self->repeatAllowance.value);
+    stream->TransferFlag(self->becomingIll);
+    stream->TransferFlag(self->treated);
+    stream->TransferStat(self->illnessCountdown.value);
+    stream->TransferStat(self->annoyance.value);
+    stream->TransferStat(self->stressCounter.value);
+    stream->TransferStat(self->restDuration.value);
+    stream->TransferTime(&self->deadline);
+    stream->TransferTime(&self->timer);
+    stream->TransferTime(&self->shortDeadline);
+    stream->TransferTime(&self->lastInteraction);
+    stream->TransferTime(&self->lastAction);
+    stream->TransferStat(self->illness.value);
+    stream->TransferStat(self->stat140.value);
+    stream->Transfer(&self->talked, sizeof(self->talked));
+    stream->Transfer(&self->petted, sizeof(self->petted));
+#else
 void SerializeHorseRecord(AnimalRecord* self, AnimalStream* stream) {
     SerializeAnimalRecord(self, stream);
     self->movement.Serialize(stream);
@@ -62,6 +81,7 @@ void SerializeHorseRecord(AnimalRecord* self, AnimalStream* stream) {
     stream->TransferStat(Field<s32>(self, 0x140));
     stream->TransferFlag(Field<u8>(self, 0x14C));
     stream->TransferFlag(Field<u8>(self, 0x14D));
+#endif
 
     // The last forty bytes are reserved in the animal record.
     u8 reserved[40];
@@ -69,6 +89,25 @@ void SerializeHorseRecord(AnimalRecord* self, AnimalStream* stream) {
 }
 }
 
+#ifdef AWL_HOST
+#include "game/AnimalRecord.h"
+#include "game/BirdRecord.h"
+
+extern "C" f64 cos(f64);
+
+inline AnimalActor::AnimalActor(s32 number)
+    : AnimalLocation(number, 9, 0), removed(false), hidden(false), disabled(false) {
+    cosine = cos(3.1415927f);
+    rangeSquared = 4.0f;
+}
+
+extern "C" {
+extern u8 barnActorPool[];
+void FreeRingBufferSlot(void*, void*);
+u8 IsSheepWoolReady(const CompanionData*);
+bool HasPartialSheepWool(CompanionData*);
+}
+#else
 struct AnimalEventListener {
     virtual ~AnimalEventListener() {}
 
@@ -208,20 +247,34 @@ u8 IsSheepWoolReady(BarnData*);
 u8 HasPartialSheepWool(BarnData*);
 void SetCompanionState(BarnAnimal*, s32);
 }
+#endif
 
 inline TaskLinks::~TaskLinks() {}
 
+#ifdef AWL_HOST
+inline void CompanionActor::operator delete(void* memory) {
+#else
 inline void BarnAnimal::operator delete(void* memory) {
+#endif
     FreeRingBufferSlot(barnActorPool, memory);
 }
 
+#ifdef AWL_HOST
+CompanionActor::CompanionActor(CompanionData* animal)
+#else
 BarnAnimal::BarnAnimal(BarnData* animal)
+#endif
     : AnimalActor(AllocateAnimalActorId(gAnimalActors, animal->id)), data(animal), state(5), model(NULL),
       paused(false) {
     s32 index = data->Id();
     AnimalSave* save = gSaveGame;
+#ifdef AWL_HOST
+    ItemGroup59::SetLocation(save->rooms[index], &save->positions[index]);
+    direction = save->directions[index];
+#else
     AnimalLink<2>::Move(save->Room(index), save->Position(index));
     direction = *save->Direction(index);
+#endif
     s32 appearance;
     if (IsSheepWoolReady(data)) {
         appearance = 2;
@@ -230,7 +283,11 @@ BarnAnimal::BarnAnimal(BarnData* animal)
     }
     data->form = appearance;
     model = GetAnimalModelSlot(gResidentManager, index);
+#ifdef AWL_HOST
+    LoadLivestockModelSlot(model, index, data->kind, data->form);
+#else
     LoadLivestockModelSlot(model, index, data->kind, data->Appearance());
+#endif
     collision.ConfigureBySlot(data->kind);
     collision.pose = this;
     collision.Attach();
@@ -238,8 +295,13 @@ BarnAnimal::BarnAnimal(BarnData* animal)
     SetCompanionState(this, 5);
 }
 
+#ifdef AWL_HOST
+CompanionActor::~CompanionActor() {
+    model->Release();
+#else
 BarnAnimal::~BarnAnimal() {
     model->Reset();
+#endif
     ReleaseAnimalActorId(gAnimalActors, id);
     collision.Detach();
 }

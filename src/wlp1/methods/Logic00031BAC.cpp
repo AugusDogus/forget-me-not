@@ -52,7 +52,11 @@ struct Tooltip : Caption {
 
     Tooltip();
 
+#ifdef AWL_HOST
+    virtual ~Tooltip();
+#else
     virtual ~Tooltip() {}
+#endif
 
     void RegisterTooltip(TaskManager*);
 };
@@ -101,7 +105,11 @@ struct MoneyCounter : Widget {
     CounterDigits digits;
     MoneyCounter(s32 length, f32 depth);
 
+#ifdef AWL_HOST
+    virtual ~MoneyCounter();
+#else
     virtual ~MoneyCounter() {}
+#endif
 
     void SetValue(s32 value);
     void SetColors(u32 light, u32 dark);

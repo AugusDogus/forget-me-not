@@ -14,7 +14,18 @@ struct PackedValue {
     u32 width;
     u32 byteCount;
     u8* data;
+#ifdef AWL_HOST
+    // CodeWarrior accepts bitset[index].value = n on a temporary. A class
+    // assignment is valid there in standard C++ and retains the writeback.
+    struct Word {
+        u32 bits;
+        explicit Word(u32 n = 0) : bits(n) {}
+        operator u32() const { return bits; }
+        Word& operator=(u32 n) { bits = n; return *this; }
+    } value;
+#else
     u32 value;
+#endif
 };
 
 struct PackedArray {

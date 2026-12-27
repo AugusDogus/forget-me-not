@@ -5,6 +5,14 @@
 #include "game/State.h"
 #include "game/VectorMath.h"
 
+struct MessageState;
+#ifdef AWL_HOST
+#include "game/PlayerActor.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+typedef PlayerActor PlayerActionState;
+typedef ResidentSlot ActorDisplay;
+#else
 struct AnimalModel;
 struct ActorPose {
     u8 data[0x3BC];
@@ -13,19 +21,25 @@ struct ActorPose {
 };
 
 struct ActorDisplay;
-struct MessageState;
 
 struct PlayerActionState {
     u8 data[0xBC];
-    ActorDisplay* model;
+    ActorDisplay* display;
     u8 animation[0x135C - 0xC0];
     PlayerStatus* status;
 };
+#endif
 
 extern "C" {
 void AddGameTimeSeconds(GameTime*, u32);
 s32 SetActorPosition(ItemGroup59&, const Vec*);
+#ifdef AWL_HOST
+const MotionStep* SelectPlayerActionMotion(ActionState*, s32, s32, s32, s32, s32, u8);
+void PlayActorMotionSequence(ActorDisplay*, const MotionStep*);
+#else
 s32 SelectPlayerActionMotion(void*, s32, s32, s32, s32, s32, s32);
+void PlayActorMotionSequence(ActorDisplay*, s32);
+#endif
 void StopPlayerMovement(PlayerActionState*, u8);
 s32 AdvancePlayerState(PlayerActionState*);
 void RestorePlayerHeldDisplay(PlayerActionState*);
@@ -33,9 +47,12 @@ void UpdatePlayerDisplayExpression(PlayerActionState*);
 void EnterPlayerMovement(PlayerActionState*);
 void UpdatePlayerLocomotion(PlayerActionState*, StateEvent*);
 void DispatchFishingSessionCommands(PlayerActionState*, StateEvent*);
-void PlayActorMotionSequence(ActorDisplay*, s32);
 void SetActorDisplayExpression(ActorDisplay*, s32);
+#ifdef AWL_HOST
+#include "game/DialoguePrompt.h"
+#else
 s32 TryOpenDialogueWindow(MessageState*, s32, s32, s32, s32, s32, s32, s32);
+#endif
 extern s32 lbl_80346A8C;
 extern s32 lbl_80346AB8;
 extern s32 lbl_80346ABC;
@@ -68,18 +85,25 @@ extern s32 lbl_80346B3C;
 extern s32 lbl_80346B40;
 extern s32 lbl_80346BA8;
 extern s32 lbl_80346BAC;
-extern ActorPose* gRuntimeState;
 extern MessageState* gDialogTask;
+#ifndef AWL_HOST
+extern ActorPose* gRuntimeState;
 extern void* gSaveGame;
+#endif
 extern GameClock* gClockAlias;
 extern s32 lbl_8034A360;
 extern s32 lbl_8034A364;
 extern s32 lbl_8034A368;
 
 void SyncRiderWithHorse(LinkedActor* rider, StateEvent*) {
+#ifdef AWL_HOST
+    SetActorPosition(*rider, &gRuntimeState->start);
+    CopyVector(&rider->direction, &gRuntimeState->end);
+#else
     ActorPose* horse = gRuntimeState;
     SetActorPosition(*rider, &horse->position);
     CopyVector(&rider->direction, &horse->heading);
+#endif
 }
 
 void AwaitBlockedExitReply(PlayerActionState* self, StateEvent*) {
@@ -88,12 +112,20 @@ void AwaitBlockedExitReply(PlayerActionState* self, StateEvent*) {
 
 s32 OpenDigFindDialogue() {
     gClockAlias->running = false;
+#ifdef AWL_HOST
+    return TryOpenDialogueWindow(gDialogTask, 1, 0x33, gSaveGame->report.first, -1, 0x70, 0, 0);
+#else
     return TryOpenDialogueWindow(gDialogTask, 1, 0x33, Field<s16>(gSaveGame, 0x14D2C), -1, 0x70, 0, 0);
+#endif
 }
 
 static inline void PlayFishingMotion(PlayerActionState* self, s32 action) {
+#ifdef AWL_HOST
+    const MotionStep* motion = SelectPlayerActionMotion(&self->animation, action, 0x35, self->status->item, 0, 4, 0);
+#else
     s32 motion = SelectPlayerActionMotion(self->animation, action, 0x35, self->status->item, 0, 4, 0);
-    PlayActorMotionSequence(self->model, motion);
+#endif
+    PlayActorMotionSequence(self->display, motion);
 }
 
 void PlayFishingWaitMotion(PlayerActionState* self) {
@@ -137,7 +169,7 @@ void UpdateFishingSessionMovement(PlayerActionState* self, StateEvent* event) {
 }
 
 void UpdatePlayerCarryExpression(PlayerActionState* self, StateEvent*) {
-    SetActorDisplayExpression(self->model, GetPlayerExpression(self->status));
+    SetActorDisplayExpression(self->display, GetPlayerExpression(self->status));
 }
 
 void StopPlayerUntilResumeEvent(PlayerActionState* self) {

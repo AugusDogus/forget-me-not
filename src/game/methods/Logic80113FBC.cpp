@@ -4,7 +4,24 @@
 #include "game/RoomActors.h"
 #include "game/RoomGroup.h"
 #include "game/Rucksack.h"
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
 
+typedef SaveGame DialogueSave;
+typedef RuntimeState DialogueRuntime;
+typedef EventFlags DialogueFlags;
+typedef PlayerStatus PlayerData;
+typedef StatusLevel PlayerStat;
+
+static inline SaveGame* EventSaveGame() { return gSaveGame; }
+static inline RuntimeState* EventRuntimeState() { return gRuntimeState; }
+
+extern "C" s32 GetPlayerSkillRemainder(const u16* points);
+static inline u32 StatRemainder(const PlayerStat* stat) {
+    return GetPlayerSkillRemainder(&stat->points);
+}
+#else
 struct DialoguePrices {
     u32 low;
     u32 normal;
@@ -12,32 +29,44 @@ struct DialoguePrices {
     u32 reserved[3];
 };
 
+typedef void DialogueSave;
+typedef void DialogueRuntime;
 struct DialogueFlags;
 struct PlayerData;
 struct PlayerStat;
+#endif
 struct AnimalData;
 struct AnimalRecord;
 
 extern "C" {
+#ifdef AWL_HOST
+extern bool residentDialogueBlocked;
+extern u32 dialoguePrices[3];
+#else
 extern u8 residentDialogueBlocked;
+extern DialoguePrices offerPrices;
+#endif
 extern u8 lbl_8034934A;
 extern s32 offerItem;
-extern DialoguePrices offerPrices;
 
 void* EventScenes();
 s32 GetEventSceneMode(const void* map);
 GameTime* EventClock();
+#ifndef AWL_HOST
 void* EventSaveGame();
 void* EventRuntimeState();
+#endif
 void* EventAnimalActors();
-Rucksack* GetEventRucksack(void* save);
-PlayerData* GetEventPlayerData(void* save);
+Rucksack* GetEventRucksack(DialogueSave* save);
+PlayerData* GetEventPlayerData(DialogueSave* save);
+#ifndef AWL_HOST
 s32 GetEventHeldItem(const PlayerData* player);
-s32 GetEventCarriedActor(const PlayerData* player);
 s32 ResidentGift(const ResidentSave* resident);
-u8 IsEventFishingActive(const void* state);
-u8 HasPendingOffer(const void* state);
-void SetPendingOffer(void* state, u8 value);
+#endif
+s32 GetEventCarriedActor(const PlayerData* player);
+u8 IsEventFishingActive(const DialogueRuntime* state);
+u8 HasPendingOffer(const DialogueRuntime* state);
+void SetPendingOffer(DialogueRuntime* state, u8 value);
 s32 SelectOfferItem(s32 actor, u8 mode);
 s32 SelectDialogue(s32 actor, s32 topic, s32* message, s32* reply);
 s32 SelectGreeting(s32 actor, s32 topic, s32* message, s32* reply);
@@ -46,32 +75,47 @@ u32 RollDialogueThreshold(const u32& low, const u32& high);
 u8 HasHeldItemAndCarriedActor();
 s32 SelectResidentEventDialogue(s32 actor, s32* message, s32* reply);
 s32 SelectResidentDialogueByRule(s32 actor, s32 other, s32* message, s32* reply);
-s32 GetEventSpouseId(void* save);
+s32 GetEventSpouseId(const DialogueSave* save);
 s32 GetAnimalIdForActor(void* table, s32 id);
-AnimalData* GetEventAnimalData(void* save);
+AnimalData* GetEventAnimalData(DialogueSave* save);
 AnimalRecord* FindAnimalRecord(AnimalData* animals, s32 id);
 s32 GetEventAnimalVariant(const AnimalRecord* record);
 s32 SelectSepiliaProposalDialogue(s32* message, s32* reply);
 s32 SelectMuumuuProposalDialogue(s32* message, s32* reply);
 s32 SelectNamiProposalDialogue(s32* message, s32* reply);
-s16 GetToolUseCount(const PlayerData* player, s32 item);
-DialogueFlags* GetSavedEventFlags(void* save);
+s16 GetToolUseCount(PlayerData* player, s32 item);
+DialogueFlags* GetSavedEventFlags(DialogueSave* save);
 u8 HasPendingTopic(const DialogueFlags* flags, s32 index);
-void ClearPendingTopic(DialogueFlags* flags, s32 index);
-u8 TestGreetingAndLinkFlag(const DialogueFlags* flags, s32 index);
-void SetGreetingAndLinkFlag(DialogueFlags* flags, s32 index);
-const s16* GetDialogueResponseCounter(void* save);
+void ClearPendingTopic(DialogueFlags* flags, u32 index);
+u8 TestGreetingAndLinkFlag(const DialogueFlags* flags, u32 index);
+void SetGreetingAndLinkFlag(DialogueFlags* flags, u32 index);
+const s16* GetDialogueResponseCounter(const DialogueSave* save);
 u8 IsDialogueResponseCountBelow(const s16* value, const s32& limit);
 u8 HasStatTopic(const ResidentSave* resident);
 void ClearStatTopic(ResidentSave* resident);
+#ifdef AWL_HOST
+const PlayerStat* GetPlayerCookingSkill(const PlayerData* player);
+const PlayerStat* GetPlayerFarmingSkill(const PlayerData* player);
+const PlayerStat* GetPlayerRanchingSkill(const PlayerData* player);
+u8 StatRank(const PlayerStat* stat);
+#else
 PlayerStat* GetPlayerCookingSkill(PlayerData* player);
 PlayerStat* GetPlayerFarmingSkill(PlayerData* player);
 PlayerStat* GetPlayerRanchingSkill(PlayerData* player);
 u32 StatRank(const PlayerStat* stat);
 u32 StatRemainder(const PlayerStat* stat);
+#endif
 }
 
-#define SET_OFFER_PRICES()                                                                         \
+#ifdef AWL_HOST
+static inline void SetOfferPrices() {
+    const u32 price = DialogueItem(offerItem).Price();
+    dialoguePrices[0] = price * 90 / 100;
+    dialoguePrices[1] = price;
+    dialoguePrices[2] = price * 110 / 100;
+}
+#else
+#define SetOfferPrices()                                                                           \
     do {                                                                                           \
         DialogueItem wanted(offerItem);                                                            \
         wanted = offerItem;                                                                        \
@@ -79,6 +123,7 @@ u32 StatRemainder(const PlayerStat* stat);
         offerPrices.low = offerPrices.normal * 90 / 100;                                           \
         offerPrices.high = offerPrices.normal * 110 / 100;                                         \
     } while (0)
+#endif
 
 #define GREETING(id, flag)                                                                         \
     case id:                                                                                       \
@@ -108,8 +153,13 @@ u32 StatRemainder(const PlayerStat* stat);
 extern "C" s32 SelectResidentConversation(s32 actor, s32* message, s32* reply) {
     s32 groupId = RoomInfo(GetEventSceneMode(EventScenes())).Group();
     RoomGroup group(groupId);
+#ifdef AWL_HOST
+    s32 item = gSaveGame->player.item;
+    s32 gift = SavedResident(gSaveGame, actor)->previousItem;
+#else
     s32 item = GetEventHeldItem(GetEventPlayerData(EventSaveGame()));
     s32 gift = ResidentGift(SavedResident(EventSaveGame(), actor));
+#endif
     s32 result;
 
     // Resolve a purchase offer before trying the usual event and item dialogue.
@@ -126,7 +176,7 @@ extern "C" s32 SelectResidentConversation(s32 actor, s32* message, s32* reply) {
                 goto declined;
             }
             SetPendingOffer(EventRuntimeState(), 0);
-            SET_OFFER_PRICES();
+            SetOfferPrices();
             result = SelectDialogue(actor, 3, message, reply);
         } else if (HasPreferredGiftInRucksack(actor)) {
             if (!lbl_8034934A) {
@@ -137,7 +187,7 @@ extern "C" s32 SelectResidentConversation(s32 actor, s32* message, s32* reply) {
                 if (offerItem == 0x51F) {
                     goto declined;
                 }
-                SET_OFFER_PRICES();
+                SetOfferPrices();
                 result = SelectDialogue(actor, 3, message, reply);
             } else {
                 SetPendingOffer(EventRuntimeState(), 1);
@@ -152,7 +202,7 @@ extern "C" s32 SelectResidentConversation(s32 actor, s32* message, s32* reply) {
                 if (offerItem == 0x51F) {
                     goto declined;
                 }
-                SET_OFFER_PRICES();
+                SetOfferPrices();
                 result = SelectDialogue(actor, 3, message, reply);
             } else {
             unavailable:
@@ -710,4 +760,4 @@ extern "C" s32 SelectResidentConversation(s32 actor, s32* message, s32* reply) {
 
 #undef PREFERS_GIFT
 #undef GREETING
-#undef SET_OFFER_PRICES
+#undef SetOfferPrices

@@ -18,6 +18,43 @@ void DCInvalidateRange(void*, u32);
 void SetupMovieYuvConversion(void*);
 void DrawMovieYuvQuad(u8*, u8*, u8*, s32, s32, s16, s16, s32, s32);
 
+#ifdef AWL_HOST
+static void MovieWords(u32* words, u32 count) {
+#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+    for (u32 i = 0; i < count; ++i) {
+        words[i] = __builtin_bswap32(words[i]);
+    }
+#endif
+}
+
+// Convert only the container records. Both playback paths pass the original
+// compressed video component, with its exact byte count, to the THP decoder.
+BOOL AwlReadMovieFrameHeader(u8* data, u32 size) {
+    const u32 words = 2 + moviePlayer.components.count;
+    if (size < words * sizeof(u32) || size > moviePlayer.header.maxFrameSize || size % 4) {
+        return FALSE;
+    }
+    u32* header = reinterpret_cast<u32*>(data);
+    MovieWords(header, words);
+    u32 remaining = size - words * sizeof(u32);
+    for (u32 i = 2; i < words; ++i) {
+        if (header[i] > remaining) return FALSE;
+        remaining -= header[i];
+    }
+    return TRUE;
+}
+
+static bool ValidMovieHeader() {
+    const MovieHeader& h = moviePlayer.header;
+    const u32 length = moviePlayer.file.length;
+    return h.magic[3] == 0 && h.frameCount && h.frameRate > 0 && h.frameRate <= 60 &&
+           h.componentsOffset <= length && h.dataOffset <= length && length <= 0x7fffffff &&
+           h.dataSize <= length - h.dataOffset && h.frameCount <= h.dataSize / 12 &&
+           h.firstFrameSize <= h.dataSize && h.firstFrameSize <= h.maxFrameSize &&
+           h.maxFrameSize <= 0x7fffffff / (MoviePlayer::ReadBufferCount + 1);
+}
+#endif
+
 BOOL OpenMovieFile(const char* path, BOOL preload) {
     if (!movieInitialized) {
         return FALSE;
@@ -34,7 +71,16 @@ BOOL OpenMovieFile(const char* path, BOOL preload) {
         DVDClose(&moviePlayer.file);
         return FALSE;
     }
+#ifdef AWL_HOST
+    MovieWords(movieReadScratch + 1, sizeof(MovieHeader) / sizeof(u32) - 1);
+#endif
     memcpy(&moviePlayer.header, movieReadScratch, sizeof(MovieHeader));
+#ifdef AWL_HOST
+    if (!ValidMovieHeader()) {
+        DVDClose(&moviePlayer.file);
+        return FALSE;
+    }
+#endif
     if (strcmp(moviePlayer.header.magic, "THP") != 0) {
         DVDClose(&moviePlayer.file);
         return FALSE;
@@ -48,16 +94,32 @@ BOOL OpenMovieFile(const char* path, BOOL preload) {
         DVDClose(&moviePlayer.file);
         return FALSE;
     }
+#ifdef AWL_HOST
+    MovieWords(movieReadScratch, 1);
+    if (movieReadScratch[0] > 2) {
+        DVDClose(&moviePlayer.file);
+        return FALSE;
+    }
+#endif
     memcpy(&moviePlayer.components, movieReadScratch, sizeof(MovieComponents));
     offset += sizeof(MovieComponents);
     moviePlayer.hasAudio = 0;
     for (u32 i = 0; i < moviePlayer.components.count; ++i) {
         switch (moviePlayer.components.type[i]) {
         case MovieComponents::Video:
+#ifdef AWL_HOST
+            if (moviePlayer.video.width) {
+                DVDClose(&moviePlayer.file);
+                return FALSE;
+            }
+#endif
             if (ReadMovieFile(&moviePlayer.file, movieReadScratch, 32, offset) < 0) {
                 DVDClose(&moviePlayer.file);
                 return FALSE;
             }
+#ifdef AWL_HOST
+            MovieWords(movieReadScratch, sizeof(MovieVideoInfo) / sizeof(u32));
+#endif
             memcpy(&moviePlayer.video, movieReadScratch, sizeof(MovieVideoInfo));
             offset += sizeof(MovieVideoInfo);
             break;
@@ -66,15 +128,32 @@ BOOL OpenMovieFile(const char* path, BOOL preload) {
                 DVDClose(&moviePlayer.file);
                 return FALSE;
             }
+#ifdef AWL_HOST
+            MovieWords(movieReadScratch, sizeof(MovieAudioInfo) / sizeof(u32));
+#endif
             memcpy(&moviePlayer.audio, movieReadScratch, sizeof(MovieAudioInfo));
             offset += sizeof(MovieAudioInfo);
+            // Silent playback uses the player's video-only retrace clock.
+#ifndef AWL_HOST
             moviePlayer.hasAudio = 1;
+#endif
             break;
         default:
+#ifdef AWL_HOST
+            DVDClose(&moviePlayer.file);
+#endif
             return FALSE;
         }
     }
 
+#ifdef AWL_HOST
+    const MovieVideoInfo& video = moviePlayer.video;
+    if (!video.width || video.width > 1024 || video.width % 16 ||
+        !video.height || video.height > 1024 || video.height % 8) {
+        DVDClose(&moviePlayer.file);
+        return FALSE;
+    }
+#endif
     moviePlayer.state = moviePlayer.internalState = MoviePlayer::Stopped;
     moviePlayer.preload = preload;
     moviePlayer.flags = 0;
@@ -173,15 +252,28 @@ static inline void QueueMovieReads() {
 
 BOOL PrepareMoviePlayback(s32 first, u32 flags, s32 track) {
     if (moviePlayer.open && moviePlayer.state == MoviePlayer::Stopped) {
+#ifdef AWL_HOST
+        if (first < 0 || !moviePlayer.work) return FALSE;
+#endif
         if (first > 0) {
             if (!moviePlayer.header.offsetsTable) {
                 return FALSE;
             }
             if (moviePlayer.header.frameCount > first) {
+#ifdef AWL_HOST
+                if (u64(moviePlayer.header.offsetsTable) + u64(first + 1) * 4 > moviePlayer.file.length) {
+                    return FALSE;
+                }
+#endif
                 if (ReadMovieFile(&moviePlayer.file, movieReadScratch, 32,
                                moviePlayer.header.offsetsTable + (first - 1) * 4) < 0) {
                     return FALSE;
                 }
+#ifdef AWL_HOST
+                MovieWords(movieReadScratch, 2);
+                if (movieReadScratch[0] >= movieReadScratch[1] ||
+                    movieReadScratch[1] > moviePlayer.header.dataSize) return FALSE;
+#endif
                 moviePlayer.startOffset = moviePlayer.header.dataOffset + movieReadScratch[0];
                 moviePlayer.startSize = movieReadScratch[1] - movieReadScratch[0];
                 moviePlayer.startFrame = first;
@@ -207,7 +299,24 @@ BOOL PrepareMoviePlayback(s32 first, u32 flags, s32 track) {
                            moviePlayer.header.dataOffset) < 0) {
                 return FALSE;
             }
+#ifdef AWL_HOST
+            u32 offset = 0;
+            u32 size = moviePlayer.header.firstFrameSize;
+            for (u32 i = 0; i < moviePlayer.header.frameCount; ++i) {
+                u8* data = moviePlayer.movie + offset;
+                if (size > moviePlayer.header.dataSize - offset || !AwlReadMovieFrameHeader(data, size)) {
+                    return FALSE;
+                }
+                if (i == first && (moviePlayer.startOffset != moviePlayer.header.dataOffset + offset ||
+                                   moviePlayer.startSize != size)) return FALSE;
+                offset += size;
+                size = MovieFrameHeader::From(data).nextSize;
+            }
+            if (size != moviePlayer.header.firstFrameSize) return FALSE;
+            u8* start = moviePlayer.movie + (moviePlayer.startOffset - moviePlayer.header.dataOffset);
+#else
             u8* start = moviePlayer.movie + moviePlayer.startOffset - moviePlayer.header.dataOffset;
+#endif
             CreateMovieVideoThread(20, start);
             if (moviePlayer.hasAudio) {
                 CreateMovieAudioThread(12, start);
@@ -242,7 +351,11 @@ BOOL PrepareMoviePlayback(s32 first, u32 flags, s32 track) {
         void* message;
         OSReceiveMessage(&movieReadyQueue, &message, 1);
         // SignalMoviePrepareResult sends a BOOL in the message word.
+#ifdef AWL_HOST
+        if (!message) {
+#else
         if (!reinterpret_cast<BOOL>(message)) {
+#endif
             return FALSE;
         }
         moviePlayer.state = MoviePlayer::Ready;

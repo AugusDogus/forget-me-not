@@ -1,11 +1,25 @@
 #include "game/ActorSpeed.h"
+#ifdef AWL_HOST
+#include "game/PetController.h"
+#include "game/ResidentSlot.h"
+#include "game/RuntimeState.h"
+#include "sdk/pets.h"
+#endif
 #include "game/Field.h"
 #include "game/FrameEvents.h"
+#include "game/SaveGame.h"
 #include "game/states/SimpleMotionStates.h"
 #include "game/states/VariantMotionStates.h"
 
 struct ActorModel;
+#ifdef AWL_HOST
+typedef MotionPose ActorPath;
+#else
 struct ActorPath;
+#endif
+#ifdef AWL_HOST
+#include "sdk/farm_work.h"
+#else
 struct FarmWorkPool;
 
 struct FarmWorkSlot {
@@ -26,6 +40,7 @@ struct FarmWorkPool {
     u32 stride;
     u8 pool[0x24];
 };
+#endif
 
 extern "C" {
 s32 GetWeatherState(const Weather*);
@@ -42,9 +57,12 @@ s32 EnterNextDogMotionState(SimpleMotionStates*);
 void BeginTimedDogMotion(SimpleMotion*, s32, u32, u32);
 void SelectNextDogMotion(SimpleMotion*);
 void BindFarmWorkSlot(FarmWorkSlot*, FarmWorkPool*, u8*);
+#ifndef AWL_HOST
 bool FreeRingBufferSlot(void*, u8*);
+#endif
+#ifndef AWL_HOST
 extern void* gRuntimeState;
-extern void* gSaveGame;
+#endif
 extern Weather* gWeatherAlias;
 
 bool CanCatCheckNearbyActors(const VariantMotionStates* cat) {
@@ -57,10 +75,14 @@ bool CanCatCheckNearbyActors(const VariantMotionStates* cat) {
 }
 
 s32 CheckCatFoodAvailability(VariantMotion* cat, StateEvent*) {
+#ifdef AWL_HOST
+    if (!gRuntimeState->field3F5) {
+#else
     if (!Field<bool>(gRuntimeState, 0x3F5)) {
+#endif
         return 0;
     }
-    if (Field<u8>(gSaveGame, 0x299AA) == 1) {
+    if (gSaveGame->petFoodAvailable == 1) {
         return 0;
     }
     SelectNextCatMotion(cat);
@@ -68,7 +90,7 @@ s32 CheckCatFoodAvailability(VariantMotion* cat, StateEvent*) {
 }
 
 s32 TickCatFeedingDelay(VariantMotion* cat, StateEvent*) {
-    if (++cat->timer < 45) {
+    if (++cat->frames < 45) {
         return 0;
     }
     SetPetMotionState(cat, 27, 5, 5);
@@ -76,8 +98,13 @@ s32 TickCatFeedingDelay(VariantMotion* cat, StateEvent*) {
 }
 
 s32 CheckCatCarryLimit(VariantMotion* cat, StateEvent*) {
+#ifdef AWL_HOST
+    u32 counter = cat->timer;
+    u32 limit = cat->interval;
+#else
     u32 counter = Field<u32>(cat, 0x1EC);
     u32 limit = Field<u32>(cat, 0x1F0);
+#endif
     if (counter < limit) {
         return 0;
     }
@@ -86,24 +113,40 @@ s32 CheckCatCarryLimit(VariantMotion* cat, StateEvent*) {
 }
 
 void* PrepareCatPickup(VariantMotion* cat, s32) {
+#ifdef AWL_HOST
+    AwlSetCarriedPetModel(cat->model->resources.model);
+#else
     Field<ActorModel*>(gRuntimeState, 0x3EC) = Field<ActorModel*>(cat->model, 0x14);
-    cat->fieldD8 = false;
+#endif
+    cat->CollisionEnabled() = false;
     void* display = cat->model;
+#ifdef AWL_HOST
+    cat->model->locked = true;
+#else
     Field<bool>(display, 0x15C) = true;
+#endif
     return display;
 }
 
 s32 FinishCatPutDown(VariantMotion* cat, StateEvent*) {
-    if (++cat->timer < 12) {
+    if (++cat->frames < 12) {
         return 0;
     }
     SetPetMotionState(cat, 1, 1, 2);
+#ifdef AWL_HOST
+    cat->model->locked = false;
+#else
     Field<bool>(cat->model, 0x15C) = false;
+#endif
     return 0;
 }
 
 s32 CheckCatLanding(VariantMotionStates* cat, StateEvent*) {
+#ifdef AWL_HOST
+    if (!cat->arc.active) {
+#else
     if (!Field<bool>(cat, 0x168)) {
+#endif
         return 0;
     }
     AdvancePetMotionState(cat);
@@ -111,7 +154,7 @@ s32 CheckCatLanding(VariantMotionStates* cat, StateEvent*) {
 }
 
 static inline s32 SavedDogId() {
-    return Field<s32>(gSaveGame, 0x29A60);
+    return gSaveGame->dogId;
 }
 
 bool HasSavedDog() {
@@ -166,10 +209,14 @@ bool CanInteractWithDog(const SimpleMotionStates* dog) {
 }
 
 s32 CheckDogFoodAvailability(SimpleMotion* dog, StateEvent*) {
+#ifdef AWL_HOST
+    if (!gRuntimeState->field3F5) {
+#else
     if (!Field<bool>(gRuntimeState, 0x3F5)) {
+#endif
         return 0;
     }
-    if (Field<u8>(gSaveGame, 0x299AA) == 1) {
+    if (gSaveGame->petFoodAvailable == 1) {
         return 0;
     }
     SelectNextDogMotion(dog);
@@ -182,22 +229,38 @@ s32 BeginCarriedDogState(SimpleMotion* dog, StateEvent*) {
 }
 
 s32 AdvanceDogRunToRestArea(SimpleMotion* dog, StateEvent*) {
+#ifdef AWL_HOST
+    AdvanceActorPath(&dog->pose, 0);
+#else
     AdvanceActorPath(&Field<ActorPath>(dog, 0xFC), 0);
+#endif
     return 0;
 }
 
 s32 AdvanceDogWalkToRestSpot(SimpleMotion* dog, StateEvent*) {
+#ifdef AWL_HOST
+    AdvanceActorPath(&dog->pose, 0);
+#else
     AdvanceActorPath(&Field<ActorPath>(dog, 0xFC), 0);
+#endif
     return 0;
 }
 
 s32 AdvanceDogWalkFromRestSpot(SimpleMotion* dog, StateEvent*) {
+#ifdef AWL_HOST
+    AdvanceActorPath(&dog->pose, 0);
+#else
     AdvanceActorPath(&Field<ActorPath>(dog, 0xFC), 0);
+#endif
     return 0;
 }
 
 s32 FinishDogJumpOnLanding(SimpleMotionStates* dog, StateEvent*) {
+#ifdef AWL_HOST
+    if (!dog->jumpMotion.active) {
+#else
     if (!Field<bool>(dog, 0x1F4)) {
+#endif
         return 0;
     }
     EnterNextDogMotionState(dog);
@@ -220,7 +283,11 @@ FarmWorkSlot* PrepareFarmWorkSlot(FarmWorkPool* pool, u32 index) {
 
 void ReleaseFarmWorkVertexBuffer(FarmWorkSlot* slot, u8** buffer) {
     if (*buffer) {
+#ifdef AWL_HOST
+        FreeRingBufferSlot(&slot->owner->pool, *buffer);
+#else
         FreeRingBufferSlot(slot->owner->pool, *buffer);
+#endif
         *buffer = NULL;
     }
 }

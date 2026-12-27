@@ -9,7 +9,11 @@ struct VolumeFade {
 
 extern "C" s64 OSGetTime();
 
+#ifdef AWL_HOST
+static vu32* const busClock = &__OSBusClock;
+#else
 static vu32* const busClock = reinterpret_cast<vu32*>(0x800000F8);
+#endif
 
 static inline s64 Milliseconds() {
     return OSGetTime() / ((*busClock >> 2) / 1000);

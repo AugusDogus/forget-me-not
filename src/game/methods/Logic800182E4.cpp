@@ -1,3 +1,5 @@
+// The native release path needs the complete map task and tree types in Logic8001A848.
+#ifndef AWL_HOST
 #include "game/Field.h"
 #include "game/FileBuffer.h"
 #include "game/Virtual.h"
@@ -22,3 +24,4 @@ void ReleaseMapParticles(void* self) {
     mapParticleFile = NULL;
 }
 }
+#endif

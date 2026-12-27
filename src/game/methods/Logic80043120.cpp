@@ -1,5 +1,5 @@
 #include "game/PlayerDirections.inl"
-#include "game/Field.h"
+#include "game/PlayerFields.h"
 #include "game/Item.h"
 #include "game/MapWorld.h"
 #include "game/Random.h"
@@ -8,10 +8,16 @@
 
 inline TargetEvent::~TargetEvent() {}
 
+#ifdef AWL_HOST
+#include "game/AnimalActors.h"
+#include "game/PlayerCommands.inl"
+#include "game/Scene.h"
+#else
 struct CommandState {
     u8 data[0x574];
-    bool canFish;
+    bool field574;
 };
+#endif
 
 struct DropPose {
     Vec position;
@@ -20,44 +26,66 @@ struct DropPose {
 };
 
 extern "C" {
-s32 GetBaseToolId(s32);
 void DecrementWateringCanCharge(void*, s32);
+#ifndef AWL_HOST
+s32 GetBaseToolId(s32);
 void StopPlayerMovement(void*, s32);
 s32 ChangePlayerState(void*, s32);
+#endif
 void FindPlayerItemDropPose(void*, DropPose*);
 f32 ComputeDistanceSquareRoot(f32);
+#ifdef AWL_HOST
+s32 FindCalfId(AnimalData*);
+s32 GetAnimalIdForActor(AnimalActors*, s32);
+s32 GetActorIdForAnimal(AnimalActors*, s32);
+#else
 void ConstructItemActionChoices(ActionChoices*, s32, const Vec*, const Vec*, s32, s32, s32, s32, ItemId);
-void ConstructCarriedActorActionChoices(ActionChoices*, s32, const Vec*, const Vec*, s32, s32, s32, s32, ActorId);
+void ConstructCarriedActorActionChoices(ActionChoices*, s32, const Vec*, const Vec*, s32, s32, s32, s32, CarriedActorId);
 void UpdateCommandSlotIcon(void*, s32, s32);
 s32 FindCalfId(void*);
 s32 GetAnimalIdForActor(void*, s32);
 s32 GetActorIdForAnimal(void*, s32);
+#endif
 void* StartItemMotion(void*, void*);
 f32 SetJumpArcForDistance(void*, f32);
 void SetDialogueNumber(void*, s32, s32);
 s32 TryStartEventIfAllowed(void*, s32, s32, s32);
 u8 TryStartMatchingEvent(void*, s32, s32, s32);
 u8 CanFishAtCastPoint(void*, const Vec*, const Vec*);
-void SetMotionSequenceSpeed(s32, f32);
 extern u32 padCopyStatus[];
 extern u32 lbl_80346A58;
 extern u32 lbl_80346A5C;
 extern void* gFishingManager;
-extern CommandState* gRuntimeState;
-extern void* gAnimalActors;
 extern void* gEventManager;
 extern void* gDialogTask;
+#ifndef AWL_HOST
+void SetMotionSequenceSpeed(s32, f32);
+extern CommandState* gRuntimeState;
+extern void* gAnimalActors;
 extern u8* gSaveGame;
 extern void* gSceneController;
+#endif
 }
 
 namespace {
+#ifdef AWL_HOST
+typedef PlayerActor Actor;
+using PlayerCommands::Advance;
+using PlayerCommands::Count;
+using PlayerCommands::SetCommand;
+using PlayerCommands::SetPlacement;
+
+inline s32 Send(Actor* self, s32 to, s32 kind, saddr data = 0, s32 item = 0) {
+    TargetEvent event(to, self->id, kind, data, item);
+    return SendActorMessage(&event);
+}
+#else
 struct Actor {
     u8 data[0x14];
     PlayerCommands::ActorInfo* info;
     u8 data18[0x4C - 0x18];
     Vec position;
-    Vec heading;
+    Vec direction;
     s32 room;
     u8 data68[0xBC - 0x68];
     s32 model;
@@ -69,13 +97,12 @@ struct Actor {
     u8 data1351[0x135C - 0x1351];
     PlayerCommands::Status* status;
     u8 data1360[0x1384 - 0x1360];
-    u32 flags;
+    u32 events;
     s32 target;
-    PlayerTarget id;
+    PlayerTarget targetId;
     u8 data1394[0x140C - 0x1394];
-    Vec targetPosition;
-    Vec targetHeading;
-    u8 data1424[0x1430 - 0x1424];
+    Vec destination;
+    Vec points[2];
     u8 side;
     u8 data1431[0x1460 - 0x1431];
     Vec start;
@@ -83,18 +110,13 @@ struct Actor {
     u8 data1478[0x1494 - 0x1478];
     f32 duration;
     u8 data1498[0x14AC - 0x1498];
-    s32 focus;
+    s32 guideTarget;
     u8 data14B0[0x14C0 - 0x14B0];
     s32 message;
     s32 argument;
 };
 
-struct Direction {
-    Vec heading;
-    s32 level;
-};
-
-inline s32 Send(Actor* self, s32 to, s32 kind, s32 data = 0, s32 item = 0) {
+inline s32 Send(Actor* self, s32 to, s32 kind, saddr data = 0, s32 item = 0) {
     TargetEvent event(to, self->info->id, kind, data, item);
     return SendActorMessage(&event);
 }
@@ -112,11 +134,18 @@ inline void Advance(Actor* self, s32 next) {
 
 inline void SetPlacement(Actor* self, PlayerCommands::Placement& pose) {
     pose.room = self->room;
-    CopyVector(&pose.position, &self->heading);
+    CopyVector(&pose.position, &self->direction);
     PSVECScale(&pose.position, &pose.position, 0.65f);
     PSVECAdd(&pose.position, &self->position, &pose.position);
-    CopyVector(&pose.heading, &self->heading);
+    CopyVector(&pose.heading, &self->direction);
 }
+
+#endif
+
+struct Direction {
+    Vec heading;
+    s32 level;
+};
 
 inline s32 Category(s32 item) {
     return itemTable[item].category;
@@ -126,18 +155,24 @@ inline int IsCategory(s32 item, s32 c) {
     return Category(item) == c;
 }
 
+#ifndef AWL_HOST
 inline s32 Count(s32 item) {
     s32 index = GetBaseToolId(item) - 0x4EC;
     return Field<s16>(gSaveGame + 0x27E4C, index * 2);
 }
+#endif
 } // namespace
 
 extern "C" void DispatchPlayerInteractionCommands(Actor* self) {
     s32 carried, item;
-    if (self->flags & 0x800) {
+    if (self->events & 0x800) {
         return;
     }
+#ifdef AWL_HOST
+    if (gSceneController->currentMode == 1 && self->status->carried != 0 &&
+#else
     if (Field<s32>(gSceneController, 0x68) == 1 && self->status->carried != 0 &&
+#endif
         self->status->carried != 2) {
         Vec* source = &self->position;
         if (!gMapWorld->InFarm(self->room, source)) {
@@ -165,7 +200,7 @@ extern "C" void DispatchPlayerInteractionCommands(Actor* self) {
             }
             PSVECAdd(&pose.position, &offset, &pose.position);
             pose.position.y = gMapWorld->GroundHeight(&pose.position);
-            Send(self, self->status->carried, 0x14, reinterpret_cast<s32>(&pose));
+            Send(self, self->status->carried, 0x14, reinterpret_cast<saddr>(&pose));
             ChangePlayerState(self, 0x90);
             return;
         }
@@ -184,60 +219,81 @@ extern "C" void DispatchPlayerInteractionCommands(Actor* self) {
             mask |= 0x10;
         }
         found = FindNearestActorTarget(gItemGroups, &target, &kind, &id, &position, &heading, &mode,
-                            self->info->room, mask, &Field<Vec>(self, 0x4C),
-                            &Field<Vec>(self, 0x58), 0.785398163f, 0.51f, 1.3f);
+                            PLAYER_COMMAND_FIELD(self, group, info->room), mask, &PLAYER_FIELD(self, position, Vec, 0x4C),
+                            &PLAYER_FIELD(self, direction, Vec, 0x58), 0.785398163f, 0.51f, 1.3f);
         if (!found) {
             found = FindNearestActorTarget(gItemGroups, &target, &kind, &id, &position, &heading, &mode,
-                                self->info->room, 0x18, &Field<Vec>(self, 0x4C),
-                                &Field<Vec>(self, 0x58), 0.785398163f, 0.0f, 3.0f);
+                                PLAYER_COMMAND_FIELD(self, group, info->room), 0x18,
+                                &PLAYER_FIELD(self, position, Vec, 0x4C), &PLAYER_FIELD(self, direction, Vec, 0x58),
+                                0.785398163f, 0.0f, 3.0f);
         }
     } else {
         found = FindNearestActorTarget(gItemGroups, &target, &kind, &id, &position, &heading, &mode,
-                            self->info->room, 0x18, &Field<Vec>(self, 0x4C),
-                            &Field<Vec>(self, 0x58), 0.785398163f, 0.0f, 3.0f);
+                            PLAYER_COMMAND_FIELD(self, group, info->room), 0x18, &PLAYER_FIELD(self, position, Vec, 0x4C),
+                            &PLAYER_FIELD(self, direction, Vec, 0x58), 0.785398163f, 0.0f, 3.0f);
         if (!found) {
             found = FindNearestActorTarget(gItemGroups, &target, &kind, &id, &position, &heading, &mode,
-                                self->info->room, 0x10, &Field<Vec>(self, 0x4C),
-                                &Field<Vec>(self, 0x58), 0.785398163f, 0.0f, 3.0f);
+                                PLAYER_COMMAND_FIELD(self, group, info->room), 0x10,
+                                &PLAYER_FIELD(self, position, Vec, 0x4C), &PLAYER_FIELD(self, direction, Vec, 0x58),
+                                0.785398163f, 0.0f, 3.0f);
         }
     }
     if (!found && carried != 0) {
         target = carried;
     }
-    if (self->focus != 0) {
+    if (self->guideTarget != 0) {
+#ifdef AWL_HOST
+        AnimalActors* table = gAnimalActors;
+        s32 focus = FindCalfId(&gSaveGame->animals);
+#else
         void* table = gAnimalActors;
         s32 focus = FindCalfId(gSaveGame + 0x27E60);
-        s32 previous = GetAnimalIdForActor(table, self->focus);
+#endif
+        s32 previous = GetAnimalIdForActor(table, self->guideTarget);
         if (previous != focus && id.index != -1) {
-            self->id.kind = 2;
+            self->targetId.kind = 2;
             ChangePlayerState(self, 0x99);
             return;
         }
     }
     u32 aCommand, yCommand, slot2Command;
     if (carried) {
+#ifdef AWL_HOST
+        ActionChoices choices(self->room, &self->position, &self->direction,
+                              0, id.kind, id.index, mode, static_cast<CarriedActorId>(carried));
+#else
         ActionChoices choices;
-        ConstructCarriedActorActionChoices(&choices, self->room, &self->position, &self->heading,
-                                           0, id.kind, id.index, mode, static_cast<ActorId>(carried));
+        ConstructCarriedActorActionChoices(&choices, self->room, &self->position, &self->direction,
+                                           0, id.kind, id.index, mode, static_cast<CarriedActorId>(carried));
+#endif
         aCommand = choices.aCommand;
         yCommand = choices.yCommand;
         slot2Command = choices.slot2Command;
     } else {
+#ifdef AWL_HOST
+        ActionChoices choices(self->room, &self->position, &self->direction,
+                              0, id.kind, id.index, mode, static_cast<ItemId>(item));
+#else
         ActionChoices choices;
-        ConstructItemActionChoices(&choices, self->room, &self->position, &self->heading,
+        ConstructItemActionChoices(&choices, self->room, &self->position, &self->direction,
                                    0, id.kind, id.index, mode, static_cast<ItemId>(item));
+#endif
         aCommand = choices.aCommand;
         yCommand = choices.yCommand;
         slot2Command = choices.slot2Command;
     }
-    gRuntimeState->canFish = false;
-    if (self->room == 1 && CanFishAtCastPoint(gFishingManager, &self->position, &self->heading)) {
-        gRuntimeState->canFish = true;
+    gRuntimeState->field574 = false;
+    if (self->room == 1 && CanFishAtCastPoint(gFishingManager, &self->position, &self->direction)) {
+        gRuntimeState->field574 = true;
         if (Category(item) == 4) {
             aCommand = 0x30;
         }
     }
+#ifdef AWL_HOST
+    if (!found && self->room == 1 && !gRuntimeState->field3F1 &&
+#else
     if (!found && self->room == 1 && !Field<u8>(gRuntimeState, 0x3F1) &&
+#endif
         gMapWorld->InWestArea(self->room, &self->position) && item == 0 && carried == 0) {
         aCommand = 0x31;
     }
@@ -245,20 +301,24 @@ extern "C" void DispatchPlayerInteractionCommands(Actor* self) {
     SetCommand(self, 1, 0);
     SetCommand(self, 3, yCommand);
     SetCommand(self, 2, slot2Command);
-    self->flag = 0;
+    PLAYER_COMMAND_FIELD(self, overlay.showSelection, flag) = 0;
     if (found && target >= 0x1A5 && target <= 0x277) {
-        TargetEvent event(target, self->info->id, 0x2D, 0, 0);
+        TargetEvent event(target, PLAYER_COMMAND_FIELD(self, id, info->id), 0x2D, 0, 0);
         SendActorMessage(&event);
     }
+#ifdef AWL_HOST
+    s32& targetKind = gRuntimeState->field564;
+#else
     s32& targetKind = Field<s32>(gRuntimeState, 0x564);
+#endif
     if (found) {
         targetKind = id.kind;
     } else {
         targetKind = 0x35;
     }
     self->target = target;
-    self->id.kind = id.kind;
-    self->id.index = id.index;
+    self->targetId.kind = id.kind;
+    self->targetId.index = id.index;
 
     s32 next;
     s32 result;
@@ -320,10 +380,14 @@ extern "C" void DispatchPlayerInteractionCommands(Actor* self) {
             next = 0x7A;
             break;
         case 13: {
+#ifdef AWL_HOST
+            target = GetActorIdForAnimal(gAnimalActors, FindCalfId(&gSaveGame->animals));
+#else
             void* table = gAnimalActors;
             target = GetActorIdForAnimal(table, FindCalfId(gSaveGame + 0x27E60));
+#endif
             self->target = target;
-            self->id.kind = 1;
+            self->targetId.kind = 1;
         }
             // fall through
         case 14:
@@ -337,9 +401,9 @@ extern "C" void DispatchPlayerInteractionCommands(Actor* self) {
             break;
         case 26: {
             Direction direction;
-            CopyVector(&direction.heading, &self->heading);
-            direction.level = self->status->level;
-            result = Send(self, target, 5, reinterpret_cast<s32>(&direction));
+            CopyVector(&direction.heading, &self->direction);
+            direction.level = PLAYER_COMMAND_FIELD(self, status->farmingSkill.level, status->level);
+            result = Send(self, target, 5, reinterpret_cast<saddr>(&direction));
             next = 0x7E;
             break;
         }
@@ -426,11 +490,11 @@ extern "C" void DispatchPlayerInteractionCommands(Actor* self) {
                 }
                 Mtx rotation;
                 Vec facing;
-                CopyVector(&self->targetPosition, &position);
-                CopyVector(&self->targetHeading, &heading);
+                CopyVector(&self->destination, &position);
+                CopyVector(&self->points[0], &heading);
                 PSMTXRotRad(rotation, 'y', 3.1415927f);
                 PSMTXMultVec(rotation, &heading, &facing);
-                CopyVector(&self->heading, &facing);
+                CopyVector(&self->direction, &facing);
                 result = Send(self, target, 0xB);
                 break;
             }
@@ -485,11 +549,11 @@ extern "C" void DispatchPlayerInteractionCommands(Actor* self) {
                 }
                 Mtx rotation;
                 Vec facing;
-                CopyVector(&self->targetPosition, &position);
-                CopyVector(&self->targetHeading, &heading);
+                CopyVector(&self->destination, &position);
+                CopyVector(&self->points[0], &heading);
                 PSMTXRotRad(rotation, 'y', 3.1415927f);
                 PSMTXMultVec(rotation, &heading, &facing);
-                CopyVector(&self->heading, &facing);
+                CopyVector(&self->direction, &facing);
                 result = Send(self, target, 0xA);
                 break;
             }
@@ -502,11 +566,11 @@ extern "C" void DispatchPlayerInteractionCommands(Actor* self) {
             {
                 Mtx rotation;
                 Vec facing;
-                CopyVector(&self->targetPosition, &position);
-                CopyVector(&self->targetHeading, &heading);
+                CopyVector(&self->destination, &position);
+                CopyVector(&self->points[0], &heading);
                 PSMTXRotRad(rotation, 'y', 3.1415927f);
                 PSMTXMultVec(rotation, &heading, &facing);
-                CopyVector(&self->heading, &facing);
+                CopyVector(&self->direction, &facing);
                 if (next == 0x6D) {
                     result = Send(self, target, 0xB);
                 } else {
@@ -519,7 +583,7 @@ extern "C" void DispatchPlayerInteractionCommands(Actor* self) {
             next = 0x73;
             break;
         case 98: {
-            CopyVector(&self->targetPosition, &position);
+            CopyVector(&self->destination, &position);
             result = Send(self, target, 0xB);
             Vec point = self->position;
             if (point.x < -5.0f) {
@@ -556,7 +620,7 @@ extern "C" void DispatchPlayerInteractionCommands(Actor* self) {
         case 29: {
             PlayerCommands::Placement pose;
             SetPlacement(self, pose);
-            result = Send(self, carried, 0x10, reinterpret_cast<s32>(&pose));
+            result = Send(self, carried, 0x10, reinterpret_cast<saddr>(&pose));
             next = 0x88;
             break;
         }
@@ -661,7 +725,7 @@ extern "C" void DispatchPlayerInteractionCommands(Actor* self) {
             break;
         case 31:
             target = carried;
-            self->id.kind = 6;
+            self->targetId.kind = 6;
             self->target = target;
             // fall through
         case 30:
@@ -671,10 +735,10 @@ extern "C" void DispatchPlayerInteractionCommands(Actor* self) {
         case 25:
             if (static_cast<u32>(carried - 0x30) <= 6 || carried == 0x37) {
                 DropPose pose;
-                self->id.kind = 6;
+                self->targetId.kind = 6;
                 self->target = carried;
                 FindPlayerItemDropPose(self, &pose);
-                result = Send(self, carried, 0x12, reinterpret_cast<s32>(&pose));
+                result = Send(self, carried, 0x12, reinterpret_cast<saddr>(&pose));
                 next = 0x8D;
             } else {
                 result = Send(self, target, 0x11);
@@ -696,7 +760,7 @@ extern "C" void DispatchPlayerInteractionCommands(Actor* self) {
         case 29: {
             PlayerCommands::Placement pose;
             SetPlacement(self, pose);
-            result = Send(self, carried, 0x10, reinterpret_cast<s32>(&pose));
+            result = Send(self, carried, 0x10, reinterpret_cast<saddr>(&pose));
             next = 0x88;
             break;
         }

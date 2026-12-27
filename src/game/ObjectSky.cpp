@@ -10,6 +10,10 @@
 #include "game/Task.h"
 #include "game/TevSetup.h"
 #include "game/Texture.h"
+#ifdef AWL_HOST
+#include "game/TextureRenderer.h"
+#include "sdk/modules.h"
+#endif
 
 struct SkyCopy : DrawTask {
     virtual ~SkyCopy();
@@ -42,6 +46,7 @@ s32 SkyCopy::Draw(u32) {
     return 0;
 }
 
+#ifndef AWL_HOST
 struct TextureRenderer : DrawTask {
     TextureRenderer();
     ~TextureRenderer();
@@ -63,6 +68,7 @@ struct TextureRenderer : DrawTask {
 };
 
 extern "C" void QueueTextureRenderer(TextureRenderer*);
+#endif
 
 struct SkyRenderer : TextureRenderer {
     SkyRenderer() {}
@@ -221,6 +227,12 @@ ObjectSky::ObjectSky() {
     CreateDisplayObject(&model, resource, 0, 0);
     LoadRenderer();
 }
+
+#ifdef AWL_HOST
+extern "C" Task* AwlCreateSkyTask(const char* source, int line) {
+    return new (source, line) ObjectSky;
+}
+#endif
 
 ObjectSky::~ObjectSky() {
     CloseRenderer();

@@ -22,6 +22,11 @@ struct DefaultRoom {
 
 inline Residence::~Residence() {}
 
+#ifdef AWL_HOST
+#include "game/ResidentBehavior.h"
+#include "game/RuntimeState.h"
+typedef ResidentMode ResidentActionState;
+#else
 struct ResidentActionState {
     s32 type;
     virtual ~ResidentActionState();
@@ -29,17 +34,27 @@ struct ResidentActionState {
     virtual bool Finish() = 0;
 };
 
+#endif
 struct ResidentTravel;
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gRuntimeState;
+#endif
 extern u32 lbl_80346CF4, lbl_80346CF8;
+#ifndef AWL_HOST
 void ConstructIdleResidentMode(ResidentActionState*, Resident*);
 void ReplaceResidentMode(s32, ResidentActionState*, Resident*);
+GameTime& AddGameTimeMinutes(GameTime*, u32);
+#endif
 TravelSave* GetResidentSave(Resident*);
 void ScheduleResidentDeparture(ResidentTravel*);
 void RecordResidentLocation(TravelSave*, s16);
+#ifdef AWL_HOST
+u8 SetResidentDailySchedule(TravelSave*, u8);
+#else
 void SetResidentDailySchedule(TravelSave*, s32);
+#endif
 s32 ChooseUnscheduledResidentLocation(Resident*);
 ResidentActionState* GetResidentBehavior(Resident*);
 void SyncResidentScheduleToClock(Resident*);
@@ -48,10 +63,10 @@ bool TestActiveResidentAction(ResidentActionState*);
 void ChangeResidentActivity(Resident*, s32);
 void AdvanceResidentSchedule(Resident*, s32);
 bool ShouldDelayResidentDeparture(ResidentTravel*);
-GameTime& AddGameTimeMinutes(GameTime*, u32);
 GameTime* SetResidentDepartureTime(TravelSave*, const GameTime&);
 }
 
+#ifndef AWL_HOST
 static inline ResidentActionState& Action(Resident* resident) {
     return Field<ResidentActionState>(resident, 0x198);
 }
@@ -73,6 +88,7 @@ struct ResidentTask {
 
     Resident* resident;
 };
+#endif
 
 struct ResidentTravel : ResidentTask {
     ResidentTravel(Resident* actor, bool resume);
@@ -89,7 +105,11 @@ static inline u32 Roll(const u32& low, const u32& high) {
     return low + NextRandom() % (high - low + 1);
 }
 
+#ifdef AWL_HOST
+ResidentTravel::ResidentTravel(Resident* actor, bool resume) : ResidentTask(2, actor), state(0) {
+#else
 ResidentTravel::ResidentTravel(Resident* actor, bool resume) : ResidentTask(actor, 2), state(0) {
+#endif
     s32 id = resident->id;
     s32 location;
     TravelSave* save = GetResidentSave(resident);
@@ -98,10 +118,16 @@ ResidentTravel::ResidentTravel(Resident* actor, bool resume) : ResidentTask(acto
         ScheduleResidentDeparture(this);
         RecordResidentLocation(save, location);
         if (id == 36) {
+#ifdef AWL_HOST
+            if (location == 152 && !gRuntimeState->field3F1) {
+                SetResidentDailySchedule(save, 1);
+                Start(1);
+#else
             void* data = gRuntimeState;
             if (location == 152 && !Field<u8>(data, 0x3F1)) {
                 SetResidentDailySchedule(save, 1);
                 ReplaceResidentMode(1, &Action(resident), resident);
+#endif
                 return;
             }
         }
@@ -128,18 +154,30 @@ ResidentTravel::ResidentTravel(Resident* actor, bool resume) : ResidentTask(acto
         }
         resident->location = next;
     }
+#ifdef AWL_HOST
+    Start(3);
+#else
     ReplaceResidentMode(3, &Action(resident), resident);
+#endif
 }
 
 extern "C" {
 s32 UpdateResidentTravel(ResidentTravel* self, u32 events) {
+#ifdef AWL_HOST
+    if (!self->Mode().Handle(events) && !(events & 0x800)) {
+#else
     if (!Action(self->resident).Update() && !(events & 0x800)) {
+#endif
         if (GetResidentBehavior(self->resident)->type != 3) {
             SyncResidentScheduleToClock(self->resident);
             return 0;
         }
         if (self->state == 1) {
+#ifdef AWL_HOST
+            bool advanced = AdvanceActiveResidentAction(&self->Mode(), self->resident->location == 0);
+#else
             bool advanced = AdvanceActiveResidentAction(&Action(self->resident), self->resident->location == 0);
+#endif
             s32 state = 1;
             if (advanced) {
                 state = 2;
@@ -152,8 +190,13 @@ s32 UpdateResidentTravel(ResidentTravel* self, u32 events) {
 
 s32 CheckResidentDeparture(ResidentTravel* self, u32 events) {
     GameClock* clock = gClock;
+#ifdef AWL_HOST
+    if (!self->Mode().Change(events) && !(events & 0x800)) {
+        if (TestActiveResidentAction(&self->Mode())) {
+#else
     if (!Action(self->resident).Finish() && !(events & 0x800)) {
         if (TestActiveResidentAction(&Action(self->resident))) {
+#endif
             if (self->resident->location == 0) {
                 ChangeResidentActivity(self->resident, 1);
             } else {
@@ -166,7 +209,12 @@ s32 CheckResidentDeparture(ResidentTravel* self, u32 events) {
                     self->state = 1;
                 } else {
                     GameTime time = save->departure;
+#ifdef AWL_HOST
+                    time.AddMinutes(10);
+                    SetResidentDepartureTime(save, time);
+#else
                     SetResidentDepartureTime(save, AddGameTimeMinutes(&time, 10));
+#endif
                 }
             }
         }

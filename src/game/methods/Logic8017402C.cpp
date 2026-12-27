@@ -38,7 +38,9 @@ void* operator new(unsigned long size, void* storage);
 
 extern "C" {
 extern void* gRuntimeState;
+#ifndef AWL_HOST
 extern u8 lbl_802FC770[0x110];
+#endif
 s32 SendActorMessage(FishingEvent*);
 void ChangeFishingSessionState(FishingStates*, s32);
 }
@@ -53,10 +55,14 @@ static inline void ResetFishing(FishingData* data) {
 }
 
 static inline void RemoveActor(FishingData* data) {
+#ifdef AWL_HOST
+    RemoveFishingSessionActor(data);
+#else
     if (data->actor) {
         reinterpret_cast<Method1<0x100, 0x58, void, s32>*>(data->actor)->Invoke(-1);
         data->actor = NULL;
     }
+#endif
 }
 
 extern "C" void EndFishingSession(FishingStates* self) {
@@ -64,7 +70,11 @@ extern "C" void EndFishingSession(FishingStates* self) {
     if (data->state == 4) {
         ChangeFishingSessionState(self, 5);
     } else {
+#ifdef AWL_HOST
+        AwlFishingActive() = false;
+#else
         Field<bool>(gRuntimeState, 0x3F1) = false;
+#endif
         RemoveActor(data);
         ResetFishing(data);
     }
@@ -94,11 +104,19 @@ extern "C" s32 PositionPlayerForFishingSession(FishingStates* self) {
 
 extern "C" void SpawnFishingSessionActor(FishingStates* self) {
     FishingData* data = reinterpret_cast<FishingData*>(self->current);
+#ifdef AWL_HOST
+    AwlFishingActive() = true;
+#else
     Field<bool>(gRuntimeState, 0x3F1) = true;
+#endif
     if (data->actor) {
         RemoveActor(data);
     }
+#ifdef AWL_HOST
+    data->actor = AwlCreateFishingView();
+#else
     data->actor = new (lbl_802FC770) FishingActor;
+#endif
     gTasks->Register(data->actor, 0x3002);
     data->active = true;
     GXColor black = {0, 0, 0, 255};
@@ -119,7 +137,11 @@ extern "C" s32 ResumePlayerAfterFishingSetup(FishingStates*) {
 
 extern "C" void CleanUpFishingSession(FishingStates* self) {
     FishingData* data = reinterpret_cast<FishingData*>(self->current);
+#ifdef AWL_HOST
+    AwlFishingActive() = false;
+#else
     Field<bool>(gRuntimeState, 0x3F1) = false;
+#endif
     RemoveActor(data);
     ResetFishing(data);
     FinishFishing();

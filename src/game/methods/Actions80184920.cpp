@@ -28,6 +28,9 @@ struct WindowTimer {
     }
 };
 
+#ifdef AWL_HOST
+#include "game/ScriptState.h"
+#else
 struct ScriptState {
     virtual ~ScriptState();
     u8 data[0x4D8];
@@ -37,6 +40,7 @@ struct ScriptTask : ScriptState, Task {
     u32 priority;
     s32 status;
 };
+#endif
 
 struct SoundStudio;
 

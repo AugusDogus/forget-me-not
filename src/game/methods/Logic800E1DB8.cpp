@@ -64,6 +64,17 @@ extern const u32 lbl_8034AD18;
 extern const u32 lbl_8034AD24;
 extern const u32 lbl_8034AD30;
 
+#ifdef AWL_HOST
+// Clang devirtualizes some calls on the embedded widget views.
+void AwlSetWidgetPosition(ConsoleElement* element, const Point* position) {
+    element->SetPosition(position);
+}
+
+void AwlSetWidgetDepth(ConsoleElement* element, f32 depth) {
+    element->SetDepth(depth);
+}
+#endif
+
 void ApplyConsoleItemPosition(ConsoleItem* self, const Point* point) {
     self->position.x = point->x;
     self->position.y = point->y;

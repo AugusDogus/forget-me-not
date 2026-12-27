@@ -1,4 +1,7 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "game/ResidentSequence.h"
+#endif
 
 struct ActionArgs {
     s32 type;
@@ -8,6 +11,16 @@ struct ActionArgs {
 extern "C" {
 void* ReplaceResidentAction(s32, void*, void*, void*);
 
+#ifdef AWL_HOST
+bool TryFinishResidentSequenceTurn(ResidentSequenceTurn* self, u32) {
+    if (self->turn.step != 0.0f) return false;
+    ActionArgs args = {};
+    Resident* actor = self->resident;
+    ReplaceResidentAction(12, actor->mainStorage, actor, &args);
+    return true;
+}
+}
+#else
 s32 TryFinishResidentSequenceTurn(void* self) {
     if (0.0f == Field<f32>(self, 0x28)) {
         ActionArgs args;
@@ -19,3 +32,4 @@ s32 TryFinishResidentSequenceTurn(void* self) {
     return 0;
 }
 }
+#endif

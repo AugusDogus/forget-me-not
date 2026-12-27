@@ -3,6 +3,21 @@
 
 #include "dolphin/types.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentActor.h"
+
+struct IdHistory;
+struct GplInstance;
+
+struct ResidentHeldItem {
+    ResidentHeldItem() : actor(-1), item(0), instance(NULL) {}
+    virtual ~ResidentHeldItem() {}
+    s32 actor, item;
+    GplInstance* instance;
+};
+
+IdHistory& AwlResidentMapHistory();
+#else
 struct Resident {
     u8 field00[0x64];
     s32 room;
@@ -16,12 +31,18 @@ struct Resident {
     u8 field134[0x150 - 0x134];
     s32 location;
 };
+#endif
 
+#ifdef AWL_HOST
+#include "game/ResidentRecordData.h"
+typedef ResidentRecord ResidentSave;
+#else
 struct ResidentSave {
     u8 field00[0x28];
     s16 location;
     u8 field2A[0x124 - 0x2A];
 };
+#endif
 
 struct RoomActors {
     static s32 Slot(s32 actor);
@@ -54,6 +75,13 @@ struct RoomActors {
     s32 FirstCondition() const;
 
     Resident* residents[34];
+#ifdef AWL_HOST
+    u32 childInterestFlags, childActionTicks, childHoldTicks;
+    u32 stickUpCount, yButtonCount, xButtonCount, childCarryTicks;
+    BitMask<5> mask;
+    BitMask<1> groups;
+    ResidentHeldItem items[2];
+#endif
 };
 
 ResidentSave* SavedResident(void* data, s32 actor);

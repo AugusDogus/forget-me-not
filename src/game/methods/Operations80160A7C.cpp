@@ -1,10 +1,18 @@
 #include "game/ActorSpeed.h"
+#ifdef AWL_HOST
+#include "game/MotionActor.h"
+#include "game/PetController.h"
+#include "game/SaveGame.h"
+#include "sdk/farm_work.h"
+#endif
 #include "game/Field.h"
 #include "game/GameTime.h"
 #include "game/Item.h"
 #include "dolphin/mtx.h"
 
+#ifndef AWL_HOST
 namespace {
+#endif
 struct MotionSpawn {
     s32 room;
     Vec position;
@@ -12,6 +20,10 @@ struct MotionSpawn {
     u8 variant;
 };
 
+#ifdef AWL_HOST
+namespace {
+typedef DogMotionRecord MotionRecord;
+#else
 struct MotionRecord {
     u8 field00[0x6C];
     u32 minutes, minuteLimit;
@@ -22,6 +34,7 @@ struct MotionRecord {
     u32 delay, interval;
     u8 choice;
 };
+#endif
 
 struct PetUpdateTimes {
     u8 field00[0x404];
@@ -34,6 +47,7 @@ struct TimeResult {
     const void* vtable;
 };
 
+#ifndef AWL_HOST
 struct FarmWorkSlot {
     const void* vtable;
     void* data;
@@ -50,6 +64,7 @@ struct FarmWorkPool {
     u32 stride;
     u8 pool[0x24];
 };
+#endif
 
 }
 
@@ -59,7 +74,9 @@ void __dla__FPv(void*);
 void ApplyDogSpawn(MotionRecord*);
 void BeginDogMotion(SimpleMotion*, s32);
 void DestroyFarmWorkSlot(FarmWorkSlot*, s16);
+#ifndef AWL_HOST
 void ReleaseRingBufferStorage(void*);
+#endif
 u32 NextRandomWord();
 extern MotionSpawn dogMotionLocations[];
 extern const ItemInfo itemTableBytes[];
@@ -68,13 +85,19 @@ extern const u32 lbl_802C8BAC[];
 extern u32 lbl_803488F0;
 extern u32 lbl_803488F4;
 extern u32 lbl_80348920;
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 
 static inline s32 OfferedPetFood() {
+#ifdef AWL_HOST
+    return gSaveGame->petFoodAvailable ? gSaveGame->petFoodItem : NoItem;
+#else
     if (Field<u8>(gSaveGame, 0x299AA)) {
         return Field<s32>(gSaveGame, 0x29A68);
     }
     return NoItem;
+#endif
 }
 
 static inline void ApplyFoodPreference(s32& liked, s32 id, u8 variant) {
@@ -104,7 +127,11 @@ s32 DoesCatLikeOfferedItem(VariantMotion* cat) {
     if (id >= LastItem + 1) {
         return 0;
     }
+#ifdef AWL_HOST
+    u8 variant = cat->variant;
+#else
     u8 variant = Field<u8>(cat, 0x1FC);
+#endif
     ApplyFoodPreference(liked, id, variant);
     return liked;
 }
@@ -136,7 +163,11 @@ s32 DoesDogLikeOfferedItem(SimpleMotion* dog) {
     if (id >= LastItem + 1) {
         return 0;
     }
+#ifdef AWL_HOST
+    u8 variant = dog->choice;
+#else
     u8 variant = Field<u8>(dog, 0x188);
+#endif
     ApplyFoodPreference(liked, id, variant);
     return liked;
 }
@@ -156,13 +187,24 @@ void SelectDogPostWalkMotion(SimpleMotion* dog) {
 }
 
 void ReleaseFarmWorkPool(FarmWorkPool* self) {
+#ifdef AWL_HOST
+    delete[] self->slots;
+    delete[] self->storage;
+    self->slots = NULL;
+    self->storage = NULL;
+    self->count = 0;
+    ReleaseRingBufferStorage(&self->pool);
+#else
     __destroy_new_array(self->slots, DestroyFarmWorkSlot);
     __dla__FPv(self->storage);
     ReleaseRingBufferStorage(self->pool);
+#endif
 }
 
+#ifndef AWL_HOST
 FarmWorkSlot* ConstructFarmWorkSlot(FarmWorkSlot* slot) {
     slot->vtable = lbl_802C8BAC;
     return slot;
 }
+#endif
 }

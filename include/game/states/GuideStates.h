@@ -3,7 +3,11 @@
 
 #include "game/State.h"
 
+#ifdef AWL_HOST
+struct GuideStates {
+#else
 struct GuideStates : StateObject<0x104> {
+#endif
     s32 fn_80085C5C();
     s32 fn_80085C68(StateEvent*);
     s32 fn_80085C74(StateEvent*);

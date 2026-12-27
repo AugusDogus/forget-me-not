@@ -11,6 +11,8 @@
 
 A matching decompilation of *Harvest Moon: A Wonderful Life* for GameCube. The reconstructed source builds the main executable and all three loadable modules **byte for byte** as they appear on the US disc (`GYWEE9`, revision 0). All 15,328 measured PowerPC functions match, along with the 68 functions that run on the audio DSP.
 
+This branch also builds an [experimental Linux port](native/README.md) from the same source. It runs the game's own main loop, menus, scripts and drawing code. The native guide covers controls, saves and comparing a replay with Dolphin.
+
 > [!IMPORTANT]
 > You need your own copy of the game to build it. The disc image, executables, models, textures, music and movies are not included.
 

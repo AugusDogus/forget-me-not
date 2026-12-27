@@ -3,7 +3,14 @@
 
 #include "game/OrderSlots.h"
 
+#ifdef AWL_HOST
+struct MenuRequest {
+    s32 type, message, value;
+    bool pending;
+};
+#else
 struct MenuRequest;
+#endif
 
 struct MenuDialog {
     MenuDialog();
@@ -16,7 +23,16 @@ struct MenuDialog {
     virtual void OnStart(const MenuRequest&) = 0;
     virtual void OnFinish(const s32&) = 0;
 
+#ifdef AWL_HOST
+    // The scene modules import these two entry points under their original names.
+    void Start();
+    bool Tick(u32, u32);
+
+    s32 previous, current, mode;
+    MenuRequest request;
+#else
     u8 data[0x1C];
+#endif
 };
 
 struct MenuText {

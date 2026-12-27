@@ -1,3 +1,112 @@
+#ifdef AWL_HOST
+#include "game/MessagePlayer.h"
+#include "game/OrderCatalog.h"
+#include "game/SaveGame.h"
+#include "wlp1/OrderScreen.h"
+
+namespace OrderChoices {
+extern "C" {
+extern ConversationWindow* gDialogTask;
+void SetDialogueString(ConversationWindow*, s32, const u8*);
+void SetDialogueArgument(ConversationWindow*, s32, u32);
+void SetDialogueNumber(ConversationWindow*, s32, s32);
+const FarmOrders::CatalogEntry* GetAnimalCatalogEntry(s32);
+const FarmOrders::CatalogEntry* GetOwnedAnimalCatalogEntry(s32);
+MenuTextBuffer* GetFacilityOrderName(MenuTextBuffer*, s32);
+void FormatSavedOrderSummary(OrderMenu*, MenuTextBuffer*);
+}
+
+static void SetAnimalName(s32 index, s32 id) {
+    SetDialogueString(gDialogTask, index, GetSavedName(&gSaveGame->names, ResolveSavedNameIndex(id)));
+}
+
+static void SetAnimalKind(s32 index, const FarmOrders::CatalogEntry& entry) {
+    SetDialogueString(gDialogTask, index, GetMessageText(gMessageBank, entry.messageBank, entry.messageIndex));
+}
+
+static void SetAnimalSex(bool female) {
+    SetDialogueString(gDialogTask, 1, GetMessageText(gMessageBank, 0x41, female ? 0x29 : 0x28));
+}
+
+static void SetBreedingAnimal(s32 index, s32 id) {
+    SetAnimalName(index, id);
+    const AnimalRecord* record = FindAnimalRecord(&gSaveGame->animals, id);
+    if (record) SetAnimalKind(index + 1, *GetOwnedAnimalCatalogEntry(record->kind));
+}
+
+void OrderMenu::OnStart(const MenuRequest& pending) {
+    const s32 id = pending.type;
+    const s32 first = pending.message;
+    const s32 second = pending.value;
+    if (id & 0x20000000) {
+        Open(id & ~0x20000000, 0, false, 0x70);
+        return;
+    }
+
+    TemporaryMenuText text;
+    switch (id) {
+    case 7:
+    case 11: {
+        const FarmOrders::CatalogEntry& entry = *GetAnimalCatalogEntry(first);
+        SetAnimalKind(0, entry);
+        SetAnimalSex(entry.female != 0);
+        break;
+    }
+    case 9:
+        SetAnimalName(1, second);
+        // fall through
+    case 8:
+    case 10:
+    case 0x25: case 0x26: case 0x27: case 0x28:
+    case 0x29: case 0x2A: case 0x2B: case 0x2C:
+    case 0x3E: case 0x3F: case 0x40: case 0x41:
+    case 0xB2: case 0xB4: case 0xF4: case 0xF6: case 0xF8:
+        SetAnimalName(0, first);
+        break;
+    case 12:
+    case 13:
+    case 0x32: case 0x33: case 0x34: case 0x35: case 0x36:
+    case 0x37: case 0x38: case 0x39: case 0x3A: case 0x3B: case 0x51:
+        SetDialogueArgument(gDialogTask, 0, first);
+        break;
+    case 14:
+    case 15: {
+        // Sale prompts carry the animal's save ID, not a catalog index.
+        const AnimalRecord* record = FindAnimalRecord(&gSaveGame->animals, first);
+        SetAnimalName(0, first);
+        if (record) SetAnimalSex(record->sex != 0);
+        break;
+    }
+    case 16:
+    case 17:
+    case 0x42: case 0x43: case 0x44:
+        GetFacilityOrderName(&text, first);
+        SetDialogueString(gDialogTask, 0, GetTextBufferData(&text));
+        break;
+    case 18:
+        SetBreedingAnimal(0, first);
+        SetBreedingAnimal(2, second);
+        break;
+    case 0x19:
+        SetDialogueNumber(gDialogTask, 0, first);
+        break;
+    case 0x23:
+        SetBreedingAnimal(0, first);
+        break;
+    case 0xBF:
+        FormatSavedOrderSummary(this, &text);
+        SetDialogueString(gDialogTask, 0, GetTextBufferData(&text));
+        Open(0xC6, 0, false, 0x70);
+        return;
+    }
+    Open(id, id >= 0x13 && id <= 0x23, id >= 7 && id <= 18, 0x70);
+}
+
+void OrderMenu::OnFinish(const s32& id) {
+    HandleOrderMenuChoice(this, id);
+}
+} // namespace OrderChoices
+#else
 #include "game/Virtual.h"
 
 namespace OrderMessages {
@@ -293,3 +402,4 @@ void ShowOrderMenuMessage(OrderMessageMenu* self, const OrderMessage* message) {
 }
 
 } // namespace OrderMessages
+#endif

@@ -4,6 +4,10 @@
 #include "dolphin/mtx.h"
 #include "game/MapObject.h"
 #include "game/VectorMath.h"
+#ifdef AWL_HOST
+#include "game/AnimalRecord.h"
+#include "game/Scene.h"
+#endif
 
 struct ActorPlacement {
     s32 room;
@@ -11,12 +15,14 @@ struct ActorPlacement {
     Vec heading;
 };
 
+#ifndef AWL_HOST
 struct ActorPositions {
     u8 field00[0x29C78];
     Vec positions[65];
     Vec headings[65];
     s32 rooms[65];
 };
+#endif
 
 struct ChangeRequest {
     Vec position;
@@ -25,6 +31,24 @@ struct ChangeRequest {
 };
 
 extern "C" {
+#ifdef AWL_HOST
+s32 HandleAnimalPlacementEvent(AnimalActor* actor, AnimalMessage* event, s32 id) {
+    if (event->kind != 31 && event->kind != 34) {
+        return 3;
+    }
+    const ActorPlacement* placement = reinterpret_cast<const ActorPlacement*>(event->data);
+    Vec position = placement->position;
+    if (!actor->CheckPosition(placement->room, &position)) {
+        return 3;
+    }
+    actor->SetLocation(placement->room, &position);
+    actor->direction = placement->heading;
+    gSaveGame->rooms[id] = placement->room;
+    gSaveGame->positions[id] = position;
+    gSaveGame->directions[id] = placement->heading;
+    return 0;
+}
+#else
 extern ActorPositions* gSaveGame;
 bool SetActorLocation(void*, s32, const Vec*);
 
@@ -49,6 +73,7 @@ s32 HandleAnimalPlacementEvent(u8* actor, StateEvent* event, s32 id) {
     save->headings[id] = heading;
     return 0;
 }
+#endif
 
 void SetLivestockGuideRequest(ChangeRequest* current, const ChangeRequest* next) {
     *current = *next;
@@ -64,19 +89,23 @@ struct Transition {
     s32 turns;
 };
 
+#ifndef AWL_HOST
 struct TargetId {
     s32 kind;
     s32 index;
 };
+#endif
 } // namespace
 
 struct ItemGroups;
 extern ItemGroups* gItemGroups;
 
 extern "C" {
-extern void* gEventManager;
 extern void* gSoundManager;
+#ifndef AWL_HOST
+extern void* gEventManager;
 extern void* gSceneController;
+#endif
 u8 FindNearestActorTarget(ItemGroups*, s32*, s32*, TargetId*, Vec*, Vec*, s32*, s32, u32, const Vec*,
                const Vec*, f32, f32, f32);
 s32 PlayPositionalSoundEffect(void*, u16, const Vec*, s32, s32, s32, f32);
@@ -168,6 +197,12 @@ void TurnLivestockGuide(Transition* self, Vec* output, const Vec* heading) {
 }
 
 s32 PlayAnimalSoundInCurrentRoom(u16 sound, s32 room, const Vec* point, s32 volume, s32 pan, s32 mode, f32 range) {
+#ifdef AWL_HOST
+    if (!gEventManager->script.Idle() || room != gSceneController->currentMode) {
+        return -1;
+    }
+    switch (gSceneController->currentScene) {
+#else
     void* state = gEventManager;
     u8 idle = 0;
     if (Field<s32>(state, 0x680) == -1 && Field<s32>(state, 0x58C) == 0) {
@@ -180,6 +215,7 @@ s32 PlayAnimalSoundInCurrentRoom(u16 sound, s32 room, const Vec* point, s32 volu
         return -1;
     }
     switch (Field<s32>(gSceneController, 0x5C)) {
+#endif
     case 28:
     case 29:
     case 30:

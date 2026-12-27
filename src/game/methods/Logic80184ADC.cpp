@@ -17,7 +17,11 @@ struct TextRenderer {
 
     Vec origin, position;
     f32 spacing;
+#ifdef AWL_HOST
+    u32 color, outline, foreground;
+#else
     GXColor color, outline, foreground;
+#endif
     u32 column, count, line;
     f32 glyphWidth, glyphHeight;
 };
@@ -35,6 +39,14 @@ static inline void DrawGlyph(u32 matrix) {
     GXSetCurrentMtx(matrix);
     DrawGlyphQuad();
 }
+
+#ifdef AWL_HOST
+// Menu labels and message color tokens store 0xRRGGBBAA words.
+static inline void SetGlyphColor(u32 color) {
+    GXColor tint = {u8(color >> 24), u8(color >> 16), u8(color >> 8), u8(color)};
+    GXSetChanMatColor(GX_COLOR0A0, tint);
+}
+#endif
 
 s32 DrawOutlinedText(TextRenderer* renderer, const u8* text, u32 maxCount, u32 maxLines, u32 columns) {
     GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
@@ -63,7 +75,11 @@ s32 DrawOutlinedText(TextRenderer* renderer, const u8* text, u32 maxCount, u32 m
     while (text) {
         if (renderer->Next(&text)) {
             // Draw the eight offsets behind the centered glyph.
+#ifdef AWL_HOST
+            SetGlyphColor(renderer->outline);
+#else
             GXSetChanMatColor(GX_COLOR0A0, renderer->outline);
+#endif
             DrawGlyph(GX_PNMTX8);
             DrawGlyph(GX_PNMTX7);
             DrawGlyph(GX_PNMTX6);
@@ -72,7 +88,11 @@ s32 DrawOutlinedText(TextRenderer* renderer, const u8* text, u32 maxCount, u32 m
             DrawGlyph(GX_PNMTX3);
             DrawGlyph(GX_PNMTX2);
             DrawGlyph(GX_PNMTX1);
+#ifdef AWL_HOST
+            SetGlyphColor(renderer->foreground);
+#else
             GXSetChanMatColor(GX_COLOR0A0, renderer->foreground);
+#endif
             DrawGlyph(GX_PNMTX0);
         }
         if (text) {

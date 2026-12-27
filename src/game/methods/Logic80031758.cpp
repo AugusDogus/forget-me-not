@@ -9,6 +9,12 @@
 struct AnimalActors;
 struct AnimalData;
 
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+#include "game/PlayerActor.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#else
 struct PlayerInventory {
     u8 field00[0x144];
     s32 primary;
@@ -19,6 +25,8 @@ struct PlayerInventory {
     }
 };
 
+#endif
+
 struct PlayerLocation {
     s32 room;
     Vec position;
@@ -26,6 +34,7 @@ struct PlayerLocation {
     u8 updateCamera;
 };
 
+#ifndef AWL_HOST
 struct PlacementCamera {
     CameraPreset settings;
     u8 field44[0x98 - sizeof(CameraPreset)];
@@ -52,6 +61,8 @@ struct CameraRegion {
     Vec max;
 };
 
+#endif
+
 struct PlacementEvent {
     s32 sender;
     s32 type;
@@ -71,6 +82,20 @@ struct PlacementEvent {
     virtual ~PlacementEvent() {}
 };
 
+#ifdef AWL_HOST
+extern "C" {
+s32 SendActorMessage(PlacementEvent*);
+s32 SetActorLocation(ItemGroup59*, s32, Vec*);
+s32 UpdatePlayerRegionCamera(s32, Vec*);
+void RefreshPlayerHeldItemModel(PlayerActor*);
+s32 ChangePlayerState(PlayerActor*, s32);
+void SetActorDisplayHeldItem(ResidentSlot*, GplInstance*);
+void ClearMotionChildAttachment(MotionSequence*);
+s32 GetHorseId(AnimalData*);
+s32 GetActorIdForAnimal(AnimalActors*, s32);
+extern AnimalActors* gAnimalActors;
+}
+#else
 extern "C" {
 s32 SetActorLocation(void*, s32, Vec*);
 s32 SendActorMessage(PlacementEvent*);
@@ -119,11 +144,62 @@ static inline void RefreshItem(void* self) {
     }
 }
 
+#endif
+
 static inline void Notify(s32 recipient, s32 type, s32 sender, void* data) {
     PlacementEvent message(recipient, type, sender, data);
     SendActorMessage(&message);
 }
 
+#ifdef AWL_HOST
+extern "C" s32 ReceivePlayerActorMessage(PlayerActor* self, FieldEvent* event) {
+    switch (event->kind) {
+    case 0x1F: {
+        PlayerLocation* location = reinterpret_cast<PlayerLocation*>(event->data);
+        Vec position = location->position;
+        SetActorLocation(self, location->room, &position);
+        self->direction = location->direction;
+        gSaveGame->rooms[0] = location->room;
+        gSaveGame->positions[0] = position;
+        gSaveGame->directions[0] = self->direction;
+        if (location->updateCamera) {
+            UpdatePlayerRegionCamera(self->room, &self->position);
+        }
+        if (gRuntimeState->field3F2) {
+            s32 horse = GetActorIdForAnimal(gAnimalActors, GetHorseId(&gSaveGame->animals));
+            Notify(horse, 0x1F, self->id, location);
+        } else if (self->status->carried) {
+            Notify(self->status->carried, 0x1F, self->id, location);
+        } else if (self->state == 0xB0) {
+            Notify(0, 0x1F, 2, location);
+        }
+        return 0;
+    }
+    case 0x1D:
+        self->status->item = event->item;
+        RefreshPlayerHeldItemModel(self);
+        if (event->data) {
+            SetActorDisplayHeldItem(self->display, self->primary);
+        }
+        return 0;
+    case 0x1E:
+        self->status->item = 0;
+        RefreshPlayerHeldItemModel(self);
+        if (event->data) {
+            ClearMotionChildAttachment(&self->display->playback);
+        }
+        return 0;
+    case 0x32:
+        ClearMotionChildAttachment(&self->display->playback);
+        Notify(self->status->carried, 0x32, self->id, 0);
+        self->status->carried = 0;
+        return ChangePlayerState(self, 0);
+    default:
+        FieldStateEvent input(*event);
+        return (self->*objectSyosakuStateTable[self->state].handlers[3])(&input);
+    }
+}
+#else
 static inline s32 Sender(void* self) {
     return Field<s32>(Field<void*>(self, 0x14), 4);
 }
@@ -232,3 +308,4 @@ extern "C" s32 ReceivePlayerActorMessage(ObjectSyosakuState* self, StateEvent* _
         return (self->*objectSyosakuStateTable[self->state].handlers[3])(event);
     }
 }
+#endif

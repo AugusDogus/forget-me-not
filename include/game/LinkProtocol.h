@@ -50,7 +50,11 @@ struct LinkInterface {
 };
 
 struct LinkStage;
-struct LinkHeader;
+struct LinkHeader {
+    u32 id;
+    u32 peer;
+    u32 response;
+};
 
 struct LinkProtocol : LinkInterface {
     LinkProtocol();
@@ -125,6 +129,18 @@ struct LinkProtocol : LinkInterface {
     bool started;
     s64 startTime;
 };
+
+#ifdef AWL_HOST
+// The native ABI places two destructor entries before these virtual methods.
+// Let the compiler select each slot from the actual protocol interface.
+struct LinkStage {
+    void (LinkProtocol::*enter)();
+    void (LinkProtocol::*update)(s32);
+    void (LinkProtocol::*setup)();
+    s32 (LinkProtocol::*poll)();
+    void (LinkProtocol::*draw)();
+};
+#endif
 
 extern "C" void InitializeGbaLinkWorker();
 

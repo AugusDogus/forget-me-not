@@ -61,22 +61,30 @@ struct ItemRef {
     const ItemInfo* info;
 };
 
+#ifndef AWL_HOST
 struct ActorEntry {
     s32 id, variant;
     u8 data[0x18];
     virtual s32 Get() = 0;
 };
+#endif
 
 extern "C" {
+#ifdef AWL_HOST
+void PlayPreviewActorMotion(MenuIconModel*, s32, f32);
+#else
 extern u8* gSaveGame;
+#endif
 extern void* gMessageBank;
 void ClearMenuIcon(MenuIcon*);
 void ClearModelPreview(MenuIconModel*);
 void SetItemSymbolModel(ItemRef*, GplInstance**);
+#ifndef AWL_HOST
 void PlayActorStateMotionAtSpeed(void*, s32, s32, s32, s32, f32);
 ActorEntry* FindAnimalRecord(void*, s32);
 void PlayBirdStateMotionAtSpeed(void*, s32, s32, s32, s32, f32);
 void PlayLivestockStateMotionAtSpeed(void*, s32, s32, s32, f32);
+#endif
 const u8* GetMessageText(void*, u32, u32);
 void FinishAgcResourceDraw(Agc*);
 s32 DrawModelPreview(MenuIconModel*, u32);
@@ -140,6 +148,9 @@ extern "C" void SetMenuIconActor(MenuIcon* self, s32 actor) {
         self->model = new ("ConsoleCommon.cpp", 0x1060) MenuIconModel(500.0f);
         SetActorModelPreview(self->model, actor);
         self->model->radius = 96.0f;
+#ifdef AWL_HOST
+        PlayPreviewActorMotion(self->model, 0, 0.5f);
+#else
         MenuIconModel* model = self->model;
         switch (model->kind) {
         case 1:
@@ -166,6 +177,7 @@ extern "C" void SetMenuIconActor(MenuIcon* self, s32 actor) {
             PlayActorStateMotionAtSpeed(model->pet, model->id, 0, 0, 0, 0.5f);
             break;
         }
+#endif
     }
     self->item = NoItem;
     self->actor = actor;

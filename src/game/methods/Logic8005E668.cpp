@@ -6,6 +6,9 @@
 #include "game/Task.h"
 #include "game/VectorMath.h"
 #include "dolphin/types.h"
+#ifdef AWL_HOST
+#include "game/ResidentSlot.h"
+#endif
 
 extern "C" {
 extern void* gResidentManager;
@@ -14,20 +17,39 @@ void* FindSelectedResidentModel(void*, s32, s32);
 void RelaxActorDisplayGaze(void*, f32);
 
 bool SetResidentPresetRouteActive(Resident*, u32 index, bool enabled) {
+#ifdef AWL_HOST
+    BitMask<1>& flags = roomActors->groups;
+#else
     PriorityMask& flags = Field<PriorityMask>(roomActors, 0xC4);
+#endif
     flags[index].value = enabled ? 1 : 0;
     return flags[index].value != 0;
 }
 
 void StartResidentLookAt(Resident* self, s32 id) {
     if (id != -1) {
+#ifdef AWL_HOST
+        Vec& target = self->gaze.target;
+#else
         Vec& target = Field<Vec>(self, 0x138);
+#endif
         CopyVector(&target, &gSaveGame->positions[id]);
         target.y += GetCharacterEyeHeight(id);
+#ifdef AWL_HOST
+        self->gaze.state = 1;
+#else
         Field<s32>(self, 0x134) = 1;
+#endif
     }
 }
 
+#ifdef AWL_HOST
+ResidentSlot* GetActiveResidentDisplay(Resident*);
+
+static inline ResidentSlot* ActiveDisplay(Resident* self) {
+    return GetActiveResidentDisplay(self);
+}
+#else
 static inline void* ActiveDisplay(Resident* self) {
     void* display = FindSelectedResidentModel(gResidentManager, self->id, 1);
     u8 active = 0;
@@ -36,11 +58,16 @@ static inline void* ActiveDisplay(Resident* self) {
     }
     return active ? display : NULL;
 }
+#endif
 
 void ResetResidentLookAt(Resident* self) {
+#ifdef AWL_HOST
+    self->gaze = ResidentGaze();
+#else
     Field<s32>(self, 0x134) = 0;
     Field<f32>(self, 0x144) = 0.0f;
     CopyVector(&Field<Vec>(self, 0x138), &origin);
+#endif
     void* display = ActiveDisplay(self);
     if (display) {
         RelaxActorDisplayGaze(display, 1.0f);
@@ -50,7 +77,11 @@ void ResetResidentLookAt(Resident* self) {
 Vec GetResidentModelPosition(Resident* self) {
     void* display = ActiveDisplay(self);
     if (display) {
+#ifdef AWL_HOST
+        ActorModel* model = static_cast<ResidentSlot*>(display)->resources.model;
+#else
         ActorModel* model = Field<ActorModel*>(display, 0x14);
+#endif
         if (model) {
             Mtx matrix;
             model->WorldMatrix(matrix);
@@ -65,12 +96,16 @@ Vec GetResidentModelPosition(Resident* self) {
 }
 }
 
+#ifdef AWL_HOST
+typedef ResidentPlaybackMode ResidentMode;
+#else
 struct ResidentMode {
     s32 mode;
     s32 variant;
     f32 time;
     s32 flags;
 };
+#endif
 
 extern "C" {
 void* __memcpy(void*, const void*, u32);

@@ -1,4 +1,9 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "game/EventCharacter.h"
+#include "game/Shortcut.h"
+#include "game/states/ObjectFarm.h"
+#endif
 
 extern "C" {
 
@@ -12,6 +17,30 @@ void IgnoreEventSheepMotion() {}
 
 void IgnoreEventBirdMotion() {}
 
+#ifdef AWL_HOST
+bool IsEventActorInInitState(const Cast::Actor* self) { return self->state == 0; }
+
+void SetEventActorAnimationCheck(Cast::Actor* self, u8 value) { self->flagF0 = value != 0; }
+
+void SetEventActorId(Cast::Actor* self, s32 id) { self->id = id; }
+
+s32 GetEventActorId(const Cast::Actor* self) { return self->id; }
+
+Vec* GetEventActorDirection(ItemGroup59* self) { return &self->direction; }
+
+Vec* GetEventActorPosition(ItemGroup59* self) { return &self->position; }
+
+f32 GetEventCameraDistance(const OrbitCamera* self) { return self->distance; }
+
+void SetEventCameraFlags(OrbitCamera* self, u32 flags) { self->flags = flags; }
+
+f32 GetEventActorYaw(const Cast::Actor* self) { return self->turn.rotation.y; }
+
+void SetEventActorAttachment(Cast::Actor* self, s32 actor, ActorModel* model) {
+    self->carried = actor;
+    self->heldModel = model;
+}
+#else
 bool IsEventActorInInitState(const void* self) { return Field<u32>(self, 0x214) == 0; }
 
 f32 GetEventActorYaw(const void* self) { return Field<f32>(self, 0x1F8); }
@@ -20,6 +49,7 @@ void SetEventActorAttachment(void* self, u32 first, u32 second) {
     Field<u32>(self, 0xE0) = first;
     Field<u32>(self, 0xE8) = second;
 }
+#endif
 
 s32 RejectEventActorMessage() { return 3; }
 
@@ -39,7 +69,11 @@ s32 EndEventActorPathUpdate() { return 0; }
 
 s32 EndEventActorTurnUpdate() { return 0; }
 
+#ifdef AWL_HOST
+void EnterEventActorClip(Cast::Actor* self) { self->model->locked = true; }
+#else
 void EnterEventActorClip(void* self) { Field<u8>(Field<void*>(self, 0xD4), 0x15C) = 1; }
+#endif
 
 s32 EndEventActorClipUpdate() { return 0; }
 
@@ -47,9 +81,15 @@ s32 GetDefaultEventActorGroup() { return 6; }
 
 s32 GetDefaultEventActorKind() { return 0x1D; }
 
+#ifdef AWL_HOST
+u32 GetEventBirdGroup(const Cast::SmallActor* self) { return self->group; }
+
+u32 GetEventLivestockKind(const Cast::GroupActor* self) { return self->kind; }
+#else
 u32 GetEventBirdGroup(const void* self) { return Field<u32>(self, 0x218); }
 
 u32 GetEventLivestockKind(const void* self) { return Field<u32>(self, 0x218); }
+#endif
 
 u8* GetOperationGuideGraphics() { return lbl_802F326C; }
 
@@ -59,6 +99,15 @@ s32 SkipCommandSlotTick() { return 0; }
 
 s32 SkipCommandSlotEndUpdate() { return 0; }
 
+#ifdef AWL_HOST
+bool IsShortcutMenuClosed(const Shortcut* self) { return !self->active; }
+
+DrawTask* GetMenuIconTextPass(MenuIcon* self) { return &self->label; }
+
+DrawTask* GetMenuIconMarkerPass(MenuIcon* self) { return &self->back; }
+
+DrawTask* GetMenuIconFrontPass(MenuIcon* self) { return &self->front; }
+#else
 bool IsShortcutMenuClosed(const void* self) { return Field<u8>(self, 0xECC) == 0; }
 
 u8* GetMenuIconTextPass(u8* self) { return self + 0x218; }
@@ -66,14 +115,31 @@ u8* GetMenuIconTextPass(u8* self) { return self + 0x218; }
 u8* GetMenuIconMarkerPass(u8* self) { return self + 0x1FC; }
 
 u8* GetMenuIconFrontPass(u8* self) { return self + 0x234; }
+#endif
 
+#ifdef AWL_HOST
+DrawTask* GetMenuLabelTextPass(MenuTextLabel* self) { return &self->task; }
+#else
 u8* GetMenuLabelTextPass(u8* self) { return self + 0x7C; }
+#endif
 
+#ifdef AWL_HOST
+DrawTask* GetIconElementMarkerPass(IconElement* self) { return &self->task; }
+#else
 u8* GetIconElementMarkerPass(u8* self) { return self + 0x174; }
+#endif
 
+#ifdef AWL_HOST
+DrawTask* GetConsoleItemMarkerPass(ConsoleItem* self) { return &self->draw; }
+#else
 u8* GetConsoleItemMarkerPass(u8* self) { return self + 0x138; }
+#endif
 
+#ifdef AWL_HOST
+void SetMenuIconDepth(MenuIcon* self, f32 value) { self->depth = value; }
+#else
 void SetMenuIconDepth(void* self, f32 value) { Field<f32>(self, 0x1B8) = value; }
+#endif
 
 void fn_80085C5C() {}
 
@@ -293,11 +359,20 @@ s32 GetSoilFertilizerLoss() { return 0xF; }
 
 s32 IgnoreFarmAction() { return 3; }
 
+#ifdef AWL_HOST
+void AdvanceFarmActionPhase(ObjectFarm* self) { self->phase = 2; }
+
+void ClearFarmAction(ObjectFarm* self) {
+    self->action = 0;
+    self->phase = 0;
+}
+#else
 void AdvanceFarmActionPhase(void* self) { Field<u8>(self, 0x76) = 2; }
 
 void ClearFarmAction(void* self) {
     Field<u8>(self, 0x77) = 0;
     Field<u8>(self, 0x76) = 0;
 }
+#endif
 
 } // extern "C"

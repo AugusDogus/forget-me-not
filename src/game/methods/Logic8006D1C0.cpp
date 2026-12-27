@@ -3,6 +3,12 @@
 #include "game/RoomActors.h"
 #include "dolphin/mtx.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentRoomChange.h"
+extern "C" bool TryFinishResidentRoomEntry(ResidentRoomEntry* self, u32 flags) {
+    return self->TryFinish(flags);
+}
+#else
 struct RoomAction {
     u8 flags;
     s32 id;
@@ -48,3 +54,4 @@ s32 TryFinishResidentRoomEntry(void* self, u32 flags) {
     return 0;
 }
 }
+#endif

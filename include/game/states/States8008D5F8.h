@@ -3,7 +3,12 @@
 
 #include "game/State.h"
 
+#ifdef AWL_HOST
+#include "game/FieldActor.h"
+struct States8008D5F8 : DoorActor {
+#else
 struct States8008D5F8 : StateObject<0xD4> {
+#endif
     s32 fn_8008CC98();
     s32 fn_8008CCA4(StateEvent*);
     s32 fn_8008CC9C(StateEvent*);

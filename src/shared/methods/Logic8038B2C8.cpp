@@ -1,3 +1,6 @@
+#ifdef AWL_HOST
+#include "game/FacilityStorage.h"
+#endif
 #include "game/Barn.h"
 #include "game/FacilityFlags.h"
 #include "game/Field.h"
@@ -6,19 +9,29 @@
 inline FacilityFlag::~FacilityFlag() {}
 
 extern "C" {
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 
 FacilityFlag GetRoomPieceFlag(PackedArray*, u32);
 
+#ifdef AWL_HOST
+s32 ResetFacilityState(MiniObjectFacility*);
+
+static inline s32 ResetFacility(MiniObjectFacility* self) {
+    return ResetFacilityState(self);
+}
+#else
 static inline void ResetFacility(MiniObjectFacility* self) {
-    FacilityActor*& actor = Field<FacilityActor*>(self, 0xFC);
+    FacilityActor*& actor = FACILITY_ACTOR(self);
     if (actor != NULL) {
         SetRoomObjectAnimationRate(actor, lbl_1_rodata_1E80, 1);
         GetRoomPieceFlag(&actor->flags, FacilityActor::AdvanceAnimation) = true;
     }
-    self->state = facilityInteractionConfigs[Field<s32>(self, 0xD0)].initialState;
+    self->state = facilityInteractionConfigs[FACILITY_KIND(self)].initialState;
     (self->*miniObjectFacilityTable[self->state].enter)();
 }
+#endif
 
 static inline u16 StallIndex(s32 kind, s32 actor) {
     switch (kind) {
@@ -46,8 +59,8 @@ static inline s32 FeedObject(s32 kind, s32 actor) {
 }
 
 s32 UpdateMiniStallFeedModel(MiniObjectFacility* self, StateEvent* event) {
-    s32 actor = Field<FacilityActor*>(self, 0xFC)->id;
-    s32 kind = Field<s32>(self, 0xD0);
+    s32 actor = FACILITY_ACTOR(self)->id;
+    s32 kind = FACILITY_KIND(self);
     s32 id = FeedObject(kind, actor);
     u16 model;
     switch (event->kind) {
@@ -66,8 +79,12 @@ s32 UpdateMiniStallFeedModel(MiniObjectFacility* self, StateEvent* event) {
         }
         break;
     case 0x1B: {
+#ifdef AWL_HOST
+        Barn& barn = *GetEventBarn(gSaveGame);
+#else
         Barn& barn = Field<Barn>(gSaveGame, 0x123D0);
-        u32 index = Field<s32>(self, 0xD0) == 0x13 ? 1 : 0;
+#endif
+        u32 index = FACILITY_KIND(self) == 0x13 ? 1 : 0;
         if (barn.Feed(StallIndex(kind, actor), index) == 0) {
             model = 0x13;
         } else {
@@ -81,7 +98,11 @@ s32 UpdateMiniStallFeedModel(MiniObjectFacility* self, StateEvent* event) {
     }
     FacilityActor* feed = FindRoomObjectById(gRoomObjects, id);
     feed->index = model;
+#ifdef AWL_HOST
+    feed->flags[FacilityActor::Visible].value = model < 4;
+#else
     GetRoomPieceFlag(&feed->flags, FacilityActor::Visible) = model < 4;
+#endif
     return 0;
 }
 }

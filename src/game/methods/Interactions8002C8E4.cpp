@@ -1,3 +1,22 @@
+#ifdef AWL_HOST
+#include "game/CharacterArchive.h"
+
+extern "C" {
+extern ArchiveSlot44 wildAnimalModels[5];
+
+void ReleaseWildAnimalModels() {
+    for (u32 i = 0; i < 5; ++i) {
+        ArchiveSlot44& slot = wildAnimalModels[i];
+        slot.skeleton = NULL;
+        CloseGpl(&slot.geometry);
+        slot.geometry = NULL;
+        slot.base = slot.eyes = slot.mouth = slot.extra = NULL;
+        slot.animation = NULL;
+        slot.archive.Close();
+    }
+}
+}
+#else
 #include "game/Field.h"
 
 extern "C" {
@@ -26,3 +45,4 @@ void ReleaseWildAnimalModels() {
     } while (value2 < 5U);
 }
 }
+#endif

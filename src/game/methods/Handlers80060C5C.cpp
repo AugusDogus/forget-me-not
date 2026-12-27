@@ -4,6 +4,10 @@
 #include "game/RoomActors.h"
 #include "game/State.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentBehavior.h"
+#include "game/ResidentTarget.h"
+#else
 struct ResidentMode {
     s32 type;
     virtual ~ResidentMode();
@@ -23,6 +27,7 @@ struct ResidentTask {
         return Field<ResidentMode>(resident, 0x198);
     }
 };
+#endif
 
 struct ResidentSleep : ResidentTask {
     bool syncChild;
@@ -38,15 +43,20 @@ struct ResidentTimedVisit : ResidentTask {
     s32 state;
 };
 
+#ifndef AWL_HOST
 struct ResidentTargetAction : ResidentAction {
     u8 field0C[0x40 - 0xC];
     bool active;
 };
+#endif
 
 struct ChildPutDown : ResidentAction {
     bool started;
 };
 
+#ifdef AWL_HOST
+#include "game/AnimalData.h"
+#else
 struct AnimalData;
 struct AnimalRecord {
     s32 kind;
@@ -60,6 +70,7 @@ struct AnimalRecord {
     virtual u8 State() const = 0;
     virtual s32 Affection() const = 0;
 };
+#endif
 
 extern "C" {
 ResidentSave* FindSavedResident(void*, s32);
@@ -86,10 +97,18 @@ extern GameClock* gClockAlias;
 s32 UpdateResidentSleep(ResidentSleep* self, u32 events) {
     if (!self->Mode().Handle(events) && !(events & 0x800) && self->syncChild) {
         ResidentSave* child = FindSavedResident(gSaveGame, 1);
+#ifdef AWL_HOST
+        s32 childTask = child->taskType;
+#else
         s32 childTask = child->field00[6];
+#endif
         if (childTask == 1) {
             SetResidentSleepTransitionTime(
+#ifdef AWL_HOST
+                child, GetResidentSave(self->resident)->sleepTransition);
+#else
                 child, Field<GameTime>(GetResidentSave(self->resident), 0x3C));
+#endif
         }
         self->syncChild = false;
     }
@@ -104,8 +123,12 @@ s32 CheckResidentWakeUp(ResidentSleep* self, u32 events) {
             if (!self->started) {
                 if (self->action == -1) {
                     GameClock* clock = gClockAlias;
+#ifdef AWL_HOST
+                    if (IsGameTimeAtOrBefore(&GetResidentSave(self->resident)->sleepTransition, *clock)) {
+#else
                     if (IsGameTimeAtOrBefore(&Field<GameTime>(GetResidentSave(self->resident), 0x3C),
                                              *clock)) {
+#endif
                         self->action = GetFamilyWakeEvent(self->resident, events);
                         if (self->action == -1) {
                             self->started = true;

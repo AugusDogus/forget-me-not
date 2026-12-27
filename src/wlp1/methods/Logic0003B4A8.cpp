@@ -1,12 +1,21 @@
 #include "game/Virtual.h"
 
 // Resolve the lower slots before CodeWarrior instantiates the full menu interface.
-typedef char CheckMenuPrefixSize[sizeof(VirtualSlots<0x10, 0xB0>) == 0x14 ? 1 : -1];
+typedef char CheckMenuPrefixSize[sizeof(VirtualSlots<0x10, 0xB0>) == 0x10 + sizeof(void*) ? 1 : -1];
+
+#ifdef AWL_HOST
+#include "wlp1/CardConsole.h"
+#endif
 
 namespace CardMessages {
+#ifdef AWL_HOST
+typedef CardConsole::Menu Menu;
+#else
 struct Menu : VirtualSlots<0x10, 0x14C> {
     virtual void Show(s32 message, s32 mode, s32 flag, s32 width) = 0;
 };
+
+#endif
 
 struct Request {
     u32 kind;

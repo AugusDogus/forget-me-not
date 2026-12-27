@@ -3,8 +3,12 @@
 #include <limits>
 #endif
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#else
 extern void* gSaveGame;
 extern "C" const s32* FindAnimalRecord(void*, s32);
+#endif
 
 extern const Vec stallPositions[] = {
     {-1.1f, 0.0f, -5.0f},  {1.2f, 0.0f, -5.0f},
@@ -19,7 +23,11 @@ void Barn::Assign(u32 slot, s32 animal) {
     stalls[slot].Reset();
     stalls[slot].animal = animal;
     if (!SkipsStallFeed(animal)) {
+#ifdef AWL_HOST
+        s32 kind = FindAnimalRecord(&gSaveGame->animals, animal)->Kind();
+#else
         s32 kind = *FindAnimalRecord(static_cast<u8*>(gSaveGame) + 0x27E60, animal);
+#endif
         if (kind >= 24 || kind < 0) {
             stalls[slot].mode = 1;
             stalls[slot].count = 1;

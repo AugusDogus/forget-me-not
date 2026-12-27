@@ -4,11 +4,15 @@
 #include "game/Task.h"
 #include "game/states/ObjectFarm.h"
 
+#ifdef AWL_HOST
+typedef CropSave FarmPlot;
+typedef CropGroup FarmGrid;
+#else
 struct FarmPlot {
     u8 prefix[4];
     s16 seed;
     s8 stage;
-    s8 state;
+    s8 field07;
     u8 data[0x24 - 8];
     PriorityMask flags;
 };
@@ -26,6 +30,7 @@ struct CropMethods {
     void (CropDisplay::*setStage)(s32);
     void (CropDisplay::*setState)(s32);
 };
+#endif
 
 extern "C" {
 extern void* gSaveGame;
@@ -68,7 +73,7 @@ static inline FarmPlot* Plot(const ObjectFarm* self) {
 }
 
 static inline void ChangeState(ObjectFarm* self, s32 next) {
-    s32 current = Plot(self)->state;
+    s32 current = Plot(self)->field07;
     SetPreviousCropPlotState(Plot(self), current);
     s32 state = SetCropPlotState(Plot(self), next);
     (self->*objectFarmTable[state].callbacks[0])(NULL);
@@ -99,7 +104,11 @@ extern "C" s32 HandleCommonFarmRequest(ObjectFarm* self, const FarmRequest* even
         switch (itemTable[event->item].category) {
         case 3:
             BeginFarmAction(self, 1);
+#ifdef AWL_HOST
+            self->flags[3].value = static_cast<s32>(event->data) > 0;
+#else
             Field<PriorityMask>(self, 0x8C)[3].value = event->amount > 0;
+#endif
             return 0;
         case 16:
             if (!IsCropFertilizerFull(plot)) {
@@ -115,7 +124,11 @@ extern "C" s32 HandleCommonFarmRequest(ObjectFarm* self, const FarmRequest* even
         BeginFarmAction(self, 7);
         return 0;
     case 45:
+#ifdef AWL_HOST
+        self->flags[2].Set();
+#else
         Field<PriorityMask>(self, 0x8C)[2].Set();
+#endif
         ClearFarmAction(self);
         return 0;
     case 51:
@@ -130,10 +143,16 @@ extern "C" s32 HandleCommonFarmRequest(ObjectFarm* self, const FarmRequest* even
 }
 
 extern "C" void CheckCropTreeCrowding(ObjectFarm* self) {
+#ifdef AWL_HOST
+    if (HasAdjacentTree(self->plot, self->field75)) {
+        StartCropCrowdingTimer(Plot(self));
+        self->visual.SetState(3);
+#else
     if (HasAdjacentTree(Field<FarmGrid*>(self, 0x70), self->field75)) {
         StartCropCrowdingTimer(Plot(self));
         CropDisplay& display = Field<CropDisplay>(self, 0xAC);
         (display.*Field<CropMethods*>(self, 0x170)->setState)(3);
+#endif
     }
 }
 
@@ -158,9 +177,13 @@ extern "C" void TryImproveCropQuality(ObjectFarm* self) {
         CropItem item(plot->seed);
         item.Improve();
         TrySetCropSeed(plot, item.SeedId());
-        if (!HideCrop(Plot(self)->state)) {
+        if (!HideCrop(Plot(self)->field07)) {
+#ifdef AWL_HOST
+            self->visual.SetCrop(item);
+#else
             CropDisplay& display = Field<CropDisplay>(self, 0xAC);
             (display.*Field<CropMethods*>(self, 0x170)->setCrop)(item);
+#endif
         }
         ResetCropFertilizerProgress(plot);
     }
@@ -183,7 +206,11 @@ extern "C" void UpdateCropGrowthAndSoil(ObjectFarm* self, u32 events) {
         AdvanceCropGrowthAtSeasonalRate(self);
         FarmPlot* plot = Plot(self);
         AddCropFertilizerProgress(plot, ConsumeCropFertilizer(plot, 15));
+#ifdef AWL_HOST
+        self->ground.stage = GetCropFertilizerLevel(plot);
+#else
         reinterpret_cast<u8*>(self)[0x236] = GetCropFertilizerLevel(plot);
+#endif
     }
 }
 
@@ -195,7 +222,7 @@ extern "C" void UpdateTreeGrowthAndQuality(ObjectFarm* self, u32 events) {
 }
 
 extern "C" bool IsTreeCrowdingNeighbor(ObjectFarm* self) {
-    s32 state = Plot(self)->state;
+    s32 state = Plot(self)->field07;
     if (state == 22) {
         return true;
     }
@@ -244,8 +271,12 @@ extern "C" void TryAdvanceMidCropState(ObjectFarm* self, u32 events, s32 next, s
 }
 
 static inline void SetCropState(ObjectFarm* self, s32 state) {
+#ifdef AWL_HOST
+    self->visual.SetState(state);
+#else
     CropDisplay& display = Field<CropDisplay>(self, 0xAC);
     (display.*Field<CropMethods*>(self, 0x170)->setState)(state);
+#endif
 }
 
 static inline void CheckSeason(ObjectFarm* self) {
@@ -271,7 +302,11 @@ static inline void UpdateGrowth(ObjectFarm* self) {
     } else {
         AddCropStageProgress(plot, amount * 70 / 100);
         AddCropDryness(plot, amount);
+#ifdef AWL_HOST
+        if (IsCropWilting(plot) && !self->visual.state) {
+#else
         if (IsCropWilting(plot) && !Field<s8>(self, 0xBD)) {
+#endif
             SetCropState(self, 2);
         }
     }
@@ -280,7 +315,11 @@ static inline void UpdateGrowth(ObjectFarm* self) {
 static inline void UpdateSoil(ObjectFarm* self) {
     FarmPlot* soil = Plot(self);
     AddCropFertilizerProgress(soil, ConsumeCropFertilizer(soil, 15));
+#ifdef AWL_HOST
+    self->ground.stage = GetCropFertilizerLevel(soil);
+#else
     reinterpret_cast<u8*>(self)[0x236] = GetCropFertilizerLevel(soil);
+#endif
 }
 
 extern "C" void UpdateEarlyCropGrowth(ObjectFarm* self, u32 events) {

@@ -1,3 +1,218 @@
+#ifdef AWL_HOST
+#include "game/Memory.h"
+#include "game/OrderCatalog.h"
+#include "game/SoundPlayback.h"
+#include "wlp1/ShopTabs.h"
+
+extern "C" {
+extern void* gMessageBank;
+extern Agc registerIconGraphics;
+const u8* GetMessageText(void*, u32, u32);
+void SetClippedLabelItem(ClippedLabel*, s32);
+s32 ShowClippedLabel(ClippedLabel*);
+void HideClippedLabel(ClippedLabel*);
+void FormatMenuTransactionCaption(NamedLabel*);
+void SetMenuCaptionName(NamedLabel*, const MenuTextBuffer*);
+void SetMenuCaptionAmount(NamedLabel*, u32);
+void ApplyMenuCaptionName(NamedLabel*);
+void ClearMenuIcon(MenuIcon*);
+void SetMenuIconGraphics(MenuIcon*, Agc*, u16, u16, u8);
+s32 GetAnimalPurchasePrice(s32);
+s32 GetAnimalOrderSalePrice(s32);
+s32 GetBreedingOrderPrice(u32);
+s32 GetFacilityPurchasePrice(s32);
+const FarmOrders::CatalogEntry* GetAnimalCatalogEntry(s32);
+const FarmOrders::CatalogEntry* GetBreedingCatalogEntry();
+const FarmOrders::CatalogEntry* GetFacilityCatalogEntry(s32);
+MenuTextBuffer* GetOrderAnimalDisplayName(MenuTextBuffer*, s32);
+MenuTextBuffer* FormatOrderAnimalNameBySex(MenuTextBuffer*, const u8*, s32);
+MenuTextBuffer* GetMenuYearLabels();
+Spinner* SetSpinnerSelection(Spinner*, s32);
+void RefreshRegisterSeason(ShopMenu*);
+s16 CountFarmOrderEntries(const OrderList*);
+s16 CountBulkOrderEntries(const BulkOrders*);
+}
+
+namespace Register {
+static void AppendService(Record*& record, const Service& service) {
+    *record = Record(Order, service.kind);
+    record->SetName(service.name);
+    record->waived = service.partner != -1;
+    ++record;
+}
+
+static void AppendSale(Record*& record, const ::Sale& sale) {
+    *record = Record(Sale, sale.kind);
+    record->SetName(sale.name);
+    ++record;
+}
+
+static void AppendSupplies(Record*& record, const s16* supplies, u16 tools, u16 upgrades) {
+    for (s32 i = 0; i < 3; ++i) {
+        if (supplies[i] > 0) *record++ = Record(Supply, AnimalSupplyId(i), supplies[i]);
+    }
+    for (s32 i = 0; i < 8; ++i) {
+        if (tools & (1 << i)) *record++ = Record(Supply, FarmToolId(i), 1);
+    }
+    for (s32 i = 0; i < 4; ++i) {
+        if (upgrades & (1 << i)) *record++ = Record(Upgrade, i);
+    }
+}
+
+extern "C" void BuildRegisterRecords(ShopMenu* menu, s32 year, s32 season, s32 day) {
+    delete[] menu->records;
+    switch (menu->category) {
+    case Daily: menu->ledger->ReadDay(&menu->daily, day); break;
+    case Seasonal: menu->ledger->ReadSeason(&menu->summary, year, season); break;
+    case Overall: menu->ledger->ReadToDate(&menu->summary); break;
+    }
+    const bool daily = menu->category == Daily;
+    const ReportStock& stock = daily ? menu->daily.stock : menu->summary.stock;
+    s32 count = daily ? CountFarmOrderEntries(&menu->daily.orders)
+                      : CountBulkOrderEntries(&menu->summary.orders);
+    for (s32 i = 0; i < Stock::Count; ++i) {
+        if (stock.quantities.Get(i)) ++count;
+    }
+    // Retail adds a full page and the remainder, even for an empty report.
+    menu->count = count + count % 32 + 32;
+    menu->records = new ("ConsoleRegister.cpp", 1259) Record[menu->count];
+    Record* record = menu->records;
+    // The final 84 packed slots have no corresponding item ID.
+    for (s32 i = 0; i < Stock::Products + Stock::Crops; ++i) {
+        s16 quantity = stock.quantities.Get(i);
+        if (!quantity) continue;
+        s32 item = i < Stock::Products ? ProductId(i) : CropId(i - Stock::Products);
+        if (item != NoItem) *record++ = Record(Product, item, quantity);
+    }
+    if (daily) {
+        const OrderList::Data& orders = menu->daily.orders.data;
+        if (orders.purchase != OrderList::NoKind) *record++ = Record(Purchase, orders.purchase);
+        if (orders.service.slot != -1) AppendService(record, orders.service);
+        AppendSupplies(record, orders.supplies, orders.tools, orders.flags);
+        if (orders.sale.slot != -1 && orders.sale.kind != OrderList::NoKind) AppendSale(record, orders.sale);
+    } else {
+        const BulkOrders& orders = menu->summary.orders;
+        for (u16 i = 0; i < orders.purchaseCount; ++i) *record++ = Record(Purchase, orders.purchases[i]);
+        for (u16 i = 0; i < orders.serviceCount; ++i) AppendService(record, orders.services[i]);
+        AppendSupplies(record, orders.supplies, orders.tools, orders.flags);
+        for (u16 i = 0; i < orders.saleCount; ++i) AppendSale(record, orders.sales[i]);
+    }
+}
+
+extern "C" void RefreshRegisterPageIcons(ShopMenu* menu) {
+    for (s32 i = 0; i < 32; ++i) {
+        MenuIcon& icon = menu->icons[i];
+        const Record& record = menu->records[menu->page * 32 + i];
+        ClearMenuIcon(&icon);
+        icon.background.Select(8);
+        const FarmOrders::CatalogEntry* data = NULL;
+        switch (record.type) {
+        case Empty: continue;
+        case Product:
+        case Supply:
+            SetMenuIconItem(&icon, record.id);
+            SetMenuIconQuantity(&icon, record.quantity);
+            break;
+        case Purchase:
+        case Sale: data = GetAnimalCatalogEntry(record.id); break;
+        case Order: data = GetBreedingCatalogEntry(); break;
+        case Upgrade: data = GetFacilityCatalogEntry(record.id); break;
+        }
+        if (data) {
+            SetMenuIconGraphics(&icon, &registerIconGraphics, data->root, data->group, data->frame);
+            SetMenuIconQuantity(&icon, 1);
+        }
+        icon.background.Select(record.type == Product ? 6 : 7);
+    }
+}
+
+static void SetTransaction(NamedLabel& cursor, const Record& record) {
+    TemporaryMenuText name;
+    cursor.box.root = record.type == Product ? 3 : 2;
+    s32 amount = 0;
+    switch (record.type) {
+    case Product:
+    case Supply:
+        SetClippedLabelItem(&cursor, record.id);
+        amount = static_cast<u16>(itemTable[record.id].price) * record.quantity *
+                 (record.type == Product ? 5 : -10);
+        break;
+    case Purchase:
+        SetMenuCaptionName(&cursor, GetOrderAnimalDisplayName(&name, record.id));
+        amount = -GetAnimalPurchasePrice(record.id);
+        break;
+    case Order:
+    case Sale:
+        SetMenuCaptionName(&cursor, FormatOrderAnimalNameBySex(&name, record.name, record.id));
+        if (record.type == Sale) amount = GetAnimalOrderSalePrice(record.id);
+        else if (!record.waived) amount = -GetBreedingOrderPrice(record.id);
+        break;
+    case Upgrade: {
+        const FarmOrders::CatalogEntry* data = GetFacilityCatalogEntry(record.id);
+        AssignTemporaryTextMessage(&name, GetMessageText(gMessageBank, data->messageBank, data->messageIndex));
+        SetMenuCaptionName(&cursor, &name);
+        amount = -GetFacilityPurchasePrice(record.id);
+        break;
+    }
+    case Empty: return;
+    }
+    SetMenuCaptionAmount(&cursor, amount);
+    if (record.type != Product && record.type != Supply) ApplyMenuCaptionName(&cursor);
+    FormatMenuTransactionCaption(&cursor);
+}
+
+extern "C" void RefreshRegisterCursorDetails(ShopMenu* menu) {
+    const ShopButton& button = *menu->current;
+    NamedLabel& cursor = menu->cursor;
+    cursor.enabled = false;
+    if (button.flags == 1 && button.message) {
+        TemporaryMenuText caption(GetMessageText(gMessageBank, 0x41, button.message));
+        SetMenuCaptionName(&cursor, &caption);
+        ApplyMenuCaptionName(&cursor);
+        cursor.enabled = true;
+    } else if (button.flags != 1 && button.id < 32) {
+        const Record& record = menu->records[menu->page * 32 + button.id];
+        if (record.type != Empty) {
+            SetTransaction(cursor, record);
+            cursor.enabled = true;
+        }
+    }
+    if (cursor.enabled) ShowClippedLabel(&cursor);
+    else HideClippedLabel(&cursor);
+}
+
+extern "C" void OpenRegisterDatePicker(ShopMenu* menu) {
+    u8 id = menu->current->id;
+    if (menu->category == Daily && id == 33) {
+        if (menu->lastDay > 0) {
+            menu->picker.SetRange(menu->lastDay + 1, 1, menu->day + 1);
+            menu->picker.enabled = true;
+        } else {
+            PlaySoundEffect(menu->audio, 2, NULL);
+        }
+    } else if (menu->category == Seasonal && (id == 32 || id == 33)) {
+        const bool year = id == 32;
+        const s32 seasons = menu->year == menu->lastYear ? menu->lastSeason + 1 : Ledger::SeasonsPerYear;
+        if (menu->season >= seasons) {
+            RefreshRegisterSeason(menu);
+        }
+        const s32 count = year ? menu->lastYear + 1 : seasons;
+        if (count <= 1) {
+            PlaySoundEffect(menu->audio, 2, NULL);
+            return;
+        }
+        Spinner& spinner = menu->spinner;
+        spinner.SetOptions(year ? GetMenuYearLabels() : menu->names, count);
+        SetSpinnerSelection(&spinner, year ? menu->year : menu->season);
+        const Point point = Position(year ? 9 : 10);
+        spinner.SetPosition(&point);
+        spinner.SetDepth(800.0f);
+        spinner.enabled = spinner.options != NULL;
+    }
+}
+} // namespace Register
+
+#else
 #include "game/Directions.h"
 #include "game/FrameSelection.h"
 #include "game/Item.h"
@@ -618,3 +833,4 @@ extern "C" void BuildRegisterRecords(Menu* menu, s32 year, s32 season, s32 day) 
         break;
     }
 }
+#endif

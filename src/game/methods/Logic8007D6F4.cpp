@@ -2,6 +2,60 @@
 #include "dolphin/mtx.h"
 #include "game/ResidentChildModel.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentSlots.h"
+#include <new>
+
+extern "C" {
+void SetLivestockEyeExpression(ResidentExpression*, s32, s32);
+void SetCatFaceExpression(ResidentExpressions*, s32);
+void FreeAnimalModelStorage(ResidentSlots*);
+void ReleaseResidentModelVariants(ResidentSlots*);
+s32 BeginResidentModelUpdate(ResidentSlots*);
+MotionSequence* ConstructMotionSequence(MotionSequence*);
+void ReleaseMotionModels(MotionSequence*);
+void InitializeActorDisplay(ResidentSlot*, s32, s32);
+
+ResidentSlot* ConstructCharacterModelSlot(ResidentSlot* slot) {
+    return new (slot) ResidentSlot;
+}
+}
+
+ResidentExpression::ResidentExpression() : frame(0), textures(NULL) {
+    SetLivestockEyeExpression(this, 0, 11);
+}
+
+ResidentExpressions::ResidentExpressions() : frame(0), textures(NULL), character(41) {
+    SetCatFaceExpression(this, 11);
+}
+
+ResidentSlot::ResidentSlot()
+    : id(-1), variant(-1), active(false), resources(), locked(false), submit(true),
+      testOcclusion(true), alternateDraw(true) {
+    resources.draw.character = &resources;
+    ConstructMotionSequence(&playback);
+}
+
+ResidentSlot::~ResidentSlot() {
+    ReleaseMotionModels(&playback);
+}
+
+ResidentSlots::ResidentSlots()
+    : Singleton<ResidentSlots, &gResidentManager>(this), extras(), catStorage(NULL),
+      extraStorage(), dogStorage(NULL), pools(), allocated(false) {}
+
+ResidentSlots::~ResidentSlots() {
+    FreeAnimalModelStorage(this);
+    ReleaseResidentModelVariants(this);
+}
+
+s32 ResidentSlots::BeginUpdate(u32) {
+    return BeginResidentModelUpdate(this);
+}
+
+typedef ResidentSlot CharacterModel;
+typedef ResidentSlots CharacterModels;
+#else
 struct ResidentManager;
 struct ResidentPool;
 struct ResidentExpression;
@@ -265,21 +319,31 @@ struct CharacterModel {
 
 struct CharacterModels {
     u8 field00[0x4C];
-    CharacterModel characters[39];
+    CharacterModel residents[39];
     CharacterModel variants[2];
 };
 
+#endif
+
 extern "C" CharacterModel* AcquireResidentModelSlot(CharacterModels* self, s32 id, s32 variant) {
     if (variant == -1) {
-        CharacterModel* slot = &self->characters[id];
+        CharacterModel* slot = &self->residents[id];
+#ifdef AWL_HOST
+        InitializeActorDisplay(slot, id, -1);
+#else
         slot->Load(id, -1);
+#endif
         return slot;
     }
     for (u32 i = 0; i < 2; ++i) {
         CharacterModel* slot = &self->variants[i];
         if (!slot->active) {
+#ifdef AWL_HOST
+            InitializeActorDisplay(slot, id, variant);
+#else
             CharacterClips clips;
             slot->Load(id, variant, clips);
+#endif
             return slot;
         }
     }

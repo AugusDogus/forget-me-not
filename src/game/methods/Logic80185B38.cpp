@@ -1,93 +1,10 @@
-#include "game/Task.h"
+#include "game/ScriptState.h"
 
-struct ScriptInstruction {
-    enum Opcode {
-        Nop = 0,
-        Assign = 1,
-        AddAssign = 2,
-        SubtractAssign = 3,
-        MultiplyAssign = 4,
-        DivideAssign = 5,
-        ModuloAssign = 6,
-        Add = 7,
-        Subtract = 8,
-        Multiply = 9,
-        Divide = 10,
-        Modulo = 11,
-        And = 12,
-        Or = 13,
-        Increment = 14,
-        Decrement = 15,
-        Negate = 16,
-        Not = 17,
-        Compare = 18,
-        Load = 19,
-        Store = 20,
-        Duplicate = 21,
-        Drop = 22,
-        Push = 23,
-        Jump = 24,
-        JumpLess = 25,
-        JumpLessEqual = 26,
-        JumpEqual = 27,
-        JumpNotEqual = 28,
-        JumpGreaterEqual = 29,
-        JumpGreater = 30,
-        Call = 31,
-        Return = 32,
-        SetBase = 33,
-        AddBase = 34,
-        SubtractBase = 35,
-        Stop = 36,
-        Execute = 37,
-    };
-
-    u8 opcode;
-    u8 flags;
-    u16 reserved;
-    s32 operand;
-};
-
-struct ScriptState {
-    ScriptState();
-    virtual ~ScriptState();
-    virtual s32 Execute(s32 operand) = 0;
-
-    s32 running;
-    const ScriptInstruction* code;
-    u32 pc;
-    u32 codeCount;
-    u32 stringCount;
-    const u32* stringOffsets;
-    const char* stringData;
-    s32 stack[100];
-    u8 depth;
-    s32 shift; // Number of fractional bits in fixed-point values.
-    s32 vars[200];
-    s32 base;
-
-    void Drop() {
-        if (depth != 0) {
-            --depth;
-        }
-    }
-
-    void Push(const s32& value) {
-        // The original check precedes the increment, even at depth 99.
-        if (depth < 100) {
-            stack[++depth] = value;
-        }
-    }
-};
-
-struct ScriptTask : ScriptState, Task {
-    ScriptTask();
-    virtual ~ScriptTask();
-    virtual s32 BeginUpdate(u32 events);
-    virtual s32 Draw(u32 events);
-    u32 priority;
-    s32 status;
-};
+#ifdef AWL_HOST
+ScriptState::ScriptState()
+    : running(0), code(NULL), pc(0), codeCount(0), stringCount(0), stringOffsets(NULL),
+      stringData(NULL), stack(), depth(0), shift(1), vars(), base(0) {}
+#endif
 
 ScriptTask::ScriptTask() : priority(0), status(0) {}
 
@@ -129,10 +46,27 @@ bool LoadRiffScript(ScriptState* vm, const u8* data) {
 
     u32 size = header.size;
     vm->code = 0;
+#ifdef AWL_HOST
+    // The RIFF size includes the complete header. The last chunk can end
+    // directly at the end of the allocated resource.
+    vm->stringCount = 0;
+    vm->stringOffsets = NULL;
+    vm->stringData = NULL;
+    while (offset < size) {
+        if (size - offset < sizeof(ScriptChunk)) {
+            return false;
+        }
+#else
     while (offset <= size) {
+#endif
         ScriptChunk chunk;
         memcpy(&chunk, data + offset, sizeof(chunk));
         offset += sizeof(chunk);
+#ifdef AWL_HOST
+        if (chunk.size > size - offset) {
+            return false;
+        }
+#endif
         if (chunk.tag[0] == 'C' && chunk.tag[1] == 'O' && chunk.tag[2] == 'D' &&
             chunk.tag[3] == 'E') {
             vm->pc = 0;
@@ -146,7 +80,12 @@ bool LoadRiffScript(ScriptState* vm, const u8* data) {
             vm->stringData = reinterpret_cast<const char*>(offsets + vm->stringCount);
         } else if (chunk.tag[0] == 'O' && chunk.tag[1] == 'P' && chunk.tag[2] == 'T' &&
                    chunk.tag[3] == ' ') {
+#ifdef AWL_HOST
+            // The preceding string payload is byte-aligned.
+            memcpy(&vm->shift, data + offset, sizeof(vm->shift));
+#else
             vm->shift = *reinterpret_cast<const s32*>(data + offset);
+#endif
         }
         offset += chunk.size;
     }

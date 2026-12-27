@@ -5,11 +5,18 @@
 #include "game/RoomActors.h"
 #include "game/Location.h"
 #include "game/RoomGroup.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
 
 inline ResidentTraits::~ResidentTraits() {}
 
 extern "C" {
+#ifdef AWL_HOST
+const s32* GetResidentActivity(const Resident*);
+#else
 extern void* gSaveGame;
+#endif
 
 u32 GetResidentRouteTimerLimit(const Resident* self) {
     s32 id = self->id;
@@ -27,7 +34,11 @@ s32 GetResidentTargetKind(const Resident* self) {
         }
         return value;
     }
+#ifdef AWL_HOST
+    if (id != gSaveGame->spouse && *GetResidentActivity(self) == 1) {
+#else
     if (id != Field<s32>(gSaveGame, 0x27E54) && Field<s32>(self, 0x178) == 1) {
+#endif
         return 53;
     }
     return 16;

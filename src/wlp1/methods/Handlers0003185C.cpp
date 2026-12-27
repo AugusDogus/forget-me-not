@@ -1,6 +1,10 @@
 #include "dolphin/gx/GXStruct.h"
 
+#ifdef AWL_HOST
+#include "game/ScreenFade.h"
+#else
 struct ScreenFade;
+#endif
 
 namespace {
 struct RecordsScreen {
@@ -40,7 +44,11 @@ extern ScreenFade* gScreenEffectsAlias;
 static inline void StartMenuFade(const GXColor& from, const GXColor& to, bool hold) {
     GXColor target = to;
     GXColor start = from;
+#ifdef AWL_HOST
+    gScreenEffectsAlias->Start(start, target, 0.25f, hold, false);
+#else
     StartScreenFadeBetweenColors(gScreenEffectsAlias, &start, &target, 0.25f, hold, false);
+#endif
 }
 
 void SetRecordsScreenPhase(RecordsScreen* self, s32 phase) {

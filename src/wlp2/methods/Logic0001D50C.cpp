@@ -2,6 +2,9 @@
 #include "game/ScreenEffect.h"
 #include "game/MapObject.h"
 #include "game/Task.h"
+#ifdef AWL_HOST
+#include "wlp2/RoomTelevision.h"
+#endif
 
 extern "C" {
 void SelectRoomTelevisionChannel(void*, s32);
@@ -11,10 +14,15 @@ extern const GXColor lbl_3_rodata_19D8;
 void StartRoomTelevisionFadeIn(void* self) {
     SelectRoomTelevisionChannel(self, 5);
     gScreenEffects->fade.Start(lbl_3_rodata_19D4, lbl_3_rodata_19D8, 0.25f, false, false);
+#ifdef AWL_HOST
+    static_cast<RoomTelevision*>(self)->state = RoomTelevision::FadeIn;
+#else
     Field<s32>(self, 0x26C) = 1;
+#endif
 }
 }
 
+#ifndef AWL_HOST
 // All three links point at the same virtual base.
 struct RoomInteraction {
     virtual ~RoomInteraction() {}
@@ -64,3 +72,4 @@ struct RoomObjectTask : RoomMapObject, Task {
 inline LinkedMapObject::~LinkedMapObject() {}
 
 RoomObjectTask::~RoomObjectTask() {}
+#endif

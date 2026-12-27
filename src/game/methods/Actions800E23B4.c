@@ -1,6 +1,8 @@
 #include "dolphin/types.h"
 
-s32 GetAgcFrameData(s32, s32, s32, s32);
+#ifndef AWL_HOST
+// Logic800E1988.cpp uses the native ConsoleItem and AgcFrame members.
+void* GetAgcFrameData(void*, s32, s32, s32);
 void SelectAgcAnimationRoot(void*, s32);
 void SelectAgcGroup(void*, s32, s32);
 
@@ -12,9 +14,10 @@ void ConfigureConsoleItem(u8* self, s32 arg1, u16 arg2, u16 arg3, u8 arg4, u8* a
     SelectAgcAnimationRoot(self + 0x4C, arg2);
     if (arg5 != NULL) {
         (*(u8**)((u8*)(arg5) + 0x34)) =
-            (void*)GetAgcFrameData((*(s32*)((u8*)(arg5) + 4)), arg2, arg3, arg4);
+            GetAgcFrameData((*(void**)((u8*)(arg5) + 4)), arg2, arg3, arg4);
         (*(f32*)((u8*)(self) + 0xF0)) = (f32)(*(s16*)((u8*)((*(u8**)((u8*)(arg5) + 0x34))) + 8));
         (*(f32*)((u8*)(self) + 0xF4)) = (f32)(*(s16*)((u8*)((*(u8**)((u8*)(arg5) + 0x34))) + 0xA));
     }
     (*(u8*)((u8*)(self) + 0x134)) = arg4;
 }
+#endif

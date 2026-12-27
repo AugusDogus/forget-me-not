@@ -2,6 +2,21 @@
 #include "game/FrameSelection.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/Agc.inl"
+#include "game/FrameEvents.h"
+#include "game/SlotDisplay.h"
+#include "game/TaskCallbacks.inl"
+
+namespace SlotDisplay {
+extern "C" {
+void ConfigureConsoleItem(ConsoleItem*, Agc*, u16, u16, u8, AgcFrame*);
+void RefreshCommandSlotIcons(Screen*);
+void AdvanceCommandSlotAnimations(Screen*);
+void DrawCommandSlots(Screen*);
+void SetClockLabelTime(ClockLabel*, const GameTime*);
+}
+#else
 namespace SlotDisplay {
 struct Point {
     f32 x, y;
@@ -54,6 +69,7 @@ struct Screen : Task {
     bool active;
     Agc* resource;
 };
+#endif
 
 extern "C" {
 Agc* GetOperationGuideGraphics();
@@ -62,8 +78,15 @@ extern const Point secondClockPosition = {206.0f, -126.0f};
 extern const Point thirdClockPosition = {246.0f, -126.0f};
 }
 
+#ifdef AWL_HOST
+Screen::Screen()
+    : selection(0), lastSelection(0), clock(1, 2), showSelection(false),
+      resource(GetOperationGuideGraphics()) {
+    for (s32 i = 0; i < 4; ++i) {
+#else
 Screen::Screen() : clock(1, 2), active(false), resource(GetOperationGuideGraphics()) {
     for (s32 i = 0; i < 5; ++i) {
+#endif
         slots[i] = 0;
         previous[i] = 0;
     }
@@ -72,7 +95,40 @@ Screen::Screen() : clock(1, 2), active(false), resource(GetOperationGuideGraphic
 
 Screen::~Screen() {}
 
+#ifdef AWL_HOST
+void Screen::Refresh() {
+    RefreshCommandSlotIcons(this);
+}
+
+s32 Screen::BeginUpdate(u32) {
+    AdvanceCommandSlotAnimations(this);
+    SetClockLabelTime(&clock, gClock);
+    DrawCommandSlots(this);
+    return 0;
+}
+
+extern "C" s32 UpdateCommandSlotDisplay(Screen* screen) {
+    return screen->BeginUpdate(0);
+}
+#endif
+
 void Screen::Initialize() {
+#ifdef AWL_HOST
+    AgcFrame frame(resource);
+    ConfigureConsoleItem(&border, resource, 4, 0, 0, &frame);
+    border.SetDepth(0.5f);
+    ConfigureConsoleItem(&selectionBorder, resource, 4, 1, 0, &frame);
+    selectionBorder.SetDepth(0.5f);
+    for (s32 i = 0; i < 4; ++i) {
+        ConfigureConsoleItem(&buttons[i], resource, 0, i, 0, &frame);
+        buttons[i].SetDepth(0.5f);
+    }
+    ConfigureConsoleItem(&selectionButton, resource, 0, 4, 0, &frame);
+    selectionButton.SetDepth(0.5f);
+    clock.periodLabel.SetPosition(&firstClockPosition);
+    clock.hourLabel.SetPosition(&secondClockPosition);
+    clock.minuteLabel.SetPosition(&thirdClockPosition);
+#else
     Frame frame(resource);
     background.Load(resource, 4, 0, 0, &frame);
     background.SetDepth(0.5f);
@@ -90,6 +146,7 @@ void Screen::Initialize() {
     clock.SetSecond(second);
     Point third = thirdClockPosition;
     clock.SetThird(third);
+#endif
     clock.SetDepth(0.4f);
     Refresh();
 }

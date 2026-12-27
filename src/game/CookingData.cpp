@@ -6,7 +6,11 @@
 #include "game/CropItem.h"
 #include "game/Memory.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#else
 extern void* gSaveGame;
+#endif
 
 char cookingSource[] = "CookingData.cpp";
 char cookingFile[] = "cooking.bin";
@@ -370,7 +374,11 @@ void CookingData::ClearFailures() {
 
 void CookingData::Choose(s32 category, s32 first, s32 second, s32 third) {
     Recipe* list = recipes;
+#ifdef AWL_HOST
+    u32 level = gSaveGame->player.cookingSkill.level;
+#else
     u32 level = Field<u8>(gSaveGame, 0x11BB6);
+#endif
     u32 chapter = gClock->Chapter();
     s16* candidates = new (cookingSource, 970) s16[count];
     int i;

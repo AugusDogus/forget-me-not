@@ -5,6 +5,50 @@
 #include "game/ResidentDirections.inl"
 #include "game/IdMapController.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentSequence.h"
+#include "game/ResidentRoute.h"
+#include "game/Location.h"
+#include "game/Directions.h"
+
+extern "C" {
+void BeginTurnTowardPoint(void*, const Vec*, const Vec*, const Vec*);
+Vec UnpackMotionPosition(u32);
+}
+
+Class_802A97C0::Class_802A97C0(Resident* actor) : ResidentAction(11, actor), turn() {
+    const Vec& position = actor->position;
+    Vec target;
+    PSVECScale(&actor->direction, &target, 2.0f);
+    PSVECAdd(&position, &target, &target);
+    const ResidentMotion::Move* move = ResidentSequence(actor).Movement();
+    if (move) {
+        switch (move->facing) {
+        case ResidentMotion::TowardLocation:
+        case ResidentMotion::AwayFromLocation: {
+            if (!move->destination) break;
+            IdMapController map = {};
+            SetRouteMap(&map, MapForRoom(actor->room, &position));
+            if (!map.resource) break;
+            const u32 offset = FindRoutePointOffset(&map, map.Select(move->destination, NULL));
+            if (offset < map.resource->nodeCount * sizeof(PathNode))
+                target = map.NodeAt(offset)->Position();
+            break;
+        }
+        case ResidentMotion::TowardPoint:
+        case ResidentMotion::AwayFromPoint:
+            target = UnpackMotionPosition(move->destination);
+            break;
+        }
+        if (move->facing == ResidentMotion::AwayFromLocation ||
+            move->facing == ResidentMotion::AwayFromPoint) {
+            PSVECSubtract(&position, &target, &target);
+            PSVECAdd(&position, &target, &target);
+        }
+    }
+    BeginTurnTowardPoint(&turn, &target, &position, &actor->direction);
+}
+#else
 struct Class_802A9810 {
     Class_802A9810(const Class_802A9810&);
 
@@ -153,3 +197,4 @@ Class_802A97C0::Class_802A97C0(Resident* actor) : ResidentAction(11, actor) {
         BeginTurnTowardPoint(&path, &target, &position, &Field<Vec>(resident, 0x58));
     }
 }
+#endif

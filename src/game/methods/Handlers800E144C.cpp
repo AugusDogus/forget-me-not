@@ -1,5 +1,10 @@
 #include "game/Field.h"
 #include "game/Virtual.h"
+#ifdef AWL_HOST
+#include "game/ConsoleItem.h"
+#include "game/ModelPreview.h"
+#include "game/MenuCounters.h"
+#endif
 
 struct MapSoundListener;
 
@@ -13,6 +18,21 @@ void MuteMapAudioForMenu() {
     UpdateMapSoundListener(gMapSoundListener);
 }
 
+#ifdef AWL_HOST
+ConsoleItem* ConfigureConsoleItemFade(ConsoleItem*, bool, s32, f32, f32, bool);
+
+void SetConsoleItemAlphaOffset(ConsoleItem* self, s16 offset) {
+    if (self->flags & 2) {
+        ConfigureConsoleItemFade(self, false, 0, -255.0f, 0.0f, false);
+    }
+    self->alpha = offset;
+    if (self->frame) {
+        self->animation.SetAlphaOffset(offset);
+    } else {
+        self->group.SetAlphaOffset(offset);
+    }
+}
+#else
 void ConfigureConsoleItemFade(void*, bool, s32, f32, f32, bool);
 void SetAgcNodeAlphaOffset(void*, s16);
 
@@ -27,14 +47,17 @@ void SetConsoleItemAlphaOffset(u8* self, s16 offset) {
     }
     SetAgcNodeAlphaOffset(self + 8, (s16)Field<f32>(self, 0x128));
 }
+#endif
 }
 
 #include "game/ConsoleItem.h"
 #include "game/MenuRenderer.h"
 
+#ifndef AWL_HOST
 struct PairLabel : ConsoleElement {
     MenuTextLabel first, second;
 };
+#endif
 
 struct IconElement : ConsoleElement {
     ConsoleItem item;
@@ -42,6 +65,7 @@ struct IconElement : ConsoleElement {
     f32 depth;
 };
 
+#ifndef AWL_HOST
 struct MoneyCounter : ConsoleElement {
     ConsoleIcon icon;
     MenuRenderer renderer;
@@ -49,6 +73,7 @@ struct MoneyCounter : ConsoleElement {
     f32 depth;
     bool visible;
 };
+#endif
 
 struct NumberCounter : ConsoleElement {
     MenuRenderer renderer;
@@ -57,14 +82,20 @@ struct NumberCounter : ConsoleElement {
     f32 depth;
 };
 
+#ifdef AWL_HOST
+#include "game/ClockLabel.h"
+#else
 struct ClockLabel : ConsoleElement {
     MenuTextLabel periodLabel, hourLabel, minuteLabel;
     Point position;
     f32 depth;
 };
+#endif
 
+#ifndef AWL_HOST
 struct ModelPreview;
 typedef Method0<0, 0xC, void> PreviewActor;
+#endif
 
 extern "C" {
 void RegisterDrawTask(DrawQueue&, DrawTask*, u32);
@@ -163,6 +194,12 @@ bool QueueMenuLabelDraw(MenuTextLabel* self, TaskManager* tasks) {
     return true;
 }
 
+#ifdef AWL_HOST
+DrawTask* GetClippedLabelFramePass(ClippedLabel* self) {
+    return &self->task;
+}
+#endif
+
 bool QueueClippedLabelDraw(ClippedLabel* self, TaskManager* tasks) {
     QueuePass(tasks, self->FramePass(), 0xC503);
     u32 priority = MarkerPriority(self);
@@ -214,6 +251,11 @@ bool QueueClockLabelDraw(ClockLabel* self, TaskManager* tasks) {
 }
 
 void UpdateModelPreviewActors(ModelPreview* self) {
+#ifdef AWL_HOST
+    if (self->actor) self->actor->Advance();
+    if (self->animal) self->animal->Advance();
+    if (self->pet) self->pet->Advance();
+#else
     PreviewActor* actor = Field<PreviewActor*>(self, 0x9C);
     if (actor) {
         actor->Invoke();
@@ -226,5 +268,6 @@ void UpdateModelPreviewActors(ModelPreview* self) {
     if (pet) {
         pet->Invoke();
     }
+#endif
 }
 }

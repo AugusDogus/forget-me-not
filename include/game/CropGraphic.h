@@ -135,6 +135,14 @@ struct CropGraphic : GraphicsBase {
 
     virtual void Draw(Mtx view, const Vec&);
 
+#ifdef AWL_HOST
+    void SetCrop(const CropItem& item) { (this->*handlers->setCrop)(item); }
+    void SetStage(s32 value) { (this->*handlers->setStage)(value); }
+    void SetState(s32 value) { (this->*handlers->setState)(value); }
+    void SetLayers(const PackedArray& mask) { (this->*handlers->setLayers)(mask); }
+    void SetFruit(const PackedArray& mask) { (this->*handlers->setFruit)(mask); }
+#endif
+
     void SetFoliageCropItem(const CropItem&);
     void SetFoliageCropStage(s32);
     void SetFoliageCropCondition(s32);

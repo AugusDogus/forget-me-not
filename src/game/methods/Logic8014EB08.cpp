@@ -1,4 +1,7 @@
 #include "game/List.h"
+#ifdef AWL_HOST
+#include "game/SoundPlayback.h"
+#endif
 
 extern "C" {
 extern u8 mapSoundPool[0x24];
@@ -46,17 +49,25 @@ struct SoundTrackSetup : ListNode<SoundTrackSetup> {
     }
 };
 
+#ifdef AWL_HOST
+typedef MapSoundListener MapSoundBank;
+#else
 struct MapSoundBank {
     u8 fields[0x1A0];
     SoundTrackSetup second;
 };
+#endif
 
 extern "C" {
 extern u32 mapRecordTrackCode;
 void ResetMapSound(SoundTrackSetup*);
 void AddRoomMapSound(MapSoundBank*, u32, s32);
 void AddMapSoundCopy(MapSoundBank*, const SoundTrackSetup*);
+#ifdef AWL_HOST
+void AttachMapSound(MapSoundBank*, MapSound*);
+#else
 void AttachMapSound(MapSoundBank*, SoundTrackSetup*);
+#endif
 
 void PopulateMapSoundBank(MapSoundBank* self) {
     SoundTrackSetup track;
@@ -270,9 +281,15 @@ void PopulateMapSoundBank(MapSoundBank* self) {
     track.Select(0x10108);
     AddMapSoundCopy(self, &track);
 
+#ifdef AWL_HOST
+    MapSound& second = self->second;
+    second.Reset();
+    second.key.Select(0x40006);
+#else
     SoundTrackSetup& second = self->second;
     ResetMapSound(&second);
     second.Select(0x40006);
+#endif
     second.roomGroup = 11;
     AttachMapSound(self, &second);
 }

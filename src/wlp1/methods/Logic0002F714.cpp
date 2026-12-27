@@ -3,6 +3,65 @@
 #include "game/Virtual.h"
 #include "game/FrameEvents.h"
 
+#ifdef AWL_HOST
+#include "wlp1/Calendar.h"
+
+extern AgcKeys<19> frameKeys_Wlp1_3280;
+extern "C" {
+extern Agc calendarGraphics;
+void ConfigureConsoleItem(ConsoleItem*, Agc*, u16, u16, u8, AgcFrame*);
+}
+
+static const AgcFrameData& CalendarFrame(u32 index) {
+    const AgcKey& key = frameKeys_Wlp1_3280.entries[index];
+    return *calendarGraphics.Frame(key.root, key.group, key.frame);
+}
+
+static void SetCalendarImage(ConsoleItem& image, u32 index) {
+    const AgcKey& key = frameKeys_Wlp1_3280.entries[index];
+    ConfigureConsoleItem(&image, &calendarGraphics, key.root, key.group, key.frame, NULL);
+}
+
+Point CalendarScreen::Position(u32 dayIndex, u32 offsetKey) const {
+    const AgcFrameData& offset = CalendarFrame(offsetKey);
+    Point position = {anchors[dayIndex].x + offset.x, anchors[dayIndex].y + offset.y};
+    return position;
+}
+
+void CalendarScreen::PlaceEvent(ConsoleItem& icon, u32 key, u32 dayIndex, u32 ordinal) {
+    Point position = Position(dayIndex, 16 + ordinal);
+    SetCalendarImage(icon, key);
+    icon.SetPosition(&position);
+    icon.SetDepth(900.0f);
+}
+
+extern "C" void InitializeCalendarLayout(CalendarScreen* self) {
+    GameClock* clock = gClock;
+    SetCalendarImage(self->background, 0);
+    Point corner = {-320.0f, -240.0f};
+    self->background.SetPosition(&corner);
+    self->background.SetDepth(1000.0f);
+    for (u32 i = 0; i < 10; ++i) {
+        const AgcFrameData& frame = CalendarFrame(i + 5);
+        MenuPoint position = {frame.x, frame.y};
+        self->anchors[i].SetPosition(position);
+        self->anchors[i].SetDepth(900.0f);
+    }
+    SetCalendarImage(self->today, 1);
+    Point today = self->Position(clock->Day(), 15);
+    self->today.SetPosition(&today);
+    self->today.SetDepth(800.0f);
+    self->cursor.enabled = false;
+    self->cursor.SetDepth(660.0f);
+    PopulateCalendarEvents(self, clock->Chapter(), clock->YearInChapter(), clock->Season());
+    PositionCalendarCursor(self);
+}
+
+extern "C" void PositionCalendarCursor(CalendarScreen* self) {
+    Point position = self->Position(self->day, 15);
+    self->cursor.SetPosition(&position);
+}
+#else
 struct CalendarPoint {
     f32 x, y;
 };
@@ -139,3 +198,4 @@ extern "C" void PositionCalendarCursor(CalendarLayout* self) {
     self->cursor.SetPosition(pos);
     frame.Destroy();
 }
+#endif

@@ -1,9 +1,18 @@
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
+
 extern "C" {
+#ifdef AWL_HOST
+ResidentRecord* FindSavedResident(SaveGame*, s32);
+u32 ResidentProfileValue(const ResidentRecord*, s32);
+#else
 s32 FindSavedResident(s32, s32);
 s32 ResidentProfileValue(s32, s32);
 extern s32 gSaveGame;
+#endif
 
 s32 GetSepiliaFriendshipModifier() {
     u32 value;

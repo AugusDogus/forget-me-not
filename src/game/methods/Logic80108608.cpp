@@ -42,6 +42,8 @@ GXColor* GetEventFadeColor(GXColor* self, s32 index, u8 alpha) {
 }
 }
 
+#ifndef AWL_HOST
 extern "C" void ResetEventItemModel(void* self, s32 index) {
     Field<GplInstance*[]>(self, 0x538)[index]->Initialize();
 }
+#endif

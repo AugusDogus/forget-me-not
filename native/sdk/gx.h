@@ -1,0 +1,32 @@
+#pragma once
+
+#include <cstdint>
+#include <functional>
+
+union SDL_Event;
+
+namespace awl::gx {
+
+struct Settings {
+    bool headless{};
+    const char* cachePath{};
+    std::function<void(const SDL_Event&)> event;
+};
+
+struct Stats {
+    std::uint64_t calls{}, draws{}, vertices{}, vertexBytes{}, displayLists{};
+    std::uint64_t textures{}, copies{}, textureCopies{}, flips{};
+    std::uint64_t unsupported{};
+    const char* firstUnsupported{};
+};
+
+Stats stats();
+void configure(Settings settings);
+void configureDisplay(std::uint16_t width, std::uint16_t height);
+// Save the next GXCopyDisp to a PNG before clearing the embedded framebuffer.
+void capture(const char* pngPath);
+bool shouldQuit();
+void shutdown();
+void present(void* xfb);
+
+} // namespace awl::gx

@@ -117,3 +117,12 @@ s32 TimerActor::LateUpdate(u32) {
 }
 
 TimerActor::~TimerActor() {}
+
+#ifdef AWL_HOST
+#include "game/Memory.h"
+#include "sdk/world.h"
+
+Task* AwlCreateWorldTimer() {
+    return new ("SceneWorldMap.cpp", 137) TimerActor;
+}
+#endif

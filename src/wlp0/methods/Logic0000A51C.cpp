@@ -116,7 +116,11 @@ void StartDrinkSceneFadeIn(SceneDrink* self) {
 }
 
 // Dolphin stores the bus clock frequency in low memory.
+#ifdef AWL_HOST
+static const volatile u32* const busClock = &__OSBusClock;
+#else
 static const volatile u32* const busClock = reinterpret_cast<const volatile u32*>(0x800000F8);
+#endif
 
 extern "C" {
 s64 OSGetTime();

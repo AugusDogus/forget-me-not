@@ -37,38 +37,55 @@ struct ActorMotion {
 
 // The two controllers share the same model interface but store their animation
 // state at different offsets. The first also tracks a variation of the clip.
+#ifdef AWL_HOST
+struct VariantMotion;
+#else
 struct VariantMotion : ActorMotion {
     u8 fieldDC[0x174 - 0xDC];
-    u32 timer;
+    u32 frames;
     s32 animation;
-    s32 mode;
-    f32 speed;
-    s32 variant;
-    s32 field188;
-    u8 field18C[0x1C4 - 0x18C];
-    bool active;
+    s32 animationMode;
+    f32 rate;
+    s32 variation;
+    struct CatStatus {
+        s32 room;
+        u8 field18C[0x1C4 - 0x18C];
+        bool active;
+    } status;
+
+    bool& Arrived() { return status.active; }
+    bool& CollisionEnabled() { return fieldD8; }
+    s32& Room() { return status.room; }
 
     void Restore();
     void Play(s32 clip, s32 variation, f32 speed, bool force = false);
     void SetMode(s32 mode);
     void Enter(s32 mode, s32 clip, s32 variation);
 };
+#endif
 
+#ifdef AWL_HOST
+struct SimpleMotion;
+#else
 struct SimpleMotion : ActorMotion {
     u8 fieldDC[0xFC - 0xDC];
-    s32 fieldFC;
-    u8 field100[0x38];
-    bool active;
-    u8 field139[0x200 - 0x139];
+    struct DogStatus {
+        s32 room;
+        u8 field100[0x38];
+        bool arrived;
+    } pose;
+    u8 field13C[0x200 - 0x13C];
     u32 timer;
     s32 animation;
     s32 mode;
     f32 speed;
 
+    bool& CollisionEnabled() { return fieldD8; }
     void Restore();
     void Play(s32 clip, f32 speed, bool force = false);
     void SetMode(s32 mode);
     void Enter(s32 mode, s32 clip);
 };
+#endif
 
 #endif

@@ -16,6 +16,64 @@ struct CropPayload {
 
 struct CropPattern;
 
+#ifdef AWL_HOST
+#include "game/CropGraphic.h"
+#include "game/CropSave.h"
+#include "game/MapObject.h"
+#include "game/PlotActor.h"
+#include "game/RareEffect.h"
+
+struct ObjectFarm;
+
+struct FarmRequest : StateEvent {
+    uaddr data;
+    s32 item;
+};
+
+struct CropGroup {
+    s32 width, depth;
+    u8 soil;
+    ObjectFarm* plots;
+
+    ObjectFarm* Cell(s32 row, s32 column);
+    s32 CellId(s32 row, s32 column);
+};
+
+typedef CropGraphic CropVisual;
+
+// The controller, growth handlers and display all operate on the same actor.
+struct CropActor : PlotActor {
+    CropActor();
+    virtual ~CropActor();
+    virtual s32 Receive(ItemMessage*);
+    virtual void GetTarget(TargetId*);
+
+    CropGroup* plot;
+    u8 index;
+    u8 field75;
+    s8 phase;
+    s8 action;
+    u8 result;
+    u8 hits;
+    CropPayload payload;
+    PriorityMask flags;
+    RareEffect* effect;
+    CropGraphic visual;
+    PlotGraphic ground;
+    MapObject collision;
+    u32 cell;
+
+    CropSave* Save() const;
+    s32 State() const;
+    bool IsReady() const;
+    void Activate() {
+        ground.state = 2;
+        collision.enabled = true;
+    }
+};
+
+struct ObjectFarm : CropActor {
+#else
 struct CropVisual {
     u8 data[0xC4];
 };
@@ -42,6 +100,7 @@ struct ObjectFarm {
     u8 fieldA8[4];
     CropVisual visual;
     CropCallbacks* callbacks;
+#endif
 
     s32 EnterInactiveFarmPlot(StateEvent*);
     s32 fn_80095EAC(StateEvent*);

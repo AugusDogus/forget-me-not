@@ -5,8 +5,19 @@
 #include "game/Task.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/Agc.inl"
+#include "game/DialoguePrompt.h"
+#include "game/MessagePlayer.h"
+#include "game/SaveGame.h"
+#include "game/SoundPlayback.h"
+#include "wlp1/StorageWindow.h"
+#endif
+
 extern "C" {
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 extern Agc lbl_2_bss_D4;
 extern Agc lbl_2_bss_FC;
 extern Agc storeShelfGraphics;
@@ -14,6 +25,7 @@ extern Agc lbl_2_bss_14C;
 extern Agc lbl_2_bss_174;
 }
 
+#ifndef AWL_HOST
 struct StorageRequest {
     s32 id, item;
 };
@@ -157,19 +169,26 @@ struct RefrigeratorPage : virtual StorageWindow {
     virtual u32 Capacity();
     virtual u32 PageCount();
 };
+#endif
 
 RefrigeratorPage::RefrigeratorPage() {
+#ifdef AWL_HOST
+    box = &gSaveGame->refrigerator;
+    bagPanel.group = boxPanel.group = 1;
+#else
     inventory = &Field<SavedInventory>(gSaveGame, 0x1480);
     group = 1;
     secondGroup = 1;
     page = 0;
     secondPage = 0;
+#endif
     Load(&lbl_2_bss_D4);
     RefreshPanels();
 }
 
 RefrigeratorPage::~RefrigeratorPage() {}
 
+#ifndef AWL_HOST
 struct FoodStockPage : virtual StorageWindow {
     FoodStockPage();
     virtual ~FoodStockPage();
@@ -179,19 +198,26 @@ struct FoodStockPage : virtual StorageWindow {
     virtual u32 Capacity();
     virtual u32 PageCount();
 };
+#endif
 
 FoodStockPage::FoodStockPage() {
+#ifdef AWL_HOST
+    box = &gSaveGame->foodStock;
+    bagPanel.group = boxPanel.group = 1;
+#else
     inventory = &Field<SavedInventory>(gSaveGame, 0x14A8);
     group = 1;
     secondGroup = 1;
     page = 0;
     secondPage = 0;
+#endif
     Load(&lbl_2_bss_FC);
     RefreshPanels();
 }
 
 FoodStockPage::~FoodStockPage() {}
 
+#ifndef AWL_HOST
 struct StorageWidget : VirtualPrefix<4> {
     virtual void SetPosition(const void*);
     virtual void ReservedC();
@@ -244,8 +270,15 @@ struct ShelfPage : virtual StorageWindow {
     StoragePageTab buttons[2];
     StorageTabs tabs;
 };
+#endif
 
 ShelfPage::ShelfPage() : tabs(buttons, 2) {
+#ifdef AWL_HOST
+    box = &gSaveGame->shelf;
+    bagPanel.group = boxPanel.group = 2;
+    bagPanel.alternateGroup = boxPanel.alternateGroup = 6;
+    boxPanel.caption.digits = 3;
+#else
     inventory = &Field<SavedInventory>(gSaveGame, 0x14D0);
     group = 2;
     otherGroup = 6;
@@ -254,12 +287,14 @@ ShelfPage::ShelfPage() : tabs(buttons, 2) {
     page = 0;
     secondPage = 0;
     mode = 3;
+#endif
     Initialize(&storeShelfGraphics);
     RefreshPanels();
 }
 
 ShelfPage::~ShelfPage() {}
 
+#ifndef AWL_HOST
 struct DairyPage : virtual StorageWindow {
     DairyPage();
     virtual ~DairyPage();
@@ -275,19 +310,26 @@ struct DairyPage : virtual StorageWindow {
 
     StorageSprite first, second;
 };
+#endif
 
 DairyPage::DairyPage() {
+#ifdef AWL_HOST
+    box = &gSaveGame->productStorage;
+    bagPanel.group = boxPanel.group = 4;
+#else
     inventory = &Field<SavedInventory>(gSaveGame, 0x1119C);
     group = 4;
     secondGroup = 4;
     page = 0;
     secondPage = 0;
+#endif
     Initialize(&lbl_2_bss_14C);
     RefreshPanels();
 }
 
 DairyPage::~DairyPage() {}
 
+#ifndef AWL_HOST
 struct CropPage : virtual StorageWindow {
     CropPage();
     virtual ~CropPage();
@@ -309,19 +351,55 @@ struct CropPage : virtual StorageWindow {
     StoragePageTab buttons[2];
     StorageTabs tabs;
 };
+#endif
 
 CropPage::CropPage() : tabs(buttons, 2) {
+#ifdef AWL_HOST
+    box = &gSaveGame->cropStorage;
+    bagPanel.group = 3;
+    boxPanel.group = 2;
+    boxPanel.alternateGroup = 3;
+#else
     inventory = &Field<SavedInventory>(gSaveGame, 0x111BC);
     group = 3;
     secondGroup = 2;
     secondOtherGroup = 3;
     page = 0;
     secondPage = 0;
+#endif
     Initialize(&lbl_2_bss_174);
     RefreshPanels();
 }
 
 CropPage::~CropPage() {}
+
+#ifdef AWL_HOST
+void RefrigeratorPage::Register() { RegisterControls(); }
+void FoodStockPage::Register() { RegisterControls(); }
+
+static void ChangeStoragePage(StorageWindow* menu, s32 page, s32 effect) {
+    menu->result.next = page;
+    menu->result.args[0] = 0;
+    menu->state = 4;
+    PlaySoundEffect(menu->sound, effect, NULL);
+}
+
+void DairyPage::Next() {
+    ChangeStoragePage(this, selected->id == 23 ? 3 : 4, 3);
+}
+
+void DairyPage::Previous() {
+    ChangeStoragePage(this, gSaveGame->eventFlags.completed.Test(0x135) ? 4 : 3, 5);
+}
+
+void CropPage::Next() {
+    ChangeStoragePage(this, selected->id == 23 ? 3 : 5, 3);
+}
+
+void CropPage::Previous() {
+    ChangeStoragePage(this, 3, 5);
+}
+#endif
 
 void ShelfPage::Register() {
     TaskManager* manager = TaskManager::Instance();
@@ -334,7 +412,11 @@ void ShelfPage::Register() {
 void DairyPage::Register() {
     TaskManager* manager = TaskManager::Instance();
     first.Register(manager);
+#ifdef AWL_HOST
+    if (gSaveGame->eventFlags.completed.Test(0x135)) {
+#else
     if (Field<PackedArray>(gSaveGame, 0x120A4).Get(0x135)) {
+#endif
         second.Register(manager);
     }
     RegisterControls();
@@ -374,7 +456,7 @@ template <s32 first> inline s32 CropLabel(CropPage* self) {
     case 22:
         return first + 3;
     }
-    return reinterpret_cast<s32>(self);
+    return static_cast<s32>(reinterpret_cast<saddr>(self));
 }
 
 s32 CropPage::Label() {
@@ -394,9 +476,15 @@ inline s32 MatchGroup(const ItemInfo& info, s32 group) {
 template <class Page> inline u8 SelectStorageItem(Page* self, s32 item) {
     if (item != 0) {
         const ItemInfo& info = itemTable[item];
+#ifdef AWL_HOST
+        if (self->bagPanel.group != 0 && !MatchGroup(info, self->bagPanel.group) &&
+            self->bagPanel.alternateGroup != Rucksack::NoPage) {
+            if (MatchGroup(info, self->bagPanel.alternateGroup)) {
+#else
         if (self->group != 0 && !MatchGroup(info, self->group) &&
             self->otherGroup != Rucksack::NoPage) {
             if (MatchGroup(info, self->otherGroup)) {
+#endif
                 if (self->tabs.index == 0) {
                     self->tabs.Set(1);
                     self->SetGroup(1);
@@ -405,7 +493,11 @@ template <class Page> inline u8 SelectStorageItem(Page* self, s32 item) {
                     self->SetGroup(0);
                 }
             } else {
+#ifdef AWL_HOST
+                self->Queue(WrongGroup, item, 0);
+#else
                 self->Post(0x1000000, item, 0);
+#endif
                 return 0;
             }
         }
@@ -421,10 +513,27 @@ u8 CropPage::SelectItem(s32 item) {
     return SelectStorageItem(this, item);
 }
 
+#ifdef AWL_HOST
+void ShelfPage::SetGroup(s32 index) {
+    bagPanel.group = index == 0 ? 2 : 6;
+    bagPanel.alternateGroup = index == 0 ? 6 : 2;
+    bagPanel.page = 0;
+}
+
+void CropPage::SetGroup(s32 index) {
+    bagPanel.group = index == 0 ? 3 : 2;
+    bagPanel.page = 0;
+}
+#else
 extern "C" s32 PlaySoundEffect(u8*, s32, s32);
+#endif
 
 void ShelfPage::ChangeTab(s32 direction) {
+#ifdef AWL_HOST
+    if (selection.source != StorageSelection::None) {
+#else
     if (locked) {
+#endif
         return;
     }
     if (direction == 2) {
@@ -434,6 +543,9 @@ void ShelfPage::ChangeTab(s32 direction) {
     } else {
         return;
     }
+#ifdef AWL_HOST
+    SetGroup(tabs.index);
+#else
     if (tabs.index == 0) {
         group = 2;
         otherGroup = 6;
@@ -442,12 +554,17 @@ void ShelfPage::ChangeTab(s32 direction) {
         otherGroup = 2;
     }
     page = 0;
+#endif
     RefreshPanels();
     PlaySoundEffect(sound, 5, 0);
 }
 
 void CropPage::ChangeTab(s32 direction) {
+#ifdef AWL_HOST
+    if (selection.source != StorageSelection::None) {
+#else
     if (locked) {
+#endif
         return;
     }
     if (direction == 2) {
@@ -457,16 +574,38 @@ void CropPage::ChangeTab(s32 direction) {
     } else {
         return;
     }
+#ifdef AWL_HOST
+    SetGroup(tabs.index);
+#else
     if (tabs.index == 0) {
         group = 3;
     } else {
         group = 2;
     }
     page = 0;
+#endif
     RefreshPanels();
     PlaySoundEffect(sound, 5, 0);
 }
 
+#ifdef AWL_HOST
+extern "C" {
+extern ConversationWindow* gDialogTask;
+void SetMenuIconSize(MenuIcon*, s32);
+const u8* GetItemName(s32);
+void SetDialogueString(void*, s32, const u8*);
+s32 GetBaseToolId(s32);
+void SetDialogueNumber(void*, s32, s32);
+}
+
+void StorageWindow::OnFinish(const s32& id) {
+    if (id & 0x10000000) {
+        SetMenuIconItem(&preview, 0);
+        SetMenuIconSize(&preview, 0);
+    }
+    gDialogTask->dialog.kind = 0;
+}
+#else
 extern "C" {
 extern void* gDialogTask;
 void SetMenuIconItem(void*, s32);
@@ -490,11 +629,31 @@ inline StorageSave* CurrentStorageSave() {
 inline void* CurrentMessage() {
     return gDialogTask;
 }
-
+#endif
 inline void OpenDialog(StorageWindow& window, s32 id, s32 position) {
     window.Open(id, 0, 0, position);
 }
 
+#ifdef AWL_HOST
+void StorageWindow::OnStart(const MenuRequest& pending) {
+    ConversationWindow* message = gDialogTask;
+    s32 position = OnBox() ? -0xD0 : 0x70;
+    if (pending.type & 0x10000000) {
+        message->dialog.kind = 2;
+        OpenDialog(*this, pending.type, position);
+        SetMenuIconItem(&preview, pending.type & ~0x10000000);
+        SetMenuIconSize(&preview, 3);
+    }
+    if (pending.type & 0x20000000) {
+        message->dialog.kind = 2;
+        OpenDialog(*this, pending.type, position);
+    }
+    if (pending.type & 0x1000000) {
+        SetDialogueString(message, 0, GetItemName(pending.message));
+        OpenDialog(*this, 4 + (pending.type - WrongGroup), position);
+    }
+}
+#else
 void StorageWindow::Show(StorageRequest* request) {
     void* message = CurrentMessage();
     s32 position = OnBox() ? -0xD0 : 0x70;
@@ -526,13 +685,23 @@ void StorageWindow::Show(StorageRequest* request) {
     }
 }
 
+#endif
+
 inline s16 ValueForItem(s32 id) {
     s32 index = GetBaseToolId(id) - 0x4EC;
+#ifdef AWL_HOST
+    return gSaveGame->counts[index];
+#else
     return CurrentStorageSave()->amounts[index];
+#endif
 }
 
 void StorageWindow::Open(s32 id, s32 arg, s32 option, s32 position) {
+#ifdef AWL_HOST
+    ConversationWindow* message = gDialogTask;
+#else
     void* message = CurrentMessage();
+#endif
     s32 group = 0x29;
     if (id & 0x10000000) {
         id &= ~0x10000000;
@@ -545,10 +714,22 @@ void StorageWindow::Open(s32 id, s32 arg, s32 option, s32 position) {
         id &= ~0x20000000;
     }
     TryOpenDialogueWindow(message, 1, group, id, -1, position, arg, NULL);
+#ifdef AWL_HOST
+    mode = option;
+#else
     StorageDialog::option = option;
+#endif
 }
 
 void StorageWindow::Inspect() {
+#ifdef AWL_HOST
+    if (selected->type != 1) {
+        if (caption.item != 0) Queue(caption.item | 0x10000000, 0, 0);
+    } else if (selected->key == 1) {
+        Queue(Description() | 0x20000000, 0, 0);
+    }
+}
+#else
     s32 current = item;
     if ((s32)selected->type != 1) {
         if (current != 0) {
@@ -558,7 +739,7 @@ void StorageWindow::Inspect() {
         Post(Description() | 0x20000000, 0, 0);
     }
 }
-
+#endif
 extern const Vec unitScaleVector;
 extern const f32 lbl_2_rodata_7E0;
 extern const f32 lbl_2_rodata_7F4;
@@ -602,6 +783,13 @@ struct StorageSpriteFrame : StorageElement {
     void Draw();
 };
 
+#ifdef AWL_HOST
+extern "C" void ConfigureConsoleItem(ConsoleItem*, Agc*, u16, u16, u8, AgcFrame*);
+
+static void LoadSprite(ConsoleItem* sprite, Agc* agc, const AgcKey& key, AgcFrame* frame) {
+    ConfigureConsoleItem(sprite, agc, key.root, key.group, key.frame, frame);
+}
+#else
 extern "C" {
 void ConfigureConsoleItem(StorageSprite*, Agc*, u16, u16, u16, StorageSpriteFrame*);
 void ConfigureMenuTab(StoragePageTab*, Agc*, u16, u16);
@@ -625,43 +813,85 @@ inline void LoadSprite(StorageSprite* sprite, Agc* agc, const AgcKey& key,
 inline StorageEntry* FindTab(StorageWindow& window, u32 index) {
     return window.FindEntry(21 + index);
 }
-
+#endif
 void ShelfPage::Initialize(Agc* agc) {
     Load(agc);
     for (int i = 0; i < 2; ++i) {
+#ifdef AWL_HOST
+        const AgcKey& key = frameKeys_Wlp1_01D0.entries[19 + 2 * i];
+        buttons[i].Set(&storeShelfGraphics, key.root, key.group);
+        buttons[i].SetDepth(lbl_2_rodata_7E0);
+        Find(21 + i)->icon = &buttons[i];
+#else
         ConfigureMenuTab(&buttons[i], &storeShelfGraphics, frameKeys_Wlp1_01D0.entries[19 + 2 * i].root,
                     frameKeys_Wlp1_01D0.entries[19 + 2 * i].group);
         buttons[i].SetDepth(lbl_2_rodata_7E0);
         FindTab(*this, i)->control = &buttons[i];
+#endif
     }
 }
 
 void DairyPage::Initialize(Agc* agc) {
+#ifdef AWL_HOST
+    AgcFrame frame(agc);
+#else
     StorageSpriteFrame frame(agc);
+#endif
     Load(agc);
     LoadSprite(&first, agc, frameKeys_Wlp1_01D0.entries[23], &frame);
     first.SetDepth(lbl_2_rodata_7F4);
     LoadSprite(&second, agc, frameKeys_Wlp1_01D0.entries[24], &frame);
     second.SetDepth(lbl_2_rodata_7F4);
+#ifdef AWL_HOST
+    Find(23)->icon = &first;
+#else
     FindEntry(23)->control = &first;
+#endif
+#ifdef AWL_HOST
+    if (gSaveGame->eventFlags.completed.Test(0x135)) {
+#else
     if (Field<PackedArray>(gSaveGame, 0x120A4).Get(0x135)) {
+#endif
+#ifdef AWL_HOST
+        Find(24)->icon = &second;
+#else
         FindEntry(24)->control = &second;
+#endif
     }
 }
 
 void CropPage::Initialize(Agc* agc) {
+#ifdef AWL_HOST
+    AgcFrame frame(agc);
+#else
     StorageSpriteFrame frame(agc);
+#endif
     Load(agc);
     LoadSprite(&first, agc, frameKeys_Wlp1_01D0.entries[23], &frame);
     first.SetDepth(lbl_2_rodata_804);
     LoadSprite(&second, agc, frameKeys_Wlp1_01D0.entries[24], &frame);
     second.SetDepth(lbl_2_rodata_804);
+#ifdef AWL_HOST
+    Find(23)->icon = &first;
+#else
     FindEntry(23)->control = &first;
+#endif
+#ifdef AWL_HOST
+    Find(24)->icon = &second;
+#else
     FindEntry(24)->control = &second;
+#endif
     for (int i = 0; i < 2; ++i) {
+#ifdef AWL_HOST
+        const AgcKey& key = frameKeys_Wlp1_01D0.entries[19 + 2 * i];
+        buttons[i].Set(agc, key.root, key.group);
+        buttons[i].SetDepth(lbl_2_rodata_804);
+        Find(21 + i)->icon = &buttons[i];
+#else
         ConfigureMenuTab(&buttons[i], agc, frameKeys_Wlp1_01D0.entries[19 + 2 * i].root,
                     frameKeys_Wlp1_01D0.entries[19 + 2 * i].group);
         buttons[i].SetDepth(lbl_2_rodata_804);
         FindTab(*this, i)->control = &buttons[i];
+#endif
     }
 }

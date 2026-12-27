@@ -29,6 +29,25 @@ struct Companion : CompanionData {
     virtual s32 Affection() const;
 };
 
+#ifdef AWL_HOST
+#include "sdk/libc.h"
+#include "game/SaveDataManager.h"
+
+_Static_assert(sizeof(AnimalSlot) == 0x1B4, "ClearAnimalSlotById requires the original slot stride");
+_Static_assert(sizeof(Livestock) >= sizeof(Companion) && sizeof(Livestock) >= sizeof(Horse) &&
+               sizeof(Livestock) >= sizeof(Bird), "Animal slot must fit each native record");
+
+AnimalSlot::AnimalSlot() : storage(new (__FILE__, __LINE__) u8[sizeof(Livestock)]) {
+    if (!storage) {
+        AwlGameAssert(__FILE__, __LINE__, "Cannot allocate native animal record");
+    }
+}
+
+AnimalSlot::~AnimalSlot() { delete[] storage; }
+
+void AnimalSlot::ClearStorage() { memset(storage, 0, sizeof(Livestock)); }
+#endif
+
 static inline AnimalSlot* FindEmpty(AnimalSlot* slot, u32 index) {
     for (u32 i = 0; i < 8; ++i, ++slot) {
         if (slot->type == 6 && index-- == 0) {
@@ -47,26 +66,39 @@ static inline AnimalSlot* FindById(AnimalSlot* slot, s32 id) {
     return NULL;
 }
 
+#ifdef AWL_HOST
+typedef SaveStream AnimalStream;
+#else
+typedef BoxStream AnimalStream;
+#endif
+
 extern "C" {
-void SerializeHorseRecord(void*, BoxStream*);
-void SerializeCompanionRecord(void*, BoxStream*);
-void SerializeBirdRecord(void*, BoxStream*);
-void SerializeCowRecord(void*, BoxStream*);
+void SerializeHorseRecord(void*, AnimalStream*);
+void SerializeCompanionRecord(void*, AnimalStream*);
+void SerializeBirdRecord(void*, AnimalStream*);
+void SerializeCowRecord(void*, AnimalStream*);
 BirdData* CreateBirdRecord(AnimalData*, s32, s32, s32, s32, s32, s32);
 CompanionData* CreateSheepOrGoatRecord(AnimalData*, s32, s32, s32);
 Horse* CreateHorseRecord(AnimalData*, s32, s32);
 Livestock* CreateCowRecord(AnimalData*, s32, s32, s32);
+void ResetAnimalSlot(AnimalData*, AnimalSlot*);
 
-void LoadAnimalRecords(AnimalData* self, BoxStream* stream) {
+void LoadAnimalRecords(AnimalData* self, AnimalStream* stream) {
     s32 type;
     s32 id;
     for (u32 i = 0; i < 8; ++i) {
         stream->Transfer(&type, sizeof(type));
         stream->Transfer(&id, sizeof(id));
+#ifdef AWL_HOST
+        if (id != self->livestock[i].id || type < 2 || type > 6) return stream->Reject();
+#endif
         switch (type) {
         case 0:
         case 1:
         case 6:
+#ifdef AWL_HOST
+            if (self->livestock[i].type != 6) ResetAnimalSlot(self, &self->livestock[i]);
+#endif
             break;
         case 2:
         case 3:
@@ -79,26 +111,38 @@ void LoadAnimalRecords(AnimalData* self, BoxStream* stream) {
             SerializeHorseRecord(CreateHorseRecord(self, id, type), stream);
             break;
         }
+#ifdef AWL_HOST
+        if (type != 6 && self->livestock[i].Record()->id != id) return stream->Reject();
+#endif
     }
     for (u32 i = 0; i < 8; ++i) {
         stream->Transfer(&type, sizeof(type));
         stream->Transfer(&id, sizeof(id));
+#ifdef AWL_HOST
+        if (id != self->birds[i].id || (type != 0 && type != 1 && type != 6)) return stream->Reject();
+#endif
         switch (type) {
         case 2:
         case 3:
         case 4:
         case 5:
         case 6:
+#ifdef AWL_HOST
+            if (self->birds[i].type != 6) ResetAnimalSlot(self, &self->birds[i]);
+#endif
             break;
         case 0:
         case 1:
             SerializeBirdRecord(CreateBirdRecord(self, 0, 0, -1, 1, id, type), stream);
             break;
         }
+#ifdef AWL_HOST
+        if (type != 6 && self->birds[i].Record()->id != id) return stream->Reject();
+#endif
     }
 }
 
-void SaveAnimalRecords(AnimalData* self, BoxStream* stream) {
+void SaveAnimalRecords(AnimalData* self, AnimalStream* stream) {
     AnimalSlot* slot;
     for (u32 i = 0; i < 8; ++i) {
         slot = &self->livestock[i];
@@ -141,7 +185,11 @@ void SaveAnimalRecords(AnimalData* self, BoxStream* stream) {
 }
 
 void ResetAnimalSlot(AnimalData*, AnimalSlot* slot) {
+#ifdef AWL_HOST
+    slot->ClearStorage();
+#else
     memset(slot->storage, 0, sizeof(slot->storage));
+#endif
     new (slot->storage) EmptyAnimal;
     slot->type = 6;
 }

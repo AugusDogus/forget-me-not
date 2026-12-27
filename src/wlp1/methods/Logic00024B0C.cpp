@@ -1,3 +1,43 @@
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#include "wlp1/OrderScreen.h"
+
+namespace OrderChoices {
+extern "C" const u8* GetItemName(s32);
+
+extern "C" void FormatSavedOrderSummary(OrderMenu*, MenuTextBuffer* output) {
+    const OrderList::Data& orders = gSaveGame->statement.orders.data;
+    TemporaryMenuText animal;
+    MenuFormatter args;
+    s32 count = 0;
+    if (orders.purchase != OrderList::NoKind) {
+        args.arguments[count] = 12;
+        GetOrderAnimalDisplayName(&animal, orders.purchase);
+        args.text[count++] = GetTextBufferData(&animal);
+    }
+    // The order form has one animal and three shared slots for tools and supplies.
+    for (u16 i = 0; i < 3; ++i) {
+        if (orders.supplies[i] > 0) {
+            args.arguments[count] = count + 13;
+            args.text[count] = GetItemName(AnimalSupplyId(i));
+            args.numbers[count++] = orders.supplies[i];
+        }
+    }
+    for (u16 i = 0; i < 8 && count < 4; ++i) {
+        if (orders.tools & (1 << i)) {
+            args.arguments[count] = count + 17;
+            args.text[count++] = GetItemName(FarmToolId(i));
+        }
+    }
+    if (count) {
+        TemporaryMenuText format(GetMessageText(gMessageBank, 0x33, count + 0xBE));
+        args.Format(*output, format);
+    } else {
+        AssignTextBufferMessage(output, GetMessageText(gMessageBank, 0x33, 0xC3));
+    }
+}
+} // namespace OrderChoices
+#else
 #include "game/Field.h"
 #include "game/Storage.h"
 
@@ -105,3 +145,4 @@ extern "C" void FormatSavedOrderSummary(OrderMessageMenu*, OrderText* output) {
 }
 
 } // namespace OrderMessages
+#endif

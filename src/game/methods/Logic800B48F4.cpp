@@ -1,6 +1,10 @@
 #include "game/FrameEvents.h"
 #include "game/Item.h"
 #include "game/Random.h"
+#ifdef AWL_HOST
+#include "game/AnimalData.h"
+#include "game/AnimalMovement.h"
+#endif
 
 namespace {
 struct Stat {
@@ -65,8 +69,13 @@ struct Stat {
     }
 };
 
+#ifdef AWL_HOST
+struct Animal : AnimalRecord {
+    AnimalMovement movement;
+#else
 struct Animal {
     u8 field00[0x6C];
+#endif
     Stat stat6C;
     Stat stat78;
     Stat stat84;
@@ -79,7 +88,14 @@ struct Animal {
     u8 flagC2;
     u8 fieldC3[0xD];
     Stat statD0;
+#ifdef AWL_HOST
+    Stat statDC;
+    GameTime timeE8;
+    GameTime restDeadline;
+    GameTime deadline;
+#else
     u8 fieldDC[0x24];
+#endif
     GameTime lastInteraction;
     GameTime lastAction;
     Stat stat110;

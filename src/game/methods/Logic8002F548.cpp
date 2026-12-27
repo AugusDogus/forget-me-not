@@ -4,6 +4,12 @@
 #include "game/FrameEvents.h"
 #include "game/Texture.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentSlots.h"
+#include "game/SaveGame.h"
+typedef ResidentExpression TextureSequence;
+typedef ResidentFace FaceAnimation;
+#else
 struct TextureAnimation {
     u8 data[0x10];
 };
@@ -22,11 +28,18 @@ struct FaceAnimation {
     TextureAnimation eyes;
     TextureAnimation mouth;
 };
+#endif
 
 extern "C" {
+#ifdef AWL_HOST
+s32 SampleIndexTrack(IndexTrack*);
+u32 StartIndexTrack(IndexTrack*, FrameArchive*, u32, u32);
+FrameArchive* LoadFrameArchive(FrameArchive**, const char*);
+#else
 s32 SampleIndexTrack(void*);
 s32 StartIndexTrack(void*, s32, s32, s32);
 s32 LoadFrameArchive(s32*, const char*);
+#endif
 
 extern const AnimationPair lbl_8024A8D8[];
 extern const AnimationPair lbl_8024AA10[];
@@ -173,11 +186,18 @@ static char eyesPath[] = "char_com_eye.tam";
 static char mouthPath[] = "char_com_mouth.tam";
 static char animalEyesPath[] = "chanml_com_eye.tam";
 static char animalMouthPath[] = "chanml_com_mouth.tam";
+#ifdef AWL_HOST
+extern FrameArchive* characterEyes;
+extern FrameArchive* characterMouth;
+extern FrameArchive* animalEyes;
+extern FrameArchive* animalMouth;
+#else
 extern s32 characterEyes;
 extern s32 characterMouth;
 extern s32 animalEyes;
 extern s32 animalMouth;
 extern void* gSaveGame;
+#endif
 
 void LoadCommonFaceAnimations() {
     gClock->Chapter();
@@ -228,7 +248,11 @@ void ApplyCharacterFaceTextures(FaceAnimation* self, ActorModel* model, TextureP
 const AnimationPair* GetCharacterExpressionTable(void*, s32 character) {
     u32 chapter = gClock->Chapter();
     if (character == 1) {
+#ifdef AWL_HOST
+        switch (gSaveGame->spouse) {
+#else
         switch (Field<s32>(gSaveGame, 0x27E54)) {
+#endif
         default:
         case 2:
             return childDefault[chapter];

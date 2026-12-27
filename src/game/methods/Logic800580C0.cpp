@@ -8,6 +8,10 @@
 #include "game/Directions.h"
 #include "game/VectorMath.h"
 #include "game/IdMapController.h"
+#ifdef AWL_HOST
+#include "game/ResidentSlot.h"
+#include "game/SaveGame.h"
+#endif
 
 extern "C" {
 s32 DequeueLivestockProduct(ProductQueue* queue) {
@@ -41,11 +45,40 @@ extern "C" {
 void* GetActiveResidentDisplay(void*);
 void* AssignResidentMotionMode(void*, void*);
 void PlayResidentVisualMotion(void*, s32, s32, s32, s32, s32);
+#ifdef AWL_HOST
+void PlayBaseResidentStateMotionAtSpeed(void*, s32, s32, s32, s32, s32, f32);
+#else
 void PlayBaseResidentStateMotionAtSpeed(void*, s32, s32, s32, s32, f32, s32);
+#endif
 void PlayIndexedActorMotion(void*, s32, s32, s32);
 void PlayIndexedActorMotionAtSpeed(void*, s32, s32, s32, f32);
 void SetActorDisplayExpression(void*, s32);
 
+#ifdef AWL_HOST
+void ApplyResidentMotionMode(Resident* self, const ResidentPlaybackMode& command, s32) {
+    static_cast<ResidentPlaybackMode&>(*self) = command;
+    ResidentSlot* actor = static_cast<ResidentSlot*>(GetActiveResidentDisplay(self));
+    if (!actor) {
+        return;
+    }
+    switch (command.mode) {
+    case 1:
+        PlayResidentVisualMotion(actor, self->id, command.variant, command.flags, 0, self->state);
+        break;
+    case 2:
+        PlayIndexedActorMotion(actor, self->id, actor->variant, command.variant);
+        break;
+    case 3:
+        PlayBaseResidentStateMotionAtSpeed(actor, self->id, command.variant, command.flags, 0,
+                                           self->state, command.time);
+        break;
+    case 4:
+        PlayIndexedActorMotionAtSpeed(actor, self->id, actor->variant, command.variant, command.time);
+        break;
+    }
+    SetActorDisplayExpression(actor, command.flags);
+}
+#else
 void ApplyResidentMotionMode(Resident* self, s32* command) {
     AssignResidentMotionMode(&self->mode, command);
     void* actor = GetActiveResidentDisplay(self);
@@ -69,6 +102,7 @@ void ApplyResidentMotionMode(Resident* self, s32* command) {
         SetActorDisplayExpression(actor, Field<s32>(self, 0x12C));
     }
 }
+#endif
 }
 
 static inline s32 ResidentVariant(const Resident* resident) {
@@ -80,7 +114,11 @@ extern "C" {
 s32 GetResidentModelVariant(Resident*);
 
 bool CanPlayResidentSpeechMotion(Resident* resident) {
+#ifdef AWL_HOST
+    if (resident->flags.Get(1)) {
+#else
     if (Field<PackedArray>(resident, 0x15C).Get(1) != 0) {
+#endif
         if (GetResidentModelVariant(resident) != -1) {
             return true;
         }
@@ -93,7 +131,11 @@ bool CanPlayResidentSpeechMotion(Resident* resident) {
 }
 
 bool CanUseResidentDialogueActions(Resident* resident) {
+#ifdef AWL_HOST
+    if (resident->flags.Get(1)) {
+#else
     if (Field<PackedArray>(resident, 0x15C).Get(1) != 0) {
+#endif
         return static_cast<u8>(GetResidentModelVariant(resident) == 10);
     }
     return ResidentVariant(resident) == -1;
@@ -103,10 +145,17 @@ bool IsMotionStepHeld(void*);
 bool IsMotionSequenceComplete(void*);
 
 bool IsResidentMotionFinishedOrHeld(void* self) {
+#ifdef AWL_HOST
+    ResidentSlot* actor = static_cast<ResidentSlot*>(GetActiveResidentDisplay(self));
+    if (actor) {
+        return IsMotionSequenceComplete(&actor->playback) || IsMotionStepHeld(&actor->playback);
+    }
+#else
     u8* actor = static_cast<u8*>(GetActiveResidentDisplay(self));
     if (actor != NULL) {
         return IsMotionSequenceComplete(actor + 0x54) || IsMotionStepHeld(actor + 0x54);
     }
+#endif
     return false;
 }
 }
@@ -133,6 +182,32 @@ bool IsResidentActivityScoreLow(const Resident* self) {
     return profile.Score() <= 30;
 }
 
+#ifdef AWL_HOST
+u32 SetInteractiveChildHoldTicks(Resident*, u32 value) {
+    roomActors->childHoldTicks = value;
+    return value;
+}
+
+u32 SetHeldChildStickUpCount(Resident*, u32 value) {
+    roomActors->stickUpCount = value;
+    return value;
+}
+
+u32 SetHeldChildYButtonCount(Resident*, u32 value) {
+    roomActors->yButtonCount = value;
+    return value;
+}
+
+u32 SetHeldChildXButtonCount(Resident*, u32 value) {
+    roomActors->xButtonCount = value;
+    return value;
+}
+
+u32 SetChildCarryTicks(Resident*, u32 value) {
+    roomActors->childCarryTicks = value;
+    return value;
+}
+#else
 u32 SetInteractiveChildHoldTicks(Resident*, u32 value) {
     RoomActors* actors = roomActors;
     Field<u32>(actors, 0x90) = value;
@@ -162,13 +237,20 @@ u32 SetChildCarryTicks(Resident*, u32 value) {
     Field<u32>(actors, 0xA0) = value;
     return Field<u32>(actors, 0xA0);
 }
+#endif
 }
 
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 
 extern "C" s32 GetPairedActionProfileIndex(s32 actor) {
     if (actor == 1) {
+#ifdef AWL_HOST
+        s32 spouse = gSaveGame->spouse;
+#else
         s32 spouse = Field<s32>(gSaveGame, 0x27E54);
+#endif
         s32 row = spouse != 4 ? (spouse == 3 ? 1 : 0) : 2;
         return childActionProfiles[row][gClock->Chapter()];
     }
@@ -176,6 +258,18 @@ extern "C" s32 GetPairedActionProfileIndex(s32 actor) {
 }
 
 extern "C" {
+#ifdef AWL_HOST
+bool IsResidentLookAtSettled(const Resident* self) {
+    return self->gaze.state == 2 || self->gaze.state == 0;
+}
+
+void EndResidentLookAt(Resident* self) {
+    if (self->gaze.state != 0) {
+        self->gaze.target = origin;
+        self->gaze.state = 3;
+    }
+}
+#else
 bool IsResidentLookAtSettled(const void* self) {
     s32 state = Field<s32>(self, 0x134);
     return state == 2 || state == 0;
@@ -187,8 +281,17 @@ void EndResidentLookAt(void* self) {
         Field<s32>(self, 0x134) = 3;
     }
 }
+#endif
 }
 
+#ifdef AWL_HOST
+extern "C" void ReleaseResidentMapKey(Resident* self) {
+    if (self->history < IdHistory::Capacity) {
+        AwlResidentMapHistory().Remove(self->history);
+        self->history = IdHistory::Capacity;
+    }
+}
+#else
 extern "C" void ReleaseResidentMapKey(void* self) {
     u32& index = Field<u32>(self, 0x14C);
     IdHistory& history = Field<IdHistory>(roomActors, 0x100);
@@ -197,6 +300,7 @@ extern "C" void ReleaseResidentMapKey(void* self) {
         index = IdHistory::Capacity;
     }
 }
+#endif
 
 extern "C" {
 u32 GetLowMoodMovementResponse(const u32* flags) {

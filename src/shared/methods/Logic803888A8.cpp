@@ -4,6 +4,11 @@
 #include "game/Item.h"
 #include "wlp0/states/MiniObjectFacility.h"
 
+#ifdef AWL_HOST
+#include "game/ChoiceMenu.h"
+#include "game/SaveGame.h"
+#endif
+
 inline FacilityFlag::~FacilityFlag() {}
 
 struct NearbyItem {
@@ -17,7 +22,9 @@ struct ItemGroups;
 extern ItemGroups* gItemGroups;
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 extern const f32 lbl_1_rodata_1EB8;
 extern const f32 lbl_1_rodata_1EF8;
 extern const f32 lbl_1_rodata_1EFC;
@@ -32,8 +39,13 @@ static inline RoomPieces* GetActors() {
 
 static inline u8 FindNearby(MiniObjectFacility* self, NearbyItem& item, f32 angle) {
     return FindNearestActorTarget(gItemGroups, NULL, NULL, &item, NULL, NULL, NULL,
+#ifdef AWL_HOST
+                                  self->group, 0, &self->position, &self->direction,
+                                  angle, 0.0f, lbl_1_rodata_1EB8);
+#else
                        Field<s32>(Field<void*>(self, 0x14), 0xC), 0, &Field<Vec>(self, 0x4C),
                        &Field<Vec>(self, 0x58), angle, 0.0f, lbl_1_rodata_1EB8);
+#endif
 }
 
 s32 UpdateMiniTargetPulse(MiniObjectFacility* self, StateEvent*) {
@@ -49,7 +61,7 @@ s32 UpdateMiniTargetPulse(MiniObjectFacility* self, StateEvent*) {
     GetRoomPieceFlag(&first->flags, FacilityActor::Shadow) = 0;
     GetRoomPieceFlag(&second->flags, FacilityActor::Shadow) = 0;
 
-    u32& phase = Field<u32>(self, 0x108);
+    u32& phase = FACILITY_SELECTION(self);
     phase += 8;
     u32 brightness = phase & 0xFF;
     if (phase & 0x80) {
@@ -75,37 +87,56 @@ s32 UpdateMiniTargetPulse(MiniObjectFacility* self, StateEvent*) {
     return 0;
 }
 
+#ifdef AWL_HOST
+void PlaceItemModel(GplInstance**, void*);
+#else
 void PlaceItemModel(GplInstance**, s32);
 s32 PeekLivestockProduct(void*);
+#endif
 void SetItemDisplayModel(const ItemInfo**, GplInstance**);
 void PSMTXTrans(Mtx, f32, f32, f32);
 
 static inline void SetStep(MiniObjectFacility* self, const f32& step) {
-    FacilityActor*& actor = Field<FacilityActor*>(self, 0xFC);
+    FacilityActor*& actor = FACILITY_ACTOR(self);
     if (actor != NULL) {
         SetRoomObjectAnimationRate(actor, step, 1);
         GetRoomPieceFlag(&actor->flags, FacilityActor::AdvanceAnimation) = 1;
     }
 }
 
+#ifdef AWL_HOST
+typedef MiniObjectFacility FacilityWithModel;
+#define FACILITY_MODEL(self) ((self)->display)
+#else
 struct FacilityWithModel : MiniObjectFacility {
     GplInstance* model;
 };
+#define FACILITY_MODEL(self) ((self)->model)
+#endif
 
 s32 UpdateMiniLivestockProductDisplay(FacilityWithModel* self, StateEvent*) {
     NearbyItem item;
     u8 found = FindNearby(self, item, 1.5707964f);
+#ifdef AWL_HOST
+    const ProductQueue& queue = gSaveGame->storage;
+    bool hasItem = queue.head != queue.tail;
+#else
     bool hasItem = Field<s8>(gSaveGame, 0x11A08) != Field<s8>(gSaveGame, 0x11A09);
+#endif
     if (hasItem && found && item.group == 13) {
-        if (IsEmpty(self->model)) {
-            PlaceItemModel(&self->model, 0);
+        if (IsEmpty(FACILITY_MODEL(self))) {
+            PlaceItemModel(&FACILITY_MODEL(self), 0);
+#ifdef AWL_HOST
+            s32 id = PeekLivestockProduct(&queue);
+#else
             s32 id = PeekLivestockProduct(&Field<u8>(gSaveGame, 0x11960));
+#endif
             const ItemInfo* info = itemTable;
             info += id;
-            SetItemDisplayModel(&info, &self->model);
+            SetItemDisplayModel(&info, &FACILITY_MODEL(self));
             Mtx matrix;
             PSMTXTrans(matrix, 5.0f, 0.4f, -5.9f);
-            self->model->SetMatrix(matrix);
+            FACILITY_MODEL(self)->SetMatrix(matrix);
         }
         SetStep(self, lbl_1_rodata_1EF8);
     } else {
@@ -124,9 +155,19 @@ s32 UpdateMiniLivestockProductDisplay(FacilityWithModel* self, StateEvent*) {
     return 0;
 }
 
+#ifndef AWL_HOST
 extern const u8 choiceMenuStateHandlers[];
+#endif
 extern const s32 lbl_1_rodata_1F10;
 
+#ifdef AWL_HOST
+s32 PollMiniSupplyChoice(MiniObjectFacility* self, StateEvent*) {
+    const ChoiceMenu* menu = self->menu;
+    if (!menu->IsIdle()) {
+        return 0;
+    }
+    if (lbl_1_rodata_1F10 == menu->result) {
+#else
 static inline bool MenuFinished(const void* menu) {
     return Field<const void*>(menu, 0x34) == choiceMenuStateHandlers;
 }
@@ -138,6 +179,7 @@ s32 PollMiniSupplyChoice(MiniObjectFacility* self, StateEvent*) {
         return 0;
     }
     if (lbl_1_rodata_1F10 == (menu == NULL ? -1 : Field<s32>(menu, 4))) {
+#endif
         self->state = 0x4A;
         (self->*miniObjectFacilityTable[self->state].enter)();
         return 0;

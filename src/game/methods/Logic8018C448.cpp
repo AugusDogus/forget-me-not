@@ -39,6 +39,9 @@ struct SoundVoice : SoundNode<SoundVoice> {
     }
 };
 
+#ifdef AWL_HOST
+struct SoundStream;
+#else
 struct SoundStream : SoundNode<SoundStream> {
     u8 data14[4];
     u32 id;
@@ -51,6 +54,7 @@ struct SoundStream : SoundNode<SoundStream> {
     u8 auxA;
     u8 auxB;
 };
+#endif
 
 struct SoundGroup : SoundNode<SoundGroup> {
     SoundList<SoundStream> streams;
@@ -136,12 +140,20 @@ SoundGroup* FindNextStreamGroupByName(SoundManager* self, const char* name, Soun
     return NULL;
 }
 
+#ifdef AWL_HOST
+s32 GetFirstStreamId(const SoundGroup*);
+#endif
+
 SoundGroup* FindStreamGroupById(SoundManager* self, u32 id) {
     for (SoundNode<SoundGroup>* node = self->groups.First(); node != self->groups.End();
          node = node->Next()) {
         SoundGroup* group = node->value;
+#ifdef AWL_HOST
+        if (id == static_cast<u32>(GetFirstStreamId(group))) {
+#else
         SoundStream* stream = group->streams.First()->value;
         if (id == (stream ? stream->id : -1U)) {
+#endif
             return group;
         }
     }
@@ -183,6 +195,7 @@ u8 StopAllSongSequences(SoundManager* self) {
     return 1;
 }
 
+#ifndef AWL_HOST
 s32 OSDisableInterrupts();
 s32 OSRestoreInterrupts(s32);
 u8 IsBusy__7DvdFileFv(void*);
@@ -212,8 +225,38 @@ void AbortMonoStream(SoundStream* stream) {
     StopStream(stream);
     stream->pending = 1;
 }
+#endif
 }
 
+#ifdef AWL_HOST
+#include "game/RouteSearch.h"
+
+extern "C" {
+f32 EvaluateRoutePointCost(RouteSearch*, u32);
+void SortPathScores(PathScoreList*, bool);
+void AppendPathScore(PathScoreList*, const PathLinkScore*);
+}
+
+PathRecord BuildRouteSearchEntry(RouteSearch* self, const RouteStep& link) {
+    PathScoreList scores;
+    const Vec goal = self->map->NodeAt(self->goal)->Position();
+    const PathNode* node = self->map->NodeAt(link.point);
+    for (u32 i = 0; i < node->count; ++i) {
+        const RouteStep& next = self->Link(node->links, i);
+        const Vec position = self->map->NodeAt(next.point)->Position();
+        PathLinkScore score = {PSVECSquareDistance(&goal, &position), i};
+        AppendPathScore(&scores, &score);
+    }
+    SortPathScores(&scores, true);
+    PathRecord entry;
+    entry.point = link.point;
+    entry.cost = link.cost + EvaluateRoutePointCost(self, entry.point);
+    for (u32 i = 0; i < scores.count; ++i) {
+        entry.links[i].bits = 0x20 | (scores.items[i].index & 31);
+    }
+    return entry;
+}
+#else
 struct PathLink {
     u32 node;
     f32 cost;
@@ -322,3 +365,4 @@ void BuildRouteSearchEntry(SearchEntry* result, PathSearch* self, const PathLink
     CopyPathEntry(result, &entry);
 }
 }
+#endif

@@ -70,6 +70,7 @@ extern "C" {
 void* ReplaceResidentAction(s32, void*, void*, void*);
 ActionData MakeIndexedResidentMotion(s32, s32);
 
+#ifndef AWL_HOST
 bool TryStartWeightedResidentTargetAction(void* self) {
     Class_802A98F4 choices(Field<Resident*>(self, 8)->id);
     Class_802A9900 choice(choices.At(Field<u32>(self, 0x3C)));
@@ -91,9 +92,43 @@ bool TryStartWeightedResidentTargetAction(void* self) {
     return false;
 }
 
+#endif
 void EndResidentLookAt(void*);
 }
 
+#ifdef AWL_HOST
+#include "game/ResidentTarget.h"
+#include "game/EventInterpreter.h"
+#include "game/ResidentTargetActions.h"
+extern "C" s32 SelectResidentTargetWeight(const ResidentTargetActions::Group*);
+
+extern "C" bool TryStartWeightedResidentTargetAction(ResidentTargetAction* self) {
+    Resident* actor = self->resident;
+    const ResidentTargetActions::Actions& actions = residentTargetActions[RoomActors::Slot(actor->id)];
+    if (self->selected >= actions.ruleCount) return false;
+    const s32 groupId = actions.rules[self->selected].group;
+    if (groupId < 0 || groupId >= actions.groupCount) return false;
+    const ResidentTargetActions::Group& group = actions.groups[groupId];
+    if (group.set >= actions.setCount || !actions.sets[group.set]) return false;
+    const s32 index = SelectResidentTargetWeight(&group);
+    if (index < 0) return false;
+    ActionArgs args(MakeIndexedResidentMotion(actions.sets[group.set][index], 0));
+    ReplaceResidentAction(17, actor->priorityStorage, actor, &args);
+    return true;
+}
+
+extern "C" void ActivateEventScript(void*);
+
+Class_802A9860::Class_802A9860(Resident* actor, const ResidentTarget& value)
+    : ResidentAction(9, actor), target(value) {
+    ActivateEventScript(&gEventManager->script);
+}
+
+Class_802A9860::~Class_802A9860() {
+    resident->flags[1].value = 0;
+    EndResidentLookAt(resident);
+}
+#else
 struct Class_802A9860 : ResidentAction {
     virtual ~Class_802A9860();
     bool Handle(u32 flags);
@@ -105,3 +140,4 @@ Class_802A9860::~Class_802A9860() {
     Field<PriorityMask>(resident, 0x15C)[1].value = 0;
     EndResidentLookAt(resident);
 }
+#endif

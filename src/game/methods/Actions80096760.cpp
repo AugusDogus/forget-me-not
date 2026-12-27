@@ -4,7 +4,7 @@
 
 extern "C" {
 CropItem* ConstructCropItem(void* storage, s32 seed);
-s32 GetCropDrynessLimit(const CropItem&);
+CropItemShort GetCropDrynessLimit(const CropItem&);
 u32 GetPackedArrayValue(const PackedArray*, u32 index);
 void ClearPackedArray(PackedArray*);
 CropSave* GetCropActorSave(ObjectFarm*);
@@ -162,9 +162,14 @@ bool IsCropFertilizerFull(const CropSave* plot) {
 }
 
 bool HasCropDriedOut(const CropSave* plot) {
+#ifdef AWL_HOST
+    if (plot->flags.Get(7)) {
+        u32 limit = GetCropDrynessLimit(CropItem(plot->seed)) * 9000;
+#else
     u32 itemStorage[sizeof(CropItem) / sizeof(u32)];
     if (GetPackedArrayValue(&plot->flags, 7)) {
         u32 limit = GetCropDrynessLimit(*ConstructCropItem(itemStorage, plot->seed)) * 9000;
+#endif
         return plot->progress7 >= limit;
     }
     return false;

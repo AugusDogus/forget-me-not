@@ -4,14 +4,21 @@
 #include "game/Random.h"
 #include "game/RoomActors.h"
 #include "game/RoomGroup.h"
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/SaveGame.h"
+#include "game/Scene.h"
+#endif
 
 struct ActorAction;
 
 extern "C" {
 extern DialogueTopic residentDialogueTopics[];
+#ifndef AWL_HOST
 extern u8* gEventManager;
 extern void* gSaveGame;
 extern void* gSceneController;
+#endif
 extern u8 showDialogueMoneyPanel;
 extern u8 residentDialogueBlocked;
 extern s32 residentDialogueEventId;
@@ -19,7 +26,9 @@ extern s32 residentDialogueEventId;
 u8 HasResidentSeenTopicLine(ResidentSave* resident, s32 topic, s32 index);
 void MarkResidentGreeted(ResidentSave*);
 void MarkResidentTopicLineSeen(ResidentSave*, s32 topic, s32 index);
+#ifndef AWL_HOST
 void IncrementResidentTalkCount(ResidentSave*);
+#endif
 void SetResidentDialogueArguments(s32 actor, s32 topic);
 s32 SelectResidentTopicLine(s32 actor, s32 topic, s32* bank, s32* message);
 void ResetEventScene(void* script);
@@ -34,9 +43,15 @@ static inline u32 RandomThreshold(const u32& low, const u32& high) {
 
 extern "C" s32 SelectResidentTimeGreeting(s32 actor, s32* bank, s32* message) {
     s32 result = -1;
+#ifdef AWL_HOST
+    s32 groupId = RoomInfo(gSceneController->currentMode).Group();
+    RoomGroup group(groupId);
+    if (!SavedResident(gSaveGame, actor)->greeted) {
+#else
     s32 groupId = RoomInfo(Field<s32>(gSceneController, 0x68)).Group();
     RoomGroup group(groupId);
     if (!Field<u8>(SavedResident(gSaveGame, actor), 0xD)) {
+#endif
         if (group.HasMember(actor)) {
             if (gClock->Hour() < 4) {
                 result = SelectResidentTopicLine(actor, 11, bank, message);
@@ -64,7 +79,11 @@ extern "C" s32 SelectResidentTimeGreeting(s32 actor, s32* bank, s32* message) {
 }
 
 static inline void RunDialogueEvent() {
+#ifdef AWL_HOST
+    ResetEventScene(&gEventManager->script);
+#else
     ResetEventScene(gEventManager + 0x60);
+#endif
     TryStartEventById(gEventManager, residentDialogueEventId, 0, 0);
 }
 
@@ -121,7 +140,11 @@ extern "C" s32 SelectResidentTopicLine(s32 actor, s32 topic, s32* bank, s32* mes
         u8 responses[] = {149, 152, 154, 156, 158, 160, 162, 164, 166, 168, 150};
         result = 432;
         *bank = 28;
+#ifdef AWL_HOST
+        *message = responses[gSaveGame->dialogueCounter.value];
+#else
         *message = responses[Field<s16>(gSaveGame, 0x29C72)];
+#endif
     } else {
         // The first three lines play once each. Pick repeats at random after that.
         initialCount = 0;

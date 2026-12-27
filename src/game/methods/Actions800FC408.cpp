@@ -2,14 +2,7 @@
 
 struct MessageFormat;
 
-struct TextBuffer {
-    virtual ~TextBuffer();
-    virtual u8* Allocate(u32 size);
-    virtual void Release(u8* data);
-
-    u32 capacity;
-    u8* data;
-};
+#include "game/TextBuffer.h"
 
 extern "C" {
 u8* WriteFormattedMessage(MessageFormat*, u8*, const u8*);

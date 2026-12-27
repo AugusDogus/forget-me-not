@@ -7,6 +7,9 @@
 #include "game/OrbitCamera.h"
 #include "game/ResourceArchive.h"
 #include "game/Task.h"
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#endif
 
 struct DialogTask;
 struct TextBuffer {
@@ -20,6 +23,7 @@ struct MessagePlayback : Message {
     TextBuffer text;
 };
 
+#ifndef AWL_HOST
 struct EventManager : Task {
     u8 fields4C[0x14];
     u8 script[0x4480];
@@ -31,6 +35,7 @@ struct EventManager : Task {
     ResourceArchive dialogue;
 };
 
+#endif
 struct QuantityMenu;
 
 struct QuantityState {
@@ -67,7 +72,9 @@ bool TryStartEventById(EventManager*, s32, s32, s32);
 void BeginOpeningAgcWindow(MenuFrame*);
 void UpdateAgcWindowTransition(MenuFrame*);
 void CloseResourceArchive(ResourceArchive*);
+#ifndef AWL_HOST
 extern void* gRuntimeState;
+#endif
 
 void ClearMessagePlaybackBuffer(MessagePlayback* playback) {
     ClearTextBuffer(&playback->text);
@@ -125,14 +132,23 @@ void UnloadChapterEventArchives(EventManager* manager) {
 }
 
 bool TryStartEventIfAllowed(EventManager* manager, s32 id, s32 first, s32 second) {
+#ifdef AWL_HOST
+    if (gRuntimeState->field3F0) {
+#else
     if (Field<u8>(gRuntimeState, 0x3F0)) {
+#endif
         return false;
     }
     return TryStartEventById(manager, id, first, second);
 }
 
+#ifdef AWL_HOST
+s32 ExecuteEventSceneCommand(EventInterpreter* event, s32 command) {
+    return DispatchEventCommand(event, command, NULL);
+#else
 void ExecuteEventSceneCommand(EventState* event, s32 command) {
     DispatchEventCommand(event, command, NULL);
+#endif
 }
 
 static inline void AdvanceEventFlags(EventFlags* flags) {

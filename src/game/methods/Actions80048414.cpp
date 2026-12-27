@@ -10,11 +10,19 @@ extern "C" {
 s32 ChangePlayerState(ObjectSyosakuState*, s32);
 void DisableFishingManager(FishingManager*);
 extern FishingManager* gFishingManager;
+#ifdef AWL_HOST
+bool IsDialogueWindowActive();
+#else
 extern DialogTask* gDialogTask;
+#endif
 extern GameClock* gClockAlias;
 
 void FinishFishingCatchMessage(ObjectSyosakuState* self) {
+#ifdef AWL_HOST
+    if (!IsDialogueWindowActive()) {
+#else
     if (Field<s32>(gDialogTask, 0x48) == 0) {
+#endif
         gClockAlias->running = true;
         DisableFishingManager(gFishingManager);
         ChangePlayerState(self, 0);

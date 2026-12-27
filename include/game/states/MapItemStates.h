@@ -3,6 +3,11 @@
 
 #include "game/State.h"
 
+#ifdef AWL_HOST
+#include "game/MapItemActor.h"
+struct MapItemStates : MapItemActor, TaskLinks {
+    explicit MapItemStates(s32 actor) : MapItemActor(actor), state(0) {}
+#else
 struct MapItemStates {
     struct ItemHandle {
         u32 field00;
@@ -17,6 +22,7 @@ struct MapItemStates {
     ItemHandle* handle;
     u8 field18[0xB8];
     ItemData* data;
+#endif
     s32 state;
 
     s32 fn_80008500();

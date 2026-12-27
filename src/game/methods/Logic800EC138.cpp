@@ -1,12 +1,17 @@
 #include "game/Agc.inl"
 #include "game/ConsoleElement.h"
 
+#ifdef AWL_HOST
+#include "game/MenuTab.h"
+#include "game/NumberPicker.h"
+#else
 template <class T, int Pass = 0> struct MenuDraw : DrawTask {
     MenuDraw(T* value) : owner(value) {}
 
     T* owner;
     virtual s32 Draw(u32);
 };
+#endif
 
 extern "C" {
 extern Point lbl_8034CE08;
@@ -16,6 +21,7 @@ extern Point defaultMenuLabelOffset;
 extern const u32 labelWhite, labelBlack, labelTransparent;
 }
 
+#ifndef AWL_HOST
 struct MenuTab : ConsoleElement {
     MenuTab();
     virtual ~MenuTab();
@@ -38,12 +44,29 @@ struct MenuTab : ConsoleElement {
     bool selected;
     MenuDraw<MenuTab> draw;
 };
+#endif
 
 MenuTab::MenuTab()
     : position(lbl_8034CE08), depth(500.0f), resource(NULL), group(NULL), root(0), index(0),
       selected(false), draw(this) {}
 
 MenuTab::~MenuTab() {}
+
+#ifdef AWL_HOST
+DrawTask* MenuTab::MarkerPass() { return &draw; }
+
+void MenuTab::SetPosition(const Point* point) {
+    position = *point;
+    group.SetPosition(point->x, point->y);
+}
+
+void MenuTab::GetPosition(Point* point) { *point = position; }
+
+void MenuTab::SetDepth(f32 value) {
+    depth = value;
+    group.position.z = value;
+}
+#endif
 
 void MenuTab::Set(Agc* data, u32 rootId, u32 indexId) {
     resource = data;
@@ -73,6 +96,30 @@ extern "C" void SelectMenuTab(MenuTabSelector* self, s32 index) {
     self->tabs[self->index].SetSelected(true);
 }
 
+#ifdef AWL_HOST
+NumberPicker::NumberPicker()
+    : icon(NULL), up(1, NULL, 0, 0, 0, NULL), down(1, NULL, 0, 0, 0, NULL), label(3),
+      position(lbl_8034CE10), depth(900.0f), width(0), current(0), maximum(0), minimum(0),
+      digits(0), enabled(0), centered(false), showIcon(false), arrows(this), text(this) {
+    SetupArrows();
+    label.SetColors(labelWhite, labelBlack);
+}
+
+NumberPicker::~NumberPicker() {}
+
+void NumberPicker::GetPosition(Point* output) { *output = position; }
+DrawTask* NumberPicker::MarkerPass() { return &arrows; }
+DrawTask* NumberPicker::TextPass() { return &text; }
+
+// Other recovered menus import the picker constructor under this name.
+struct MenuCursor : NumberPicker {
+    MenuCursor();
+    ~MenuCursor();
+};
+
+MenuCursor::MenuCursor() {}
+MenuCursor::~MenuCursor() {}
+#else
 struct MenuText {
     MenuText();
     virtual ~MenuText();
@@ -183,3 +230,4 @@ MenuCursor::MenuCursor()
 }
 
 MenuCursor::~MenuCursor() {}
+#endif

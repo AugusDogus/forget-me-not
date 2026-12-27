@@ -7,12 +7,19 @@ struct SpeakerEntry {
     s8 value;
 };
 
+#ifdef AWL_HOST
+#include "game/DialoguePrompt.h"
+#include "game/MessagePlayer.h"
+typedef ConversationWindow DialogueWindow;
+#else
 typedef void (*MessageCallback)(u32);
+typedef u8 DialogueWindow;
+#endif
 
 extern "C" {
 void CopyMessageTokens(u8*, const u8*, s32);
 const u8* GetDialogueSpeakerName(s32);
-void FormatAndStartDialogueMessage(u8*, u32, u32, s32, MessageCallback, u8);
+void FormatAndStartDialogueMessage(DialogueWindow*, u32, u32, s32, MessageCallback, u8);
 extern const SpeakerEntry lbl_80251A38[44];
 extern const SpeakerEntry lbl_80251A90[37];
 extern const u32 defaultDialogueTextColor;
@@ -39,6 +46,94 @@ static inline s32 ActorForSpeaker(s32 speaker) {
     return -1;
 }
 
+#ifdef AWL_HOST
+extern "C" {
+void BeginClosingAgcWindow(MenuFrame*);
+void UpdateChoiceMenu(ChoiceMenu*);
+void ResetMessageRevealTimer(MessagePlayer*);
+void ResetChoiceMenu(ChoiceMenu*);
+extern u32 padCopyStatus[];
+
+bool TryOpenDialogueWindow(void* window, s32 mode, s32 group, u32 index, s32 speaker,
+                           s32 y, u8 flags, MessageCallback callback) {
+    ConversationWindow* self = static_cast<ConversationWindow*>(window);
+    DialogContents& dialog = self->dialog;
+    if (dialog.status != DialogContents::Idle) {
+        return false;
+    }
+    dialog.status = DialogContents::Opening;
+    dialog.speakerName[0] = 0;
+    dialog.speaker = -1;
+    if (mode == 0) {
+        dialog.panel = &dialog.standard;
+        if (speaker == -1) {
+            speaker = SpeakerForBank(group);
+        }
+        if (speaker != 0) {
+            dialog.speaker = ActorForSpeaker(speaker);
+            CopyMessageTokens(dialog.speakerName, GetDialogueSpeakerName(dialog.speaker), 0);
+        }
+        dialog.color = defaultDialogueTextColor;
+        dialog.shadow = defaultDialogueShadowColor;
+    } else {
+        dialog.panel = &dialog.alternate;
+        speaker = -1;
+        dialog.color = lbl_8034BBBC;
+        dialog.shadow = lbl_8034BBC0;
+    }
+    dialog.y = y;
+    dialog.panel->x = -280.0f;
+    dialog.panel->y = dialog.y;
+    FormatAndStartDialogueMessage(self, group, index, speaker, callback, flags);
+    return true;
+}
+
+void CloseDialogueWindow(ConversationWindow* self) {
+    DialogContents& dialog = self->dialog;
+    if (dialog.status != DialogContents::Idle && dialog.status != DialogContents::Closing) {
+        dialog.status = DialogContents::Closing;
+        BeginClosingAgcWindow(dialog.panel);
+    }
+}
+
+bool UpdateMessageReveal(MessagePlayer* self) {
+    if (!self->locked) {
+        self->fast = (padCopyStatus[3] >> 8) & 1;
+    }
+    u32 now = GetFrameTime();
+    if (self->nextTick < now) {
+        self->nextTick = now + self->interval;
+        self->deferred = false;
+        const u8* cursor = self->cursor;
+        while (cursor) {
+            cursor = self->Step(cursor);
+        }
+    }
+    return false;
+}
+
+bool UpdateMessageChoice(MessagePlayer* self) {
+    UpdateChoiceMenu(&self->menu);
+    if (self->menu.IsIdle()) {
+        AdvanceMessagePage(self);
+    }
+    return false;
+}
+
+void ResetMessagePlayback(MessagePlayer* self) {
+    self->start = self->cursor = NULL;
+    self->visible = self->pageLength = 0;
+    self->deferred = false;
+    self->interval = 26;
+    DialogContents& dialog = self->window->dialog;
+    self->fast = self->locked = dialog.panel != &dialog.standard;
+    self->scroll = 0.0f;
+    self->callback = NULL;
+    ResetMessageRevealTimer(self);
+    ResetChoiceMenu(&self->menu);
+}
+}
+#else
 extern "C" bool TryOpenDialogueWindow(u8* self, s32 mode, s32 group, u32 index, s32 speaker, s32 y, u8 flags,
                             MessageCallback callback) {
     if (Field<s32>(self, 0x48) == 0) {
@@ -173,3 +268,4 @@ void ResetMessagePlayback(u8* self) {
     ResetChoiceMenu(self + 0xF0);
 }
 }
+#endif

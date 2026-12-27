@@ -2,6 +2,9 @@
 #include "dolphin/dvd.h"
 
 extern "C" {
+#ifdef AWL_HOST
+void AWLHostPoll();
+#endif
 void DCInvalidateRange(void* address, u32 length);
 s32 DVDConvertPathToEntrynum(const char* name);
 char* strcpy(char* dst, const char* src);
@@ -156,6 +159,9 @@ bool AramFile::WriteAsync(void* src, u32 size, s32 pos) {
 }
 
 bool AramFile::Busy() {
+#ifdef AWL_HOST
+    if (busy) AWLHostPoll();
+#endif
     return busy;
 }
 

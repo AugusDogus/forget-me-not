@@ -102,4 +102,8 @@ extern "C" s32 CheckOpponentEnclosureAtEdge(Board* self, BoardEdge* line, BoardT
     }
     // The opponent search expects an interior, border or shared line. Other types
     // leave r3 from the first OSReport call. The caller tests it only for zero.
+#ifdef AWL_HOST
+    // OSReport returns with vprintf's nonzero character count in r3.
+    return 1;
+#endif
 }

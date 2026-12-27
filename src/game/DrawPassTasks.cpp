@@ -46,6 +46,16 @@ static RestoreCullPass restoreCull;
 static TranslucentPass translucent;
 static RestoreViewportPass restoreViewport;
 
+#ifdef AWL_HOST
+// Native destructors have their own registration table, separate from the tasks.
+DrawTask* const* DrawPassTasks() {
+    static DrawTask* const passes[] = {
+        &projection, &restoreProjection, &disableCull, &restoreCull, &translucent, &restoreViewport
+    };
+    return passes;
+}
+#endif
+
 s32 ProjectionPass::Draw(u32) {
     return BeginPerspectiveDrawPass();
 }

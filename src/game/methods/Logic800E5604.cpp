@@ -2,6 +2,9 @@
 #include "dolphin/gx/GXGeometry.h"
 #include "dolphin/gx/GXImmediate.h"
 
+#ifdef AWL_HOST
+#include "game/AgcSprite.h"
+#else
 struct AgcSprite {
     virtual ~AgcSprite();
 
@@ -11,6 +14,7 @@ struct AgcSprite {
     AgcGroup group;
     AgcAnimation animation;
 };
+#endif
 
 extern "C" {
 u32 GetAgcSpriteFrameCount(AgcSprite* self) {

@@ -45,6 +45,12 @@ extern "C" u8 FindLinkedMapObjectContact(MapWorld*, s32* target, Vec* outPositio
         if (CurrentMap(gSceneController) != room || !(object->options & 2)) {
             continue;
         }
+#ifdef AWL_HOST
+        s32 actor = object->ContactActorId();
+        if (actor < 0) {
+            continue;
+        }
+#endif
 
         Vec result, facing;
         u32 contact;
@@ -85,8 +91,12 @@ extern "C" u8 FindLinkedMapObjectContact(MapWorld*, s32* target, Vec* outPositio
                         break;
                     }
                     }
+#ifdef AWL_HOST
+                    *target = actor;
+#else
                     MapObjectPose* pose = static_cast<LinkedMapObject*>(object)->pose;
                     *target = Field<s32>(Field<void*>(pose, 0x14), 4);
+#endif
                     CopyVector(outPosition, &position);
                     CopyVector(outHeading, &heading);
                     return 1;

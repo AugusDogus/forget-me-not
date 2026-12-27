@@ -6,6 +6,19 @@
 #include "game/Random.h"
 #include "game/VectorMath.h"
 
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/FrameEvents.h"
+#include "game/ResidentSlot.h"
+#include "game/SaveGame.h"
+#include "game/states/VariantMotionStates.h"
+typedef PetPose ActorPath;
+typedef SaveGame VariantSave;
+// Retain the original destructor symbol used by the secondary vtable entries.
+struct VariantTask : VariantMotionStates {
+    virtual ~VariantTask();
+};
+#else
 struct EventTarget {
     virtual ~EventTarget() {}
 
@@ -48,7 +61,7 @@ struct ActorPath {
     s32 heading;
     s32 targetHeading;
     s32 tracking;
-    s32 trackedId;
+    s32 field50;
     bool hidden;
 
     ~ActorPath();
@@ -119,23 +132,23 @@ struct VariantCache {
 };
 
 struct VariantTask : PositionedActor, Task {
-    s32 actorId;
+    s32 id;
     PathModel* model;
     PathCollision collision;
     bool persistent;
     u8 fieldFD[0x188 - 0xFD];
-    ActorPath path;
-    s32 stateIndex;
-    s32 previous;
-    u32 affinity;
+    ActorPath status;
+    s32 state;
+    s32 field64;
+    u32 field68;
     u32 counter;
     u32 limit;
     u32 elapsed;
     u32 duration;
     bool field1FC;
     bool field1FD;
-    bool busy;
-    GameTime timer;
+    bool field1FE;
+    GameTime time;
 
     virtual ~VariantTask();
     virtual s32 Tick(u32);
@@ -147,40 +160,60 @@ struct VariantTask : PositionedActor, Task {
     virtual void OnEvent(void*);
 
     void Save(VariantRecord* out) const {
-        out->path = path;
-        out->state = stateIndex;
-        out->previous = previous;
-        out->affinity = affinity;
+        out->path = status;
+        out->state = state;
+        out->previous = field64;
+        out->affinity = field68;
         out->counter = counter;
         out->limit = limit;
         out->field7C = field1FD;
         out->elapsed = elapsed;
         out->duration = duration;
-        out->timer = timer;
-        out->field7D = busy;
+        out->timer = time;
+        out->field7D = field1FE;
         out->field88 = field1FC;
     }
 };
 
 extern GameTime* gClock;
+#endif
+
 extern "C" {
+#ifndef AWL_HOST
 extern VariantCache* gRuntimeState;
 extern VariantSave* gSaveGame;
-extern void* gIconManager;
 extern u8* gEventManager;
+#endif
+extern void* gIconManager;
 extern StateEntry<VariantTask, 5, s32 (VariantTask::*)(s32)> lbl_802C6CE0[];
 u8 IsActorControlledByEvent(void*, s32);
 f32 GetCharacterModelHeight(s32);
 void CreateObjectIconForRoom(void*, s32, s32, const Vec*, s32, f32, f32);
 s32 FindNearestActorByGroup(ActorPath*, u8*, f32*, s32);
 bool CanCatReachTarget(VariantTask*);
+#ifdef AWL_HOST
+s32 ClassifyCatTargetDistance(VariantTask*, f32, bool);
+#else
 s32 ClassifyCatTargetDistance(VariantTask*, s32, f32);
+#endif
 void SelectCatAffinityMotion(VariantTask*);
 void SetPetMotionState(VariantTask*, s32, u32, u32);
 }
 
+#ifdef AWL_HOST
+VariantTask::~VariantTask() {}
+
+extern "C" s32 CalculateActorPathHeading(PetPose*, Vec);
+static inline void SetDirection(PetPose& pose, Vec value) {
+    pose.direction = value;
+    pose.angle = CalculateActorPathHeading(&pose, value);
+}
+#define SET_DIRECTION(pose, value) SetDirection(pose, value)
+#else
+#define SET_DIRECTION(pose, value) (pose).SetDirection(value)
+
 VariantTask::~VariantTask() {
-    u8 index = actorId != 41;
+    u8 index = id != 41;
     model->Release();
     collision.Detach();
     if (persistent)
@@ -190,86 +223,99 @@ VariantTask::~VariantTask() {
     GameTime now = *gClock;
     gRuntimeState->lastUpdate = now;
 }
+#endif
 
 extern "C" {
 s32 PrepareCatActorDraw(VariantTask* self) {
     Vec minimum = {-1.0f, 0.0f, -1.0f};
     Vec maximum = {1.0f, 2.0f, 1.0f};
+#ifdef AWL_HOST
+    if (IsActorControlledByEvent(&gEventManager->script, self->model->id))
+        return 0;
+    if (self->model->Update(&self->status.position, &self->status.direction, &minimum, &maximum, 0.0f))
+#else
     if (IsActorControlledByEvent(gEventManager + 0x60, self->model->id))
         return 0;
-    if (self->model->Prepare(self->path.position, self->path.direction, &minimum, &maximum, 0.0f) ==
+    if (self->model->Prepare(self->status.position, self->status.direction, &minimum, &maximum, 0.0f) ==
         true)
+#endif
         gTasks->DrawQueue::Register(self, 0x2003);
     return 0;
 }
 
 bool CanPetContinueMotionNearPlayer(VariantTask* self) {
-    if (self->busy == true)
+    if (self->field1FE == true)
         return true;
     f32 distance = 25.0f;
     u8 mask = 0x1B;
-    s32 actor = FindNearestActorByGroup(&self->path, &mask, &distance, self->actorId);
+    s32 actor = FindNearestActorByGroup(&self->status, &mask, &distance, self->id);
     if (actor == -1)
         return true;
 
-    self->path.trackedId = actor;
+    self->status.field50 = actor;
     distance = SquareRoot(distance);
-    Vec point = self->path.Position();
+    Vec point = self->status.Position();
     const Vec& actorPosition = gSaveGame->positions[actor];
     Vec target = actorPosition;
     Vec delta;
     PSVECSubtract(&target, &point, &delta);
     Vec previous;
-    previous = self->path.Direction();
-    self->path.SetDirection(delta);
+    previous = self->status.Direction();
+    SET_DIRECTION(self->status, delta);
     if (actor == 0) {
-        if (self->affinity < 50 || !CanCatReachTarget(self)) {
-            self->path.SetDirection(previous);
+        if (self->field68 < 50 || !CanCatReachTarget(self)) {
+            SET_DIRECTION(self->status, previous);
             return true;
         }
+#ifdef AWL_HOST
+        switch (ClassifyCatTargetDistance(self, distance, true)) {
+#else
         switch (ClassifyCatTargetDistance(self, 1, distance)) {
+#endif
         case 2:
             break;
         case 0:
             SelectCatAffinityMotion(self);
-            self->busy = true;
+            self->field1FE = true;
             return false;
         case 1:
             SetPetMotionState(self, 32, 4, 6);
-            self->busy = true;
+            self->field1FE = true;
             return false;
         }
     }
-    self->path.SetDirection(previous);
+    SET_DIRECTION(self->status, previous);
     return true;
 }
+
+#undef SET_DIRECTION
 
 void SetPetMotionState(VariantTask* self, s32 next, u32 minimum, u32 maximum) {
     if (next == 35)
         return;
-    self->timer = *gClock;
-    self->timer.AddMinutes(minimum + NextRandom() % (maximum - minimum + 1));
-    self->previous = self->stateIndex;
-    self->stateIndex = next;
-    self->busy = false;
-    if (self->previous != self->stateIndex)
-        (self->*lbl_802C6CE0[self->stateIndex].enter)(19);
+    self->time = *gClock;
+    self->time.AddMinutes(minimum + NextRandom() % (maximum - minimum + 1));
+    self->field64 = self->state;
+    self->state = next;
+    self->field1FE = false;
+    if (self->field64 != self->state)
+        (self->*lbl_802C6CE0[self->state].enter)(19);
 }
 
 void ShowPetReaction(VariantTask* self, s32 type, f32 offset) {
     VariantSave* data = gSaveGame;
-    f32 height = offset + GetCharacterModelHeight(self->actorId);
-    CreateObjectIconForRoom(gIconManager, type, data->rooms[self->actorId], &data->positions[self->actorId], 1,
+    f32 height = offset + GetCharacterModelHeight(self->id);
+    CreateObjectIconForRoom(gIconManager, type, data->rooms[self->id], &data->positions[self->id], 1,
                 height, 1.0f);
     if (type == 3) {
-        if (self->affinity)
-            --self->affinity;
+        if (self->field68)
+            --self->field68;
     } else if (type == 1) {
-        if (self->affinity < 100)
-            ++self->affinity;
+        if (self->field68 < 100)
+            ++self->field68;
     } else if (type == 0) {
-        if (self->affinity < 99)
-            self->affinity += 2;
+        if (self->field68 < 99)
+            self->field68 += 2;
     }
 }
 }

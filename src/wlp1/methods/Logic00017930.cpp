@@ -1,3 +1,96 @@
+#ifdef AWL_HOST
+#include "game/Agc.inl"
+#include "game/FrameEvents.h"
+#include "game/SaveGame.h"
+#include "wlp1/ShopTabs.h"
+
+extern "C" {
+void ConfigureConsoleItem(ConsoleItem*, Agc*, u16, u16, u8, AgcFrame*);
+void SetConsoleItemFirstOverlay(ConsoleItem*, s32);
+void ConfigureIconElement(IconElement*, Agc*, u16, u16, u8, AgcFrame*);
+void SetConsoleItemMovement(ConsoleItem*, bool, f32);
+}
+
+static void SetSprite(ConsoleItem& item, u32 index, AgcFrame* frame) {
+    const AgcKey& key = frameKeys_Wlp1_11DC.entries[index];
+    ConfigureConsoleItem(&item, &registerGraphics, key.root, key.group, key.frame, frame);
+}
+
+static void SetArrow(IconElement& arrow, u32 index, u32 position) {
+    const AgcKey& key = frameKeys_Wlp1_11DC.entries[index];
+    ConfigureIconElement(&arrow, &registerGraphics, key.root, key.group, key.frame, NULL);
+    Register::Place(arrow, position);
+}
+
+extern "C" void InitializeShopMenuLayout(ShopMenu* self) {
+    AgcFrame frame(&registerGraphics);
+    SetSprite(self->background, 0, NULL);
+    self->background.SetDepth(1000.0f);
+
+    ConsoleItem* captions[] = {&self->frame, &self->mask, &self->highlight};
+    ConsoleItem* commands[] = {&self->first, &self->second, &self->third};
+    MoneyCounter* counters[] = {&self->money, &self->price, &self->total};
+    for (int i = 0; i < 3; ++i) {
+        SetSprite(*captions[i], 16 + i, NULL);
+        Register::Place(*captions[i], 6 + i);
+    }
+    for (int i = 0; i < 3; ++i) {
+        SetSprite(*commands[i], 19 + i, &frame);
+        commands[i]->SetDepth(900.0f);
+        SetConsoleItemFirstOverlay(commands[i], 1);
+    }
+    SetArrow(self->left, 29, 13);
+    SetArrow(self->right, 30, 14);
+    SetSprite(self->picture, 22, &frame);
+    self->picture.SetDepth(900.0f);
+    for (int i = 0; i < 3; ++i) {
+        Register::Place(*counters[i], 3 + i);
+        counters[i]->visible = false;
+    }
+    const AgcKey& tab = frameKeys_Wlp1_11DC.entries[23];
+    for (int i = 0; i < 3; ++i) {
+        self->tabs[i].Set(&registerGraphics, tab.root, tab.group + i * 2);
+        self->tabs[i].SetDepth(900.0f);
+    }
+
+    Point position = Register::Position(15);
+    const AgcKey& key = frameKeys_Wlp1_11DC.entries[31];
+    SetNumberPickerIcon(&self->picker, &registerGraphics, key.root, key.group, key.frame);
+    self->picker.centered = true;
+    self->picker.SetPosition(&position);
+    self->picker.SetDepth(800.0f);
+
+    const Point grid = Register::Position(1);
+    for (int i = 0; i < 32; ++i) {
+        Point cell = {grid.x + 24.0f + (i % 8) * 48, grid.y + 24.0f + (i / 8) * 48};
+        self->icons[i].SetPosition(&cell);
+        self->icons[i].SetDepth(900.0f);
+        self->icons[i].showBackground = false;
+    }
+    self->cursor.SetDepth(660.0f);
+    SetConsoleItemMovement(&self->cursor, true, 0.3f);
+
+    if (gSaveGame->eventFlags.completed.Test(0x135)) {
+        self->Find(34)->widget = &self->first;
+    }
+    self->Find(35)->widget = &self->second;
+    self->Find(36)->widget = &self->third;
+    for (int i = 0; i < 3; ++i) {
+        self->Find(40 + i)->widget = captions[i];
+        self->Find(37 + i)->widget = &self->tabs[i];
+    }
+    ShopButton* cells = self->Find(0);
+    for (int i = 0; i < 32; ++i) {
+        cells[i].widget = &self->icons[i];
+    }
+    self->current = cells;
+
+    GameClock* clock = GameClock::Instance();
+    self->year = self->lastYear = clock->Year();
+    self->season = self->lastSeason = clock->Season();
+    self->day = self->lastDay = clock->Day();
+}
+#else
 #include "game/Directions.h"
 #include "game/Field.h"
 #include "game/FrameEvents.h"
@@ -265,3 +358,4 @@ extern "C" void InitializeShopMenuLayout(u8* self) {
     Field<u32>(self, 0x79A8) = Field<u32>(self, 0x799C);
     Field<u32>(self, 0x79AC) = Field<u32>(self, 0x79A0);
 }
+#endif

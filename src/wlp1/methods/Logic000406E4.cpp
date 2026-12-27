@@ -7,11 +7,15 @@
 #include "wlp1/MoviePlayer.h"
 
 extern SceneController* gSceneController;
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#else
 extern void* gSaveGame;
+#endif
 
 namespace ConsoleMovie {
 struct GameState {
-    u32 field00;
+    void* vtable;
     Transition next;
 };
 
@@ -51,7 +55,11 @@ Dream::Dream() {
     MuteMapAudioForMenu();
     gScreenEffects->Start(2);
     const char* path;
+#ifdef AWL_HOST
+    s32 dreamType = gSaveGame->player.dreamType;
+#else
     s32 dreamType = Field<s32>(gSaveGame, 0x11CE8);
+#endif
     switch (dreamType) {
     case 1:
     default:

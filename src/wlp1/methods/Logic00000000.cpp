@@ -4,6 +4,20 @@
 #include "game/Memory.h"
 #include "game/Scene.h"
 #include "game/Virtual.h"
+#ifdef AWL_HOST
+#include "game/FileUpdater.h"
+#include "sdk/modules.h"
+#include "sdk/world.h"
+#include "wlp1/Calendar.h"
+#include "wlp1/CardMenu.h"
+#include "wlp1/CookingMenu.h"
+#include "wlp1/OrderScreen.h"
+#include "wlp1/SystemScene.h"
+#include "wlp1/ShopMenu.h"
+#include "wlp1/StallMenu.h"
+#include "wlp1/ToolShelf.h"
+#include "wlp1/StorageWindow.h"
+#endif
 
 struct ConsoleResult {
     s32 current, next, status;
@@ -55,7 +69,11 @@ struct StorageInterface : virtual StorageBody {
 };
 
 template <int State, int Size>
+#ifdef AWL_HOST
+struct StoragePage : StorageInterface, VirtualPrefix<Size - 0x4E24> {
+#else
 struct StoragePage : StorageInterface, VirtualPrefix<Size - sizeof(StorageInterface)> {
+#endif
     StoragePage();
     virtual ~StoragePage();
 };
@@ -76,6 +94,12 @@ template <int State, int Size> struct SystemPage : ConsoleTask {
 inline void RegisterPage(ConsoleTask* page) {
     gTasks->Register(reinterpret_cast<Task*>(page), 0xE001);
 }
+
+#ifdef AWL_HOST
+inline void RegisterPage(Task* page) {
+    gTasks->Register(page, 0xE001);
+}
+#endif
 
 template <class T> inline void ReleasePage(T*& page) {
     if (page != NULL) {
@@ -109,8 +133,16 @@ void ReleaseStoreShelfMenuResources();
 void ReleaseToolShelfResources();
 u8 GetSeedShelfResult(ConsoleTask*, ConsoleResult*);
 u8 PollRucksackMenuResult(ConsoleTask*, ConsoleResult*);
+#ifdef AWL_HOST
+u8 PollStorageWindowResult(StorageWindow&, ConsoleResult*);
+#else
 u8 PollStorageWindowResult(StorageBody&, ConsoleResult*);
+#endif
+#ifdef AWL_HOST
+u8 GetToolShelfResult(ToolShelf*, ShelfResult*);
+#else
 u8 GetToolShelfResult(ConsoleTask*, ConsoleResult*);
+#endif
 void LoadCardMenuGraphics();
 void LoadAssetsMenuGraphics();
 void LoadCalendarGraphics(u32 season);
@@ -133,30 +165,101 @@ void ReleaseTitleScreenAssets();
 extern SceneController* gSceneController;
 }
 
+#ifdef AWL_HOST
+struct FoodStockRoomScene : Scene {
+#else
 struct FoodStockRoomScene : ConsoleBase {
+#endif
     FoodStockRoomScene(s32 scene, s32 mode);
     virtual ~FoodStockRoomScene();
     virtual s32 Leave();
     u8 Select(s32 state);
 
+#ifdef AWL_HOST
+    FoodStockPage* food;
+#else
     StoragePage<2, 0x4E24>* food;
+#endif
+#ifdef AWL_HOST
+    ShopMenu* registerPage;
+    CropPage* cropShipment;
+#else
     ConsolePage<3, 0x79F0>* registerPage;
     StoragePage<4, 0x51E4>* cropShipment;
+#endif
+#ifdef AWL_HOST
+    DairyPage* dairyShipment;
+    OrderChoices::OrderMenu* order;
+    BarnMenu* feedBox;
+#else
     StoragePage<5, 0x50CC>* dairyShipment;
     ConsolePage<6, 0x47D4>* order;
     ConsolePage<7, 0x1BCC>* feedBox;
+#endif
     s32 mode, active;
     ConsoleResult foodResult;
+#ifndef AWL_HOST
     ConsoleResult registerPageResult;
+#endif
     ConsoleResult cropShipmentResult;
     ConsoleResult dairyShipmentResult;
+#ifndef AWL_HOST
     ConsoleResult orderResult;
     ConsoleResult feedBoxResult;
+#endif
 };
 
+#ifdef AWL_HOST
+Scene* CreateFoodStockRoomScene(s32 scene, s32 mode) {
+    return new ("RelocationConsole.cpp", 96 + scene - 0x13) FoodStockRoomScene(scene, mode);
+}
+
+s32 FoodStockRoomScene::Leave() {
+    bool finished = false;
+    s32 next = 0x20;
+    if (food && PollStorageWindowResult(*food, &foodResult)) {
+        ReleasePage(food);
+        finished = true;
+        next = foodResult.next;
+    }
+    if (registerPage && registerPage->finished) {
+        next = registerPage->result.next;
+        ReleasePage(registerPage);
+        finished = true;
+    }
+    if (cropShipment && PollStorageWindowResult(*cropShipment, &cropShipmentResult)) {
+        ReleasePage(cropShipment);
+        finished = true;
+        next = cropShipmentResult.next;
+    }
+    if (dairyShipment && PollStorageWindowResult(*dairyShipment, &dairyShipmentResult)) {
+        ReleasePage(dairyShipment);
+        finished = true;
+        next = dairyShipmentResult.next;
+    }
+    if (order && order->finished) {
+        next = order->next.mode;
+        ReleasePage(order);
+        finished = true;
+    }
+    if (feedBox && feedBox->finished) {
+        next = feedBox->next;
+        ReleasePage(feedBox);
+        finished = true;
+    }
+    if (finished && Select(next)) gSceneController->Return();
+    return 0;
+}
+#endif
+
 FoodStockRoomScene::FoodStockRoomScene(s32 scene, s32 mode)
+#ifdef AWL_HOST
+    : Scene(scene), food(NULL), registerPage(NULL), cropShipment(NULL), dairyShipment(NULL),
+      order(NULL), feedBox(NULL) {
+#else
     : ConsoleBase(scene), food(NULL), registerPage(NULL), cropShipment(NULL), dairyShipment(NULL),
       order(NULL), feedBox(NULL) {
+#endif
     switch (mode) {
     case 0:
         Select(2);
@@ -201,37 +304,61 @@ u8 FoodStockRoomScene::Select(s32 state) {
     switch (state) {
     case 2:
         LoadFoodStorageMenuResources();
+#ifdef AWL_HOST
+        food = new ("SceneConsoleFoodStockRoom.cpp", 0xE7) FoodStockPage;
+#else
         food = new ("SceneConsoleFoodStockRoom.cpp", 0xE7) StoragePage<2, 0x4E24>;
+#endif
         RegisterPage(food);
         active = 2;
         break;
     case 3:
         LoadShopMenuResources();
+#ifdef AWL_HOST
+        registerPage = new ("SceneConsoleFoodStockRoom.cpp", 0xEE) ShopMenu;
+#else
         registerPage = new ("SceneConsoleFoodStockRoom.cpp", 0xEE) ConsolePage<3, 0x79F0>;
+#endif
         RegisterPage(registerPage);
         active = 3;
         break;
     case 4:
         LoadCropShipmentMenuResources();
+#ifdef AWL_HOST
+        cropShipment = new ("SceneConsoleFoodStockRoom.cpp", 0xF5) CropPage;
+#else
         cropShipment = new ("SceneConsoleFoodStockRoom.cpp", 0xF5) StoragePage<4, 0x51E4>;
+#endif
         RegisterPage(cropShipment);
         active = 4;
         break;
     case 5:
         LoadDairyShipmentMenuResources();
+#ifdef AWL_HOST
+        dairyShipment = new ("SceneConsoleFoodStockRoom.cpp", 0xFC) DairyPage;
+#else
         dairyShipment = new ("SceneConsoleFoodStockRoom.cpp", 0xFC) StoragePage<5, 0x50CC>;
+#endif
         RegisterPage(dairyShipment);
         active = 5;
         break;
     case 6:
         LoadOrderMenuResources();
+#ifdef AWL_HOST
+        order = new ("SceneConsoleFoodStockRoom.cpp", 0x103) OrderChoices::OrderMenu;
+#else
         order = new ("SceneConsoleFoodStockRoom.cpp", 0x103) ConsolePage<6, 0x47D4>;
+#endif
         RegisterPage(order);
         active = 6;
         break;
     case 7:
         LoadStallMenuGraphics();
+#ifdef AWL_HOST
+        feedBox = new ("SceneConsoleFoodStockRoom.cpp", 0x10A) BarnMenu;
+#else
         feedBox = new ("SceneConsoleFoodStockRoom.cpp", 0x10A) ConsolePage<7, 0x1BCC>;
+#endif
         RegisterPage(feedBox);
         active = 7;
         break;
@@ -241,7 +368,11 @@ u8 FoodStockRoomScene::Select(s32 state) {
     return 0;
 }
 
+#ifdef AWL_HOST
+struct ToolRoomScene : Scene {
+#else
 struct ToolRoomScene : ConsoleBase {
+#endif
     ToolRoomScene(s32 scene, s32 mode);
     virtual ~ToolRoomScene();
     virtual s32 Leave();
@@ -250,21 +381,45 @@ struct ToolRoomScene : ConsoleBase {
     ConsolePage<8, 0x2224>* seedShelf;
     ConsolePage<9, 0x5884>* cropOut;
     ConsolePage<10, 0x5F54>* seedIn;
+#ifdef AWL_HOST
+    ShelfPage* storeShelf;
+#else
     StoragePage<11, 0x4F3C>* storeShelf;
+#endif
+#ifdef AWL_HOST
+    ToolShelf* toolShelf;
+    EffectManager* tool;
+#else
     ConsolePage<12, 0x1958>* toolShelf;
     ConsoleTool* tool;
+#endif
     s32 mode, active;
     ConsoleResult seedShelfResult;
     ConsoleResult cropOutResult;
     ConsoleResult seedInResult;
     ConsoleResult storeShelfResult;
+#ifdef AWL_HOST
+    ShelfResult toolShelfResult;
+#else
     ConsoleResult toolShelfResult;
+#endif
 };
 
+#ifdef AWL_HOST
+Scene* CreateToolRoomScene(s32 scene, s32 mode) {
+    return new ("RelocationConsole.cpp", 102 + mode) ToolRoomScene(scene, mode);
+}
+#endif
+
 ToolRoomScene::ToolRoomScene(s32 scene, s32 mode)
+#ifdef AWL_HOST
+    : Scene(scene), seedShelf(NULL), cropOut(NULL), seedIn(NULL), storeShelf(NULL),
+      toolShelf(NULL), tool(AwlCreateWorldEffects()) {
+#else
     : ConsoleBase(scene), seedShelf(NULL), cropOut(NULL), seedIn(NULL), storeShelf(NULL),
       toolShelf(NULL) {
     tool = new ("SceneConsoleToolRoom.cpp", 0x23) ConsoleTool;
+#endif
     switch (mode) {
     case 0:
         Select(8);
@@ -292,7 +447,11 @@ ToolRoomScene::~ToolRoomScene() {
     ReleasePage(seedIn);
     ReleasePage(storeShelf);
     ReleasePage(toolShelf);
+#ifdef AWL_HOST
+    AwlDestroyWorldEffects(tool);
+#else
     ReleasePage(tool);
+#endif
 }
 
 s32 ToolRoomScene::Leave() {
@@ -356,13 +515,21 @@ u8 ToolRoomScene::Select(s32 state) {
         break;
     case 11:
         LoadStoreShelfMenuResources();
+#ifdef AWL_HOST
+        storeShelf = new ("SceneConsoleToolRoom.cpp", 0xDF) ShelfPage;
+#else
         storeShelf = new ("SceneConsoleToolRoom.cpp", 0xDF) StoragePage<11, 0x4F3C>;
+#endif
         RegisterPage(storeShelf);
         active = 11;
         break;
     case 12:
         LoadToolShelfGraphics();
+#ifdef AWL_HOST
+        toolShelf = new ("SceneConsoleToolRoom.cpp", 0xE6) ToolShelf;
+#else
         toolShelf = new ("SceneConsoleToolRoom.cpp", 0xE6) ConsolePage<12, 0x1958>;
+#endif
         RegisterPage(toolShelf);
         active = 12;
         break;
@@ -372,30 +539,104 @@ u8 ToolRoomScene::Select(s32 state) {
     return 0;
 }
 
+#ifdef AWL_HOST
+struct LivingScene : Scene {
+#else
 struct LivingScene : ConsoleBase {
+#endif
     LivingScene(s32 scene, s32 mode);
     virtual ~LivingScene();
     virtual s32 Leave();
     u8 Select(s32 state);
 
     ConsolePage<17, 0xC80>* alarm;
+#ifdef AWL_HOST
+    CalendarScreen* calendar;
+#else
     ConsolePage<16, 0x2EF4>* calendar;
+#endif
     ConsolePage<15, 0x3BAC>* assets;
+#ifdef AWL_HOST
+    Task* save;
+    Task* television;
+#else
     ConsolePage<13, 0x31E0>* save;
     ConsolePage<30, 0x2C0>* television;
+#endif
     ConsolePage<18, 0x597C>* breed;
+#ifdef AWL_HOST
+    GplResource* channel;
+#else
     s32 channel;
+#endif
     s32 mode, active;
     ConsoleResult alarmResult;
+#ifdef AWL_HOST
+    CalendarResult calendarResult;
+#else
     ConsoleResult calendarResult;
+#endif
     ConsoleResult assetsResult;
+#ifdef AWL_HOST
+    ConsoleMovie::Transition saveResult;
+#else
     ConsoleResult saveResult;
+#endif
     ConsoleResult televisionResult;
     ConsoleResult breedResult;
 };
 
+#ifdef AWL_HOST
+Scene* CreateLivingRoomScene(s32 scene, s32 mode) {
+    return new ("RelocationConsole.cpp", 108 + scene - 0x1F) LivingScene(scene, mode);
+}
+
+extern "C" {
+u8 GetAlarmMenuResult(void*, ConsoleResult*);
+u8 GetAssetsMenuResult(void*, ConsoleResult*);
+bool GetCardMenuResult(Task*, ConsoleMovie::Transition*);
+bool PollRoomTelevisionResult(Task*, ConsoleResult*);
+void OnConsoleSceneExit();
+}
+
+s32 LivingScene::Leave() {
+    const s32* next = NULL;
+    if (alarm && GetAlarmMenuResult(alarm, &alarmResult)) {
+        ReleasePage(alarm);
+        next = &alarmResult.next;
+    }
+    if (calendar && GetCalendarResult(calendar, &calendarResult)) {
+        ReleasePage(calendar);
+        next = &calendarResult.next;
+    }
+    if (assets && GetAssetsMenuResult(assets, &assetsResult)) {
+        ReleasePage(assets);
+        next = &assetsResult.next;
+    }
+    if (save && GetCardMenuResult(save, &saveResult)) {
+        ReleasePage(save);
+        next = &saveResult.mode;
+        OnConsoleSceneExit();
+    }
+    if (television && PollRoomTelevisionResult(television, &televisionResult)) {
+        ReleasePage(television);
+        next = &televisionResult.next;
+    }
+    if (breed && PollRucksackMenuResult(breed, &breedResult)) {
+        ReleasePage(breed);
+        next = &breedResult.next;
+    }
+    if (next && Select(*next)) gSceneController->Return();
+    return 0;
+}
+#endif
+
 LivingScene::LivingScene(s32 scene, s32 mode)
+#ifdef AWL_HOST
+    : Scene(scene), alarm(NULL), calendar(NULL), assets(NULL), save(NULL), television(NULL),
+#else
     : ConsoleBase(scene), alarm(NULL), calendar(NULL), assets(NULL), save(NULL), television(NULL),
+#endif
       breed(NULL), channel(0) {
     switch (mode) {
     case 0:
@@ -440,7 +681,11 @@ u8 LivingScene::Select(s32 state) {
     switch (state) {
     case 13:
         LoadCardMenuGraphics();
+#ifdef AWL_HOST
+        save = CreateCardSaveMenu("SceneConsoleLiving.cpp", 0xEE);
+#else
         save = new ("SceneConsoleLiving.cpp", 0xEE) ConsolePage<13, 0x31E0>;
+#endif
         RegisterPage(save);
         active = 13;
         break;
@@ -452,7 +697,11 @@ u8 LivingScene::Select(s32 state) {
         break;
     case 16:
         LoadCalendarGraphics(gClock->Season());
+#ifdef AWL_HOST
+        calendar = new ("SceneConsoleLiving.cpp", 0xFC) CalendarScreen;
+#else
         calendar = new ("SceneConsoleLiving.cpp", 0xFC) ConsolePage<16, 0x2EF4>;
+#endif
         RegisterPage(calendar);
         active = 16;
         break;
@@ -464,7 +713,11 @@ u8 LivingScene::Select(s32 state) {
         break;
     case 30:
         LoadRoomTelevisionResources();
+#ifdef AWL_HOST
+        television = AwlCreateRoomTelevision(channel);
+#else
         television = new ("SceneConsoleLiving.cpp", 0x121) ConsolePage<30, 0x2C0>(channel);
+#endif
         RegisterPage(television);
         active = 30;
         break;
@@ -480,21 +733,62 @@ u8 LivingScene::Select(s32 state) {
     return 0;
 }
 
+#ifdef AWL_HOST
+struct KitchenScene : Scene {
+#else
 struct KitchenScene : ConsoleBase {
+#endif
     KitchenScene(s32 scene, s32 mode);
     virtual ~KitchenScene();
     virtual s32 Leave();
     u8 Select(s32 state);
 
+#ifdef AWL_HOST
+    RefrigeratorPage* refrigerator;
+    CookingMenu* cooking;
+#else
     StoragePage<19, 0x4E24>* refrigerator;
     ConsolePage<20, 0x5F20>* cooking;
+#endif
     s32 mode, active;
     ConsoleResult refrigeratorResult;
+#ifdef AWL_HOST
+    MenuTransition cookingResult;
+#else
     ConsoleResult cookingResult;
+#endif
 };
 
+#ifdef AWL_HOST
+Scene* CreateKitchenScene(s32 scene, s32 mode) {
+    return new ("RelocationConsole.cpp", 113 + mode) KitchenScene(scene, mode);
+}
+
+s32 KitchenScene::Leave() {
+    bool finished = false;
+    s32 next = 0x20;
+    if (refrigerator && PollStorageWindowResult(*refrigerator, &refrigeratorResult)) {
+        ReleasePage(refrigerator);
+        finished = true;
+        next = refrigeratorResult.next;
+    }
+    if (cooking && cooking->closing) {
+        cookingResult = cooking->transition;
+        ReleasePage(cooking);
+        finished = true;
+        next = cookingResult.destination;
+    }
+    if (finished && Select(next)) gSceneController->Return();
+    return 0;
+}
+#endif
+
 KitchenScene::KitchenScene(s32 scene, s32 mode)
+#ifdef AWL_HOST
+    : Scene(scene), refrigerator(NULL), cooking(NULL) {
+#else
     : ConsoleBase(scene), refrigerator(NULL), cooking(NULL) {
+#endif
     switch (mode) {
     case 1:
         Select(20);
@@ -519,13 +813,21 @@ u8 KitchenScene::Select(s32 state) {
     switch (state) {
     case 19:
         LoadRefrigeratorMenuResources();
+#ifdef AWL_HOST
+        refrigerator = new ("SceneConsoleKitchen.cpp", 0x85) RefrigeratorPage;
+#else
         refrigerator = new ("SceneConsoleKitchen.cpp", 0x85) StoragePage<19, 0x4E24>;
+#endif
         RegisterPage(refrigerator);
         active = 19;
         break;
     case 20:
         LoadCookingMenuResources();
+#ifdef AWL_HOST
+        cooking = new ("SceneConsoleKitchen.cpp", 0x8C) CookingMenu;
+#else
         cooking = new ("SceneConsoleKitchen.cpp", 0x8C) ConsolePage<20, 0x5F20>;
+#endif
         RegisterPage(cooking);
         active = 20;
         break;
@@ -535,6 +837,7 @@ u8 KitchenScene::Select(s32 state) {
     return 0;
 }
 
+#ifndef AWL_HOST
 struct SystemScene : ConsoleBase {
     SystemScene(s32 scene, s32 mode);
     virtual ~SystemScene();
@@ -555,9 +858,14 @@ struct SystemScene : ConsoleBase {
     ConsoleResult saveResult;
     ConsoleResult staffResult;
 };
+#endif
 
 SystemScene::SystemScene(s32 scene, s32 mode)
+#ifdef AWL_HOST
+    : Scene(scene), logo(NULL), title(NULL), demo(NULL), load(NULL), save(NULL), staff(NULL) {
+#else
     : ConsoleBase(scene), logo(NULL), title(NULL), demo(NULL), load(NULL), save(NULL), staff(NULL) {
+#endif
     switch (mode) {
     case 0:
         Select(24);
@@ -596,39 +904,105 @@ SystemScene::~SystemScene() {
     ReleasePage(staff);
 }
 
+#ifdef AWL_HOST
+extern "C" {
+bool GetConsoleMovieTransition(ConsoleMovie::Movie*, ConsoleMovie::Transition*);
+}
+
+s32 SystemScene::Leave() {
+    const ConsoleMovie::Transition* result = NULL;
+    if (logo && GetLogoScreenTransition(logo, &logoResult)) {
+        ReleasePage(logo);
+        result = &logoResult;
+    }
+    if (title && GetTitleScreenTransition(title, &titleResult)) {
+        ReleasePage(title);
+        result = &titleResult;
+    }
+    if (demo && GetConsoleMovieTransition(demo, &demoResult)) {
+        ReleasePage(demo);
+        result = &demoResult;
+    }
+    if (load && GetCardMenuResult(load, &loadResult)) {
+        ReleasePage(load);
+        result = &loadResult;
+    }
+    if (save && GetCardMenuResult(save, &saveResult)) {
+        ReleasePage(save);
+        result = &saveResult;
+    }
+    if (staff && GetConsoleMovieTransition(staff, &staffResult)) {
+        ReleasePage(staff);
+        result = &staffResult;
+    }
+    if (result && Select(result->mode)) {
+        if (result->mode == 0x21) {
+            gSceneController->Request(0, false);
+        } else if (result->mode != 0x22) {
+            gSceneController->Return();
+        }
+    }
+    return 0;
+}
+#endif
+
 u8 SystemScene::Select(s32 state) {
     switch (state) {
     case 24:
         LoadLogoScreenAssets();
+#ifdef AWL_HOST
+        logo = new ("SceneConsoleSystem.cpp", 0xE9) ConsoleLogo::Screen;
+#else
         logo = new ("SceneConsoleSystem.cpp", 0xE9) SystemPage<24, 0x1D8>;
+#endif
         RegisterPage(logo);
         active = 24;
         break;
     case 25:
         LoadTitleScreenAssets();
+#ifdef AWL_HOST
+        title = new ("SceneConsoleSystem.cpp", 0xF0) TitleScreen::Screen;
+#else
         title = new ("SceneConsoleSystem.cpp", 0xF0) SystemPage<25, 0x5D4>;
+#endif
         RegisterPage(title);
         active = 25;
         break;
     case 28:
+#ifdef AWL_HOST
+        demo = CreateDemoMovie();
+#else
         demo = new ("SceneConsoleSystem.cpp", 0xF6) SystemPage<28, 0xC4>;
+#endif
         RegisterPage(demo);
         active = 28;
         break;
     case 26:
         LoadCardMenuGraphics();
+#ifdef AWL_HOST
+        load = CreateCardLoadMenu();
+#else
         load = new ("SceneConsoleSystem.cpp", 0xFD) ConsolePage<26, 0x31E0>;
+#endif
         RegisterPage(load);
         active = 26;
         break;
     case 27:
         LoadCardMenuGraphics();
+#ifdef AWL_HOST
+        save = CreateSystemSaveMenu();
+#else
         save = new ("SceneConsoleSystem.cpp", 0x104) ConsolePage<27, 0x31E0>;
+#endif
         RegisterPage(save);
         active = 27;
         break;
     case 29:
+#ifdef AWL_HOST
+        staff = CreateStaffRoll();
+#else
         staff = new ("SceneConsoleSystem.cpp", 0x10A) SystemPage<29, 0xC8>;
+#endif
         RegisterPage(staff);
         active = 29;
         break;
@@ -662,14 +1036,22 @@ struct DiaryFrames {
     DiaryFrames();
 };
 
+#ifdef AWL_HOST
+struct DiaryScene : Scene {
+#else
 struct DiaryScene : ConsoleBase {
+#endif
     DiaryScene(s32 scene);
     virtual ~DiaryScene();
     virtual s32 Leave();
     virtual void BeginFrame(u32);
     virtual void EndFrame(u32);
 
+#ifdef AWL_HOST
+    Task* diary;
+#else
     SystemPage<22, 0x248>* diary;
+#endif
     DiaryFrames frames;
 };
 
@@ -679,12 +1061,21 @@ void ReleaseNameEntryMenuResources();
 void AdvanceGameClock(GameClock*);
 void LoadRecordsScreenGraphics();
 void ReleaseRecordsScreenGraphics();
+#ifdef AWL_HOST
+void ApplyConsoleDayChange();
+void ConfigureDiaryBeginFrameBlocks();
+void ConfigureDiaryEndFrameBlocks();
+void PrepareChapterEnding(SceneController*);
+#else
 void ApplyConsoleDayChange(DiaryFrames*);
+#endif
 void OnDreamDayChange();
 void ApplyDreamDayChangeOnce();
+#ifndef AWL_HOST
 void StartFileUpdater(void*);
 void FinishFileUpdater(void*);
 extern void* gFileUpdater;
+#endif
 }
 
 DigsiteScene::~DigsiteScene() {
@@ -698,7 +1089,35 @@ NameEntryScene::~NameEntryScene() {
     ReleaseNameEntryMenuResources();
 }
 
+#ifdef AWL_HOST
+Task* CreateDiaryPage();
+bool IsDiaryPageFinished(const Task*);
+
+Scene* CreateDiaryScene(s32 scene) {
+    return new ("RelocationConsole.cpp", 116) DiaryScene(scene);
+}
+
+s32 DiaryScene::Leave() {
+    if (diary && IsFileUpdateDone(gFileUpdater) && IsDiaryPageFinished(diary)) {
+        SetFrameCallback(NULL);
+        ReleasePage(diary);
+        if (gClock->flag0C) {
+            gClock->flag0C = false;
+            PrepareChapterEnding(gSceneController);
+        } else {
+            gSceneController->Return();
+        }
+    }
+    return 0;
+}
+
+void DiaryScene::BeginFrame(u32) { ConfigureDiaryBeginFrameBlocks(); }
+void DiaryScene::EndFrame(u32) { ConfigureDiaryEndFrameBlocks(); }
+
+DiaryScene::DiaryScene(s32 scene) : Scene(scene), diary(NULL) {
+#else
 DiaryScene::DiaryScene(s32 scene) : ConsoleBase(scene), diary(NULL) {
+#endif
     GameClock* clock = gClock;
     clock->flag09 = true;
     clock->running = true;
@@ -707,14 +1126,26 @@ DiaryScene::DiaryScene(s32 scene) : ConsoleBase(scene), diary(NULL) {
     clock->flag09 = false;
 
     LoadRecordsScreenGraphics();
+#ifdef AWL_HOST
+    diary = CreateDiaryPage();
+#else
     diary = new ("SceneConsoleDiary.cpp", 0x2C) SystemPage<22, 0x248>;
+#endif
     RegisterPage(diary);
     if (!gClock->flag0C) {
+#ifdef AWL_HOST
+        ApplyConsoleDayChange();
+#else
         ApplyConsoleDayChange(&frames);
+#endif
         OnDreamDayChange();
         SetFrameCallback(ApplyDreamDayChangeOnce);
     }
+#ifdef AWL_HOST
+    gFileUpdater->Start();
+#else
     StartFileUpdater(gFileUpdater);
+#endif
 }
 
 DiaryScene::~DiaryScene() {
@@ -722,5 +1153,9 @@ DiaryScene::~DiaryScene() {
     ReleaseRecordsScreenGraphics();
     SetFrameCallback(NULL);
     ReleasePage(diary);
+#ifdef AWL_HOST
+    gFileUpdater->Finish();
+#else
     FinishFileUpdater(gFileUpdater);
+#endif
 }

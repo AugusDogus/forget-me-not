@@ -4,6 +4,9 @@
 #include "dolphin/gd/GDGeometry.h"
 #include "dolphin/gd/GDTexture.h"
 #include "dolphin/gx/GXGet.h"
+#ifdef AWL_HOST
+#include "dolphin/gx/GXGeometry.h"
+#endif
 #include "dolphin/os.h"
 
 // Each latitude has sixteen longitudes, starting on +X and stepping toward +Z.
@@ -81,7 +84,15 @@ struct VertexFormats {
 };
 
 static inline void SetArray(GXAttr attr, GplAttribute* data) {
+#ifdef AWL_HOST
+    const u32 stride = data->components * GplComponentBytes(data->format);
+    u32 bytes = data->count * stride;
+    // Interleaved skinned normals begin halfway through the first vertex.
+    if (attr == GX_VA_NRM && data->components == 6 && bytes) bytes -= stride / 2;
+    AWLGDSetArray(attr, data->data, bytes, stride);
+#else
     GDSetArray(attr, data->data, data->components * GplComponentBytes(data->format));
+#endif
 }
 
 static inline void AddFormat(VertexFormats& list, GXAttr attr, GXCompCnt count, u8 format) {
@@ -102,7 +113,12 @@ void SetupGplArrays(GplSection* section) {
             DecodeGplColor(section->colors->data, section->colors->format, &color.r, &color.g, &color.b, &color.a);
             GDSetChanMatColor(GX_COLOR0A0, color);
         } else {
+#ifdef AWL_HOST
+            const u32 stride = GplColorBytes(section->colors->format);
+            AWLGDSetArray(GX_VA_CLR0, section->colors->data, section->colors->count * stride, stride);
+#else
             GDSetArray(GX_VA_CLR0, section->colors->data, GplColorBytes(section->colors->format));
+#endif
             formats.Add(GX_VA_CLR0, section->colors->components == 3 ? GX_CLR_RGB : GX_CLR_RGBA,
                         static_cast<GXCompType>(section->colors->format >> 4), 0);
         }
@@ -124,15 +140,24 @@ void SetupGplArrays(GplSection* section) {
                 SetArray(GX_VA_NRM, normals);
                 AddFormat(formats, GX_VA_NRM, GX_NRM_XYZ, section->normals->format);
             } else if (components == 2) {
+#ifdef AWL_HOST
+                const u32 stride = 3 * GplComponentBytes(normals->format);
+                AWLGDSetArray(GX_VA_NBT, normals->data, normals->count * stride, stride);
+#else
                 GDSetArray(GX_VA_NBT, section->normals->data, 3 * GplComponentBytes(normals->format));
+#endif
                 AddFormat(formats, GX_VA_NBT, GX_NRM_NBT3, section->normals->format);
             } else {
                 OSReport("DOVARender: Invalid component count for normals %d\n", components);
             }
         } else {
             // This format indexes the shared table of unit normals.
+#ifdef AWL_HOST
+            AWLGDSetArray(GX_VA_NRM, gplNormals, sizeof(gplNormals), sizeof(Vec));
+#else
             GDSetArray(GX_VA_NRM, const_cast<Vec*>(gplNormals),
                        normalComponents * GplComponentBytes(normalFormat));
+#endif
             AddFormat(formats, GX_VA_NRM, GX_NRM_XYZ, normalFormat);
         }
     }
@@ -192,11 +217,20 @@ static inline void RecordTexture(TextureEntry* entry, GXTexMapID map) {
     if (entry->clut) {
         GetTlutCache(0, &tlut, &tlutSize);
         GDSetTexTlut(map, tlut, entry->clut->format);
+#ifdef AWL_HOST
+        AWLGDLoadTlut(entry->clut->data, entry->clut->format, entry->clut->entries);
+#else
         GDLoadTlut(entry->clut->data, tlut, tlutSize);
+#endif
     }
     GDSetTexImgAttr(map, entry->image->width, entry->image->height,
                     static_cast<GXTexFmt>(entry->image->format));
+#ifdef AWL_HOST
+    AWLGDSetTexture(map, entry->image->data, entry->image->width, entry->image->height,
+                    entry->image->format, mode.mipmap);
+#else
     GDSetTexImgPtr(map, entry->image->data);
+#endif
     GetTextureCache(map, entry->image->format, mode.mipmap, &split, &even, &evenSize, &odd, &oddSize);
     GDSetTexCached(map, even, evenSize, odd, oddSize);
 }
@@ -311,6 +345,10 @@ static void RecordPreloadedTexture(GXTexObj* obj, u32 even, u32 odd, GXTexMapID 
     GDSetTexCoordScale2(static_cast<GXTexCoordID>(map), GXGetTexObjWidth(obj), 0, 0,
                         GXGetTexObjHeight(obj), 0, 0);
     GDSetTexImgAttr(map, GXGetTexObjWidth(obj), GXGetTexObjHeight(obj), GXGetTexObjFmt(obj));
+#ifdef AWL_HOST
+    AWLGDSetTexture(map, GXGetTexObjData(obj), GXGetTexObjWidth(obj), GXGetTexObjHeight(obj),
+                    GXGetTexObjFmt(obj), mode.mipmap);
+#endif
     GDSetTexPreLoaded(map, even, odd);
 }
 

@@ -27,11 +27,20 @@ struct MessageWindow {
 };
 
 extern "C" MessageWindow* gDialogTask;
+#ifdef AWL_HOST
+extern "C" bool IsDialogueWindowActive();
+#endif
 
 s32 States8008D5F8::FinishDoorAccessDialogue(StateEvent*) {
+#ifdef AWL_HOST
+    if (IsDialogueWindowActive())
+        return 0;
+    FieldEvent(1, 28, id).Send();
+#else
     if (gDialogTask->state != 0)
         return 0;
     NotifyFieldChange(this);
+#endif
     state = 0;
     (this->*states8008D5F8Table[state].enter)();
     return 0;

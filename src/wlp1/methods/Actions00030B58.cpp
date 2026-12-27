@@ -1,5 +1,10 @@
 #include "game/AssetRow.h"
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "game/Agc.h"
+#include "game/FileManager.h"
+#include "sdk/modules.h"
+#endif
 
 struct AgcHeader;
 struct AgcFrame;
@@ -145,9 +150,15 @@ void InitializeAssetsMenuAgc() {
 
 void LoadCardMenuGraphics() {
     if (!saveLoadHeader) {
+#ifdef AWL_HOST
+        saveLoadHeader = static_cast<AgcHeader*>(gFiles->Load("save_load2.agc"));
+        saveLoadTextures = static_cast<TexturePalette*>(gFiles->Load("save_load2.tpl"));
+        saveLoadGraphics.Set(saveLoadHeader, saveLoadTextures->Unpack());
+#else
         saveLoadHeader = static_cast<AgcHeader*>(LoadManagedFile(gFilesAlias, "save_load2.agc"));
         LoadDisplayTexturePalette(&saveLoadTextures, "save_load2.tpl");
         SetAgcResources(&saveLoadGraphics, saveLoadHeader, saveLoadTextures);
+#endif
         OnMenuGraphicsLoaded();
     }
 }
@@ -157,8 +168,13 @@ void LoadCardMenuGraphics() {
 
 extern "C" {
 void InitializeCardChannelLayout(CardMenuScreen*, CardChannelWidget*, s32);
+#ifdef AWL_HOST
+void UpdateConsoleItemAnimation(ConsoleItem*);
+void CenterConsoleLabel(MenuTextLabel*);
+#else
 void UpdateConsoleItemAnimation(IconPicture*);
 void CenterConsoleLabel(IconLabel*);
+#endif
 
 bool GetCardMenuResult(CardMenuScreen* self, ConsoleMovie::Transition* result) {
     if (result) {
@@ -182,7 +198,11 @@ s32 BeginCardMenuSelection(CardMenuScreen* self) {
 
 s32 ShowCardMenuChannels(CardMenuScreen* self) {
     UnblockSystemReset();
+#ifdef AWL_HOST
+    SelectCardChannel(self, AwlCardChannel());
+#else
     SelectCardChannel(self, Field<s32>(gRuntimeState, 0x394));
+#endif
     self->selected = false;
     return CardMenuScreen::SelectChannel;
 }

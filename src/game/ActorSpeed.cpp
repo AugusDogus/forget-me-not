@@ -1,4 +1,10 @@
 #include "game/ActorSpeed.h"
+#ifdef AWL_HOST
+#include "game/MotionActor.h"
+#include "game/PetController.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#endif
 #include "game/FrameEvents.h"
 #include "game/Field.h"
 
@@ -23,22 +29,22 @@ void ActorSpeed::SelectSmallGroup(s32 id) {
 }
 
 void VariantMotion::Restore() {
-    SetMode(mode);
-    Play(animation, variant, speed, true);
+    SetMode(animationMode);
+    Play(animation, variation, rate, true);
 }
 
 void VariantMotion::Play(s32 clip, s32 variation, f32 rate, bool force) {
     if (force || animation != clip) {
         animation = clip;
-        speed = rate;
-        variant = variation;
+        this->rate = rate;
+        this->variation = variation;
         PlayCatActionMotionAtSpeed(model, clip, variation, rate / (1.5f * GetCharacterModelScale(id)));
     }
 }
 
 void VariantMotion::SetMode(s32 next) {
-    mode = next;
-    SetCatModelTextureFrame(model, mode);
+    animationMode = next;
+    SetCatModelTextureFrame(model, animationMode);
 }
 
 void SimpleMotion::Restore() {
@@ -60,13 +66,13 @@ void SimpleMotion::SetMode(s32 next) {
 }
 
 inline void VariantMotion::Enter(s32 mode, s32 clip, s32 variation) {
-    active = true;
+    status.active = true;
     SetMode(mode);
     Play(clip, variation, ActorSpeed(id).Get());
 }
 
 inline void SimpleMotion::Enter(s32 mode, s32 clip) {
-    active = true;
+    pose.arrived = true;
     SetMode(mode);
     Play(clip, ActorSpeed(id).Get());
 }
@@ -133,8 +139,10 @@ f32 smallGroupSpeeds[5] = {
     1.9499999f, 1.9499999f, 1.9499999f, 1.9499999f, 1.9499999f,
 };
 
+#ifndef AWL_HOST
 extern void* gRuntimeState;
 extern void* gSaveGame;
+#endif
 extern "C" {
 void PlayPetMotionSound(VariantMotion*);
 void ShowPetReaction(VariantMotion*, s32, f32);
@@ -156,14 +164,14 @@ void StartVariant1(VariantMotion* actor) {
 }
 
 void StartVariant12(VariantMotion* actor) {
-    actor->active = true;
+    actor->status.active = true;
     actor->SetMode(0);
     actor->Play(12, 0, 3.0f * ActorSpeed(actor->id).Get());
     PlayPetMotionSound(actor);
 }
 
 void StartVariant13(VariantMotion* actor) {
-    actor->active = true;
+    actor->status.active = true;
     actor->SetMode(0);
     actor->Play(13, 0, 3.0f * ActorSpeed(actor->id).Get());
     PlayPetMotionSound(actor);
@@ -177,48 +185,65 @@ void StartVariant3(VariantMotion* actor) {
 
 void StartVariant11(VariantMotion* actor) {
     actor->Enter(0, 11, 0);
+#ifdef AWL_HOST
+    gRuntimeState->field3F5 = true;
+#else
     Field<bool>(gRuntimeState, 0x3F5) = true;
-    actor->timer = 0;
+#endif
+    actor->frames = 0;
 }
 
 void StartVariant10(VariantMotion* actor) {
     actor->Enter(4, 10, 1);
-    actor->field188 = Field<s32>(gSaveGame, 0x2A290);
+#ifdef AWL_HOST
+    actor->status.room = gSaveGame->rooms[0];
+    actor->object.enabled = false;
+#else
+    actor->status.room = Field<s32>(gSaveGame, 0x2A290);
     actor->fieldD8 = false;
+#endif
 }
 
 void StartVariant17(VariantMotion* actor) {
-    actor->active = true;
+    actor->status.active = true;
     actor->SetMode(3);
     actor->Play(17, 1, 4.0f * ActorSpeed(actor->id).Get());
+#ifdef AWL_HOST
+    actor->object.enabled = false;
+#else
     actor->fieldD8 = false;
+#endif
     ShowPetReaction(actor, 3, 1.0f);
 }
 
 void ResumeVariant10(VariantMotion* actor) {
-    actor->active = true;
+    actor->status.active = true;
     actor->Play(10, 1, ActorSpeed(actor->id).Get());
-    actor->timer = 0;
+    actor->frames = 0;
 }
 
 s32 TickVariant2(VariantMotion* actor) {
-    if (++actor->timer == 8) {
+    if (++actor->frames == 8) {
         actor->Play(2, 0, ActorSpeed(actor->id).Get());
     }
     return 0;
 }
 
 void ResumeVariant13(VariantMotion* actor) {
-    actor->active = true;
+    actor->status.active = true;
     actor->Play(13, 0, 3.0f * ActorSpeed(actor->id).Get());
     PlayPetMotionSound(actor);
 }
 
 void StartMotion3(SimpleMotion* actor) {
-    actor->active = true;
+    actor->pose.arrived = true;
     actor->SetMode(0);
     actor->Play(3, 0.5f * ActorSpeed(actor->id).Get());
+#ifdef AWL_HOST
+    gRuntimeState->field3F5 = true;
+#else
     Field<bool>(gRuntimeState, 0x3F5) = true;
+#endif
 }
 
 void StartMotion1(SimpleMotion* actor) {
@@ -241,18 +266,27 @@ void StartMotion8(SimpleMotion* actor) {
 
 void StartMotion11(SimpleMotion* actor) {
     actor->Enter(0, 11);
-    actor->fieldFC = Field<s32>(gSaveGame, 0x2A290);
+#ifdef AWL_HOST
+    actor->pose.room = gSaveGame->rooms[0];
+    actor->collider.enabled = false;
+#else
+    actor->pose.room = Field<s32>(gSaveGame, 0x2A290);
     actor->fieldD8 = false;
+#endif
 }
 
 void StartMotion12(SimpleMotion* actor) {
     actor->Enter(3, 12);
+#ifdef AWL_HOST
+    actor->collider.enabled = false;
+#else
     actor->fieldD8 = false;
+#endif
     ShowDogAffinityReaction(actor, 3, 1.0f);
 }
 
 void ResumeMotion11(SimpleMotion* actor) {
-    actor->active = true;
+    actor->pose.arrived = true;
     actor->Play(11, ActorSpeed(actor->id).Get());
     actor->timer = 0;
 }
@@ -265,7 +299,7 @@ s32 TickMotion2(SimpleMotion* actor) {
 }
 
 void ResumeMotion17(SimpleMotion* actor) {
-    actor->active = true;
+    actor->pose.arrived = true;
     actor->Play(17, ActorSpeed(actor->id).Get());
     PlayDogMotionSound(actor);
 }

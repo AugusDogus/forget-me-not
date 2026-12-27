@@ -1,4 +1,7 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
 
 struct DigItem {
     s32 id;
@@ -9,30 +12,38 @@ struct DigItem {
     u8 enabled;
 };
 
+#ifndef AWL_HOST
 struct DigRecord {
-    u8 fields[8];
-    s16 digs[128];
-    u8 found[18];
-    u8 tablets[5];
-    s16 attempts;
+    u8 header[8];
+    s16 counts[128];
+    u8 fields[18];
+    u8 results[5];
+    s16 total;
     DigItem result;
-    u8 foundTablet;
+    u8 field130;
 };
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 f32 digChances[18];
 f32 totalDigChance;
 DigItem* GetDigItem(s32);
 
 void CalculateDigItemChances(s32 chapter) {
+#ifdef AWL_HOST
+    const ReportRecord& record = gSaveGame->report;
+#else
     DigRecord& record = Field<DigRecord>(gSaveGame, 0x14C04);
+#endif
     s32 i;
     f32 total = 0.0f;
     for (i = 0; i < 18; ++i) {
         DigItem* item = GetDigItem(i);
         if ((item->chapters & (1 << chapter)) &&
-            (item->repeatable || !record.found[static_cast<s16>(i)])) {
+            (item->repeatable || !record.fields[static_cast<s16>(i)])) {
             total += item->weight;
         }
     }
@@ -41,7 +52,7 @@ void CalculateDigItemChances(s32 chapter) {
         DigItem* item = GetDigItem(i);
         digChances[i] = 0.0f;
         if ((item->chapters & (1 << chapter)) &&
-            (item->repeatable || !record.found[static_cast<s16>(i)])) {
+            (item->repeatable || !record.fields[static_cast<s16>(i)])) {
             if (item->weight != 0) {
                 digChances[i] = 100.0f * (item->weight / total);
             } else {

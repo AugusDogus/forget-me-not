@@ -8,6 +8,11 @@ struct ResidentSleep {
     Resident* resident;
 };
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+typedef SaveGame FamilyData;
+typedef Affection PercentGauge;
+#else
 struct PercentGauge {
     u8 prefix[0x1C];
     u8 base;
@@ -22,9 +27,12 @@ struct FamilyData {
 };
 
 struct Livestock;
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 extern FamilyData* gSaveGame;
+#endif
 s32 SpouseIndex(s32);
 void RecalculatePartnerAffection(PercentGauge*, s16);
 s32 CalculateSepiliaAffectionChange(ResidentSleep*);
@@ -39,10 +47,15 @@ s32 GetMuumuuTalkPenaltyForGuratGroup(ResidentSleep*);
 s32 GetMuumuuTalkPenaltyForSepiliaGroup(ResidentSleep*);
 u32 GetResidentConversationCount(const ResidentSave*);
 u32 ResidentProfileValue(const ResidentSave*, s32);
+#ifdef AWL_HOST
+f32 GetMaxBirdAffectionPercent(AnimalData*, f32);
+f32 GetMaxLivestockAffectionPercent(AnimalData*, f32);
+#else
 u32 CountBirds(const Livestock*);
 u32 CountLivestock(const Livestock*);
 f32 GetMaxBirdAffectionPercent(Livestock*, f32);
 f32 GetMaxLivestockAffectionPercent(Livestock*, f32);
+#endif
 
 void ApplyDailyPartnerAffection(ResidentSleep* self) {
     if (static_cast<s32>(gClock->Chapter()) == 0) {
@@ -50,7 +63,11 @@ void ApplyDailyPartnerAffection(ResidentSleep* self) {
         if (slot != -1) {
             s32 delta =
                 slot != 0 ? (slot != 1 ? CalculateNamiAffectionChange(self) : CalculateMuumuuAffectionChange(self)) : CalculateSepiliaAffectionChange(self);
+#ifdef AWL_HOST
+            RecalculatePartnerAffection(&gSaveGame->partnerAffection[slot], delta);
+#else
             RecalculatePartnerAffection(&gSaveGame->gauges[slot], delta);
+#endif
         }
     }
 }
@@ -96,7 +113,11 @@ s32 CalculateNamiAffectionChange(ResidentSleep*) {
 }
 
 s32 GetSepiliaAnimalAffectionBonus(ResidentSleep*) {
+#ifdef AWL_HOST
+    AnimalData* animals = &gSaveGame->animals;
+#else
     Livestock* animals = &Field<Livestock>(gSaveGame, 0x27E60);
+#endif
     if (CountBirds(animals) + CountLivestock(animals)) {
         return static_cast<s32>(10.0f * GetMaxBirdAffectionPercent(animals, GetMaxLivestockAffectionPercent(animals, 0.0f)) / 100.0f);
     }

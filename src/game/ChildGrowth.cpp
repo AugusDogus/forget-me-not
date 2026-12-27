@@ -2,6 +2,9 @@
 #include "game/ResidentTraits.h"
 #include "game/RoomActors.h"
 #include "game/ChildStats.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
 
 extern "C" {
 // Each chapter tier has an ability and interest limit per skill.
@@ -43,10 +46,12 @@ s32 GetChildSkillLimitTier() {
 }
 }
 
+#ifndef AWL_HOST
 struct ChildSave {
     u8 data[0x27E54];
     s32 spouse;
 };
+#endif
 
 static inline u8 ClampTrait(s32 value) {
     if (value < 0)
@@ -57,7 +62,9 @@ static inline u8 ClampTrait(s32 value) {
 }
 
 extern "C" {
+#ifndef AWL_HOST
 extern ChildSave* gSaveGame;
+#endif
 extern const s8 trait66Base[4] = {50, 50, 10, 30};
 extern const s8 trait64Base[4] = {50, 50, 10, 70};
 extern const s8 trait65Base[4] = {50, 50, 80, 20};

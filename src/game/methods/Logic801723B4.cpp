@@ -12,6 +12,21 @@ static Vec fishingSouth = axisSouth;
 static Vec fishingWest = axisWest;
 static Vec fishingEast = axisEast;
 
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+#include "game/FishingManager.h"
+#include "game/SaveGame.h"
+
+void FishingManager::Reset() {
+    cast.position = origin;
+    cast.fishIndex = 17;
+    cast.species = 9;
+    cast.area = 5;
+    cast.rod = 0;
+    cast.nibbles = cast.wait = 0;
+    cast.nibbleTimer = cast.biteTimer = cast.reelTimer = 0;
+}
+#else
 struct FishingView : OrbitCamera, Task {
     FishingView();
     virtual ~FishingView();
@@ -60,6 +75,7 @@ struct FishingSave {
     u8 data29C84[0x300];
     Vec direction;
 };
+#endif
 
 static inline Vec InitialDirection() {
     Vec direction = {0.0f, 0.0f, 0.0f};
@@ -67,7 +83,9 @@ static inline Vec InitialDirection() {
 }
 
 extern "C" {
+#ifndef AWL_HOST
 extern FishingSave* gSaveGame;
+#endif
 void DisableFishingManager(FishingManager*);
 void DeleteFishingView(FishingManager*);
 bool UpdateFishingCast(FishingManager*);
@@ -117,7 +135,11 @@ extern "C" {
 void EnableFishingManager(FishingManager* manager) {
     CreateFishingActor(manager);
     manager->Reset();
+#ifdef AWL_HOST
+    manager->cast.rod = gSaveGame->player.item;
+#else
     manager->cast.rod = gSaveGame->rod;
+#endif
     manager->state = FishingCatch::Idle;
     manager->enabled = true;
 }
@@ -145,19 +167,35 @@ void DeleteFishingView(FishingManager* manager) {
 }
 
 void PrepareFishingCast(FishingManager* manager) {
+#ifdef AWL_HOST
+    CalculateFishingCastPoint(manager, &manager->cast.position, &gSaveGame->positions[0],
+                              &gSaveGame->directions[0]);
+    gMapWorld->ClampFishingPoint(&manager->cast.position, &manager->cast.position);
+    manager->direction = gSaveGame->directions[0];
+#else
     CalculateFishingCastPoint(manager, &manager->cast.position, &gSaveGame->position, &gSaveGame->direction);
     gMapWorld->ClampFishingPoint(&manager->cast.position, &manager->cast.position);
     manager->direction = gSaveGame->direction;
+#endif
     if (manager->view) {
         DeleteFishingView(manager);
     }
+#ifdef AWL_HOST
+    manager->view = new ("FishingManager.cpp", 225) FocusView;
+#else
     manager->view = new ("FishingManager.cpp", 225) FishingView;
+#endif
     gTasks->Register(manager->view, 0x3002);
     SetFishingCastView(manager);
     manager->timer = 0;
 }
 }
 
+#ifdef AWL_HOST
+struct FishingEvent : FieldEvent {
+    FishingEvent(s32 actor, s32 action) : FieldEvent(actor, 0x31, 0x7B6) { data = action; }
+};
+#else
 struct FishingEvent {
     s32 sender;
     s32 type;
@@ -176,6 +214,7 @@ struct FishingEvent {
 
     virtual ~FishingEvent() {}
 };
+#endif
 
 extern "C" {
 extern u8* gDialogTask;
@@ -189,7 +228,11 @@ extern const s16 lbl_8034B9B6;
 f64 atan2(f64, f64);
 f64 sin(f64);
 s32 SendActorMessage(const FishingEvent&);
+#ifdef AWL_HOST
+void AdjustFishingCameraYaw(FocusView*, f32);
+#else
 void AdjustFishingCameraYaw(FishingView*, f32);
+#endif
 f32 GetFishingCastDistance();
 bool BeginFishNibble(FishingManager*);
 bool BeginFishBite(FishingManager*);
@@ -236,7 +279,11 @@ bool UpdateFishingCast(FishingManager* manager) {
     if (manager->timer == 25) {
         SendActorMessage(FishingEvent(0x42, 1));
     }
+#ifdef AWL_HOST
+    if (manager->fish->motion.onWater) {
+#else
     if (manager->fish->onWater) {
+#endif
         ResolveFishingCast(manager);
     }
     return true;
@@ -253,7 +300,11 @@ bool UpdateFishingWait(FishingManager* manager) {
             if (cast.nibbleTimer <= 0) {
                 cast.nibbles--;
                 if (cast.nibbles <= 0) {
+#ifdef AWL_HOST
+                    if (gSaveGame->rucksack.CanChange(gSaveGame->player.item, 1)) {
+#else
                     if (gSaveGame->rucksack.CanChange(gSaveGame->rod, 1)) {
+#endif
                         BeginFishBite(manager);
                     }
                 } else {
@@ -413,3 +464,15 @@ s32 GetFishingCatchItem(FishingManager* manager) {
     return GetFishRecord(manager->cast.fishIndex)->item;
 }
 }
+
+#ifdef AWL_HOST
+#include "sdk/world.h"
+
+bool AwlFishingManagerEnabled() {
+    return gFishingManager->enabled;
+}
+
+Task* AwlCreateFishingManager() {
+    return new ("SceneWorldMap.cpp", 107) FishingManager;
+}
+#endif

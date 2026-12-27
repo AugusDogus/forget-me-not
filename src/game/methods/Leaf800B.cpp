@@ -1,4 +1,7 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "game/BirdRecord.h"
+#endif
 
 struct AnimalType;
 
@@ -8,15 +11,27 @@ s32 ShouldResumeHorseMovement() { return 0; }
 
 s32 GetHorseControlPercent() { return 0x64; }
 
+#ifdef AWL_HOST
+void MarkGoatMilked(CompanionData* self) { self->milked = 1; }
+#else
 void MarkGoatMilked(void* self) { Field<u8>(self, 0xC3) = 1; }
+#endif
 
 void AfterCompanionFeedFallback(AnimalType*) {}
 
+#ifdef AWL_HOST
+void MarkSheepWoolReady(CompanionData* self) { self->woolReady = 1; }
+
+u8 IsSheepWoolReady(const CompanionData* self) { return self->woolReady; }
+
+u32 GetSheepGoatAffection(const CompanionData* self) { return self->affection.value; }
+#else
 void MarkSheepWoolReady(void* self) { Field<u8>(self, 0x160) = 1; }
 
 u8 IsSheepWoolReady(const void* self) { return Field<u8>(self, 0x160); }
 
 u32 GetSheepGoatAffection(const void* self) { return Field<u32>(self, 0x6C); }
+#endif
 
 void fn_800B8488() {}
 
@@ -64,7 +79,11 @@ void fn_800B9088() {}
 
 void fn_800B90D4() {}
 
+#ifdef AWL_HOST
+void ResetCompanionDialoguePhase(CompanionController* self) { self->dialogueStep = 0; }
+#else
 void ResetCompanionDialoguePhase(void* self) { Field<u32>(self, 0x134) = 0; }
+#endif
 
 void fn_800B90E4() {}
 
@@ -228,7 +247,11 @@ void fn_800B9DF8() {}
 
 void fn_800B9EE4() {}
 
+#ifdef AWL_HOST
+void CountCompanionGuideDelay(CompanionController* self) { ++self->timer; }
+#else
 void CountCompanionGuideDelay(void* self) { ++Field<u32>(self, 0x170); }
+#endif
 
 void fn_800BA03C() {}
 

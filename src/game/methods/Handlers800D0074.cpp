@@ -1,9 +1,14 @@
 #include "game/LivestockRecord.h"
 
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+typedef FieldEvent LivestockEvent;
+#else
 struct LivestockEvent {
     s32 sender, type;
     s32 parameter;
 };
+#endif
 
 extern "C" {
 u8 IsBarnActorId(s32);
@@ -24,7 +29,7 @@ void ClearAnimalSlotById(AnimalData*, AnimalSlot*, u32, s32);
 u8 IsCurrentMotionFinished(const void*);
 
 void FinishCowCareResponse(CowController* self) {
-    if (IsCurrentMotionFinished(self->display->animation)) {
+    if (IsCurrentMotionFinished(AnimalPlayback(self->display))) {
         SetLargeAnimalState(self, self->previous);
     }
 }
@@ -43,7 +48,11 @@ void BeginGuidedCowTurn(CowController* self, s32) {
 }
 
 s32 HandleCowMilkingRequest(CowController* self, const LivestockEvent* event) {
+#ifdef AWL_HOST
+    if (!event->data) {
+#else
     if (!event->parameter) {
+#endif
         SetLargeAnimalState(self, 30);
     } else if (self->animal->Sick()) {
         ApplyLivestockAnnoyanceReaction(self->animal, &self->action, 2);

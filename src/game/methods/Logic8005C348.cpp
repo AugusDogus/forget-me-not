@@ -50,7 +50,11 @@ inline MapSelection::MapSelection(s32 room, const Vec* position) : map(0) {
     SetRouteMap(this, MapForRoom(room, position));
 }
 
+#ifdef AWL_HOST
+typedef ChildStats ResidentStats;
+#else
 struct ResidentStats;
+#endif
 
 extern "C" {
 extern u32 lbl_80346C48;
@@ -83,7 +87,11 @@ static inline s32 StatIndex(s32 type) {
 }
 
 static inline ResidentStats* Stats() {
+#ifdef AWL_HOST
+    return &gSaveGame->childStats;
+#else
     return &Field<ResidentStats>(gSaveGame, 0x14A68);
+#endif
 }
 
 static inline u32 Primary(s32 type) {
@@ -118,7 +126,11 @@ static inline void AddPrimaryPoints(s32 type, f32 amount, f32 factor, f32 percen
 
 static inline void IncreasePrimary(s32 type, f32 amount) {
     if (type) {
+#ifdef AWL_HOST
+        s32 spouse = SpouseIndex(gSaveGame->spouse);
+#else
         s32 spouse = SpouseIndex(Field<s32>(gSaveGame, 0x27E54));
+#endif
         s32 column = StatIndex(type);
         u32 chapter = gClock->Chapter();
         f32 percent = lbl_8034A438[chapter];

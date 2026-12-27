@@ -5,6 +5,9 @@
 #include "game/LoadQueue.h"
 #include "game/Texture.h"
 #include "game/TextureBlocks.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
 
 struct CharacterInfo {
     const char* path;
@@ -18,7 +21,9 @@ struct CharacterPath {
 };
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 extern const char boyModel0Path[];
 extern const char boyModel1Path[];
 extern const char boyModel2Path[];
@@ -408,12 +413,20 @@ extern "C" const u8 lbl_8024A8BC[22] = {
 // Animal IDs also perform this read before selecting their own parameters.
 // The unused bytes for them lie in the adjacent animal parameter tables.
 static inline s32 ChapterModelIndex(s32 character) {
-    u32 address = reinterpret_cast<u32>(characterChapter);
+#ifdef AWL_HOST
+    return characterChapter[character][GameClock::Instance()->Chapter()];
+#else
+    uaddr address = reinterpret_cast<uaddr>(characterChapter);
     return *reinterpret_cast<const u8*>(address + character * 6 + GameClock::Instance()->Chapter());
+#endif
 }
 
 static inline const CharacterInfo* ChildInfo(s32 index) {
+#ifdef AWL_HOST
+    switch (gSaveGame->spouse) {
+#else
     switch (Field<s32>(gSaveGame, 0x27E54)) {
+#endif
     default:
     case -1:
     case 2:
@@ -426,7 +439,12 @@ static inline const CharacterInfo* ChildInfo(s32 index) {
 }
 
 static inline void ReadCharacterScale(s32 character, s32 column, f32* out) {
+#ifdef AWL_HOST
+    // Pet and wildlife IDs have their own scale tables and no chapter entry.
+    s32 index = character >= 0x27 && character <= 0x30 ? -1 : ChapterModelIndex(character);
+#else
     s32 index = ChapterModelIndex(character);
+#endif
     const f32* values;
     switch (character) {
     case 1:
@@ -499,6 +517,9 @@ u8 GetCharacterLookAtJoint(s32 character, s32 variant) {
     if (variant != -1) {
         info = &characterOverrides[variant];
     } else {
+#ifdef AWL_HOST
+        if (character >= 0x27 && character <= 0x2B) return 0;
+#endif
         s32 index = ChapterModelIndex(character);
         switch (character) {
         case 1:

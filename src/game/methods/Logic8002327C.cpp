@@ -17,12 +17,17 @@ void SampleFogAnimation(FogAnimation*, GXColor*, GXFogType*, f32*, f32*, f32);
 f32 CalculateWeatherFog(DayTimer*);
 }
 
+#ifdef AWL_HOST
+#include "game/CameraPreset.h"
+#include "sdk/lighting.h"
+#else
 struct ClipPlanes {
     u8 field00[0x3C];
     f32 nearPlane, farPlane;
 };
 
 extern "C" ClipPlanes* gFieldView;
+#endif
 
 static inline void SetFog(FogAnimation* animation, f32 time, const GXColor* overrideColor) {
     f32 start;
@@ -44,8 +49,14 @@ static inline void SetFog(FogAnimation* animation, f32 time, const GXColor* over
     color.r = fog.r + amount * (target.r - fog.r);
     color.g = fog.g + amount * (target.g - fog.g);
     color.b = fog.b + amount * (target.b - fog.b);
+#ifdef AWL_HOST
+    const CameraPreset* view = AwlFieldViewSettings();
+    f32 nearZ = view->nearPlane;
+    f32 farZ = view->farPlane;
+#else
     f32 nearZ = gFieldView->nearPlane;
     f32 farZ = gFieldView->farPlane;
+#endif
     GXSetFog(type, start + amount * (-100.0f - start), end + amount * (60.0f - end), nearZ, farZ,
              color);
 }

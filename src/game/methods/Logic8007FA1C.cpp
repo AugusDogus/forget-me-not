@@ -1,6 +1,65 @@
 #include "dolphin/mtx.h"
 #include "game/ActorSpeed.h"
 
+#ifdef AWL_HOST
+#include "game/EventCharacter.h"
+
+extern "C" {
+f64 atan2(f64, f64);
+void PlayDogActionMotionAtSpeed(ResidentSlot*, s32, f32, s32);
+void SetOrbitCameraAnglesFromEye(OrbitCamera*, f32, f32);
+bool StepOrbitCameraYawFromEye(OrbitCamera*, f32, f32);
+f32 WrapAngleRadians(f32);
+void StartEventActorPath(Cast::Actor*, f32);
+
+static inline void SetHeading(Cast::Actor* self) {
+    self->turn.eye = self->position;
+    RecomputeCameraOrbit(self->turn);
+    SetOrbitCameraAnglesFromEye(&self->turn, 0.0f, atan2(self->direction.x, self->direction.z));
+}
+
+void SetEventActorHeading(Cast::Actor* self, f32 angle) {
+    SetHeading(self);
+    Cast::Turn& turn = self->turn;
+    turn.angle = WrapAngleRadians(angle);
+    turn.speed = 0.0f;
+    StepOrbitCameraYawFromEye(&turn, turn.angle, turn.speed);
+    turn.rotation.x = WrapAngleRadians(turn.rotation.x);
+    turn.rotation.y = WrapAngleRadians(turn.rotation.y);
+    Vec direction;
+    GetOrbitCameraDirection(&turn, &direction);
+    self->Enter(1);
+    self->direction = direction;
+    SetHeading(self);
+    turn.angle = WrapAngleRadians(turn.rotation.y);
+    turn.speed = 0.0f;
+}
+
+bool AppendEventActorWaypoint(Cast::Actor* self, const Vec* point) {
+    self->path.Reset();
+    if (self->waypointCount >= 8) return false;
+    self->pathData[self->waypointCount++] = *point;
+    return true;
+}
+
+void StartEventActorPathWithSpeedId(Cast::Actor* self, s32 id) {
+    StartEventActorPath(self, ActorSpeed(id).Get());
+}
+
+void StartEventActorTurn(Cast::Actor* self, f32 angle, f32 step) {
+    SetHeading(self);
+    self->turn.angle = WrapAngleRadians(angle);
+    self->turn.speed = step;
+    self->Enter(3);
+}
+
+void PlayDefaultEventDogMotion(Cast::Actor* self, s32 clip, f32 rate) {
+    bool saved = self->UnlockMotion();
+    PlayDogActionMotionAtSpeed(self->model, clip, rate, 0);
+    self->RestoreMotionLock(saved);
+}
+}
+#else
 struct EventHeading {
     Vec eye;
     const Vec* target;
@@ -107,3 +166,4 @@ void PlayDefaultEventDogMotion(EventCharacter* self, s32 clip, f32 rate) {
     self->model->field15C = saved;
 }
 }
+#endif

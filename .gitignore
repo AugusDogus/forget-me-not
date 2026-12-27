@@ -43,4 +43,5 @@ compile_commands.json
 *.gcz
 *.wia
 *.iso.part
+*.awlcard
 .venv/

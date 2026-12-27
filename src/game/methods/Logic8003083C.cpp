@@ -2,10 +2,20 @@
 #include "game/Field.h"
 #include "game/MapWorld.h"
 
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/FieldView.h"
+#include "game/PlayerActor.h"
+#include "game/RuntimeState.h"
+typedef PlayerActor PlayerMovement;
+typedef FieldView PlayerCamera;
+#define PLAYER_YAW(camera) ((camera)->settings.rotation.y)
+#else
+#define PLAYER_YAW(camera) ((camera)->yaw)
 struct PlayerMovement {
     u8 data00[0x4C];
     Vec position;
-    Vec heading;
+    Vec direction;
     s32 room;
     u8 data68[0x136C - 0x68];
     f32 targetSpeed;
@@ -26,6 +36,8 @@ struct PlayerCamera {
     }
 };
 
+#endif
+
 struct PlayerInput {
     u32 held;
     u32 field04;
@@ -37,7 +49,11 @@ struct PlayerInput {
 
 extern "C" {
 double atan2(double, double);
+#ifdef AWL_HOST
+s32 SetActorPosition(ItemGroup59*, Vec*);
+#else
 s32 SetActorPosition(void*, Vec*);
+#endif
 u8 FindLinkedMapObjectContact(MapWorld*, s32*, Vec*, Vec*, s32*, const Vec*, const Vec*);
 s32 UpdatePlayerRegionCamera(s32, Vec*);
 void StopPlayerMovement(void*, s32);
@@ -46,10 +62,14 @@ u8 TryStartMatchingEvent(void*, s32, s32, s32);
 void OnPlayerViewChange(void*);
 extern const f32 lbl_8034A188; // Turn rate in degrees per unit of movement.
 extern PlayerInput padCopyStatus;
+#ifndef AWL_HOST
 extern void* gRuntimeState;
+#endif
 extern void* gEraseManager;
+#ifndef AWL_HOST
 extern void* gEventManager;
 extern PlayerCamera* gFieldView;
+#endif
 }
 
 static inline PlayerCamera* CurrentCamera() {
@@ -61,11 +81,15 @@ static inline MapWorld* World() {
 }
 
 static inline u8 CanUpdate() {
+#ifdef AWL_HOST
+    return gEventManager->script.Idle();
+#else
     u8 ready = 0;
     if (Field<s32>(gEventManager, 0x680) == -1 && Field<s32>(gEventManager, 0x58C) == 0) {
         ready = 1;
     }
     return ready;
+#endif
 }
 
 extern "C" f32 UpdatePlayerMovement(PlayerMovement* self, s32* outTarget, s32* outMode, Vec* outPoint,
@@ -110,9 +134,9 @@ extern "C" f32 UpdatePlayerMovement(PlayerMovement* self, s32* outTarget, s32* o
         PlayerCamera* camera = gFieldView;
         Vec heading;
         f32 angle = atan2(stick.x, stick.z);
-        PSMTXRotRad(facing, 'y', angle + camera->yaw);
+        PSMTXRotRad(facing, 'y', angle + PLAYER_YAW(camera));
         PSMTXMultVec(facing, &unitZ, &heading);
-        self->heading = heading;
+        self->direction = heading;
     } else {
         self->targetSpeed = 0.0f;
         stick = self->stick;
@@ -145,13 +169,13 @@ extern "C" f32 UpdatePlayerMovement(PlayerMovement* self, s32* outTarget, s32* o
     next = *position;
     component = stick;
     component.z = 0.0f;
-    PSMTXRotRad(rotation, 'y', angle + camera->yaw);
+    PSMTXRotRad(rotation, 'y', angle + PLAYER_YAW(camera));
     PSMTXMultVec(rotation, &component, &component);
     PSVECAdd(&next, &component, &next);
     component = stick;
     component.x = 0.0f;
-    PSMTXRotRad(rotation, 'y', camera->yaw - radians * (stick.x * lbl_8034A188));
-    camera->SetYaw(camera->yaw - radians * (stick.x * lbl_8034A188));
+    PSMTXRotRad(rotation, 'y', PLAYER_YAW(camera) - radians * (stick.x * lbl_8034A188));
+    camera->SetYaw(PLAYER_YAW(camera) - radians * (stick.x * lbl_8034A188));
     PSMTXMultVec(rotation, &component, &component);
     PSVECAdd(&next, &component, &next);
 
@@ -164,10 +188,15 @@ extern "C" f32 UpdatePlayerMovement(PlayerMovement* self, s32* outTarget, s32* o
         target = 0;
         mode = 7;
         point = next;
-        heading = self->heading;
+        heading = self->direction;
     }
+#ifdef AWL_HOST
+    self->linked.Move(&next, position, &next);
+    SetActorPosition(self, &next);
+#else
     Field<MapObjectBase>(self, 0x14CC).Move(&next, position, &next);
     SetActorPosition(&Field<u8>(self, 0x30), &next);
+#endif
     if (outTarget) {
         *outTarget = target;
     }
@@ -191,8 +220,12 @@ extern "C" f32 UpdatePlayerMovement(PlayerMovement* self, s32* outTarget, s32* o
             }
         }
     }
+#ifdef AWL_HOST
+    if ((padCopyStatus.pressed & 0x01000000) && !gRuntimeState->field3F1) {
+#else
     if ((padCopyStatus.pressed & 0x01000000) && !Field<u8>(gRuntimeState, 0x3F1)) {
-        camera->SetYaw(atan2(-self->heading.x, -self->heading.z));
+#endif
+        camera->SetYaw(atan2(-self->direction.x, -self->direction.z));
         OnPlayerViewChange(gEraseManager);
     }
     UpdatePlayerRegionCamera(self->room, &next);

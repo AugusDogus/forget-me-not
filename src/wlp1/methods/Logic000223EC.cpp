@@ -1,15 +1,40 @@
 #include "wlp1/OrderScreen.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
 
 s32 FarmToolId(u16 index);
 s32 AnimalSupplyId(u16 index);
 
 namespace OrderChoices {
+#ifdef AWL_HOST
+static inline void QueueOrderPrompt(OrderMenu* menu, s32 id, s32 first, s32 second) {
+    menu->Queue(id, first, second);
+}
+
+static inline void ClearOrderPrompt(OrderMenu* menu) {
+    menu->Close();
+}
+#else
+#define QueueOrderPrompt(menu, id, first, second) menu->prompt->Show(id, first, second)
+#define ClearOrderPrompt(menu) menu->prompt->Clear()
+#endif
+
 extern "C" {
 void PreparePaidBreedingOrder(OrderMenu*, OrderSelection*);
 void PreparePairedBreedingOrder(OrderMenu*, OrderSelection*);
 void PrepareFarmToolOrder(OrderMenu*, OrderSelection*);
 void PrepareAnimalSupplyOrder(OrderMenu*, OrderSelection*);
 void PrepareAnimalSaleOrder(OrderMenu*, OrderSelection*);
+#ifdef AWL_HOST
+s32 CheckAnimalSupplyOrder(s32, s32, const Money*, s32);
+s32 CheckAnimalPurchaseOrder(const OrderList*, const Money*, u8);
+s32 CheckCowBreedingOrder(const OrderList*, const Money*, u8);
+s32 CheckBreedingPartner(const OrderList*, u8);
+s32 CheckFarmToolOrder(s32, const Money*, u8);
+s32 CheckFacilityPurchaseOrder(s32, const Money*, s32*, u8);
+s32 CheckAnimalSaleOrder(const OrderList*);
+#else
 s32 CheckAnimalSupplyOrder(s32, s32, OrderBalance*, s32);
 OrderSelection& CopyOrderSelection(OrderSelection*, const OrderSelection*);
 s32 CheckAnimalPurchaseOrder(OrderList*, OrderBalance*, u8);
@@ -18,12 +43,17 @@ s32 CheckBreedingPartner(const OrderList*, u8);
 s32 CheckFarmToolOrder(s32, const OrderBalance*, u8);
 s32 CheckFacilityPurchaseOrder(s32, OrderBalance*, s32*, u8);
 s32 CheckAnimalSaleOrder(OrderList*, u8);
+#endif
 
 void ValidatePendingOrderAndPrompt(OrderMenu* self) {
     s32 item;
     OrderStep* step = &self->steps[self->confirmed];
+#ifdef AWL_HOST
+    self->pending = self->active;
+#else
     CopyOrderSelection(&self->pending, &self->active);
-    self->prompt->Clear();
+#endif
+    ClearOrderPrompt(self);
     switch (step->kind) {
     case CattlePurchase:
     case SheepPurchase:
@@ -31,67 +61,67 @@ void ValidatePendingOrderAndPrompt(OrderMenu* self) {
         PrepareAnimalPurchaseOrder(self, &self->pending);
         switch (CheckAnimalPurchaseOrder(&self->pending, &self->balance, 0)) {
         case 1:
-            self->prompt->Show(0x2D, 0, 0);
+            QueueOrderPrompt(self, 0x2D, 0, 0);
             return;
         case 2:
-            self->prompt->Show(0x2E, 0, 0);
+            QueueOrderPrompt(self, 0x2E, 0, 0);
             return;
         case 3:
-            self->prompt->Show(0x2F, 0, 0);
+            QueueOrderPrompt(self, 0x2F, 0, 0);
             return;
         case 4:
-            self->prompt->Show(0x30, 0, 0);
+            QueueOrderPrompt(self, 0x30, 0, 0);
             return;
         case 5:
-            self->prompt->Show(0x31, 0, 0);
+            QueueOrderPrompt(self, 0x31, 0, 0);
             return;
         case 6:
-            self->prompt->Show(0x2F, 0, 0);
+            QueueOrderPrompt(self, 0x2F, 0, 0);
             return;
         case 0:
         default:
-            self->prompt->Show(11, self->pending.data.purchase, 0);
+            QueueOrderPrompt(self, 11, self->pending.data.purchase, 0);
             return;
         }
     case PaidBreeding:
         PreparePaidBreedingOrder(self, &self->pending);
         switch (CheckCowBreedingOrder(&self->pending, &self->balance, 0)) {
         case 1:
-            self->prompt->Show(0x25, self->pending.data.service.slot, 0);
+            QueueOrderPrompt(self, 0x25, self->pending.data.service.slot, 0);
             return;
         case 2:
-            self->prompt->Show(0x26, self->pending.data.service.slot, 0);
+            QueueOrderPrompt(self, 0x26, self->pending.data.service.slot, 0);
             return;
         case 3:
-            self->prompt->Show(0x27, self->pending.data.service.slot, 0);
+            QueueOrderPrompt(self, 0x27, self->pending.data.service.slot, 0);
             return;
         case 4:
-            self->prompt->Show(0x28, self->pending.data.service.slot, 0);
+            QueueOrderPrompt(self, 0x28, self->pending.data.service.slot, 0);
             return;
         case 5:
-            self->prompt->Show(0x29, self->pending.data.service.slot, 0);
+            QueueOrderPrompt(self, 0x29, self->pending.data.service.slot, 0);
             return;
         case 6:
-            self->prompt->Show(0x2A, self->pending.data.service.slot, 0);
+            QueueOrderPrompt(self, 0x2A, self->pending.data.service.slot, 0);
             return;
         case 7:
-            self->prompt->Show(0x2B, self->pending.data.service.slot, 0);
+            QueueOrderPrompt(self, 0x2B, self->pending.data.service.slot, 0);
             return;
         case 8:
-            self->prompt->Show(0x2C, self->pending.data.service.slot, 0);
+            QueueOrderPrompt(self, 0x2C, self->pending.data.service.slot, 0);
             return;
         case 9:
-            self->prompt->Show(0xB2, self->pending.data.service.slot, 0);
+            QueueOrderPrompt(self, 0xB2, self->pending.data.service.slot, 0);
             return;
         case 10:
-            self->prompt->Show(0xF4, self->pending.data.service.slot, 0);
+            QueueOrderPrompt(self, 0xF4, self->pending.data.service.slot, 0);
             return;
         case 11:
-            self->prompt->Show(0xF6, self->pending.data.service.slot, 0);
+            QueueOrderPrompt(self, 0xF6, self->pending.data.service.slot, 0);
             return;
         case 0:
         default:
-            self->prompt->Show(10, self->pending.data.service.slot, self->pending.data.service.partner);
+            QueueOrderPrompt(self, 10, self->pending.data.service.slot, self->pending.data.service.partner);
             return;
         }
     case ChoosePartner: {
@@ -104,41 +134,41 @@ void ValidatePendingOrderAndPrompt(OrderMenu* self) {
         }
         switch (result) {
         case 1:
-            self->prompt->Show(0x25, animal, 0);
+            QueueOrderPrompt(self, 0x25, animal, 0);
             return;
         case 2:
-            self->prompt->Show(0x26, animal, 0);
+            QueueOrderPrompt(self, 0x26, animal, 0);
             return;
         case 3:
-            self->prompt->Show(0x27, animal, 0);
+            QueueOrderPrompt(self, 0x27, animal, 0);
             return;
         case 4:
-            self->prompt->Show(0x28, animal, 0);
+            QueueOrderPrompt(self, 0x28, animal, 0);
             return;
         case 5:
-            self->prompt->Show(0x29, animal, 0);
+            QueueOrderPrompt(self, 0x29, animal, 0);
             return;
         case 6:
-            self->prompt->Show(0x2A, animal, 0);
+            QueueOrderPrompt(self, 0x2A, animal, 0);
             return;
         case 7:
-            self->prompt->Show(0x2B, animal, 0);
+            QueueOrderPrompt(self, 0x2B, animal, 0);
             return;
         case 8:
-            self->prompt->Show(0x2C, animal, 0);
+            QueueOrderPrompt(self, 0x2C, animal, 0);
             return;
         case 9:
-            self->prompt->Show(0xB2, animal, 0);
+            QueueOrderPrompt(self, 0xB2, animal, 0);
             return;
         case 10:
-            self->prompt->Show(0xF4, animal, 0);
+            QueueOrderPrompt(self, 0xF4, animal, 0);
             return;
         case 11:
-            self->prompt->Show(0xF6, animal, 0);
+            QueueOrderPrompt(self, 0xF6, animal, 0);
             return;
         case 0:
         default:
-            self->prompt->Show(18, self->pending.data.service.slot, self->pending.data.service.partner);
+            QueueOrderPrompt(self, 18, self->pending.data.service.slot, self->pending.data.service.partner);
             return;
         }
     }
@@ -150,17 +180,17 @@ void ValidatePendingOrderAndPrompt(OrderMenu* self) {
             item = FarmToolId(self->tools[slot]);
             switch (CheckFarmToolOrder(self->tools[slot], &self->balance, 0)) {
             case 2:
-                self->prompt->Show(0x33, item, 0);
+                QueueOrderPrompt(self, 0x33, item, 0);
                 return;
             case 3:
-                self->prompt->Show(0x34, item, 0);
+                QueueOrderPrompt(self, 0x34, item, 0);
                 return;
             case 4:
-                self->prompt->Show(0x35, item, 0);
+                QueueOrderPrompt(self, 0x35, item, 0);
                 return;
             }
         }
-        self->prompt->Show(13, item, 0);
+        QueueOrderPrompt(self, 13, item, 0);
         return;
     }
     case ChooseQuantity: {
@@ -169,22 +199,22 @@ void ValidatePendingOrderAndPrompt(OrderMenu* self) {
         switch (CheckAnimalSupplyOrder(self->steps[self->previous - 1].selection, self->amount,
                                        &self->balance, 0)) {
         case 2:
-            self->prompt->Show(0x37, item, 0);
+            QueueOrderPrompt(self, 0x37, item, 0);
             return;
         case 3:
-            self->prompt->Show(0x38, item, 0);
+            QueueOrderPrompt(self, 0x38, item, 0);
             return;
         case 4:
-            self->prompt->Show(0x39, item, 0);
+            QueueOrderPrompt(self, 0x39, item, 0);
             return;
         case 5:
-            self->prompt->Show(0x3A, item, 0);
+            QueueOrderPrompt(self, 0x3A, item, 0);
             return;
         case 6:
-            self->prompt->Show(0x3B, item, 0);
+            QueueOrderPrompt(self, 0x3B, item, 0);
             return;
         default:
-            self->prompt->Show(13, item, 0);
+            QueueOrderPrompt(self, 13, item, 0);
             return;
         }
     }
@@ -195,19 +225,19 @@ void ValidatePendingOrderAndPrompt(OrderMenu* self) {
             s32 argument;
             switch (CheckFacilityPurchaseOrder(self->tools[slot], &self->balance, &argument, 0)) {
             case 1:
-                self->prompt->Show(0x42, argument, 0);
+                QueueOrderPrompt(self, 0x42, argument, 0);
                 return;
             case 2:
-                self->prompt->Show(0x43, argument, 0);
+                QueueOrderPrompt(self, 0x43, argument, 0);
                 return;
             case 3:
-                self->prompt->Show(0x44, argument, 0);
+                QueueOrderPrompt(self, 0x44, argument, 0);
                 return;
             case 4:
                 return;
             }
         }
-        self->prompt->Show(17, self->tools[slot], 0);
+        QueueOrderPrompt(self, 17, self->tools[slot], 0);
         return;
     }
     case CattleSale:
@@ -215,42 +245,48 @@ void ValidatePendingOrderAndPrompt(OrderMenu* self) {
     case SheepSale:
     case DuckSale:
         PrepareAnimalSaleOrder(self, &self->pending);
+#ifdef AWL_HOST
+        switch (CheckAnimalSaleOrder(&self->pending)) {
+#else
         switch (CheckAnimalSaleOrder(&self->pending, 0)) {
+#endif
         case 1:
-            self->prompt->Show(0x3E, self->pending.data.sale.slot, 0);
+            QueueOrderPrompt(self, 0x3E, self->pending.data.sale.slot, 0);
             return;
         case 2:
-            self->prompt->Show(0x3E, self->pending.data.sale.slot, 0);
+            QueueOrderPrompt(self, 0x3E, self->pending.data.sale.slot, 0);
             return;
         case 3:
-            self->prompt->Show(0x3F, self->pending.data.sale.slot, 0);
+            QueueOrderPrompt(self, 0x3F, self->pending.data.sale.slot, 0);
             return;
         case 5:
-            self->prompt->Show(0x41, self->pending.data.sale.slot, 0);
+            QueueOrderPrompt(self, 0x41, self->pending.data.sale.slot, 0);
             return;
         case 7:
-            self->prompt->Show(0xB4, self->pending.data.sale.slot, 0);
+            QueueOrderPrompt(self, 0xB4, self->pending.data.sale.slot, 0);
             return;
         case 6:
-            self->prompt->Show(0x40, self->pending.data.sale.slot, 0);
+            QueueOrderPrompt(self, 0x40, self->pending.data.sale.slot, 0);
             return;
         case 4:
-            self->prompt->Show(0x3F, self->pending.data.sale.slot, 0);
+            QueueOrderPrompt(self, 0x3F, self->pending.data.sale.slot, 0);
             return;
         case 8:
-            self->prompt->Show(0xF8, self->pending.data.sale.slot, 0);
+            QueueOrderPrompt(self, 0xF8, self->pending.data.sale.slot, 0);
             return;
         case 0:
         default:
-            self->prompt->Show(15, self->pending.data.sale.slot, 0);
+            QueueOrderPrompt(self, 15, self->pending.data.sale.slot, 0);
             return;
         }
     }
 }
 
 void RefreshSupplyOrderQuote(OrderMenu*);
+#ifndef AWL_HOST
 s32 HandleListMenuInput(OrderChoiceList*, u32, u32);
 s32 HandleNumberPickerInput(OrderQuantity*, u32, u32);
+#endif
 
 enum { Inactive = 0, SelectionChanged = 2, AcceptChoice = 3, CancelChoice = 4 };
 
@@ -258,7 +294,11 @@ bool HandleOrderChoiceInput(OrderMenu* self, u32 repeat, u32 pressed) {
     if (self->steps[self->depth].kind == Closed) {
         return false;
     }
+#ifdef AWL_HOST
+    if (self->depth == 0 || !self->choices.active) {
+#else
     if (self->depth == 0 || !self->choices.open) {
+#endif
         return true;
     }
     switch (HandleListMenuInput(&self->choices, repeat, pressed)) {
@@ -275,7 +315,11 @@ bool HandleOrderChoiceInput(OrderMenu* self, u32 repeat, u32 pressed) {
 }
 
 bool HandleOrderQuantityInput(OrderMenu* self, u32 repeat, u32 pressed) {
+#ifdef AWL_HOST
+    switch (self->quantity.Update(repeat, pressed)) {
+#else
     switch (HandleNumberPickerInput(&self->quantity, repeat, pressed)) {
+#endif
     case AcceptChoice:
         AcceptSupplyOrderQuantity(self);
         break;
@@ -293,6 +337,79 @@ bool HandleOrderQuantityInput(OrderMenu* self, u32 repeat, u32 pressed) {
 }
 } // namespace OrderChoices
 
+#ifdef AWL_HOST
+namespace OrderChoices {
+extern "C" {
+void SetAnimalBreedingOrder(OrderList*, const char*, s32, s8, s8);
+void ClearAnimalPurchaseOrder(OrderList*);
+bool IsLivestockOrderKind(s32);
+void RemoveAnimalFromBarn(FeedBarn*, s32);
+s32 ResolveSavedNameIndex(s32);
+void AddFarmToolOrder(OrderList*, s32);
+void AddAnimalSupplyOrder(OrderList*, s32, s32);
+void RemoveFarmToolOrder(OrderList*, s32);
+void RemoveAnimalSupplyOrder(OrderList*, s32);
+void SetLivestockSaleOrder(OrderList*, const char*, s32, s8);
+void SetPoultrySaleOrder(OrderList*, const u8*, s32, s8);
+s32 GetOrderSelectionItem(const OrderSelection*, u16);
+
+static void PrepareBreedingOrder(OrderMenu* self, OrderSelection* order, s8 animal, s8 partner) {
+    const AnimalRecord* record = FindAnimalRecord(&gSaveGame->animals, animal);
+    const u8* name = GetSavedName(&gSaveGame->names, ResolveSavedNameIndex(animal));
+    SetAnimalBreedingOrder(order, reinterpret_cast<const char*>(name), record->kind, animal, partner);
+    if (IsLivestockOrderKind(self->active.data.purchase)) RemoveAnimalFromBarn(&gSaveGame->barn, 0x42);
+    ClearAnimalPurchaseOrder(order);
+}
+
+void PreparePaidBreedingOrder(OrderMenu* self, OrderSelection* order) {
+    const OrderStep& step = self->steps[self->confirmed];
+    PrepareBreedingOrder(self, order, step.options[step.selection], -1);
+}
+
+void PreparePairedBreedingOrder(OrderMenu* self, OrderSelection* order) {
+    const OrderStep& cow = self->steps[self->previous - 1];
+    const OrderStep& partner = self->steps[self->previous];
+    PrepareBreedingOrder(self, order, cow.options[cow.selection], partner.options[partner.selection]);
+}
+
+static void RemovePreviousItem(OrderMenu* self, OrderSelection* order) {
+    s32 previous = order->slots[self->selected->id - 1].item;
+    RemoveFarmToolOrder(order, previous);
+    RemoveAnimalSupplyOrder(order, previous);
+}
+
+void PrepareFarmToolOrder(OrderMenu* self, OrderSelection* order) {
+    s32 tool = FarmToolId(self->tools[self->steps[self->confirmed].selection]);
+    RemovePreviousItem(self, order);
+    RemoveFarmToolOrder(order, tool);
+    AddFarmToolOrder(order, tool);
+}
+
+void PrepareAnimalSupplyOrder(OrderMenu* self, OrderSelection* order) {
+    RemovePreviousItem(self, order);
+    RemoveAnimalSupplyOrder(order, self->item);
+    AddAnimalSupplyOrder(order, self->item, self->amount);
+}
+
+void PrepareAnimalSaleOrder(OrderMenu* self, OrderSelection* order) {
+    const OrderStep& step = self->steps[self->confirmed];
+    s8 animal = step.options[step.selection];
+    const AnimalRecord* record = FindAnimalRecord(&gSaveGame->animals, animal);
+    const u8* name = GetSavedName(&gSaveGame->names, ResolveSavedNameIndex(animal));
+    if (step.kind == CattleSale || step.kind == SheepSale) {
+        SetLivestockSaleOrder(order, reinterpret_cast<const char*>(name), record->kind, animal);
+    } else {
+        SetPoultrySaleOrder(order, name, record->variant, animal);
+    }
+}
+
+void ResetOrderMenuChoices(OrderMenu* self) {
+    self->depth = 0;
+    CloseListMenu(&self->choices);
+    self->Close();
+    SelectOrderMenuButton(self, self->selected->id);
+}
+#else
 #include "game/Barn.h"
 #include "game/Field.h"
 
@@ -412,7 +529,7 @@ void SetMenuCaptionName(OrderCursor*, OrderLabel*);
 void ResetOrderMenuChoices(OrderMenu* self) {
     self->depth = 0;
     CloseListMenu(&self->choices);
-    self->prompt->Clear();
+    ClearOrderPrompt(self);
     OrderButton* previous = self->selected;
     if (previous->id < 8) {
         self->selected = &self->buttons[previous->id];
@@ -454,6 +571,7 @@ void ResetOrderMenuChoices(OrderMenu* self) {
     }
     DestroyTemporaryTextBuffer(&name, -1);
 }
+#endif
 
 void ShowEmptyOrderChoiceList(OrderMenu*);
 bool HasFemaleCattle();
@@ -466,8 +584,8 @@ static inline s8& Partner(OrderList& order) {
 }
 
 static inline bool SupplyMessage(OrderMenu* self, OrderStep* step, s32 message) {
-    self->prompt->Clear();
-    self->prompt->Show(message, self->item, 0);
+    ClearOrderPrompt(self);
+    QueueOrderPrompt(self, message, self->item, 0);
     return step->Stop();
 }
 
@@ -475,16 +593,16 @@ bool DispatchOrderMenuStep(OrderMenu* self, OrderStep* step) {
     switch (step->kind) {
     case BreedingMethod:
         if (!HasFemaleCattle()) {
-            self->prompt->Clear();
-            self->prompt->Show(0x24, 0, 0);
+            ClearOrderPrompt(self);
+            QueueOrderPrompt(self, 0x24, 0, 0);
             return step->Stop();
         }
         ShowBreedingMethodChoices(self, step);
         break;
     case PairedBreeding:
         if (!HasCattleBreedingPair()) {
-            self->prompt->Clear();
-            self->prompt->Show(0x46, 0, 0);
+            ClearOrderPrompt(self);
+            QueueOrderPrompt(self, 0x46, 0, 0);
             return step->Stop();
         }
         ShowCowsForPairedBreeding(self, step);
@@ -494,13 +612,13 @@ bool DispatchOrderMenuStep(OrderMenu* self, OrderStep* step) {
         s32 argument;
         s32 error = CheckFacilityOrderAvailability(&argument);
         if (error != 0) {
-            self->prompt->Clear();
+            ClearOrderPrompt(self);
             switch (error) {
             case 1:
-                self->prompt->Show(0x42, 0, 0);
+                QueueOrderPrompt(self, 0x42, 0, 0);
                 break;
             case 2:
-                self->prompt->Show(0x43, argument, 0);
+                QueueOrderPrompt(self, 0x43, argument, 0);
                 break;
             }
             return self->CloseChoices(step);
@@ -510,54 +628,54 @@ bool DispatchOrderMenuStep(OrderMenu* self, OrderStep* step) {
     case SaleCategories:
         ShowAnimalSaleCategories(self, step);
         if (!HasAnimalsForSale()) {
-            self->prompt->Clear();
-            self->prompt->Show(0x3D, 0, 0);
+            ClearOrderPrompt(self);
+            QueueOrderPrompt(self, 0x3D, 0, 0);
             return self->CloseChoices(step);
         }
         break;
     case ReviewPurchase:
         ShowEmptyOrderChoiceList(self);
-        self->prompt->Clear();
-        self->prompt->Show(7, self->active.data.purchase, 0);
+        ClearOrderPrompt(self);
+        QueueOrderPrompt(self, 7, self->active.data.purchase, 0);
         return self->CloseChoices(step);
     case ReviewBreeding: {
         ShowEmptyOrderChoiceList(self);
-        self->prompt->Clear();
+        ClearOrderPrompt(self);
         if (Partner(self->active) != -1) {
-            self->prompt->Show(9, self->active.data.service.slot, self->active.data.service.partner);
+            QueueOrderPrompt(self, 9, self->active.data.service.slot, self->active.data.service.partner);
         } else {
-            self->prompt->Show(8, self->active.data.service.slot, 0);
+            QueueOrderPrompt(self, 8, self->active.data.service.slot, 0);
         }
         return self->CloseChoices(step);
     }
     case ReviewItem:
         ShowEmptyOrderChoiceList(self);
-        self->prompt->Clear();
-        self->prompt->Show(12, GetOrderSelectionItem(&self->active, self->selected->id - 1), 0);
+        ClearOrderPrompt(self);
+        QueueOrderPrompt(self, 12, GetOrderSelectionItem(&self->active, self->selected->id - 1), 0);
         return self->CloseChoices(step);
     case FarmTools:
         if (CountUnownedOrderTools() > 0) {
             ShowFarmToolOrderList(self, step);
         } else {
-            self->prompt->Clear();
-            self->prompt->Show(0x51, 0, 0);
+            ClearOrderPrompt(self);
+            QueueOrderPrompt(self, 0x51, 0, 0);
             return self->CloseChoices(step);
         }
         break;
     case ReviewFacility:
         ShowEmptyOrderChoiceList(self);
-        self->prompt->Clear();
+        ClearOrderPrompt(self);
         for (s32 i = 0; i < 4; ++i) {
             if (self->active.data.flags & (1 << i)) {
-                self->prompt->Show(0x10, i, 0);
+                QueueOrderPrompt(self, 0x10, i, 0);
                 break;
             }
         }
         return self->CloseChoices(step);
     case ReviewSale:
         ShowEmptyOrderChoiceList(self);
-        self->prompt->Clear();
-        self->prompt->Show(0xE, self->active.data.sale.slot, 0);
+        ClearOrderPrompt(self);
+        QueueOrderPrompt(self, 0xE, self->active.data.sale.slot, 0);
         return self->CloseChoices(step);
     case ChooseQuantity: {
         s32 supply = self->steps[self->depth - 1].selection;

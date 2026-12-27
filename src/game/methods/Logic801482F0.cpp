@@ -3,6 +3,10 @@
 #include "game/ResidentGifts.h"
 #include "game/Item.h"
 #include "game/Random.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#include "game/ResidentTargetActions.h"
+#endif
 
 namespace ResidentProfiles {
 struct Traits {
@@ -34,11 +38,15 @@ struct Item {
     }
 };
 
+#ifdef AWL_HOST
+typedef ResidentTargetActions::Group Distribution;
+#else
 struct Distribution {
     u16 value;
     u16 count;
     const u8* weights;
 };
+#endif
 
 struct RandomEntry {
     virtual ~RandomEntry();
@@ -60,12 +68,18 @@ using namespace ResidentProfiles;
 extern "C" {
 extern const Traits lbl_802951C8[];
 extern const ActorEntry lbl_802551D8[33];
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 extern u32 lbl_803484D0;
 extern u32 lbl_803484D4;
 bool HasDialogueItemFlag(const ItemInfo**, s32);
 s32 GetResidentTraitIndex(s32);
 }
+
+#ifdef AWL_HOST
+ResidentProfiles::Profile::~Profile() {}
+#endif
 
 ResidentProfiles::Profile::Profile(s32 id) : actor(id), traits(&lbl_802951C8[GetResidentTraitIndex(id)]) {}
 
@@ -74,7 +88,11 @@ s32 GetResidentTraitIndex(s32 actor) {
     for (int i = 0; i < 33; ++i) {
         if (actor == lbl_802551D8[i].actor) {
             s32 chapter = gClock->Chapter();
+#ifdef AWL_HOST
+            s32 spouse = gSaveGame->spouse;
+#else
             s32 spouse = Field<s32>(gSaveGame, 0x27E54);
+#endif
             switch (lbl_802551D8[i].slot) {
             case 1:
                 switch (chapter) {
@@ -144,7 +162,22 @@ static inline u32 Roll() {
     return low + NextRandom() % (lbl_803484D4 - low + 1);
 }
 
+#ifdef AWL_HOST
+s32 SelectResidentTargetWeight(const ResidentTargetActions::Group* group) {
+    const u32 roll = Roll();
+    u32 sum = 0;
+    for (u32 i = 0; i < group->count; ++i) {
+        sum += group->weights[i];
+        if (sum >= roll) return i;
+    }
+    return -1;
+}
+#endif
+
 s32 SelectWeightedTargetActionIndex(const RandomEntry* entry) {
+#ifdef AWL_HOST
+    return entry->distribution ? SelectResidentTargetWeight(entry->distribution) : -1;
+#else
     if (entry->distribution != NULL) {
         u32 count = entry->distribution->count;
         u32 roll = Roll();
@@ -157,6 +190,7 @@ s32 SelectWeightedTargetActionIndex(const RandomEntry* entry) {
         return -1;
     }
     return -1;
+#endif
 }
 
 s32 GetTargetActionId(const IdList* list, s32 index) {

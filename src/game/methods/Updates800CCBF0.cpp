@@ -1,3 +1,20 @@
+#ifdef AWL_HOST
+#include "game/FrameEvents.h"
+#include "game/LivestockRecord.h"
+
+extern "C" {
+void ClearCowPregnancy(Livestock*);
+
+void ResetCowAfterCalving(Livestock* self) {
+    ClearCowPregnancy(self);
+    CopyCurrentGameTime(&self->calving);
+    self->calving.days = 0;
+    self->nextMilking = *gClock;
+    self->field1A8 = 29;
+    self->field1A4 = 4;
+}
+}
+#else
 #include "game/Field.h"
 
 extern "C" {
@@ -17,3 +34,4 @@ void ResetCowAfterCalving(u8* self) {
     Field<s8>(self, 0x178) = 0;
 }
 }
+#endif

@@ -256,6 +256,9 @@ s32 HandleCardMenuSlotSaveError(CardMenuScreen* self, s32 result) {
 
 extern "C" void SetAsciiKeyFlag(s32, s32);
 
+#ifdef AWL_HOST
+typedef CardMenuScreen CardMenu;
+#else
 struct MenuRequest;
 
 struct MenuController {
@@ -280,6 +283,8 @@ struct CardMenu : CardMenuLayout<0x140, MenuController> {
     void OnFinish(const s32&);
     void Open(s32, s32, s32, s32);
 };
+
+#endif
 
 // The three subclasses are identified by the mode set in their constructor.
 struct CardMenu1 : CardMenu {
@@ -317,3 +322,20 @@ CardMenu2::CardMenu2() {
 }
 
 CardMenu2::~CardMenu2() {}
+
+#ifdef AWL_HOST
+#include "game/Memory.h"
+#include "wlp1/SystemScene.h"
+
+Task* CreateCardLoadMenu() {
+    return new ("SceneConsoleSystem.cpp", 0xFD) CardMenu0;
+}
+
+Task* CreateCardSaveMenu(const char* file, s32 line) {
+    return new (file, line) CardMenu1;
+}
+
+Task* CreateSystemSaveMenu() {
+    return new ("SceneConsoleSystem.cpp", 0x104) CardMenu2;
+}
+#endif

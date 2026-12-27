@@ -2,8 +2,12 @@
 #include "game/Field.h"
 #include "game/SaveDataManager.h"
 
+#ifdef AWL_HOST
+#include "sdk/crop_field.h"
+#else
 struct CropField;
 struct CropPlant;
+#endif
 
 extern "C" {
 void ResetCropGraphic(CropPlant*);
@@ -14,11 +18,20 @@ extern u16 lbl_8034A7D2;
 extern u16 lbl_8034A7D4;
 extern u16 lbl_8034A7D6;
 
+#ifdef AWL_HOST
+void ResetCropDisplayPlants(CropField* field) {
+    for (s32 i = 0; i < 4; ++i) {
+        ResetCropGraphic(&field->plants[i]);
+    }
+}
+#else
 void ResetCropDisplayPlants(u8* field) {
     for (s32 i = 0; i < 4; ++i) {
         ResetCropGraphic(&Field<CropPlant>(field + i * 0x180, 0x460));
     }
 }
+
+#endif
 
 void TransferCropSave(CropSave* crop, SaveStream* stream) {
     stream->Transfer(&crop->seed, sizeof(crop->seed));
@@ -37,7 +50,22 @@ void TransferCropSave(CropSave* crop, SaveStream* stream) {
     stream->TransferBits(&crop->flags);
     stream->TransferBits(&crop->previous);
     for (u32 i = 0; i < 32; ++i) {
+#ifdef AWL_HOST
+        // The console saved the slot's vtable address after its four data
+        // bytes. Never serialize a host pointer or install one from a save.
+        struct SavedSlot {
+            CropSlotData data;
+            u32 table;
+        };
+        _Static_assert(sizeof(SavedSlot) == 8, "Unexpected crop slot size");
+        SavedSlot record = {crop->slots[i], 0x80297CCC};
+        stream->Transfer(&record, sizeof(record));
+        if (stream->mode == SaveStream::Read) {
+            static_cast<CropSlotData&>(crop->slots[i]) = record.data;
+        }
+#else
         stream->Transfer(&crop->slots[i], sizeof(CropSlot));
+#endif
     }
 }
 

@@ -5,6 +5,12 @@
 #include "game/State.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/ResidentTarget.h"
+typedef ResidentTargetTurn TargetTurn;
+typedef TargetTurn::Turn TurnController;
+#else
 struct ScriptTask;
 struct EventManager : Task {
     ScriptTask* Script() { return &Field<ScriptTask>(this, 0x60); }
@@ -42,17 +48,27 @@ struct TargetTurn : ResidentAction {
     TurnController turn;
 };
 
+#endif
+
 extern "C" {
 void SetResidentHeading(Resident*, const Vec&);
 void UpdateResidentActionEffects(Resident*, u32, s32);
 bool IsResidentLookAtSettled(const Resident*);
 bool TryStartEventById(EventManager*, s32, s32, s32);
 Vec* UpdateTurnDirection(TurnController*);
+#ifdef AWL_HOST
+void PauseScriptTask(ScriptTask*);
+#else
 ScriptTask* PauseScriptTask(ScriptTask*);
+#endif
 extern EventManager* gEventManager;
 
 static inline bool StartTurnEvent(EventManager* manager, TargetTurn* self) {
+#ifdef AWL_HOST
+    return TryStartEventById(manager, 403, self->resident->id, (self->target.flags & 4) == 0);
+#else
     return TryStartEventById(manager, 403, self->resident->id, self->target.Activation() ^ 1);
+#endif
 }
 
 s32 UpdateResidentTargetTurn(TargetTurn* self, u32 events) {
@@ -61,7 +77,11 @@ s32 UpdateResidentTargetTurn(TargetTurn* self, u32 events) {
         EventManager* manager = gEventManager;
         if (StartTurnEvent(manager, self)) {
             self->state = TargetTurn::Prepared;
+#ifdef AWL_HOST
+            PauseScriptTask(&manager->script);
+#else
             PauseScriptTask(manager->Script());
+#endif
         }
     }
     if (!self->settled) {
@@ -80,7 +100,11 @@ s32 HandleResidentTargetTurnEvent(TargetTurn* self, const StateEvent* event) {
         EventManager* manager = gEventManager;
         if (StartTurnEvent(manager, self)) {
             self->state = TargetTurn::Prepared;
+#ifdef AWL_HOST
+            PauseScriptTask(&manager->script);
+#else
             PauseScriptTask(manager->Script());
+#endif
         } else {
             self->state = TargetTurn::Retry;
         }

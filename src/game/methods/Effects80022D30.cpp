@@ -1,3 +1,17 @@
+#ifdef AWL_HOST
+#include "game/FileManager.h"
+#include "game/WorldLighting.h"
+
+extern "C" void ReleaseWorldLighting(WorldLighting* self) {
+    gFiles->Release(self->table);
+    self->table = NULL;
+    gFiles->Release(self->ambient);
+    self->ambient = NULL;
+    gFiles->Release(self->fog);
+    self->fog = NULL;
+    self->count = 0;
+}
+#else
 #include "game/Field.h"
 
 extern "C" {
@@ -17,3 +31,4 @@ void ReleaseWorldLighting(void* self) {
     Field<s32>(self, 0x480) = 0;
 }
 }
+#endif

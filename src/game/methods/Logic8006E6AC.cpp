@@ -43,10 +43,14 @@ struct Class_802A8E0C {
     const void* entry;
 };
 
+#ifdef AWL_HOST
+typedef Resident ActionResident;
+#else
 struct ActionResident : Resident {
     u8 field154[0x358 - sizeof(Resident)];
     Vec points[32];
 };
+#endif
 
 static inline u32 Roll(const u32& low, const u32& high) {
     return low + NextRandom() % (high - low + 1);
@@ -58,7 +62,11 @@ extern u32 lbl_80346E20, lbl_80346E24;
 extern u32 lbl_80346E28, lbl_80346E2C;
 extern u32 lbl_80346E30, lbl_80346E34;
 extern u32 lbl_80346E38, lbl_80346E3C;
+#ifdef AWL_HOST
+#include "game/DialoguePrompt.h"
+#else
 void TryOpenDialogueWindow(void*, s32, s32, s32, s32, s32, s32, s32);
+#endif
 extern const s8 lbl_8034A53C[4];
 extern void* gIconManager;
 ResidentSave* GetResidentSave(Resident*);
@@ -87,7 +95,11 @@ void ShowChildActionReaction(void* self, s32 actionCount, const ActionOption* op
     }
 
     ActionResident* actor = Field<ActionResident*>(self, 8);
+#ifdef AWL_HOST
+    position = actor->waypoints;
+#else
     position = &actor->points[0];
+#endif
     *position = GetResidentModelPosition(actor);
     CreateCurrentRoomObjectIcon(gIconManager, lbl_8034A53C[variation + 1], position, 1, 0.5f, 1.0f);
 

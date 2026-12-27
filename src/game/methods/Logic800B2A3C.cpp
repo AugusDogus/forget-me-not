@@ -51,7 +51,11 @@ s32 CompanionActor::LateUpdate(u32 events) {
     if (IsAnimalInEvent(data)) {
         return 0;
     }
+#ifdef AWL_HOST
+    if (model->Update(&position, &direction, &lowerBound, &upperBound, 0.0f)) {
+#else
     if (model->Display(&position, &direction, lowerBound, upperBound, 0.0f)) {
+#endif
         gTasks->DrawQueue::Register(this, 0x2003);
     }
     return 0;
@@ -73,7 +77,7 @@ void ResumeCompanionMovementAnimation(CompanionActor* self) {
     }
 }
 
-s32 DispatchCompanionEvent(CompanionActor* self, StateEvent* event) {
+s32 DispatchCompanionEvent(CompanionActor* self, AnimalMessage* event) {
     s32 result = HandleAnimalLifecycleEvent(self, event, self->data->id);
     if (result != 3) {
         return result;

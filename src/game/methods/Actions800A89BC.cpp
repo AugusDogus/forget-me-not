@@ -2,6 +2,10 @@
 #include "game/Horse.h"
 #include "game/MapObject.h"
 
+#ifdef AWL_HOST
+#include "game/RideAnimal.h"
+typedef RideAnimal Mount;
+#else
 namespace {
 struct AnimalModel;
 struct AnimalView;
@@ -16,7 +20,7 @@ struct Mount : AnimalActor, TaskLinks {
     enum { Riding = 13 };
     enum { GuideTurnDelay = 30 };
 
-    Horse* animal;
+    Horse* data;
     s32 state;
     AnimalModel* model;
     u8 fieldDC[0x1C];
@@ -34,6 +38,7 @@ struct Mount : AnimalActor, TaskLinks {
     u32 timer;
 };
 } // namespace
+#endif
 
 extern "C" {
 void UnsetGameTime(GameTime*);
@@ -46,42 +51,42 @@ void ApplyHorsePetInteraction(Horse*, HorseAction*, u8, u8);
 
 void PlayHorseFeedFallbackReaction(Mount* self) {
     HorseAction action;
-    CopyHorseActionPreset(self->animal, &action, 3);
+    CopyHorseActionPreset(self->data, &action, 3);
     PlayHorseAction(self, &action);
 }
 
 void PlayHorseTalkReaction(Mount* self) {
     HorseAction action;
-    ApplyHorseTalkInteraction(self->animal, &action, 0, 0);
+    ApplyHorseTalkInteraction(self->data, &action, 0, 0);
     PlayHorseAction(self, &action);
 }
 
 void PlayHorsePetReaction(Mount* self) {
     HorseAction action;
-    ApplyHorsePetInteraction(self->animal, &action, 0, 0);
+    ApplyHorsePetInteraction(self->data, &action, 0, 0);
     PlayHorseAction(self, &action);
 }
 
 void PlayHorseBrushReaction(Mount* self) {
     HorseAction action;
-    ApplyHorseBrushing(self->animal, &action, 0);
+    ApplyHorseBrushing(self->data, &action, 0);
     PlayHorseAction(self, &action);
 }
 
 void PlayHorseShownItemReaction(Mount* self) {
     HorseAction action;
-    ResolveHorseShownItemReaction(self->animal, &action, self->item);
+    ResolveHorseShownItemReaction(self->data, &action, self->item);
     PlayHorseAction(self, &action);
 }
 
 void StartHorseAnnoyanceReaction(Mount* self) {
     HorseAction action;
-    ApplyHorseAnnoyancePenalty(self->animal, &action);
+    ApplyHorseAnnoyancePenalty(self->data, &action);
     PlayHorseAction(self, &action);
 }
 
 void EnterHorseRidingMotion(Mount* self) {
-    SetLivestockModelTextureFrame(self->model, self->animal->kind, 0);
+    SetLivestockModelTextureFrame(self->model, self->data->kind, 0);
 }
 
 void CheckHorseBrakingStop(Mount* self) {
@@ -92,7 +97,7 @@ void CheckHorseBrakingStop(Mount* self) {
 }
 
 void PlayMountedHorsePetReaction(Mount* self) {
-    ApplyHorsePetInteraction(self->animal, &self->action, 0, 0);
+    ApplyHorsePetInteraction(self->data, &self->action, 0, 0);
     PlayHorseAction(self, &self->action);
 }
 
@@ -107,7 +112,7 @@ void CheckHorseGuideTurnDelay(Mount* self) {
 }
 
 void CheckHorseDoorArrival(Mount* self) {
-    if (self->animal->movement.arrived) {
+    if (self->data->movement.arrived) {
         AdvanceHorseState(self);
     }
 }

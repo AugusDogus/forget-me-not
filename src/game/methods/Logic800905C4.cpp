@@ -2,6 +2,29 @@
 #include "game/Field.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+#include "game/states/ObjectFarm.h"
+
+extern "C" {
+bool IsDialogueWindowActive();
+s32 GetNeighboringFarmPlotId(CropGroup*, s32, u32);
+
+void DispatchPendingFarmEvents(ObjectFarm* self) {
+    if (self->flags[1].value && !IsDialogueWindowActive()) {
+        self->flags[1].value = 0;
+        FieldEvent(1, 28, self->id).Send();
+    }
+    if (self->result) {
+        --self->result;
+        s32 id = GetNeighboringFarmPlotId(self->plot, self->field75, self->result);
+        if (id) {
+            FieldEvent(id, 51, self->id).Send();
+        }
+    }
+}
+}
+#else
 struct FarmEvent {
     s32 sender;
     s32 type;
@@ -57,3 +80,4 @@ extern "C" void DispatchPendingFarmEvents(FarmActor* self) {
         }
     }
 }
+#endif

@@ -57,13 +57,21 @@ void CreateModifierSequence(ModifierSequence** out, GeoPalette* palette) {
 u32 ModifierBytes(GplSection* section) {
     GplDisplay* display = section->display;
     u32 i = 0;
+#ifdef AWL_HOST
+    u32 result = HostSetupBytes;
+#else
     u32 result = 96;
+#endif
     for (; i < display->count; ++i) {
         u8 type = display->commands[i].type;
         u32 bytes;
         switch (type) {
         case 1:
+#ifdef AWL_HOST
+            bytes = HostTextureBytes;
+#else
             bytes = 45;
+#endif
             break;
         case 2:
             bytes = 21;
@@ -88,7 +96,11 @@ u32 ModifierBytes(GplSection* section) {
     return result;
 }
 
+#ifdef AWL_HOST
+u32 gDisplayListBuffer[HostSetupBytes / sizeof(u32)];
+#else
 u32 gDisplayListBuffer[64];
+#endif
 GDLObj gDisplayListObject;
 
 void SectionModifiers::Build(GplSection* section, DisplayArena* arena) {
@@ -107,7 +119,11 @@ void DisplayList::Build(GplCommand* command, DisplayArena* arena) {
     switch (command->type) {
     case 1:
         // Texture commands are generated later, when a palette is bound.
+#ifdef AWL_HOST
+        words = static_cast<u32*>(arena->Allocate(HostTextureBytes));
+#else
         words = static_cast<u32*>(arena->Allocate(64));
+#endif
         return;
     case 2:
         SetGplDescriptor(command->value);

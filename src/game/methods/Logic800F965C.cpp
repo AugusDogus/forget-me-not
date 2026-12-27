@@ -9,7 +9,11 @@
 #include "game/MapObject.h"
 #include "game/Memory.h"
 #include "game/ObjectTree.h"
+#include "game/Preload.h"
 #include "game/Task.h"
+#ifdef AWL_HOST
+#include "game/MapObject.inl"
+#endif
 
 inline ObjectTree::~ObjectTree() {}
 
@@ -111,12 +115,6 @@ struct LampPass : DrawTask {
     MapTree* tree;
 };
 
-struct LampTexture {
-    u8 data[0x14];
-    GXTexObj object;
-    u32 even, odd;
-};
-
 struct MapLamp : Task {
     MapLamp();
     virtual ~MapLamp();
@@ -133,17 +131,15 @@ LampShader* mapLampShader;
 LampShader* mapWindowShaderSlot1;
 LampShader* mapWindowShaderSlot2;
 
-extern void* gPreloadManager;
 extern void* gShadowManager;
 extern LampPass lbl_802F3934;
 extern LampPass lbl_802F395C;
 void ReleaseMapLamps(MapLamp*);
 u8 ShouldLightMapLamps(DayTimer*);
 bool IsShadowManagerInitialized(void*);
-LampTexture* GetPreloadedTexture(void*, s32, s32);
 }
 
-static inline void* Textures() {
+static inline PreloadManager* Textures() {
     return gPreloadManager;
 }
 
@@ -153,18 +149,44 @@ MapLamp::~MapLamp() {
     ReleaseMapLamps(this);
 }
 
+#ifdef AWL_HOST
+extern "C" void ApplyMapLampMaterials(MapLamp* self) {
+    if (self->lit) {
+        const s32 groups[] = {2, 1, 1};
+        const s32 indices[] = {0, 0, 2};
+        for (s32 i = 0; i < 3; ++i) {
+            PreloadTexture* entry = GetPreloadedTexture(gPreloadManager, groups[i], indices[i]);
+            self->resource->BindPreloaded(i, &entry->texture, entry->even, entry->odd);
+        }
+        self->resource->SetHook(0, mapLampShader);
+        self->resource->SetHook(1, mapWindowShaderSlot1);
+        self->resource->SetHook(2, mapWindowShaderSlot2);
+    } else if (self->palette) {
+        for (s32 i = 0; i < 3; ++i) self->resource->Bind(i, self->palette);
+        for (s32 i = 0; i < 3; ++i) self->resource->SetHook(i, NULL);
+    }
+}
+
+extern "C" void SetMapLampPalette(MapLamp* self, TexturePalette* palette) {
+    self->palette = palette;
+}
+#endif
+
 s32 MapLamp::BeginUpdate(u32) {
     u8 on = ShouldLightMapLamps(gDayTimer);
     if (on != lit) {
         lit = on;
+#ifdef AWL_HOST
+        ApplyMapLampMaterials(this);
+#else
         if (lit) {
-            void* textures = Textures();
-            LampTexture* texture = GetPreloadedTexture(textures, 2, 0);
-            resource->BindPreloaded(0, &texture->object, texture->even, texture->odd);
+            PreloadManager* textures = Textures();
+            PreloadTexture* texture = GetPreloadedTexture(textures, 2, 0);
+            resource->BindPreloaded(0, &texture->texture, texture->even, texture->odd);
             texture = GetPreloadedTexture(textures, 1, 0);
-            resource->BindPreloaded(1, &texture->object, texture->even, texture->odd);
+            resource->BindPreloaded(1, &texture->texture, texture->even, texture->odd);
             texture = GetPreloadedTexture(textures, 1, 2);
-            resource->BindPreloaded(2, &texture->object, texture->even, texture->odd);
+            resource->BindPreloaded(2, &texture->texture, texture->even, texture->odd);
             resource->SetHook(0, mapLampShader);
             resource->SetHook(1, mapWindowShaderSlot1);
             resource->SetHook(2, mapWindowShaderSlot2);
@@ -176,6 +198,7 @@ s32 MapLamp::BeginUpdate(u32) {
             resource->SetHook(1, NULL);
             resource->SetHook(2, NULL);
         }
+#endif
     }
     if (!lit) {
         return 0;
@@ -207,7 +230,6 @@ bool AreBoundsInFrustum(OcclusionManager*, const Bounds*);
 bool IsSphereInShadowView(OcclusionManager*, const Bounds*, f32);
 void DrawLampGlowNode(LampPass*, ObjectNode*);
 void DrawLampReflectionNode(LampPass*, ObjectNode*);
-void BindPreloadedTexture(LampTexture*, s32);
 void ConfigureLampTextureStage();
 }
 
@@ -240,7 +262,7 @@ extern "C" s32 DrawMapLampReflections(LampPass* self) {
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
     GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
-    BindPreloadedTexture(GetPreloadedTexture(gPreloadManager, 2, 2), 0);
+    BindPreloadedTexture(GetPreloadedTexture(gPreloadManager, 2, 2), GX_TEXMAP0);
     ConfigureLampTextureStage();
     cursor.Begin(&self->tree->data->root);
     while (cursor.depth >= 0) {
@@ -263,7 +285,7 @@ extern "C" void InitializeMapLamps(MapLamp* self, void* data, GplResource* resou
     u32 offset;
     MapObject* object;
     u32 i;
-    void* textures;
+    PreloadManager* textures;
     self->resource = resource;
     gClock->Chapter();
     self->tree = new ("MapLamp.cpp", 133) MapTree(data);
@@ -295,9 +317,9 @@ extern "C" void InitializeMapLamps(MapLamp* self, void* data, GplResource* resou
     mapWindowShaderSlot1 = new ("MapLamp.cpp", 182) LampShader;
     mapWindowShaderSlot2 = new ("MapLamp.cpp", 183) LampShader;
     textures = Textures();
-    mapLampShader->texture = GetPreloadedTexture(textures, 2, 1)->object;
-    mapWindowShaderSlot1->texture = GetPreloadedTexture(textures, 1, 1)->object;
-    mapWindowShaderSlot2->texture = GetPreloadedTexture(textures, 1, 3)->object;
+    mapLampShader->texture = GetPreloadedTexture(textures, 2, 1)->texture;
+    mapWindowShaderSlot1->texture = GetPreloadedTexture(textures, 1, 1)->texture;
+    mapWindowShaderSlot2->texture = GetPreloadedTexture(textures, 1, 3)->texture;
     self->lit = ShouldLightMapLamps(gDayTimer);
 }
 
@@ -319,7 +341,7 @@ extern "C" {
 MtxPtr GetShadowLightViewMatrix();
 MtxPtr GetCameraView(Camera*);
 void SetBillboardBounds(LampBillboard*, f32, f32, f32, f32);
-void DrawPreloadedBillboard(LampBillboard*, MtxPtr, LampTexture*);
+void DrawPreloadedBillboard(LampBillboard*, MtxPtr, PreloadTexture*);
 extern LampBillboard lampBillboard;
 }
 
@@ -336,7 +358,7 @@ extern "C" void DrawLampGlowBillboard(void*, const ObjectPoint* point, const Vec
     lampBillboard.color.g = brightness;
     lampBillboard.color.b = brightness;
     lampBillboard.color.a = 255;
-    LampTexture* texture = GetPreloadedTexture(gPreloadManager, 2, index);
+    PreloadTexture* texture = GetPreloadedTexture(gPreloadManager, 2, index);
     DrawPreloadedBillboard(&lampBillboard, GetCameraView(gCamera), texture);
 }
 

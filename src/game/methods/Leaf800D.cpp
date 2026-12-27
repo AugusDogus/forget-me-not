@@ -1,4 +1,7 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "game/LivestockRecord.h"
+#endif
 
 struct ParticlePool;
 struct ObjectDrop;
@@ -21,7 +24,11 @@ void fn_800D00BC() {}
 
 void fn_800D01A8() {}
 
+#ifdef AWL_HOST
+void TickCowGuideTurnDelay(CowController* self) { ++self->timer; }
+#else
 void TickCowGuideTurnDelay(void* self) { ++Field<u32>(self, 0x15C); }
+#endif
 
 void fn_800D0308() {}
 

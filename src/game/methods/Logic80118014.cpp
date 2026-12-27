@@ -2,6 +2,14 @@
 #include "game/Random.h"
 #include "game/Rucksack.h"
 
+#ifdef AWL_HOST
+#include "game/DialogueProfile.h"
+#include "game/SaveGame.h"
+
+static inline Rucksack& Bag() {
+    return gSaveGame->rucksack;
+}
+#else
 struct GiftPreferences {
     explicit GiftPreferences(s32 actor);
 
@@ -21,6 +29,7 @@ extern "C" void* gSaveGame;
 static inline Rucksack& Bag() {
     return Field<Rucksack>(gSaveGame, 0x50);
 }
+#endif
 
 extern "C" u8 HasPreferredGiftInRucksack(s32 actor) {
     u32 count = Bag().Count(0);
@@ -68,7 +77,11 @@ extern "C" s32 SelectResidentOfferItem(s32 actor, u8 mode) {
 
     checked = 0;
     count = Bag().Count(0);
+#ifdef AWL_HOST
+    held = gSaveGame->player.item;
+#else
     held = Field<s32>(gSaveGame, 0x11CC4);
+#endif
     item = 0;
     if (static_cast<s32>(count) >= 1 || held) {
         switch (mode) {

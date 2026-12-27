@@ -5,23 +5,32 @@
 #include "game/IdMapController.h"
 #include "game/MapWorld.h"
 #include "game/VectorMath.h"
+#ifdef AWL_HOST
+#include "game/ResidentLocations.h"
+#include "game/ResidentRoute.h"
+#include "game/SaveGame.h"
+#include "game/Scene.h"
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 extern u8* gSaveGame;
 extern void* gSceneController;
+IdHistory* GetResidentMapHistory(Resident*);
+void ReserveResidentMapKey(Resident*, s32, u32);
+void BindRouteMapData(void*, const IdResource*);
+void SetRouteMap(void*, s32);
+#endif
 ResidentSave* GetResidentSave(Resident*);
 void PlayResidentStateMotion(Resident*, s32, s32);
 bool TryAcquireResidentRouteSearchLock(Resident*);
-IdHistory* GetResidentMapHistory(Resident*);
-void ReserveResidentMapKey(Resident*, s32, u32);
 bool IsMapPathBlocked(MapWorld*, s32, const Vec*, const Vec*);
-void BindRouteMapData(void*, const IdResource*);
-void SetRouteMap(void*, s32);
 s32 ResolveLocationTargetActor(s32, s32, const Vec*);
 u32 GetPathNodeByteOffset(u32);
 Vec GetRoutePointPosition(const PathNode*);
 }
 
+#ifndef AWL_HOST
 struct Class_802A9AC4 {
     s32 type;
 
@@ -87,6 +96,7 @@ struct RoomAction {
     s32 target;
     s32 location;
 };
+#endif
 
 struct ActionArgs {
     s32 type;
@@ -94,6 +104,7 @@ struct ActionArgs {
     s32 unused;
 };
 
+#ifndef AWL_HOST
 struct Class_802A9690 : Class_802A9AC4 {
     virtual ~Class_802A9690();
     RoomAction action;
@@ -108,11 +119,18 @@ struct Class_802A9690 : Class_802A9AC4 {
 
     Class_802A9690(Resident* actor, const ActionArgs& args);
 };
+#endif
 
 Class_802A9690::Class_802A9690(Resident* actor, const ActionArgs& args)
+#ifdef AWL_HOST
+    : ResidentAction(2, actor), action(args.room), state(0), key(-1), target(origin), index(-1),
+      next(2), map(), search(NULL, origin), path(NULL) {
+    SetRouteMap(&map, MapForRoom(actor->room, &actor->position));
+#else
     : Class_802A9AC4(2, actor), action(args.room), state(0), key(-1), target(origin), index(-1),
       next(2), map(actor->room, Field<Vec>(actor, 0x4C)), search(NULL, origin), path(NULL) {
     u8* save;
+#endif
     s32 location;
     u32 value;
     s32 current;
@@ -120,9 +138,20 @@ Class_802A9690::Class_802A9690(Resident* actor, const ActionArgs& args)
     PlayResidentStateMotion(resident, 0, 0);
     if (!(action.flags & 4)) {
         s32 room = resident->room;
+#ifdef AWL_HOST
+        Vec position = resident->position;
+        position.y = 0.0f;
+        SaveGame* save = gSaveGame;
+        if (!map.resource || static_cast<u32>(action.location) >=
+                                 sizeof(residentLocations) / sizeof(residentLocations[0])) {
+            state = 4;
+            return;
+        }
+#else
         Vec position = Field<Vec>(resident, 0x4C);
         position.y = 0.0f;
         save = gSaveGame;
+#endif
         GetResidentSave(resident);
         location = action.location;
         s32 id = ResolveLocationTargetActor(location, room, &position);
@@ -131,11 +160,19 @@ Class_802A9690::Class_802A9690(Resident* actor, const ActionArgs& args)
             if (!TryAcquireResidentRouteSearchLock(resident)) {
                 return;
             }
+#ifdef AWL_HOST
+            if (static_cast<u32>(id) < sizeof(save->rooms) / sizeof(save->rooms[0]) &&
+                room == save->rooms[id] && room == gSceneController->currentMode) {
+                Vec dest = save->positions[id];
+                dest.y = 0.0f;
+                Vec direction = save->directions[id];
+#else
             if (room == Field<s32[65]>(save, 0x2A290)[id] &&
                 room == Field<s32>(gSceneController, 0x68)) {
                 Vec dest = Field<Vec>(save + id * sizeof(Vec), 0x29C78);
                 dest.y = 0.0f;
                 Vec direction = Field<Vec>(save + id * sizeof(Vec), 0x29F84);
+#endif
                 if (PSVECMag(&direction) != 0.0f) {
                     MapWorld* world = gMapWorld;
                     PSVECNormalize(&direction, &direction);
@@ -147,8 +184,13 @@ Class_802A9690::Class_802A9690(Resident* actor, const ActionArgs& args)
                             for (u32 i = 0; i < map.Info()->nodeCount; ++i) {
                                 Vec node = GetRoutePointPosition(map.NodeAt(i * sizeof(PathNode)));
                                 if (PSVECSquareDistance(&node, &dest) <= 0.25f) {
+#ifdef AWL_HOST
+                                    offset = FindRouteKeyOffset(&map, GetPathNodeByteOffset(i));
+                                    if (offset != map.Info()->count * sizeof(IdPair)) {
+#else
                                     offset = map.FindOffset(GetPathNodeByteOffset(i));
                                     if (offset != map.PairCount() * sizeof(IdPair)) {
+#endif
                                         const IdPair* pair = map.PairAt(offset);
                                         current = map.map;
                                         IdHistory* history = GetResidentMapHistory(resident);
@@ -164,20 +206,33 @@ Class_802A9690::Class_802A9690(Resident* actor, const ActionArgs& args)
                             }
                         }
                         if (!IsMapPathBlocked(world, room, &position, &dest)) {
+#ifdef AWL_HOST
+                            resident->waypoints[0] = position;
+                            resident->waypoints[1] = dest;
+                            resident->waypointCount = 2;
+#else
                             Vec* points = &Field<Vec>(resident, 0x358);
                             CopyVector(points, &position);
                             CopyVector(points + 1, &dest);
                             Field<u32>(resident, 0x148) = 2;
+#endif
                             index = id;
                             next = 1;
                         }
                     }
                 }
             }
+#ifdef AWL_HOST
+        } else if (residentLocations[location].category != 0) {
+            state = 1;
+            next = 0;
+            ResetRouteStartSearch(&search, &map, resident->position);
+#else
         } else if (Class_802A8E9C(location).Flags() != 0) {
             state = 1;
             next = 0;
             search.Reset(&map, Field<Vec>(resident, 0x4C));
+#endif
             if (!TryAcquireResidentRouteSearchLock(resident) && action.flags & 1) {
                 state = 4;
                 next = 2;

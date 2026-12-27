@@ -1,5 +1,33 @@
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentSequence.h"
+
+extern "C" {
+extern s32 lbl_80346DB8;
+extern s32 lbl_80346DBC;
+void UpdateResidentActionEffects(void*, s32, s32);
+bool HandleResidentSequenceExitOverride(ResidentAction*, u32);
+}
+
+static inline void AdvanceCounter(u32& value, u32 maximum, s32 amount) {
+    if (amount < 0) {
+        const u32 delta = 0U - static_cast<u32>(amount);
+        value = delta > value ? 0 : value - delta;
+    } else {
+        const u32 delta = static_cast<u32>(amount);
+        value = delta > maximum - value ? maximum : value + delta;
+    }
+}
+
+extern "C" bool UpdateResidentSequenceMotionTimers(ResidentSequenceMotion* self, u32 flags) {
+    if (HandleResidentSequenceExitOverride(self, flags)) return true;
+    UpdateResidentActionEffects(self->resident, flags, -1);
+    AdvanceCounter(self->elapsed, self->duration, lbl_80346DB8);
+    AdvanceCounter(self->timer, self->interval, lbl_80346DBC);
+    return false;
+}
+#else
 struct ActionData {
     s32 kind;
     s32 values[3];
@@ -78,3 +106,4 @@ extern "C" s32 UpdateResidentSequenceMotionTimers(void* self, u32 flags) {
     }
     return 1;
 }
+#endif

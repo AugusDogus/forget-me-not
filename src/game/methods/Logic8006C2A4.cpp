@@ -15,6 +15,9 @@ struct ActionTriple {
     u8 third;
 };
 
+#ifdef AWL_HOST
+#include "game/ResidentRoomChange.h"
+#else
 struct RoomAction {
     u8 flags;
     s32 id;
@@ -26,6 +29,7 @@ union RoomActionData {
     RoomAction action;
     u32 words[4];
 };
+#endif
 
 struct ActionArgs {
     s32 type;
@@ -61,8 +65,36 @@ extern "C" {
 extern const PairData defaultActionTriplePair;
 extern const u8 defaultActionTripleThird;
 void* ReplaceResidentAction(s32, void*, void*, void*);
+}
 
-s32 TryFinishResidentRoomExit(void* self, u32 flags) {
+#ifdef AWL_HOST
+bool ResidentRoomChange::TryFinish(u32 flags) {
+    if (state == Refused) {
+        if (action.flags & 1) {
+            ActionTriple value = {};
+            value.data.pair.second = 1;
+            ActionArgs args(value);
+            ReplaceResidentAction(13, resident->mainStorage, resident, &args);
+        } else {
+            ActionArgs args;
+            ReplaceResidentAction(15, resident->mainStorage, resident, &args);
+        }
+        return true;
+    }
+    if ((flags & 0x2100) && state != Opening) state = Complete;
+    if (state != Complete) return false;
+    if (type == Entering) SetResidentPosition(resident, points[2], true);
+    RoomActionData room = {action};
+    ActionArgs args(room);
+    ReplaceResidentAction(type == Exiting ? Entering : 2, resident->mainStorage, resident, &args);
+    return true;
+}
+
+extern "C" bool TryFinishResidentRoomExit(ResidentRoomExit* self, u32 flags) {
+    return self->TryFinish(flags);
+}
+#else
+extern "C" s32 TryFinishResidentRoomExit(void* self, u32 flags) {
     s32& state = Field<s32>(self, 0x20);
     if ((flags & 0x2100) && state != 0) {
         state = 4;
@@ -91,4 +123,4 @@ s32 TryFinishResidentRoomExit(void* self, u32 flags) {
     }
     return 0;
 }
-}
+#endif

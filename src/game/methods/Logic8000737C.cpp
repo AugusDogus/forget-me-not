@@ -5,6 +5,43 @@
 #include "game/GameTime.h"
 #include "game/Directions.h"
 
+#ifdef AWL_HOST
+#include "game/MapItemEntity.h"
+#include "game/MapItemObjectManager.h"
+#include "game/SaveGame.h"
+#include "game/Scene.h"
+
+extern "C" {
+StoredDrop* GetMapDropRecord(MapItemDataManager*, u32);
+StoredMapItem* CreateMapItemRecord(void*, s32, s32, const Vec&, const Vec&);
+StoredMapItem* CreateTimedMapItemRecord(void*, s32, s32, const Vec&, const Vec&, const GameTime&);
+StoredDrop* CreateMapDropRecord(void*, s32, s32, const Vec&, s32);
+
+void SpawnRoomMapDrops() {
+    for (u32 i = 0; i < 24; ++i) {
+        StoredDrop* data = GetMapDropRecord(&gSaveGame->mapItems, i);
+        if (data && data->room == gSceneController->currentMode) {
+            SpawnMapDropActor(data);
+        }
+    }
+}
+
+void SpawnMapItem(void*, s32 id, s32 room, const Vec* position, const Vec* rotation) {
+    SpawnMapItemActor(CreateMapItemRecord(&gSaveGame->mapItems, id, room, *position, *rotation));
+}
+
+void SpawnTimedMapItem(void*, s32 id, s32 room, const Vec* position, const Vec* rotation,
+                       const GameTime* expiry) {
+    SpawnMapItemActor(CreateTimedMapItemRecord(&gSaveGame->mapItems, id, room, *position, *rotation, *expiry));
+}
+
+u32 SpawnMapDrop(void*, s32 id, s32 room, const Vec* position, s32 index) {
+    StoredDrop* data = CreateMapDropRecord(&gSaveGame->mapItems, id, room, *position, index);
+    SpawnMapDropActor(data);
+    return data ? data->stamp : 0;
+}
+}
+#else
 struct MapItemBase {
     u8 data[0x88];
 };
@@ -95,6 +132,7 @@ struct MapItemMessage {
 
     virtual ~MapItemMessage() {}
 };
+#endif
 
 extern "C" {
 s32 SendActorMessage(void*);

@@ -7,8 +7,16 @@
 #include "game/RoomObjects.h"
 #include "game/Task.h"
 #include "game/WorldLighting.h"
+#ifdef AWL_HOST
+#include "game/RoomFacility.h"
+#include "game/FieldActor.h"
+#include "sdk/boot.h"
+#include "sdk/modules.h"
+#endif
 
+#ifndef AWL_HOST
 inline RoomPieceFlag::~RoomPieceFlag() {}
+#endif
 
 extern "C" {
 extern void* gParticleManager;
@@ -96,8 +104,20 @@ void ReleaseRoomResources(RoomObject* self) {
         self->resource = 0;
     }
 
+#ifdef AWL_HOST
+    while (self->changes.head.next != &self->changes.tail) {
+        delete self->changes.head.next->value;
+    }
+#else
     DeleteAnimalActors(&self->changes);
+#endif
+#ifdef AWL_HOST
+    while (self->entries.head.next != &self->entries.tail) {
+        delete self->entries.head.next->value;
+    }
+#else
     DeleteRoomEntries(self);
+#endif
     self->archive.Close();
 
     RoomActorManager* actors = Singleton<RoomActorManager, &gResidentManager>::Instance();
@@ -115,10 +135,17 @@ void ReleaseRoomResources(RoomObject* self) {
     ReleaseChapterCharacterModel(0x26);
     FindSelectedResidentModel(actors, 0x26, 0)->Release();
 
+#ifdef AWL_HOST
+    void* sound = AwlGetSoundArchives(gSoundManager);
+    if (GetTopSoundGroupId(sound) == 0x2C) {
+        PopSoundArchiveGroup(sound);
+    }
+#else
     void* sound = gSoundManager;
     if (GetTopSoundGroupId(Field<void*>(sound, 0x50)) == 0x2C) {
         PopSoundArchiveGroup(Field<void*>(sound, 0x50));
     }
+#endif
 
     ReleaseMotionSlot(0x47);
     ReleaseChapterCharacterModel(0x25);
@@ -129,7 +156,11 @@ void ReleaseRoomResources(RoomObject* self) {
         self->taskF8 = 0;
     }
     if (self->taskFC) {
+#ifdef AWL_HOST
+        AwlClearRoomChapterTask(self->taskFC);
+#else
         ClearDigGroundTiles(self->taskFC);
+#endif
         delete self->taskFC;
         self->taskFC = 0;
     }

@@ -12,6 +12,30 @@ extern const f32 lbl_80349E8C;
 
 struct StateEvent;
 
+#ifdef AWL_HOST
+#include "wlp2/states/DigGroundStates.h"
+
+struct DigTile : DigGroundStates {
+    DigTile();
+    virtual ~DigTile();
+    virtual s32 Receive(ItemMessage*);
+    virtual void GetTarget(TargetId*);
+};
+
+struct DigGroundManager;
+extern "C" DigGroundManager* gDigGroundManager;
+
+struct DigGroundManager : Task, Singleton<DigGroundManager, &gDigGroundManager> {
+    DigGroundManager();
+    ~DigGroundManager();
+    s32 BeginUpdate(u32);
+    s32 Draw(u32);
+
+    s32 count;
+    s32 chapter;
+    DigTile* tiles;
+};
+#else
 struct DigInteraction {
     virtual ~DigInteraction() {}
 
@@ -84,5 +108,6 @@ struct DigTile : DigGroundObject {
     s32 index;
     u8 active;
 };
+#endif
 
 #endif

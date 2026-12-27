@@ -140,6 +140,27 @@ extern "C" bool StepOrbitCameraYawFromEye(OrbitCamera* self, f32 yaw, f32 step) 
     return done;
 }
 
+#ifdef AWL_HOST
+extern "C" {
+void SetOrbitCameraCenter(OrbitCamera* self, const Vec& target) {
+    self->SetCenter(target);
+}
+
+void SetOrbitCameraAnglesFromEye(OrbitCamera* self, f32 pitch, f32 yaw) {
+    self->SetAngles(pitch, yaw);
+}
+
+void TranslateOrbitCameraVertically(OrbitCamera* self, f32 delta) {
+    RecomputeOrbitCameraEye(self);
+    self->Detach();
+    RecomputeCameraOrbit(*self);
+    self->center.y += delta;
+    self->eye.y += delta;
+    self->changed = true;
+}
+}
+#endif
+
 static const f32 Pi = 3.1415927f;
 
 static inline f32 WrapAngle(f32 angle) {

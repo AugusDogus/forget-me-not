@@ -1,12 +1,15 @@
 #include "game/Field.h"
 #include "game/Virtual.h"
+#ifdef AWL_HOST
+#include "sdk/shadow_receiver.h"
+#endif
 
 struct ActorModel;
 struct AnimationBank;
 struct AnimationClip;
 struct Playback;
 struct MaterialState;
-struct MotionBlend;
+#include "game/MotionSequence.h"
 
 extern "C" {
 void SetPlaybackClip(Playback*, AnimationClip*, f32);
@@ -22,6 +25,25 @@ void EncodeLinkName(u8*, const u8*);
 
 void StartMotionBlend(MotionBlend* blend, ActorModel* model, AnimationBank* bank, u32,
                       u16 clip, f32 time, u32 duration) {
+#ifdef AWL_HOST
+    if (!HasPlaybackClip(GetActorModelPlayback(model))) {
+        blend->depth = 0;
+    } else if (blend->elapsed >= blend->duration) {
+        CopyPlaybackState(GetActorModelPlayback(model), blend->previous);
+        blend->depth = 1;
+    } else if (blend->depth == 0) {
+        CopyPlaybackState(GetActorModelPlayback(model), blend->previous);
+        blend->depth = 1;
+    } else {
+        CopyPlaybackState(blend->previous, blend->older);
+        CopyPlaybackState(blend->player, blend->previous);
+        blend->weight = f32(blend->elapsed) / f32(blend->duration);
+        blend->depth = 2;
+    }
+    SetPlaybackClip(blend->player, GetAnimationBankClip(bank, 0, clip), time);
+    blend->elapsed = 0;
+    blend->duration = duration;
+#else
     if (!HasPlaybackClip(GetActorModelPlayback(model))) {
         Field<u32>(blend, 0x18) = 0;
     } else if (Field<u32>(blend, 0) >= Field<u32>(blend, 4)) {
@@ -39,6 +61,7 @@ void StartMotionBlend(MotionBlend* blend, ActorModel* model, AnimationBank* bank
     SetPlaybackClip(Field<Playback*>(blend, 8), GetAnimationBankClip(bank, 0, clip), time);
     Field<u32>(blend, 0) = 0;
     Field<u32>(blend, 4) = duration;
+#endif
 }
 }
 
@@ -83,7 +106,11 @@ bool HasCableLinkPeerAccepted(CableLink* link) {
 void RestoreShadowReceiver(void* receiver) {
     SetDisplayMaterialCallback(NULL);
     SetAlphaLightMode(0);
+#ifdef AWL_HOST
+    static_cast<ShaderReceiver*>(receiver)->edge->End();
+#else
     typedef Method0<0, 0x18, void> TileEdge;
     Field<TileEdge*>(receiver, 0x5C)->Invoke();
+#endif
 }
 }

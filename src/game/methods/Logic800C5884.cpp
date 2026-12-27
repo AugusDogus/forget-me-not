@@ -21,14 +21,27 @@ s32 LargeAnimal::BeginUpdate(u32 events) {
         return 1;
     }
     if (IsCalfKind(data->kind) && IsCowReadyToGrow(data)) {
+#ifdef AWL_HOST
+        gSaveGame->eventFlags.story[53].Set();
+#else
         Field<PriorityMask>(gSaveGame, 0x1207C)[53].Set();
+#endif
     }
     if (events & 0x100) {
+#ifdef AWL_HOST
+        if (gRuntimeState->modelChanged[data->id - 49]) {
+            model->Release();
+#else
         AnimalRuntime* flags = gRuntimeState;
         if (flags->modelChanged[data->id]) {
             model->Reset();
+#endif
             LoadLivestockModelSlot(model, data->Id(), data->Kind(), 2);
+#ifdef AWL_HOST
+            gRuntimeState->modelChanged[data->id - 49] = 0;
+#else
             flags->ClearModelChange(data->ModelId());
+#endif
             SetLargeAnimalState(this, 0);
         } else {
             RefreshLivestockModelTextures(model);
@@ -76,7 +89,11 @@ s32 LargeAnimal::BeginUpdate(u32 events) {
     s32 index = data->id;
     save->rooms[index] = room;
     save->positions[index] = position;
+#ifdef AWL_HOST
+    save->directions[data->Id()] = direction;
+#else
     save->SaveDirection(data->Id(), direction);
+#endif
     RoomId playerRoom = static_cast<RoomId>(gSceneController->currentMode);
     if (room == playerRoom) {
         gTasks->UpdateQueue::Register(this, 0x1000);

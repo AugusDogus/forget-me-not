@@ -18,9 +18,14 @@ s32 CompanionActor::BeginUpdate(u32 events) {
         return 1;
     }
     if ((events & 0x100) && data->kind == 24) {
+#ifdef AWL_HOST
+        if (gRuntimeState->modelChanged[data->id - 49]) {
+            model->Release();
+#else
         AnimalRuntime* status = gRuntimeState;
         if (status->modelChanged[data->ModelId()]) {
             model->Reset();
+#endif
             s32 form;
             if (HasPartialSheepWool(data)) {
                 form = 1;
@@ -32,7 +37,11 @@ s32 CompanionActor::BeginUpdate(u32 events) {
                 }
             }
             LoadLivestockModelSlot(model, data->id, data->Kind(), form);
+#ifdef AWL_HOST
+            gRuntimeState->modelChanged[data->id - 49] = 0;
+#else
             status->ClearModelChange(data->ModelId());
+#endif
             SetCompanionState(this, 5);
         } else {
             if (HasPartialSheepWool(data)) {

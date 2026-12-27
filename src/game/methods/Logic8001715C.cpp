@@ -11,9 +11,15 @@
 #include "game/Geometry.h"
 #include "game/MapListener.h"
 #include "game/MapObject.h"
+#include "game/MapObjects.h"
 #include "game/MapWorld.h"
 #include "game/Memory.h"
 #include "game/ObjectTree.h"
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#include "game/MapCondition.h"
+#include "game/SaveGame.h"
+#endif
 
 struct FieldFile {
     void* buffer;
@@ -36,51 +42,10 @@ struct FieldFile {
     }
 };
 
-struct FieldModel {
-    ActorModel* model;
-    Skeleton* skeleton;
-};
-
 inline ObjectTree::~ObjectTree() {}
 #include "game/MapObject.inl"
 
-struct VisibilityObject {
-    VisibilityObject();
-    ~VisibilityObject();
-
-    Vec center;
-    f32 radius, height;
-    u32 cells[4];
-    u32 count;
-    f32 distance;
-};
-
-struct ObjectId;
-extern "C" void ResetEraseFade(ObjectId*);
-
-struct ObjectId {
-    ObjectId() { ResetEraseFade(this); }
-    virtual ~ObjectId() {}
-    s32 id;
-};
-
-struct CollisionItem {
-    CollisionItem();
-    ~CollisionItem();
-
-    ObjectId id;
-    MapObject object;
-    s32 condition;
-    VisibilityObject visibility;
-};
-
-struct CollisionTree : ObjectTree {
-    CollisionTree(void* data);
-    virtual ~CollisionTree() { delete[] objects; }
-
-    CollisionItem* objects;
-};
-
+#ifndef AWL_HOST
 struct InteractionTask : InteractableActor, Task {
     s32 item;
     s32 state;
@@ -93,6 +58,7 @@ struct InteractionTask : InteractableActor, Task {
     virtual s32 Receive(ItemMessage*);
     virtual void GetTarget(TargetId*);
 };
+#endif
 
 // The map and both render passes share the task link callbacks.
 inline void DrawTask::Unlink() {
@@ -106,43 +72,6 @@ inline void UpdateTask::Unlink() {
 inline void ScheduledTask::Unlink() {
     Detach();
 }
-
-struct FieldActorList : IntrusiveList<InteractableActor> {
-    virtual ~FieldActorList() {}
-};
-
-struct MapMainPass : DrawTask {
-    virtual ~MapMainPass() {}
-    virtual s32 Draw(u32 events);
-    ObjectTree* tree;
-};
-
-struct MapOverlayPass : DrawTask {
-    virtual ~MapOverlayPass() {}
-    virtual s32 Draw(u32 events);
-    ObjectTree* tree;
-};
-
-struct MapObjects : Task, MapListener {
-    virtual ~MapObjects() {}
-    virtual s32 BeginUpdate(u32 events);
-    virtual s32 EndUpdate(u32 events);
-    virtual s32 Tick(u32 events);
-    virtual s32 LateUpdate(u32 events);
-    virtual s32 Draw(u32 events);
-    virtual void Open();
-    virtual void Close();
-
-    u32 field60;
-    u32 field64;
-    void* palette;
-    CollisionTree* trees[2];
-    MapMainPass objectsPass;
-    MapOverlayPass lightsPass;
-    FieldActorList triggers;
-    FieldActorList doors;
-    void* owner;
-};
 
 struct DoorList {
     ObjectTreeData* tree;
@@ -189,6 +118,9 @@ static Vec mapNorth = axisNorth;
 static Vec mapSouth = axisSouth;
 static Vec mapWest = axisWest;
 static Vec mapEast = axisEast;
+#ifdef AWL_HOST
+__attribute__((used)) // The original linker exports this pool entry as mapObjectDrawDistances.
+#endif
 static f32 drawDistances[3] = {60.0f, 100.0f, 1000.0f};
 
 static TriggerSetting triggerSettings[] = {
@@ -387,21 +319,7 @@ struct PlantGraphics : Task {
     PlantModel* secondary;
 };
 
-struct MapWater : Task {
-    MapWater();
-    virtual ~MapWater();
-    s32 BeginUpdate(u32);
-    s32 LateUpdate(u32);
-    s32 Draw(u32);
-
-    void Load(ObjectTreeData* data, GplResource* resource);
-    void DrawTree(ObjectTreeData* data, bool foam);
-    void Unload();
-    void CreateEffects();
-    void ReleaseEffects();
-
-    ObjectTreeData* tree;
-};
+#include "game/MapWater.h"
 
 struct MapTree;
 struct TexturePalette;
@@ -411,7 +329,9 @@ struct MapLamp : Task {
     virtual ~MapLamp();
     virtual s32 BeginUpdate(u32);
     virtual s32 Draw(u32);
+#ifndef AWL_HOST
     virtual void Reset();
+#endif
     MapTree* tree;
     GplResource* resource;
     TexturePalette* palette;
@@ -511,6 +431,23 @@ struct FieldCursor {
 };
 
 extern "C" {
+#ifdef AWL_HOST
+bool EvaluateMapObjectCondition(u32 condition) {
+    switch (condition) {
+    case 0: return gSaveGame->facility1;
+    case 1: return gSaveGame->facility2;
+    case 2: return gSaveGame->flag299A8;
+    case 3: return gSaveGame->flag299A9;
+    case 4: return !gSaveGame->facility2;
+    case 5: return gSaveGame->calfAreaActive && !gSaveGame->calfFeedPending;
+    case 6: return gSaveGame->calfAreaActive && gSaveGame->calfFeedPending;
+    case 7: return gRuntimeState->field3F3;
+    case 8: return AwlFishingActive();
+    case 9: return gSaveGame->petFoodAvailable;
+    default: return true;
+    }
+}
+#else
 extern void* gSaveGame;
 extern void* gRuntimeState;
 
@@ -543,6 +480,7 @@ bool EvaluateMapObjectCondition(u32 condition) {
         return true;
     }
 }
+#endif
 
 GplResource* mapObjectGpl;
 GplInstance** mapObjectInstances;
@@ -589,14 +527,21 @@ void OpenEnvironmentMapObjects(MapObjects* self, void* owner) {
     self->lightsPass.tree = new ("MapObject.cpp", 685) ObjectTree(lbl_80349038->buffer);
 
     DoorList doors;
-    DoorActor* actors[32];
     LoadMapDoorTree(&doors, chapters[chapter].doors);
+#ifdef AWL_HOST
+    DoorActor** actors = new ("MapObject.cpp", 690) DoorActor*[doors.tree->root.count];
+#else
+    DoorActor* actors[32];
+#endif
     u32 count = CreateMapDoorActors(&doors, actors);
     ReleaseMapDoorTree(&doors);
     for (u32 i = 0; i < count; ++i) {
         AppendInteractableActor(&self->doors, actors[i]);
         gTasks->Register(actors[i], 0xD000);
     }
+#ifdef AWL_HOST
+    delete[] actors;
+#endif
 
     mapObjectMotion = new ("MapObject.cpp", 704) MapMotion;
     BindMapMotionObjects(mapObjectMotion, self);
@@ -759,10 +704,30 @@ void RefreshMapObjectConditions() {
 
 extern void* gShadowManager;
 u32 GetEnvironmentShadeColor(DayTimer*);
+#ifdef AWL_HOST
+void SetMapWaterColor(MapWater*, GXColor);
+TexturePalette* GetMapObjectPalette();
+void SetMapLampPalette(MapLamp*, TexturePalette*);
+void ApplyMapLampMaterials(MapLamp*);
+#else
 void SetMapWaterColor(MapWater*, const GXColor&);
+#endif
 bool IsShadowManagerInitialized(void*);
 void UpdateMapObjectMotions(MapMotion*);
 }
+
+#ifdef AWL_HOST
+void MapObjects::Open() {
+    palette = GetMapObjectPalette();
+    mapObjectGpl->Bind(palette);
+    SetMapLampPalette(mapLampTask, palette);
+    ApplyMapLampMaterials(mapLampTask);
+}
+
+void MapObjects::Close() {
+    palette = NULL;
+}
+#endif
 
 s32 MapObjects::BeginUpdate(u32) {
     gTasks->UpdateQueue::Register(this, 0x1000);
@@ -885,6 +850,15 @@ void DrawMapObstacle(MapMainPass*, const ObjectPoint* point) {
 }
 
 bool ShouldDrawMapObstacle(u32 id) {
+#ifdef AWL_HOST
+    switch (id) {
+    case 171: return EvaluateMapObjectCondition(0);
+    case 172: return EvaluateMapObjectCondition(1);
+    case 173: return EvaluateMapObjectCondition(3);
+    case 283: return EvaluateMapObjectCondition(7);
+    default: return true;
+    }
+#else
     if (id == 171 && !Field<bool>(gSaveGame, 0x299A5)) {
         return false;
     }
@@ -898,6 +872,7 @@ bool ShouldDrawMapObstacle(u32 id) {
         return false;
     }
     return true;
+#endif
 }
 }
 
@@ -958,3 +933,15 @@ s32 MapObjects::Draw(u32) {
     DrawFieldObjectTree(this, trees[1]);
     return 0;
 }
+
+#ifdef AWL_HOST
+extern "C" Task* AwlCreateMapObjects(const char* file, int line) {
+    MapObjects* objects = new (file, line) MapObjects;
+    OpenEnvironmentMapObjects(objects, NULL);
+    return objects;
+}
+
+extern "C" void AwlCloseMapObjects(Task* task) {
+    CloseEnvironmentMapObjects(static_cast<MapObjects*>(task));
+}
+#endif

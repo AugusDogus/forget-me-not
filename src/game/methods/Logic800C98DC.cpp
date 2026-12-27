@@ -7,20 +7,25 @@
 #include "game/Random.h"
 #include "game/LivestockRecord.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+typedef SaveGame AnimalSave;
+#else
 struct AnimalSave {
     u8 field00[0x11CC4];
     s32 heldItem;
     u8 field11CC8[0x123D0 - 0x11CC8];
     Barn barn;
     u8 field124A4[0x299A6 - 0x123D0 - sizeof(Barn)];
-    u8 field299A6;
+    u8 facility2;
     u8 field299A7[9];
-    u8 field299B0;
+    u8 calfFeedPending;
     u8 field299B1[0x29C78 - 0x299B1];
     Vec positions[65];
     Vec directions[65];
     s32 rooms[65];
 };
+#endif
 
 extern "C" {
 extern s32 lbl_8034759C;
@@ -37,7 +42,11 @@ extern s32 lbl_803476B4;
 extern s32 lbl_803476B8;
 extern s32 lbl_803476BC;
 extern s32 lbl_803476C0;
+#ifdef AWL_HOST
+Barn* GetEventBarn(void*);
+#else
 extern AnimalSave* gSaveGame;
+#endif
 extern void* gFieldManager;
 extern const Vec stressTarget = {197.0f, 13.0f, 134.9f};
 
@@ -76,7 +85,11 @@ static inline void CheckHunger(Livestock* self) {
 }
 
 static inline bool HasFeed(AnimalSave* save, s32 id) {
+#ifdef AWL_HOST
+    Barn& barn = *GetEventBarn(save);
+#else
     Barn& barn = save->barn;
+#endif
     return barn.HasFeed(barn.Find(id));
 }
 
@@ -86,7 +99,7 @@ void UpdateCowMovementTargets(Livestock* self, const Vec* position, const Vec* d
     u32 hour = clock->Hour();
     u32 minutes = clock->Minute() + clock->Hour() * 60;
     AnimalSave* save = gSaveGame;
-    if (save->field299A6 && (hour < 12 || hour > 14) && self->movement.mode != 4 &&
+    if (save->facility2 && (hour < 12 || hour > 14) && self->movement.mode != 4 &&
         self->movement.mode != 12 && IsCowMilkingWindowOpen(self) && self->moved && ShouldCowVisitMilkingStation(self)) {
         SetAnimalPresetDestination(&self->movement, 4, room, position, -1);
     }
@@ -98,7 +111,7 @@ void UpdateCowMovementTargets(Livestock* self, const Vec* position, const Vec* d
                 if (self->hungry) {
                     SetAnimalPresetDestination(&self->movement, 6, room, position, -1);
                 }
-            } else if (save->field299B0) {
+            } else if (save->calfFeedPending) {
                 SetAnimalPresetDestination(&self->movement, 6, room, position, -1);
             } else {
                 CheckCalfBarnApproach(self, room, position);
@@ -107,6 +120,16 @@ void UpdateCowMovementTargets(Livestock* self, const Vec* position, const Vec* d
             CheckCalfBarnApproach(self, room, position);
         }
     } else {
+#ifdef AWL_HOST
+        Barn& barn = *GetEventBarn(save);
+        if (room == 7 && self->field172 && barn.HasAnyFeed() &&
+            ((minutes >= 630 && minutes <= 690) || (minutes >= 1230 && minutes <= 1290))) {
+            s32 stall = barn.NearestFed(position);
+            if (stall != -1) {
+                SetAnimalTargetOnModeChange(&self->movement, 12, barn.Position(stall), room, position, stall);
+            }
+        }
+#else
         if (room == 7 && self->field172 && save->barn.HasAnyFeed() &&
             ((minutes >= 630 && minutes <= 690) || (minutes >= 1230 && minutes <= 1290))) {
             u32 stall = save->barn.NearestFed(position);
@@ -114,6 +137,7 @@ void UpdateCowMovementTargets(Livestock* self, const Vec* position, const Vec* d
                 SetAnimalTargetOnModeChange(&self->movement, 12, save->barn.Position(stall), room, position, stall);
             }
         }
+#endif
         if (!self->hungry) {
             CheckHunger(self);
         }
@@ -121,8 +145,13 @@ void UpdateCowMovementTargets(Livestock* self, const Vec* position, const Vec* d
         if (room == 7) {
             AnimalSave* current = gSaveGame;
             if (self->hungry && (!self->field172 || HasFeed(current, self->id))) {
+#ifdef AWL_HOST
+                s32 stall = barn.Find(self->id);
+                SetAnimalTargetOnModeChange(&self->movement, 13, barn.Position(stall), room, position, stall);
+#else
                 SetAnimalTargetOnModeChange(&self->movement, 13, save->barn.Position(save->barn.Find(self->id)),
                             room, position, save->barn.Find(self->id));
+#endif
             }
         } else if (room == 1 && self->hungry) {
             Vec target;
@@ -149,7 +178,11 @@ static inline u32 ItemFlags(s32 id) {
 
 static inline u8 FollowActor(Livestock* self, const Vec* position, s32 room) {
     if (self->field172 && room == gSaveGame->rooms[0] &&
+#ifdef AWL_HOST
+        (ItemFlags(gSaveGame->player.item) & 2) &&
+#else
         (ItemFlags(gSaveGame->heldItem) & 2) &&
+#endif
         PSVECSquareDistance(position, &gSaveGame->positions[0]) < 10.0f) {
         SetAnimalFollowTarget(&self->movement, 19, 0, room, position);
         return 1;

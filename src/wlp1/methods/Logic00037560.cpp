@@ -1,10 +1,19 @@
 #include "game/Virtual.h"
 #include "wlp1/SaveSlot.h"
+#ifdef AWL_HOST
+#include "sdk/modules.h"
+#include "wlp1/CardConsole.h"
+#endif
 
 // Resolve the lower slots before CodeWarrior instantiates the full menu interface.
-typedef char CheckMenuPrefixSize[sizeof(VirtualSlots<0x10, 0xA0>) == 0x14 ? 1 : -1];
+typedef char CheckMenuPrefixSize[sizeof(VirtualSlots<0x10, 0xA0>) == 0x10 + sizeof(void*) ? 1 : -1];
 
 namespace CardActions {
+#ifdef AWL_HOST
+typedef CardConsole::Menu Menu;
+typedef CardChannelWidget ChannelView;
+typedef CardSlotWidget SlotView;
+#else
 struct Dialog : VirtualSlots<0, 0xC> {
     virtual void Show(s32 message, s32 channel, s32 slot) = 0;
     virtual void Close() = 0;
@@ -58,6 +67,7 @@ struct Menu : VirtualSlots<0x10, 0x118> {
 
     bool Detached();
 };
+#endif
 
 extern "C" {
 void BlockSystemReset();
@@ -75,9 +85,19 @@ extern void* gMessageBank;
 extern s32* gRuntimeState;
 }
 
+#ifdef AWL_HOST
+} // namespace CardActions
+
+inline bool CardConsole::Menu::Detached() {
+    return CardActions::PollCardMenuChanges(this, 1 << channel) != 0;
+}
+
+namespace CardActions {
+#else
 inline bool Menu::Detached() {
     return PollCardMenuChanges(this, 1 << channel) != 0;
 }
+#endif
 
 extern "C" {
 s32 PollCardMenuMount(Menu* self) {
@@ -341,8 +361,8 @@ s32 ShowCardMenuSaveSlots(Menu* self) {
     void* messages = gMessageBank;
     switch (self->mode) {
     case 1:
-        SetMenuLabelText(self->title, GetMessageText(messages, 0x41, 0x11E));
-        CenterConsoleLabel(self->title);
+        SetMenuLabelText(&self->title, GetMessageText(messages, 0x41, 0x11E));
+        CenterConsoleLabel(&self->title);
         break;
     case 0:
         if (AreSaveSlotsEmpty(self->file)) {
@@ -350,14 +370,18 @@ s32 ShowCardMenuSaveSlots(Menu* self) {
             UnmountMemoryCard(self->cards, self->channel);
             return 0x2F;
         }
-        SetMenuLabelText(self->title, GetMessageText(messages, 0x41, 0x11F));
-        CenterConsoleLabel(self->title);
+        SetMenuLabelText(&self->title, GetMessageText(messages, 0x41, 0x11F));
+        CenterConsoleLabel(&self->title);
         break;
     }
     for (s32 i = 0; i < 2; ++i) {
         PopulateCardSaveSlot(self, &self->slots[i], i);
     }
+#ifdef AWL_HOST
+    self->slot = AwlCardSlot();
+#else
     self->slot = gRuntimeState[0x398 / 4];
+#endif
     SelectCardSaveSlot(self, self->slot);
     return 0x1E;
 }

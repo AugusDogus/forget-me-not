@@ -55,7 +55,11 @@ bool IsEventGroupEnabled(s32 group);
 bool MatchesEventTriggerPair(s32 group, u32 first, u32 requiredFirst, u32 second, u32 requiredSecond);
 bool CheckRequiredEventActors(u32 roomA, u32 roomB, u32 actorA, u32 actorB, u32 actorC);
 bool CheckEventRoomExclusions(u32 roomA, u32 roomB, u32 actorA, u32 actorB, u32 actorC, u32 exclusive);
+#ifdef AWL_HOST
+bool CheckEventSpecificConditions(s32 event);
+#else
 u8 CheckEventSpecificConditions(s32 event);
+#endif
 }
 
 // Each field is a bit offset and width within a 32-byte event record.
@@ -97,6 +101,14 @@ static inline u32 ReadBits(const u8* record, u8 offset, u8 width) {
     }
     u32 value = 0;
     const u8* input = record + offset / 8;
+#ifdef AWL_HOST
+    // The last two restrictions are bits 254 and 255 of this record.
+    u32 bits = offset % 8;
+    for (u32 i = 0; i < (bits + width + 7) / 8; ++i) {
+        value |= static_cast<u32>(*input++) << (i * 8);
+    }
+    value >>= bits;
+#else
     for (u32 i = 0; i < 4; ++i) {
         value |= static_cast<u32>(*input++) << (i * 8);
     }
@@ -106,6 +118,7 @@ static inline u32 ReadBits(const u8* record, u8 offset, u8 width) {
         value >>= remainder;
         value |= static_cast<u32>(*input) << (32 - remainder);
     }
+#endif
     if (width < 32) {
         value &= (1u << width) - 1;
     }
@@ -131,6 +144,11 @@ static inline u8 EventSeen(const EventFlagPage* save, u32 event) {
 extern "C" s32 FindMatchingEventId(ResourceDirectory* archive, s32 group, u32 first, u32 second,
                            u8* output) {
     const EventTables& tables = eventTests;
+#ifdef AWL_HOST
+    if (!archive || !archive->buffer || group < 0 || u32(group) + 1 >= archive->handle.entryNum) {
+        return -1;
+    }
+#endif
     if (!IsEventGroupEnabled(group)) {
         return -1;
     }
@@ -138,13 +156,22 @@ extern "C" s32 FindMatchingEventId(ResourceDirectory* archive, s32 group, u32 fi
     if (!record) {
         return -1;
     }
+#ifdef AWL_HOST
+    const u32 bytes = archive->Size(group + 1);
+    if (bytes < 32 || bytes % 32 || ReadBits(record + bytes - 32, 0, 10) != 1023) return -1;
+#else
     const EventFlagPage* save = &Field<EventFlagPage>(gSaveGame, 0x10000);
+#endif
     for (;; record += 32) {
         u32 event = ReadBits(record, 0, 10);
         if (event == 1023) {
             break;
         }
+#ifdef AWL_HOST
+        if (MatchesEventSeenFlag(event, 0)) {
+#else
         if (EventSeen(save, event)) {
+#endif
             continue;
         }
         if (!MatchesEventTriggerPair(group, first, ReadBits(record, 10, 8), second, ReadBits(record, 18, 8))) {

@@ -3,6 +3,9 @@
 #include "game/TevSetup.h"
 #include "game/Texture.h"
 
+#ifdef AWL_HOST
+#include "sdk/shadow_receiver.h"
+#else
 struct TileShader {
     virtual ~TileShader() {}
 
@@ -24,6 +27,7 @@ struct ShaderTileEdge : TileShader {
     void Apply();
     void Reset();
 };
+#endif
 
 ShaderTileEdge::ShaderTileEdge() {}
 

@@ -10,15 +10,19 @@
 #include "game/RareEffect.h"
 #include "game/TextureBlocks.h"
 
+#ifdef AWL_HOST
+#include "game/Scene.h"
+#include "sdk/crop_field.h"
+#else
 struct CropSave {
     u8 data[4];
-    s16 item;
+    s16 seed;
     u8 field06;
-    s8 state;
+    s8 field07;
     u8 data08[0x24 - 8];
     PriorityMask flags;
 
-    bool SetFlag(u32 index, bool value) {
+    bool Assign(u32 index, bool value) {
         flags[index].value = value;
         return flags[index].value != 0;
     }
@@ -26,6 +30,7 @@ struct CropSave {
 
 struct CropField;
 struct CropTile;
+#endif
 struct ItemGroups;
 
 extern "C" {
@@ -34,7 +39,7 @@ extern ItemGroups* gItemGroups;
 CropSave* GetSavedCropRecord(void*, u32);
 void RegisterPositionedActor(ItemGroups*, CropTile*);
 // Species returns an already sign-extended value.
-s32 GetCropSpecies(const CropItem&);
+CropItemShort GetCropSpecies(const CropItem&);
 void RefillCropWater(CropSave*);
 s32 SetCropPlotState(CropSave*, s32);
 s32 SetPreviousCropPlotState(CropSave*, s32);
@@ -47,6 +52,7 @@ void UpdateSeasonalCropDisplay(CropField*);
 void CheckCropRowVisibility(CropField*, PackedArray*, PackedArray*, MtxPtr, f32, f32);
 }
 
+#ifndef AWL_HOST
 struct CropLink {
     u32 field00;
     u32 id;
@@ -164,11 +170,11 @@ struct CropTile {
     CropGroup* group;
     u8 index;
     u8 groupIndex;
-    s8 disabled;
+    s8 phase;
     u8 data77[0x8C - 0x77];
     PriorityMask flags;
     RareEffect* effect;
-    CropPlant plant;
+    CropPlant visual;
     CropGround ground;
     u8 data23C[0x2F0 - 0x23C];
     u32 cell;
@@ -179,7 +185,7 @@ struct CropTile {
     }
 
     s32 State() const {
-        return GetSavedCropRecord(gSaveGame, index)->state;
+        return GetSavedCropRecord(gSaveGame, index)->field07;
     }
 
     bool IsReady() const {
@@ -200,17 +206,36 @@ struct CropTile {
     }
 };
 
+#else
+CropSave* CropActor::Save() const {
+    return GetSavedCropRecord(gSaveGame, index);
+}
+
+s32 CropActor::State() const {
+    return Save()->field07;
+}
+
+bool CropActor::IsReady() const {
+    return (State() >= 22 && State() <= 24) || (State() == 21 && !IsCropCrowded(Save()));
+}
+#endif
+
 struct CropAction {
     typedef void (CropTile::*Handler)(u32);
     void (CropTile::*enter)(bool);
     Handler begin;
     Handler tick;
     Handler end;
+#ifdef AWL_HOST
+    Handler actions[8][3];
+#else
     u8 data30[0x150 - 0x30];
+#endif
 };
 
 extern "C" const CropAction farmPlotStateTable[];
 
+#ifndef AWL_HOST
 struct CropPlotMask : FieldMask {
     CropPlotMask() : FieldMask(sizeof(storage), storage) {
         Clear();
@@ -279,6 +304,8 @@ struct CropField : TaskLinks, Singleton<CropField, &gCropField> {
     }
 };
 
+#endif
+
 struct CropPlacement {
     Vec position;
     s32 fieldC;
@@ -317,7 +344,9 @@ static s16 displaySeeds[4][4] = {
 struct OcclusionManager;
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gSceneController;
+#endif
 extern OcclusionManager* gOcclusionManager;
 void ReleaseCropField(CropField*);
 void RegisterCropTiles(CropField*);
@@ -339,7 +368,9 @@ bool AreBoundsInFrustum(OcclusionManager*, const Bounds*);
 bool IsSphereInShadowView(OcclusionManager*, const Vec*, f32);
 bool IsVisibilityCellVisible(OcclusionManager*, u32, f32);
 void ResetPlotGraphic(CropGround*);
+#ifndef AWL_HOST
 void ReleaseRingBufferStorage(CropBuffer*);
+#endif
 void RegisterScheduledTask(TaskManager*, ScheduledTask*, u32);
 }
 
@@ -349,6 +380,7 @@ inline CropModels::~CropModels() {
     Release();
 }
 
+#ifndef AWL_HOST
 inline CropGround::~CropGround() {
     ResetPlotGraphic(this);
 }
@@ -356,8 +388,14 @@ inline CropGround::~CropGround() {
 inline CropBuffer::~CropBuffer() {
     ReleaseRingBufferStorage(this);
 }
+#endif
 
+#ifdef AWL_HOST
+CropField::CropField()
+    : Singleton<CropField, &gCropField>(this), groups(NULL), tiles(NULL), models(), resources() {
+#else
 CropField::CropField() : Singleton<CropField, &gCropField>(this), groups(NULL), tiles(NULL) {
+#endif
     RegisterScheduledTask(gTasks, this, 0x7001);
     effects = new (farmSource, 1209) RareEffectManager;
 }
@@ -365,6 +403,12 @@ CropField::CropField() : Singleton<CropField, &gCropField>(this), groups(NULL), 
 CropField::~CropField() {
     delete effects;
 }
+
+#ifdef AWL_HOST
+extern "C" void AwlCreateCropField(const char* source, int line) {
+    new (source, line) CropField;
+}
+#endif
 
 extern "C" void InitializeCropField(CropField* self) {
     if (self->Ready()) {
@@ -387,17 +431,31 @@ static inline const Vec* DrawTile(CropTile* tile, MtxPtr view, const PriorityBit
     if (highlight) {
         BeginShadowShader(0);
     }
+#ifdef AWL_HOST
+    Vec pos = tile->position;
+#else
     Vec pos = tile->location.position;
+#endif
     pos.x -= 0.5f;
     pos.z -= 0.5f;
     PreparePlotGraphicDraw(&tile->ground);
+#ifdef AWL_HOST
+    tile->ground.Draw(view, pos);
+#else
     tile->ground.Draw(view, &pos);
+#endif
     if (highlight) {
         BeginShadowShader(1);
     }
-    (tile->plant.*tile->plant.action->prepare)();
+#ifdef AWL_HOST
+    (tile->visual.*tile->visual.handlers->update)();
+    const Vec* point = &tile->position;
+    tile->visual.Draw(view, *point);
+#else
+    (tile->visual.*tile->visual.action->prepare)();
     const Vec* point = &tile->location.position;
-    tile->plant.Draw(view, point);
+    tile->visual.Draw(view, point);
+#endif
     if (highlight) {
         EndShadowShader();
     }
@@ -425,7 +483,7 @@ s32 CropField::Draw(u32) {
 
 static inline void ResetCrop(CropSave* tile) {
     SetCropPlotState(tile, 1);
-    tile->SetFlag(1, true);
+    tile->Assign(1, true);
 }
 
 extern "C" void ResetCropFieldRecords(CropField*, u32 mode) {
@@ -440,7 +498,7 @@ extern "C" void ResetCropFieldRecords(CropField*, u32 mode) {
         void* save = gSaveGame;
         for (i = 0; i < CropField::Count; ++i) {
             CropSave* tile = GetSavedCropRecord(save, i);
-            if (tile->state == 0) {
+            if (tile->field07 == 0) {
                 ResetCrop(tile);
             }
         }
@@ -456,12 +514,16 @@ static inline void TickTile(CropTile* tile, u32 events) {
     if (events & 0x40) {
         RefillCropWater(save);
     }
-    if (!tile->disabled && !(events & 0x800)) {
-        s32 index = GetSavedCropRecord(gSaveGame, tile->index)->state;
+    if (!tile->phase && !(events & 0x800)) {
+        s32 index = GetSavedCropRecord(gSaveGame, tile->index)->field07;
         (tile->*farmPlotStateTable[index].tick)(events);
     }
+#ifdef AWL_HOST
+    tile->ground.color = GetCropMoistureLevel(save);
+#else
     tile->ground.moisture = GetCropMoistureLevel(save);
-    if (tile->effect && IsRare(save->item)) {
+#endif
+    if (tile->effect && IsRare(save->seed)) {
         u32 hour = gClock->Hour();
         if (hour >= 6 && hour <= 18 && (events & 4) && NextRandom() % 100 < 1) {
             tile->effect->Trigger();
@@ -481,8 +543,8 @@ s32 CropField::BeginUpdate(u32 events) {
 }
 
 static inline void BeginTile(CropTile* tile, u32 events) {
-    if (!tile->disabled && !(events & 0x800)) {
-        s32 index = GetSavedCropRecord(gSaveGame, tile->index)->state;
+    if (!tile->phase && !(events & 0x800)) {
+        s32 index = GetSavedCropRecord(gSaveGame, tile->index)->field07;
         (tile->*farmPlotStateTable[index].begin)(events);
     }
 }
@@ -500,7 +562,7 @@ s32 CropField::Tick(u32 events) {
 }
 
 static inline void EndTile(CropTile* tile, u32 events) {
-    s32 index = GetSavedCropRecord(gSaveGame, tile->index)->state;
+    s32 index = GetSavedCropRecord(gSaveGame, tile->index)->field07;
     (tile->*farmPlotStateTable[index].end)(events);
 }
 
@@ -517,13 +579,23 @@ extern "C" void RegisterCropTiles(CropField* self) {
     ItemGroups* items = gItemGroups;
     for (u32 i = 0; i < CropField::Count; ++i) {
         CropTile* tile = &self->tiles[i];
+#ifdef AWL_HOST
+        tile->id = 0x1A5 + i;
+        tile->type = 3;
+        tile->group = 0;
+#else
         tile->link->id = 0x1A5 + i;
         tile->link->type = 3;
         tile->link->flags = 0;
+#endif
         tile->index = i;
         RegisterPositionedActor(items, tile);
-        tile->plant.models = &self->models;
-        tile->plant.resource = PrepareFarmWorkSlot(&self->resources, i);
+        tile->visual.models = &self->models;
+#ifdef AWL_HOST
+        tile->visual.memory = PrepareFarmWorkSlot(&self->resources, i);
+#else
+        tile->visual.resource = PrepareFarmWorkSlot(&self->resources, i);
+#endif
         tile->ground.models = &self->models;
     }
 }
@@ -572,11 +644,35 @@ void InitializeCropGraphic(CropPlant*, const Vec&, const CropItem&, s32, s32, s3
 void ConfigurePlotGraphic(CropGround*, Soil, s32, s32, s32);
 }
 
+#ifdef AWL_HOST
+extern "C" void ReleaseFarmWorkPool(void*);
+extern "C" void ResetCropDisplayPlants(CropField*);
+
+// On the host both the field offsets and array cookies depend on pointer size.
+extern "C" void ReleaseNativeCropField(CropField* self) {
+    ResetCropDisplayPlants(self);
+    if (self->Ready()) {
+        // Animated plots return their vertex buffers during destruction.
+        delete[] self->tiles;
+        self->tiles = NULL;
+        delete[] self->groups;
+        self->groups = NULL;
+        self->effects->Shutdown();
+        ReleaseFarmWorkPool(&self->resources);
+        self->models.Release();
+    }
+}
+#endif
+
 extern "C" void InitializeCropDisplayModels(CropField* self) {
     for (int i = 0; i < 4; ++i) {
         CropPlant* plant = &self->plants[i];
         plant->models = &self->models;
+#ifdef AWL_HOST
+        plant->memory = PrepareFarmWorkSlot(&self->resources, CropField::Count + i);
+#else
         plant->resource = PrepareFarmWorkSlot(&self->resources, CropField::Count + i);
+#endif
         InitializeCropGraphic(plant, origin, CropItem(0), 0, 0, 0, LayerMask(false), FruitMask(0), true,
                     0.0f);
     }
@@ -596,6 +692,15 @@ extern "C" void UpdateSeasonalCropDisplay(CropField* self) {
         CropPlant* plant = &self->plants[i];
         ResetCropGraphic(plant);
         if (stage != 0) {
+#ifdef AWL_HOST
+            (plant->*plant->handlers->setCrop)(item);
+            (plant->*plant->handlers->setStage)(stage);
+            if (stage == 4) {
+                (plant->*plant->handlers->setLayers)(LayerMask(true));
+            } else {
+                (plant->*plant->handlers->setFruit)(FruitMask(value));
+            }
+#else
             (plant->*plant->action->setItem)(item);
             (plant->*plant->action->setStage)(stage);
             if (stage == 4) {
@@ -603,12 +708,15 @@ extern "C" void UpdateSeasonalCropDisplay(CropField* self) {
             } else {
                 (plant->*plant->action->setFruit)(FruitMask(value));
             }
+#endif
         }
     }
 }
 
 extern "C" {
+#ifndef AWL_HOST
 bool SetActorLocation(CropLocation*, u32, const Vec&);
+#endif
 bool IsCropWilting(CropSave*);
 bool HasUnsuitableCropConditions(CropSave*);
 void SetPlotGraphicEdges(CropGround*, bool, bool, bool, bool);
@@ -657,20 +765,26 @@ extern "C" void InitializeCropGroup(CropField* self, s32 index, Vec start, s32 w
         Vec corner = PlotCorner(start, x, z);
         Vec center = PlotCenter(corner);
         f32 angle = index == 2 ? -90.0f : 0.0f;
+#ifdef AWL_HOST
+        tile->SetLocation(2, &center);
+        tile->field75 = i;
+        tile->plot = group;
+#else
         SetActorLocation(&tile->location, 2, center);
         tile->groupIndex = i;
         tile->group = group;
+#endif
         ConfigurePlotGraphic(&tile->ground, soil == 1 ? Poor : soil == 2 ? Standard : Fertile, 0, 0, 0);
         SetPlotGraphicEdges(&tile->ground, i / depth == 0, i / depth == width - 1, i % depth == 0,
                     i % depth == depth - 1);
-        CropItem item(save->item);
+        CropItem item(save->seed);
         tile->effect =
             new (farmSource, 1697) RareEffect(self->effects, center, index == 2 ? 1 : 0);
-        tile->plant.effect = tile->effect;
-        InitializeCropGraphic(&tile->plant, center, item, 0, PlantState(save), 0, LayerMask(false),
+        tile->visual.effect = tile->effect;
+        InitializeCropGraphic(&tile->visual, center, item, 0, PlantState(save), 0, LayerMask(false),
                     FruitMask(0), true, angle);
-        s32 state = save->state;
-        s32 previous = GetSavedCropRecord(gSaveGame, tile->index)->state;
+        s32 state = save->field07;
+        s32 previous = GetSavedCropRecord(gSaveGame, tile->index)->field07;
         SetPreviousCropPlotState(tile->Save(), previous);
         s32 next = SetCropPlotState(tile->Save(), state);
         (tile->*farmPlotStateTable[next].enter)(true);
@@ -689,7 +803,11 @@ struct OcclusionManager {
 };
 
 s32 CropField::LateUpdate(u32) {
+#ifdef AWL_HOST
+    if (gSceneController->currentScene == 4) {
+#else
     if (Field<s32>(gSceneController, 0x5C) == 4) {
+#endif
         GetCameraView(gCamera);
         visible.Clear();
         active.Clear();
@@ -697,7 +815,11 @@ s32 CropField::LateUpdate(u32) {
             for (u32 i = 0; i < CropField::Count; ++i) {
                 CropTile* tile = &tiles[i];
                 bool large = tile->IsReady();
+#ifdef AWL_HOST
+                Vec pos = tile->position;
+#else
                 Vec pos = tile->location.position;
+#endif
                 f32 radius = large ? 2.0f : 1.0f;
                 f32 height = large ? 4.0f : 2.0f;
                 Bounds bounds(pos.x - radius, pos.y, pos.z - radius, pos.x + radius,

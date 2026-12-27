@@ -6,7 +6,11 @@
 #include "game/Field.h"
 #include "game/PackedArray.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#else
 extern void* gSaveGame;
+#endif
 
 MapChangePoint::MapChangePoint(s32 index) : record(&mapChangeRecords[index]), index(index) {}
 
@@ -35,7 +39,11 @@ s32 MapChangePoint::Group() const {
 bool MapChangePoint::Check(s32 actor, s32* message, s32* speaker) const {
     s32 text;
     s32 person;
+#ifdef AWL_HOST
+    if ((actor == 0 || actor == -1) && index == 13 && gSaveGame->player.carried == 2) {
+#else
     if ((actor == 0 || actor == -1) && index == 13 && Field<s32>(gSaveGame, 0x11CC8) == 2) {
+#endif
         text = 188;
         person = 1;
     } else if (!Available(actor)) {
@@ -75,7 +83,11 @@ bool MapChangePoint::MayEnter(s32 actor) const {
         return true;
     case 101:
         if (gClock->Chapter() != 0) {
+#ifdef AWL_HOST
+            u8 set = gSaveGame->eventFlags.completed.Test(0x170);
+#else
             u8 set = Field<PackedArray>(gSaveGame, 0x120A4).Get(0x170) != 0;
+#endif
             if (!set) {
                 return true;
             }
@@ -144,8 +156,12 @@ bool MapChangePoint::GroupPresent(s32 actor) const {
     if (!count) {
         return true;
     }
+#ifdef AWL_HOST
+    if (id == 1 && actor == gSaveGame->spouse) {
+#else
     void* data = gSaveGame;
     if (id == 1 && actor == Field<s32>(data, 0x27E54)) {
+#endif
         return true;
     }
     RoomActors* actors = roomActors;
@@ -167,8 +183,12 @@ bool MapChangePoint::GroupAvailable(s32 actor) const {
     if (!count) {
         return true;
     }
+#ifdef AWL_HOST
+    if (id == 1 && actor == gSaveGame->spouse) {
+#else
     void* data = gSaveGame;
     if (id == 1 && actor == Field<s32>(data, 0x27E54)) {
+#endif
         return true;
     }
     RoomActors* actors = roomActors;
@@ -190,12 +210,18 @@ bool MapChangePoint::GroupAvailable(s32 actor) const {
 bool MapChangePoint::ActorPresent(s32 actor) const {
     s32 group = Group();
     s32 room = Room();
+#ifndef AWL_HOST
     void* data = gSaveGame;
+#endif
     bool resident = RoomGroup(Group()).HasMember(actor) != 0;
     if (resident) {
         return true;
     }
+#ifdef AWL_HOST
+    if (group == 1 && actor == gSaveGame->spouse) {
+#else
     if (group == 1 && actor == Field<s32>(data, 0x27E54)) {
+#endif
         return true;
     }
 
@@ -226,12 +252,18 @@ void MapChangePoint::Alternate(s32* message, s32* speaker) const {
     s32 text;
     s32 person;
     if (record->type == 3 || index == 91) {
+#ifndef AWL_HOST
         void* data = gSaveGame;
+#endif
         RoomGroup group(Group());
         s32 room = group.MainRoom();
         for (u32 i = 0; i < 2; ++i) {
             s32 member = group.Member(i);
+#ifdef AWL_HOST
+            if (member != -1 && room == gSaveGame->rooms[member]) {
+#else
             if (member != -1 && room == static_cast<s32*>(data)[member + 0xA8A4]) {
+#endif
                 break;
             }
         }

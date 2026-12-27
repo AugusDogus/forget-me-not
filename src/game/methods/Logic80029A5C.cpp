@@ -2,6 +2,9 @@
 #include "game/FrameEvents.h"
 #include "game/Motion.h"
 #include "game/Random.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
 
 struct ActionState;
 struct ActionContext;
@@ -93,7 +96,9 @@ const MotionStep* SelectResidentActionMotion(ActionState* self, s32 actor, s32 a
 struct ActionState;
 
 extern "C" {
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 
 s32 GetResidentMotionIndex(ActionState*, s32 action, u8 alternate) {
     s32 index = 0;
@@ -147,7 +152,11 @@ s32 FindResidentMotionBankSlot(s32 actor, s32 state) {
 }
 
 s32 GetResidentVariantForMotionBank(ActionState*, s32 actor) {
+#ifdef AWL_HOST
+    s32 partner = gSaveGame->spouse;
+#else
     s32 partner = Field<s32>(gSaveGame, 0x27E54);
+#endif
     u32 chapter = gClock->Chapter();
     switch (actor) {
     case 4:

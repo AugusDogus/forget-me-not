@@ -1,6 +1,16 @@
 #include "game/Task.h"
 #include "game/Memory.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentSlots.h"
+typedef LargeResidentSlot SmallAnimalModel;
+typedef ResidentSlots PetModels;
+
+extern "C" {
+u32 GetCatModelBytes();
+u32 GetModelBufferOverhead();
+}
+#else
 struct CharacterDrawTask : DrawTask {
     virtual s32 Draw(u32);
     void* owner;
@@ -113,29 +123,30 @@ struct SmallAnimalModel : CharacterResource {
 
 struct PetModels {
     u8 field00[0x6B74];
-    SmallAnimalModel* models[2];
+    SmallAnimalModel* extras[2];
     u8* buffer;
-    u8* storage[2];
+    u8* extraStorage[2];
 };
+#endif
 
 extern "C" {
 void AllocateExtraCatModels(PetModels* self) {
     for (u32 i = 0; i < 2; ++i) {
-        self->storage[i] = new ("CharData.cpp", 1203) u8[GetCatModelBytes() + GetModelBufferOverhead()];
+        self->extraStorage[i] = new ("CharData.cpp", 1203) u8[GetCatModelBytes() + GetModelBufferOverhead()];
     }
     for (u32 i = 0; i < 2; ++i) {
-        self->models[i] = new ("CharData.cpp", 1208) SmallAnimalModel;
+        self->extras[i] = new ("CharData.cpp", 1208) SmallAnimalModel;
     }
 }
 
 void FreeExtraCatModels(PetModels* self) {
     for (u32 i = 0; i < 2; ++i) {
-        delete[] self->storage[i];
-        self->storage[i] = NULL;
+        delete[] self->extraStorage[i];
+        self->extraStorage[i] = NULL;
     }
     for (u32 i = 0; i < 2; ++i) {
-        delete self->models[i];
-        self->models[i] = NULL;
+        delete self->extras[i];
+        self->extras[i] = NULL;
     }
 }
 }

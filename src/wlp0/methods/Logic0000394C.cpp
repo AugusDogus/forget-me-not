@@ -9,7 +9,11 @@
 #include "game/Virtual.h"
 
 // Dolphin stores the bus clock frequency in low memory.
+#ifdef AWL_HOST
+static const volatile u32* const busClock = &__OSBusClock;
+#else
 static const volatile u32* const busClock = reinterpret_cast<const volatile u32*>(0x800000F8);
+#endif
 
 extern "C" {
 s64 OSGetTime();
@@ -98,11 +102,16 @@ struct BoardPlayer : PlayerBase, Task {
     u8 reserved[0x17];
 };
 
+#ifdef AWL_HOST
+#include "wlp0/BoardSearch.h"
+typedef Board BoardGame;
+#else
 struct BoardGame {
     BoardGame();
     ~BoardGame();
     u8 data[0x2A60];
 };
+#endif
 
 struct BoardDisplay : Task {
     BoardDisplay(bool variant);
@@ -120,12 +129,17 @@ struct BoardControl : Task {
     u8 data[0x18];
 };
 
+#ifdef AWL_HOST
+typedef Task BoardTask;
+Task* CreateBoardSearchTask();
+#else
 struct BoardTask : Task {
     BoardTask();
     ~BoardTask();
     s32 BeginUpdate(u32);
     u8 data[0xD7D6C];
 };
+#endif
 
 struct BoardCameraBase : VirtualPrefix<0xB4>, Task {
     BoardCameraBase();
@@ -225,7 +239,11 @@ BoardScene::BoardScene() : BoardSceneBase(8) {
     ApplyMinigameCameraPreset(camera, &lbl_1_data_680);
     control = new ("SceneBoard.cpp", 263) BoardControl(variant);
     tasks->Register(control, 0xD003);
+#ifdef AWL_HOST
+    board = CreateBoardSearchTask();
+#else
     board = new ("SceneBoard.cpp", 267) BoardTask;
+#endif
     tasks->Register(board, 0xD004);
     PushSoundArchiveGroup(Field<void*>(gSoundManager, 0x50), 0x13, 0);
     musicReady = false;
@@ -265,9 +283,13 @@ s32 DispatchBoardSceneEvent(SceneBoard* self, StateEvent* event) {
 
 void TryOpenMinigameDialogue(s32, s32);
 void ResetBoardDisplay(void*);
+#ifndef AWL_HOST
 void ResetBoardGame(void*);
+#endif
 extern u8* gBoardConsole;
+#ifndef AWL_HOST
 extern void* gBoardGame;
+#endif
 
 static inline void ResetBoard(s32 state) {
     ResetBoardGame(gBoardGame);

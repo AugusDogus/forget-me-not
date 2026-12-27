@@ -28,6 +28,7 @@ ActionEntryData* MakeResidentActionEntry(ActionEntryData* out, u8 flag, const Ac
 }
 }
 
+#ifndef AWL_HOST
 struct ActionArgs {
     s32 type;
     u8 payload[0x14];
@@ -54,3 +55,4 @@ s32 FinishResidentActionOverride(void* self, u32 flags) {
     return 1;
 }
 }
+#endif

@@ -2,6 +2,10 @@
 #include "game/Field.h"
 #include "game/TextureBlocks.h"
 
+#ifdef AWL_HOST
+#include "game/LivestockRecord.h"
+typedef Livestock CowData;
+#else
 namespace {
 struct Stat {
     s32 value;
@@ -46,7 +50,7 @@ struct CowData {
     u8 field118;
     u8 field119;
     GameTime pregnancy;
-    AnimalTimer timer;
+    AnimalTimer calving;
     Stat trait;
     GameTime wakeTime;
     GameTime deadline;
@@ -74,8 +78,8 @@ struct CowData {
         }
     }
 };
-
 } // namespace
+#endif
 
 static const f32 cowOrigin[3] = {0.0f, 0.0f, 0.0f};
 
@@ -154,18 +158,24 @@ extern s32 lbl_803476D0;
 extern s32 lbl_803476D4;
 extern s32 lbl_803476D8;
 
+#ifndef AWL_HOST
 void CopyCurrentGameTime(GameTime*);
+#endif
 bool IsGameTimeUnset(const GameTime*);
 }
 
 static inline s32 Lactation(const CowData* cow) {
     // The timestamp check and elapsed-time calculation address the timer separately.
+#ifdef AWL_HOST
+    if (IsGameTimeUnset(&cow->calving)) {
+#else
     if (IsGameTimeUnset(&Field<AnimalTimer>(cow, 0x124))) {
+#endif
         return 0;
     }
     GameTime elapsed;
-    elapsed = *gClock - cow->timer;
-    elapsed.ticks += cow->timer.days * 864000;
+    elapsed = *gClock - cow->calving;
+    elapsed.ticks += cow->calving.days * 864000;
     s32 stage;
     if (elapsed.TotalDays() <= 11) {
         stage = 0;
@@ -205,8 +215,8 @@ static inline void SetQuality(CowData* cow) {
 }
 
 extern "C" void InitializeStarterCowMilk(CowData* cow) {
-    CopyCurrentGameTime(&cow->timer);
-    cow->timer.days = 8;
+    CopyCurrentGameTime(&cow->calving);
+    cow->calving.days = 8;
     cow->specialFeed = 1;
     cow->nextMilking = *gClock;
 

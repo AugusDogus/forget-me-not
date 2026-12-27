@@ -1,3 +1,87 @@
+#ifdef AWL_HOST
+#include "game/FrameSelection.h"
+#include "game/OrderCatalog.h"
+#include "wlp1/OrderPrices.h"
+
+extern AgcKeys<29> frameKeys_Wlp1_2030;
+extern "C" {
+extern Agc commonIconGraphics;
+void ConfigureConsoleItem(ConsoleItem*, Agc*, u16, u16, u8, AgcFrame*);
+void SetConsoleItemFirstOverlay(ConsoleItem*, s32);
+void SetConsoleItemSecondOverlay(ConsoleItem*, s32);
+MoneyCounter* SetMoneyCounterValue(MoneyCounter*, s32);
+s32 GetAnimalPurchasePrice(s32);
+s32 GetBreedingOrderPrice(u32);
+const FarmOrders::CatalogEntry* GetAnimalCatalogEntry(s32);
+const FarmOrders::CatalogEntry* GetBreedingCatalogEntry();
+u8 IsOrderAnimalFemale(s32);
+}
+
+namespace OrderChoices {
+void InventorySlot::SetBackground(Agc* resource) {
+    u32 index = style == 1 ? 27 : 25;
+    const AgcKey& key = frameKeys_Wlp1_2030.entries[index + occupied];
+    ConfigureConsoleItem(&background, resource, key.root, key.group, key.frame, NULL);
+}
+
+void InventorySlot::InitIcon(Agc* resource, u32 index) {
+    const AgcKey& key = frameKeys_Wlp1_2030.entries[index];
+    ConfigureConsoleItem(&overlay, resource, key.root, key.group, key.frame != 0, NULL);
+    SetConsoleItemFirstOverlay(&overlay, 0);
+    SetConsoleItemSecondOverlay(&overlay, 1);
+    SetBackground(resource);
+}
+
+void InventorySlot::Init(Agc* resource, s32) {
+    InitIcon(resource);
+}
+
+void InventorySlot::Clear(Agc* resource) {
+    occupied = false;
+    SetBackground(resource);
+    id = emptyId;
+    value = 0;
+}
+
+void InventorySlot::ShowIcon(Agc* resource) {
+    SetMoneyCounterValue(&price, value);
+    occupied = true;
+    SetBackground(resource);
+    SetPosition(&origin);
+    SetDepth(depth);
+}
+
+void ItemPriceSlot::SetItem(const OrderList* orders, Agc* resource) {
+    if (orders->data.purchase == OrderList::NoKind) return;
+    id = orders->data.purchase;
+    value = GetAnimalPurchasePrice(id);
+    const FarmOrders::CatalogEntry* key = GetAnimalCatalogEntry(id);
+    ConfigureConsoleItem(&picture, &commonIconGraphics, key->root, key->group, key->frame, NULL);
+    ConfigureConsoleItem(&badge, &commonIconGraphics, 0, IsOrderAnimalFemale(id) ? 24 : 23, 0, NULL);
+    ShowIcon(resource);
+}
+
+void TextPriceSlot::SetOrderName(const OrderName& source) {
+    u8 text[sizeof(source.text) + 1] = {};
+    for (u32 i = 0; i < sizeof(source.text); ++i) {
+        text[i] = source.text[i];
+    }
+    name.SetText(text);
+}
+
+void NamedPriceSlot::SetItem(const OrderList* orders, Agc* resource) {
+    const Service& service = orders->data.service;
+    if (service.slot == -1 || service.kind == OrderList::NoKind) return;
+    hasName = service.partner != -1;
+    id = service.kind;
+    value = hasName ? 0 : GetBreedingOrderPrice(id);
+    const FarmOrders::CatalogEntry* key = GetBreedingCatalogEntry();
+    ConfigureConsoleItem(&picture, &commonIconGraphics, key->root, key->group, key->frame, NULL);
+    SetOrderName(service.name);
+    ShowIcon(resource);
+}
+} // namespace OrderChoices
+#else
 #include "game/OrderSlots.h"
 #include "game/Field.h"
 #include "game/FrameSelection.h"
@@ -130,3 +214,4 @@ ModelPriceSlot::~ModelPriceSlot() {}
 ProductPriceSlot::~ProductPriceSlot() {}
 
 AlternatePriceSlot::~AlternatePriceSlot() {}
+#endif

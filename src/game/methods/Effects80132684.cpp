@@ -1,3 +1,20 @@
+#ifdef AWL_HOST
+#include "game/FarmOrders.h"
+#include "game/Memory.h"
+
+extern "C" {
+void* memcpy(void*, const void*, size_t);
+
+s32 RecordAnimalSaleNotice(AnimalOrders* self, const char* name, s32 id, const u32* date, s32 flag) {
+    memcpy(self->data.name, name, sizeof(self->data.name));
+    self->data.id = id;
+    self->data.date = *date;
+    u32 previous = self->data.flags;
+    self->data.flags |= 1U << flag;
+    return previous;
+}
+}
+#else
 #include "game/Memory.h"
 
 struct AnimalSaleNotices {
@@ -21,3 +38,4 @@ s32 RecordAnimalSaleNotice(AnimalSaleNotices* notices, const char* name, s32 sal
     return previous;
 }
 }
+#endif

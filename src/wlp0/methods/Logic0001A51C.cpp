@@ -14,7 +14,11 @@ struct BoardSearch : BoardSearchState {
 };
 
 // Dolphin stores the bus frequency in low memory.
+#ifdef AWL_HOST
+static const volatile u32* const busClock = &__OSBusClock;
+#else
 static const volatile u32* const busClock = reinterpret_cast<const volatile u32*>(0x800000F8);
+#endif
 
 extern "C" StateEntry<BoardSearch, 2> lbl_1_data_2274[];
 

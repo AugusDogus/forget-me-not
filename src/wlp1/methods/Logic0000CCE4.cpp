@@ -5,6 +5,101 @@
 #include "game/Field.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/Agc.inl"
+#include "game/SoundPlayback.h"
+#include "wlp1/StorageWindow.h"
+
+extern const AgcKeys<25> frameKeys_Wlp1_01D0;
+
+extern "C" {
+extern u8 padCopyStatus[];
+extern const StorageButton storageButtons[25];
+extern const f32 cursorRate;
+void QueueMenuBlending(TaskManager*);
+void QueueMenuAgcPass(TaskManager*);
+void ConfigureConsoleItem(ConsoleItem*, Agc*, u16, u16, u8, AgcFrame*);
+void ConfigureIconElement(IconElement*, Agc*, u16, u16, u8, AgcFrame*);
+void PositionMenuPageLabels(PairLabel*, const Point*, const Point*);
+MenuIcon* SetMenuIconSpinning(MenuIcon*, bool);
+void SetConsoleItemMovement(ConsoleItem*, bool, f32);
+}
+
+static Point StoragePosition(Agc* agc, u32 index) {
+    const AgcKey& key = frameKeys_Wlp1_01D0.entries[index];
+    const AgcFrameData* entry = agc->Frame(key.root, key.group, key.frame);
+    Point point = {static_cast<f32>(entry->x), static_cast<f32>(entry->y)};
+    return point;
+}
+
+static void LoadStorageItem(ConsoleItem& item, Agc* agc, u32 index, AgcFrame* frame, f32 depth) {
+    const AgcKey& key = frameKeys_Wlp1_01D0.entries[index];
+    ConfigureConsoleItem(&item, agc, key.root, key.group, key.frame, frame);
+    item.SetDepth(depth);
+}
+
+extern "C" {
+void LoadStorageWindow(StorageMenu* self, Agc* agc) {
+    AgcFrame frame(agc);
+    for (int i = 0; i < 25; ++i) {
+        self->buttons[i] = storageButtons[i];
+    }
+    for (int i = 0; i < 10; ++i) {
+        self->buttons[i].icon = &self->bagPanel.icons[i];
+        self->buttons[i + 10].icon = &self->boxPanel.icons[i];
+    }
+    self->buttons[20].icon = &self->held;
+    LoadStorageItem(self->background, agc, 0, NULL, 1000.0f);
+    LoadStorageItem(self->left, agc, 15, &frame, 900.0f);
+    LoadStorageItem(self->right, agc, 16, &frame, 900.0f);
+
+    Point position = StoragePosition(agc, 5);
+    self->held.SetPosition(&position);
+    self->held.SetDepth(900.0f);
+    self->held.showBackground = false;
+    SetMenuIconSelected(&self->held, 1);
+
+    SetMenuIconItem(&self->preview, NoItem);
+    Point preview = {0.0f, 0.0f};
+    self->preview.SetPosition(&preview);
+    SetMenuIconRotation(&self->preview, -0.5235988f, 0.2617994f, 0.0f);
+    self->preview.SetDepth(640.0f);
+    self->preview.showBackground = false;
+    SetMenuIconSpinning(&self->preview, true);
+    self->InitializeBag(agc);
+    self->InitializeBox(agc);
+
+    position = StoragePosition(agc, 10);
+    self->amount.SetPosition(&position);
+    self->amount.SetDepth(900.0f);
+    self->caption.SetDepth(660.0f);
+    SetConsoleItemMovement(&self->caption, true, cursorRate);
+    self->Select(0);
+    self->UpdateCaption();
+}
+
+s32 UpdateStorageInput(StorageMenu* self) {
+    u32 repeat = Field<u32>(padCopyStatus, 0xC);
+    u32 pressed = Field<u32>(padCopyStatus, 8);
+    self->UpdatePageArrows(repeat, pressed);
+    self->Dispatch();
+    if (!self->HandleInput(repeat, pressed)) {
+        switch (self->amount.Update(repeat, pressed)) {
+        case 3:
+            self->ConfirmQuantity();
+            break;
+        case 4:
+            self->RefreshPanels();
+            break;
+        case 0:
+            self->HandleControls(repeat, pressed);
+            break;
+        }
+    }
+    self->UpdateNumbers();
+    return 0;
+}
+#else
 struct StorageIcon {
     u8 data[0x1E8];
     s32 item;
@@ -243,17 +338,26 @@ s32 UpdateStorageInput(StorageMenu* self) {
     reinterpret_cast<Method0<0x10, 0x8C, void>*>(self)->Invoke();
     return 0;
 }
+#endif
 
 void HandleStorageInput(StorageMenu* self, u32 repeat, u32 pressed) {
     u8 left = padCopyStatus[0x1C];
     u8 right = padCopyStatus[0x1D];
 
     if (pressed & 0x1000) {
+#ifdef AWL_HOST
+        PlaySoundEffect(self->sound, 3, NULL);
+        self->CloseMenu();
+    } else if (pressed & 0x10) {
+        self->selected->buttonZ(self, self->selected);
+        self->Previous();
+#else
         PlaySoundEffect(self->audio, 3, 0);
         reinterpret_cast<Method0<0x10, 0xF0, void>*>(self)->Invoke();
     } else if (pressed & 0x10) {
         self->selected->buttonZ(self, self->selected);
         reinterpret_cast<Method0<0x10, 0x12C, void>*>(self)->Invoke();
+#endif
     } else if (pressed & 0x100) {
         self->selected->confirm(self, self->selected);
     } else if (pressed & 0x200) {
@@ -263,11 +367,19 @@ void HandleStorageInput(StorageMenu* self, u32 repeat, u32 pressed) {
     } else if (pressed & 0x800) {
         self->selected->buttonY(self, self->selected);
     } else if ((pressed & 0x1000000) || ((repeat & 0x1000000) && left >= 0x91)) {
+#ifdef AWL_HOST
+        PlaySoundEffect(self->sound, 7, NULL);
+#else
         PlaySoundEffect(self->audio, 7, 0);
+#endif
         self->selected->prevPage(self, self->selected);
         self->Select(self->selected->id);
     } else if ((pressed & 0x2000000) || ((repeat & 0x2000000) && right >= 0x91)) {
+#ifdef AWL_HOST
+        PlaySoundEffect(self->sound, 7, NULL);
+#else
         PlaySoundEffect(self->audio, 7, 0);
+#endif
         self->selected->nextPage(self, self->selected);
         self->Select(self->selected->id);
     } else if (repeat & 0x400000) {
@@ -289,8 +401,31 @@ void HandleStorageInput(StorageMenu* self, u32 repeat, u32 pressed) {
             } else {
                 return;
             }
+#ifdef AWL_HOST
+            if (index >= self->count) {
+                return;
+            }
+#endif
             button = &self->buttons[index];
         } while (button->icon == NULL);
+#ifdef AWL_HOST
+        bool wasBag = self->OnBag();
+        bool wasBox = self->OnBox();
+        bool wasOther = self->OnHand() || self->OnTab();
+        self->Select(index);
+        StorageSelection::Source source = self->selection.source;
+        if (source != StorageSelection::None) {
+            if (wasBag && self->OnBox()) {
+                self->LocateSelection(source != StorageSelection::Box);
+            } else if (wasBox && self->OnBag()) {
+                self->LocateSelection(source != StorageSelection::Bag);
+            } else if (wasOther && (self->OnBag() || self->OnBox())) {
+                self->LocateSelection(true);
+            }
+        }
+        self->UpdateCaption();
+        PlaySoundEffect(self->sound, 1, NULL);
+#else
         if (index != 26) {
             u8 wasFirst = self->OnFirstPanel();
             u8 wasSecond = self->OnSecondPanel();
@@ -325,9 +460,86 @@ void HandleStorageInput(StorageMenu* self, u32 repeat, u32 pressed) {
             self->Refresh();
             PlaySoundEffect(self->audio, 1, 0);
         }
+#endif
     }
 }
 
+#ifdef AWL_HOST
+static void DrawPanel(StoragePanel& panel, TaskManager* scheduler) {
+    for (int i = 0; i < 10; ++i) {
+        panel.icons[i].Register(scheduler);
+    }
+    panel.left.Register(scheduler);
+    panel.right.Register(scheduler);
+    panel.caption.Register(scheduler);
+}
+
+void RegisterStorageControls(StorageMenu* self) {
+    TaskManager* scheduler = TaskManager::Instance();
+    QueueMenuBlending(scheduler);
+    QueueMenuAgcPass(scheduler);
+    self->caption.Register(scheduler);
+    self->amount.Register(scheduler);
+    self->left.Register(scheduler);
+    self->right.Register(scheduler);
+    if (self->preview.item != NoItem || self->preview.actor != -1) {
+        self->preview.Register(scheduler);
+    }
+    DrawPanel(self->bagPanel, scheduler);
+    DrawPanel(self->boxPanel, scheduler);
+    self->held.Register(scheduler);
+    self->background.Register(scheduler);
+}
+
+void UpdateStorageArrowPresses(StorageMenu* self, u32 repeat, u32 pressed) {
+    StoragePanel* panel;
+    if (self->OnBag()) {
+        panel = &self->bagPanel;
+    } else if (self->OnBox()) {
+        panel = &self->boxPanel;
+    } else {
+        return;
+    }
+    u8 left = padCopyStatus[0x1C];
+    u8 right = padCopyStatus[0x1D];
+    panel->left.steady = (pressed & 0x1000000) || ((repeat & 0x1000000) && left >= 0x91);
+    panel->right.steady = !panel->left.steady &&
+                          ((pressed & 0x2000000) || ((repeat & 0x2000000) && right >= 0x91));
+}
+
+static void SetupArrow(IconElement& arrow, Agc* agc, u32 image, u32 index) {
+    const AgcKey& key = frameKeys_Wlp1_01D0.entries[image];
+    ConfigureIconElement(&arrow, agc, key.root, key.group, key.frame, NULL);
+    Point position = StoragePosition(agc, index);
+    arrow.SetPosition(&position);
+    arrow.SetDepth(900.0f);
+}
+
+static void InitializeStoragePanel(StorageMenu* self, StoragePanel& panel, Agc* agc,
+                                   u32 cells, u32 arrows, u32 labels) {
+    for (int i = 0; i < 10; ++i) {
+        SetMenuIconItem(&panel.icons[i], NoItem);
+        panel.icons[i].showBackground = false;
+    }
+    Point begin = StoragePosition(agc, cells);
+    Point end = StoragePosition(agc, cells + 1);
+    self->PositionIcons(panel.icons, &begin, &end);
+    SetupArrow(panel.left, agc, 17, arrows);
+    SetupArrow(panel.right, agc, 18, arrows + 1);
+    begin = StoragePosition(agc, labels);
+    end = StoragePosition(agc, labels + 1);
+    PositionMenuPageLabels(&panel.caption, &begin, &end);
+    panel.caption.SetDepth(900.0f);
+}
+
+void InitializeStorageBagPanel(StorageMenu* self, Agc* agc) {
+    InitializeStoragePanel(self, self->bagPanel, agc, 1, 6, 11);
+}
+
+void InitializeStorageBoxPanel(StorageMenu* self, Agc* agc) {
+    InitializeStoragePanel(self, self->boxPanel, agc, 3, 8, 13);
+}
+#else
 static inline void DrawPanel(StoragePanel* panel, TaskManager* scheduler) {
     for (int i = 0; i < 10; ++i) {
         reinterpret_cast<StorageDraw*>(&panel->icons[i])->Invoke(scheduler);
@@ -425,4 +637,5 @@ void InitializeStorageBoxPanel(StorageMenu* self, Agc* agc) {
     PositionMenuPageLabels(self->second.caption, &begin, &end);
     reinterpret_cast<SetDepth*>(self->second.caption)->Invoke(900.0f);
 }
+#endif
 }

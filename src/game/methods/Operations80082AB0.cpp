@@ -8,23 +8,33 @@ struct FileManager;
 struct Barn;
 struct CropActor;
 
+#ifdef AWL_HOST
+#include "game/states/ObjectFarm.h"
+#else
 struct CropSave {
     u8 data[4];
     s16 item;
     u8 field06;
     s8 state;
 };
+#endif
 
+#ifdef AWL_HOST
+#include "game/FieldView.h"
+#else
 struct FieldView {
     CameraPreset settings;
 };
+#endif
 
 extern "C" {
 void __register_global_object(void*, void (*)(void*, s32), void*);
 CropSave* GetSavedCropRecord(void*, u32);
 void DestroyAgc(void*, s32);
 s32 EnterFieldCameraState(FieldView*, s32);
+#ifndef AWL_HOST
 void ApplyOrbitCameraSettings(FieldView*, const CameraPreset*);
+#endif
 Agc* ConstructAgcResource(Agc*);
 void SetAgcResources(Agc*, AgcHeader*, TexturePalette*);
 void* LoadManagedFile(FileManager*, const char*);
@@ -44,7 +54,9 @@ extern AgcHeader* lbl_80349118;
 extern TexturePalette* lbl_8034911C;
 extern FileManager* gFilesAlias;
 extern void* gSaveGame;
+#ifndef AWL_HOST
 extern FieldView* gFieldView;
+#endif
 
 void LoadOperationGuideGraphics() {
     lbl_80349110 = static_cast<AgcHeader*>(LoadManagedFile(gFilesAlias, "opguide.agc"));
@@ -67,6 +79,16 @@ void InitializeShortcutAgc() {
 }
 
 void StartFieldCameraYawTransition(FieldView* camera, f32 yaw) {
+#ifdef AWL_HOST
+    camera->yawTimer = 4;
+    camera->targetYaw = yaw;
+    camera->startYaw = camera->settings.rotation.y;
+    if (camera->targetYaw - camera->startYaw > 3.1415927f) {
+        camera->targetYaw -= 6.2831855f;
+    } else if (camera->targetYaw - camera->startYaw < -3.1415927f) {
+        camera->targetYaw += 6.2831855f;
+    }
+#else
     enum YawField { YawTimer = 0x108, TargetYaw = 0x10C, StartYaw = 0x110 };
     // Interpolate from the current yaw across the shorter arc.
     Field<u32>(camera, YawTimer) = 4;
@@ -77,6 +99,7 @@ void StartFieldCameraYawTransition(FieldView* camera, f32 yaw) {
     } else if (Field<f32>(camera, TargetYaw) - Field<f32>(camera, StartYaw) < -3.1415927f) {
         Field<f32>(camera, TargetYaw) += 6.2831855f;
     }
+#endif
     EnterFieldCameraState(camera, 1);
 }
 
@@ -100,7 +123,11 @@ const Vec* GetBarnStallFacing(Barn*, u32 slot) {
 }
 
 s32 GetCropActorState(CropActor* actor) {
+#ifdef AWL_HOST
+    return actor->State();
+#else
     return GetSavedCropRecord(gSaveGame, Field<u8>(actor, 0x74))->state;
+#endif
 }
 }
 

@@ -1,6 +1,13 @@
 #include "game/Directions.h"
 #include "game/MapWorld.h"
 
+#ifdef AWL_HOST
+#include "game/FieldView.h"
+#include "game/RideAnimal.h"
+
+typedef RideAnimal Mount;
+typedef FieldView MountCamera;
+#else
 struct AnimalView {
     void* model;
     Vec position;
@@ -40,6 +47,7 @@ struct MountCamera {
         }
     }
 };
+#endif
 
 struct MountInput {
     u8 field00[8];
@@ -52,18 +60,24 @@ struct MountInput {
 extern "C" {
 double atan2(double, double);
 extern MountInput padCopyStatus;
+#ifdef AWL_HOST
+s32 SetActorPosition(ItemGroup59*, Vec*);
+#else
 extern MountCamera* gFieldView;
 extern void* gEventManager;
 void SetActorPosition(void*, Vec*);
+#endif
 bool TryStartMatchingEvent(void*, s32, u32, s32);
 void StopMountedMovement(Mount*);
 void UpdatePlayerRegionCamera(s32, const Vec*);
 void UpdateFieldCameraPointPlane(MountCamera*, Vec*);
 }
 
+#ifndef AWL_HOST
 inline MountCamera* MountCamera::Instance() {
     return gFieldView;
 }
+#endif
 
 extern "C" {
 f32 UpdateMountedMovement(Mount* self) {
@@ -90,10 +104,18 @@ f32 UpdateMountedMovement(Mount* self) {
         self->velocity = move;
         MountCamera* camera = MountCamera::Instance();
         f32 angle = atan2(move.x, move.z);
+#ifdef AWL_HOST
+        PSMTXRotRad(facing, 'y', angle + camera->settings.rotation.y);
+#else
         PSMTXRotRad(facing, 'y', angle + camera->angle);
+#endif
         PSMTXMultVec(facing, &unitZ, &direction);
         self->direction = direction;
+#ifdef AWL_HOST
+        self->view->end = direction;
+#else
         self->view->direction = direction;
+#endif
     } else {
         self->targetSpeed = 0.0f;
         move = self->velocity;
@@ -118,7 +140,11 @@ f32 UpdateMountedMovement(Mount* self) {
         rate = self->speed / 0.3f;
     }
     PSVECScale(&move, &move, self->speed);
+#ifdef AWL_HOST
+    self->view->field3D8 = self->speed;
+#else
     self->view->speed = self->speed;
+#endif
     const f32 radians = 3.1415927f / 180.0f;
     MountCamera* camera = MountCamera::Instance();
     Vec* current = &self->position;
@@ -126,19 +152,34 @@ f32 UpdateMountedMovement(Mount* self) {
     f32 delta = radians * (4.0f * move.x);
     step = move;
     step.z = 0.0f;
+#ifdef AWL_HOST
+    PSMTXRotRad(turn, 'y', delta + camera->settings.rotation.y);
+#else
     PSMTXRotRad(turn, 'y', delta + camera->angle);
+#endif
     PSMTXMultVec(turn, &step, &step);
     PSVECAdd(&next, &step, &next);
     step = move;
     step.x = 0.0f;
+#ifdef AWL_HOST
+    const f32 yaw = camera->settings.rotation.y - radians * (4.0f * move.x);
+    PSMTXRotRad(turn, 'y', yaw);
+    camera->SetYaw(yaw);
+#else
     PSMTXRotRad(turn, 'y', camera->angle - radians * (4.0f * move.x));
     camera->SetAngle(camera->angle - radians * (4.0f * move.x));
+#endif
     PSMTXMultVec(turn, &step, &step);
     PSVECAdd(&next, &step, &next);
     self->linked.Move(&next, current, &next);
     Vec previous = *current;
+#ifdef AWL_HOST
+    SetActorPosition(self, &next);
+    self->view->start = next;
+#else
     SetActorPosition(self->placement, &next);
     self->view->position = next;
+#endif
     if (0.0f != move.x || 0.0f != move.z) {
         Vec position;
         Vec back;
@@ -152,7 +193,11 @@ f32 UpdateMountedMovement(Mount* self) {
         f32 behind = gMapWorld->OnGround(&back) ? gMapWorld->GroundHeight(&back) : position.y;
         self->slope = atan2(behind - ahead, 1.0);
         position.y = (ahead + behind) / 2.0f;
+#ifdef AWL_HOST
+        SetActorPosition(self, &position);
+#else
         SetActorPosition(self->placement, &position);
+#endif
     }
     void* events;
     MapWorld* const world = gMapWorld;
@@ -167,7 +212,11 @@ f32 UpdateMountedMovement(Mount* self) {
     }
     UpdatePlayerRegionCamera(self->room, current);
     if (padCopyStatus.flags & 0x01000000) {
+#ifdef AWL_HOST
+        camera->SetYaw(atan2(-self->direction.x, -self->direction.z));
+#else
         camera->SetAngle(atan2(-self->direction.x, -self->direction.z));
+#endif
     }
     UpdateFieldCameraPointPlane(camera, &next);
     return rate;

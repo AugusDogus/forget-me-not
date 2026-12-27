@@ -2,6 +2,9 @@
 #include "game/GameTime.h"
 #include "game/MenuRenderer.h"
 
+#ifdef AWL_HOST
+#include "game/ClockLabel.h"
+#else
 struct ClockLabel : ConsoleElement {
     ClockLabel(s32, s32);
     virtual ~ClockLabel();
@@ -17,6 +20,7 @@ struct ClockLabel : ConsoleElement {
     MenuDrawTask<ClockLabel> task;
     const u8 *am, *pm, *digits;
 };
+#endif
 
 extern "C" void SetClockLabelTime(ClockLabel* self, const GameTime* time) {
     self->hour = time->Hour();

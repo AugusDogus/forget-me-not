@@ -7,6 +7,9 @@
 #include "game/ObjectTree.h"
 #include "game/TaskCallbacks.inl"
 #include "game/Wind.h"
+#ifdef AWL_HOST
+#include "sdk/particles.h"
+#endif
 
 static Vec particleNorth = axisNorth;
 static Vec particleSouth = axisSouth;
@@ -202,6 +205,22 @@ MapParticle::~MapParticle() {
     ReleaseMapParticles(this);
 }
 
+#ifdef AWL_HOST
+extern "C" void psKillAllParticles();
+extern "C" void psKillAllGenerators();
+void ReleaseMapParticles(MapParticle* self) {
+    psKillAllParticles();
+    psKillAllGenerators();
+    AwlClearParticleBank(self->bank);
+    delete mapParticleTable;
+    mapParticleTable = NULL;
+    delete self->tree;
+    self->tree = NULL;
+    delete mapParticleFile;
+    mapParticleFile = NULL;
+}
+#endif
+
 extern "C" void LoadMapParticles(MapParticle* self, const char* path, GplResource* resource) {
     lbl_80349080 = resource;
     mapParticleTable = new ("MapParticle.cpp", 117) ParticleTable(particleDefinitions, 6);
@@ -261,11 +280,13 @@ struct ParticleExtents {
     Vec min, max;
 };
 
+#ifndef AWL_HOST
 struct ParticleGenerator {
     u8 reserved[0x24];
     Vec position;
     Vec velocity;
 };
+#endif
 
 struct ParticleHandle {
     ParticleGenerator* generator;
@@ -291,7 +312,11 @@ void SetParticleHandlePosition(ParticleHandle*, f32, f32, f32);
 void InitVisibilityObject(VisibilityObject*, const ParticleBounds*);
 double sin(double);
 Vec* GetCameraPosition(Camera*);
+#ifdef AWL_HOST
+void ConfigureParticleCamera(void*, const Vec*, const Vec*, const Vec*);
+#else
 void ConfigureParticleCamera(void*, const Vec*, const Vec*, s32);
+#endif
 bool IsVisibilityObjectVisible(VisibilityObject*);
 }
 

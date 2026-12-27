@@ -1,15 +1,29 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "game/ConsoleMovie.h"
+#endif
 #include "game/Memory.h"
 #include "game/ScreenEffect.h"
 #include "wlp1/SaveSlot.h"
 
+#ifndef AWL_HOST
 struct MovieExitState {
     s32 scene, mode, field08, field0C, field10, field14;
 };
+#endif
 
 extern "C" {
 extern void* gRuntimeState;
 
+#ifdef AWL_HOST
+s32 FinishDreamMovie(ConsoleMovie::Movie* self) {
+    gScreenEffects->Stop(2);
+    self->finished = true;
+    self->next.scene = 14;
+    self->next.mode = 32;
+    self->next.arg0 = 0;
+    Field<ConsoleMovie::Transition>(gRuntimeState, sizeof(void*)) = self->next;
+#else
 s32 FinishDreamMovie(void* self) {
     gScreenEffects->Stop(2);
     Field<bool>(self, 0xC0) = true;
@@ -17,6 +31,7 @@ s32 FinishDreamMovie(void* self) {
     Field<s32>(self, 0xAC) = 32;
     Field<s32>(self, 0xB4) = 0;
     Field<MovieExitState>(gRuntimeState, 4) = Field<MovieExitState>(self, 0xA8);
+#endif
     return 0;
 }
 }

@@ -1,16 +1,10 @@
 #include "dolphin/gx.h"
 #include "dolphin/gx/GXVert.h"
 #include "game/DayTimer.h"
+#include "game/Preload.h"
 #include "game/WeatherParticles.h"
 #include "game/TevSetup.h"
 #include "game/VectorMath.h"
-
-struct PreloadGroups;
-
-struct CloudTexture {
-    u8 data[0x14];
-    GXTexObj object;
-};
 
 struct CloudUV {
     f32 s, t;
@@ -57,12 +51,9 @@ u32 GetEnvironmentAmbientColor(DayTimer*);
 u32 GetEnvironmentSunlightColor(DayTimer*);
 f32 GetEnvironmentBrightness(DayTimer*);
 f32 CalculateWeatherShade(DayTimer*);
-CloudTexture* GetPreloadedTexture(PreloadGroups*, s32, s32);
-void BindPreloadedTexture(CloudTexture*, GXTexMapID);
 f32 GetCloudBaseSize(void*, s32);
 f32 InterpolateRangeValue(f32, f32, f32, f32, f32);
 s32 GetAsciiKeyFlag(u8);
-extern PreloadGroups* gPreloadManager;
 static const Vec cloudCorners[4] = {
     {-0.5f, 0.0f, -0.5f}, {0.5f, 0.0f, -0.5f},
     {0.5f, 0.0f, 0.5f}, {-0.5f, 0.0f, 0.5f},
@@ -130,7 +121,7 @@ void DrawCloudParticle(CloudTask* self, const Particle* cloud) {
     GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_VTX, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE,
                   GX_AF_NONE);
     GXSetTexCoordGen(coord, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY);
-    CloudTexture* texture = GetPreloadedTexture(gPreloadManager, 3, cloud->texture);
+    PreloadTexture* texture = GetPreloadedTexture(gPreloadManager, 3, cloud->texture);
     BindPreloadedTexture(texture, map);
     GXTevStageID stage = setup.Stage();
     GXSetTevColorIn(stage, GX_CC_C1, GX_CC_C0, GX_CC_TEXC, GX_CC_ZERO);
@@ -146,8 +137,8 @@ void DrawCloudParticle(CloudTask* self, const Particle* cloud) {
                     GetCloudBaseSize(self, self->settings.end), 0.0f, 1.0f, self->settings.offset);
     f32 size = (cloud->opacity + 255) * length / 255.0f;
 
-    u16 width = GXGetTexObjWidth(&texture->object);
-    u16 height = GXGetTexObjHeight(&texture->object);
+    u16 width = GXGetTexObjWidth(&texture->texture);
+    u16 height = GXGetTexObjHeight(&texture->texture);
     Mtx matrix;
     PSMTXScale(matrix, size, 0.0f, size * height / width);
     PSMTXConcat(self->rotation, matrix, matrix);

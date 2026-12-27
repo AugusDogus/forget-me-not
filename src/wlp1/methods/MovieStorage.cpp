@@ -66,5 +66,7 @@ OSMessageQueue decodedAudioQueue;
 MovieAudioBuffer* freeAudioMessages[MoviePlayer::AudioBufferCount];
 MovieAudioBuffer* decodedAudioMessages[MoviePlayer::AudioBufferCount];
 
+#ifndef AWL_HOST
 DestructorEntry* moduleDestructors;
+#endif
 }

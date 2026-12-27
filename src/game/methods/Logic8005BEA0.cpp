@@ -5,16 +5,25 @@
 #include "game/ResidentTraits.h"
 #include "game/RoomActors.h"
 
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+typedef Resident ScheduledResident;
+#else
 struct ScheduledResident : Resident {
     GameTime time;
 };
+#endif
 
+#ifdef AWL_HOST
+typedef ResidentPlaybackMode ResidentMode;
+#else
 struct ResidentMode {
     s32 mode;
     s32 variant;
     f32 time;
     s32 flags;
 };
+#endif
 
 inline ResidentTraits::~ResidentTraits() {}
 
@@ -24,7 +33,9 @@ struct ResidentAction {
 };
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gRuntimeState;
+#endif
 extern u32 lbl_80346C20, lbl_80346C24;
 extern u32 lbl_80346C28, lbl_80346C2C;
 extern u32 lbl_80346C30, lbl_80346C34;
@@ -33,7 +44,11 @@ extern u32 lbl_80346C40, lbl_80346C44;
 bool IsChildPastFirstChapter(Resident*);
 ResidentAction GetResidentMotionFlags(Resident*);
 TravelSave* GetResidentSave(Resident*);
+#ifdef AWL_HOST
+const s32* GetResidentActivity(Resident*);
+#else
 const s32* GetResidentTask(Resident*);
+#endif
 u32 ResidentProfileValue(const TravelSave*, s32);
 void SetResidentMood(TravelSave*, s32);
 s32 GetResidentMotionMoodDelta(const ResidentAction*);
@@ -48,6 +63,13 @@ void SetResidentEnergy(TravelSave*, u32);
 s32 GetResidentMotionEnergyDelta(const ResidentAction*);
 bool UsesChildMotionTimer(const ResidentAction*);
 f32 GetChildMotionTimerScale(TravelSave*);
+#ifdef AWL_HOST
+void ApplyResidentMotionMode(Resident*, const ResidentMode&, s32);
+
+static inline void ApplyMode(Resident* self, const ResidentMode& command) {
+    ApplyResidentMotionMode(self, command, 0);
+}
+#else
 void* GetActiveResidentDisplay(void*);
 void* AssignResidentMotionMode(void*, const ResidentMode*);
 void PlayResidentVisualMotion(void*, s32, s32, s32, s32, s32);
@@ -79,6 +101,7 @@ static inline void ApplyMode(Resident* self, const ResidentMode& command) {
         SetActorDisplayExpression(actor, Field<s32>(self, 0x12C));
     }
 }
+#endif
 
 static inline u32 Roll(const u32& low, const u32& high) {
     return low + NextRandom() % (high - low + 1);
@@ -106,7 +129,11 @@ void UpdateResidentActionEffects(ScheduledResident* self, u32 events, s32 other)
     bool paired = other != -1;
     ResidentAction action(GetResidentMotionFlags(self));
     TravelSave* save = GetResidentSave(self);
+#ifdef AWL_HOST
+    if (*GetResidentActivity(self) != 1) {
+#else
     if (*GetResidentTask(self) != 1) {
+#endif
         if (events & 2) {
             s32 value = save->mood;
             if (paired) {
@@ -127,7 +154,11 @@ void UpdateResidentActionEffects(ScheduledResident* self, u32 events, s32 other)
             }
             GameClock* clock = gClock;
             if (self->time <= *clock) {
+#ifdef AWL_HOST
+                s32 index = GetPairedActionChoice(self->ResidentPlaybackMode::flags);
+#else
                 s32 index = GetPairedActionChoice(Field<u32>(self, 0x12C));
+#endif
                 s32 choice = 0;
                 u32 minutes;
                 if (paired) {
@@ -172,20 +203,32 @@ void UpdateResidentActionEffects(ScheduledResident* self, u32 events, s32 other)
                 }
                 self->time.ticks = clock->ticks;
                 self->time.AddMinutes(minutes);
+#ifdef AWL_HOST
+                ApplyMode(self, BuildResidentModeWithExpression(*self, GetPairedActionFlags(choice)));
+#else
                 ApplyMode(self, BuildResidentModeWithExpression(Field<ResidentMode>(self, 0x120), GetPairedActionFlags(choice)));
+#endif
             }
         }
         ApplyEnergyDelta(save, action);
         if (child) {
             RoomActors* actors = roomActors;
+#ifdef AWL_HOST
+            u32& count = actors->childActionTicks;
+#else
             u32& count = Field<u32>(actors, 0x8C);
+#endif
             if (UsesChildMotionTimer(&action)) {
                 f32 threshold = 450.0f * GetChildMotionTimerScale(save);
                 count = count > threshold ? 0 : count + 1;
             } else {
                 count = 0;
             }
+#ifdef AWL_HOST
+            gRuntimeState->field576 = count != 0;
+#else
             Field<bool>(gRuntimeState, 0x576) = count != 0;
+#endif
         }
     }
 }

@@ -4,6 +4,11 @@
 #include "game/Motion.h"
 #include "game/RoomActors.h"
 
+#ifdef AWL_HOST
+#include "game/RideAnimal.h"
+typedef RideAnimal Mount;
+typedef LivestockGuide Transition;
+#else
 namespace {
 struct ItemMotion {
     Vec position;
@@ -37,7 +42,7 @@ struct AnimalActor : PositionedActor, ListNode<AnimalActor> {
 };
 
 struct Mount : AnimalActor, TaskLinks {
-    Horse* animal;
+    Horse* data;
     s32 state;
     AnimalModel* model;
     u8 fieldDC[0x1C];
@@ -52,9 +57,9 @@ struct Mount : AnimalActor, TaskLinks {
     HorseAction action;
     s32 previousState;
     u8 field218[0x18];
-    ItemMotion jump;
+    ItemMotion motion;
     u8 field264[0xC];
-    Transition transition;
+    Transition guide;
     Vec destination;
     s32 changePoint;
     u32 timer;
@@ -68,9 +73,12 @@ struct RuntimeState {
     MotionSequence* riderMotion;
 };
 } // namespace
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 const MotionStep* SelectPlayerActionMotion(AnimationLookup*, s32, s32, s32, s32, s32, u8);
+#endif
 void SetChildInterestFlags(RoomActors*, u32);
 void PlayHorseActionMotion(AnimalModel*, s32, bool);
 void SetLivestockModelTextureFrame(AnimalModel*, s32, s32);
@@ -83,28 +91,36 @@ u8 IsCurrentMotionFinished(const void*);
 void ScaleVectorComponents(const Vec*, Vec*, f32);
 extern s32 lbl_80347054;
 extern s32 lbl_80347058;
+#ifndef AWL_HOST
 extern AnimationLookup lbl_80349130;
 extern AnimationLookup lbl_80349134;
 extern AnimationLookup lbl_80349140;
 extern AnimationLookup lbl_80349148;
+#endif
 extern RoomActors* roomActorsAlias;
+#ifndef AWL_HOST
 extern RuntimeState* gRuntimeState;
+#endif
 
 void FinishHorseAnnoyanceReaction(Mount* self) {
+#ifdef AWL_HOST
+    if (IsCurrentMotionFinished(&self->model->playback)) {
+#else
     if (IsCurrentMotionFinished(self->model->motion)) {
+#endif
         SetHorseState(self, self->previousState);
     }
 }
 
 void StartHorseGuideTurnDelay(Mount* self) {
-    SetLivestockModelTextureFrame(self->model, self->animal->kind, 0);
-    PlayHorseActionMotion(self->model, 13, self->animal->Sick());
+    SetLivestockModelTextureFrame(self->model, self->data->kind, 0);
+    PlayHorseActionMotion(self->model, 13, self->data->Sick());
     self->timer = 0;
 }
 
 void StartHorseGuideTurn(Mount* self) {
-    PlayHorseActionMotion(self->model, 14, self->animal->Sick());
-    ResetLivestockGuideCounters(&self->transition);
+    PlayHorseActionMotion(self->model, 14, self->data->Sick());
+    ResetLivestockGuideCounters(&self->guide);
 }
 
 void StartHorseDoorCrossing(Mount* self) {
@@ -112,28 +128,42 @@ void StartHorseDoorCrossing(Mount* self) {
     ScaleVectorComponents(&self->destination, &target, 2.0f);
     const Vec* position = &self->position;
     PSVECAdd(position, &target, &target);
-    SetAnimalPointTarget(&self->animal->movement, &target, self->room, position);
+    SetAnimalPointTarget(&self->data->movement, &target, self->room, position);
 }
 
+#ifndef AWL_HOST
 static inline void PlayRider(AnimationLookup clip, s32 animation) {
     RuntimeState* rider = gRuntimeState;
     const MotionStep* steps = SelectPlayerActionMotion(&clip, animation, 53, 0, 0, 4, 0);
     ChangeMotionSequence(rider->riderMotion, steps);
 }
+#endif
 
 void StartHorseReverse(Mount* self) {
-    PlayHorseActionMotion(self->model, 24, self->animal->Sick());
+    PlayHorseActionMotion(self->model, 24, self->data->Sick());
+#ifdef AWL_HOST
+    self->SetRiderMotion(80);
+#else
     PlayRider(lbl_80349130, 80);
+#endif
 }
 
 void StartMountedHorseTurn(Mount* self) {
-    PlayHorseActionMotion(self->model, 14, self->animal->Sick());
+    PlayHorseActionMotion(self->model, 14, self->data->Sick());
+#ifdef AWL_HOST
+    self->SetRiderMotion(81);
+#else
     PlayRider(lbl_80349134, 81);
+#endif
+#ifdef AWL_HOST
+    SetMotionSequenceSpeed(gRuntimeState->field3E8, self->speed / 1.5f);
+#else
     SetMotionSequenceSpeed(gRuntimeState->riderMotion, self->speed / 1.5f);
+#endif
 }
 
 void CheckMountedLanding(Mount* self) {
-    if (self->jump.stopped) {
+    if (self->motion.stopped) {
         PlayRumblePattern(4);
         self->object.Detach();
         SetHorseState(self, 13);
@@ -141,45 +171,65 @@ void CheckMountedLanding(Mount* self) {
 }
 
 void StartHorseBraking(Mount* self) {
-    PlayHorseActionMotion(self->model, 23, self->animal->Sick());
+    PlayHorseActionMotion(self->model, 23, self->data->Sick());
+#ifdef AWL_HOST
+    self->SetRiderMotion(83);
+#else
     PlayRider(lbl_80349140, 83);
+#endif
     SetChildInterestFlags(roomActorsAlias, 10);
 }
 
 void FinishMountedHorseReaction(Mount* self) {
+#ifdef AWL_HOST
+    if (IsCurrentMotionFinished(&self->model->playback)) {
+#else
     if (IsCurrentMotionFinished(self->model->motion)) {
+#endif
         SetHorseState(self, 13);
     }
 }
 
 void HoldHorseForBlockedDismount(Mount* self) {
-    PlayHorseActionMotion(self->model, 0, self->animal->Sick());
+    PlayHorseActionMotion(self->model, 0, self->data->Sick());
+#ifdef AWL_HOST
+    self->SetRiderMotion(78);
+#else
     PlayRider(lbl_80349148, 78);
+#endif
 }
 
 void FinishMountedHorsePetting(Mount* self) {
+#ifdef AWL_HOST
+    if (IsCurrentMotionFinished(&self->model->playback)) {
+#else
     if (IsCurrentMotionFinished(self->model->motion)) {
+#endif
         SetHorseState(self, 13);
     }
 }
 
 void PrepareHorseForBrushing(Mount* self) {
-    PlayHorseActionMotion(self->model, 0, self->animal->Sick());
+    PlayHorseActionMotion(self->model, 0, self->data->Sick());
 }
 
 void FinishHorseBrushing(Mount* self) {
+#ifdef AWL_HOST
+    if (IsCurrentMotionFinished(&self->model->playback)) {
+#else
     if (IsCurrentMotionFinished(self->model->motion)) {
+#endif
         SetHorseState(self, 3);
     }
 }
 
 void PrepareHorseForHandFeeding(Mount* self) {
-    PlayHorseActionMotion(self->model, 0, self->animal->Sick());
+    PlayHorseActionMotion(self->model, 0, self->data->Sick());
 }
 
 void BeginHorseHandFeeding(Mount* self) {
-    PlayHorseActionMotion(self->model, 5, self->animal->Sick());
-    ApplyHorseHandFeeding(self->animal, self->item);
+    PlayHorseActionMotion(self->model, 5, self->data->Sick());
+    ApplyHorseHandFeeding(self->data, self->item);
 }
 
 s32 GetHorseTalkLongDelay(const Horse* self, u8 largeDelay, u8 smallDelay) {

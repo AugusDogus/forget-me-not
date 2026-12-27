@@ -27,7 +27,11 @@ extern u32 lbl_80346E40, lbl_80346E44;
 extern u32 lbl_80346E48, lbl_80346E4C;
 extern u32 lbl_80346E50, lbl_80346E54;
 extern void* gDialogTask;
+#ifdef AWL_HOST
+#include "game/DialoguePrompt.h"
+#else
 void TryOpenDialogueWindow(void*, s32, s32, s32, s32, s32, s32, s32);
+#endif
 extern const s32 lbl_8024F3BC[2][3];
 extern void* gRuntimeState;
 s32 GetHeldChildStickUpCount(Resident*);

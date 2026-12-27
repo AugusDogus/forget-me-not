@@ -6,6 +6,27 @@
 
 inline TargetEvent::~TargetEvent() {}
 
+#ifdef AWL_HOST
+#include "game/PlayerCommands.inl"
+
+extern "C" {
+s32 SetActorPosition(ItemGroup59&, const Vec*);
+void PlayPlayerActionMotion(ResidentSlot*, s32, s32, s32, s32, s32);
+u8 IsCurrentMotionFinished(const MotionSequence*);
+void ClearMotionChildAttachment(MotionSequence*);
+extern u32 padCopyStatus[];
+}
+
+namespace {
+typedef PlayerActor Actor;
+using PlayerCommands::SetCommand;
+
+inline s32 Send(Actor* self, s32 kind, s32 data = 0) {
+    TargetEvent event(self->target, self->id, kind, data);
+    return SendActorMessage(&event);
+}
+} // namespace
+#else
 struct ActorPose {
     u8 data[0x3BC];
     s32 actor;
@@ -93,9 +114,34 @@ struct Actor {
     }
 };
 } // namespace
+#endif
 
 extern "C" {
 void HandlePlayerDismountCommand(Actor* self, StateEvent*) {
+#ifdef AWL_HOST
+    SetCommand(self, 1, 0);
+    SetCommand(self, 3, 0);
+    SetCommand(self, 2, 0x66);
+    if (gRuntimeState->field3D8 != 0.0f) {
+        SetCommand(self, 0, 0);
+        return;
+    }
+    ActionChoices choices(self->room, &self->position, &self->direction, 1, -1, -1, 4, NoItem);
+    SetCommand(self, 0, choices.aCommand);
+    self->target = gRuntimeState->field3DC;
+    s32 side = FindPlayerDismountPosition(self->status);
+    if (!(padCopyStatus[2] & 0x100) || choices.aCommand != 0x16 || !self->status->horseStateFlag) {
+        return;
+    }
+    if (side != 0 && side != 1) {
+        self->message = 0x33;
+        self->argument = 0x1D7;
+        ChangePlayerState(self, 0x2A);
+        Send(self, 0x31, 0x11);
+    } else if (Send(self, 8) == 0) {
+        ChangePlayerState(self, side == 0 ? 0x14 : 0x13);
+    }
+#else
     self->SetCommand(1, 0);
     self->SetCommand(3, 0);
     self->SetCommand(2, 0x66);
@@ -115,7 +161,7 @@ void HandlePlayerDismountCommand(Actor* self, StateEvent*) {
     if (buttons & 0x100) {
         switch (action) {
         case 0x16:
-            if (self->status->enabled) {
+            if (self->status->horseStateFlag) {
                 if (side == 0) {
                     next = 0x14;
                 } else if (side == 1) {
@@ -137,9 +183,26 @@ void HandlePlayerDismountCommand(Actor* self, StateEvent*) {
     if (result == 0) {
         ChangePlayerState(self, next);
     }
+#endif
 }
 
 void FinishPlayerDismount(Actor* self, StateEvent*) {
+#ifdef AWL_HOST
+    if (IsCurrentMotionFinished(&self->display->playback)) {
+        TargetEvent event(gRuntimeState->field3DC, self->id, 0x1C);
+        SendActorMessage(&event);
+        Vec direction;
+        PSVECSubtract(&gRuntimeState->start, &self->status->position, &direction);
+        PSVECNormalize(&direction, &self->direction);
+        SetActorPosition(*self, &self->status->position);
+        self->flag145C = 0;
+        ChangePlayerState(self, 0);
+        PlayPlayerActionMotion(self->display, 1, 0x35, self->status->item, self->status->carried, 4);
+        self->linked.enabled = 1;
+        gRuntimeState->field3F2 = false;
+        ClearMotionChildAttachment(&gRuntimeState->field3BC->playback);
+    }
+#else
     if (IsCurrentMotionFinished(self->model + 0x54)) {
         {
             TargetEvent event(gRuntimeState->target, self->Id(), 0x1C);
@@ -147,12 +210,12 @@ void FinishPlayerDismount(Actor* self, StateEvent*) {
         }
         ActorPose* pose = gRuntimeState;
         Vec destination, position, direction;
-        CopyVector(&destination, &self->status->destination);
+        CopyVector(&destination, &self->status->position);
         CopyVector(&position, &pose->position);
         PSVECSubtract(&position, &destination, &direction);
         PSVECNormalize(&direction, &direction);
         CopyVector(&self->facing, &direction);
-        SetActorPosition(self->data + 0x30, &self->status->destination);
+        SetActorPosition(self->data + 0x30, &self->status->position);
         self->flag = 0;
         ChangePlayerState(self, 0);
         PlayPlayerActionMotion(self->model, 1, 0x35, HeldItem(self->status), CarriedActor(self->status), 4);
@@ -160,5 +223,6 @@ void FinishPlayerDismount(Actor* self, StateEvent*) {
         gRuntimeState->flag = 0;
         ClearMotionChildAttachment(gRuntimeState->actor + 0x54);
     }
+#endif
 }
 }

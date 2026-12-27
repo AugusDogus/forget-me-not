@@ -2,15 +2,28 @@
 #include "game/Virtual.h"
 
 extern "C" {
+#ifdef AWL_HOST
+#include "game/DialoguePrompt.h"
+void CloseDialogueWindow(void*);
+#else
 void TryOpenDialogueWindow(s32, s32, s32, s32, s32, s32, s32, s32);
 void CloseDialogueWindow(s32);
+#endif
 s32 ApplyIncomingLinkData(s32, void*);
 void CommitLinkBonusFlags();
+#ifdef AWL_HOST
+extern void* gDialogTask;
+#else
 extern s32 gDialogTask;
+#endif
 extern u8* gSaveGame;
 
 s32 BeginLinkManagerUpdate(u8* self) {
+#ifdef AWL_HOST
+    void* value;
+#else
     s32 value;
+#endif
     s32 value2;
     s32 value3;
     u32 value4;

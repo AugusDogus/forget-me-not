@@ -2,61 +2,13 @@
 #define GAME_FISHING_MOTION_H
 
 #include "game/CameraPreset.h"
-#include "game/Motion.h"
 #include "game/Virtual.h"
 
-struct ActorModel;
-struct GplInstance;
-struct MotionBank;
-struct Playback;
+#include "game/MotionSequence.h"
 
-inline s32 MotionStep::PlayMode() const {
-    return (motion >> 10) & 3;
-}
-
-struct MotionBlend {
-    u32 elapsed, duration;
-    Playback* player;
-    Playback* previous;
-    Playback* older;
-    f32 weight;
-    u32 depth;
-    u8 reserved[0x3C - 0x1C];
-    virtual ~MotionBlend();
-};
-
-struct MotionSequence {
-    const MotionStep* current;
-    const MotionStep* first;
-    f32 speed;
-    u32 defaultTime, endTime;
-    u32 defaultRepeats, repeats, completed;
-    bool finished;
-    bool flag21;
-    u32 until;
-    u32 cycles;
-    u32 cycle;
-    ActorModel* model;
-    MotionBank* banks;
-    void* expression;
-    void* effect;
-    MotionBlend primary, secondary;
-    ActorModel* child;
-    GplInstance* object;
-    ActorModel* attachment;
-    void* storage;
-
-    void SetChild(GplInstance* object, ActorModel* attachment);
-
-    void SetSequence(const MotionStep* sequence) {
-        current = sequence;
-        first = sequence;
-        finished = false;
-        flag21 = false;
-        cycle = 0;
-    }
-};
-
+#ifdef AWL_HOST
+struct FishingTask;
+#else
 // The bobber and the hooked fish use the same actor.
 struct FishingTask : Polymorphic<0x10> {
     u8 data14[0x26C - 0x14];
@@ -81,8 +33,8 @@ struct OrbitCamera {
     Vec orbitRotation;
     bool enabled;
     bool limited;
-    Vec min;
-    Vec max;
+    Vec minimum;
+    Vec maximum;
 };
 
 struct FishingViewMotion {
@@ -92,6 +44,7 @@ struct FishingViewMotion {
     Vec offset;
     Vec direction;
 };
+#endif
 
 struct FishingManager;
 struct FishingView;

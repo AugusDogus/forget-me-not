@@ -1,6 +1,11 @@
 #include "game/Task.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/SoundPlayback.h"
+#include "wlp1/Calendar.h"
+typedef CalendarScreen CalendarMenu;
+#else
 struct CalendarPrompt : VirtualSlots<0, 0xC> {
     virtual void Show(s32 id, s32 value, s32 flags) = 0;
     virtual void Reset() = 0;
@@ -51,22 +56,32 @@ struct CalendarMenu {
         mode = 4;
     }
 };
+#endif
 
 extern "C" {
 extern u32 padCopyStatus[];
+#ifndef AWL_HOST
 extern u8* gSoundManager;
 s32 PlaySoundEffect(u8*, s32, s32);
+#endif
 void QueueMenuBlending(TaskManager*);
 void QueueMenuAgcPass(TaskManager*);
 void HandleCalendarNavigation(CalendarMenu*, u32, u32);
+#ifndef AWL_HOST
 void PositionCalendarCursor(CalendarMenu*);
 void BuildCalendarDayEvents(CalendarMenu*, CalendarDay*, u32, u32, u32, u32);
+#endif
 
 s32 UpdateCalendarInput(CalendarMenu* self) {
     u32 repeat = padCopyStatus[3];
     u32 pressed = padCopyStatus[2];
+#ifdef AWL_HOST
+    self->Dispatch();
+    if (!self->HandleInput(repeat, pressed)) {
+#else
     self->prompt->Update();
     if (!self->prompt->HandleInput(repeat, pressed)) {
+#endif
         HandleCalendarNavigation(self, repeat, pressed);
     }
     return 0;
@@ -123,6 +138,12 @@ void HandleCalendarNavigation(CalendarMenu* self, u32 repeat, u32 pressed) {
 
     if (pressed & 0x100) {
         PlaySoundEffect(gSoundManager, 3, 0);
+#ifdef AWL_HOST
+        self->Queue(1, self->day, 0);
+    } else if (pressed & (0x1000 | 0x200)) {
+        PlaySoundEffect(gSoundManager, (pressed & 0x1000) ? 3 : 2, 0);
+        self->CloseCalendar();
+#else
         self->prompt->Show(1, self->day, 0);
     } else if (pressed & 0x1000) {
         PlaySoundEffect(gSoundManager, 3, 0);
@@ -130,6 +151,7 @@ void HandleCalendarNavigation(CalendarMenu* self, u32 repeat, u32 pressed) {
     } else if (pressed & 0x200) {
         PlaySoundEffect(gSoundManager, 2, 0);
         self->Close();
+#endif
     } else {
         PositionCalendarCursor(self);
     }
@@ -139,6 +161,17 @@ void QueueCalendarDraw(CalendarMenu* self) {
     TaskManager* tasks = TaskManager::Instance();
     QueueMenuBlending(tasks);
     QueueMenuAgcPass(tasks);
+#ifdef AWL_HOST
+    self->cursor.Register(tasks);
+    self->today.Register(tasks);
+    for (u32 i = 0; i < 10; ++i) {
+        CalendarDay& day = self->days[i];
+        if (day.flags & 1) day.marker.Register(tasks);
+        if (day.flags & 4) day.market.Register(tasks);
+        if (day.flags & 8) day.holiday.Register(tasks);
+    }
+    self->background.Register(tasks);
+#else
     reinterpret_cast<CalendarWidget*>(self->cursor)->Register(tasks);
     reinterpret_cast<CalendarWidget*>(self->heading)->Register(tasks);
     for (u32 i = 0; i < 10; ++i) {
@@ -153,6 +186,7 @@ void QueueCalendarDraw(CalendarMenu* self) {
         }
     }
     reinterpret_cast<CalendarWidget*>(self->background)->Register(tasks);
+#endif
 }
 
 void PopulateCalendarEvents(CalendarMenu* self, u32 chapter, u32 year, u32 season) {

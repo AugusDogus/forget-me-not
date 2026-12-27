@@ -2,8 +2,15 @@
 #include "game/Field.h"
 #include "game/FishRecord.h"
 
+#ifdef AWL_HOST
+#include "game/Preload.h"
+
+PreloadTexture::PreloadTexture() : region(), texture(), even(0), odd(0) {}
+PreloadGroup::PreloadGroup() : textures(NULL) {}
+#else
 struct PreloadTexture;
 struct PreloadGroup;
+#endif
 struct MemoryArena;
 struct LowBlock;
 struct HighBlock;
@@ -75,6 +82,7 @@ const FishRecord* GetFishRecord(s32 fishIndex) {
     return &fishRecords[fishIndex];
 }
 
+#ifndef AWL_HOST
 PreloadTexture* ConstructPreloadTexture(PreloadTexture* texture) {
     Field<const u32*>(texture, 0) = lbl_802C9928;
     return texture;
@@ -85,11 +93,14 @@ PreloadGroup* ConstructPreloadGroup(PreloadGroup* group) {
     Field<PreloadTexture*>(group, 4) = NULL;
     return group;
 }
+#endif
 
 void FreeLowArenaBlock(void* block) {
+#ifndef AWL_HOST
     if (block != NULL) {
         --lowArenaAllocationCount;
     }
+#endif
     ReleaseMemoryArenaBlock(&lowMemoryArena, block);
 }
 
@@ -98,9 +109,11 @@ bool IsAddressInLowArenaBlock(void* block, u8* point) {
 }
 
 void FreeHighArenaBlock(void* block) {
+#ifndef AWL_HOST
     if (block != NULL) {
         --highArenaAllocationCount;
     }
+#endif
     ReleaseMemoryArenaBlock(&highMemoryArena, block);
 }
 
@@ -126,6 +139,8 @@ void FreeArrayBlock(void* block) {
     FreeLowArenaBlock(block);
 }
 
+#ifndef AWL_HOST
+// Host array destructors are registered by the compiler with the native stride.
 void DestroyHighArenaBlockArray() {
     __destroy_arr(lbl_802FD4FC, &DestroyHighArenaBlock, 0x18, 0x1000);
 }
@@ -133,7 +148,9 @@ void DestroyHighArenaBlockArray() {
 void DestroyLowArenaBlockArray() {
     __destroy_arr(lbl_802FC8C4, &DestroyLowArenaBlock, 0x18, 0x80);
 }
+#endif
 
+#ifndef AWL_HOST
 RingBuffer* ConstructRingBuffer(RingBuffer* buffer) {
     Field<const u32*>(buffer, 0x20) = lbl_80297218;
     Field<u8**>(buffer, 0) = NULL;
@@ -146,6 +163,7 @@ RingBuffer* ConstructRingBuffer(RingBuffer* buffer) {
     Field<u16>(buffer, 0x14) = 0;
     return buffer;
 }
+#endif
 
 void InterpolateRotationKeys(KeyTrack<RotationKey>*, Quaternion* rotation, const RotationKey* left,
                              const RotationKey* right, f32 time) {

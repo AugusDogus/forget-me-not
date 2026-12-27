@@ -4,6 +4,12 @@
 #include "game/Task.h"
 #include "game/TextureBlocks.h"
 
+#ifdef AWL_HOST
+#include "game/ModelPreview.h"
+namespace PreviewRendering {
+typedef ResidentResources Render;
+typedef ModelPreview View;
+#else
 namespace PreviewDraw {
 struct Render {
     s32 state;
@@ -19,27 +25,27 @@ struct View {
     u8 data[8];
     f32 x;
     f32 y;
-    Vec angles;
+    Vec rotation;
     u8 data1C[0x70];
     s32 id;
     s32 kind;
-    s32 mode;
+    s32 variant;
     s32 field98;
     Character* character;
     Character* animal;
     Character* guest;
     s32 fieldA8;
-    GplInstance* overlay;
-    GplInstance* object;
+    GplInstance* ground;
+    GplInstance* item;
     f32 depth;
-    f32 scale;
-    f32 height;
     f32 width;
-    f32 fov;
-    f32 zoom;
-    bool drawOverlay;
+    f32 height;
+    f32 scale;
+    f32 angle;
+    f32 radius;
+    bool active;
     bool flagCD;
-    bool usePreset;
+    bool visible;
 
     bool HasActor() const {
         bool visible = false;
@@ -72,9 +78,15 @@ struct View {
     }
 };
 
+#endif
+
+#ifdef AWL_HOST
+typedef PreviewDraw<1> OverlayTask;
+#else
 struct OverlayTask : DrawTask {
-    View* view;
+    View* owner;
 };
+#endif
 
 extern const Vec interfaceOrigin = {0.0f, 0.0f, 0.0f};
 extern const Vec lightDirection = {0.2f, -1.0f, -1.0f};
@@ -125,7 +137,11 @@ void SetLightColor(void*, const GXColor*);
 void TransformLightToView(void*, Mtx);
 void ClearDisplayLights();
 void AddDiffuseLight(void*);
+#ifdef AWL_HOST
+void SetAmbientLighting(GXColor);
+#else
 void SetAmbientLighting(const GXColor*);
+#endif
 void BeginShadowShader(s32);
 void EndShadowShader();
 void RestoreTevStageSwaps();
@@ -134,16 +150,21 @@ void RestoreTevStageSwaps();
 static inline void SetFrustum(View* self, Projection projection, f32 focal) {
     s32 x = (640 - gScreen->mode->fbWidth) / 2;
     s32 y = (480 - gScreen->mode->efbHeight) / 2;
+#ifdef AWL_HOST
+    C_MTXFrustum(projection, -(y - 240 - self->position.y) / focal, -(240 - y - self->position.y) / focal,
+                 (x - 320 - self->position.x) / focal, (320 - x - self->position.x) / focal, 1.0f, 1024.0f);
+#else
     C_MTXFrustum(projection, -(y - 240 - self->y) / focal, -(240 - y - self->y) / focal,
                  (x - 320 - self->x) / focal, (320 - x - self->x) / focal, 1.0f, 1024.0f);
+#endif
 }
 
 static inline void SetCamera(View* self, Mtx camera, Projection projection) {
-    f32 angle = self->fov;
-    s32 mode = self->mode;
-    bool usePreset = self->usePreset;
-    f32 zoom = self->zoom;
-    f32 width = self->width;
+    f32 angle = self->angle;
+    s32 mode = self->variant;
+    bool usePreset = self->visible;
+    f32 zoom = self->radius;
+    f32 width = self->scale;
     f32 height = self->height;
     Vec position = origin;
     Vec target = position;
@@ -185,7 +206,7 @@ static inline void Restore(f32* saved, f32* viewport) {
 }
 
 extern "C" s32 DrawModelPreviewParticles(OverlayTask* task, u32) {
-    View* self = task->view;
+    View* self = task->owner;
     if (self->HasActor()) {
         Mtx camera;
         Projection projection;
@@ -218,7 +239,11 @@ extern "C" s32 DrawActorModelPreview(View* self, u32) {
         ClearDisplayLights();
         AddDiffuseLight(menuLight);
         GXColor ambient = lbl_803477BC;
+#ifdef AWL_HOST
+        SetAmbientLighting(ambient);
+#else
         SetAmbientLighting(&ambient);
+#endif
         SetViewport(self, projection, saved, viewport);
         render->model->Draw(camera, 0);
         Restore(saved, viewport);
@@ -228,7 +253,7 @@ extern "C" s32 DrawActorModelPreview(View* self, u32) {
 
 extern "C" s32 DrawPreviewGround(View* self) {
     if (self->HasActor()) {
-        if (!self->drawOverlay) {
+        if (!self->active) {
             return 0;
         }
         Projection projection;
@@ -242,18 +267,22 @@ extern "C" s32 DrawPreviewGround(View* self) {
         SetCamera(self, camera, projection);
         ClearDisplayLights();
         GXColor ambient = {0, 0, 0, 255};
+#ifdef AWL_HOST
+        SetAmbientLighting(ambient);
+#else
         SetAmbientLighting(&ambient);
+#endif
         SetViewport(self, projection, saved, viewport);
         GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
         GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_OR, GX_ALWAYS, 0);
-        PSMTXScale(transform, self->scale, self->scale, self->scale);
+        PSMTXScale(transform, self->width, self->width, self->width);
         PSMTXRotRad(rotation, 'x', 0.34906584f);
         PSMTXConcat(rotation, transform, transform);
         PSMTXTransApply(transform, transform, position.x, 0.2f + (position.y - self->height / 2.0f),
                         position.z);
-        self->overlay->SetMatrix(transform);
+        self->ground->SetMatrix(transform);
         BeginShadowShader(2);
-        self->overlay->Draw(camera, 0);
+        self->ground->Draw(camera, 0);
         EndShadowShader();
         Restore(saved, viewport);
         GXSetBlendMode(GX_BM_NONE, GX_BL_ONE, GX_BL_ZERO, GX_LO_CLEAR);

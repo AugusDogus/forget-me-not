@@ -1,5 +1,8 @@
 #include "game/ActorMovement.h"
 #include "game/ActorSpeed.h"
+#ifdef AWL_HOST
+#include "game/WildlifeActor.h"
+#endif
 
 extern void* gMapWorldAlias;
 
@@ -15,7 +18,20 @@ static inline bool SamePositionXZ(const Vec& proposed, const Vec& resolved) {
     return true;
 }
 
+#ifdef AWL_HOST
+void Wildlife::Actor::Step() {
+    bool& moving = motion.moving;
+    s32 mode = motion.mode;
+    u32 state = motion.state;
+    s32& timer = motion.timer;
+    s32 id = species;
+    Vec& heading = motion.heading;
+    Vec& target = motion.target;
+    ActorPosition location;
+    location.vector = motion.location;
+#else
 void ActorMovement::Step() {
+#endif
     if (moving == 1) {
         bool fast = mode == 2 && state == 2;
         ActorPosition proposed;
@@ -38,8 +54,15 @@ void ActorMovement::Step() {
         }
 
         proposed = location;
+#ifdef AWL_HOST
+        collision->Move(&location.vector, &previous, &location.vector);
+#else
         MoveMapObject(collision, &location.vector, &previous, &location.vector);
+#endif
         location.vector.y = GetMapGroundHeight(gMapWorldAlias, &location.vector);
+#ifdef AWL_HOST
+        motion.location = location.vector;
+#endif
         if (!SamePositionXZ(proposed.vector, location.vector)) {
             timer = 0;
             moving = 0;

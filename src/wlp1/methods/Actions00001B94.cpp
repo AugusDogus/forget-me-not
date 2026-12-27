@@ -102,6 +102,7 @@ DigsiteScene* ConstructDigsiteScene(DigsiteScene* self, s32 scene) {
     return self;
 }
 
+#ifndef AWL_HOST
 NameEntryScene* ConstructNameEntryScene(NameEntryScene* self, s32 scene) {
     ConstructSceneState(self, scene);
     Field<void*>(self, 0x14) = lbl_2_data_244;
@@ -121,6 +122,7 @@ NameEntryScene* ConstructNameEntryScene(NameEntryScene* self, s32 scene) {
     RegisterScheduledTask(gTasksAlias, self->entry, 0xE001);
     return self;
 }
+#endif
 
 void LoadDigsiteMenuResources() {
     if (!treasureHeader) {

@@ -21,11 +21,17 @@ void* operator new(size_t, void*);
 #include <new>
 #endif
 
+#ifdef AWL_HOST
+#include "game/SoundPlayback.h"
+// ConstructMapSound and fn_8014D1E8 operate on the full native sound node.
+struct CropParticle : MapSound {};
+#else
 struct CropParticle {
     CropParticle();
     ~CropParticle();
     u8 state[0xA0];
 };
+#endif
 
 struct ParticleManager {
     void Start(CropParticle*, Vec*, int index, f32 radius);

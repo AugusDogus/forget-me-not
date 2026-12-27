@@ -1,6 +1,28 @@
 #include "game/Field.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/MessagePlayer.h"
+#include "game/SoundPlayback.h"
+
+extern "C" bool RevealWideMessageGlyph(MessagePlayer* self, const u8* token) {
+    if (self->Unhandled(token)) {
+        return true;
+    }
+    ++self->visible;
+    if (self->fast) {
+        self->deferred = self->visible >= self->pageLength;
+    } else {
+        self->deferred = true;
+        SoundVoice* voice = FindNextSoundEffectVoice(gSoundManager->voices, 6, NULL);
+        if (voice) {
+            ReleaseSoundEffectVoice(voice);
+        }
+        PlaySoundEffect(gSoundManager, 6, NULL);
+    }
+    return false;
+}
+#else
 extern "C" {
 void PlaySoundEffect(void*, s32, s32);
 void ReleaseSoundEffectVoice(s32);
@@ -29,3 +51,4 @@ s32 RevealWideMessageGlyph(u8* self) {
     return 1;
 }
 }
+#endif

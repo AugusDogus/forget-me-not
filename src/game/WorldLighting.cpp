@@ -4,6 +4,10 @@
 #include "game/FileManager.h"
 #include "game/LightingTask.h"
 #include "game/ShadowManager.h"
+#ifdef AWL_HOST
+#include "game/Memory.h"
+#include "sdk/lighting.h"
+#endif
 
 extern "C" {
 void AllocateDisplayLight(LightHandle**);
@@ -11,7 +15,7 @@ void RelocateLightTable(LightTable*);
 LightData* GetLightTableEntry(LightTable*, u32);
 void InitializeLightAnimation(LightAnimation*, LightData*);
 void RelocateAmbientLightData(AmbientData*);
-s32 StartColorTrack(LightCurve*, const void*);
+u32 StartColorTrack(LightCurve*, ColorKeys);
 void RelocateFogData(FogData*);
 void InitializeFogAnimation(FogAnimation*, FogData*);
 }
@@ -42,6 +46,21 @@ extern "C" void LoadWorldLighting(WorldLighting* self, const char* lights, const
     InitializeFogAnimation(&self->fogAnimation, self->fog);
 }
 
+#ifdef AWL_HOST
+extern "C" void ReleaseWorldLighting(WorldLighting*);
+
+extern "C" Task* AwlCreateLightingTask(const char* file, int line, const char* lights,
+                                       const char* ambient, const char* fog) {
+    LightingTask* task = new (file, line) LightingTask;
+    if (task) LoadWorldLighting(task, lights, ambient, fog);
+    return task;
+}
+
+extern "C" void AwlReleaseLightingTask(Task* task) {
+    ReleaseWorldLighting(static_cast<LightingTask*>(task));
+}
+#endif
+
 extern "C" {
 GXColor sampledAmbientColor;
 GXColor lbl_803490DC;
@@ -54,14 +73,22 @@ void SampleColorTrackAtProgress(LightCurve*, GXColor*, f32 time);
 void SetEnvironmentAmbientColor(DayTimer*, GXColor);
 void SampleLightColorAtProgress(LightAnimation*, GXColor*, f32 time);
 void SetEnvironmentSunlightColor(DayTimer*, GXColor);
+#ifdef AWL_HOST
+void SetLightColor(LightHandle*, const GXColor*);
+#else
 void SetLightColor(LightHandle*, GXColor);
+#endif
 void SetLightPosition(LightHandle*, f32 x, f32 y, f32 z);
 void SetLightDirection(LightHandle*, f32 x, f32 y, f32 z);
 void TransformLightToView(LightHandle*, MtxPtr);
 void SetLightSpotParameters(LightHandle*, s32, f32);
 void SetLightDistanceAttenuation(LightHandle*, s32, f32, f32);
 void SetEnvironmentShadeColor(DayTimer*, GXColor);
+#ifdef AWL_HOST
+void SetEnvironmentBrightness(f32);
+#else
 void SetEnvironmentBrightness(DayTimer*, f32);
+#endif
 f32 CalculateMoonLightAlpha(DayTimer*);
 void SetLightAttenuation(LightHandle*, f32, f32, f32, f32, f32, f32);
 }
@@ -69,7 +96,11 @@ void SetLightAttenuation(LightHandle*, f32, f32, f32, f32, f32, f32);
 static inline void SetMoonColor(LightHandle* moon) {
     GXColor color = {0, 0, 0, 0};
     color.a = 255.0f * CalculateMoonLightAlpha(gDayTimer);
+#ifdef AWL_HOST
+    SetLightColor(moon, &color);
+#else
     SetLightColor(moon, color);
+#endif
 }
 
 extern "C" s32 UpdateWorldLighting(LightingTask* self) {
@@ -95,7 +126,11 @@ extern "C" s32 UpdateWorldLighting(LightingTask* self) {
     sunlight.r *= brightness;
     sunlight.g *= brightness;
     sunlight.b *= brightness;
+#ifdef AWL_HOST
+    SetLightColor(self->handles[0], &sunlight);
+#else
     SetLightColor(self->handles[0], sunlight);
+#endif
     SetEnvironmentSunlightColor(gDayTimer, sunlight);
 
     CalculateSkyOrbitOffset(gDayTimer, &sunDirection, CalculateSunLightAngle(gDayTimer), 1.0f);
@@ -124,7 +159,11 @@ extern "C" s32 UpdateWorldLighting(LightingTask* self) {
     shade.g *= brightness;
     shade.b *= brightness;
     SetEnvironmentShadeColor(gDayTimer, shade);
+#ifdef AWL_HOST
+    SetEnvironmentBrightness(brightness);
+#else
     SetEnvironmentBrightness(gDayTimer, brightness);
+#endif
 
     LightHandle* moon = self->handles[1];
     SetMoonColor(moon);

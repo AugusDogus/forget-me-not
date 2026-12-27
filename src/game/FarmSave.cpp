@@ -10,23 +10,44 @@
 #include "game/SaveDataManager.h"
 #include "game/Storage.h"
 #include "game/ToolRack.h"
+#ifdef AWL_HOST
+#include "game/InventorySave.h"
+#endif
 
 extern "C" void SerializeShipmentStock(Stock* stock, SaveStream* stream) {
     stream->TransferBits(&stock->quantities);
 }
 
+#ifndef AWL_HOST
 extern "C" void SerializeOwnedItemBox(void* owner, BoxStream* stream) {
     Field<ObjectBoxStorage*>(owner, 8)->Transfer(stream);
 }
+#endif
 
+#ifdef AWL_HOST
+void SupplyStock::Serialize(void* out) {
+    static_cast<SaveStream*>(out)->Transfer(counts, sizeof(counts));
+}
+#else
 extern "C" void SerializeSupplyStock(AnimalSupplies* supplies, SaveStream* stream) {
     stream->Transfer(supplies->counts, sizeof(supplies->counts));
 }
+#endif
 
 void OrderList::Serialize(void* out) {
     static_cast<SaveStream*>(out)->Transfer(&data, sizeof(data));
 }
 
+#ifdef AWL_HOST
+void SavedTools::Serialize(void* out) {
+    static_cast<SaveStream*>(out)->Transfer(flags, sizeof(flags));
+}
+
+void CollectionBox::Serialize(void* out) {
+    static_cast<SaveStream*>(out)->Transfer(collected, sizeof(collected));
+    ItemBox::Serialize(out);
+}
+#else
 extern "C" void SerializeToolRackFlags(ToolRack* rack, SaveStream* stream) {
     stream->Transfer(rack->flags, sizeof(rack->flags));
 }
@@ -35,6 +56,7 @@ extern "C" void SerializeCollectionBox(SpecialItemBox* box, SaveStream* stream) 
     stream->Transfer(box->collected, sizeof(box->collected));
     stream->Transfer(box->entries, box->capacity * sizeof(ItemSlot));
 }
+#endif
 
 void ProductQueue::Serialize(void* out) {
     SaveStream* stream = static_cast<SaveStream*>(out);

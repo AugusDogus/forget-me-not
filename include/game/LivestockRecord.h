@@ -145,11 +145,27 @@ struct Livestock : AnimalRecord {
     u8 brushed;
     u8 field19E;
     u8 notified;
-    s32 field1A0;
+    u8 field1A0;
     s32 field1A4;
     s32 field1A8;
 
     Livestock(s32 kind, s32 id);
+#ifdef AWL_HOST
+    s32 Breed() const {
+        switch (kind) {
+        case 0:
+        case 1:
+        default:
+            return 0;
+        case 7:
+            return 1;
+        case 13:
+            return 2;
+        case 19:
+            return 3;
+        }
+    }
+#endif
     LivestockStat& StressStat() { return stress; }
     virtual bool Sick() const;
     virtual u8 State() const;

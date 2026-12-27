@@ -4,6 +4,16 @@
 #include "game/Storage.h"
 #include "wlp0/states/MiniObjectFacility.h"
 
+#ifdef AWL_HOST
+#include "game/FacilitySupplies.h"
+#include "game/MessagePlayer.h"
+#include "game/TextBuffer.h"
+typedef MiniObjectFacility SupplyFacility;
+typedef ChoiceMenu SupplyMenu;
+typedef MenuPoint MenuPosition;
+typedef MessageFormatter SupplyFormatter;
+typedef TemporaryTextBuffer MenuText;
+#else
 struct SupplyInventory {
     u8 data[0x50];
     Rucksack pack;
@@ -45,15 +55,23 @@ struct MenuPosition {
 struct SupplyFacility : MiniObjectFacility {
     SupplyMenu* menu;
 };
+#endif
 
 extern "C" {
 extern void* gDialogTask;
+#ifndef AWL_HOST
 extern SupplyInventory* gSaveGame;
 extern const u8 facilitySupplySlotOrder[];
+#endif
 
+#ifdef AWL_HOST
+#include "game/DialoguePrompt.h"
+#else
 s32 TryOpenDialogueWindow(void*, s32, s32, s32, s32, s32, s32, s32);
+#endif
 void SetDialogueArgument(void*, s32, s32);
 
+#ifndef AWL_HOST
 static inline AnimalSupplies& GetSupplies() {
     SupplyInventory* game = gSaveGame;
     return game->supplies;
@@ -78,13 +96,18 @@ static inline s32 SelectedSupply(SupplyFacility* self) {
     SupplyMenu* menu = self->menu;
     return SupplyItem(menu == NULL ? -1 : menu->selection);
 }
+#endif
 
 static inline void* GetDialog() {
     return gDialogTask;
 }
 
 static inline Rucksack& GetRucksack() {
+#ifdef AWL_HOST
+    return gSaveGame->rucksack;
+#else
     return gSaveGame->pack;
+#endif
 }
 
 s32 OpenMiniSupplyWithdrawalConfirmation(SupplyFacility* self) {
@@ -101,7 +124,7 @@ s32 OpenMiniSupplyQuantityPrompt(SupplyFacility* self, StateEvent*) {
 }
 
 s32 PollMiniSupplyWithdrawalResult(SupplyFacility* self, StateEvent*) {
-    if (Field<s32>(gDialogTask, 0x48) != 0) {
+    if (FacilityDialogueBusy(gDialogTask)) {
         return 0;
     }
 
@@ -118,10 +141,10 @@ s32 PollMiniSupplyWithdrawalResult(SupplyFacility* self, StateEvent*) {
 }
 
 s32 PollMiniSupplyWithdrawalConfirmation(SupplyFacility* self, StateEvent*) {
-    if (Field<s32>(gDialogTask, 0x48) != 0) {
+    if (FacilityDialogueBusy(gDialogTask)) {
         return 0;
     }
-    if (Field<s32>(gDialogTask, 0x1C0) != 0) {
+    if (FacilityAnswer(gDialogTask) != 0) {
         self->state = 0x45;
         (self->*miniObjectFacilityTable[self->state].enter)();
         return 0;
@@ -136,10 +159,12 @@ s32 PollMiniSupplyWithdrawalConfirmation(SupplyFacility* self, StateEvent*) {
     return 0;
 }
 
+#ifndef AWL_HOST
 static inline s32 SupplyCount(s32 selection) {
     AnimalSupplies& supplies = GetSupplies();
     return supplies.Quantity(supplies.Find(SupplyItem(selection)));
 }
+#endif
 
 extern const char lbl_1_data_7A28[];
 extern const u8 lbl_1_rodata_1F00[];
@@ -156,8 +181,10 @@ u8* GetTextBufferData(const MenuText*);
 void AssignTemporaryTextMessage(MenuText*, const u8*);
 s32 CountMessageLines(const u8*);
 void ResetChoiceMenu(SupplyMenu*);
+#ifndef AWL_HOST
 void TryOpenChoiceMenu(SupplyMenu*, s32, s32, const u8*, s32, s32, s32, f32, f32);
 void PositionChoiceMenuAboveAnchor(SupplyMenu*, const MenuPosition*);
+#endif
 
 void OpenMiniSupplyChoiceMenu(SupplyFacility* self) {
     s32 selection = 0;
@@ -165,7 +192,11 @@ void OpenMiniSupplyChoiceMenu(SupplyFacility* self) {
     u8 message[3 * 22];
     MenuText text;
     if (self->menu != NULL) {
+#ifdef AWL_HOST
+        selection = self->menu->result;
+#else
         selection = self->menu->selection;
+#endif
     }
 
     u8* cursor = message;
@@ -206,6 +237,10 @@ void OpenMiniSupplyChoiceMenu(SupplyFacility* self) {
     TryOpenChoiceMenu(self->menu, 0, CountMessageLines(GetTextBufferData(&text)), GetTextBufferData(&text), selection, 1, 0,
                 0.0f, 0.0f);
     MenuPosition position = lbl_1_rodata_1F08;
+#ifdef AWL_HOST
+    PositionChoiceMenuAboveAnchor(self->menu, position);
+#else
     PositionChoiceMenuAboveAnchor(self->menu, &position);
+#endif
 }
 }

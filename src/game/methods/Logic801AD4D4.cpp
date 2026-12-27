@@ -7,6 +7,9 @@
 #include "game/Texture.h"
 #include "game/TextureBlocks.h"
 
+#ifdef AWL_HOST
+#include "sdk/water.h"
+#else
 struct RenderBase {
     virtual ~RenderBase();
     virtual void Begin();
@@ -102,6 +105,7 @@ struct WaveLayer : WaterLayer {
     s32 mode;
     Mtx projection;
 };
+#endif
 
 extern "C" {
 TexturePalette* lbl_803495A4;
@@ -149,7 +153,7 @@ static inline void LoadWaterTexture(GXTexObj* texture, GXTexMapID map) {
     }
 }
 
-extern "C" void ConfigureFoamSurfaceMaterial() {
+extern "C" void ConfigureFoamSurfaceMaterial(MaterialState*) {
     TevSetup setup(false);
     GXTexMapID map = setup.Texture();
     GXChannelID channel = setup.Color();

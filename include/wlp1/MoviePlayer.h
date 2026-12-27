@@ -123,6 +123,9 @@ extern "C" {
 extern MoviePlayer moviePlayer;
 extern BOOL movieInitialized;
 extern MovieReadWaitCallback movieReadWaitCallback;
+#ifdef AWL_HOST
+BOOL AwlReadMovieFrameHeader(u8* data, u32 size);
+#endif
 
 extern BOOL movieReadThreadCreated;
 extern OSThread movieReadThread;

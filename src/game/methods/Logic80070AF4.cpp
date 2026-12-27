@@ -4,6 +4,9 @@
 #include "game/Random.h"
 #include "game/Room.h"
 #include "game/RoomActors.h"
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#endif
 
 void* operator new(unsigned long, void*);
 
@@ -29,12 +32,16 @@ union RoomActionData {
     u32 words[4];
 };
 
+#ifdef AWL_HOST
+typedef ResidentPlaybackMode ActionData;
+#else
 struct ActionData {
     s32 kind;
     s32 id;
     f32 amount;
     s32 option;
 };
+#endif
 
 struct ActionEntry {
     u8 flag;
@@ -52,6 +59,9 @@ struct ActionArgs {
 
     union {
         ActionEntryData entry;
+#ifdef AWL_HOST
+        ResidentTarget target;
+#endif
         RoomActionData room;
         ActionData mode;
 
@@ -66,6 +76,13 @@ struct ActionArgs {
     ActionArgs() : type(0) {}
 };
 
+#ifdef AWL_HOST
+typedef ResidentPlaybackMode ResidentMode;
+
+static inline s32 MotionId(const ResidentMode& mode) {
+    return mode.mode == 1 || mode.mode == 3 ? -1 : mode.variant;
+}
+#else
 struct ResidentMode {
     s32 kind;
     s32 id;
@@ -82,6 +99,8 @@ struct ResidentMode {
         return !IsSpecial() ? id : -1;
     }
 };
+
+#endif
 
 struct Class_802C11A8 {
     Class_802C11A8();
@@ -136,7 +155,9 @@ extern u32 lbl_80346DD0, lbl_80346DD4;
 extern u32 lbl_80346E10, lbl_80346E14;
 extern const s8 lbl_8034A500[4];
 extern void* gRuntimeState;
+#ifndef AWL_HOST
 extern void* gEventManager;
+#endif
 extern void* gSaveGame;
 void PlayResidentStateMotion(Resident*, s32, s32);
 void PlayResidentIndexedMotion(Resident*, s32, s32);
@@ -203,6 +224,9 @@ struct Class_802A9690 : ResidentAction {
     Class_802A9690(Resident*, const ActionArgs&);
 };
 
+#ifdef AWL_HOST
+extern "C" ResidentAction* ConstructResidentWaypoint(void*, Resident*, const RoomAction&);
+#else
 struct Class_802A964C : ResidentAction {
     virtual ~Class_802A964C();
     RoomActionData action;
@@ -236,6 +260,7 @@ struct Class_802A964C : ResidentAction {
         }
     }
 };
+#endif
 
 struct Class_802A9608 : ResidentAction {
     virtual ~Class_802A9608();
@@ -249,6 +274,9 @@ struct Class_802A95D0 : ResidentAction {
     Class_802A95D0(Resident*, const ActionArgs&);
 };
 
+#ifdef AWL_HOST
+extern "C" ResidentAction* ConstructResidentTargetAction(s32, void*, Resident*, const ResidentTarget&);
+#else
 struct Class_802A9974 : ResidentAction {
     virtual ~Class_802A9974();
     ActionEntryData entry;
@@ -280,6 +308,11 @@ struct Class_802A9860 : ResidentAction {
     }
 };
 
+#endif
+
+#ifdef AWL_HOST
+extern "C" ResidentAction* ConstructResidentSequenceAction(s32, void*, Resident*, const ActionArgs&);
+#else
 struct Class_802A981C : ResidentAction {
     virtual ~Class_802A981C();
     u8 data[0x14 - 0xC];
@@ -325,6 +358,8 @@ struct Class_802A96F8 : ResidentAction {
     }
 };
 
+#endif
+
 struct Class_802A9A54 : ResidentAction {
     virtual ~Class_802A9A54();
 
@@ -342,8 +377,13 @@ struct Class_802A99E4 : ResidentAction {
     ActionEntryData entry;
 
     ResidentMode NextMode() const {
+#ifdef AWL_HOST
+        const ResidentMode& mode = *resident;
+        if (!entry.entry.flag && MotionId(mode) != -1) {
+#else
         ResidentMode mode(Field<ResidentMode>(resident, 0x120));
         if (!entry.entry.flag && mode.GetId() != -1) {
+#endif
             return mode;
         }
         return BuildResidentStateMotionMode(mode, 0);
@@ -351,7 +391,11 @@ struct Class_802A99E4 : ResidentAction {
 
     Class_802A99E4(Resident* actor, const ActionArgs& args)
         : ResidentAction(16, actor), entry(args.entry) {
+#ifdef AWL_HOST
+        if (!IsActorControlledByEvent(&gEventManager->script, resident->id)) {
+#else
         if (!IsActorControlledByEvent(&Field<u8>(gEventManager, 0x60), resident->id)) {
+#endif
             ApplyResidentMotionMode(resident, NextMode(), 0);
         }
     }
@@ -362,10 +406,40 @@ struct Class_802A99AC : ResidentAction {
     ResidentMode previous;
 
     Class_802A99AC(Resident* actor, const ActionArgs& args)
+#ifdef AWL_HOST
+        : ResidentAction(17, actor), previous(*actor) {
+#else
         : ResidentAction(17, actor), previous(Field<ResidentMode>(actor, 0x120)) {
+#endif
         ApplyResidentMotionMode(resident, CopyResidentMotionMode(&args.mode), 0);
     }
 };
+
+#ifdef AWL_HOST
+extern "C" {
+bool IsResidentMotionFinishedOrHeld(void*);
+ResidentAction* ReplaceResidentAction(s32, ResidentAction*, Resident*, const ActionArgs&);
+
+bool FinishResidentActionOverride(Class_802A99E4* self, u32 flags) {
+    if (!(flags & 0x800)) {
+        Resident* actor = self->resident;
+        const ResidentMode& previous = self->entry.entry.data;
+        if (previous.mode) ApplyResidentMotionMode(actor, previous, 0);
+        ReplaceResidentAction(0, self, actor, ActionArgs());
+    }
+    return true;
+}
+
+bool RestoreResidentMotionAfterOverride(Class_802A99AC* self) {
+    Resident* actor = self->resident;
+    if (IsResidentMotionFinishedOrHeld(actor)) {
+        ApplyResidentMotionMode(actor, self->previous, 0);
+        ReplaceResidentAction(0, self, actor, ActionArgs());
+    }
+    return true;
+}
+}
+#endif
 
 typedef u32 PositionWords[3];
 
@@ -412,7 +486,11 @@ struct Class_802A9560 : ResidentAction {
         PlayResidentIndexedMotion(resident, 48, 0);
         Field<u8>(gRuntimeState, 0x577) = 1;
         if (entry.entry.flag) {
+#ifdef AWL_HOST
+            ActivateEventScript(&gEventManager->script);
+#else
             ActivateEventScript(&Field<u8>(gEventManager, 0x60));
+#endif
         }
     }
 };
@@ -494,8 +572,13 @@ struct Class_802A9410 : ResidentAction {
     ResidentMode previous;
 
     explicit Class_802A9410(Resident* actor)
+#ifdef AWL_HOST
+        : ResidentAction(25, actor), state(0), previous(*actor) {
+        if (MotionId(previous) == -1) {
+#else
         : ResidentAction(25, actor), state(0), previous(Field<ResidentMode>(actor, 0x120)) {
         if (previous.GetId() == -1) {
+#endif
             PlayResidentStateMotion(resident, 0, 0);
         }
     }
@@ -528,6 +611,7 @@ struct Class_802A9368 : ResidentAction {
     }
 };
 
+#ifndef AWL_HOST
 struct Class_802A9330 : ResidentAction {
     virtual ~Class_802A9330();
     PairData flags;
@@ -536,6 +620,8 @@ struct Class_802A9330 : ResidentAction {
     Class_802A9330(Resident* actor, const ActionArgs& args)
         : ResidentAction(29, actor), flags(args.triple.flags), state(-1) {}
 };
+
+#endif
 
 struct Class_802A92F8 : ResidentAction {
     virtual ~Class_802A92F8();
@@ -557,12 +643,22 @@ extern "C" ResidentAction* ReplaceResidentAction(s32 type, ResidentAction* stora
     case 2:
         return new (storage) Class_802A9690(actor, args);
     case 3:
+#ifdef AWL_HOST
+        return ConstructResidentWaypoint(storage, actor, args.room.room);
+#else
         return new (storage) Class_802A964C(actor, args);
+#endif
     case 4:
         return new (storage) Class_802A9608(actor, args);
     case 5:
         return new (storage) Class_802A95D0(actor, args);
     case 6:
+#ifdef AWL_HOST
+    case 7:
+    case 8:
+    case 9:
+        return ConstructResidentTargetAction(type, storage, actor, args.target);
+#else
         return new (storage) Class_802A9974(actor, args);
     case 7:
         return new (storage) Class_802A9918(actor, args);
@@ -570,6 +666,15 @@ extern "C" ResidentAction* ReplaceResidentAction(s32 type, ResidentAction* stora
         return new (storage) Class_802A98BC(actor, args);
     case 9:
         return new (storage) Class_802A9860(actor, args);
+#endif
+#ifdef AWL_HOST
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 29:
+        return ConstructResidentSequenceAction(type, storage, actor, args);
+#else
     case 10:
         return new (storage) Class_802A981C(actor, args);
     case 11:
@@ -578,6 +683,7 @@ extern "C" ResidentAction* ReplaceResidentAction(s32 type, ResidentAction* stora
         return new (storage) Class_802A9788(actor, args);
     case 13:
         return new (storage) Class_802A96F8(actor, args);
+#endif
     case 14:
         return new (storage) Class_802A9A54(actor);
     case 15:
@@ -608,8 +714,10 @@ extern "C" ResidentAction* ReplaceResidentAction(s32 type, ResidentAction* stora
         return new (storage) Class_802A93A0(actor);
     case 28:
         return new (storage) Class_802A9368(actor);
+#ifndef AWL_HOST
     case 29:
         return new (storage) Class_802A9330(actor, args);
+#endif
     case 30:
         return new (storage) Class_802A92F8(actor, args);
     default:

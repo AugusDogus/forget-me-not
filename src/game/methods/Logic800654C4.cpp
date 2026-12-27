@@ -1,5 +1,12 @@
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentSequence.h"
+
+extern "C" s32 HandleFallbackResidentActionEvent(ResidentAction* self, const FieldStateEvent& event) {
+    return HandleResidentTargetEvent(self, event, false);
+}
+#else
 struct ActionData {
     s32 kind;
     s32 values[3];
@@ -193,3 +200,4 @@ extern "C" s32 HandleFallbackResidentActionEvent(void* self, const ActionEvent& 
     }
     return 3;
 }
+#endif

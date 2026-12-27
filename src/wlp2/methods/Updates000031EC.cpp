@@ -1,4 +1,7 @@
 #include "dolphin/gx.h"
+#ifdef AWL_HOST
+#include "dolphin/gx/GXVert.h"
+#endif
 #include "dolphin/mtx.h"
 
 extern "C" {
@@ -24,8 +27,13 @@ void DrawDigTileOutline(const Vec* point, MtxPtr view) {
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, GX_INDEX8);
     GXSetVtxDesc(GX_VA_CLR0, GX_INDEX8);
+#ifdef AWL_HOST
+    AWLGXSetArray(GX_VA_POS, digTileCorners, sizeof(digTileCorners), sizeof(digTileCorners[0]));
+    AWLGXSetArray(GX_VA_CLR0, digTileColors, sizeof(digTileColors), sizeof(GXColor));
+#else
     GXSetArray(GX_VA_POS, digTileCorners, sizeof(digTileCorners[0]));
     GXSetArray(GX_VA_CLR0, digTileColors, sizeof(GXColor));
+#endif
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_U8, 0);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
     GXSetNumChans(1);
@@ -39,6 +47,12 @@ void DrawDigTileOutline(const Vec* point, MtxPtr view) {
     GXLoadPosMtxImm(matrix, GX_PNMTX0);
     GXSetCurrentMtx(GX_PNMTX0);
     GXBegin(GX_LINESTRIP, GX_VTXFMT0, 5);
+#ifdef AWL_HOST
+    for (u8 i = 0; i < 5; ++i) {
+        GXWGFifo.u8 = i & 3;
+        GXWGFifo.u8 = i & 3;
+    }
+#else
     *(s8*)0xCC008000 = 0;
     *(s8*)0xCC008000 = 0;
     *(s8*)0xCC008000 = 1;
@@ -49,6 +63,7 @@ void DrawDigTileOutline(const Vec* point, MtxPtr view) {
     *(s8*)0xCC008000 = 3;
     *(s8*)0xCC008000 = 0;
     *(s8*)0xCC008000 = 0;
+#endif
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
 }
 }

@@ -1,5 +1,8 @@
 #include "dolphin/thread.h"
 #include "wlp1/MoviePlayer.h"
+#ifdef AWL_HOST
+#include "sdk/thp.h"
+#endif
 
 extern "C" {
 extern BOOL movieFirstVideoFrame;
@@ -31,8 +34,21 @@ void* RunMovieReadThread(void*) {
     s32 frame = 0;
     for (;;) {
         MovieReadBuffer* read = PopFreeMovieReadBuffer();
+#ifdef AWL_HOST
+        const u32 end = moviePlayer.header.dataOffset + moviePlayer.header.dataSize;
+        s32 result = DVD_RESULT_FATAL_ERROR;
+        if (length > 0 && length <= moviePlayer.header.maxFrameSize &&
+            offset >= moviePlayer.header.dataOffset && offset <= end && length <= end - offset) {
+            result = DVDReadPrio(&moviePlayer.file, read->data, length, offset, 2);
+            if (result == length && !AwlReadMovieFrameHeader(read->data, length)) {
+                result = DVD_RESULT_FATAL_ERROR;
+            }
+        }
+        if (result < 0 || result != length) {
+#else
         s32 result = DVDReadPrio(&moviePlayer.file, read->data, length, offset, 2);
         if (result != length) {
+#endif
             if (result == DVD_RESULT_FATAL_ERROR) {
                 moviePlayer.readError = DVD_RESULT_FATAL_ERROR;
             }
@@ -135,8 +151,13 @@ void DecodeMovieVideoFrame(MovieReadBuffer* read) {
     for (i = 0; i < moviePlayer.components.count; ++i) {
         switch (moviePlayer.components.type[i]) {
         case MovieComponents::Video:
+#ifdef AWL_HOST
+            THPVideoWork bounds = {*sizes, moviePlayer.video.width, moviePlayer.video.height};
+            moviePlayer.videoError = THPVideoDecode(data, frame->y, frame->u, frame->v, &bounds);
+#else
             moviePlayer.videoError =
                 THPVideoDecode(data, frame->y, frame->u, frame->v, moviePlayer.work);
+#endif
             if (moviePlayer.videoError != 0) {
                 if (movieFirstVideoFrame) {
                     SignalMoviePrepareResult(FALSE);

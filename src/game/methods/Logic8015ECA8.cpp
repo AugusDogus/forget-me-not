@@ -5,6 +5,14 @@
 #include "game/MapWorld.h"
 #include "game/State.h"
 
+#ifdef AWL_HOST
+#include "game/FrameEvents.h"
+#include "game/PetController.h"
+#include "game/ResidentSlot.h"
+#include "game/SaveGame.h"
+#include "game/Scene.h"
+#include "sdk/pets.h"
+#else
 struct EventTarget {
     virtual ~EventTarget() {}
 
@@ -29,6 +37,8 @@ struct PositionedActor : ActorLink<0>, ActorLink<1>, ActorLink<2> {
     PositionedActor(s32 id, s32 type, s32 group);
     virtual ~PositionedActor();
 };
+
+#endif
 
 enum ActorIndex { InvalidActor = -1, LastActor = 64 };
 
@@ -73,6 +83,11 @@ struct ActorPath {
     }
 };
 
+#ifdef AWL_HOST
+typedef VariantMotion VariantTask;
+extern "C" void ResetPetMotionForHiding(VariantTask*);
+extern "C" s32 SetActorLocation(ItemGroup59*, s32, Vec*);
+#else
 struct PathModel {
     virtual void Release() = 0;
     virtual void Update() = 0;
@@ -167,15 +182,59 @@ struct SceneStatus {
     RoomId room;
 };
 
+#endif
+
 extern "C" {
+#ifndef AWL_HOST
 extern VariantSave* gSaveGame;
 extern u8* gEventManager;
 extern SceneStatus* gSceneController;
+#endif
 extern StateEntry<VariantTask, 5, s32 (VariantTask::*)(s32), s32 (VariantTask::*)(u32)>
     lbl_802C6CE0[];
 u8 IsActorControlledByEvent(void*, s32);
 bool CanHideCat(const VariantTask*);
 
+#ifdef AWL_HOST
+s32 BeginCatActorUpdate(VariantTask* self, u32 events) {
+    s32 result = 0;
+    if ((events & PausedEvent) && CanHideCat(self)) {
+        if (!self->hidden)
+            ResetPetMotionForHiding(self);
+        self->hidden = true;
+    } else {
+        if (!(events & PausedEvent)) {
+            if (self->hidden)
+                self->Restore();
+            if (events & MinuteEvent) {
+                if (self->state == 18) {
+                    if (self->timer < self->interval)
+                        ++self->timer;
+                } else if (self->state != 28 && self->timer != 0) {
+                    --self->timer;
+                }
+            }
+            if (events & HourEvent) {
+                if (self->limit > self->elapsed)
+                    ++self->elapsed;
+                else
+                    self->expired = false;
+            }
+        }
+        self->hidden = false;
+        if (gSceneController->currentScene != 39)
+            result = (self->*lbl_802C6CE0[self->state].handlers[0])(events);
+        if (self->state == 18 || self->state == 19 || self->state == 20 || self->state == 28)
+            self->status.SetPosition(gSaveGame->positions[0]);
+        SetActorLocation(self, self->status.room, &self->status.position);
+        self->direction = self->status.direction;
+        AwlSetPetLocation(self->id, self->status.room, self->status.position, self->status.direction);
+    }
+    if (self->status.room == gSceneController->currentMode)
+        gTasks->UpdateQueue::Register(self, 0x1020);
+    return result;
+}
+#else
 s32 BeginCatActorUpdate(VariantTask* self, u32 events) {
     s32 result = 0;
     if (events & 0x800) {
@@ -231,11 +290,18 @@ s32 BeginCatActorUpdate(VariantTask* self, u32 events) {
     return result;
 }
 
+#endif
+
 void TrackActorPathTarget(ActorPath* self, ActorIndex actor) {
     self->tracking = 1;
     self->trackedId = actor;
+#ifdef AWL_HOST
+    self->targetRoom = gSaveGame->rooms[self->trackedId];
+    self->target = gSaveGame->positions[self->trackedId];
+#else
     self->targetRoom = gSaveGame->Room(self->trackedId);
     self->target = gSaveGame->Position(self->trackedId);
+#endif
 }
 
 bool AdvanceActorPath(ActorPath* self, u8 checkFarm) {
@@ -248,7 +314,11 @@ bool AdvanceActorPath(ActorPath* self, u8 checkFarm) {
     if (self->tracking == 1) {
         destination = &self->position;
         position = self->position;
+#ifdef AWL_HOST
+        target = gSaveGame->positions[self->trackedId];
+#else
         target = gSaveGame->Position(self->trackedId);
+#endif
         threshold = 1.0f;
     } else {
         threshold = self->speed;

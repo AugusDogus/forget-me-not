@@ -5,6 +5,9 @@ double atan2(double y, double x);
 extern u8 lbl_80348FC0;
 }
 
+#ifdef AWL_HOST
+#include "sdk/particles.h"
+#else
 struct ParticleTransform {
     u8 reserved[8];
     Vec translation;
@@ -25,6 +28,7 @@ struct ParticleGenerator {
     u8 motion[0x18];
     ParticleTransform* transform;
 };
+#endif
 
 struct ParticleHandle {
     ParticleGenerator* generator;

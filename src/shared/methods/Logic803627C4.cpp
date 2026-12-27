@@ -6,6 +6,13 @@
 #include "game/ObjectTree.h"
 #include "game/RoomGroup.h"
 #include "game/RoomObjects.h"
+#ifdef AWL_HOST
+#include "game/List.inl"
+#include "game/FieldActor.h"
+#include "game/SaveGame.h"
+#include "sdk/boot.h"
+#include "sdk/modules.h"
+#endif
 #include "game/Task.h"
 #include "game/WorldLighting.h"
 
@@ -28,13 +35,20 @@ RoomLighting::~RoomLighting() {}
 
 extern "C" {
 extern const RoomArchive lbl_1_data_4794[];
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 extern void* gResidentManager;
 extern void* gSoundManager;
 
 s32 ResolveRoomVariant(s32 room);
+#ifdef AWL_HOST
+void SetRoomChangeTree(DoorList*, ObjectTreeData*);
+u32 CreateMapDoorActors(DoorList*, DoorActor**);
+#else
 void SetRoomChangeTree(DoorList*, void*);
 u32 CreateMapDoorActors(DoorList*, RoomEntry**);
+#endif
 void ClearRoomChangeTree(DoorList*);
 AnimationBank* UnpackAnimationBank(void*);
 void LoadMapWater(RoomGeometry*, void*, GplResource*);
@@ -75,14 +89,23 @@ void RoomObject::Load(s32 room) {
     tree5->Relocate();
 
     // Archive entry 7 stores map change points.
+#ifdef AWL_HOST
+    DoorList loader;
+    SetRoomChangeTree(&loader, static_cast<ObjectTreeData*>(archive.At(7)));
+    DoorActor** points = new ("RoomObject.cpp", 356) DoorActor*[loader.tree->root.count];
+#else
     RoomEntry* points[32];
     DoorList loader;
     SetRoomChangeTree(&loader, archive.At(7));
+#endif
     u32 count = CreateMapDoorActors(&loader, points);
     for (u32 i = 0; i < count; ++i) {
         changes.Append(points[i]);
         tasks->Register(points[i], 0xD000);
     }
+#ifdef AWL_HOST
+    delete[] points;
+#endif
     ClearRoomChangeTree(&loader);
 
     GeoPalette* palette = LoadGeoPalette(static_cast<GeoPalette*>(archive.At(1)));
@@ -109,7 +132,11 @@ void RoomObject::Load(s32 room) {
     }
 
     geometry = new ("RoomObject.cpp", 394) RoomGeometry;
+#ifdef AWL_HOST
+    geometry->Load(static_cast<ObjectTreeData*>(archive.At(6)), resource);
+#else
     LoadMapWater(geometry, archive.At(6), GetRoomGplResource(this));
+#endif
     MapWorld* world = MapWorld::Instance();
     world->LoadAll();
     world->Load(archive.At(8), 0);
@@ -122,7 +149,11 @@ void RoomObject::Load(s32 room) {
     PlaceRoomObjects(this, ResolveRoomVariant(room));
 
     s32 variant = ResolveRoomVariant(room);
+#ifdef AWL_HOST
+    s32 spouse = gSaveGame->spouse;
+#else
     s32 spouse = Field<s32>(gSaveGame, 0x27E54);
+#endif
     switch (variant) {
     case 45:
         SelectSpouseVariant(variant, spouse, 53);
@@ -211,23 +242,39 @@ void RoomObject::Load(s32 room) {
         LoadMotionSlot(57, 0);
         LoadBaseResidentSlot(gResidentManager, 38);
         if (!taskF4) {
+#ifdef AWL_HOST
+            taskF4 = AwlCreateRoomActor39();
+#else
             taskF4 = new ("RoomObject.cpp", 472) RoomActor39;
+#endif
             tasks->Register(taskF4, 0xD000);
         }
+#ifdef AWL_HOST
+        PushSoundArchiveGroup(AwlGetSoundArchives(gSoundManager), 44, 0);
+#else
         PushSoundArchiveGroup(Field<void*>(gSoundManager, 0x50), 44, 0);
+#endif
     }
     if (RoomInfo(room).Group() == 1) {
         LoadChapterCharacterModel(37);
         LoadMotionSlot(71, 0);
         LoadBaseResidentSlot(gResidentManager, 37);
         if (room == 5 && !taskF8) {
+#ifdef AWL_HOST
+            taskF8 = AwlCreateRoomActor38();
+#else
             taskF8 = new ("RoomObject.cpp", 488) RoomActor38;
+#endif
             tasks->Register(taskF8, 0xD000);
         }
     }
     if (room == 40 && !taskFC) {
+#ifdef AWL_HOST
+        taskFC = AwlCreateRoomChapterTask(gClock->Chapter());
+#else
         taskFC = new ("RoomObject.cpp", 499) RoomChapterTask;
         taskFC->SetChapter(gClock->Chapter());
+#endif
         tasks->Register(taskFC, 0xD000);
     }
 }

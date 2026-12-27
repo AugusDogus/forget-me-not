@@ -1,5 +1,8 @@
 #include "game/Field.h"
 #include "game/RoomActors.h"
+#ifdef AWL_HOST
+#include "game/ResidentSequence.h"
+#endif
 
 struct ActionPair {
     u8 first;
@@ -22,7 +25,7 @@ struct ActionArgs {
     }
 };
 
-enum ActorId { NoActor = -1, LastActor = 64 };
+enum ResidentActorId { NoActor = -1, LastActor = 64 };
 
 extern "C" {
 extern const PairData defaultResidentActionPair;
@@ -33,6 +36,25 @@ ResidentSave* GetResidentSave(Resident*);
 bool TryStartMatchingEvent(void*, s32, s32, s32);
 void* ReplaceResidentAction(s32, void*, void*, void*);
 
+#ifdef AWL_HOST
+bool TryFinishResidentSequenceExit(ResidentSequenceExit* self, u32 flags) {
+    Resident* actor = self->resident;
+    if (flags & 0x600) self->state = -1;
+    if (self->state != -1) {
+        TryStartMatchingEvent(gEventManager, self->state, actor->id, GetResidentSave(actor)->location);
+        self->state = -1;
+        return false;
+    }
+    if (!self->done && !IsResidentMotionFinishedOrHeld(actor)) return false;
+    PairData value = {};
+    value.pair.first = self->leaving ? self->alternate : 1;
+    value.pair.second = self->leaving ? self->finalStep : self->alternate;
+    ActionArgs args(self->leaving ? 8 : 4, value);
+    ReplaceResidentAction(self->leaving ? 29 : 10, actor->mainStorage, actor, &args);
+    return true;
+}
+}
+#else
 struct ActionState {
     u8 header[8];
     Resident* actor;
@@ -73,10 +95,11 @@ s32 TryFinishResidentSequenceExit(ActionState* self, u32 flags) {
         }
     } else if (state != -1) {
         s32 location = GetResidentSave(self->actor)->location;
-        ActorId id = static_cast<ActorId>(self->actor->id);
+        ResidentActorId id = static_cast<ResidentActorId>(self->actor->id);
         TryStartMatchingEvent(gEventManager, state, id, location);
         state = -1;
     }
     return 0;
 }
 }
+#endif

@@ -12,6 +12,11 @@ struct MotionRequest {
 struct MotionSelector {};
 struct MotionStep;
 
+#ifdef AWL_HOST
+#include "game/ResidentSlot.h"
+typedef ResidentPlayback ActorPlayback;
+typedef ResidentSlot ResidentVisual;
+#else
 struct ActorPlayback {
     u8 state[0x108];
 };
@@ -28,6 +33,7 @@ struct ResidentVisual {
     u8 field15D[2];
     bool alternateDraw;
 };
+#endif
 
 extern "C" {
 void BeginShadowShader(s32);
@@ -50,13 +56,21 @@ void PlayActorMotionSequence(ResidentVisual*, const MotionStep*);
 void PlayActorMotionSequenceAtSpeed(ResidentVisual*, const MotionStep*, f32);
 void SetMotionSequenceSpeed(ActorPlayback*, f32);
 f32 GetCharacterLookAtAngle(s32);
+#ifdef AWL_HOST
+u8 GetCharacterLookAtJoint(s32, s32);
+#else
 s32 GetCharacterLookAtJoint(s32, s32);
+#endif
 
 void DrawActorDisplay(ResidentVisual* self) {
     if (self->alternateDraw) {
         BeginShadowShader(1);
     }
+#ifdef AWL_HOST
+    self->resources.model->Draw(GetCameraView(gCamera), 0);
+#else
     self->model->Draw(GetCameraView(gCamera), 0);
+#endif
     if (self->alternateDraw) {
         EndShadowShader();
     }
@@ -148,6 +162,10 @@ void PlayIndexedActorMotionAtSpeed(ResidentVisual* self, s32 actor, s32 variant,
 void AimActorDisplayAtTarget(ResidentVisual* self, const Vec* target, f32 blend) {
     f32 degrees = GetCharacterLookAtAngle(self->id);
     s32 index = GetCharacterLookAtJoint(self->id, self->variant);
+#ifdef AWL_HOST
+    self->resources.model->LookAt(NULL, target, index, degrees, blend);
+#else
     self->model->LookAt(NULL, target, index, degrees, blend);
+#endif
 }
 }

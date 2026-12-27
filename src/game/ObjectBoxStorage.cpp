@@ -1,5 +1,8 @@
 #include "game/ObjectBoxStorage.h"
 #include "game/Random.h"
+#ifdef AWL_HOST
+#include "game/SaveDataManager.h"
+#endif
 
 void ObjectBoxStorage::Clear() {
     for (u32 i = 0; i < capacity; ++i) {
@@ -147,7 +150,12 @@ u32 ObjectBoxStorage::Capacity() const {
     return capacity;
 }
 
+#ifdef AWL_HOST
+void ItemBox::Serialize(void* data) {
+    SaveStream* stream = static_cast<SaveStream*>(data);
+#else
 void ObjectBoxStorage::Transfer(BoxStream* stream) {
+#endif
     stream->Transfer(entries, capacity * sizeof(ItemSlot));
 }
 

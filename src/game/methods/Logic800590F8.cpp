@@ -7,6 +7,14 @@
 #include "game/Task.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/ResidentSlot.h"
+#include "game/Scene.h"
+typedef Resident ResidentActor;
+typedef ResidentSlot ResidentDisplay;
+typedef ResidentPlaybackMode ActorMode;
+#else
 struct EventSource {
     virtual ~EventSource() {}
 
@@ -103,52 +111,91 @@ struct ResidentDisplay : VirtualSlots<0, 0x10> {
     virtual void Update(const Vec&, const Vec&, Vec, Vec, f32) = 0;
 };
 
+#endif
+
 // This table shares the read-only pool with the display vectors below.
 static const s32 residentData[23] = {3, 2, 7, 3, 1, 2, 2, 3, 3, 2, 2, 2,
                                      3, 3, 2, 3, 3, 7, 7, 1, 0, 0, 0};
 
 extern "C" {
+#ifndef AWL_HOST
 extern u8* gEventManager;
 extern void* gSceneController;
+#endif
 bool IsActorControlledByEvent(void*, s32);
 ResidentDisplay* UpdateResidentLookAt(ResidentActor*, u32);
 Vec GetResidentModelPosition(ResidentActor*);
 void SetResidentRoomAndPosition(ResidentActor*, s32, const Vec&, bool);
+#ifdef AWL_HOST
+bool CheckActorDisplayVisibility(ResidentDisplay*, const Vec*, const Vec*, const Vec*);
+#else
 bool CheckActorDisplayVisibility(ResidentDisplay*, const Vec&, Vec, Vec);
+#endif
 s32 GetResidentHeldItem(RoomActors*, s32);
 s32 SelectResidentHeldItem(s32, s32, s32);
 void ClearMotionChildAttachment(void*);
 void ClearResidentHeldItem(RoomActors*, s32);
+#ifdef AWL_HOST
+GplInstance* TryAssignResidentHeldItem(RoomActors*, s32, s32);
+void SetActorDisplayHeldItem(ResidentDisplay*, GplInstance*);
+#else
 s32 TryAssignResidentHeldItem(RoomActors*, s32, s32);
 void SetActorDisplayHeldItem(ResidentDisplay*, s32);
+#endif
 void ApplyResidentMotionMode(ResidentActor*, ActorMode*, s32);
+#ifdef AWL_HOST
+const s32* GetResidentActivity(ResidentActor*);
+#else
 const s32* GetResidentTask(ResidentActor*);
+#endif
 void SetResidentMotionExpression(ResidentActor*, s32, s32);
 }
 
 s32 ResidentActor::LateUpdate(u32 events) {
     RoomActors* actors = roomActors;
     const Vec* activePosition;
+#ifdef AWL_HOST
+    ActorMode& mode = *this;
+    const Vec& heading = direction;
+    if (!IsActorControlledByEvent(&gEventManager->script, id)) {
+#else
     if (!IsActorControlledByEvent(gEventManager + 0x60, id)) {
+#endif
         ResidentDisplay* display = UpdateResidentLookAt(this, events);
         if (display != NULL) {
             s32 roomId = room;
             const Vec point = flags[4].value ? GetResidentModelPosition(this) : position;
+#ifdef AWL_HOST
+            if (roomId == gSceneController->currentMode) {
+#else
             if (roomId == Field<s32>(gSceneController, 0x68)) {
+#endif
                 if (!actors->AtLocation(id, 0xA5)) {
                     SetResidentRoomAndPosition(this, roomId, point, false);
                     bool visible = !flags[2].value;
+#ifdef AWL_HOST
+                    display->submit = visible;
+#else
                     Field<u8>(display, 0x15D) = visible;
+#endif
                     activePosition = &position;
                     const Vec minimum = {-1.0f, 0.0f, -1.0f};
                     const Vec maximum = {1.0f, 2.0f, 1.0f};
+#ifdef AWL_HOST
+                    if (CheckActorDisplayVisibility(display, activePosition, &minimum, &maximum)) {
+#else
                     if (CheckActorDisplayVisibility(display, *activePosition, minimum, maximum)) {
+#endif
                         s32 previous = GetResidentHeldItem(actors, id);
                         bool ignoreVariant = mode.mode == 1 || mode.mode == 3;
                         s32 variant = !ignoreVariant ? mode.variant : -1;
                         s32 next = SelectResidentHeldItem(id, variant, previous);
                         if (previous != next) {
+#ifdef AWL_HOST
+                            ClearMotionChildAttachment(&display->playback);
+#else
                             ClearMotionChildAttachment(&Field<u8>(display, 0x54));
+#endif
                             ClearResidentHeldItem(actors, id);
                             if (next != 0) {
                                 SetActorDisplayHeldItem(display, TryAssignResidentHeldItem(actors, id, next));
@@ -156,12 +203,20 @@ s32 ResidentActor::LateUpdate(u32 events) {
                             }
                         }
                         if (visible) {
+#ifdef AWL_HOST
+                            if (*GetResidentActivity(this) == 1) {
+#else
                             if (*GetResidentTask(this) == 1) {
+#endif
                                 SetResidentMotionExpression(this, 0x18, 0);
                             }
                             const Vec offset = {0.0f, 0.0f, 0.0f};
                             const Vec scale = {-1.0f, -1.0f, -1.0f};
+#ifdef AWL_HOST
+                            display->Update(activePosition, &heading, &offset, &scale, 0.0f);
+#else
                             display->Update(*activePosition, heading, offset, scale, 0.0f);
+#endif
                             gTasks->DrawQueue::Register(this, 0x2003);
                         }
                         flags[0].Set();
@@ -169,7 +224,11 @@ s32 ResidentActor::LateUpdate(u32 events) {
                     }
                 }
             } else if (GetResidentHeldItem(actors, id) != 0) {
+#ifdef AWL_HOST
+                ClearMotionChildAttachment(&display->playback);
+#else
                 ClearMotionChildAttachment(&Field<u8>(display, 0x54));
+#endif
                 ClearResidentHeldItem(actors, id);
                 ApplyResidentMotionMode(this, &mode, 1);
             }

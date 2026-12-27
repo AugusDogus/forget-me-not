@@ -5,6 +5,10 @@
 #include "wlp1/SaveSlot.h"
 
 // Virtual handlers shared by ConsoleMovie::Movie and the specialized movie tasks.
+#ifdef AWL_HOST
+#include "game/ConsoleMovie.h"
+typedef ConsoleMovie::Movie MovieStateHandlers;
+#else
 struct MovieStateHandlers : VirtualSlots<0x10, 0x54> {
     virtual s32 BeginFadeIn() = 0;
     virtual s32 StartPlayback() = 0;
@@ -15,6 +19,7 @@ struct MovieStateHandlers : VirtualSlots<0x10, 0x54> {
     virtual s32 WaitFadeOut() = 0;
     virtual s32 Finish() = 0;
 };
+#endif
 
 extern "C" s32 DispatchConsoleMovieState(MovieStateHandlers* self, u32 state) {
     switch (state) {
@@ -73,6 +78,7 @@ BOOL InitializeMoviePlayer(s32 audioMode) {
     if (!THPInit()) {
         return FALSE;
     }
+#ifndef AWL_HOST
     BOOL enabled = OSDisableInterrupts();
     lbl_2_bss_FF0 = audioMode;
     lbl_2_bss_FE0 = 0;
@@ -92,6 +98,7 @@ BOOL InitializeMoviePlayer(s32 audioMode) {
         AIInitDMA(lbl_2_bss_AE0[lbl_2_bss_FE0], sizeof(MovieDmaBuffer));
         AIStartDMA();
     }
+#endif
     movieReadPending = FALSE;
     movieReadWaitCallback = NULL;
     movieInitialized = TRUE;

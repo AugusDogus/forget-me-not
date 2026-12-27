@@ -2,11 +2,17 @@
 #include "game/FrameEvents.h"
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#else
 extern void* gSaveGame;
+#endif
 
 bool LocationAvailable(s32 id) {
     u32 chapter = gClock->Chapter();
+#ifndef AWL_HOST
     void* data = gSaveGame;
+#endif
     switch (id) {
     case 0:
         return false;
@@ -40,6 +46,16 @@ bool LocationAvailable(s32 id) {
         return chapter >= 3;
     case 36:
         return false;
+#ifdef AWL_HOST
+    case 37:
+        return gSaveGame->flag299AE;
+    case 56:
+        return gSaveGame->facility2;
+    case 58:
+        return gSaveGame->facility1;
+    case 77:
+        return gSaveGame->calfAreaActive;
+#else
     case 37:
         return Field<bool>(data, 0x299AE);
     case 56:
@@ -48,6 +64,7 @@ bool LocationAvailable(s32 id) {
         return Field<bool>(data, 0x299A5);
     case 77:
         return Field<bool>(data, 0x299AF);
+#endif
     case 99:
     case 100:
     case 101:
@@ -60,7 +77,11 @@ bool LocationAvailable(s32 id) {
     case 115:
         return false;
     case 132:
+#ifdef AWL_HOST
+        return gSaveGame->facility0;
+#else
         return Field<bool>(data, 0x299A4);
+#endif
     case 133:
         return false;
     case 190:

@@ -48,7 +48,11 @@ static Vec transformed[8];
 static Mtx camera;
 static Vec light;
 static Vec up;
+#ifdef AWL_HOST
+Vec ground __asm__("shadowGroundPoint");
+#else
 static Vec ground;
+#endif
 
 extern "C" {
 extern bool shadowManagerInitialized;

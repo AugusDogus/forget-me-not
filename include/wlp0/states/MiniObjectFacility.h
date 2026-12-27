@@ -1,9 +1,13 @@
 #ifndef WLP0_STATES_MINIOBJECTFACILITY_H
 #define WLP0_STATES_MINIOBJECTFACILITY_H
 
-#include "game/State.h"
+#include "game/FacilityState.h"
 
+#ifdef AWL_HOST
+struct MiniObjectFacility : FacilityObject {
+#else
 struct MiniObjectFacility : StateObject<0xD4> {
+#endif
     s32 fn_1_23D64();
     s32 fn_1_23D68(StateEvent*);
     s32 fn_1_23D70(StateEvent*);

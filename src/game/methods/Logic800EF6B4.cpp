@@ -4,6 +4,9 @@
 #include "game/Memory.h"
 #include "dolphin/gx/GXStruct.h"
 
+#ifdef AWL_HOST
+#include "game/IconGauge.h"
+#else
 struct GaugeBox {
     GaugeBox(s32, s32, s32, u32, u8, f32, f32, f32, f32, f32);
 
@@ -49,6 +52,7 @@ struct IconGauge : ConsoleElement {
     s32 count, value, limit;
     GaugeDraw<IconGauge> draw;
 };
+#endif
 
 extern "C" {
 extern Point lbl_8034CE70;
@@ -138,6 +142,12 @@ u8* FormatMessageIntoBuffer(MenuFormatter*, u8*, const u8*);
 u8* GetTextBufferData(const MenuText*);
 MenuText* AssignTextBufferMessage(MenuText*, const u8*);
 void ReserveTextBuffer(MenuText*, u32);
+
+#ifdef AWL_HOST
+void DeleteMenuDateLabels(MenuText* labels) {
+    delete[] labels;
+}
+#endif
 
 void CacheConsoleDateLabels() {
     void* messages = gMessageBank;
@@ -245,3 +255,42 @@ static MenuDraw<SetBlending> drawBlended(&setBlending);
 static MenuDraw<BeginAgc> prepareAgc(&beginAgc);
 static MenuDraw<EndAgc> finishAgc(&endAgc);
 static MenuUpdate updateLighting(&lighting);
+
+#ifdef AWL_HOST
+// Keep the original static pass objects and let C++ adjust each queue base.
+static void QueueMenuPass(TaskManager* tasks, DrawTask& pass, u32 priority) {
+    if (!pass.owner) {
+        tasks->DrawQueue::Register(&pass, priority);
+    }
+}
+
+extern "C" {
+void QueueMenuClearColor(TaskManager* tasks, u8 red, u8 green, u8 blue, u8 alpha) {
+    if (!drawClear.owner) {
+        GXColor color = {red, green, blue, alpha};
+        setClearColor.color = color;
+        tasks->DrawQueue::Register(&drawClear, 0xC002);
+    }
+}
+
+void QueueMenuBlending(TaskManager* tasks) {
+    QueueMenuPass(tasks, drawBlended, 0xC001);
+}
+
+void QueueMenuDepthTests(TaskManager* tasks) {
+    QueueMenuPass(tasks, drawAlways, 0xC002);
+    QueueMenuPass(tasks, drawLEqual, 0xDFFE);
+}
+
+void QueueMenuAgcPass(TaskManager* tasks) {
+    QueueMenuPass(tasks, prepareAgc, 0xC012);
+    QueueMenuPass(tasks, finishAgc, 0xC501);
+}
+
+void QueueMenuLightingUpdate(TaskManager* tasks) {
+    if (!updateLighting.owner) {
+        tasks->UpdateQueue::Register(&updateLighting, 0x1000);
+    }
+}
+}
+#endif

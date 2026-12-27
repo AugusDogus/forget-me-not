@@ -1,8 +1,13 @@
-#include "game/Field.h"
+#include "game/PlayerFields.h"
+#ifdef AWL_HOST
+#include "game/FrameEvents.h"
+#endif
 
 extern "C" {
 
+#ifndef AWL_HOST
 extern void* gClock;
+#endif
 
 void fn_8004496C() {}
 
@@ -36,7 +41,7 @@ void fn_800454E0() {}
 
 void fn_80045A38() {}
 
-void TickPlayerDoorOpening(void* self) { ++Field<u32>(self, 0x1368); }
+void TickPlayerDoorOpening(void* self) { ++PLAYER_FIELD(self, timer, u32, 0x1368); }
 
 void fn_80045A9C() {}
 
@@ -98,7 +103,7 @@ void fn_80046560() {}
 
 void fn_800465B4() {}
 
-void TickWelcomushEffect(void* self) { ++Field<u32>(self, 0x1368); }
+void TickWelcomushEffect(void* self) { ++PLAYER_FIELD(self, timer, u32, 0x1368); }
 
 void fn_80046630() {}
 
@@ -122,13 +127,21 @@ void fn_80046DE0() {}
 
 void fn_80046E08() {}
 
+#ifdef AWL_HOST
+void PauseClockForPlayerCooking() { gClock->running = false; }
+#else
 void PauseClockForPlayerCooking() { Field<u8>(gClock, 8) = 0; }
+#endif
 
 void fn_80046ECC() {}
 
 void fn_800470CC() {}
 
+#ifdef AWL_HOST
+void PauseClockUntilPlayerEvent() { gClock->running = false; }
+#else
 void PauseClockUntilPlayerEvent() { Field<u8>(gClock, 8) = 0; }
+#endif
 
 void fn_800470E0() {}
 
@@ -299,8 +312,14 @@ void fn_8004B0C0() {}
 void fn_8004B1B8() {}
 
 void ClearPlayerStaminaWarnings(void* self) {
+#ifdef AWL_HOST
+    PlayerStatus* status = static_cast<PlayerStatus*>(self);
+    status->staminaWarning20 = 0;
+    status->staminaWarning40 = 0;
+#else
     Field<u8>(self, 0x158) = 0;
     Field<u8>(self, 0x159) = 0;
+#endif
 }
 
 void ConstructShortGauge() {}

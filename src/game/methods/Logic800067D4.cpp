@@ -1,74 +1,53 @@
-#include "game/Directions.h"
-#include "game/FrameEvents.h"
-
-struct ItemStream {
-    virtual ~ItemStream();
-    virtual void Transfer(void* data, u32 length) = 0;
-    virtual void Reserved10() = 0;
-    virtual void Reserved14() = 0;
-    virtual void Peek(void* data, u32 length) = 0;
-};
-
-extern "C" void UnsetGameTime(void*);
-
-struct StoredMapItem {
-    s32 id;
-    s32 room;
-    Vec position;
-    Vec rotation;
-    GameTime expiry;
-
-    StoredMapItem() : id(0), room(0), position(origin), rotation(origin) {
-        UnsetGameTime(&expiry);
-    }
-
-    ~StoredMapItem() {
-        id = 0;
-        room = 0;
-        position = origin;
-        rotation = origin;
-        UnsetGameTime(&expiry);
-    }
-};
-
-struct StoredDrop {
-    s32 id;
-    s32 room;
-    Vec position;
-    u32 stamp;
-
-    StoredDrop() : id(0), room(0), position(origin), stamp(gClock->ticks * 8 - 1) {}
-
-    ~StoredDrop() {
-        id = 0;
-        room = 0;
-        position = origin;
-        stamp = 0;
-    }
-};
+#include "game/StoredMapItem.h"
+#include "game/SaveDataManager.h"
+#include "game/RingBuffer.h"
+#ifdef AWL_HOST
+#include "game/MapItemData.h"
+#endif
 
 extern "C" {
-void TransferMapItemRecord(StoredMapItem*, ItemStream*);
-void TransferMapDropRecord(StoredDrop*, ItemStream*);
+#ifdef AWL_HOST
+extern RingBuffer mapItemRecordPool;
+extern RingBuffer mapDropRecordPool;
+#endif
+void TransferMapItemRecord(StoredMapItem*, SaveStream*);
+void TransferMapDropRecord(StoredDrop*, SaveStream*);
 StoredMapItem* CreateMapItemRecord(void*, s32, s32, const Vec&, const Vec&);
 StoredDrop* CreateMapDropRecord(void*, s32, s32, const Vec&, s32);
 
-void ReadMapItemData(void* self, ItemStream* stream) {
+void ReadMapItemData(void* self, SaveStream* stream) {
     StoredMapItem empty;
     u32 count;
     s32 id;
     stream->Transfer(&count, sizeof(count));
+#ifdef AWL_HOST
+    // Both arrays in the slot have fixed capacity, including their empty records.
+    if (count != mapItemRecordPool.capacity) return stream->Reject();
+    // A retry after a rejected slot replaces every record from the previous attempt.
+    mapItemRecordPool.ResetSlots();
+    mapDropRecordPool.ResetSlots();
+    static_cast<MapItemDataManager*>(self)->count = 0;
+#endif
     for (u32 i = 0; i < count; ++i) {
         stream->Peek(&id, sizeof(id));
         StoredMapItem* item = id == 0 ? &empty : CreateMapItemRecord(self, id, 0, origin, origin);
+#ifdef AWL_HOST
+        if (!item) return stream->Reject();
+#endif
         TransferMapItemRecord(item, stream);
     }
 
     StoredDrop emptyDrop;
     stream->Transfer(&count, sizeof(count));
+#ifdef AWL_HOST
+    if (count != mapDropRecordPool.capacity) return stream->Reject();
+#endif
     for (u32 i = 0; i < count; ++i) {
         stream->Peek(&id, sizeof(id));
         StoredDrop* item = id == 0 ? &emptyDrop : CreateMapDropRecord(self, id, 0, origin, -1);
+#ifdef AWL_HOST
+        if (!item) return stream->Reject();
+#endif
         TransferMapDropRecord(item, stream);
     }
 }

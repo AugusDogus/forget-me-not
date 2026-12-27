@@ -2,6 +2,9 @@
 #define GAME_ID_MAP_CONTROLLER_H
 
 #include "game/IdMap.h"
+#ifdef AWL_HOST
+#include "dolphin/mtx.h"
+#endif
 
 struct IdRecord {
     s32 map;
@@ -29,7 +32,16 @@ struct IdHistory {
 struct PathNode {
     f32 x;
     f32 z;
+#ifdef AWL_HOST
+    u32 id, count, links;
+
+    Vec Position() const {
+        Vec point = {x, 0.0f, z};
+        return point;
+    }
+#else
     u8 data[12];
+#endif
 };
 
 struct IdResource {
@@ -131,5 +143,22 @@ struct IdMapController {
 
 #undef ID_HANDLERS
 };
+
+#ifdef AWL_HOST
+struct RouteStart {
+    virtual ~RouteStart() {}
+
+    const IdMapController* controller;
+    u32 index;
+    u32 best;
+    s32 room;
+    Vec start;
+    f32 distance;
+    bool reachable;
+
+    RouteStart(const IdMapController*, const Vec&);
+};
+
+#endif
 
 #endif

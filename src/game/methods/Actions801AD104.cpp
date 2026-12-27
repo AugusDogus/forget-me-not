@@ -3,6 +3,10 @@
 #include "game/Field.h"
 #include "game/LinkProtocol.h"
 
+#ifdef AWL_HOST
+#include "sdk/water.h"
+typedef WaterSurface IndirectMaterial;
+#else
 struct IndirectMaterial {
     u32 field00;
     bool active;
@@ -12,8 +16,14 @@ struct IndirectMaterial {
     f32 indirect[2][3];
     GXColor tint;
 };
+#endif
 
+#ifdef AWL_HOST
+#include "sdk/shadow_receiver.h"
+typedef ShaderReceiver ShadowShader;
+#else
 struct ShadowShader;
+#endif
 
 extern "C" {
 void GXSetNumIndStages(u8);
@@ -68,7 +78,11 @@ void RestoreShadowMaterialState() {
 }
 
 void SetShadowReceiverMatrix(ShadowShader* receiver, const Mtx matrix) {
+#ifdef AWL_HOST
+    PSMTXCopy(matrix, receiver->matrix);
+#else
     PSMTXCopy(matrix, Field<Mtx>(receiver, 0x28));
+#endif
 }
 
 void DeactivateDepthReceiver() {

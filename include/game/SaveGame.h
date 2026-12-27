@@ -42,7 +42,11 @@ struct CalendarState : SaveRecord {
 };
 
 struct SavedFlag : SaveRecord {
+#ifdef AWL_HOST
+    s8 value; // Wild plants store signed days until regrowth.
+#else
     bool value;
+#endif
     SavedFlag();
     virtual ~SavedFlag();
     virtual void Transfer(void*);

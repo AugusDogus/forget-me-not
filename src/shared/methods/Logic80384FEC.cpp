@@ -3,12 +3,22 @@
 #include "game/Scene.h"
 #include "game/ScreenEffect.h"
 #include "wlp0/states/MiniObjectFacility.h"
+#ifdef AWL_HOST
+#include "game/RoomFacility.h"
+#endif
 
 extern "C" {
+#ifdef AWL_HOST
+void SetFacilityAnimationRate(MiniObjectFacility*, f32);
+
+static inline void SetFacilitySpeed(MiniObjectFacility* self, f32 speed) {
+    SetFacilityAnimationRate(self, speed);
+}
+#else
 void GetRoomPieceFlag(FacilityFlagStorage*, PackedArray*, u32);
 
 static inline void SetFacilitySpeed(MiniObjectFacility* self, f32 speed) {
-    FacilityActor*& object = Field<FacilityActor*>(self, 0xFC);
+    FacilityActor*& object = FACILITY_ACTOR(self);
     if (object != NULL) {
         SetRoomObjectAnimationRate(object, speed, 1);
         FacilityFlagStorage flag;
@@ -16,6 +26,7 @@ static inline void SetFacilitySpeed(MiniObjectFacility* self, f32 speed) {
         flag.Commit(1);
     }
 }
+#endif
 
 void StartMiniFacilityAnimation(MiniObjectFacility* self) {
     SetFacilitySpeed(self, 1.0f);
@@ -41,10 +52,10 @@ s32 RequestMiniLivingScene(MiniObjectFacility* self, StateEvent*) {
     }
 
     s32 scene;
-    switch (PrepareFacilityDialogue(self, facilityInteractionConfigs[Field<s32>(self, 0xD0)].parameter)) {
+    switch (PrepareFacilityDialogue(self, facilityInteractionConfigs[FACILITY_KIND(self)].parameter)) {
     default:
     case 0x97:
-        switch (Field<s32>(self, 0x108)) {
+        switch (FACILITY_ITEM(self)) {
         default:
         case 1:
             scene = 0x1F;
@@ -58,7 +69,7 @@ s32 RequestMiniLivingScene(MiniObjectFacility* self, StateEvent*) {
         }
         break;
     case 0x96:
-        if (Field<s32>(self, 0x108) != 2) {
+        if (FACILITY_ITEM(self) != 2) {
             scene = 0x1F;
         } else {
             scene = 0x20;
@@ -69,11 +80,20 @@ s32 RequestMiniLivingScene(MiniObjectFacility* self, StateEvent*) {
     return 0;
 }
 
+#ifdef AWL_HOST
+struct ConsoleResult;
+bool PollRoomTelevisionResult(Task*, ConsoleResult*);
+#else
 bool PollRoomTelevisionResult(Task*, s32);
+#endif
 
 s32 UpdateMiniTelevisionSession(MiniObjectFacility* self, StateEvent*) {
     if (!gScreenEffects->fade.IsFading()) {
+#ifdef AWL_HOST
+        Task* task = self->television;
+#else
         Task* task = Field<Task*>(self, 0xD8);
+#endif
         u8 registered = task->ScheduledTask::owner != NULL;
         if (registered == false) {
             gTasks->Register(task, 0xE001);

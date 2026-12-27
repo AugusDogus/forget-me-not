@@ -26,6 +26,8 @@ struct ResidentAction {
     Resident* resident;
 };
 
+#ifndef AWL_HOST
 inline ResidentAction::~ResidentAction() {}
+#endif
 
 #endif

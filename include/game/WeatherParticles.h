@@ -4,6 +4,10 @@
 #include "dolphin/mtx.h"
 #include "game/Memory.h"
 #include "game/Task.h"
+#ifdef AWL_HOST
+// The rain and snow constructors need DrawTask's inline virtual callbacks.
+#include "game/TaskCallbacks.inl"
+#endif
 
 struct WeatherSettings {
     u32 start, end;
@@ -15,8 +19,22 @@ struct Particle {
     Vec position;
     s32 start;
     enum Phase { FadeIn, FadeOut, Steady };
+#ifdef AWL_HOST
+    // Clouds, rain and snow use the same particle pool representation.
+    u8 phase;
+    union { u8 variant, direction; };
+    union { u8 texture, sway; };
+    u8 opacity;
+#else
     u8 phase, variant, texture, opacity;
+#endif
 };
+
+#ifdef AWL_HOST
+// Declare the specializations before ParticlePool's inline methods use them.
+template <> void ListNode<Particle>::Detach();
+template <> void IntrusiveList<Particle>::ClearLinks();
+#endif
 
 struct ParticleNode : ListNode<Particle> {
     ParticleNode();
@@ -109,7 +127,27 @@ struct RainTask : DrawTask, ParticleList {
     ObjectDrop* parent;
 };
 
+#ifdef AWL_HOST
+// Give the allocation site and snow methods the same secondary base and
+// virtual signatures. ParticleList calls Create and Release through this base.
+struct SnowTask : DrawTask, ParticleList {
+    explicit SnowTask(ObjectDrop*);
+    virtual ~SnowTask();
+    virtual s32 Draw(u32);
+    virtual void Configure(const WeatherSettings*);
+    virtual void Create(u8 phase, f32 offset);
+    virtual void Release(Node*);
+    void Update();
+
+    WeatherSettings settings;
+    bool enabled;
+    Vec direction;
+    ObjectDrop* region;
+};
+typedef SnowTask SnowDrawer;
+#else
 struct SnowDrawer;
+#endif
 
 struct ObjectDrop : Task {
     ObjectDrop();

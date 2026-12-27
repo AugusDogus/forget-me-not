@@ -1,4 +1,7 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "sdk/boot.h"
+#endif
 #include "game/LoadQueue.h"
 #include "game/Memory.h"
 #include "game/TaskCallbacks.inl"
@@ -31,6 +34,7 @@ struct ExtraFileUpdate : FileUpdate {
 CommonFileUpdate commonUpdate;
 ExtraFileUpdate extraUpdate;
 
+#ifndef AWL_HOST
 struct WindowState {
     WindowState();
     u8 fields[0x1C];
@@ -40,6 +44,7 @@ struct UiState {
     UiState();
     u8 fields[0x394];
 };
+#endif
 
 struct PreloadAssets;
 
@@ -100,7 +105,11 @@ void CommonFileUpdate::Finish() {
     ReserveWildAnimalMotionCache();
     ReleaseArchive(preload, preloadArchive);
     ReleaseArchive(livestock, livestockArchive);
+#ifdef AWL_HOST
+    AwlCreateWindowAtlas("FileUpdater.cpp", 133);
+#else
     new ("FileUpdater.cpp", 133) WindowState;
+#endif
     LoadCommonMenuGraphics();
     InitializeMenuLight();
     LoadOperationGuideGraphics();
@@ -109,33 +118,28 @@ void CommonFileUpdate::Finish() {
     LoadCommonMenuGraphics();
     void* sound = gSoundManager;
     LoadStreamHeaderArchive(sound);
+#ifdef AWL_HOST
+    PushSoundArchiveGroup(AwlGetSoundArchives(sound), 21, 0);
+    PushSoundArchiveGroup(AwlGetSoundArchives(sound), 35, 0);
+    AwlCreateDialogTask("FileUpdater.cpp", 161);
+#else
     PushSoundArchiveGroup(Field<void*>(sound, 0x50), 21, 0);
     PushSoundArchiveGroup(Field<void*>(sound, 0x50), 35, 0);
     new ("FileUpdater.cpp", 161) UiState;
+#endif
     LoadMessageArchive(gMessageBank);
 }
 
-struct FileUpdater;
-extern "C" FileUpdater* gFileUpdater;
-
-struct FileUpdater : Task, Singleton<FileUpdater, &gFileUpdater> {
-    FileUpdater();
-    ~FileUpdater();
-    s32 BeginUpdate(u32 events);
-    s32 Draw(u32 events);
-    void Start();
-    void Finish();
-
-    enum { Idle = 3 };
-
-    bool done;
-    s32 current;
-    bool updated[2];
-};
+#include "game/FileUpdater.h"
 
 extern "C" {
 static FileUpdate* fileUpdates[2] = {&commonUpdate, &extraUpdate};
+#ifdef AWL_HOST
+bool IsFileUpdateDone(const FileUpdater* self) { return self->done; }
+void SelectFileUpdate(FileUpdater* self, s32 value) { self->current = value; }
+#else
 bool IsFileUpdateDone(const FileUpdater*);
+#endif
 }
 
 FileUpdater::FileUpdater() : Singleton<FileUpdater, &gFileUpdater>(this) {
@@ -194,3 +198,10 @@ extern "C" void BeginMapTextureUpdate();
 void ExtraFileUpdate::Begin() {
     BeginMapTextureUpdate();
 }
+
+#ifdef AWL_HOST
+#include "sdk/boot.h"
+extern "C" void AwlCreateFileUpdater(const char* source, int line) {
+    new (source, line) FileUpdater;
+}
+#endif

@@ -22,7 +22,11 @@ struct PetPose {
     f32 speed;
     bool active;
     bool enabled;
+#ifdef AWL_HOST
+    struct MapObjectBase* field40;
+#else
     s32 field40;
+#endif
     s32 angle;
     s32 targetAngle;
     s32 field4C;
@@ -34,6 +38,12 @@ struct PetPose {
           targetAngle(0), field50(-1) {}
 
     ~PetPose();
+
+#ifdef AWL_HOST
+    Vec Position() const { return position; }
+    Vec Direction() const { return direction; }
+    Vec Heading() const { return targetDirection; }
+#endif
 
     void SetPosition(Vec point) {
         position = point;
@@ -62,6 +72,9 @@ struct PetSave : virtual SaveEntry {
     void Place(const PetSpawn* spawn);
 };
 
+#ifdef AWL_HOST
+typedef struct PetController PetActor;
+#else
 struct PetActor {
     u8 data[0x188];
     PetPose status;
@@ -78,5 +91,6 @@ struct PetActor {
     bool field1FE;
     GameTime time;
 };
+#endif
 
 #endif

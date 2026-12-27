@@ -43,7 +43,13 @@ void TransferGameSaveSections(SaveDataManager* manager, SaveStream::Mode mode) {
         SerializePartnerAffection(&save->partnerAffection[i], Stream(manager));
     }
     save->mapItems.Transfer(Stream(manager));
+#ifdef AWL_HOST
+    if (manager->mode == SaveStream::Rejected) return;
+#endif
     save->animals.Transfer(Stream(manager));
+#ifdef AWL_HOST
+    if (manager->mode == SaveStream::Rejected) return;
+#endif
     save->queue.Transfer(Stream(manager));
     for (u32 i = 0; i < 64; ++i) {
         save->savedFlags[i].Transfer(Stream(manager));

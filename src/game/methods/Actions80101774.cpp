@@ -5,6 +5,10 @@
 #include "game/Message.h"
 #include "game/OrbitCamera.h"
 #include "game/Task.h"
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/MessagePlayer.h"
+#endif
 
 extern "C" {
 void RegisterDrawTask(DrawQueue&, DrawTask*, u32);
@@ -40,7 +44,15 @@ struct PagedMenu {
     virtual ~PagedMenu();
     u32 selected;
     u8 cancel;
+#ifdef AWL_HOST
+    struct {
+        void* vtable;
+        u32 offset, count, blocks;
+        void* first;
+    } lines;
+#else
     u8 lines[0x14];
+#endif
     MenuPanel panel;
 };
 
@@ -65,6 +77,9 @@ struct QuantityState {
 
 struct DialogueWindow;
 
+#ifdef AWL_HOST
+typedef MessagePlayer Playback;
+#else
 struct Playback : Message {
     DialogueWindow* window;
     u8 text[0xC];
@@ -74,15 +89,24 @@ struct Playback : Message {
     u8 flags;
     bool deferred;
 };
+#endif
 
 struct DialogueWindow : TaskLinks {
+#ifdef AWL_HOST
+    s32 status __attribute__((aligned(__alignof__(DialogContents))));
+#else
     s32 status;
+#endif
     u32 color, shadow;
     f32 y;
     s32 kind;
     Window* panel;
     s32 speaker;
+#ifdef AWL_HOST
+    MessageFormatter formatter;
+#else
     u8 formatter[0x68];
+#endif
     Playback playback;
 
     void Queue() {
@@ -124,8 +148,10 @@ void ClearPackedArray(void*);
 void PopSoundArchiveGroup(void*);
 void* GetResourceFileAddress(ResourceDirectory*, s32);
 extern void* gEraseManager;
+#ifndef AWL_HOST
 extern EventManager* gEventManager;
 extern void* gSoundManager;
+#endif
 extern GameClock* gClockAlias;
 extern s32 pendingEventMinutes;
 
@@ -198,6 +224,7 @@ bool DelayMessageReveal(Playback* playback, const u8* token) {
     return true;
 }
 
+#ifndef AWL_HOST
 void DrawOpeningChoiceMenu(void* menu) {
     DrawAgcWindowIfVisible(Field<Window*>(menu, 0x1C));
 }
@@ -205,6 +232,7 @@ void DrawOpeningChoiceMenu(void* menu) {
 void DrawClosingChoiceMenu(void* menu) {
     DrawAgcWindowIfVisible(Field<Window*>(menu, 0x1C));
 }
+#endif
 
 void SetPagedItemMenuBounds(PagedMenu* menu, f32 x, f32 y) {
     menu->panel.left = x;
@@ -303,6 +331,11 @@ void ActivateEventScript(void* script) {
     ActivateScriptTask(script);
 }
 
+#ifdef AWL_HOST
+void ResetEventScene(EventInterpreter* script) {
+    script->Reset();
+}
+#else
 void ResetEventScene(u8* script) {
     StopScriptTask(script);
     ResetEventCameraTask(script + 0x550);
@@ -316,9 +349,14 @@ void ResetEventScene(u8* script) {
         PopSoundArchiveGroup(Field<void*>(gSoundManager, 0x50));
     }
 }
+#endif
 
 void AdvanceEventMinutes(EventState*, s32 minutes) {
+#ifdef AWL_HOST
+    if (gEventManager->state == 2) {
+#else
     if (Field<s32>(gEventManager, 0x4574) == 2) {
+#endif
         pendingEventMinutes += minutes;
     } else {
         AddGameTimeMinutes(gClockAlias, minutes);
@@ -326,7 +364,12 @@ void AdvanceEventMinutes(EventState*, s32 minutes) {
 }
 
 const void* GetEventDialogueScript(EventManager* events, s32 asset) {
+#ifdef AWL_HOST
+    if (asset <= 0 || u32(asset) >= events->dialogue.handle.entryNum) return NULL;
+    return events->dialogue.Address(asset);
+#else
     return GetResourceFileAddress(&Field<ResourceDirectory>(events, 0x453C), asset);
+#endif
 }
 
 void LoadCurrentChapterEvents(EventManager* events) {

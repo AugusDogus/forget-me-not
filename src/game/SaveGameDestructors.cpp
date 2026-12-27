@@ -2,6 +2,9 @@
 
 inline SavedTools::~SavedTools() {}
 
-inline PlayerStatus::~PlayerStatus() {}
+#ifndef AWL_HOST
+inline
+#endif
+PlayerStatus::~PlayerStatus() {}
 
 SaveGame::~SaveGame() {}

@@ -1,5 +1,28 @@
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentTarget.h"
+
+struct ActionArgs {
+    s32 type;
+    ResidentTarget target;
+};
+
+extern "C" {
+void* ReplaceResidentAction(s32, void*, void*, void*);
+
+bool TryFinishResidentTargetTurn(ResidentTargetTurn* self, u32) {
+    if (!self->settled || self->state != ResidentTargetTurn::Prepared) return false;
+    Resident* actor = self->resident;
+    ActionArgs args = {1, self->target};
+    args.target.flags &= 0xF;
+    args.target.motion = self->saved;
+    void* storage = (args.target.flags & 1) ? actor->secondaryStorage : actor->mainStorage;
+    ReplaceResidentAction(args.target.id == 0 ? 9 : 8, storage, actor, &args);
+    return true;
+}
+}
+#else
 struct ActionData {
     s32 kind;
     s32 values[3];
@@ -82,3 +105,4 @@ extern "C" s32 TryFinishResidentTargetTurn(void* self) {
     }
     return 0;
 }
+#endif

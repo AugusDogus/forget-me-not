@@ -25,7 +25,9 @@ extern s32 lbl_803469DC;
 AnimalRecord* CreateCowRecord(AnimalData*, s32, s32, s32);
 void InitializeStarterCowMilk(AnimalRecord*);
 void AssignBarnStall(FeedBarn*, u32 slot, s32 animal);
+#ifndef AWL_HOST
 void ActivateToolRackItem(SavedTools*, s32 item);
+#endif
 const Vec* GetBarnStallPlacement(FeedBarn*, u32);
 const Vec* GetBarnStallFacing(FeedBarn*, u32);
 
@@ -42,9 +44,15 @@ void InitializeFirstChapterSave() {
     save->directions[49] = *GetBarnStallFacing(&save->barn, 0);
 
     save->rucksack.Change(0x4F6, 1);
+#ifdef AWL_HOST
+    save->toolRack.ActivateItem(0x4DE);
+    save->toolRack.ActivateItem(0x4E5);
+    save->toolRack.ActivateItem(0x4EC);
+#else
     ActivateToolRackItem(&save->toolRack, 0x4DE);
     ActivateToolRackItem(&save->toolRack, 0x4E5);
     ActivateToolRackItem(&save->toolRack, 0x4EC);
+#endif
     save->shelf.Change(FirstSeed, 2, -1);
     save->shelf.Change(0x51B, 1, -1);
     save->field27E40.Set(lbl_803469DC);

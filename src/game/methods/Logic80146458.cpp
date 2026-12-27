@@ -1,6 +1,10 @@
 #include "dolphin/types.h"
 #include "game/Field.h"
 #include "game/Directions.h"
+#ifdef AWL_HOST
+#include "game/ResidentTraits.h"
+#include "game/SaveGame.h"
+#endif
 
 struct ResourceSelection {
     s32 first;
@@ -45,7 +49,9 @@ struct ActorIdPair {
 };
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 
 ActorIdPair actorIds[49] = {
     {0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6},
@@ -67,7 +73,11 @@ bool IsHouseholdActor(s32 actor) {
     case 2:
     case 3:
     case 4:
+#ifdef AWL_HOST
+        return actor == gSaveGame->spouse;
+#else
         return actor == Field<s32>(gSaveGame, 0x27E54);
+#endif
     default:
         return false;
     }
@@ -92,6 +102,28 @@ s32 FindStaticActorId(s32 actor, s32 fallback) {
 }
 }
 
+#ifdef AWL_HOST
+extern "C" GameTime GetResidentVisitStart(const ScheduleEntry* self, const GameTime& base) {
+    GameTime result(base);
+    result.AddMinutes(self->visit->startMinute);
+    return result;
+}
+
+extern "C" GameTime GetResidentVisitEnd(const ScheduleEntry* self, const GameTime& base) {
+    GameTime result(base);
+    result.AddMinutes(self->visit->endMinute);
+    return result;
+}
+
+struct LocationList {
+    virtual ~LocationList();
+    const ResidentLocationData::List* data;
+};
+
+extern "C" s32 GetResidentLocationAt(const LocationList* self, s32 index) {
+    return self->data->locations[index];
+}
+#else
 struct ScheduleTime {
     u32 ticks;
 
@@ -122,6 +154,8 @@ extern "C" s32 GetResidentLocationAt(const void* self, s32 index) {
     const void* list = Field<const void*>(self, 4);
     return Field<const s16*>(list, 4)[index];
 }
+
+#endif
 
 struct MotionTarget {
     enum Type { None, Position, Actor };

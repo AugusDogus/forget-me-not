@@ -1,3 +1,100 @@
+#ifdef AWL_HOST
+#include "game/DialoguePrompt.h"
+#include "game/MessagePlayer.h"
+#include "game/SaveGame.h"
+#include "game/TextBuffer.h"
+#include "wlp1/ShopMenu.h"
+
+extern "C" {
+void RefreshRegisterPageIcons(ShopMenu*);
+void RefreshRegisterCursorDetails(ShopMenu*);
+void ShowDailyRegisterTab(ShopMenu*);
+void ShowSeasonalRegisterTab(ShopMenu*);
+void ShowOverallRegisterTab(ShopMenu*);
+extern ConversationWindow* gDialogTask;
+bool FormatFarmOrderNotice(const AnimalOrders*, TextBuffer*);
+void SetDialogueString(ConversationWindow*, s32, const u8*);
+void CollectOrderBalance(s32);
+void SetMessagePlaybackState(MessagePlayer*, s32);
+}
+
+static void ShowPage(ShopMenu* menu, s32 page) {
+    menu->page = page;
+    RefreshRegisterPageIcons(menu);
+    UpdateRegisterPageArrows(menu);
+    RefreshRegisterCursorDetails(menu);
+}
+
+extern "C" void ShowPreviousRegisterPage(ShopMenu* menu) {
+    if (menu->page > 0) ShowPage(menu, menu->page - 1);
+}
+
+extern "C" void ShowNextRegisterPage(ShopMenu* menu) {
+    if (menu->page < menu->count / 32 - 1) ShowPage(menu, menu->page + 1);
+}
+
+void ShopMenu::OnStart(const MenuRequest& pending) {
+    if (pending.type & 0x20000000) {
+        Open(pending.type, 0, 0, 0x70);
+    } else if (pending.type == 0) {
+        TemporaryTextBuffer notice;
+        FormatFarmOrderNotice(&gSaveGame->animalOrders, &notice);
+        SetDialogueString(gDialogTask, 0, notice.data);
+        Open(0xC6, 0, 1, 0x70);
+    }
+}
+
+void ShopMenu::OnFinish(const s32& id) {
+    if (id == 0) gSaveGame->animalOrders.data.flags = 0;
+    gDialogTask->dialog.kind = 0;
+}
+
+static void CollectBalance(u32 kind) {
+    CollectOrderBalance(kind);
+}
+
+void ShopMenu::Open(s32 id, s32 flags, s32 state, s32 y) {
+    TryOpenDialogueWindow(gDialogTask, 1, 0x29, id & ~0x20000000, -1, y, flags, CollectBalance);
+    mode = state;
+}
+
+bool ShopMenu::HandleInput(u32 repeat, u32 pressed) {
+    MessagePlayer& playback = gDialogTask->dialog.playback;
+    if (playback.state == messagePlaybackHandlers[MessagePlayer::Paused]) {
+        SetMessagePlaybackState(&playback, MessagePlayer::Reveal);
+    }
+    return MenuDialog::Tick(repeat, pressed);
+}
+
+static void RefreshCategory(ShopMenu* menu) {
+    menu->category = static_cast<Register::Category>(menu->selector.index);
+    switch (menu->category) {
+    case Register::Daily:
+        ShowDailyRegisterTab(menu);
+        break;
+    case Register::Seasonal:
+        ShowSeasonalRegisterTab(menu);
+        break;
+    case Register::Overall:
+        ShowOverallRegisterTab(menu);
+        break;
+    }
+}
+
+extern "C" void SelectRegisterTab(ShopMenu* menu) {
+    menu->selector.Set(menu->current->id - 37);
+    if (menu->category != menu->selector.index) RefreshCategory(menu);
+    PlaySoundEffect(gSoundManager, 5, NULL);
+}
+
+extern "C" void ChangeRegisterTab(ShopMenu* menu, s32 direction) {
+    if (direction != 2 && direction != 3) return;
+    const s32 index = menu->selector.index;
+    menu->selector.Set(direction == 2 ? index - 1 : index + 1);
+    RefreshCategory(menu);
+    PlaySoundEffect(gSoundManager, 5, NULL);
+}
+#else
 #include "game/Field.h"
 #include "game/Virtual.h"
 
@@ -227,3 +324,4 @@ extern "C" void ChangeRegisterTab(u8* self, s32 direction) {
     RefreshCategory(self);
     PlaySoundEffect(gSoundManager, 5, 0);
 }
+#endif

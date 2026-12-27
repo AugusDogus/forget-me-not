@@ -5,6 +5,13 @@
 #include "game/TargetEvent.h"
 #include "game/VectorMath.h"
 
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+
+typedef SaveGame PlayerSave;
+typedef RuntimeState PlayerView;
+#else
 struct EntryCheck {
     u8 data[4];
     virtual ~EntryCheck();
@@ -25,9 +32,10 @@ struct PlayerSave {
 
 struct PlayerView {
     u8 data[0x3C0];
-    Vec position;
-    Vec heading;
+    Vec start;
+    Vec end;
 };
+#endif
 
 struct ItemLookup {
     const ItemInfo* record;
@@ -42,9 +50,13 @@ bool HasDialogueItemFlag(const ItemLookup*, s32);
 s32 GetGiftItemGroup(const ItemLookup*);
 bool IsMapPathBlocked(MapWorld*, s32 room, const Vec* from, const Vec* to);
 bool IsPutDownPositionClear(s32 room, const Vec* position, const Vec* direction);
+#ifdef AWL_HOST
+s32 GetHorseId(AnimalData*);
+#else
 s32 GetHorseId(void*);
 extern PlayerView* gRuntimeState;
 extern PlayerSave* gSaveGame;
+#endif
 }
 
 #include "game/MapObject.inl"
@@ -62,8 +74,8 @@ extern "C" s32 FindPlayerDismountPosition(PlayerCommands::Status* self) {
     object.transformed = false;
     CopyVector(&object.heading, &save->directions[0]);
 
-    CopyVector(&heading, &view->heading);
-    CopyVector(&position, &view->position);
+    CopyVector(&heading, &view->end);
+    CopyVector(&position, &view->start);
     PSMTXRotRad(rotation, 'y', -1.57079637f);
     PSMTXMultVec(rotation, &heading, &heading);
     CopyVector(&offset, &heading);
@@ -73,13 +85,13 @@ extern "C" s32 FindPlayerDismountPosition(PlayerCommands::Status* self) {
     CopyVector(&object.position, &position);
     if (gMapWorld->OnGround(&position) == true &&
         gMapWorld->CameraRegion(save->rooms[0], &position) == -1 && !object.CheckPosition()) {
-        CopyVector(&self->destination, &position);
-        self->destination.y = gMapWorld->GroundHeight(&position);
+        CopyVector(&self->position, &position);
+        self->position.y = gMapWorld->GroundHeight(&position);
         return 0;
     }
 
-    CopyVector(&heading, &view->heading);
-    CopyVector(&position, &view->position);
+    CopyVector(&heading, &view->end);
+    CopyVector(&position, &view->start);
     PSMTXRotRad(rotation, 'y', 1.57079637f);
     PSMTXMultVec(rotation, &heading, &heading);
     CopyVector(&offset, &heading);
@@ -89,8 +101,8 @@ extern "C" s32 FindPlayerDismountPosition(PlayerCommands::Status* self) {
     CopyVector(&object.position, &position);
     if (gMapWorld->OnGround(&position) == true &&
         gMapWorld->CameraRegion(save->rooms[0], &position) == -1 && !object.CheckPosition()) {
-        CopyVector(&self->destination, &position);
-        self->destination.y = gMapWorld->GroundHeight(&position);
+        CopyVector(&self->position, &position);
+        self->position.y = gMapWorld->GroundHeight(&position);
         return 1;
     }
     return 3;
@@ -100,13 +112,24 @@ extern "C" {
 void ResolvePlayerCommands(ActionChoices* self, s32 source, s32 targetId) {
     u32 target = targetId;
     PlayerSave* save = gSaveGame;
+#ifdef AWL_HOST
+    if ((target == PlayerCommands::ProductBox && !save->productStorage.CanChange(self->item, 1)) ||
+        (target == PlayerCommands::CropBox && !save->cropStorage.CanChange(self->item, 1))) {
+#else
     if ((target == PlayerCommands::ProductBox && !save->firstCheck.Accepts(self->item, 1)) ||
         (target == PlayerCommands::CropBox && !save->secondCheck.Accepts(self->item, 1))) {
+#endif
         target = PlayerCommands::RejectedShipment;
     }
     if (target == 8) {
+#ifdef AWL_HOST
+        s32 actor = GetHorseId(&save->animals);
+        if (static_cast<u32>(actor) >= sizeof(save->positions) / sizeof(save->positions[0]) ||
+            IsMapPathBlocked(gMapWorld, save->rooms[0], &save->positions[0], &save->positions[actor])) {
+#else
         s32 actor = GetHorseId(save->animals);
         if (IsMapPathBlocked(gMapWorld, save->rooms[0], &save->positions[0], &save->positions[actor])) {
+#endif
             target = 0;
         }
     }

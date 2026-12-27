@@ -5,6 +5,11 @@
 #include "game/Texture.h"
 #include "game/VectorMath.h"
 
+#ifdef AWL_HOST
+#include "game/EraseManager.h"
+#include "game/SaveGame.h"
+typedef EraseManager EraseView;
+#else
 struct EraseView {
     u8 task[0x4C];
     // The center comes first, followed by the four corners in boundary order.
@@ -27,6 +32,7 @@ struct ActorLocations {
     u8 field00[0x29C78];
     Vec positions[65];
 };
+#endif
 
 struct EraseFade {
     u32 field00;
@@ -34,8 +40,10 @@ struct EraseFade {
 };
 
 extern "C" {
+#ifndef AWL_HOST
 extern EraseView* gEraseManager;
 extern ActorLocations* gSaveGame;
+#endif
 extern Vec lbl_802FC258;
 extern Vec lbl_802FC264;
 extern bool lbl_803493F0;

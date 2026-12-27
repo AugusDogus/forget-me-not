@@ -2,6 +2,11 @@
 #include "game/Task.h"
 #include "game/Gpl.h"
 
+#ifdef AWL_HOST
+#include "wlp2/TelevisionDisplay.h"
+typedef AgcSprite RoomLayer;
+typedef TelevisionDisplay ChannelDisplay;
+#else
 struct RoomLayer {
     u8 fields[0x9C];
 };
@@ -13,6 +18,7 @@ struct ChannelDisplay {
     RoomLayer layers[3];
     s32 count;
 };
+#endif
 
 extern "C" {
 s32 GetAgcSpriteFrameCount(RoomLayer*);
@@ -45,6 +51,23 @@ void RenderRoomTelevisionLayers(ChannelDisplay* self) {
 }
 }
 
+#ifdef AWL_HOST
+void TelevisionDisplay::Render() {
+    RenderRoomTelevisionLayers(this);
+}
+#endif
+
+#ifdef AWL_HOST
+#include "game/Memory.h"
+#include "game/SaveGame.h"
+#include "game/Weather.h"
+#include "sdk/modules.h"
+#include "wlp2/RoomTelevision.h"
+
+extern "C" Task* AwlCreateRoomTelevision(GplResource* model) {
+    return new ("ObjectFacility.cpp", 0x57E) RoomTelevision(model);
+}
+#else
 struct MenuRequest;
 
 struct MenuController {
@@ -95,27 +118,43 @@ struct RoomAudio {
     u8 field50[4];
     void* tracks;
 };
+#endif
 
 extern "C" {
 extern RoomAudio* gSoundManager;
+#ifdef AWL_HOST
+void SetMusicMasterVolume(void*, u8, u16);
+s32 PlaySoundStream(RoomAudio*, s32, s32, u32*, void**);
+u8 StopAllStreamGroups(void*);
+#else
 extern void* gWeather;
 extern u8* gSaveGame;
-void SetMusicMasterVolume(void*, s32, s32);
-s32 PlaySoundStream(RoomAudio*, s32, s32, s32, s32);
 s32 GetSoundStreamPrefix(s32);
 void* FindNextStreamGroupByName(void*, s32, s32);
+void SetMusicMasterVolume(void*, s32, s32);
+s32 PlaySoundStream(RoomAudio*, s32, s32, s32, s32);
+void StopAllStreamGroups(void*);
+#endif
 void SetAllStreamChannelVolumes(void*, u8);
 void EnableStreamLooping(void*);
-void StopAllStreamGroups(void*);
 void InitializeTelevisionChannelIcons(RoomTelevision*);
 void RollTelevisionForecastRegion(RoomTelevision*);
 }
 
 RoomTelevision::RoomTelevision(GplResource* resource)
+#ifdef AWL_HOST
+    : dialog(this), weather(gWeather), reports(&gSaveGame->broadcast), model(resource), state(0),
+      channel(5), nextChannel(5), finished(false) {
+    result.current = result.next = 32;
+    result.status = 0;
+    result.args[0] = result.args[1] = result.args[2] = 0;
+#else
     : weather(gWeather), reports(gSaveGame + 0x27DE4), model(resource), state(0), channel(5),
       nextChannel(5), timer(32), duration(32), field288(0) {
     previous = field290 = field294 = 0;
     field298 = false;
+#endif
+
     RoomAudio* const audio = gSoundManager;
     SetMusicMasterVolume(audio->master, 16, 250);
     PlaySoundStream(audio, 5, 0x8000, 0, 0);

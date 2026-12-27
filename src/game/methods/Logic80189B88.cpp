@@ -1,6 +1,11 @@
 #include "game/Field.h"
 #include "dolphin/types.h"
 #include "game/Virtual.h"
+#include "game/SoundVoiceLayout.h"
+#ifdef AWL_HOST
+#include "game/RingBuffer.h"
+#include "game/RouteSearch.h"
+#endif
 
 struct SND_AUX_INFO;
 typedef void (*AuxCallback)(u8, SND_AUX_INFO*, void*);
@@ -107,7 +112,12 @@ AuxCallback GetSoundAuxCallback(const SoundEffect* effect) {
     }
 }
 
+#ifdef AWL_HOST
+static u8 bankRegistry[12], groupRegistry[12];
+static RingBuffer bankPool[1], groupPool[1];
+#else
 static u8 bankRegistry[12], bankPool[36], groupRegistry[12], groupPool[36];
+#endif
 void* ConstructRingBuffer(void*);
 void DestroyObjectPool(void*, s32);
 void __register_global_object(void*, void (*)(void*, s32), void*);
@@ -123,39 +133,43 @@ u32 sndSeqPlayEx(u16, u16, void*, void*, u8);
 void sndStreamMixParameterEx(u32, u8, u8, u8, u8, u8);
 
 bool StartSoundEffectVoice(void* self, u8 volume, u8 pan, u8 studio) {
-    if (Field<u32>(self, 0x18) != 0xFFFFFFFF) {
+    using namespace SoundVoiceLayout;
+    if (Field<u32>(self, Id) != 0xFFFFFFFF) {
         return false;
     }
-    u32 voice = sndFXStartEx(Field<u16>(self, 0x14), volume, pan, studio);
-    Field<u32>(self, 0x18) = voice;
-    *Field<u32*>(self, 0x1C) = voice;
-    return Field<u32>(self, 0x18) != 0xFFFFFFFF;
+    u32 voice = sndFXStartEx(Field<u16>(self, Effect), volume, pan, studio);
+    Field<u32>(self, Id) = voice;
+    *Field<u32*>(self, Output) = voice;
+    return Field<u32>(self, Id) != 0xFFFFFFFF;
 }
 
 u8 ReleaseSoundEffectVoice(void* self) {
-    u32 voice = Field<u32>(self, 0x18);
+    using namespace SoundVoiceLayout;
+    u32 voice = Field<u32>(self, Id);
     if (voice == 0xFFFFFFFF) {
         return true;
     }
     u8 stopped = sndFXKeyOff(voice);
     if (stopped) {
-        Field<u32>(self, 0x18) = 0xFFFFFFFF;
-        *Field<u32*>(self, 0x1C) = 0xFFFFFFFF;
+        Field<u32>(self, Id) = 0xFFFFFFFF;
+        *Field<u32*>(self, Output) = 0xFFFFFFFF;
     }
     return stopped;
 }
 
 bool StartSongSequence(u8* self) {
-    if (Field<u32>(self, 0x18) != 0xFFFFFFFF) {
+    using namespace SoundVoiceLayout;
+    if (Field<u32>(self, Id) != 0xFFFFFFFF) {
         return false;
     }
-    u32 sequence = sndSeqPlayEx(Field<u16>(self, 0x14), Field<u16>(self, 0x16),
-                                Field<void*>(self, 0x20), self + 0x24, 0);
-    Field<u32>(self, 0x18) = sequence;
-    *Field<u32*>(self, 0x1C) = sequence;
-    return Field<u32>(self, 0x18) != 0xFFFFFFFF;
+    u32 sequence = sndSeqPlayEx(Field<u16>(self, Effect), Field<u16>(self, Song),
+                                Field<void*>(self, Data), self + Parameters, 0);
+    Field<u32>(self, Id) = sequence;
+    *Field<u32*>(self, Output) = sequence;
+    return Field<u32>(self, Id) != 0xFFFFFFFF;
 }
 
+#ifndef AWL_HOST
 void ApplyMonoStreamMix(void* self) {
     u8 volume = Field<u8>(self, 0x9F);
     if (Field<s32>(self, 0x20) == 7) {
@@ -167,8 +181,15 @@ void ApplyMonoStreamMix(void* self) {
                                 Field<u8>(self, 0xA2));
     }
 }
+#endif
 }
 
+#ifdef AWL_HOST
+extern "C" f32 EvaluateRoutePointCost(RouteSearch* self, u32 offset) {
+    if (!self->evaluator) return 0.0f;
+    return self->evaluator->Invoke(self->map->NodeAt(offset)->id);
+}
+#else
 extern "C" f32 EvaluateRoutePointCost(void* self, u32 offset) {
     Method1<0, 0xC, f32, u32>* evaluator = Field<Method1<0, 0xC, f32, u32>*>(self, 8);
     if (evaluator) {
@@ -178,6 +199,7 @@ extern "C" f32 EvaluateRoutePointCost(void* self, u32 offset) {
     }
     return 0.0f;
 }
+#endif
 
 typedef void (*ModuleInitializer)();
 __declspec(section ".ctors") extern ModuleInitializer const init_fn_8018B06C = InitSoundArchivePools;

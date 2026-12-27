@@ -1,6 +1,12 @@
 #include "game/CameraPreset.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/FieldView.h"
+#include "game/FishingSession.h"
+#include "game/SaveGame.h"
+#include <new>
+#else
 struct OrbitView {
     OrbitView();
     CameraPreset settings;
@@ -26,14 +32,20 @@ struct ActorPositions {
     Vec headings[65];
     s32 rooms[65];
 };
+#endif
 
 extern "C" {
+#ifdef AWL_HOST
+void ApplyFieldCameraPreset(FieldView*);
+void RefreshFieldCameraPlane(FieldView*);
+#else
 extern ActorPositions* gSaveGame;
 extern OrbitView* gFieldView;
 void ApplyOrbitCameraSettings(OrbitView*, const CameraPreset*);
 void UpdateOrbitCameraView(OrbitView*);
 void ApplyFieldCameraPreset(OrbitView*);
 void RefreshFieldCameraPlane(OrbitView*);
+#endif
 }
 
 static const f32 RADIANS = 0.017453292f;
@@ -62,6 +74,17 @@ struct RoomView : OrbitView, Task, Singleton<RoomView, &gRoomView> {
 
 extern CameraPreset roomViewPreset;
 extern "C" void ApplyRoomPresetToFieldCamera(RoomView*);
+
+#ifdef AWL_HOST
+Task* AwlCreateFishingView() {
+    static u8 roomView[sizeof(RoomView)] __attribute__((aligned(__alignof__(RoomView))));
+    return new (roomView) RoomView;
+}
+
+extern "C" const OrbitView* GetEventFishingActor(const FishingData* data) {
+    return static_cast<const RoomView*>(data->actor);
+}
+#endif
 
 static inline Vec ZeroOffset() {
     Vec offset = {0.0f, 0.0f, 0.0f};

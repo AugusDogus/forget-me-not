@@ -7,6 +7,23 @@
 #include "game/Scene.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/FieldActor.h"
+#include "game/FieldView.h"
+#include "game/MotionActor.h"
+#include "game/PetController.h"
+#include "game/RoomObjects.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#include "sdk/boot.h"
+#include "sdk/modules.h"
+#include "sdk/pets.h"
+#include "sdk/world.h"
+typedef Scene RoomState;
+typedef EventManager RoomTransition;
+typedef MapItemObjectManager RoomSession;
+#else
 struct RoomState {
     s32 field00;
     s32 state;
@@ -118,6 +135,7 @@ struct RoomGuestState {
     RoomGuestRecord guests[2];
     u8 active;
 };
+#endif
 
 struct SceneRoom : RoomState {
     explicit SceneRoom(u32 flags);
@@ -126,6 +144,17 @@ struct SceneRoom : RoomState {
     void EndFrame(u32 events);
 
     RoomObject* objects;
+#ifdef AWL_HOST
+    RoomPieces* map;
+    Task* player;
+    FieldView* camera;
+    MapItemObjectManager* session;
+    EffectManager* inventory;
+    Task* actor;
+    PetController* guests[2];
+    Task* extras[3];
+    FieldActor80* effect;
+#else
     RoomMap* map;
     RoomPlayer* player;
     RoomCamera* camera;
@@ -135,10 +164,19 @@ struct SceneRoom : RoomState {
     RoomGuest* guests[2];
     RoomExtra* extras[3];
     RoomEffect* effect;
+#endif
 };
 
+#ifdef AWL_HOST
+Scene* AwlCreateRoomScene(u32 flags) {
+    return new ("RelocationRoom.cpp", 86) SceneRoom(flags);
+}
+#endif
+
 extern "C" {
+#ifndef AWL_HOST
 extern RoomGuestState* gRuntimeState;
+#endif
 extern void* gResidentManager;
 extern void* gShadowManager;
 void FinishResidentActionsForSceneExit(RoomActors*);
@@ -161,12 +199,35 @@ SceneRoom::~SceneRoom() {
     effect = NULL;
     delete actor;
     actor = NULL;
+#ifdef AWL_HOST
+    AwlDestroyWorldEffects(inventory);
+    inventory = NULL;
+    AwlDestroyWorldItems(session);
+#else
     delete inventory;
     inventory = NULL;
     delete session;
+#endif
     session = NULL;
     delete player;
     player = NULL;
+#ifdef AWL_HOST
+    delete camera;
+    camera = NULL;
+    if (HasSavedPet()) {
+        delete AwlActivePet();
+        AwlActivePet() = NULL;
+    }
+    if (HasSavedDog()) {
+        delete gRuntimeState->field3FC;
+        gRuntimeState->field3FC = NULL;
+        ReleaseSavedDogResources();
+    }
+    // The room task releases its archive and actors in its destructor.
+    delete objects;
+    objects = NULL;
+    delete map;
+#else
     if (camera) {
         reinterpret_cast<Method1<0x100, 0x58, void, s16>*>(camera)->Invoke(1);
     }
@@ -184,12 +245,17 @@ SceneRoom::~SceneRoom() {
     delete objects;
     objects = NULL;
     delete map;
+#endif
     map = NULL;
     for (u32 i = 0; i < 2; ++i) {
         if (guests[i]) {
             delete guests[i];
             guests[i] = NULL;
+#ifdef AWL_HOST
+            gRuntimeState->field53C = false;
+#else
             gRuntimeState->active = 0;
+#endif
         }
     }
     for (s32 i = 0; i < 3; ++i) {
@@ -208,6 +274,7 @@ SceneRoom::~SceneRoom() {
     ReleaseShadowResources(gShadowManager);
 }
 
+#ifndef AWL_HOST
 struct RoomTransition {
     u8 fields[0x58C];
     s32 mode;
@@ -218,6 +285,7 @@ struct RoomTransition {
         return current == -1 && mode == 0;
     }
 };
+#endif
 
 struct RoomShot {
     f32 height;
@@ -230,8 +298,10 @@ struct RoomShot {
 
 extern "C" {
 extern SceneController* gSceneController;
+#ifndef AWL_HOST
 extern RoomTransition* gEventManager;
 extern u8* gSaveGame;
+#endif
 extern void* gOcclusionManager;
 extern void* gMapSoundListener;
 extern void* gOrderManager;
@@ -350,12 +420,19 @@ void InitializeTemporaryPets();
 bool IsTemporaryPetRoom();
 void LoadScenePetTextures(s32, s32);
 void LoadRoomCharacterModel(s32);
+#ifdef AWL_HOST
+void SetOrbitCameraBounds(OrbitView*, const Vec*, const Vec*);
+void SetOrbitCameraBoundsEnabled(OrbitView*, u8);
+void RefreshFieldCameraPlane(FieldView*);
+void GetPetActorAndModelIds(s32*, s32*, bool, s32);
+#else
 void LoadRoomObjectResources(RoomObject*, s32);
 void ApplyOrbitCameraSettings(RoomCamera*, const CameraPreset*);
 void SetOrbitCameraBounds(RoomCamera*, const Vec*, const Vec*);
 void SetOrbitCameraBoundsEnabled(RoomCamera*, s32);
 void RefreshFieldCameraPlane(RoomCamera*);
 void GetPetActorAndModelIds(s32*, s32*, s32, s32);
+#endif
 void GetSavedDogIds(s32*, s32*);
 void LoadSavedDogResources();
 void AllocateExtraCatModels(void*);
@@ -367,7 +444,11 @@ void EnableShadowFog(void*, f32, f32);
 void BuildOcclusionFrustum(void*, f32, f32);
 void SetMapSoundRoom(void*, s32);
 void CheckScheduledFarmOrderEvents(void*);
+#ifdef AWL_HOST
+bool TryStartMatchingEvent(RoomTransition*, s32, s32, s32);
+#else
 void TryStartMatchingEvent(RoomTransition*, s32, s32, s32);
+#endif
 void SetMusicAndEffectsVolume(void*, s32, s32);
 }
 
@@ -375,7 +456,9 @@ SceneRoom::SceneRoom(u32 flags) : RoomState(6) {
     s32 room;
     TaskManager* tasks;
     RoomTransition* transition;
+#ifndef AWL_HOST
     RoomGuestRecord* record;
+#endif
     s32 slot;
     s32 location;
     u8 guestIndex;
@@ -395,8 +478,13 @@ SceneRoom::SceneRoom(u32 flags) : RoomState(6) {
     if (IsTemporaryPetRoom()) {
         LoadScenePetTextures(0, 41);
         LoadScenePetTextures(0, 42);
+#ifdef AWL_HOST
+        gRuntimeState->field53C = true;
+    } else if (!transition->script.Idle()) {
+#else
         gRuntimeState->active = 1;
     } else if (!gEventManager->Idle()) {
+#endif
         InitializeTemporaryPets();
     }
     if (room == 41) {
@@ -404,10 +492,17 @@ SceneRoom::SceneRoom(u32 flags) : RoomState(6) {
         LoadRoomCharacterModel(32);
         LoadRoomCharacterModel(34);
     }
+#ifdef AWL_HOST
+    map = new ("SceneRoom.cpp", 204) RoomPieces;
+    objects = new ("SceneRoom.cpp", 205) RoomObject;
+    objects->Load(room);
+    camera = new ("SceneRoom.cpp", 208) FieldView;
+#else
     map = new ("SceneRoom.cpp", 204) RoomMap;
     objects = new ("SceneRoom.cpp", 205) RoomObject;
     LoadRoomObjectResources(objects, room);
     camera = new ("SceneRoom.cpp", 208) RoomCamera;
+#endif
 
     RoomShot* shot;
     if (room == 40 && gClock->Chapter() >= 1) {
@@ -424,7 +519,11 @@ SceneRoom::SceneRoom(u32 flags) : RoomState(6) {
     roomCameraPreset.rotation.x = 0.017453292f * -shot->angle;
     roomCameraPreset.fieldOfView = shot->fov;
     ApplyOrbitCameraSettings(camera, &roomCameraPreset);
+#ifdef AWL_HOST
+    camera->enabled = false;
+#else
     camera->flag = 0;
+#endif
     SetOrbitCameraBounds(camera, &shot->first, &shot->second);
     SetOrbitCameraBoundsEnabled(camera, 1);
     RefreshFieldCameraPlane(camera);
@@ -432,23 +531,46 @@ SceneRoom::SceneRoom(u32 flags) : RoomState(6) {
     if (HasSavedPet()) {
         s32 first, second;
         GetPetActorAndModelIds(&first, &second, 1, 0);
+#ifdef AWL_HOST
+        PetController* guest = new ("SceneRoom.cpp", 251) PetController(first, second, true, 0);
+        tasks->Register(guest, 0xB000);
+        AwlActivePet() = guest;
+#else
         RoomGuest* guest = new ("SceneRoom.cpp", 251) RoomGuest(1, first, second, 1, 0);
         tasks->Register(guest, 0xB000);
         gRuntimeState->guest = guest;
+#endif
     }
     if (HasSavedDog()) {
         s32 first, second;
         GetSavedDogIds(&first, &second);
         LoadSavedDogResources();
+#ifdef AWL_HOST
+        MotionActor* visitor = new ("SceneRoom.cpp", 262) MotionActor(first, second);
+        tasks->Register(visitor, 0xB000);
+        gRuntimeState->field3FC = visitor;
+    }
+    location = gSaveGame->player.carried;
+#else
         RoomVisitor* visitor = new ("SceneRoom.cpp", 262) RoomVisitor(1, first, second);
         tasks->Register(visitor, 0xB000);
         gRuntimeState->visitor = visitor;
     }
     location = Field<s32>(gSaveGame, 0x11CC8);
+#endif
     AllocateExtraCatModels(gResidentManager);
     for (u32 i = 0; i < 2; ++i) {
         guests[i] = NULL;
     }
+#ifdef AWL_HOST
+    if (gRuntimeState->field53C) {
+        for (guestIndex = 0; guestIndex < 2; ++guestIndex) {
+            slot = guestIndex;
+            s32 first, second;
+            GetPetActorAndModelIds(&first, &second, false, slot);
+            if (room == AwlTemporaryPet(guestIndex).status.room || location == second) {
+                guests[slot] = new ("SceneRoom.cpp", 288) PetController(first, second, false, guestIndex);
+#else
     if (gRuntimeState->active == 1) {
         for (guestIndex = 0; guestIndex < 2; ++guestIndex) {
             slot = guestIndex;
@@ -457,10 +579,21 @@ SceneRoom::SceneRoom(u32 flags) : RoomState(6) {
             GetPetActorAndModelIds(&first, &second, 0, slot);
             if (room == record->room || location == second) {
                 guests[slot] = new ("SceneRoom.cpp", 288) RoomGuest(1, first, second, 0, slot);
+#endif
                 tasks->Register(guests[slot], 0xB000);
             }
         }
     }
+#ifdef AWL_HOST
+    player = AwlCreateWorldPlayer();
+    session = AwlCreateWorldItems();
+    inventory = AwlCreateWorldEffects();
+    actor = AwlCreateWorldTimer();
+    if (room == 41) {
+        extras[0] = AwlCreateRoomCharacter(33, 34);
+        extras[1] = AwlCreateRoomCharacter(32, 33);
+        extras[2] = AwlCreateRoomCharacter(34, 35);
+#else
     player = new ("SceneRoom.cpp", 294) RoomPlayer(1);
     session = new ("SceneRoom.cpp", 295) RoomSession;
     inventory = new ("SceneRoom.cpp", 296) RoomInventory;
@@ -469,6 +602,7 @@ SceneRoom::SceneRoom(u32 flags) : RoomState(6) {
         extras[0] = new ("SceneRoom.cpp", 303) RoomExtra(1, 33, 34);
         extras[1] = new ("SceneRoom.cpp", 304) RoomExtra(1, 32, 33);
         extras[2] = new ("SceneRoom.cpp", 305) RoomExtra(1, 34, 35);
+#endif
     } else {
         for (s32 i = 0; i < 3; ++i) {
             extras[i] = NULL;
@@ -476,7 +610,11 @@ SceneRoom::SceneRoom(u32 flags) : RoomState(6) {
     }
     if (room == 7 || room == 50) {
         static const Vec position = {2.193f, 0.0f, -23.28f};
+#ifdef AWL_HOST
+        effect = new ("SceneRoom.cpp", 315) FieldActor80(position, lbl_3_data_C, 2.086f, 0.309f);
+#else
         effect = new ("SceneRoom.cpp", 315) RoomEffect(1, position, &lbl_3_data_C, 2.086f, 0.309f);
+#endif
         tasks->Register(effect, 0xD000);
     } else {
         effect = NULL;
@@ -493,8 +631,13 @@ SceneRoom::SceneRoom(u32 flags) : RoomState(6) {
         }
     }
 
+#ifdef AWL_HOST
+    f32 nearPlane = camera->settings.fieldOfView;
+    f32 farPlane = camera->settings.aspect;
+#else
     f32 nearPlane = camera->nearPlane;
     f32 farPlane = camera->farPlane;
+#endif
     InitializeShadowManager(gShadowManager, 1);
     SetShadowCameraFrustum(gShadowManager, nearPlane, farPlane, 1.0f, 15.0f);
     EnableShadowFog(gShadowManager, 12.5f, 15.0f);
@@ -519,12 +662,22 @@ SceneRoom::SceneRoom(u32 flags) : RoomState(6) {
         TryStartMatchingEvent(transition, 6, 1, 0);
         break;
     }
+#ifdef AWL_HOST
+    if (transition->script.Idle()) {
+#else
     if (transition->Idle()) {
+#endif
         GXColor from = {0, 0, 0, 255};
         GXColor to = {0, 0, 0, 0};
         gScreenEffects->fade.Start(from, to, 1.0f, false, false);
+#ifdef AWL_HOST
+        SetMusicAndEffectsVolume(AwlGetSoundStudio(gSoundManager), 127, 200);
+        gClock->running = false;
+        callback = &RoomState::WaitForFade;
+#else
         SetMusicAndEffectsVolume(Field<void*>(gSoundManager, 0x4C), 127, 200);
         gClock->running = false;
         action = &RoomState::WaitForFade;
+#endif
     }
 }

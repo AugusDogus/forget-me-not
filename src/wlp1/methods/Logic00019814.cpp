@@ -1,6 +1,40 @@
 #include "game/Field.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "wlp1/ShopMenu.h"
+
+extern "C" {
+extern u8 padCopyStatus[];
+
+void UpdateShopPageArrowInput(ShopMenu* self, u32 held, u32 pressed) {
+    u8 left = padCopyStatus[0x1C];
+    u8 right = padCopyStatus[0x1D];
+    self->left.steady = (pressed & 0x01000000) || ((held & 0x01000000) && left >= 0x91);
+    self->right.steady = !self->left.steady &&
+                         ((pressed & 0x02000000) || ((held & 0x02000000) && right >= 0x91));
+}
+
+void DrawRegisterDateLabels(ShopMenu* self, TaskManager* tasks) {
+    switch (self->category) {
+    case Register::Daily:
+        self->seasonLabel.Register(tasks);
+        self->dayLabel.Register(tasks);
+        break;
+    case Register::Seasonal:
+        if (self->current->id != 32 || !self->spinner.enabled) {
+            self->yearLabel.Register(tasks);
+        }
+        if (self->current->id != 33 || !self->spinner.enabled) {
+            self->seasonLabel.Register(tasks);
+        }
+        break;
+    case Register::Overall:
+        break;
+    }
+}
+}
+#else
 extern "C" {
 extern u8 padCopyStatus[];
 
@@ -44,3 +78,4 @@ extern "C" void DrawRegisterDateLabels(u8* self, s32 arg) {
         break;
     }
 }
+#endif

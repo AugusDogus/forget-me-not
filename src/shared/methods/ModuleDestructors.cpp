@@ -1,4 +1,7 @@
 #include "dolphin/types.h"
+#ifdef AWL_HOST
+#include "game/Module.h"
+#endif
 
 // REL runtime routines were built without instruction scheduling or optimization.
 #ifdef __MWERKS__
@@ -34,6 +37,10 @@ void DestroyModuleGlobals() {
         entry->destroy(entry->object, -1);
     }
 }
+
+#ifdef AWL_HOST
+ModuleCallback _dtors[] = {DestroyModuleGlobals, NULL};
+#endif
 }
 
 #ifdef __MWERKS__

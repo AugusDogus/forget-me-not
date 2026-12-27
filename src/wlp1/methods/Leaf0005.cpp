@@ -1,4 +1,8 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "wlp1/ToolShelf.h"
+#include "wlp1/StallMenu.h"
+#endif
 
 extern "C" {
 
@@ -14,7 +18,11 @@ void IgnoreSeedShelfFocus() {}
 
 s32 DrawToolShelf() { return 0; }
 
+#ifdef AWL_HOST
+void BeginToolShelfInput(ToolShelf* self) { self->state = 3; }
+#else
 void BeginToolShelfInput(void* self) { Field<u32>(self, 0x190C) = 3; }
+#endif
 
 void IgnoreToolShelfButton() {}
 
@@ -24,7 +32,11 @@ void IgnoreToolShelfFocus() {}
 
 s32 DrawStallMenu() { return 0; }
 
+#ifdef AWL_HOST
+void BeginStallMenuInput(BarnMenu* self) { self->mode = 3; }
+#else
 void BeginStallMenuInput(void* self) { Field<u32>(self, 0x1B80) = 3; }
+#endif
 
 void IgnoreStallMenuButton() {}
 

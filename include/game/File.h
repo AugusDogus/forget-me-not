@@ -15,6 +15,9 @@ struct File : DvdCallback, AramCallback {
     bool ReadAsync(void* dest);
     bool WriteAsync(void* src);
     u32 Size();
+#ifdef AWL_HOST
+    u32 DataSize();
+#endif
 
     bool Complete(DvdFile* file, s32 result, DvdCommand command);
     void Complete(s32 result);

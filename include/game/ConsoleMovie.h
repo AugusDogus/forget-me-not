@@ -50,6 +50,17 @@ struct Dream : Movie {
     virtual s32 Finish();
 };
 
+struct StaffRoll : Movie {
+    StaffRoll();
+    virtual ~StaffRoll();
+    virtual s32 StartPlayback();
+    virtual s32 WaitPlayback();
+    virtual s32 BeginFadeOut();
+    virtual s32 WaitFadeOut();
+    virtual s32 Finish();
+    s32 delay;
+};
+
 extern "C" void PrepareConsoleMovie(Movie*, const char* path, s32 loop);
 } // namespace ConsoleMovie
 

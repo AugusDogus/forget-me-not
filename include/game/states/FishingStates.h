@@ -3,7 +3,15 @@
 
 #include "game/State.h"
 
+#ifdef AWL_HOST
+#include "game/Task.h"
+struct FishingData;
+
+struct FishingStates : Task {
+    FishingData* current;
+#else
 struct FishingStates : IndirectStateObject {
+#endif
     s32 ResetFishingSession();
     s32 PollFishingSessionActivation();
     s32 fn_80174288();

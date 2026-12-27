@@ -3,6 +3,25 @@
 
 #include "game/Memory.h"
 
+#ifdef AWL_HOST
+struct RouteStep {
+    u32 point;
+    f32 cost;
+};
+
+struct RouteLink {
+    u8 bits;
+    int State() const { return bits >> 5; }
+    int Index() const { return bits & 31; }
+    void Select() { bits |= 0x40; }
+    void Skip() { bits |= 0x60; }
+};
+
+struct PathRecord : RouteStep {
+    RouteLink links[8];
+    PathRecord() : RouteStep(), links() {}
+};
+#else
 struct PathRecord {
     u32 node;
     f32 cost;
@@ -19,6 +38,7 @@ struct PathRecord {
         return *this;
     }
 };
+#endif
 
 struct ArrayBlock {
     static void* operator new(size_t, const char*, s32);
@@ -51,6 +71,11 @@ template <class T> struct PathBlocks {
     PathBlock<T>* first;
 
     void Append(const T& value);
+
+#ifdef AWL_HOST
+    u32 Size() const { return count; }
+    void Reset() { offset = count = 0; }
+#endif
 
     T& At(u32 index) {
         u32 adjusted = index + offset;

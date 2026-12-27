@@ -11,6 +11,14 @@
 #include "game/Texture.h"
 #include "game/states/GrassStates.h"
 #include "game/Wind.h"
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+#include "game/SaveGame.h"
+#include "game/Scene.h"
+#include "sdk/grass.h"
+typedef VisibilityObject FieldEffect;
+typedef SaveGame GrassSave;
+#endif
 
 typedef GrassStates Owner;
 
@@ -37,9 +45,10 @@ struct GrassFiles {
 GrassFiles grassFiles = {"ObjectGrass.cpp", "grass.gpl", "grass.tpl"};
 
 struct FieldManager;
+struct ItemGroups;
+#ifndef AWL_HOST
 struct GrassRecord;
 struct GrassSave;
-struct ItemGroups;
 
 struct CropActor : LinkedActor {
     CropActor();
@@ -70,12 +79,14 @@ struct FieldMarker : CropActor {
     FieldTimer time;
     FieldEffect effect;
 };
+#endif
 
 struct GrassState {
     void (FieldMarker::*update)(u32);
     s32 (FieldMarker::*dispatch)(ItemMessage*);
 };
 
+#ifndef AWL_HOST
 struct GrassBatch {
     GrassBatch();
     u32 count;
@@ -106,6 +117,8 @@ struct GrassList {
     GrassDraw entries[572];
 };
 
+#endif
+
 struct GrassResources {
     // The callback tables and file names occupy one contiguous data pool.
     u8 handlers[0x120];
@@ -115,10 +128,13 @@ struct GrassResources {
 };
 
 extern FieldManager* gFieldManager;
+#ifndef AWL_HOST
 extern GrassSave* gSaveGame;
+#endif
 extern ItemGroups* gItemGroups;
 typedef Singleton<GrassSave, &gSaveGame> GrassSaveManager;
 
+#ifndef AWL_HOST
 struct FieldManager : TaskLinks, Singleton<FieldManager, &gFieldManager> {
     FieldManager();
     virtual ~FieldManager();
@@ -147,6 +163,8 @@ struct FieldManager : TaskLinks, Singleton<FieldManager, &gFieldManager> {
     }
 };
 
+#endif
+
 static const Vec fieldUp = {0.0f, 1.0f, 0.0f};
 
 extern "C" {
@@ -157,11 +175,15 @@ extern GrassState grassStates[];
 extern void (FieldManager::*seasonHandlers[4])(u32);
 extern s32 lbl_80346F48;
 extern void* gOcclusionManager;
+#ifndef AWL_HOST
 extern void* gSceneController;
+#endif
 extern void* gEffectManager;
 GrassRecord* GetGrassPatchRecord(GrassSave*, u32);
+#ifndef AWL_HOST
 void UnsetGameTime(void*);
 void CopyCurrentGameTime(void*);
+#endif
 void SetActorLocation(ItemGroup59*, s32, Vec*);
 void RegisterPositionedActor(ItemGroups*, FieldMarker*);
 void ClearGrassDrawList(GrassList*);
@@ -202,6 +224,29 @@ s32 FieldMarker::Receive(ItemMessage* event) {
     return (this->*grassStates[state].dispatch)(event);
 }
 
+#ifdef AWL_HOST
+extern "C" s32 HandleGrassPatchInteraction(FieldMarker* self, const FieldEvent* event) {
+    switch (event->kind) {
+    case 1:
+        if (itemTable[event->item].category == 2) {
+            self->state = 1;
+            return 0;
+        }
+        break;
+    case 21: {
+        s32 stage = GetGrassGrowthStage(self->Record());
+        if (stage == 0) return 3;
+        CopyCurrentGameTime(&self->time);
+        self->state = 2;
+        self->phase = static_cast<s32>(event->data) / stage + 1;
+        return 0;
+    }
+    case 28:
+        return 1;
+    }
+    return 3;
+}
+#else
 extern "C" s32 HandleGrassPatchInteraction(u8* self, StateEvent* event) {
     switch (event->kind) {
     case 1:
@@ -223,6 +268,7 @@ extern "C" s32 HandleGrassPatchInteraction(u8* self, StateEvent* event) {
     }
     return 3;
 }
+#endif
 
 static inline void ShowEffect(void* record, Vec* position) {
     Vec up = fieldUp;
@@ -234,6 +280,18 @@ static inline void ShowEffect(void* record, Vec* position) {
     CreateWorldEffect(gEffectManager, effect, position, &unitZ, &up, 0, 0.0f);
 }
 
+#ifdef AWL_HOST
+extern "C" s32 FinishGrassCutting(FieldMarker* self, const FieldEvent* event) {
+    if (event->kind != 28) return 3;
+    GrassRecord* record = self->Record();
+    ShowEffect(record, &self->position);
+    SetGrassGrowthStage(record, 0);
+    LimitedValue<s16>& supply = gSaveGame->field27E40;
+    supply.Set(supply.value + lbl_80346F48);
+    self->state = 0;
+    return 1;
+}
+#else
 extern "C" s32 FinishGrassCutting(u8* self, StateEvent* event) {
     switch (event->kind) {
     case 28: {
@@ -265,6 +323,7 @@ extern "C" s32 FinishGrassCutting(u8* self, StateEvent* event) {
     }
     return 3;
 }
+#endif
 
 FieldManager::FieldManager() : Singleton<FieldManager, &gFieldManager>(this), patches(0) {
     RegisterScheduledTask(gTasks, this, 0x7002);
@@ -282,8 +341,18 @@ FieldManager::~FieldManager() {
     Unload();
 }
 
+#ifdef AWL_HOST
+extern "C" void AwlCreateFieldManager(const char* source, int line) {
+    new (source, line) FieldManager;
+}
+#endif
+
 void FieldManager::Load() {
+#ifdef AWL_HOST
+    GrassFiles* files = &grassFiles;
+#else
     GrassResources* files = &lbl_802B2AA8;
+#endif
     ItemGroups* groups = gItemGroups;
     patches = new (files->source, 337) FieldMarker[572];
     FieldMarker* patch = patches;
@@ -303,7 +372,11 @@ void FieldManager::Load() {
                       0.5f + position.x, 1.0f + static_cast<f32>(height), 0.5f + position.z);
         InitVisibilityObject(&patch->effect, &bounds);
     }
+#ifdef AWL_HOST
+    if (gSaveGame->facility0) {
+#else
     if (Field<u8>(gSaveGame, 0x299A4)) {
+#endif
         SetClearing();
     }
     LoadGpl(&resource, files->model);
@@ -370,7 +443,11 @@ s32 FieldManager::EndUpdate(u32) {
 s32 FieldManager::LateUpdate(u32) {
     if (patches) {
         ClearBatches();
+#ifdef AWL_HOST
+        s32 mode = gSceneController->currentMode;
+#else
         s32 mode = Field<s32>(gSceneController, 0x68);
+#endif
         if (mode != 1 && mode != 2) {
             return 0;
         }
@@ -494,4 +571,6 @@ GrassBatch::GrassBatch() : count(0), indices(0) {}
 
 GrassDraw::GrassDraw() : growth(0), texture(0), index(572) {}
 
+#ifndef AWL_HOST
 inline CropActor::~CropActor() {}
+#endif

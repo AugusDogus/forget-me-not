@@ -6,12 +6,18 @@
 #include "game/SavedPositions.h"
 #include "game/Singleton.h"
 
+#ifdef AWL_HOST
+#include "game/ProductQueue.h"
+#include "game/RuntimeState.h"
+typedef ProductQueue QueueData;
+#else
 struct QueueData {
     u8 field00[8];
     s32 values[40];
     s8 head;
     s8 tail;
 };
+#endif
 
 extern "C" s32 CountQueuedLivestockProducts(const QueueData* queue) {
     s32 count = 0;
@@ -72,7 +78,11 @@ struct NearbyCandidates : NearbyScores {
     s32 Choose();
 };
 
+#ifdef AWL_HOST
+typedef ChildStats ResidentStats;
+#else
 struct ResidentStats;
+#endif
 
 struct ResidentPreference {
     s16 location;
@@ -85,7 +95,9 @@ struct ResidentPreference {
 };
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gRuntimeState;
+#endif
 extern const s16 lbl_8024EF3C[54];
 extern const ResidentPreference lbl_8024EFA8[8];
 extern u32 lbl_80346BD0;
@@ -169,15 +181,26 @@ static inline u32 Chance(const u32& limit) {
 }
 
 extern "C" s32 ChooseResidentActorTargetLocation(Resident* self) {
+#ifndef AWL_HOST
     void* state = gRuntimeState;
+#endif
     SavedPositions* positions = Singleton<SavedPositions, &gSaveGame>::Instance();
     s32 result = 0;
     ResidentSave* save = GetResidentSave(self);
+#ifdef AWL_HOST
+    const Vec position = self->position;
+    Vec heading = self->direction;
+#else
     const Vec position = Field<Vec>(self, 0x4C);
     Vec heading = Field<Vec>(self, 0x58);
+#endif
     s32 room = CurrentRoom(self);
     if (self->id == 1) {
+#ifdef AWL_HOST
+        const ResidentStats* stats = &positions->childStats;
+#else
         const ResidentStats* stats = &Field<ResidentStats>(positions, 0x14A68);
+#endif
         for (u32 i = 0; i < 8; ++i) {
             const ResidentPreference& choice = lbl_8024EFA8[i];
             s32 other = choice.Other();
@@ -205,7 +228,11 @@ extern "C" s32 ChooseResidentActorTargetLocation(Resident* self) {
             if (!InFront(otherRoom, positions->positions[other], room, position, heading, 9.0f)) {
                 continue;
             }
+#ifdef AWL_HOST
+            if (other == 0 && (gRuntimeState->field3F0 || save->greeted)) {
+#else
             if (other == 0 && (Field<u8>(state, 0x3F0) || Field<u8>(save, 0xD))) {
+#endif
                 continue;
             }
             if (candidates.count < 16) {
@@ -216,8 +243,13 @@ extern "C" s32 ChooseResidentActorTargetLocation(Resident* self) {
         if (result != 0) {
             u32 score = GetResidentLocationScore(save, result);
             u32 profile = TravelProfile(self->id).WeatherScore();
+#ifdef AWL_HOST
+            u32 scale = save->mood;
+            u32 level = save->energy / 1000;
+#else
             u32 scale = Field<u8>(save, 7);
             u32 level = Field<u32>(save, 8) / 1000;
+#endif
             if (profile + score < Chance(lbl_80346BE0)) {
                 if (scale + score < Roll(lbl_80346BE4, lbl_80346BE8)) {
                     result = 0;

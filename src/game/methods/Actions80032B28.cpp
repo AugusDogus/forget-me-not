@@ -1,4 +1,4 @@
-#include "game/FieldEvent.h"
+#include "game/PlayerStateEvent.h"
 #include "game/FrameEvents.h"
 #include "game/Motion.h"
 #include "game/PlayerStatus.h"
@@ -6,11 +6,19 @@
 #include "game/State.h"
 #include "game/VectorMath.h"
 
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/PlayerActor.h"
+#include "game/RuntimeState.h"
+typedef ResidentSlot PlayerActorDisplay;
+#else
 struct PlayerActorDisplay;
+#endif
 struct GplInstance;
 struct SoundManager;
 struct EventManager;
 
+#ifndef AWL_HOST
 struct ActionState {
     s32 action;
 };
@@ -28,8 +36,11 @@ struct ActionParams {
     s32 direction;
 };
 
+#endif
+
 extern "C" void PlayPlayerActionMotion(PlayerActorDisplay*, s32, s32, s32, s32, s32);
 
+#ifndef AWL_HOST
 struct PlayerActor : PositionedActor, Task {
     PlayerActorDisplay* display;
     ActionState animation;
@@ -42,18 +53,22 @@ struct PlayerActor : PositionedActor, Task {
     TargetId targetId;
     u8 data1394[0x1434 - 0x1394];
     TurnController turn;
-    GplInstance* heldItemModel;
+    GplInstance* primary;
     u8 data1458[0x1498 - 0x1458];
     ActionParams condition;
 
-    void PlayItemAction(s32 action) {
-        PlayPlayerActionMotion(display, action, 0x35, status->item, 0, 4);
-    }
-
-    void PlayTargetItemAction(s32 action) {
-        PlayPlayerActionMotion(display, action, targetId.kind, status->item, 0, 4);
-    }
+    void PlayItemAction(s32 action);
+    void PlayTargetItemAction(s32 action);
 };
+#endif
+
+inline void PlayerActor::PlayItemAction(s32 action) {
+    PlayPlayerActionMotion(display, action, 0x35, status->item, 0, 4);
+}
+
+inline void PlayerActor::PlayTargetItemAction(s32 action) {
+    PlayPlayerActionMotion(display, action, targetId.kind, status->item, 0, 4);
+}
 
 extern "C" {
 const MotionStep* SelectPlayerActionMotion(ActionState*, s32, s32, s32, s32, s32, u8);
@@ -70,8 +85,10 @@ void SetActorDisplayHeldItem(PlayerActorDisplay*, GplInstance*);
 s32 PlaySoundEffect(SoundManager*, s32, s32);
 Vec* UpdateTurnDirection(TurnController*);
 extern RoomActors* roomActorsAlias;
+#ifndef AWL_HOST
 extern u8* gRuntimeState;
 extern EventManager* gEventManager;
+#endif
 extern SoundManager* gSoundManager;
 extern GameClock* gClockAlias;
 extern u32 lbl_8034A1C8;
@@ -106,7 +123,11 @@ void BeginPlayerItemHandoff(PlayerActor* player) {
     player->timer = 0;
     SetChildInfluenceFromTargetKindAndItem(player, player->targetId.kind, player->status->item);
     if (player->target == 0x4E) {
+#ifdef AWL_HOST
+        gRuntimeState->field3F5 = false;
+#else
         Field<bool>(gRuntimeState, 0x3F5) = false;
+#endif
     }
 }
 
@@ -123,7 +144,7 @@ s32 PlayPlayerItemStowMotion(PlayerActor* player) {
 
 void BeginPlayerItemEquip(PlayerActor* player) {
     RefreshPlayerHeldItemModel(player);
-    SetActorDisplayHeldItem(player->display, player->heldItemModel);
+    SetActorDisplayHeldItem(player->display, player->primary);
     player->PlayItemAction(0x48);
 }
 
@@ -180,14 +201,18 @@ void PlayMountedPlayerIdle(PlayerActor* player) {
 }
 
 void FinishPlayerFoodInteraction(PlayerActor* player, StateEvent*) {
+#ifdef AWL_HOST
+    bool idle = gEventManager->script.Idle();
+#else
     bool idle = Field<s32>(gEventManager, 0x680) == -1 && Field<s32>(gEventManager, 0x58C) == 0;
+#endif
     if (idle) {
         ChangePlayerState(player, 0);
     }
 }
 
-s32 AcceptPlayerActionAndAdvance(PlayerActor* player, FieldEvent* event) {
-    if (event->sender == player->id) {
+s32 AcceptPlayerActionAndAdvance(PlayerActor* player, PlayerStateEvent* event) {
+    if (PLAYER_EVENT_SENDER(event) == player->id) {
         return 3;
     }
     if (event->kind == 0x1C) {
@@ -197,8 +222,8 @@ s32 AcceptPlayerActionAndAdvance(PlayerActor* player, FieldEvent* event) {
     return 3;
 }
 
-s32 AdvancePlayerOnActionComplete(PlayerActor* player, FieldEvent* event) {
-    if (event->sender == player->id) {
+s32 AdvancePlayerOnActionComplete(PlayerActor* player, PlayerStateEvent* event) {
+    if (PLAYER_EVENT_SENDER(event) == player->id) {
         return 3;
     }
     if (event->kind == 0x1C) {

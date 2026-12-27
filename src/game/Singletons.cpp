@@ -34,7 +34,11 @@ struct ParticleManager;
 struct PreloadManager;
 struct RecordPlayer;
 struct ResidentManager;
+#ifdef AWL_HOST
+struct RoomPieces;
+#else
 struct RoomObjects;
+#endif
 struct RoomView;
 struct RuntimeState;
 struct SaveGame;
@@ -60,7 +64,11 @@ Task8014E150* gMapSoundListener;
 BoardConsole* gBoardConsole;
 BoardSearch* gBoardSearch;
 Board* gBoardGame;
+#ifdef AWL_HOST
+RoomPieces* gRoomObjects;
+#else
 RoomObjects* gRoomObjects;
+#endif
 RuntimeState* gRuntimeState;
 FishingSession* gFishingSession;
 

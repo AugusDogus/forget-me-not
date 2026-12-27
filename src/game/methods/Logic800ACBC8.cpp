@@ -4,6 +4,11 @@
 #include "game/RoomActors.h"
 #include "game/VectorMath.h"
 
+#ifdef AWL_HOST
+#include "game/RideAnimal.h"
+typedef RideAnimal Mount;
+typedef Horse AnimalType;
+#else
 namespace {
 struct AnimalType {
     u8 field00[0x20];
@@ -23,7 +28,7 @@ struct Mount {
     Vec direction;
     s32 room;
     u8 field68[0x68];
-    AnimalType* animal;
+    AnimalType* data;
     s32 mode;
     void* model;
     u8 fieldDC[0x1C];
@@ -33,7 +38,7 @@ struct Mount {
     AnimalView* view;
     f32 targetSpeed;
     f32 speed;
-    f32 difference;
+    f32 acceleration;
     Vec velocity;
     u8 field204[0x1C];
     u8 moving;
@@ -41,15 +46,24 @@ struct Mount {
 
 struct AnimationLookup {};
 } // namespace
+#endif
 
 extern "C" {
 double atan2(double, double);
+#ifndef AWL_HOST
 extern void* gRuntimeState;
 extern void* gEventManager;
+#endif
 s32 ProbeMapJumpSurface(MapWorld*, const Vec*, Vec*, f32, f32);
+#ifndef AWL_HOST
 s32 SelectPlayerActionMotion(AnimationLookup*, s32, s32, s32, s32, s32, s32);
+#endif
 void SetChildInterestFlags(RoomActors*, s32);
+#ifdef AWL_HOST
+void PlayHorseActionMotionAtSpeed(AnimalModel*, s32, u8, f32);
+#else
 void PlayHorseActionMotionAtSpeed(void*, s32, s32, f32);
+#endif
 s32 GetRidingSpeedInput(Mount*);
 f32 GetRidingSteeringAngle(Mount*);
 void SetHorseState(Mount*, s32);
@@ -58,6 +72,14 @@ u32 GetHorseControlPercent(AnimalType*, s32);
 f32 CalculateHorseTargetSpeed(AnimalType*, s32, s32, f32);
 f32 SmoothHorseRidingSpeed(AnimalType*, s32, s32, f32, f32);
 void DrainHorseRidingEnergy(AnimalType*, f32);
+#ifdef AWL_HOST
+static inline void SetMotion(Mount* self, s32 mode, s32 animation, s32 action) {
+    PlayHorseActionMotionAtSpeed(self->model, mode, self->data->Sick(), 30.0f * self->speed / 1.5f);
+    self->SetRiderMotion(animation);
+    SetMotionSequenceSpeed(self->view->field3E8, self->speed / 1.5f);
+    SetChildInterestFlags(roomActors, action);
+}
+#else
 void SetAnimationEventTrack(void*, s32);
 s32 GetAnimationEventTrack(s32);
 void ChangeMotionSequence(void*, s32);
@@ -65,23 +87,28 @@ void SetMotionSequenceSpeed(void*, f32);
 
 static inline void SetMotion(Mount* self, void* rider, AnimationLookup* lookup, s32 mode,
                              s32 animation, s32 action) {
-    PlayHorseActionMotionAtSpeed(self->model, mode, self->animal->Animation(), 30.0f * self->speed / 1.5f);
+    PlayHorseActionMotionAtSpeed(self->model, mode, self->data->Animation(), 30.0f * self->speed / 1.5f);
     ChangeMotionSequence(Field<void*>(rider, 0x3E8), SelectPlayerActionMotion(lookup, animation, 53, 0, 0, 4, 0));
     SetMotionSequenceSpeed(Field<void*>(rider, 0x3E8), self->speed / 1.5f);
     SetChildInterestFlags(roomActors, action);
 }
+#endif
 
 void UpdateHorseRiding(Mount* self) {
+#ifdef AWL_HOST
+    if (!gEventManager->script.Idle()) {
+#else
     void* state = gEventManager;
     u8 idle = 0;
     if (Field<s32>(state, 0x680) == -1 && Field<s32>(state, 0x58C) == 0) {
         idle = 1;
     }
     if (!idle) {
+#endif
         return;
     }
-    DrainHorseRidingEnergy(self->animal, self->speed);
-    f32 turn = GetHorseControlPercent(self->animal, 1) * GetRidingSteeringAngle(self) / 100.0f / 50.0f;
+    DrainHorseRidingEnergy(self->data, self->speed);
+    f32 turn = GetHorseControlPercent(self->data, 1) * GetRidingSteeringAngle(self) / 100.0f / 50.0f;
     Mtx rotation;
     Vec direction;
     Vec heading = self->direction;
@@ -89,11 +116,27 @@ void UpdateHorseRiding(Mount* self) {
     PSMTXRotRad(rotation, 'y', -turn + angle);
     PSMTXMultVec(rotation, &unitZ, &direction);
     self->direction = direction;
+#ifdef AWL_HOST
+    self->view->end = direction;
+#else
     self->view->direction = direction;
+#endif
 
     f32 steering = GetRidingSteeringAngle(self);
-    self->targetSpeed = SmoothHorseRidingSpeed(self->animal, 1, GetRidingSpeedInput(self), self->speed, steering);
-    self->difference = self->targetSpeed - self->speed;
+    self->targetSpeed = SmoothHorseRidingSpeed(self->data, 1, GetRidingSpeedInput(self), self->speed, steering);
+    self->acceleration = self->targetSpeed - self->speed;
+#ifdef AWL_HOST
+    f32 motion = UpdateMountedMovement(self);
+    if (motion == 0.0f) {
+        SetMotion(self, 0, 78, 2);
+    } else if (motion == 1.0f) {
+        SetMotion(self, 2, 81, 10);
+        SetAnimationEventTrack(&self->transform, GetAnimationEventTrack(19));
+    } else {
+        SetMotion(self, 1, 80, 10);
+        SetAnimationEventTrack(&self->transform, GetAnimationEventTrack(18));
+    }
+#else
     void* rider = gRuntimeState;
     AnimationLookup lookup;
     f32 motion = UpdateMountedMovement(self);
@@ -108,6 +151,7 @@ void UpdateHorseRiding(Mount* self) {
         void* layer = Field<void*>(self->model, 0x90);
         SetAnimationEventTrack(layer, GetAnimationEventTrack(18));
     }
+#endif
 }
 
 void CheckHorseRidingTransitions(Mount* self) {
@@ -141,7 +185,7 @@ void CheckHorseRidingTransitions(Mount* self) {
         return;
     }
     if (input < 0 && self->speed > 7.0f) {
-        f32 change = CalculateHorseTargetSpeed(self->animal, 1, input, angle);
+        f32 change = CalculateHorseTargetSpeed(self->data, 1, input, angle);
         if (self->speed - f32(__fabs(change)) < -5.0f) {
             SetHorseState(self, 15);
         }

@@ -136,7 +136,11 @@ extern "C" {
 void StartHybridDialogueRound(Controller*, Choice*);
 void ContinueHybridDialogueRound(Controller*, Choice*);
 void AddCropLedgerScore(void*, s32);
+#ifdef AWL_HOST
+#include "game/DialoguePrompt.h"
+#else
 void TryOpenDialogueWindow(void*, s32, s32, s32, s32, s32, s32, s32);
+#endif
 Message* GetRoomDialogueVariant(s32);
 }
 

@@ -1,7 +1,11 @@
 #include "game/SaveGame.h"
 #include "game/FrameEvents.h"
 
+#ifdef AWL_HOST
+FeedBarn::FeedBarn() {
+#else
 FeedBarn::FeedBarn() : feed(36000, 36000), maximum(36000) {
+#endif
     for (u32 i = 0; i < 8; ++i) {
         stalls[i].Reset();
     }

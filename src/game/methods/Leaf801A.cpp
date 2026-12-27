@@ -1,5 +1,6 @@
 #include "game/Field.h"
 #include "game/Light.h"
+#include "game/LinkProtocol.h"
 #include "game/LinkWorker.h"
 
 struct MaterialState;
@@ -33,9 +34,9 @@ u32 GetSpecularLightMask() { return specularLightMask; }
 // The item check for child dialogue 91 through 94 always fails in this release.
 bool HasReservedChildItemReply(s32) { return false; }
 
-u8 IsLinkProtocolDone(const void* self) { return Field<u8>(self, 0xD); }
+u8 IsLinkProtocolDone(const LinkProtocol* self) { return self->done; }
 
-u32 GetLinkProtocolResult(const void* self) { return Field<u32>(self, 0x10); }
+u32 GetLinkProtocolResult(const LinkProtocol* self) { return self->result; }
 
 void EnterLinkConfirmation() {}
 
@@ -43,7 +44,7 @@ void UpdateLinkFinishedStage() {}
 
 void EnterLinkErrorStage() {}
 
-u32 GetLinkPeerResponse(const void* self) { return Field<u32>(Field<void*>(self, 0x14), 8); }
+u32 GetLinkPeerResponse(const LinkProtocol* self) { return self->header->response; }
 
 void SetupLinkConnectStage() {}
 
@@ -99,13 +100,13 @@ u32 GetFirstRemoteLinkGameCode() { return lbl_80348B70; }
 
 u32 GetSecondRemoteLinkGameCode() { return lbl_80348B70; }
 
-u8* GetLinkPacketHeader(u8* self) { return self + 8; }
+u8* GetLinkPacketHeader(u8* self) { return self + 2 * sizeof(u8*); }
 
-u32 GetOutgoingLinkBuffer(const void* self) { return Field<u32>(self, 0); }
+u8* GetOutgoingLinkBuffer(const void* self) { return Field<u8*>(self, 0); }
 
 s32 GetOutgoingLinkSize() { return 0x2F; }
 
-u32 GetIncomingLinkBuffer(const void* self) { return Field<u32>(self, 4); }
+u8* GetIncomingLinkBuffer(const void* self) { return Field<u8*>(self, sizeof(u8*)); }
 
 s32 GetIncomingLinkSize() { return 0x2B; }
 

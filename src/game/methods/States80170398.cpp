@@ -2,10 +2,19 @@
 #include "game/State.h"
 #include "game/states/FarmWorkStates.h"
 #include "game/states/FishingStates.h"
+#ifdef AWL_HOST
+#include "game/FishingSession.h"
+#include "game/ScreenEffect.h"
+#endif
 
 extern "C" {
+#ifdef AWL_HOST
+bool IsScreenFading(const ScreenFade*);
+extern ScreenFade* gScreenEffectsAlias;
+#else
 u8 IsScreenFading(s32);
 extern s32 gScreenEffectsAlias;
+#endif
 
 s32 TickFishingTask(FarmWorkStates* self, StateEvent* event) {
     return (self->*farmWorkStatesTable[self->state].handlers[1])(event);
@@ -25,7 +34,11 @@ s32 BeginFishingSessionUpdate(FishingStates* self) {
 }
 
 s32 PollFishingSessionActivation(FishingStates* self) {
+#ifdef AWL_HOST
+    if (self->current->active) {
+#else
     if (Field<u8>(Field<void*>(self, 0x4C), 0x14) != 0) {
+#endif
         (self->*fishingStatesTable[self->current->state].handlers[1])();
         self->current->state = 1;
         (self->*fishingStatesTable[self->current->state].enter)();

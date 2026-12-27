@@ -3,7 +3,21 @@
 
 #include "game/State.h"
 
+#ifdef AWL_HOST
+#include "game/FieldActor.h"
+
+struct RoomPiece;
+
+struct DigGroundStates : LinkedActor {
+    DigGroundStates() : LinkedActor(-1, 11, 0x36), object(NULL), state(0), index(0), active(0) {}
+
+    RoomPiece* object;
+    s32 state;
+    s32 index;
+    u8 active;
+#else
 struct DigGroundStates : StateObject<0x80> {
+#endif
     s32 SetUndugTileModel();
     s32 fn_3_275C(StateEvent*);
     s32 HandleDigTileEvent(StateEvent*);

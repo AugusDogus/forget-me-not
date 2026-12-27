@@ -1,25 +1,15 @@
-#include "dolphin/types.h"
-
-struct BoardNode {
-    u32* flags;
-    u8 unknown[4];
-    BoardNode* left;
-    BoardNode* right;
-    u8 data[0x48];
-};
+#include "wlp0/BoardSearch.h"
 
 extern "C" {
-extern BoardNode boardEdges[3][37];
-
-BoardNode* GetBoardEdge(void*, s32 board, s32 index) {
-    if (!boardEdges[board][index].left || !boardEdges[board][index].right) {
+BoardEdge* GetBoardEdge(Board*, s32 board, s32 index) {
+    if (!boardEdges[board][index].first || !boardEdges[board][index].second) {
         return NULL;
     }
     return &boardEdges[board][index];
 }
 
-BoardNode* GetUnclaimedBoardEdge(void*, s32 board, s32 index) {
-    if (!boardEdges[board][index].left || !boardEdges[board][index].right ||
+BoardEdge* GetUnclaimedBoardEdge(Board*, s32 board, s32 index) {
+    if (!boardEdges[board][index].first || !boardEdges[board][index].second ||
         *boardEdges[board][index].flags != 0) {
         return NULL;
     }

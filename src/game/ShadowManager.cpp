@@ -25,6 +25,11 @@ void SetShadowCameraFrustum(ShadowManager*, f32 fov, f32 aspect, f32 nearZ, f32 
 }
 }
 
+#ifdef AWL_HOST
+#include "sdk/shadow_receiver.h"
+typedef ShaderReceiver ShadowShader;
+typedef ShaderDepthReceiver DepthReceiver;
+#else
 struct ShadowShader {
     ShadowShader();
     virtual ~ShadowShader();
@@ -42,6 +47,7 @@ struct DepthReceiver : ShadowShader {
     DepthReceiver();
     u8 data60[0x98 - 0x60];
 };
+#endif
 
 CaptureTexture* shadowCaptureTexture;
 ShadowShader* shadowReceiverShader;
@@ -70,11 +76,18 @@ extern "C" void InitializeShadowManager(ShadowManager*, bool depth) {
     shadowCaptureTexture->copyFormat = GX_TF_RGB5A3;
     if (!depth) {
         shadowReceiverShader = new ("Shadow.cpp", 294) ShadowShader;
+#ifndef AWL_HOST
         shadowReceiverShader->Init();
+#endif
     } else {
         shadowReceiverShader = new ("Shadow.cpp", 299) DepthReceiver;
+#ifndef AWL_HOST
         shadowReceiverShader->Init();
+#endif
     }
+#ifdef AWL_HOST
+    shadowReceiverShader->Initialize();
+#endif
     shadowFogEnabled = false;
     shadowGroundPoint.x = origin.x;
     shadowGroundPoint.y = origin.y;
@@ -116,9 +129,15 @@ s32 CaptureShadowTexture(DrawTask*, u32) {
 }
 
 static inline void SetShadowMode(bool first, bool second, bool third) {
+#ifdef AWL_HOST
+    shadowReceiverShader->sampleGreen = first;
+    shadowReceiverShader->alphaOnly = second;
+    shadowReceiverShader->tileEdge = third;
+#else
     shadowReceiverShader->mode1 = first;
     shadowReceiverShader->mode2 = second;
     shadowReceiverShader->mode3 = third;
+#endif
     shadowReceiverShader->Begin();
 }
 

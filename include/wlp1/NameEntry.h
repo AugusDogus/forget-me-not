@@ -3,20 +3,39 @@
 
 #include "game/ConsoleElement.h"
 #include "game/RucksackNavigation.h"
+#ifdef AWL_HOST
+#include "game/ConsoleMenu.h"
+#include "game/MenuRenderer.h"
+#include "game/MenuTab.h"
+#include "game/ModelPreview.h"
+#include "game/SavedNames.h"
+#include "game/Scene.h"
+#endif
 
 struct NameEntry;
+#ifdef AWL_HOST
+struct SoundManager;
+typedef SavedNames Names;
+#else
 struct Names;
+#endif
 
 struct NameKey {
     u16 code;
     bool disabled;
 };
 
+#ifndef AWL_HOST
 struct MenuRequest {
     s32 type, message, value;
     bool pending;
 };
+#endif
 
+#ifdef AWL_HOST
+typedef MenuDialog NameDialog;
+typedef MenuTab NameTab;
+#else
 struct NameDialog {
     virtual ~NameDialog();
     virtual void Queue(s32, s32, s32);
@@ -37,18 +56,30 @@ struct NameTab : ConsoleElement {
     void SetDepth(f32);
     u8 data[0x84 - 8];
 };
+#endif
 
 struct NameTabGroup {
+#ifdef AWL_HOST
+    explicit NameTabGroup(NameTab* tab) : tabs(tab), count(1), index(0) {
+        tab->SetSelected(true);
+    }
+    virtual ~NameTabGroup() {}
+#else
     virtual ~NameTabGroup();
+#endif
     NameTab* tabs;
     s32 count, index;
 };
 
+#ifdef AWL_HOST
+typedef MenuTextBuffer NameText;
+#else
 struct NameText {
     virtual ~NameText();
     u32 capacity;
     u8* data;
 };
+#endif
 
 struct NameInput {
     enum Limit { Capacity = 7 };
@@ -58,6 +89,14 @@ struct NameInput {
     s16 length;
 };
 
+#ifdef AWL_HOST
+typedef MenuRenderer NameFont;
+typedef ClippedLabel NameCursor;
+
+struct NameSprite : ConsoleItem {
+    NameSprite() : ConsoleItem(NULL) {}
+};
+#else
 struct NameFont {
     virtual ~NameFont();
     Point pos;
@@ -96,8 +135,13 @@ struct NameCursor : NameSprite {
     DrawTask draw;
     NameCursor* owner;
 };
+#endif
 
 struct NameTextTask : DrawTask {
+#ifdef AWL_HOST
+    explicit NameTextTask(NameEntry* entry) : owner(entry) {}
+    virtual s32 Draw(u32);
+#endif
     NameEntry* owner;
 };
 
@@ -110,6 +154,12 @@ struct NameEntryResult {
 };
 
 struct NameEntry : Task, virtual NameDialog {
+#ifdef AWL_HOST
+    NameEntry();
+    virtual s32 BeginUpdate(u32);
+    virtual void OnStart(const MenuRequest&);
+    virtual void OnFinish(const s32&);
+#endif
     enum State {
         BeginFadeIn, FadingIn, BeginInput, ReadingInput, BeginFadeOut, FadingOut, Finished
     };
@@ -131,7 +181,11 @@ struct NameEntry : Task, virtual NameDialog {
     RucksackButton* entries;
     u32 entryCount;
     RucksackButton* selected;
+#ifdef AWL_HOST
+    SoundManager* audio;
+#else
     void* audio;
+#endif
     NameInput input;
     Names* names;
     NameTextTask drawText;
@@ -146,14 +200,32 @@ struct NameEntry : Task, virtual NameDialog {
     NameEntryResult result;
 };
 
+#ifdef AWL_HOST
+struct NameEditorScene : Scene {
+    explicit NameEditorScene(s32 scene);
+    virtual ~NameEditorScene();
+    virtual s32 Leave();
+
+    NameEntry* entry;
+    NameEntryResult result;
+};
+#endif
+
 extern "C" {
 extern NameKey nameKeys[NameEntry::KeyCount];
 extern void* gMessageBank;
+#ifdef AWL_HOST
+void SetConsoleItemAlphaOffset(ConsoleItem*, s16);
+void SetConsoleItemSpinZ(ConsoleItem*, bool, s32);
+#else
 void SetConsoleItemAlphaOffset(NameSprite*, s16);
 void SetConsoleItemSpinZ(NameSprite*, bool, s32);
+#endif
 const u8* GetMessageText(void*, u32, u32);
+#ifndef AWL_HOST
 NameText* AssignTextBufferMessage(NameText*, const u8*);
 s32 PlaySoundEffect(void*, s32, s32);
+#endif
 }
 
 #endif

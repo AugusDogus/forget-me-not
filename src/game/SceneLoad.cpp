@@ -5,6 +5,13 @@
 #include "game/CookingData.h"
 #include "game/Directions.h"
 
+#ifdef AWL_HOST
+#include "game/RucksackScene.h"
+#include "game/SaveGame.h"
+#include "sdk/modules.h"
+#include "sdk/world.h"
+#include <stdlib.h>
+#else
 struct SceneModule {
     u8 info[0x20];
     u32 bssSize;
@@ -12,7 +19,6 @@ struct SceneModule {
     void (*prolog)();
     void (*epilog)();
 };
-
 struct WorldState : Task {
     WorldState();
     virtual s32 BeginUpdate(u32);
@@ -30,26 +36,43 @@ struct WorldMode : WorldControl {
     bool active;
     u8 tail[0x2B];
 };
+#endif
 
+#ifdef AWL_HOST
+extern "C" s32 UpdateShutdownScene();
+struct Scene1 : Scene {
+    Scene1() : Scene(1) {}
+    s32 Leave() { return UpdateShutdownScene(); }
+};
+#else
 struct Scene1 : Scene {
     Scene1();
 };
+#endif
 
+#ifndef AWL_HOST
 struct Scene4 : Scene {
     Scene4(u32 events);
     u8 data[0x50 - sizeof(Scene)];
 };
+#endif
 
+#ifdef AWL_HOST
+typedef RucksackScene Scene17;
+#else
 struct Scene17 : Scene {
     Scene17(int id, int mode);
     u8 data[0x5C - sizeof(Scene)];
 };
+#endif
 
 extern "C" {
 extern Scene* initializationScene;
 extern Scene* chapterTransitionScene;
+#ifndef AWL_HOST
 extern WorldState* gSaveGame;
 extern WorldMode* gRuntimeState;
+#endif
 s32 CheckArenaFragmentation();
 BOOL OSLink(SceneModule*, void*);
 BOOL OSUnlink(SceneModule*);
@@ -59,12 +82,20 @@ BOOL OSUnlink(SceneModule*);
 static Vec directions[4] = {axisNorth, axisSouth, axisWest, axisEast};
 
 static inline void LinkScene(SceneModule*& module, void*& bss, char* name) {
+#ifdef AWL_HOST
+    module = new ("SystemTask.cpp", 0x88) SceneModule(name);
+    bss = NULL;
+    if (!OSLink(module, bss)) {
+        abort();
+    }
+#else
     DvdFile file(name, 2);
     module = static_cast<SceneModule*>(
         Allocate((file.Size() + 31) & ~31U, "SystemTask.cpp", 0x88));
     file.Read(module, file.Size(), 0);
     bss = Allocate((module->bssSize + 31) & ~31U, "SystemTask.cpp", 0x8F);
     OSLink(module, bss);
+#endif
 }
 
 void SceneController::Load(int scene) {
@@ -77,9 +108,16 @@ void SceneController::Load(int scene) {
 
     if (module != NULL) {
         module->epilog();
+#ifdef AWL_HOST
+        if (!OSUnlink(module)) {
+            abort();
+        }
+        delete module;
+#else
         OSUnlink(module);
         Release(module);
         Release(bss);
+#endif
         module = NULL;
         bss = NULL;
     }
@@ -107,21 +145,35 @@ void SceneController::Load(int scene) {
     case 42:
         if (lastScene != 41 && lastScene != 46) {
             delete gSaveGame;
+#ifdef AWL_HOST
+            AwlDestroyRuntimeState();
+#else
             delete gRuntimeState;
+#endif
         }
         break;
     case 43: {
+#ifdef AWL_HOST
+        new ("SystemTask.cpp", 0x1E2) SaveGame;
+        AwlCreateRuntimeState("SystemTask.cpp", 0x1E3, 1);
+#else
         new ("SystemTask.cpp", 0x1E2) WorldState;
         WorldMode* world = new ("SystemTask.cpp", 0x1E3) WorldMode;
         world->mode = 1;
         world->active = false;
+#endif
         break;
     }
     case 44: {
+#ifdef AWL_HOST
+        new ("SystemTask.cpp", 0x1EA) SaveGame;
+        AwlCreateRuntimeState("SystemTask.cpp", 0x1EB, 2);
+#else
         new ("SystemTask.cpp", 0x1EA) WorldState;
         WorldMode* world = new ("SystemTask.cpp", 0x1EB) WorldMode;
         world->mode = 2;
         world->active = false;
+#endif
         break;
     }
     }
@@ -137,7 +189,11 @@ void SceneController::Load(int scene) {
         current = chapterTransitionScene;
         break;
     case 4:
+#ifdef AWL_HOST
+        current = AwlCreateWorldScene(transitionEvents);
+#else
         current = new ("SystemTask.cpp", 0x212) Scene4(transitionEvents);
+#endif
         break;
     case 17:
         current = new ("SystemTask.cpp", 0x215) Scene17(17, 0);

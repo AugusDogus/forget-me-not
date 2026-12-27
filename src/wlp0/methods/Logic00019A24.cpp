@@ -1,5 +1,8 @@
 #include "game/Task.h"
 #include "wlp0/BoardSearch.h"
+#ifdef AWL_HOST
+#include "game/Memory.h"
+#endif
 
 // The constructor initializes the two players' lists and pools individually.
 struct BoardSearch : Task, Singleton<BoardSearch, &gBoardSearch> {
@@ -61,6 +64,15 @@ BoardSearch::BoardSearch()
     InitializeBoardMoveSearch(this);
     EnterBoardSearchState(this, state);
 }
+
+#ifdef AWL_HOST
+// Allocate and destroy the full native pools in the TU that defines them.
+BoardSearch::~BoardSearch() {}
+
+Task* CreateBoardSearchTask() {
+    return new ("SceneBoard.cpp", 267) BoardSearch;
+}
+#endif
 
 extern "C" void BeginOpponentBoardMoveSearch(BoardSearch* self) {
     self->opponentMoveMaximum = 0;

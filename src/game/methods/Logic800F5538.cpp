@@ -24,6 +24,14 @@ static inline bool Contains(const Point& center, const Point& p, f32 radius) {
     return false;
 }
 
+#ifdef AWL_HOST
+#include "game/MapMenu.h"
+#include "game/SaveGame.h"
+#include "game/SoundPlayback.h"
+typedef TemporaryMenuText TemporaryText;
+
+extern "C" void ActivateMapMenuInput(MapMenu* self) { self->state = Input; }
+#else
 struct MenuText {
     MenuText();
     virtual ~MenuText();
@@ -150,21 +158,31 @@ struct MapMenu : Task, virtual MenuController {
 
     void Finish(s32 sound);
 };
+#endif
 
 struct StickState {
     u8 data00[0x18];
     s8 x, y;
 };
 
+#ifdef AWL_HOST
+static void SelectFrame_800F7120(AgcFrame* frame, u32 id) {
+    const AgcKey& key = frameKeys_802BBD98.entries[id];
+    frame->entry = mapMenuAgc.Frame(key.root, key.group, key.frame);
+}
+#else
 void SelectFrame_800F7120(AgcFrame*, u32);
+#endif
 
 extern "C" {
 extern StickState padCopyStatus;
 extern Point mapCursorMinimum, mapCursorMaximum;
+#ifndef AWL_HOST
 extern u8* gSaveGame;
 extern void* gSoundManager;
 extern void* gMessageBank;
 s32 PlaySoundEffect(void*, s32, s32);
+#endif
 s32 GetHorseId(void*);
 void QueueMenuBlending(TaskManager*);
 void QueueMenuAgcPass(TaskManager*);
@@ -181,9 +199,13 @@ f32 GetVectorLength2D(const Point*);
 const u8* GetMessageText(void*, u32, u32);
 u32 MeasureFormattedMessageBytes(MenuFormatter*, const u8*);
 u8* FormatMessageIntoBuffer(MenuFormatter*, u8*, const u8*);
+#ifdef AWL_HOST
+void SetMenuCaptionName(NamedLabel*, const MenuTextBuffer*);
+#else
 u8* GetTextBufferData(const MenuText*);
 TemporaryText* AssignTemporaryTextMessage(TemporaryText*, const u8*);
 void SetMenuCaptionName(NamedLabel*, MenuText*);
+#endif
 void ApplyMenuCaptionName(NamedLabel*);
 void ShowClippedLabel(ClippedLabel*);
 void HideClippedLabel(ClippedLabel*);
@@ -195,12 +217,17 @@ MapMenu::MapMenu()
     count = 0;
     selected = 0;
     hovering = false;
+#ifdef AWL_HOST
+    state = StartFadeIn;
+    finished = false;
+#else
     state = 0;
     finished = false;
     duration = 32;
     timer = 32;
     fieldD2C = 0;
     saved = fieldD34 = fieldD38 = 0;
+#endif
     ResetMenuAudio();
     InitializeMapMenuElements(this);
     PositionMapCharacterIcons(this);
@@ -240,7 +267,11 @@ extern "C" void InitializeMapMenuElements(MapMenu* self) {
     SetMapFrame(self->player, 16);
     self->player.SetDepth(200.0f);
     u32 partnerFrame;
+#ifdef AWL_HOST
+    switch (gSaveGame->dogId) {
+#else
     switch (Field<s32>(gSaveGame, 0x29A60)) {
+#endif
     default:
         partnerFrame = 18;
         break;
@@ -300,9 +331,15 @@ extern "C" void BuildMapLocationMarkers(MapMenu* self, AgcFrame* frame) {
 
 inline void MapMenu::Finish(s32 sound) {
     PlaySoundEffect(gSoundManager, sound, 0);
+#ifdef AWL_HOST
+    transition.destination = 0;
+    transition.savedCursor = selected;
+    state = StartFadeOut;
+#else
     timer = 0;
     saved = selected;
     state = 4;
+#endif
 }
 
 extern "C" void HandleMapMenuControls(MapMenu* self, u32 repeat, u32 pressed) {
@@ -329,7 +366,11 @@ extern "C" void HandleMapMenuControls(MapMenu* self, u32 repeat, u32 pressed) {
         }
     }
     if ((pressed & 0x100) && self->hovering) {
+#ifdef AWL_HOST
+        self->Queue(0, self->markers[self->selected].message, 0);
+#else
         self->Request(0, self->markers[self->selected].message, 0);
+#endif
     }
     MoveMapCursorFromStick(self, repeat, pressed);
     UpdateMapMarkerHover(self);
@@ -337,7 +378,11 @@ extern "C" void HandleMapMenuControls(MapMenu* self, u32 repeat, u32 pressed) {
 }
 
 static inline void* Residents() {
+#ifdef AWL_HOST
+    return &gSaveGame->animals;
+#else
     return gSaveGame + 0x27E60;
+#endif
 }
 
 extern "C" void ScheduleMapMenuElements(MapMenu* self) {
@@ -348,13 +393,21 @@ extern "C" void ScheduleMapMenuElements(MapMenu* self) {
     QueueMenuAgcPass(tasks);
     self->cursor.Register(tasks);
     self->player.Register(tasks);
+#ifdef AWL_HOST
+    if (gSaveGame->dogId != -1) {
+#else
     if (Field<s32>(gSaveGame, 0x29A60) != -1) {
+#endif
         self->partner.Register(tasks);
     }
     if (GetHorseId(residents) != -1) {
         self->resident.Register(tasks);
     }
+#ifdef AWL_HOST
+    if (gSaveGame->catId != -1) {
+#else
     if (Field<s32>(gSaveGame, 0x29A64) != -1) {
+#endif
         self->child.Register(tasks);
     }
     if (clock->Chapter() != 0) {
@@ -488,14 +541,23 @@ extern "C" void UpdateMapCursorLabel(MapMenu* self) {
     }
 }
 
+#ifdef AWL_HOST
+void MapMenu::OnStart(const MenuRequest& event) {
+    const MenuRequest* request = &event;
+#else
 void MapMenu::OnRequest(const MenuRequest* request) {
+#endif
     TemporaryText text;
     Point position;
     cursor.GetPosition(&position);
     s32 y = position.y > 0.0f ? -208 : 112;
     switch (request->type) {
     case 0:
+#ifdef AWL_HOST
+        Open(request->message, 0, 0, y);
+#else
         Show(request->message, 0, 0, y);
+#endif
         break;
     }
 }
@@ -553,7 +615,11 @@ extern "C" void PositionMapCharacterIcons(MapMenu* self) {
     player.x = position.x;
     player.y = position.y;
     self->player.SetPosition(&player);
+#ifdef AWL_HOST
+    s32 partner = gSaveGame->dogId;
+#else
     s32 partner = Field<s32>(gSaveGame, 0x29A60);
+#endif
     if (partner != -1) {
         GetMapMarkerWorldPosition(&position, partner);
         ProjectMarker(position);
@@ -571,7 +637,11 @@ extern "C" void PositionMapCharacterIcons(MapMenu* self) {
         point.y = position.y;
         self->resident.SetPosition(&point);
     }
+#ifdef AWL_HOST
+    s32 child = gSaveGame->catId;
+#else
     s32 child = Field<s32>(gSaveGame, 0x29A64);
+#endif
     if (child != -1) {
         GetMapMarkerWorldPosition(&position, child);
         ProjectMarker(position);

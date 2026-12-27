@@ -4,6 +4,9 @@
 #include "game/State.h"
 #include "game/VectorMath.h"
 
+#ifdef AWL_HOST
+#include "game/RideAnimal.h"
+#else
 struct AnimalActor : PositionedActor, ListNode<AnimalActor> {
     u8 removed, hidden, disabled;
 };
@@ -32,6 +35,8 @@ struct RideAnimal : AnimalActor, TaskLinks {
     f32 slope;
     LinkedMapObject linked;
 };
+
+#endif
 
 extern "C" {
 s32 SetActorPosition(ItemGroup59&, const Vec*);

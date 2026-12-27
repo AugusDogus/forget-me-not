@@ -163,10 +163,12 @@ s32 PlayGroundStepVariant(AnimationPlayer* player, u8 variant) {
     return PlaySoundEffect(gSoundManager, effect, 0);
 }
 
+#ifndef AWL_HOST
 MapSoundListener* SetMapSoundListenerPosition(MapSoundListener* self, Vec* position) {
     CopyVector(&self->listener, position);
     return self;
 }
+#endif
 
 void ResetMapSound(SoundTrack* track) {
     track->type = 0;

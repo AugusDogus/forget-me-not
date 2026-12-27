@@ -4,6 +4,9 @@
 #include "game/Random.h"
 #include "game/RoomActors.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentRoute.h"
+#else
 struct MapResource {
     MapResource();
 
@@ -36,6 +39,7 @@ inline MapSelection::MapSelection(u32 index) : map(0) {
 inline MapResource::MapResource() : resource(NULL) {
     BindRouteMapData(this, NULL);
 }
+#endif
 
 struct TravelProfile {
     explicit TravelProfile(s32 id);
@@ -115,11 +119,13 @@ struct NearbyCandidates : NearbyScores {
     s32 Choose();
 };
 
+#ifndef AWL_HOST
 struct TravelActors {
     RoomActors actors;
-    u8 field88[0x100 - sizeof(RoomActors)];
+    u8 field88[0x100 - 0x88];
     IdHistory history;
 };
+#endif
 
 extern "C" {
 extern u32 lbl_80346BF0;
@@ -179,23 +185,44 @@ static inline s32 CurrentRoom(const Resident* self) {
 
 extern "C" s32 ChooseNearbyResidentMapLocation(Resident* self) {
     ResidentSave* save = GetResidentSave(self);
+#ifdef AWL_HOST
+    const Vec position = self->position;
+    Vec heading = self->direction;
+#else
     const Vec position = Field<Vec>(self, 0x4C);
     Vec heading = Field<Vec>(self, 0x58);
+#endif
     s32 room = CurrentRoom(self);
     LocationList list(ResidentLocationTable(self->id).Locations());
+#ifdef AWL_HOST
+    IdMapController selection = {};
+    SetRouteMap(&selection, MapForRoom(room, &position));
+    if (!selection.resource) return 0;
+#else
     MapSelection selection(MapForRoom(room, &position));
     TravelActors* actors = &Field<TravelActors>(roomActors, 0);
+#endif
     NearbyCandidates candidates;
     for (u32 i = 0; i < list.Count(); ++i) {
         s32 location = list.Get(i);
         if (!LocationAvailable(location) || HasResidentLocation(save, location)) {
             continue;
         }
+#ifdef AWL_HOST
+        u32 key = selection.Select(location, &AwlResidentMapHistory());
+#else
         u32 key = selection.Select(location, &actors->history);
+#endif
         if (key == 0xFFFFFFFF) {
             continue;
         }
+#ifdef AWL_HOST
+        const u32 offset = FindRoutePointOffset(&selection, key);
+        if (offset >= selection.resource->nodeCount * sizeof(PathNode)) continue;
+        Vec point = selection.NodeAt(offset)->Position();
+#else
         Vec point = GetRoutePointPosition(selection.NodeAt(FindRoutePointOffset(&selection, key)));
+#endif
         if (InFront(room, point, room, position, heading, 100.0f) && candidates.count < 16) {
             candidates.Append(LocationScore(location, GetResidentLocationScore(save, location)));
         }
@@ -204,8 +231,13 @@ extern "C" s32 ChooseNearbyResidentMapLocation(Resident* self) {
     s32 result = candidates.Choose();
     if (result != 0) {
         u32 score = GetResidentLocationScore(save, result);
+#ifdef AWL_HOST
+        u32 scale = save->mood;
+        level = save->energy / 1000;
+#else
         u32 scale = Field<u8>(save, 7);
         level = Field<u32>(save, 8) / 1000;
+#endif
         if (LocationInfo(result).Type() != 4) {
             if (score < NextRandom() % (lbl_80346BF8 + 1)) {
                 if (scale + score < Roll(lbl_80346BFC, lbl_80346C00)) {

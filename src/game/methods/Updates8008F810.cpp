@@ -1,3 +1,18 @@
+#ifdef AWL_HOST
+#include "game/states/ObjectFarm.h"
+
+extern "C" {
+u32 ConsumeCropFertilizer(CropSave*, u32);
+s32 GetCropFertilizerLevel(CropSave*);
+void AddCropFertilizerProgress(CropSave*, u32);
+
+void ApplySoilFertilizer(ObjectFarm* self) {
+    CropSave* save = self->Save();
+    AddCropFertilizerProgress(save, ConsumeCropFertilizer(save, 15));
+    self->ground.stage = GetCropFertilizerLevel(save);
+}
+}
+#else
 #include "game/Field.h"
 
 extern "C" {
@@ -17,3 +32,4 @@ void ApplySoilFertilizer(void* self) {
     Field<s8>(self, 0x236) = value2;
 }
 }
+#endif

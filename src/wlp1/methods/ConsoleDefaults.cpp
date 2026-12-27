@@ -27,6 +27,10 @@ extern const IconOrigin inventoryOrigin = {0.0f, 0.0f};
 extern const f32 modelPitch = -3.14159265f / 6.0f;
 extern const f32 modelYaw = 3.14159265f / 12.0f;
 extern const f32 seedModelSize = 96.0f;
+#ifdef AWL_HOST
+extern const f32 orderSlotDepth = 500.0f;
+extern const f32 orderSlotRoll = 0.0f;
+#endif
 extern const MenuSelection recordsSelection = {{0, 0, 0}};
 
 char fallbackMovie[] = "dreaming_normal.thp";

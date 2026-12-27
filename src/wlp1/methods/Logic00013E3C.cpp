@@ -1,3 +1,74 @@
+#ifdef AWL_HOST
+#include "game/Memory.h"
+#include "game/MessagePlayer.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#include "sdk/libc.h"
+#include "wlp1/NameEntry.h"
+
+extern "C" {
+void LoadNameEntryMenuResources();
+void ReleaseNameEntryMenuResources();
+void ResetMenuAudio();
+void InitializeNameEntryLayout(NameEntry*);
+bool InitializeNameEntryModel(NameEntry*);
+void ResetNameEntryBuffer(NameEntry*);
+void SelectNameEntryButton(NameEntry*, u32);
+void RefreshNameEntryLetterSlots(NameEntry*);
+void LoadNameEntryKeyboardLabels(NameEntry*, s32);
+s32 UpdateNameEntryMenu(NameEntry*);
+s32 DrawNameEntryText(NameTextTask*);
+void StartNameEntryPrompt(NameEntry*, const MenuRequest&);
+void FinishNameEntryPrompt(NameEntry*, const s32&);
+bool PollNameEntryResult(NameEntry*, NameEntryResult*);
+}
+
+NameEntry::NameEntry()
+    : model(500.0f), nameFont(0, labelWhite, labelTransparent),
+      keyboardFont(0, labelWhite, labelTransparent), tabs(accept), entries(buttons),
+      entryCount(ButtonCount), selected(NULL), audio(gSoundManager), names(&gSaveGame->names),
+      drawText(this), index(0), subject(gRuntimeState->field1C), page(0), previousPage(0),
+      keys(nameKeys), state(BeginFadeIn), finished(false), result() {
+    result.action = result.choice = 32;
+    ResetMenuAudio();
+    limit = subject >= 4 && subject <= 36 ? 4 : NameInput::Capacity;
+    InitializeNameEntryLayout(this);
+    InitializeNameEntryModel(this);
+    ResetNameEntryBuffer(this);
+    SelectNameEntryButton(this, KeyboardButton);
+    RefreshNameEntryLetterSlots(this);
+    LoadNameEntryKeyboardLabels(this, page);
+}
+
+s32 NameEntry::BeginUpdate(u32) { return UpdateNameEntryMenu(this); }
+s32 NameTextTask::Draw(u32) { return DrawNameEntryText(this); }
+void NameEntry::OnStart(const MenuRequest& request) { StartNameEntryPrompt(this, request); }
+void NameEntry::OnFinish(const s32& event) { FinishNameEntryPrompt(this, event); }
+
+NameEditorScene::NameEditorScene(s32 id) : Scene(id), entry(NULL), result() {
+    if (!gRuntimeState || gRuntimeState->field1C < 0 || gRuntimeState->field1C >= SavedNames::Count) {
+        AwlGameAssert(__FILE__, __LINE__, "Name entry requires a valid saved-name slot");
+    }
+    result.action = result.choice = 32;
+    LoadNameEntryMenuResources();
+    entry = new ("SceneConsoleNameEntry.cpp", 33) NameEntry;
+    gTasks->Register(entry, 0xE001);
+}
+
+NameEditorScene::~NameEditorScene() {
+    delete entry;
+    ReleaseNameEntryMenuResources();
+}
+
+s32 NameEditorScene::Leave() {
+    if (entry && PollNameEntryResult(entry, &result)) {
+        delete entry;
+        entry = NULL;
+        gSceneController->Return();
+    }
+    return 0;
+}
+#else
 #include "game/Field.h"
 #include "game/Task.h"
 
@@ -231,3 +302,4 @@ SceneConsoleNameEntry::SceneConsoleNameEntry()
 }
 
 SceneConsoleNameEntry::~SceneConsoleNameEntry() {}
+#endif

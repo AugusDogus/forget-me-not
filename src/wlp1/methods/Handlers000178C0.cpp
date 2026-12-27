@@ -1,3 +1,20 @@
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#include "wlp1/ShopMenu.h"
+
+extern "C" {
+void InitializeShopMenuLayout(ShopMenu*);
+void ShowDailyRegisterTab(ShopMenu*);
+
+void InitializeShopMenu(ShopMenu* self) {
+    InitializeShopMenuLayout(self);
+    ShowDailyRegisterTab(self);
+    if (gSaveGame->animalOrders.data.flags) {
+        self->Queue(0, 0, 0);
+    }
+}
+}
+#else
 #include "game/Field.h"
 #include "game/Virtual.h"
 
@@ -21,3 +38,4 @@ u8* InitializeShopMenu(u8* self) {
     return value;
 }
 }
+#endif

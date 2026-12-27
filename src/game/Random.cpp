@@ -4,6 +4,10 @@ static u32 seed;
 static u8 minimum = 1;
 static u8 maximum = 100;
 
+#ifdef AWL_HOST
+u32 AwlRandomState() { return seed; }
+#endif
+
 u32 NextRandom() {
     // Each half of the result uses the upper bits from one step.
     seed = seed * 1103515245 + 12345;

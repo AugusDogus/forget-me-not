@@ -1,5 +1,14 @@
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "wlp0/MiniCostume.h"
+
+extern "C" s32 HandleDefaultMiniActorEvent();
+extern "C" void ClearMiniActorPrompt(void*, void*);
+s32 ActorIds::Handle(void*) { return HandleDefaultMiniActorEvent(); }
+void ActorIdentity::Describe(void* out) { ClearMiniActorPrompt(this, out); }
+#endif
+
 struct SceneDrink;
 
 extern "C" {

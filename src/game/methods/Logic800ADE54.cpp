@@ -10,18 +10,25 @@
 #include "game/RoomGroup.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#else
 namespace {
 struct Save {
     u8 field00[0x123D0];
     Barn barn;
 };
 } // namespace
+#endif
 
 // The weather adjustments and action weights form one data pool.
 static s8 weatherAdjustments[8][3] = {
     {-4, 3, 4}, {-3, 2, 3}, {-2, 1, 2}, {-3, 1, 2}, {-4, 2, 3}, {-5, 3, 4}, {-4, 3, 5}, {-4, 4, 6},
 };
 
+#ifdef AWL_HOST
+__attribute__((used))
+#endif
 static u8 staminaWeights[2][Horse::CommandCount] = {
     {40, 60, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
     {30, 70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
@@ -71,7 +78,11 @@ u8 horseStressWeights[5][Horse::CommandCount] = {
 };
 
 extern "C" {
+#ifdef AWL_HOST
+Barn* GetEventBarn(void*);
+#else
 extern Save* gSaveGame;
+#endif
 void ReduceHorseCleanlinessInBarn(Horse*);
 extern s32 lbl_80346F8C;
 extern s32 lbl_80346F90;
@@ -238,11 +249,17 @@ void ApplyHorseWeatherStress(Horse* self) {
 
 static inline void UpdateFeed(Horse* self, s32 room) {
     RoomInfo info(room);
+#ifndef AWL_HOST
     Barn* barn = &gSaveGame->barn;
+#endif
     if (self->feedCount.Empty() && self->stamina.Empty()) {
         self->health.Subtract(lbl_80346F8C);
     }
+#ifdef AWL_HOST
+    if (info.IsInterior() && self->cleanliness.Get() > u32(gSaveGame->barn.feed.value)) {
+#else
     if (info.IsInterior() && self->cleanliness.Get() > Field<u32>(barn, 4)) {
+#endif
         ReduceHorseCleanlinessInBarn(self);
     } else {
         self->cleanliness.Subtract(lbl_80346F90);
@@ -263,7 +280,11 @@ void UpdateHorseAtMidnight(Horse* self, s32 room) {
     }
     GameTime* clock = gClock;
     if (clock->Chapter() == 5 && (clock->Season() == 2 || clock->Season() == 3)) {
+#ifdef AWL_HOST
+        gSaveGame->eventFlags.story[self->id - 45].Set();
+#else
         Field<PriorityMask>(gSaveGame, 0x1207C)[self->id - 45].Set();
+#endif
     }
 }
 
@@ -295,7 +316,11 @@ extern s32 lbl_80347114;
 extern s32 lbl_80347118;
 
 s32 ChooseHorseCommandWhileMoving(Horse* self, const Vec* position, const Vec*, s32 room, u8 first, u8 second, s32) {
+#ifdef AWL_HOST
+    Barn& barn = *GetEventBarn(gSaveGame);
+#else
     Save* save = gSaveGame;
+#endif
     s32 motion = Horse::NoCommand;
     if (!self->illness.Empty()) {
         motion = Choose(self, second, sickWeights);
@@ -304,19 +329,31 @@ s32 ChooseHorseCommandWhileMoving(Horse* self, const Vec* position, const Vec*, 
     } else if (self->energy.value <= lbl_80347104) {
         motion = Choose(self, first, exhaustedWeights);
     } else if (self->GetStamina().Empty() && room == 7) {
+#ifdef AWL_HOST
+        if (barn.HasAnyFeed()) {
+            u8 stall = barn.Nearest(position);
+            Vec target = *barn.Position(stall);
+#else
         if (save->barn.HasAnyFeed()) {
             u8 stall = save->barn.Nearest(position);
             Vec target = *save->barn.Position(stall);
+#endif
             SetAnimalTargetOnModeChange(&self->movement, 12, &target, room, position, stall);
             return 6;
         }
     } else if (self->GetStamina().Get() <= lbl_80347108) {
         if (room == 7) {
+#ifdef AWL_HOST
+            s32 stall = barn.Find(self->id);
+            if (barn.HasFeed(stall)) {
+                SetAnimalTargetOnModeChange(&self->movement, 13, barn.Position(stall), room, position, stall);
+#else
             Barn& barn = save->barn;
             if (barn.HasFeed(barn.Find(self->id))) {
                 s32 id = self->id;
                 SetAnimalTargetOnModeChange(&self->movement, 13, save->barn.Position(save->barn.Find(id)), room,
                             position, save->barn.Find(id));
+#endif
                 return 6;
             }
             motion = ChooseMotion(self, first, barnWeights, lbl_803470B4, lbl_803470B8,

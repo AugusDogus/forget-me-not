@@ -1,5 +1,9 @@
 #include "game/Field.h"
 #include "game/Item.h"
+#ifdef AWL_HOST
+#include "wlp1/NameEntry.h"
+#include "wlp1/ShopMenu.h"
+#endif
 
 struct NameEntry;
 struct ShopMenu;
@@ -21,7 +25,11 @@ s32 PollNameEntryFadeIn(NameEntry*);
 void BeginNameEntryInput(NameEntry*);
 s32 UpdateNameEntryInput(NameEntry*);
 void StartNameEntryFadeOut(NameEntry*);
+#ifdef AWL_HOST
+s32 PollNameEntryFadeOut(NameEntry*);
+#else
 u8 PollNameEntryFadeOut(NameEntry*);
+#endif
 void QueueNameEntryDraw(NameEntry*);
 void StartShopMenuFadeIn(ShopMenu*);
 s32 PollShopMenuFadeIn(ShopMenu*);
@@ -48,7 +56,11 @@ s32 DairyPageAcceptsItem(const void*, s32 item) {
 s32 UpdateNameEntryMenu(NameEntry* self) {
     bool draw = true;
     UpdateNameEntryAnimations(self);
+#ifdef AWL_HOST
+    switch (static_cast<u32>(self->state)) {
+#else
     switch (Field<u32>(self, 0x1150)) {
+#endif
     case BeginFadeIn:
         StartNameEntryFadeIn(self);
         draw = false;
@@ -84,7 +96,11 @@ s32 UpdateNameEntryMenu(NameEntry* self) {
 s32 UpdateShopMenu(ShopMenu* self) {
     bool draw = true;
     UpdateShopMenuAnimations(self);
+#ifdef AWL_HOST
+    switch (self->state) {
+#else
     switch (Field<u32>(self, 0x7984)) {
+#endif
     case BeginFadeIn:
         StartShopMenuFadeIn(self);
         draw = false;

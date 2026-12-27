@@ -795,7 +795,11 @@ void ClassifyPlayerActionSkill(PlayerStatus*, s32* skill, s32* rate, f32* scale,
     }
     if (rate) {
         // Retail also reads the fallback index 33. Its caller discards the rate for group 0.
+#ifdef AWL_HOST
+        *rate = group ? skillRates[index] : 0;
+#else
         *rate = skillRates[index];
+#endif
     }
     if (scale) {
         *scale = multiplier;

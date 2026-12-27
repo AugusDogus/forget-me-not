@@ -18,6 +18,10 @@ struct MessageTable {
     const MessageTableHeader* header;
 };
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+typedef SavedNames NameList;
+#else
 struct NameReader {
     NameReader();
 
@@ -43,16 +47,19 @@ struct NameList {
 
 struct NameSave {
     u8 fields[0x11D00];
-    NameList list;
+    NameList names;
     u8 fieldsAfter[0x27E54 - 0x11D00 - sizeof(NameList)];
     s32 spouse;
 };
+#endif
 
 struct MessageBank;
 extern "C" {
 extern const MessagePath messageBankPaths[];
 extern MessageBank* gMessageBank;
+#ifndef AWL_HOST
 extern NameSave* gSaveGame;
+#endif
 }
 
 struct MessageBank {
@@ -120,12 +127,22 @@ struct MessageBank {
     }
 };
 
+#ifdef AWL_HOST
+extern "C" u32 CountMessageBytes(const u8*);
+#endif
 static inline u32 ReadLength(const u8*& token) {
+#ifdef AWL_HOST
+    // Use the original byte-counting visitor and its complete Message vtable.
+    u32 length = CountMessageBytes(token);
+    token = NULL;
+    return length;
+#else
     NameLength reader;
     while (token) {
         token = reader.Step(token);
     }
     return reader.length;
+#endif
 }
 
 static inline u32 NameSize(const u8* token) {
@@ -133,7 +150,7 @@ static inline u32 NameSize(const u8* token) {
 }
 
 static inline const u8* SavedName(u32 slot, const u8* fallback) {
-    const NameList* names = &gSaveGame->list;
+    const NameList* names = &gSaveGame->names;
     const u8* name = names->names[slot];
     return NameSize(name) > 1 ? name : fallback;
 }
@@ -264,7 +281,7 @@ extern "C" const u8* GetDialogueSpeakerName(s32 id) {
     case 0: {
         const u8* fallback;
         DefaultPersonName(id, fallback);
-        const NameList* names = &gSaveGame->list;
+        const NameList* names = &gSaveGame->names;
         const u8* name = names->names[0];
         token = name;
         return ReadLength(token) > 1 ? name : fallback;
@@ -272,7 +289,7 @@ extern "C" const u8* GetDialogueSpeakerName(s32 id) {
     case 1: {
         const u8* fallback;
         DefaultPersonName(id, fallback);
-        const NameList* names = &gSaveGame->list;
+        const NameList* names = &gSaveGame->names;
         const u8* name = names->names[2];
         token = name;
         return ReadLength(token) > 1 ? name : fallback;
@@ -318,42 +335,42 @@ extern "C" const u8* GetDialogueSpeakerName(s32 id) {
         return bank->Get(MessageBank::People, id);
     }
     case 49:
-        return gSaveGame->list.names[37];
+        return gSaveGame->names.names[37];
     case 50:
-        return gSaveGame->list.names[38];
+        return gSaveGame->names.names[38];
     case 51:
-        return gSaveGame->list.names[39];
+        return gSaveGame->names.names[39];
     case 52:
-        return gSaveGame->list.names[40];
+        return gSaveGame->names.names[40];
     case 53:
-        return gSaveGame->list.names[41];
+        return gSaveGame->names.names[41];
     case 54:
-        return gSaveGame->list.names[42];
+        return gSaveGame->names.names[42];
     case 55:
-        return gSaveGame->list.names[43];
+        return gSaveGame->names.names[43];
     case 56:
-        return gSaveGame->list.names[44];
+        return gSaveGame->names.names[44];
     case 57:
-        return gSaveGame->list.names[45];
+        return gSaveGame->names.names[45];
     case 58:
-        return gSaveGame->list.names[46];
+        return gSaveGame->names.names[46];
     case 59:
-        return gSaveGame->list.names[47];
+        return gSaveGame->names.names[47];
     case 60:
-        return gSaveGame->list.names[48];
+        return gSaveGame->names.names[48];
     case 61:
-        return gSaveGame->list.names[49];
+        return gSaveGame->names.names[49];
     case 62:
-        return gSaveGame->list.names[50];
+        return gSaveGame->names.names[50];
     case 63:
-        return gSaveGame->list.names[51];
+        return gSaveGame->names.names[51];
     case 64:
-        return gSaveGame->list.names[52];
+        return gSaveGame->names.names[52];
     case 39:
     case 40: {
         const u8* fallback;
         DefaultString(188, fallback);
-        const NameList* names = &gSaveGame->list;
+        const NameList* names = &gSaveGame->names;
         const u8* name = names->names[53];
         token = name;
         return ReadLength(token) > 1 ? name : fallback;
@@ -363,7 +380,7 @@ extern "C" const u8* GetDialogueSpeakerName(s32 id) {
     case 43: {
         const u8* fallback;
         DefaultString(189, fallback);
-        const NameList* names = &gSaveGame->list;
+        const NameList* names = &gSaveGame->names;
         const u8* name = names->names[54];
         token = name;
         return ReadLength(token) > 1 ? name : fallback;
@@ -377,7 +394,7 @@ extern "C" const u8* GetAlternatePlayerName() {
     u8 code = MessageBank::People;
     const u8* fallback;
     gMessageBank->GetDirect(code, 0, fallback);
-    const NameList* names = &gSaveGame->list;
+    const NameList* names = &gSaveGame->names;
     const u8* name = names->names[1];
     return NameSize(name) > 1 ? name : fallback;
 }

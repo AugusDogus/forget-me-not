@@ -1,3 +1,29 @@
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+
+extern "C" {
+void TryQueueFoodStockRoomDelivery(PendingOrder*);
+void TryQueueToolHouseDelivery(PendingOrder*);
+void TryQueueDeliveryOutsideOrderRooms(PendingOrder*);
+
+s32 AdvanceAnimalDeliveryEvents(PendingOrder* self) {
+    EventBits<16>& flags = gSaveGame->eventFlags.story;
+    if (flags.Test(0x36)) {
+        flags.Set(0x36, false);
+        flags.Set(0x37);
+    }
+    if (flags.Test(0x38)) {
+        flags.Set(0x38, false);
+        flags.Set(0x39);
+    }
+    flags.Set(0x41, false);
+    TryQueueFoodStockRoomDelivery(self);
+    TryQueueToolHouseDelivery(self);
+    TryQueueDeliveryOutsideOrderRooms(self);
+    return 0;
+}
+}
+#else
 #include "game/Task.h"
 
 struct OrderFlagData {
@@ -30,3 +56,4 @@ s32 AdvanceAnimalDeliveryEvents(void* self) {
     return 0;
 }
 }
+#endif

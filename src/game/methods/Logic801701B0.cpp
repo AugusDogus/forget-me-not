@@ -7,6 +7,10 @@
 #include "game/Camera.h"
 #include "game/State.h"
 
+#ifdef AWL_HOST
+#include "game/FishingTask.h"
+#include "game/Scene.h"
+#else
 struct EventTarget {
     virtual ~EventTarget() {}
 
@@ -135,7 +139,7 @@ struct FishingTask : PositionedActor, Task {
     s32 field270;
     s32 field274;
     s32 itemId;
-    s32 stateIndex;
+    s32 state;
     s32 previous;
     FishingMotion motion;
     FishingCast cast;
@@ -154,8 +158,10 @@ struct FishingTask : PositionedActor, Task {
     virtual void Describe(void*);
     virtual void OnEvent(void*);
 };
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 struct CurrentRoom {
     u8 field00[0x68];
     RoomId id;
@@ -163,32 +169,61 @@ struct CurrentRoom {
 
 extern CurrentRoom* gSceneController;
 extern StateEntry<FishingTask, 5> lbl_802C8FA0[];
+#endif
 
 static inline void SetLocation(FishingTask* self, Vec point) {
+#ifdef AWL_HOST
+    self->ItemGroup59::SetLocation(self->motion.room, &point);
+#else
     self->ActorLink<2>::SetLocation(self->motion.roomId, &point);
+#endif
 }
 
 s32 BeginFishingTaskUpdate(FishingTask* self, StateEvent* event) {
-    s32 result = (self->*lbl_802C8FA0[self->stateIndex].handlers[0])(event);
+#ifdef AWL_HOST
+    s32 result = (self->*farmWorkStatesTable[self->state].handlers[0])(event);
+#else
+    s32 result = (self->*lbl_802C8FA0[self->state].handlers[0])(event);
+#endif
     if (self->mode == 2) {
+#ifdef AWL_HOST
+        self->actor.Advance();
+#else
         self->actor.Update();
-        if (self->stateIndex == 6) {
+#endif
+        if (self->state == 6) {
             Mtx rotation;
             Vec facing = self->motion.direction;
             PSMTXRotRad(rotation, 'x', 1.57079637f);
             PSMTXMultVec(rotation, &facing, &facing);
             SetLocation(self, self->motion.position);
+#ifdef AWL_HOST
+            self->direction = facing;
+#else
             self->transform.direction = facing;
+#endif
         } else {
             SetLocation(self, self->motion.position);
+#ifdef AWL_HOST
+            self->direction = self->motion.Direction();
+#else
             self->transform.direction = self->motion.Direction();
+#endif
         }
     } else {
         SetLocation(self, self->motion.position);
+#ifdef AWL_HOST
+        self->direction = self->motion.Direction();
+#else
         self->transform.direction = self->motion.Direction();
+#endif
     }
+#ifdef AWL_HOST
+    if (self->motion.room == gSceneController->currentMode)
+#else
     RoomId currentRoom = gSceneController->id;
     if (self->motion.roomId == currentRoom)
+#endif
         gTasks->UpdateQueue::Register(self, 0x1020);
     return result;
 }

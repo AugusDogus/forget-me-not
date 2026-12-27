@@ -1,6 +1,7 @@
 #include "game/FrameSelection.h"
 #include "wlp1/ToolShelf.h"
 
+#ifndef AWL_HOST
 struct ShelfFrame : ShelfFrameData {
     enum { FirstTool = 2, FirstArrow = FirstTool + ToolRack::Count, FirstTab = FirstArrow + 2 };
 
@@ -27,6 +28,7 @@ struct ShelfFrame : ShelfFrameData {
         point.y = frame->y;
     }
 };
+#endif
 
 extern AgcKeys<70> frameKeys_Wlp1_2C78;
 extern Agc* activeMenu;
@@ -103,7 +105,7 @@ extern "C" void InitializeToolShelfWidgets(ToolShelf* self) {
                          keys[ShelfFrame::FirstTab].group);
         self->tools[i].SetDepth(900.0f);
         if (self->rack->Active(i)) {
-            self->tools[i].active = 1;
+            self->tools[i].selected = 1;
         }
     }
     PositionToolShelfContents(self, self->scroll);

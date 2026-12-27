@@ -3,7 +3,19 @@
 
 #include "game/State.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentSlot.h"
+#include "wlp2/RoomCollision.h"
+
+struct RoomStates8040FB78 : PositionedActor, Task {
+    RoomStates8040FB78() : PositionedActor(0x26, 0, 0), model(NULL), state(0) {}
+
+    ResidentSlot* model;
+    s32 state;
+    RoomCollision collision;
+#else
 struct RoomStates8040FB78 : StateObject<0xC0> {
+#endif
     s32 PlayRoomPropIdleMotion();
     s32 fn_3_2101C(StateEvent*);
     s32 fn_3_21024(StateEvent*);

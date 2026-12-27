@@ -2,6 +2,9 @@
 #include "game/FishingMotion.h"
 #include "game/Memory.h"
 #include "game/VectorMath.h"
+#ifdef AWL_HOST
+#include "game/FishingManager.h"
+#endif
 
 struct Task;
 struct TaskManager;
@@ -23,7 +26,11 @@ void PlayFishSplashSound() {
 
 void BeginFishingBobberSettling(FishingTask* self) {
     self->mode = 1;
+#ifdef AWL_HOST
+    self->motion.onWater = true;
+#else
     self->onWater = true;
+#endif
     self->phase = 1440;
 }
 
@@ -50,6 +57,20 @@ s32 CheckBobberBiteFinished(FishingTask* self) {
     return 0;
 }
 
+#ifdef AWL_HOST
+s32 TryStartFishingCast(FishingManager* self) {
+    if (self->state != FishingCatch::Idle) return 0;
+    self->state = FishingCatch::Casting;
+    PrepareFishingCast(self);
+    return 1;
+}
+
+void CreateFishingActor(FishingManager* self) {
+    DeleteFishingActor(self);
+    self->fish = new ("FishingManager.cpp", 202) FishingTask;
+    gTasks->Register(self->fish, 0x9000);
+}
+#else
 s32 TryStartFishingCast(FishingManager* self) {
     if (Field<FishingCatch::State>(self, 0x88) != FishingCatch::Idle) {
         return 0;
@@ -75,12 +96,15 @@ void CreateFishingActor(FishingManager* self) {
     }
     RegisterScheduledTask(gTasksAlias, reinterpret_cast<Task*>(task), 0x9000);
 }
+#endif
+
 }
 
 #include "game/GameTime.h"
 #include "game/Preload.h"
 #include "game/Scene.h"
 
+#ifndef AWL_HOST
 struct FishingView : OrbitCamera, Task {
     FishingView();
     virtual ~FishingView();
@@ -95,6 +119,7 @@ struct FishingManager : Task {
     FishingCatch cast;
     Vec direction;
 };
+#endif
 
 extern "C" {
 void LoadFishingCatchModel(FishingTask*, u32);
@@ -117,8 +142,13 @@ void ChooseFishForArea(FishingManager* self) {
 }
 
 void SetFishingCastView(FishingManager* self) {
+#ifdef AWL_HOST
+    self->view->mode = 0;
+    CopyVector(&self->view->direction, &self->direction);
+#else
     self->view->motion.mode = 0;
     CopyVector(&self->view->motion.direction, &self->direction);
+#endif
 }
 
 void BindPreloadedTexture(PreloadTexture* self, GXTexMapID map) {
@@ -176,6 +206,9 @@ struct MemoryArena {
     bool marked;
 };
 
+#ifdef AWL_HOST
+#include "game/RingBuffer.h"
+#else
 struct RingBuffer {
     u8** slots;
     u32 capacity;
@@ -186,6 +219,7 @@ struct RingBuffer {
     u16 head;
     u16 tail;
 };
+#endif
 
 extern "C" {
 void ResetMemoryArena(MemoryArena*);
@@ -244,12 +278,16 @@ inline void OrderBounds(f32& min, f32& max) {
 }
 } // namespace
 
+#ifdef AWL_HOST
+extern "C" void SetOrbitCameraBounds(OrbitView* self, Vec* first, Vec* second) {
+#else
 extern "C" void SetOrbitCameraBounds(OrbitCamera* self, Vec* first, Vec* second) {
-    CopyVector(&self->min, first);
-    CopyVector(&self->max, second);
-    OrderBounds(self->min.x, self->max.x);
-    OrderBounds(self->min.y, self->max.y);
-    OrderBounds(self->min.z, self->max.z);
+#endif
+    CopyVector(&self->minimum, first);
+    CopyVector(&self->maximum, second);
+    OrderBounds(self->minimum.x, self->maximum.x);
+    OrderBounds(self->minimum.y, self->maximum.y);
+    OrderBounds(self->minimum.z, self->maximum.z);
 }
 
 extern "C" {

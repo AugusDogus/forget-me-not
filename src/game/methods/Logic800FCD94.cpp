@@ -6,46 +6,7 @@ u32 CountMessageBytes(const u8*);
 void CopyMessageTokens(u8*, const u8*, u32);
 }
 
-struct TextBuffer {
-    TextBuffer() : capacity(0), data(NULL) {}
-
-    virtual ~TextBuffer() {
-        Clear();
-    }
-
-    virtual u8* Allocate(u32 size);
-    virtual void Release(u8* data);
-
-    void Clear() {
-        if (data) {
-            Release(data);
-            capacity = 0;
-            data = NULL;
-        }
-    }
-
-    void Reserve(const u32& size) {
-        u32 rounded = (size + 31) & ~31u;
-        if (capacity < rounded) {
-            Clear();
-            capacity = rounded;
-            data = Allocate(size);
-        }
-        *data = 0;
-    }
-
-    u32 capacity;
-    u8* data;
-};
-
-struct TemporaryTextBuffer : TextBuffer {
-    TemporaryTextBuffer();
-    explicit TemporaryTextBuffer(u32 size);
-    explicit TemporaryTextBuffer(const u8* message);
-    virtual ~TemporaryTextBuffer();
-    virtual u8* Allocate(u32 size);
-    virtual void Release(u8* data);
-};
+#include "game/TextBuffer.h"
 
 TemporaryTextBuffer::TemporaryTextBuffer(u32 size) {
     Reserve(size);

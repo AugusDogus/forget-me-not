@@ -13,6 +13,22 @@ extern "C" void ShowAssetsMenuMessage(void* self, const s32* id) {
     Field<MessageHandler*>(self, 0x4C)->Invoke(*id, 0, 0, 0x70);
 }
 
+#ifdef AWL_HOST
+#include "game/MessagePlayer.h"
+#include "wlp1/Calendar.h"
+
+extern "C" {
+extern ConversationWindow* gDialogTask;
+void SetDialogueString(ConversationWindow*, s32, const u8*);
+}
+
+void CalendarScreen::OnStart(const MenuRequest& selection) {
+    if (selection.type == 1) {
+        SetDialogueString(gDialogTask, 0, GetTextBufferData(&days[selection.message].text));
+        Open(0xC6, 0, 1, 0x70);
+    }
+}
+#else
 struct MessageItem {
     u8 data[0x40C];
 };
@@ -44,3 +60,4 @@ void ShowCalendarMessage(MessageList* self, const MessageSelection* selection) {
     }
 }
 }
+#endif

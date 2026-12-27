@@ -18,7 +18,11 @@ void AdvanceFrame() {
     ++frameCount;
     elapsedMilliseconds += 1000.0f * frameInterval / 60.0f;
     u32 now = OSGetTick();
+#ifdef AWL_HOST
+    const u32 busClock = __OSBusClock;
+#else
     const u32 busClock = *reinterpret_cast<volatile u32*>(0x800000F8);
+#endif
     lastTick = now / ((busClock / 4) / 1000);
 }
 

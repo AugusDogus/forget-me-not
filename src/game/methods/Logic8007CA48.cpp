@@ -16,6 +16,9 @@ static const MotionStep initialMotion[] = {
     {~0u, ~0u, 0},
 };
 
+#ifdef AWL_HOST
+#include "game/ResidentSlots.h"
+#else
 struct SmallResidentSlot : ResidentSlot {
     virtual void Release();
     virtual void Advance();
@@ -38,6 +41,7 @@ struct ResidentSlots {
     u8 field00[0x4C];
     ResidentSlot residents[39];
 };
+#endif
 
 struct ResidentInfo {
     u8 field00[0xC];
@@ -90,11 +94,11 @@ void LoadLivestockModelSlot(SmallResidentSlot* slot, s32 actor, s32 kind, s32 op
     MotionRequest request;
     if (!slot->active) {
         slot->id = actor;
-        SetLivestockEyeExpression(slot->expression, kind, 0);
+        SetLivestockEyeExpression(&slot->expression, kind, 0);
         slot->storage = AcquireLivestockModelStorage(gResidentManager);
         CreateLivestockModel(&slot->resources, actor - 49, kind, option, slot->storage);
         ResetMotionSequence(&slot->playback);
-        slot->childStorage = kind == 27 ? &residentChildModels[39] : NULL;
+        slot->SetChildStorage(kind == 27 ? &residentChildModels[39] : NULL);
         StartModelMotionSequence(&slot->playback, &slot->resources.model, GetMotionSlots(),
                     SelectLivestockMotion(&request, kind, 0, 0, 0), NULL);
         slot->resources.model->Pose()->flags = 0;
@@ -106,7 +110,7 @@ void LoadBirdModelSlot(SmallResidentSlot* slot, s32 kind) {
     MotionRequest request;
     if (!slot->active) {
         slot->id = 57;
-        SetPoultryEyeExpression(slot->expression, kind, 0);
+        SetPoultryEyeExpression(&slot->expression, kind, 0);
         slot->storage = AcquireBirdModelStorage(gResidentManager);
         CreatePoultryModel(&slot->resources, kind, slot->storage);
         ResetMotionSequence(&slot->playback);
@@ -128,7 +132,7 @@ void LoadDogModelSlot(SmallResidentSlot* slot, s32 actor) {
         actor = 40;
         break;
     }
-    SetPetOrWildAnimalEyeExpression(slot->expression, actor, 0);
+    SetPetOrWildAnimalEyeExpression(&slot->expression, actor, 0);
     slot->storage = GetDogModelStorage(gResidentManager, original);
     CreateCharacterModel(&slot->resources, actor, slot->storage);
     const MotionStep* motion = SelectActorMotion(&request, actor, 0, 0, 0);
@@ -167,7 +171,7 @@ void LoadCatModelSlot(LargeResidentSlot* slot, s32 actor) {
     MotionRequest request;
     if (!slot->active) {
         slot->id = actor;
-        InitializeCatFace(slot->expression, actor);
+        InitializeCatFace(&slot->expression, actor);
         slot->storage = GetCatModelStorage(gResidentManager, actor);
         CreateCharacterModel(&slot->resources, actor, slot->storage);
         ResetMotionSequence(&slot->playback);
@@ -210,7 +214,7 @@ static inline void StartResident(ResidentSlot* slot, s32 actor, const MotionStep
     slot->id = actor;
     slot->variant = -1;
     ResetMotionSequence(&slot->playback);
-    slot->childStorage = &residentChildModels[actor];
+    slot->SetChildStorage(&residentChildModels[actor]);
     StartModelMotionSequence(&slot->playback, &slot->resources.model, GetMotionSlots(), motion, &slot->face);
     slot->face.animation = slot->resources.animation;
     slot->resources.model->Pose()->flags = 0;

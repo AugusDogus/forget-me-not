@@ -5,7 +5,11 @@
 #include "game/Field.h"
 #include "game/FrameEvents.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#else
 extern void* gSaveGame;
+#endif
 
 Vec resourceNorth = axisNorth;
 Vec resourceSouth = axisSouth;
@@ -119,17 +123,29 @@ s32 MapResources::RoomVariant(s32 room) {
         }
         break;
     case 7:
+#ifdef AWL_HOST
+        if (gSaveGame->facility2) {
+#else
         if (Field<bool>(gSaveGame, 0x299A6)) {
+#endif
             room = 50;
         }
         break;
     case 10:
+#ifdef AWL_HOST
+        if (gSaveGame->facility1) {
+#else
         if (Field<bool>(gSaveGame, 0x299A5)) {
+#endif
             room = 51;
         }
         break;
     case 13:
+#ifdef AWL_HOST
+        if (gSaveGame->flag299AE) {
+#else
         if (Field<bool>(gSaveGame, 0x299AE)) {
+#endif
             room = 52;
         }
         break;
@@ -200,7 +216,11 @@ void MapResources::Open(const char* path, s32 kind) {
 }
 
 void MapResources::LoadAll() {
+#ifdef AWL_HOST
+    const char* ground = groundPaths[(u8)gSaveGame->facility0];
+#else
     const char* ground = groundPaths[(u8)Field<bool>(gSaveGame, 0x299A4)];
+#endif
     Open("maperase.col.arc", 6);
     Open("mapse.col.arc", 4);
     Open(ground, 10);
@@ -365,6 +385,7 @@ CollisionRecord* MapResources::RoomCollision(s32 room) {
     return 0;
 }
 
+#ifndef AWL_HOST
 struct BarnSave {
     u8 field00[0x123D0];
     Barn barn;
@@ -375,26 +396,43 @@ struct BarnSave {
 static inline const BarnSave* GetBarnSave() {
     return static_cast<const BarnSave*>(gSaveGame);
 }
+#endif
 
 void MapResources::SetupObjects() {
     unsigned int i;
+#ifdef AWL_HOST
+    const SaveGame* save = gSaveGame;
+#else
     const BarnSave* save = GetBarnSave();
+#endif
     for (i = 0; i < 8L; ++i) {
         MapObject& object = stalls[i];
         object.Bind(stallOrder[i] + 15, 1);
         object.Place(7);
+#ifdef AWL_HOST
+        object.enabled = save->barn.stalls[i].enabled;
+#else
         object.enabled = save->GetBarn().Enabled(i);
+#endif
     }
     for (u32 mode = 0; mode < 2; ++mode) {
         for (i = 0; i < 8L; ++i) {
             MapObject* object;
             (object = &stallStates[mode][i])->Bind(stallOrder[i] + (mode * 8 + 24), 1);
             object->Place(7);
+#ifdef AWL_HOST
+            const s8 active = save->barn.stalls[i].mode == (mode ? 1 : 0);
+#else
             const s8 active = save->GetBarn().Mode(i) == (mode ? 1 : 0);
+#endif
             object->enabled = active;
         }
     }
+#ifdef AWL_HOST
+    extraObject.enabled = save->flag299AE;
+#else
     extraObject.enabled = Field<u8>(save, 0x299AE);
+#endif
     extraObject.SetGroup(4);
     extraObject.Bind(23, 1);
     extraObject.Place(13);

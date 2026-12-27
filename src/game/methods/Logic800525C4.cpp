@@ -2,6 +2,12 @@
 #include "game/ObjectBoxStorage.h"
 #include "game/Memory.h"
 #include "game/Storage.h"
+#ifdef AWL_HOST
+#include "game/Ledger.h"
+typedef ReportStock ShipmentStock;
+#else
+typedef Stock ShipmentStock;
+#endif
 
 inline BoxInterface::~BoxInterface() {}
 
@@ -93,7 +99,7 @@ static inline s32 FindStockSlot(s32 item) {
     return -1;
 }
 
-static inline bool AddToStock(Stock* stock, s32 item, s32 quantity) {
+static inline bool AddToStock(ShipmentStock* stock, s32 item, s32 quantity) {
     s32 index = FindStockSlot(item);
     if (index == -1) {
         return false;
@@ -116,7 +122,7 @@ extern "C" bool HasShippableBoxItems(const BoxOwner* self) {
     return false;
 }
 
-extern "C" void TransferBoxItemsToStock(BoxOwner* self, Stock* stock) {
+extern "C" void TransferBoxItemsToStock(BoxOwner* self, ShipmentStock* stock) {
     u32 capacity = self->box->Capacity();
     for (s32 i = 0; i < capacity; ++i) {
         s32 item, quantity;

@@ -19,11 +19,33 @@ extern const u32 lbl_8034AD20;
 
 void ConfigureConsoleItem(ConsoleItem*, Agc*, u16, u16, u8, AgcFrame*);
 void SetConsoleItemMovement(ConsoleItem*, bool, f32);
+#ifdef AWL_HOST
+ConsoleItem* ConfigureConsoleItemFade(ConsoleItem*, bool, s32, f32, f32, bool);
+#else
 void ConfigureConsoleItemFade(ConsoleItem*, bool, s32, f32, f32, bool);
+#endif
 void ConfigureConsoleItemScaling(ConsoleItem*, bool, s32, f32, f32, bool);
 void SetConsoleItemSpinZ(ConsoleItem*, bool, s32);
 void SetConsoleItemSpinY(ConsoleItem*, bool, s32);
 }
+
+#ifdef AWL_HOST
+// Actions800E23B4.c uses the console byte offsets for these same fields.
+extern "C" void ConfigureConsoleItem(ConsoleItem* self, Agc* data, u16 root, u16 index, u8 frame,
+                                      AgcFrame* source) {
+    self->icon = data;
+    self->group.resource = data;
+    self->animation.resource = data;
+    self->group.Select(root, index);
+    self->animation.Select(root);
+    if (source) {
+        source->entry = source->resource->Frame(root, index, frame);
+        self->position.x = source->entry->x;
+        self->position.y = source->entry->y;
+    }
+    self->frame = frame;
+}
+#endif
 
 ConsoleItem::ConsoleItem(Agc* data, u16 root, u16 groupIndex, u8 selected, AgcFrame* source)
     : group(NULL), animation(NULL), rotation(iconRotation), angularStep(initialAngularStep),
@@ -31,6 +53,9 @@ ConsoleItem::ConsoleItem(Agc* data, u16 root, u16 groupIndex, u8 selected, AgcFr
       position(lbl_8034CDA0), target(lbl_8034CDA8), remaining(lbl_8034CDB0), icon(NULL),
       first(NULL), second(NULL), depth(500.0f), firstKind(3), secondKind(1), flags(0), rate(1.0f),
       alpha(0.0f), alphaStep(0.0f), fadeCounter(0), scaleCounter(0), frame(selected), active(false),
+#ifdef AWL_HOST
+      restore(false), repeat(false),
+#endif
       draw(this) {
     if (data) {
         ConfigureConsoleItem(this, data, root, groupIndex, selected, source);

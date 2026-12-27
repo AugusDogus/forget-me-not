@@ -2,6 +2,11 @@
 #include "game/FrameSelection.h"
 #include "wlp1/ToolShelf.h"
 
+#ifdef AWL_HOST
+static inline void PositionTools(ToolShelf* self, f32 scroll) {
+    PositionToolShelfContents(self, scroll);
+}
+#else
 struct ShelfFrame : ShelfFrameData {
     enum { FirstTool = 2, FirstArrow = FirstTool + ToolRack::Count, FirstTab = FirstArrow + 2 };
 
@@ -48,6 +53,7 @@ static inline void PositionTools(ToolShelf* self, f32 scroll) {
     }
 }
 
+#endif
 extern "C" void UpdateToolShelfScroll(ToolShelf* self) {
     f32 remaining = self->remaining;
     f32 step = 0.0f;

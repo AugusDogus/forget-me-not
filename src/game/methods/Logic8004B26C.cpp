@@ -1,5 +1,8 @@
 #include "game/Item.h"
 #include "game/PlayerStatus.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
 
 extern "C" {
 void GetNextAlarmTime(void*, GameTime*);
@@ -14,7 +17,9 @@ extern s32 lbl_80346A7C;
 extern s32 lbl_80346A80;
 extern s32 lbl_80346A84;
 extern s32 lbl_80346A88;
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 }
 
 inline void PlayerStatus::ResetTimers() {
@@ -113,7 +118,11 @@ void ApplyItemMoodEffect(PlayerStatus* self, s32 item) {
 void ScheduleTimedPlayerSleep(PlayerStatus* self) {
     GameTime elapsed;
     CopyCurrentGameTime(&self->sleepTime);
+#ifdef AWL_HOST
+    GetNextAlarmTime(&gSaveGame->calendar, &self->wakeTime);
+#else
     GetNextAlarmTime(gSaveGame + 0x27DDC, &self->wakeTime);
+#endif
     elapsed = self->wakeTime - self->sleepTime;
     self->dreamFrames = CalculateDreamFrames(self, elapsed.TotalMinutes() * 60);
     self->dreamType = GetPlayerDreamType(self);

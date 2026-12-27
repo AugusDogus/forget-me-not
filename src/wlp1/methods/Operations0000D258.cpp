@@ -1,6 +1,44 @@
 #include "game/Field.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "wlp1/StorageWindow.h"
+
+void StorageWindow::BeginInput() {
+    state = 3;
+}
+
+s32 StorageWindow::BeginUpdate(u32) {
+    bool draw = true;
+    UpdateAnimations();
+    switch (state) {
+    case 0:
+        FadeIn();
+        draw = false;
+        /* fallthrough */
+    case 1:
+        WaitFadeIn();
+        break;
+    case 2:
+        BeginInput();
+        /* fallthrough */
+    case 3:
+        UpdateInput();
+        break;
+    case 4:
+        FadeOut();
+        /* fallthrough */
+    case 5:
+        draw = !WaitFadeOut();
+        break;
+    default:
+        draw = false;
+        break;
+    }
+    if (draw) Register();
+    return 0;
+}
+#else
 extern "C" {
 s32 UpdateStorageWindow(void* self) {
     u32 value;
@@ -42,3 +80,4 @@ s32 UpdateStorageWindow(void* self) {
     return 0;
 }
 }
+#endif

@@ -8,6 +8,12 @@ void* operator new(size_t, void*);
 
 struct WaypointPath;
 
+#ifdef AWL_HOST
+typedef const Vec PathPoint;
+#else
+typedef Vec PathPoint;
+#endif
+
 struct PathCursor {
     virtual ~PathCursor();
     virtual void Start(Vec* position) = 0;
@@ -21,7 +27,7 @@ struct PathCursor {
     u32 index;
     Vec heading;
 
-    Vec* Target() const;
+    PathPoint* Target() const;
     void SkipReached(const Vec* position);
     bool AtLast() const;
     void Aim(const Vec& from, const Vec& to);
@@ -42,7 +48,7 @@ struct CurvedCursor : PathCursor {
     Vec Step(Vec* position);
     bool Finished(Vec* position);
     bool Snap();
-    void Segment(Vec** from, Vec** to);
+    void Segment(PathPoint** from, PathPoint** to);
     void UpdateHeading(Vec* position);
     bool Reached(Vec* position, Vec* next);
     Vec& NextDirection(Vec& out) const;
@@ -52,6 +58,10 @@ struct CurvedCursor : PathCursor {
     Vec start;
 };
 
+#ifdef AWL_HOST
+#include "game/WaypointPath.h"
+typedef char CurvedCursorFitsPath[sizeof(CurvedCursor) <= sizeof(((WaypointPath*)0)->storage) ? 1 : -1];
+#else
 struct WaypointPath {
     virtual ~WaypointPath();
     Vec* points;
@@ -63,12 +73,25 @@ struct WaypointPath {
     s32 field60;
     Vec field64;
 };
+#endif
 
 extern "C" {
 void SetWaypointPathMode(WaypointPath*, s32);
 WaypointPath* SetWaypointPathRoom(WaypointPath*, s32, const Vec*);
 bool HasWaypointData(const WaypointPath*);
 bool IsWaypointPathFinished(WaypointPath*);
+
+#ifdef AWL_HOST
+Vec* GetWaypointPathPosition(WaypointPath* self) { return &self->position; }
+
+f32 GetWaypointPathSpeed(const WaypointPath* self) { return self->speed; }
+
+u32 GetCurrentWaypointIndex(const WaypointPath* self) { return self->cursor->index; }
+
+const Vec* GetPathCursorHeading(const PathCursor* self) {
+    return HasWaypointData(self->path) ? &self->heading : &unitZ;
+}
+#endif
 
 void ResetWaypointPath(WaypointPath* path) {
     path->points = 0;
@@ -100,7 +123,7 @@ void AdvanceWaypointPath(WaypointPath* path, u32 frames) {
 }
 }
 
-inline Vec* PathCursor::Target() const {
+inline PathPoint* PathCursor::Target() const {
     return &path->points[index];
 }
 
@@ -108,11 +131,20 @@ inline bool PathCursor::AtLast() const {
     return HasWaypointData(path) && index >= path->count - 1;
 }
 
+#ifdef AWL_HOST
+extern "C" bool IsPathCursorAtLastWaypoint(const PathCursor* self) {
+    return self->AtLast();
+}
+#endif
+
 static inline bool SameXZ(const Vec& a, const Vec& b) {
     return a.x == b.x && a.z == b.z;
 }
 
 inline void PathCursor::SkipReached(const Vec* position) {
+#ifdef AWL_HOST
+    if (!HasWaypointData(path)) return;
+#endif
     while (true) {
         if (index >= path->count - 1) {
             return;
@@ -143,10 +175,15 @@ void CurvedCursor::Start(Vec* position) {
 
 bool CurvedCursor::Snap() {
     Vec closest;
-    Vec* from;
-    Vec* to;
+    PathPoint* from;
+    PathPoint* to;
     Segment(&from, &to);
+#ifdef AWL_HOST
+    Vec first = *from, last = *to;
+    ClosestPointXZ(&closest, &first, &last, &path->position);
+#else
     ClosestPointXZ(&closest, from, to, &path->position);
+#endif
     f32 x = closest.x - path->position.x;
     f32 z = closest.z - path->position.z;
     f32 distance = SquareRoot(x * x + z * z);
@@ -163,7 +200,7 @@ bool CurvedCursor::Snap() {
     return true;
 }
 
-void CurvedCursor::Segment(Vec** from, Vec** to) {
+void CurvedCursor::Segment(PathPoint** from, PathPoint** to) {
     if (index == 0) {
         *from = &start;
         *to = Target();
@@ -198,8 +235,12 @@ void StraightCursor::UpdateHeading(Vec* position) {
 
 Vec StraightCursor::Step(Vec* position) {
     // Interpolated steps only define X and Z. Callers sample terrain for Y.
+#ifdef AWL_HOST
+    Vec next = origin;
+#else
     Vec next;
-    Vec* target = Target();
+#endif
+    PathPoint* target = Target();
     UpdateHeading(position);
     f32 x = target->x - position->x;
     f32 z = target->z - position->z;

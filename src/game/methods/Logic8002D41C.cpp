@@ -10,7 +10,11 @@ struct CharacterResources {
     TexturePalette* extra;
     FrameArchive* animation;
     u32 field20;
+#ifdef AWL_HOST
+    GplInstance* field24;
+#else
     u32 field24;
+#endif
 
     void SetFace(const ArchiveSlot44& source) {
         eyes = source.eyes;
@@ -48,12 +52,29 @@ struct CharacterResources {
 };
 
 // Resource archives and their registration records form one BSS pool.
+#ifdef AWL_HOST
+// These are the slots populated by LoadCharacterDesignData, shared with
+// the character, pet, and variant loaders.
+extern "C" {
+extern ArchiveSlot44 characterModelData[76];
+extern ArchiveSlot44 lbl_802EC910[5];
+extern ArchiveSlot44 wildAnimalModels[5];
+extern ArchiveSlot34 animalModelSlots[11];
+extern ArchiveSlot44 lbl_802ECE3C[22];
+}
+static ArchiveSlot44 (&characters)[76] = characterModelData;
+static ArchiveSlot44 (&firstGroup)[5] = lbl_802EC910;
+static ArchiveSlot44 (&secondGroup)[5] = wildAnimalModels;
+static ArchiveSlot34 (&models)[11] = animalModelSlots;
+static ArchiveSlot44 (&extraModels)[22] = lbl_802ECE3C;
+#else
 static ArchiveSlot44 characters[76];
 static ArchiveSlot44 firstGroup[5];
 static ArchiveSlot44 secondGroup[5];
 static ArchiveSlot34 models[11];
 static TexturePalette* texturePalettes[3][3];
 static ArchiveSlot44 extraModels[22];
+#endif
 
 extern "C" {
 CharacterResources* AssignPetPalettes(CharacterResources*, s32, s32);

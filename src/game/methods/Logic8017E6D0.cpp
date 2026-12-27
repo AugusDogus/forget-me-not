@@ -3,6 +3,14 @@
 #include "game/Directions.h"
 #include "game/Memory.h"
 
+#ifdef AWL_HOST
+#include "game/WorldLighting.h"
+
+typedef LightCurve Curve;
+template <class T> static inline void Relocate(T*& offset, void* base) {
+    if (offset) offset = reinterpret_cast<T*>(static_cast<u8*>(base) + reinterpret_cast<size_t>(offset));
+}
+#else
 namespace {
 struct Curve {
     const void* data;
@@ -74,16 +82,27 @@ inline void Relocate(u32& offset, const void* base) {
     }
 }
 } // namespace
+#endif
 
 extern "C" {
+#ifdef AWL_HOST
+ScalarTrack* SetScalarTrackProgress(ScalarTrack*, f32);
+f32 SampleScalarTrack(ScalarTrack*);
+void SampleRotationTrack(RotationTrack*, Quaternion*);
+#else
 void SetScalarTrackProgress(Curve*, f32);
 f32 SampleScalarTrack(Curve*);
-void SampleColorTrack(Curve*, GXColor*);
 void SampleRotationTrack(Curve*, Quaternion*);
+#endif
+void SampleColorTrack(Curve*, GXColor*);
 void SetLightAttenuation(void*, f32, f32, f32, f32, f32, f32);
 void SetLightPosition(void*, f32, f32, f32);
 void SetLightDirection(void*, f32, f32, f32);
+#ifdef AWL_HOST
+void SetLightColor(void*, const GXColor*);
+#else
 void SetLightColor(void*, GXColor);
+#endif
 void ApplyLightAttenuation(LightAnimation*, void*);
 f64 cos(f64);
 
@@ -96,8 +115,13 @@ void RelocateFogData(FogData* data) {
         return;
     }
     data->relocated = 0xFFFFFFFF;
+#ifdef AWL_HOST
+    Relocate(data->start, data);
+    Relocate(data->end, data);
+#else
     data->start += (size_t)data;
     data->end += (size_t)data;
+#endif
 }
 
 void SampleFogAnimation(FogAnimation* self, GXColor* color, GXFogType* type, f32* start, f32* end,
@@ -132,7 +156,11 @@ void RelocateLightTable(LightTable* table) {
     }
     table->relocated = 0xFFFFFFFF;
     for (u32 i = 0; i < table->count; ++i) {
+#ifdef AWL_HOST
+        LightData* light = table->Entry(i);
+#else
         LightData* light = &table->lights[i];
+#endif
         Relocate(light->colorKeys, table);
         Relocate(light->angleKeys, table);
         Relocate(light->widthKeys, table);
@@ -154,7 +182,11 @@ void ApplyLightAnimation(LightAnimation* self, void* light) {
         color.b = self->data->color.b;
         color.a = self->data->color.a;
     }
+#ifdef AWL_HOST
+    SetLightColor(light, &color);
+#else
     SetLightColor(light, color);
+#endif
     f32 x = self->data->xKeys ? SampleScalarTrack(&self->x) : self->data->position.x;
     f32 y = self->data->yKeys ? SampleScalarTrack(&self->y) : self->data->position.y;
     f32 z = self->data->zKeys ? SampleScalarTrack(&self->z) : self->data->position.z;
@@ -218,6 +250,10 @@ void RelocateAmbientLightData(AmbientData* data) {
         return;
     }
     data->relocated = 0xFFFFFFFF;
+#ifdef AWL_HOST
+    Relocate(data->colorKeys, data);
+#else
     data->colorKeys += (size_t)data;
+#endif
 }
 }

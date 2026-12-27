@@ -113,7 +113,11 @@ s32 PlaySoundEffect(void* sound, s32 effect, s32 option);
 void FadeMapSoundVolume(void* audio, f32 volume, f32 seconds);
 }
 
+#ifdef AWL_HOST
+static const vu32* const busClock = &__OSBusClock;
+#else
 static const vu32* const busClock = reinterpret_cast<const vu32*>(0x800000F8);
+#endif
 
 static inline s64 Milliseconds() {
     return OSGetTime() / ((*busClock >> 2) / 1000);

@@ -3,6 +3,12 @@
 
 #include "dolphin/types.h"
 
+#ifdef AWL_HOST
+struct SavedDishes;
+typedef SavedDishes DishHistory;
+
+extern "C" void RecordCookedDish(s32 item, u32 amount);
+#else
 struct CookingSkill {
     void AddExperience(u32 amount);
 
@@ -18,5 +24,6 @@ struct DishHistory {
     u8 field00[8];
     s8 made[10];
 };
+#endif
 
 #endif

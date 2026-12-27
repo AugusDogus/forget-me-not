@@ -3,7 +3,11 @@
 #include "game/Field.h"
 #include "game/FrameEvents.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#else
 extern void* gSaveGame;
+#endif
 
 s8 households[][4] = {
     {-1, -1, -1, -1},
@@ -198,7 +202,11 @@ Vec RoomGroup::Direction() const {
 
 s32 RoomGroup::Household(s32 id) {
     bool married = gClock->Chapter() >= 1;
+#ifdef AWL_HOST
+    s32 spouse = gSaveGame->spouse;
+#else
     s32 spouse = Field<s32>(gSaveGame, 0x27E54);
+#endif
     switch (id) {
     case 1:
         if (married) {

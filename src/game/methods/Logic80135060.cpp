@@ -2,25 +2,57 @@
 #include "game/Directions.h"
 #include "game/Field.h"
 #include "game/Storage.h"
+#ifdef AWL_HOST
+#include "game/OrderList.inl"
+#include "game/OrderManager.h"
+#include "game/SaveGame.h"
+#endif
 
 extern "C" {
 extern void* gAnimalActors;
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 s32 FindCalfId(void*);
 s32 GetActorIdForAnimal(void*, s32);
 
 void SendAnimalSaleEvent(void*, s32 id) {
     if (id != -1) {
+#ifdef AWL_HOST
+        if (id == FindCalfId(&gSaveGame->animals)) {
+            gSaveGame->calfAreaActive = false;
+            gSaveGame->calfFeedPending = false;
+        }
+#else
         if (id == FindCalfId(gSaveGame + 0x27E60)) {
             gSaveGame[0x299AF] = 0;
             gSaveGame[0x299B0] = 0;
         }
+#endif
         AnimalEvent event(0x7B5, 0x28, NULL, GetActorIdForAnimal(gAnimalActors, id), 0, origin, 0.0f);
         SendActorMessage(&event);
     }
 }
 }
 
+#ifdef AWL_HOST
+extern "C" {
+bool HasShipmentStock(void*) {
+    const ReportStock& stock = ActiveFarmOrder().stock;
+    return stock.HasCrops() || stock.HasProducts();
+}
+
+bool HasPendingAnimalPurchase(void*) { return ActiveFarmOrder().orders.HasPurchase(); }
+bool HasPendingBreedingOrder(void*) { return ActiveFarmOrder().orders.data.service.slot != -1; }
+
+bool HasPendingSupplyOrToolOrder(void*) {
+    const OrderList& orders = ActiveFarmOrder().orders;
+    return orders.HasSupplies() || orders.data.tools;
+}
+
+bool HasPendingFacilityOrder(void*) { return ActiveFarmOrder().orders.data.flags != 0; }
+}
+#else
 struct PendingStock {
     u8 prefix[4];
     Stock stock;
@@ -69,3 +101,4 @@ bool HasPendingFacilityOrder(void*) {
     return Field<u16>(ActiveOrder(), 0x2FC) != 0;
 }
 }
+#endif

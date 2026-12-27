@@ -63,6 +63,21 @@ struct InteractableActor : PositionedActor, ListNode<InteractableActor> {
     virtual ~InteractableActor();
 };
 
+#ifdef AWL_HOST
+struct InteractionTask : InteractableActor, Task {
+    s32 item;
+    s32 state;
+
+    InteractionTask(s32 id, s32 item, Vec* point, const Vec* facing, f32 radius, f32 angle);
+    ~InteractionTask();
+    virtual s32 BeginUpdate(u32);
+    virtual s32 Tick(u32);
+    virtual s32 EndUpdate(u32);
+    virtual s32 Receive(ItemMessage*);
+    virtual void GetTarget(TargetId*);
+};
+#endif
+
 template <s32 Id> struct FieldActor : InteractableActor, Task {
     s32 state;
 

@@ -4,6 +4,13 @@
 #include "game/RoomActors.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/OrderManager.h"
+#include "game/SaveGame.h"
+#include "game/Scene.h"
+
+struct MapItemRecord;
+#else
 struct EventSave {
     u8 prefix[0x1CC4];
     s32 heldItem;
@@ -24,28 +31,57 @@ struct AnimalEntry {
     s32 field04;
     s32 id;
 };
+#endif
 
 extern "C" {
+extern void* gCropField;
+#ifdef AWL_HOST
+bool CheckRequiredEventActors(u32, u32, u32, u32, u32);
+bool CheckEventRoomExclusions(u32, u32, u32, u32, u32, u32);
+AnimalRecord* GetCowRecordByIndex(AnimalData*, u32 index);
+s32 IsCalfKind(s32 kind);
+s32 IsYoungCattleKind(u32 kind);
+MapItemRecord* GetMapDropRecord(MapItemDataManager*, u32 index);
+#else
 extern u8* gSaveGame;
 extern void* gOrderManager;
-extern void* gCropField;
 extern void* gSceneController;
 
 bool CheckRequiredEventActors(s32, s32, s32, s32, s32);
 bool CheckEventRoomExclusions(s32, s32, s32, s32, s32, bool);
-// ProduceId returns the sign-extended 16-bit value in this call.
-s32 GetCropProduceId(const CropItem&);
-s32 CheckCoopOrderCapacity(s32* used);
 bool MeetsPartnerAffectionThreshold(const void* self, s32 level);
 AnimalEntry* GetCowRecordByIndex(void* animals, s32 index);
 bool IsCalfKind(s32 kind);
 bool IsYoungCattleKind(s32 kind);
 void* GetMapDropRecord(void* items, u32 index);
+#endif
+// ProduceId returns the sign-extended 16-bit value in this call.
+CropItemShort GetCropProduceId(const CropItem&);
+s32 CheckCoopOrderCapacity(s32* used);
 bool HasOrderNoticeFlag(void* orders, s32 index);
 bool IsAnimalSaleWindowOpen(void* orders);
 bool HasCrowdedCrops(void*);
 }
 
+#ifdef AWL_HOST
+static inline bool CheckLevel(const SaveGame* save, s32 actor, s32 level) {
+    const s32* counters = save->eventFlags.counters;
+    return !counters[66] && !counters[67] &&
+           MeetsPartnerAffectionThreshold(&save->partnerAffection[actor], level);
+}
+
+static inline bool FlagSet(const SaveGame* save, s32 flag) {
+    return save->eventFlags.story.Test(flag);
+}
+
+static inline bool IsTransition(SaveGame* save) {
+    s32 previous = save->eventFlags.counters[66];
+    s32 current = save->eventFlags.counters[67];
+    if (!previous || current == previous || current < 1 || current > 3) return false;
+    // Partner choices 1, 2 and 3 correspond to actors 4, 3 and 2.
+    return SavedResident(save, 5 - current)->taskType != 1;
+}
+#else
 static inline bool CheckLevel(u8* save, s32 actor, s32 level) {
     if (Field<s32>(save, 0x122A0)) {
         return false;
@@ -89,20 +125,31 @@ static inline bool IsTransition(EventSave* data, u8* save) {
 static inline void* GetAnimals(u8* save) {
     return save + 0x27E60;
 }
+#endif
 
 static inline void* GameOrders() {
     return gOrderManager;
 }
 
+#ifdef AWL_HOST
+static inline bool HoldsSecondGenerationProduce(const SaveGame* data) {
+    s32 item = data->player.item;
+#else
 static inline bool HoldsSecondGenerationProduce(EventSave* data) {
     s32 item = data->heldItem;
+#endif
     CropItem crop(item);
     return item == GetCropProduceId(crop) && crop.record->generation == 2;
 }
 
 extern "C" bool CheckEventSpecificConditions(s32 condition) {
+#ifdef AWL_HOST
+    SaveGame* save = gSaveGame;
+    SaveGame* data = save;
+#else
     EventSave* data = reinterpret_cast<EventSave*>(gSaveGame + 0x10000);
     u8* save = gSaveGame;
+#endif
     switch (condition) {
     case 308:
         return HoldsSecondGenerationProduce(data);
@@ -114,6 +161,24 @@ extern "C" bool CheckEventSpecificConditions(s32 condition) {
         return false;
     }
     case 334:
+#ifdef AWL_HOST
+        return SavedResident(save, 7)->dailySchedule <= 7;
+    case 6:
+        return IsTransition(save);
+    case 104:
+    case 153:
+        if (!CheckEventRoomExclusions(5, 0, save->spouse, -1, -1, false)) return false;
+        goto checkResident;
+    case 203:
+        if (!CheckEventRoomExclusions(6, 0, save->spouse, -1, -1, false)) return false;
+        // fall through
+    case 253:
+    checkResident:
+        return SavedResident(save, 1)->taskType != 1;
+    case 32:
+        if (CheckRequiredEventActors(31, 0, 9, -1, -1)) {
+            switch (SavedResident(save, 9)->dailySchedule) {
+#else
         switch (Field<u8>(SavedResident(save, 7), 0x24)) {
         case 0:
         case 1:
@@ -145,6 +210,7 @@ extern "C" bool CheckEventSpecificConditions(s32 condition) {
     case 32:
         if (CheckRequiredEventActors(31, 0, 9, -1, -1)) {
             switch (Field<u8>(SavedResident(save, 9), 0x24)) {
+#endif
             case 0:
             case 2:
                 return true;
@@ -154,6 +220,14 @@ extern "C" bool CheckEventSpecificConditions(s32 condition) {
     case 358:
         return roomActors->AtLocation(14, 165);
     case 363:
+#ifdef AWL_HOST
+        if (!CheckEventRoomExclusions(10, 0, save->spouse, -1, -1, false)) return false;
+        // fall through
+    case 379:
+        return !save->foodStock.Empty();
+    case 375: {
+        AnimalData* animals = &save->animals;
+#else
         if (!CheckEventRoomExclusions(10, 0, Field<s32>(save, 0x27E54), -1, -1, false)) {
             return false;
         }
@@ -162,12 +236,19 @@ extern "C" bool CheckEventSpecificConditions(s32 condition) {
         return !Field<Method0<4, 0x10, bool> >(save, 0x14A8).Invoke();
     case 375: {
         void* animals = GetAnimals(save);
+#endif
         u32 i = 0;
         u32 count = 0;
         for (; i < 8; ++i) {
+#ifdef AWL_HOST
+            AnimalRecord* animal = GetCowRecordByIndex(animals, i);
+            if (animal && !IsCalfKind(animal->kind) && !IsYoungCattleKind(animal->kind) &&
+                save->rooms[animal->id] == 1) {
+#else
             AnimalEntry* animal = GetCowRecordByIndex(animals, i);
             if (animal && !IsCalfKind(animal->kind) && !IsYoungCattleKind(animal->kind) &&
                 reinterpret_cast<const ActorRooms*>(save)->rooms[animal->id] == 1) {
+#endif
                 if (++count >= 2) {
                     return true;
                 }
@@ -178,7 +259,11 @@ extern "C" bool CheckEventSpecificConditions(s32 condition) {
     case 380: {
         u32 count = 0;
         u32 i;
+#ifdef AWL_HOST
+        MapItemDataManager* items = &save->mapItems;
+#else
         void* items = save + 0x27E58;
+#endif
         for (i = 0; i < 24; ++i) {
             if (GetMapDropRecord(items, i)) {
                 if (++count >= 2) {
@@ -252,7 +337,11 @@ extern "C" bool CheckEventSpecificConditions(s32 condition) {
         return false;
     }
     case 325:
+#ifdef AWL_HOST
+        switch (gSceneController->lastMode) {
+#else
         switch (Field<s32>(gSceneController, 0x6C)) {
+#endif
         case 3:
         case 7:
         case 8:
@@ -276,7 +365,11 @@ extern "C" bool CheckEventSpecificConditions(s32 condition) {
     case 336:
         return HasCrowdedCrops(gCropField);
     case 57:
+#ifdef AWL_HOST
+        return CheckRequiredEventActors(4, 3, save->spouse, -1, -1);
+#else
         return CheckRequiredEventActors(4, 3, Field<s32>(save, 0x27E54), -1, -1);
+#endif
     case 316:
         return IsAnimalSaleWindowOpen(gOrderManager);
     }

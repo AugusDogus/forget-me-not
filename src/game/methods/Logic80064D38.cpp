@@ -2,6 +2,43 @@
 #include "game/RoomActors.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentBehavior.h"
+#include "game/SaveGame.h"
+
+extern "C" {
+bool IsResidentMoodLow(Resident*);
+bool IsResidentActivityScoreHigh(const Resident*);
+bool IsResidentActivityScoreLow(const Resident*);
+
+bool CheckResidentMotionCondition(ResidentMode* self, u32 condition) {
+    Resident* resident = self->resident;
+    const ChildStats* stats = &gSaveGame->childStats;
+    const CollectionBox& box = gSaveGame->collectionBox;
+    switch (condition) {
+    case 0: return true;
+    case 1: return resident->id == gSaveGame->spouse;
+    case 2: return IsResidentMoodLow(resident);
+    case 3: return !IsResidentMoodLow(resident) && IsResidentActivityScoreHigh(resident);
+    case 4: return IsResidentActivityScoreLow(resident);
+    case 5: return IsChildSkillAbilityHigh(stats, ChildStats::Athletics);
+    case 6: return IsChildSkillInterestHigh(stats, ChildStats::Ranching);
+    case 7: return IsChildSkillInterestHigh(stats, ChildStats::Farming);
+    case 8: return !IsResidentMoodLow(resident) && IsChildSkillInterestHigh(stats, ChildStats::Music);
+    case 9: return IsChildSkillInterestHigh(stats, ChildStats::Art);
+    case 10: return !IsResidentMoodLow(resident) && IsChildSkillInterestHigh(stats, ChildStats::Athletics);
+    case 11: return IsChildSkillInterestHigh(stats, ChildStats::Scholarship);
+    case 12: return box.HasItem(0x45A) || box.HasItem(0x45B) || box.HasItem(0x45C) || box.HasItem(0x45D);
+    case 13: return box.HasItem(0x466) || box.HasItem(0x467);
+    case 14: return box.HasItem(0x459);
+    case 15: return box.HasItem(0x468);
+    case 16: return gSaveGame->refrigerator.Empty();
+    case 17: return !gSaveGame->refrigerator.Empty();
+    default: return false;
+    }
+}
+}
+#else
 extern "C" {
 ResidentSave* GetResidentSave(Resident*);
 bool IsResidentMoodLow(Resident*);
@@ -72,3 +109,4 @@ bool CheckResidentMotionCondition(void* self, u32 condition) {
     }
 }
 }
+#endif

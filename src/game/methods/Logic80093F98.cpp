@@ -2,13 +2,22 @@
 #include "game/CropItem.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/states/ObjectFarm.h"
+
+typedef ObjectFarm CropPlot;
+typedef CropGraphic CropDisplay;
+typedef CropSave CropRecordState;
+typedef LayerMask CropLayerMask;
+typedef FruitMask CropFruitMask;
+#else
 struct CropRecordState {
     u8 fields[4];
     s16 seed;
     u8 fields06[0x24 - 6];
     PriorityMask flags;
 
-    bool SetFlag(u32 bit, bool value) {
+    bool Assign(u32 bit, bool value) {
         flags[bit].value = value;
         return flags[bit].value != 0;
     }
@@ -109,19 +118,25 @@ struct CropDisplay : CropDisplayBase {
 
 struct CropPlot {
     u8 fields[0x70];
-    void* soil;
+    void* plot;
     u8 fields74[0xAC - 0x74];
-    CropDisplay model;
-    u8 fields22C[9];
-    u8 state;
-    u8 fields236[0x250 - 0x236];
-    bool active;
+    CropDisplay visual;
+    struct {
+        u8 fields22C[9];
+        u8 state;
+    } ground;
+    struct {
+        u8 fields236[0x250 - 0x236];
+        bool enabled;
+    } collision;
 
     void Activate() {
-        state = 2;
-        active = true;
+        ground.state = 2;
+        collision.enabled = true;
     }
 };
+
+#endif
 
 extern "C" {
 CropRecordState* GetCropActorSave(CropPlot*);
@@ -135,21 +150,23 @@ u8 SetTilledPlotDays(CropRecordState*, s32);
 void ResetCropGraphic(CropDisplay*);
 }
 
+#ifndef AWL_HOST
 CropDisplay::~CropDisplay() {
     ResetCropGraphic(this);
 }
+#endif
 
 extern "C" {
 void EnterUntilledPlot(CropPlot* plot, bool restore) {
     if (!restore) {
         CropRecordState* crop = GetCropActorSave(plot);
-        crop->SetFlag(0, false);
-        crop->SetFlag(3, false);
+        crop->Assign(0, false);
+        crop->Assign(3, false);
         ResetCropGrowth(crop);
     }
-    ResetCropGraphic(&plot->model);
-    plot->state = 0;
-    plot->active = false;
+    ResetCropGraphic(&plot->visual);
+    plot->ground.state = 0;
+    plot->collision.enabled = false;
 }
 
 void EnterTilledPlot(CropPlot* plot, bool restore) {
@@ -157,13 +174,13 @@ void EnterTilledPlot(CropPlot* plot, bool restore) {
     if (!restore) {
         SetFarmPlotSeed(plot, 0);
         SetTilledPlotDays(crop, 0);
-        crop->SetFlag(3, false);
+        crop->Assign(3, false);
         ResetCropGrowth(crop);
     }
-    ResetCropGraphic(&plot->model);
+    ResetCropGraphic(&plot->visual);
     const u8 enabled = crop->flags.Get(0) != 0;
-    plot->state = enabled ? 3 : 1;
-    plot->active = false;
+    plot->ground.state = enabled ? 3 : 1;
+    plot->collision.enabled = false;
 }
 
 void EnterFoliageCropSeedStage(CropPlot* plot, bool restore) {
@@ -171,26 +188,26 @@ void EnterFoliageCropSeedStage(CropPlot* plot, bool restore) {
     CropItem item(crop->seed);
     if (!restore) {
         SetCropGrowthStage(crop, 0);
-        crop->SetFlag(0, false);
-        crop->SetFlag(3, false);
-        crop->SetFlag(2, false);
-        if (!CanCropGrowOnPlot(plot->soil, item)) {
+        crop->Assign(0, false);
+        crop->Assign(3, false);
+        crop->Assign(2, false);
+        if (!CanCropGrowOnPlot(plot->plot, item)) {
             StartUnsuitableCropTimer(crop);
         }
     }
-    ResetCropGraphic(&plot->model);
+    ResetCropGraphic(&plot->visual);
     plot->Activate();
 }
 
 void EnterFoliageCropSproutStage(CropPlot* plot, bool restore) {
     CropRecordState* crop = GetCropActorSave(plot);
     if (!restore) {
-        crop->SetFlag(3, true);
+        crop->Assign(3, true);
         SetCropGrowthStage(crop, 1);
         CropItem item(crop->seed);
-        plot->model.SetCrop(item);
+        plot->visual.SetCrop(item);
     }
-    plot->model.SetStage(1);
+    plot->visual.SetStage(1);
     plot->Activate();
 }
 
@@ -199,7 +216,7 @@ void EnterFoliageCropGrowthStage2(CropPlot* plot, bool restore) {
     if (!restore) {
         SetCropGrowthStage(crop, 2);
     }
-    plot->model.SetStage(2);
+    plot->visual.SetStage(2);
     plot->Activate();
 }
 
@@ -208,10 +225,10 @@ void EnterFoliageCropGrowthStage3(CropPlot* plot, bool restore) {
     if (!restore) {
         SetCropGrowthStage(crop, 3);
     }
-    plot->model.SetStage(3);
-    plot->state = 2;
+    plot->visual.SetStage(3);
+    plot->ground.state = 2;
     CheckCropTreeCrowding(plot);
-    plot->active = true;
+    plot->collision.enabled = true;
 }
 
 void EnterFoliageCropGrowthStage4(CropPlot* plot, bool restore) {
@@ -219,8 +236,8 @@ void EnterFoliageCropGrowthStage4(CropPlot* plot, bool restore) {
     if (!restore) {
         SetCropGrowthStage(crop, 4);
     }
-    plot->model.SetStage(4);
-    plot->model.SetLayers(CropLayerMask(true));
+    plot->visual.SetStage(4);
+    plot->visual.SetLayers(CropLayerMask(true));
     plot->Activate();
 }
 
@@ -229,8 +246,8 @@ void EnterUnripeFoliageCrop(CropPlot* plot, bool restore) {
     if (!restore) {
         SetCropGrowthStage(crop, 5);
     }
-    plot->model.SetStage(5);
-    plot->model.SetFruit(CropFruitMask(1));
+    plot->visual.SetStage(5);
+    plot->visual.SetFruit(CropFruitMask(1));
     plot->Activate();
 }
 
@@ -238,10 +255,10 @@ void EnterRipeFoliageCrop(CropPlot* plot, bool restore) {
     CropRecordState* crop = GetCropActorSave(plot);
     if (!restore) {
         SetCropGrowthStage(crop, 6);
-        crop->SetFlag(2, true);
+        crop->Assign(2, true);
     }
-    plot->model.SetStage(5);
-    plot->model.SetFruit(CropFruitMask(crop->FruitValue()));
+    plot->visual.SetStage(5);
+    plot->visual.SetFruit(CropFruitMask(crop->FruitValue()));
     plot->Activate();
 }
 
@@ -250,8 +267,8 @@ void EnterLateFoliageCropStage(CropPlot* plot, bool restore) {
     if (!restore) {
         SetCropGrowthStage(crop, 7);
     }
-    plot->model.SetStage(6);
-    plot->model.SetFruit(CropFruitMask(crop->FruitValue()));
+    plot->visual.SetStage(6);
+    plot->visual.SetFruit(CropFruitMask(crop->FruitValue()));
     plot->Activate();
 }
 
@@ -259,10 +276,10 @@ void EnterFinalFoliageCropStage(CropPlot* plot, bool restore) {
     CropRecordState* crop = GetCropActorSave(plot);
     if (!restore) {
         SetCropGrowthStage(crop, 8);
-        crop->SetFlag(2, false);
+        crop->Assign(2, false);
     }
-    plot->model.SetStage(7);
-    plot->model.SetFruit(CropFruitMask(0));
+    plot->visual.SetStage(7);
+    plot->visual.SetFruit(CropFruitMask(0));
     plot->Activate();
 }
 
@@ -270,14 +287,14 @@ void EnterRootCropSeedStage(CropPlot* plot, bool restore) {
     if (!restore) {
         CropRecordState* crop = GetCropActorSave(plot);
         SetCropGrowthStage(crop, 0);
-        crop->SetFlag(0, false);
-        crop->SetFlag(2, false);
-        crop->SetFlag(3, false);
-        if (!CanCropGrowOnPlot(plot->soil, CropItem(crop->seed))) {
+        crop->Assign(0, false);
+        crop->Assign(2, false);
+        crop->Assign(3, false);
+        if (!CanCropGrowOnPlot(plot->plot, CropItem(crop->seed))) {
             StartUnsuitableCropTimer(crop);
         }
     }
-    ResetCropGraphic(&plot->model);
+    ResetCropGraphic(&plot->visual);
     plot->Activate();
 }
 
@@ -285,11 +302,11 @@ void EnterRootCropSproutStage(CropPlot* plot, bool restore) {
     CropRecordState* crop = GetCropActorSave(plot);
     if (!restore) {
         SetCropGrowthStage(crop, 1);
-        crop->SetFlag(3, true);
+        crop->Assign(3, true);
         CropItem item(crop->seed);
-        plot->model.SetCrop(item);
+        plot->visual.SetCrop(item);
     }
-    plot->model.SetStage(1);
+    plot->visual.SetStage(1);
     plot->Activate();
 }
 

@@ -5,6 +5,10 @@
 #include "game/FrameEvents.h"
 #include "dolphin/mtx.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+extern "C" void ChangeResidentActivity(Resident*, s32);
+#else
 struct SavedPositions {
     u8 field00[0x29C78];
     Vec positions[65];
@@ -12,24 +16,42 @@ struct SavedPositions {
     s32 rooms[65];
 };
 
+#endif
+
 extern "C" {
+#ifndef AWL_HOST
 extern SavedPositions* gSaveGame;
+#endif
 
 void SetResidentHeading(Resident* self, const Vec& heading) {
+#ifdef AWL_HOST
+    self->direction = heading;
+    gSaveGame->directions[self->id] = heading;
+#else
     CopyVector(&Field<Vec>(self, 0x58), &heading);
     SavedPositions* save = gSaveGame;
     s32 id = self->id;
     save->headings[id].x = heading.x;
     save->headings[id].y = heading.y;
     save->headings[id].z = heading.z;
+#endif
 }
 
 bool IsActorNearResident(const Resident* self, s32 other) {
+#ifdef AWL_HOST
+    if (other < 0 || other >= 65) return false;
+    SaveGame* save = gSaveGame;
+#else
     SavedPositions* save = gSaveGame;
+#endif
     if (other != -1 && save->rooms[other] == self->room) {
         const Vec& saved = save->positions[other];
         Vec target = saved;
+#ifdef AWL_HOST
+        Vec current = self->position;
+#else
         Vec current = Field<Vec>(self, 0x4C);
+#endif
         current.y = 0.0f;
         target.y = 0.0f;
         return PSVECSquareDistance(&target, &current) <= 4.0f;
@@ -61,16 +83,29 @@ struct ResidentLocations {
 
 extern "C" {
 TravelSave* GetResidentSave(Resident*);
+#ifdef AWL_HOST
+const s32* GetResidentActivity(Resident*);
+#else
 const s32* GetResidentActivity(const Resident*);
+#endif
 s32 ChooseUnscheduledResidentLocation(Resident*);
+#ifndef AWL_HOST
 s32* ReplaceResidentTask(s32, void*, Resident*);
 s8 SetSavedResidentTaskType(TravelSave*, s32);
 u8 SetResidentScheduleStep(TravelSave*, u32);
 s32 SetResidentLocation(TravelSave*, s32);
+#else
+u8 SetResidentScheduleStep(TravelSave*, u8);
+s16 SetResidentLocation(TravelSave*, s16);
+#endif
 
 static inline void UpdateAction(Resident* self) {
+#ifdef AWL_HOST
+    ChangeResidentActivity(self, 3);
+#else
     s32* action = ReplaceResidentTask(3, &Field<u8>(self, 0x178), self);
     SetSavedResidentTaskType(GetResidentSave(self), *action);
+#endif
 }
 
 static inline u32 DailySchedule(const TravelSave* save) {
@@ -138,6 +173,9 @@ s32 GetResidentSchedulePhase(Resident* self) {
         s32 action = *GetResidentActivity(self);
         bool early = action == 3 || action == 6;
         u32 index = save->ScheduleStep();
+#ifdef AWL_HOST
+        if (index >= schedule.Count()) return 0;
+#endif
         GameTime now = *gClock;
         GameTime base = ScheduleStart(save);
         GameTime previous = base;
@@ -167,27 +205,39 @@ struct ItemGroups;
 
 extern "C" {
 extern ItemGroups* gItemGroups;
+#ifdef AWL_HOST
+u8 FindNearestActorTarget(ItemGroups*, s32*, s32*, TargetId*, Vec*, Vec*, s32*, s32, u32, const Vec*, const Vec*,
+#else
 u8 FindNearestActorTarget(ItemGroups*, s32*, s32*, void*, Vec*, Vec*, s32*, s32, u32, const Vec*, const Vec*,
+#endif
                f32, f32, f32);
 s32 ResolveActorSlot(s32);
 
 s32 FindResidentInteractionTarget(const Resident* self) {
     s32 actor = 0;
     if (FindNearestActorTarget(gItemGroups, &actor, NULL, NULL, NULL, NULL, NULL,
+#ifdef AWL_HOST
+                    self->group, 0, &self->position, &self->direction, 2.443461f, 0.3f, 2.0f)) {
+#else
                     Field<s32>(Field<void*>(self, 0x14), 0xC), 0, &Field<Vec>(self, 0x4C),
                     &Field<Vec>(self, 0x58), 2.443461f, 0.3f, 2.0f)) {
+#endif
         return ResolveActorSlot(actor);
     }
     return -1;
 }
 }
 
+#ifdef AWL_HOST
+typedef ResidentPlaybackMode ResidentMode;
+#else
 struct ResidentMode {
     s32 mode;
     s32 variant;
     f32 time;
     s32 flags;
 };
+#endif
 
 extern "C" {
 void ApplyResidentMotionMode(Resident*, const ResidentMode&, s32);
@@ -195,11 +245,19 @@ ResidentMode BuildResidentStateMotionMode(const ResidentMode&, s32);
 ResidentMode BuildResidentModeWithSpeed(const ResidentMode&, f32);
 
 void PlayResidentStateMotion(Resident* self, s32 variant, s32 flags) {
+#ifdef AWL_HOST
+    ApplyResidentMotionMode(self, BuildResidentStateMotionMode(*self, variant), flags);
+#else
     ApplyResidentMotionMode(self, BuildResidentStateMotionMode(Field<ResidentMode>(self, 0x120), variant), flags);
+#endif
 }
 
 void PlayResidentStateMotionAtSpeed(Resident* self, s32 variant, s32 flags, f32 time) {
+#ifdef AWL_HOST
+    ApplyResidentMotionMode(self, BuildResidentModeWithSpeed(BuildResidentStateMotionMode(*self, variant), time),
+#else
     ApplyResidentMotionMode(self, BuildResidentModeWithSpeed(BuildResidentStateMotionMode(Field<ResidentMode>(self, 0x120), variant), time),
+#endif
                 flags);
 }
 }

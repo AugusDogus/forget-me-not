@@ -1,3 +1,19 @@
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+
+extern "C" s32 CheckAnimalSupplyOrder(s32 index, s32 amount, const Money* account, s32 ignorePrice) {
+    const SaveGame* save = gSaveGame;
+    const ItemBox& box = save->shelf;
+    s32 item = AnimalSupplyId(index);
+    if (!save->supplies.Depleted(index)) return 2;
+    if (!box.CanChange(item, 1)) return 3;
+    if (!box.HasSpace()) return 4;
+    u32 total = save->statement.orders.data.supplies[index] + box.Quantity(item);
+    if (total >= box.Limit()) return 5;
+    if (!ignorePrice && amount * static_cast<u16>(itemTable[item].price) * 10 > account->amount.value) return 6;
+    return 0;
+}
+#else
 #include "game/Field.h"
 #include "game/Item.h"
 #include "game/Singleton.h"
@@ -87,3 +103,4 @@ s32 CheckAnimalSupplyOrder(s32 index, s32 amount, void* account, s32 ignorePrice
 }
 }
 } // namespace SupplyOrders
+#endif

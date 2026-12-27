@@ -5,6 +5,10 @@
 #include "game/Item.h"
 #include "game/Memory.h"
 
+#ifdef AWL_HOST
+#include "game/MapItemEntity.h"
+typedef StoredDrop StoredItemData;
+#else
 struct StoredItemData {
     s32 id;
     s32 room;
@@ -28,6 +32,7 @@ struct StoredItem : MapItemActor, TaskLinks {
     virtual s32 Receive(ItemMessage*);
     static void operator delete(void* memory);
 };
+#endif
 
 extern "C" {
 extern void* gMapItemObjects;
@@ -44,7 +49,11 @@ void EnterStoredItemState(StoredItem*, s32);
 }
 
 StoredItem::StoredItem(StoredItemData* item)
+#ifdef AWL_HOST
+    : MapItemStates(ReserveMapDropActorId(gMapItemObjects, item->stamp)), data(item) {
+#else
     : MapItemActor(ReserveMapDropActorId(gMapItemObjects, item->slot)), data(item) {
+#endif
     Vec point;
     point.x = item->position.x;
     point.y = item->position.y;

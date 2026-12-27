@@ -3,12 +3,17 @@
 #include "game/Field.h"
 #include "game/Rucksack.h"
 #include "game/ToolRack.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
 
 static FileBuffer sceneBuffer;
 static ResourceArchive sceneArchive;
 
 extern "C" {
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 extern void* gOrderManager;
 void SettleChapterFarmOrders(void*);
 void UpdateToolRackUpgrades(ToolRack*);
@@ -18,9 +23,15 @@ void UpgradeChapterTools(u32 chapter) {
         return;
     }
     SettleChapterFarmOrders(gOrderManager);
+#ifdef AWL_HOST
+    gSaveGame->toolRack.UpdateUpgrades();
+    gSaveGame->rucksack.UpgradeTools();
+    s32& item = gSaveGame->player.item;
+#else
     UpdateToolRackUpgrades(&Field<ToolRack>(gSaveGame, 0x1550));
     Field<Rucksack>(gSaveGame, 0x50).UpgradeTools();
     s32& item = Field<s32>(gSaveGame, 0x11CC4);
+#endif
     switch (item) {
     case 0x4EE:
         item = 0x4F1;

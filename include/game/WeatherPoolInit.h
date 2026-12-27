@@ -3,7 +3,14 @@
 
 #include "game/WeatherParticles.h"
 
-template <> inline void ListNode<Particle>::Detach() {
+#ifdef AWL_HOST
+// Other weather units import these specializations by name even at -O2.
+#define WEATHER_POOL_INLINE inline __attribute__((used))
+#else
+#define WEATHER_POOL_INLINE inline
+#endif
+
+template <> WEATHER_POOL_INLINE void ListNode<Particle>::Detach() {
     ListNode* left = prev;
     ListNode* right = next;
     if (left) {
@@ -17,7 +24,7 @@ template <> inline void ListNode<Particle>::Detach() {
     owner = NULL;
 }
 
-template <> inline void ListNode<Particle>::InsertAfter(ListNode* node) {
+template <> WEATHER_POOL_INLINE void ListNode<Particle>::InsertAfter(ListNode* node) {
     if (owner) {
         Detach();
     }
@@ -31,7 +38,7 @@ template <> inline void ListNode<Particle>::InsertAfter(ListNode* node) {
     owner = node->owner;
 }
 
-template <> inline void IntrusiveList<Particle>::ClearLinks() {
+template <> WEATHER_POOL_INLINE void IntrusiveList<Particle>::ClearLinks() {
     Link* end = &tail;
     Link* item = head.next;
     while (item != end) {
@@ -39,5 +46,7 @@ template <> inline void IntrusiveList<Particle>::ClearLinks() {
         item = head.next;
     }
 }
+
+#undef WEATHER_POOL_INLINE
 
 #endif

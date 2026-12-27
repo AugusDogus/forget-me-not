@@ -1,6 +1,11 @@
 #include "game/Field.h"
 #include "game/Agc.h"
 #include "game/Task.h"
+#ifdef AWL_HOST
+#include "game/ListMenu.h"
+#include "game/MenuTab.h"
+#include "game/Spinner.h"
+#endif
 
 extern "C" void SetMenuTabPosition(void* self, const f32* position) {
     Field<f32>(self, 0x8) = position[0];
@@ -13,6 +18,19 @@ extern "C" void SetMenuTabPosition(void* self, const f32* position) {
 
 extern "C" void FinishAgcResourceDraw(Agc*);
 
+#ifdef AWL_HOST
+extern "C" void DrawSelectableMenuIcon(MenuTab* self) {
+    self->resource->ResetTexture();
+    self->group.Select(self->root, self->selected ? self->index + 1 : self->index);
+    self->group.Draw();
+    FinishAgcResourceDraw(self->resource);
+}
+
+extern "C" s32 DrawMenuTab(MenuDraw<MenuTab>* task, u32) {
+    DrawSelectableMenuIcon(task->owner);
+    return 0;
+}
+#else
 struct MenuIcon;
 
 struct MenuIconDraw : DrawTask {
@@ -45,11 +63,44 @@ extern "C" s32 DrawMenuTab(MenuIconDraw* task, u32) {
     task->icon->Draw();
     return 0;
 }
+#endif
 
 extern "C" {
 s32 PlaySoundEffect(u8*, s32, s32);
 extern u8* gSoundManager;
 
+#ifdef AWL_HOST
+s32 HandleSpinnerInput(Spinner* self, u32 repeat, u32 pressed) {
+    if (!self->enabled) return 0;
+    if (pressed & (0x100 | 0x200)) {
+        const bool confirm = (pressed & 0x100) != 0;
+        self->enabled = false;
+        PlaySoundEffect(gSoundManager, confirm ? 3 : 2, 0);
+        return confirm ? 3 : 4;
+    }
+    if (repeat & (0x10000 | 8)) {
+        if (self->selected + 1 < self->count) ++self->selected;
+    } else if (repeat & (0x20000 | 4)) {
+        if (self->selected > 0) --self->selected;
+    } else {
+        return 1;
+    }
+    PlaySoundEffect(gSoundManager, 1, 0);
+    return 2;
+}
+
+s32 DrawOutlinedText(MenuRenderer*, const u8*, u32, u32, u32);
+
+s32 DrawSpinnerSelection(MenuDrawTask<Spinner, 1>* task, u32) {
+    Spinner* menu = task->owner;
+    if (menu->enabled) {
+        menu->renderer.SetDepth(menu->depth);
+        menu->renderer.SetPosition(menu->position.x, menu->position.y);
+        DrawOutlinedText(&menu->renderer, GetTextBufferData(&menu->options[menu->selected]), 0, 0, 0);
+    }
+    return 0;
+}
+#else
 static inline void MoveSelection(void* self, s32 delta) {
     s32& index = Field<s32>(self, 0x20);
     index += delta;
@@ -106,7 +157,34 @@ s32 DrawSpinnerSelection(void* self) {
     }
     return 0;
 }
+#endif
 
+#ifdef AWL_HOST
+void UpdateAgcWindowTransition(LabelFrame*);
+
+s32 HandleListMenuInput(ListMenu* self, u32 repeat, u32 pressed) {
+    enum { Up = 0x10000 | 8, Down = 0x20000 | 4 };
+    if (!self->active || !self->hasValues || self->count <= 0) return 0;
+    s32 result = 1;
+    if (!self->flag) {
+        if (pressed & (0x100 | 0x200)) {
+            const bool confirm = (pressed & 0x100) != 0;
+            PlaySoundEffect(gSoundManager, confirm ? 3 : 2, 0);
+            CloseListMenu(self);
+            return confirm ? 3 : 4;
+        }
+        if (repeat & (Up | Down)) {
+            self->selected += (repeat & Up) ? -1 : 1;
+            if (self->selected < 0) self->selected = 0;
+            if (self->selected >= self->count) self->selected = self->count - 1;
+            PlaySoundEffect(gSoundManager, 1, 0);
+            result = 2;
+        }
+    }
+    UpdateAgcWindowTransition(&self->box);
+    return result;
+}
+#else
 void CloseAgcWindowImmediately(u8*);
 void UpdateAgcWindowTransition(void*);
 
@@ -158,4 +236,5 @@ s32 HandleListMenuInput(u8* self, u32 repeat, u32 pressed) {
     }
     return result;
 }
+#endif
 }

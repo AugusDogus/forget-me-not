@@ -250,19 +250,23 @@ extern "C" void ReadEventArgs(CommandStack* stack, s32 command, EventArgs* out) 
     for (; i >= 0; --i, arg -= sizeof(EventArgType)) {
         switch (*reinterpret_cast<const EventArgType*>(arg)) {
         case Number:
-            out->values[i].integer = stack->words[stack->depth] >> stack->shift;
-            stack->Pop();
+            out->values[i].integer = stack->stack[stack->depth] >> stack->shift;
+            stack->Drop();
             break;
         case Real:
             out->values[i].number =
-                static_cast<f32>(stack->words[stack->depth]) / (1 << stack->shift);
-            stack->Pop();
+                static_cast<f32>(stack->stack[stack->depth]) / (1 << stack->shift);
+            stack->Drop();
             break;
         case Text: {
-            u32 index = stack->words[stack->depth] >> stack->shift;
+            u32 index = stack->stack[stack->depth] >> stack->shift;
             out->values[i].string =
-                index <= stack->lastString ? stack->text + stack->offsets[index] : "Error";
-            stack->Pop();
+#ifdef AWL_HOST
+                index < stack->stringCount ? stack->stringData + stack->stringOffsets[index] : "Error";
+#else
+                index <= stack->stringCount ? stack->stringData + stack->stringOffsets[index] : "Error";
+#endif
+            stack->Drop();
             break;
         }
         case Unused:

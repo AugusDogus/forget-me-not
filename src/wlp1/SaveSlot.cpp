@@ -2,6 +2,9 @@
 #include "game/Memory.h"
 #include "game/SavedNames.h"
 #include "wlp1/SaveSlot.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
 
 static inline s32 SlotSize(const SaveDataManager* self) {
     return self->size / SaveSlot::BlockSize * SaveSlot::BlockSize + SaveSlot::BlockSize;
@@ -10,14 +13,20 @@ static inline s32 SlotSize(const SaveDataManager* self) {
 extern "C" {
 void* memset(void*, int, size_t);
 void* memcpy(void*, const void*, size_t);
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 
 static inline void CopyHeader(const SaveDataManager* self, u8* data) {
     // WriteChecksum replaces the first word after the payload has been written.
     SaveSlot::Header header;
     SaveSlot::Name* dest;
     GameClock* clock;
+#ifdef AWL_HOST
+    const SavedNames* names = &gSaveGame->names;
+#else
     const SavedNames* names = reinterpret_cast<const SavedNames*>(gSaveGame + 0x11D00);
+#endif
     clock = gClock;
     memcpy(dest = header.names, GetSavedName(names, 0), sizeof(*dest));
     memcpy(dest + 1, GetSavedName(names, 3), sizeof(*dest));

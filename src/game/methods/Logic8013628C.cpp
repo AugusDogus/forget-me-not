@@ -1,3 +1,29 @@
+#ifdef AWL_HOST
+#include "game/FrameEvents.h"
+#include "game/OrderList.inl"
+#include "game/OrderManager.h"
+#include "game/SaveGame.h"
+
+extern "C" void SendAnimalSaleEvent(void*, s32);
+
+extern "C" void SettleChapterFarmOrders(OrderManager* self) {
+    SaveGame* save = gSaveGame;
+    DailyStatement order;
+    self->CollectShipment(order);
+    self->DeliverItems(order.orders, true);
+    save->orderSelection.Clear();
+    SendAnimalSaleEvent(self, order.orders.data.sale.slot);
+    order.stock.Add(self->orders.stock);
+    order.orders.Merge(self->orders.orders);
+    order.Update();
+    if (order.income > 0) {
+        save->money.amount.Set(save->money.amount.value + order.income);
+    }
+    save->ledger.ClearDays();
+    save->ledger.SetDate(gClock->Year() + 1, 0, 0);
+    save->ledger.RecordDay(&order.stock, &order.orders);
+}
+#else
 #include "game/AnimalEvent.h"
 #include "game/Directions.h"
 #include "game/FrameEvents.h"
@@ -201,3 +227,4 @@ void SettleChapterFarmOrders(OrderManager* self) {
     RecordLedgerDay(log, &order.stock, &order.details);
 }
 }
+#endif

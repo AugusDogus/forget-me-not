@@ -1,10 +1,19 @@
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+#include "game/LivestockRecord.h"
+#else
 #include "game/AnimalAction.h"
+#endif
 #include "game/AnimalData.h"
 #include "game/ReportRecord.h"
 #include "game/State.h"
 #include "game/SaveDataManager.h"
 #include "game/WeatherParticles.h"
 
+#ifdef AWL_HOST
+typedef CowController LargeAnimal;
+typedef FieldEvent Signal;
+#else
 struct LargeAnimalData {
     u8 field00[0x68];
     bool arrived;
@@ -23,6 +32,8 @@ struct LargeAnimal {
     LivestockGuide guide;
     u32 timer;
 };
+typedef StateEvent Signal;
+#endif
 
 struct AnimalActors;
 struct CropLedger;
@@ -73,12 +84,16 @@ void CheckCowGuideTurnDelay(LargeAnimal* self) {
 }
 
 void AdvanceCalfOfferOnArrival(LargeAnimal* self) {
+#ifdef AWL_HOST
+    if (self->animal->movement.arrived) {
+#else
     if (self->data->arrived) {
+#endif
         AdvanceLargeAnimalState(self);
     }
 }
 
-s32 EndCowMilkingOnCue(LargeAnimal* self, const StateEvent* event) {
+s32 EndCowMilkingOnCue(LargeAnimal* self, const Signal* event) {
     if (event->kind != 28) {
         return 3;
     }

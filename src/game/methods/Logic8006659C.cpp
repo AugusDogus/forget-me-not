@@ -3,6 +3,70 @@
 #include "game/Random.h"
 #include "game/RoomActors.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentTarget.h"
+#include "game/ResidentTargetActions.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+
+struct ActionState;
+extern "C" {
+extern u32 lbl_80346D94;
+s32 GetResidentModelVariant(Resident*);
+bool IsAnimalActorId(s32);
+bool IsResidentMoodHigh(Resident*);
+bool IsResidentMoodLow(Resident*);
+bool IsResidentActivityScoreHigh(const Resident*);
+bool IsResidentActivityScoreLow(const Resident*);
+s32 GetResidentVariantForMotionBank(ActionState*, s32);
+s32 GetResidentMotionBank(s32, s32);
+void ActivateResidentTargetAction(ResidentTargetAction*);
+void DeactivateResidentTargetAction(ResidentTargetAction*);
+}
+
+static bool MatchesTarget(Resident* actor, const ResidentTarget& target, u32 condition) {
+    switch (condition) {
+    case 1: return actor->id == 1 && target.id == gSaveGame->spouse;
+    case 2: return IsAnimalActorId(target.id) && IsResidentMoodHigh(actor);
+    case 3: return IsResidentMoodHigh(actor);
+    case 4: return IsResidentMoodLow(actor);
+    case 5: return IsResidentActivityScoreHigh(actor);
+    case 6: return IsResidentActivityScoreLow(actor);
+    case 7: return (target.flags & 2) != 0;
+    case 8: return target.id == 1;
+    default: return true;
+    }
+}
+
+Class_802A98BC::Class_802A98BC(Resident* actor, const ResidentTarget& value)
+    : ResidentAction(8, actor), target(value), mode(0), selected(0), active(true) {
+    const ResidentTargetActions::Actions& choices = residentTargetActions[RoomActors::Slot(actor->id)];
+    const u32 chapter = gClock->Chapter();
+    const s32 current = GetResidentModelVariant(actor);
+    u32 candidates[10];
+    u32 count = 0;
+    for (u32 i = 0; i < choices.ruleCount; ++i) {
+        const ResidentTargetActions::Rule& rule = choices.rules[i];
+        if (!(rule.chapters & (1U << chapter)) || !MatchesTarget(actor, target, rule.condition)) continue;
+        if (rule.variant >= 0) {
+            const s32 bank = GetResidentMotionBank(actor->id, rule.variant);
+            if (GetResidentVariantForMotionBank(NULL, bank) != current) continue;
+        }
+        if (count < 10) candidates[count++] = i;
+    }
+    const u32 start = lbl_80346D94;
+    if (count > start) selected = candidates[start + NextRandom() % (count - start)];
+    if (choices.ruleCount) {
+        const ResidentTargetActions::Rule& rule = choices.rules[selected];
+        first.maximum = rule.firstDuration;
+        mode = rule.mode;
+        second.maximum = rule.secondDuration;
+    }
+    if (target.flags & 4) ActivateResidentTargetAction(this);
+    else DeactivateResidentTargetAction(this);
+    if (actor->id == 1 && !(target.flags & 1)) gRuntimeState->field578 = target.id;
+}
+#else
 struct ActionData {
     s32 mode;
     s32 variant;
@@ -219,3 +283,4 @@ Class_802A98BC::Class_802A98BC(Resident* actor, const ActionArgs& args)
         Field<s32>(gRuntimeState, 0x578) = destination;
     }
 }
+#endif

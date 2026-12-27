@@ -2,6 +2,9 @@
 #include "game/Gpl.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "wlp2/TelevisionDisplay.h"
+#else
 struct RoomDisplay {
     u8 field00[0x78];
     TextureEntry texture;
@@ -9,7 +12,12 @@ struct RoomDisplay {
     u8 layers[3][0x9C];
     s32 count;
 };
+#endif
 
+#ifdef AWL_HOST
+#include "wlp2/RoomTelevision.h"
+typedef RoomTelevision ChannelForecast;
+#else
 struct ChannelForecast {
     enum Region { First, Second };
 
@@ -21,19 +29,31 @@ struct ChannelForecast {
     Region region;
     s32 forecast;
 };
+#endif
 
 extern "C" {
+#ifdef AWL_HOST
+s16 GetCurrentBroadcastProgram(const BroadcastSchedule*);
+#else
 s16 GetCurrentBroadcastProgram(void*);
 void ConfigureAgcSprite(void*, Agc*, TexturePalette*, u8, u8, u32);
 extern Agc televisionGraphics;
 extern TexturePalette* televisionTextures;
 extern RoomDisplay televisionDisplay;
 extern const AgcKey televisionFrameKeys[];
+#endif
 
 static inline void ShowProgram(ChannelForecast* self, s32 index) {
+#ifdef AWL_HOST
+    TelevisionDisplay& televisionDisplay = TelevisionDisplay::Instance();
+    televisionDisplay.count = 1;
+    televisionDisplay.SetLayer(0, index < 22 ? televisionFrameKeys.programs[index]
+                                            : televisionFrameKeys.backgrounds[index - 30]);
+#else
     televisionDisplay.count = 1;
     ConfigureAgcSprite(televisionDisplay.layers[0], &televisionGraphics, televisionTextures, televisionFrameKeys[index].root,
                 televisionFrameKeys[index].group, televisionFrameKeys[index].frame);
+#endif
     self->model->Bind(0, &televisionDisplay.texture);
 }
 
@@ -64,6 +84,9 @@ struct RoomMessageBuffer {
     u8* data;
 };
 
+#ifdef AWL_HOST
+typedef RoomTelevision ChannelMessages;
+#else
 struct ChannelWindow : VirtualSlots<0, 0x1C> {
     virtual void Open(s32, s32, s32, s32) = 0;
 };
@@ -77,6 +100,7 @@ struct ChannelMessages {
     s32 region;
     s32 forecast;
 };
+#endif
 
 extern "C" {
 extern void* gDialogTask;
@@ -86,7 +110,9 @@ extern const u32 lbl_3_rodata_1A54[36] = {
     0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
     18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35,
 };
+#ifndef AWL_HOST
 const u8* GetMessageText(void*, u8, u32);
+#endif
 void SetDialogueString(void*, s32, const u8*);
 void FormatBroadcastReport(void*, RoomMessageBuffer&);
 void GetBroadcastEpisodeText(void*, RoomMessageBuffer&);
@@ -98,7 +124,12 @@ static inline void OpenReport(ChannelMessages* self, void* messages, RoomMessage
     self->dialog->Open(0xC6, 1, 1, 0x70);
 }
 
+#ifdef AWL_HOST
+extern "C" void OpenRoomTelevisionReport(ChannelMessages* self, const MenuRequest& request) {
+    const s32 channel = request.type;
+#else
 extern "C" void OpenRoomTelevisionReport(ChannelMessages* self, const s32& channel) {
+#endif
     RoomMessageBuffer report;
     void* messages = gDialogTask;
     switch (channel) {

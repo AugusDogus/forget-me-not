@@ -1,4 +1,4 @@
-#include "game/Field.h"
+#include "game/PlayerFields.h"
 #include "game/FrameEvents.h"
 #include "game/Item.h"
 #include "game/MapObject.h"
@@ -18,6 +18,19 @@ enum {
     FishingCatchFade = 0xE9
 };
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+struct FishingManager;
+struct SceneController;
+struct ScreenFade;
+typedef ResidentSlot PlayerActorDisplay;
+typedef PlayerActor PlayerAction;
+extern "C" u8 IsCurrentMotionFinished(const void*);
+#define PLAYER_ACTION(self) Player(self)
+#define PLAYER_ACTION_DONE(player) IsCurrentMotionFinished(&(player).display->playback)
+#else
+#define PLAYER_ACTION(self) Field<PlayerAction>(self, 0xBC)
+#define PLAYER_ACTION_DONE(player) (player).MotionFinished()
 struct PlayerActorDisplay {
     u8 data00[0x54];
     u8 motion[0xD0];
@@ -61,9 +74,14 @@ struct PlayerJump {
     u8 field1489[0x1504 - 0x1489];
     MapObject object;
 };
+#endif
 
 extern "C" {
+#ifdef AWL_HOST
+u8 IsAlarmEnabled(const CalendarState*);
+#else
 u8 IsAlarmEnabled(const void*);
+#endif
 const MotionStep* SelectPlayerActionMotion(ActionState*, s32, s32, s32, s32, s32, u8);
 s32 ChangePlayerState(ObjectSyosakuState*, s32);
 s32 AdvancePlayerState(ObjectSyosakuState*);
@@ -82,7 +100,9 @@ void StartScreenFadeBetweenColors(ScreenFade*, const u32*, const u32*, f32, bool
 bool IsScreenFading(const ScreenFade*);
 extern FishingManager* gFishingManager;
 extern ScreenFade* gScreenEffectsAlias;
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 extern GameClock* gClockAlias;
 extern SceneController* gSceneController;
 extern u32 lbl_8034A2DC;
@@ -95,20 +115,25 @@ extern u32 lbl_8034CC9C;
 extern u32 lbl_8034CCA8;
 
 void BeginPlayerJumpWindup(ObjectSyosakuState* self) {
-    PlayerAction& player = Field<PlayerAction>(self, 0xBC);
+    PlayerAction& player = PLAYER_ACTION(self);
     PlayPlayerActionMotionAtSpeed(player.display, 4, 0x35, 0, 0, 4, 2.0f);
     SetPlayerActionMaskForCarriedActor(self, player.status->carried, 8);
 }
 
 void FinishPlayerJumpWindup(ObjectSyosakuState* self) {
-    if (Field<PlayerAction>(self, 0xBC).MotionFinished()) {
+    if (PLAYER_ACTION_DONE(PLAYER_ACTION(self))) {
         ChangePlayerState(self, PlayerJumping);
     }
 }
 
 void FinishPlayerJump(ObjectSyosakuState* self) {
+#ifdef AWL_HOST
+    PlayerActor& jump = Player(self);
+    if (jump.enabled) {
+#else
     PlayerJump& jump = Field<PlayerJump>(self, 0x1460);
     if (jump.landed) {
+#endif
         PlayRumblePattern(0);
         jump.object.Detach();
         ChangePlayerState(self, PlayerIdle);
@@ -116,41 +141,45 @@ void FinishPlayerJump(ObjectSyosakuState* self) {
 }
 
 void FinishPlayerLanding(ObjectSyosakuState* self) {
-    if (Field<PlayerAction>(self, 0xBC).MotionFinished()) {
+    if (PLAYER_ACTION_DONE(PLAYER_ACTION(self))) {
         ChangePlayerState(self, PlayerMovement);
     }
 }
 
 void FinishPlayerDoorKnock(ObjectSyosakuState* self) {
-    PlayerAction& player = Field<PlayerAction>(self, 0xBC);
-    if (player.MotionFinished()) {
+    PlayerAction& player = PLAYER_ACTION(self);
+    if (PLAYER_ACTION_DONE(player)) {
+#ifdef AWL_HOST
+        SetAnimationEventTrack(&player.motion, NULL);
+#else
         SetAnimationEventTrack(&player.animation, NULL);
+#endif
         AdvancePlayerState(self);
     }
 }
 
 void FinishStowingItemAtDoor(ObjectSyosakuState* self) {
-    if (Field<PlayerAction>(self, 0xBC).MotionFinished()) {
+    if (PLAYER_ACTION_DONE(PLAYER_ACTION(self))) {
         AdvancePlayerState(self);
     }
 }
 
 void FinishWelcomushPickup(ObjectSyosakuState* self) {
-    if (Field<PlayerAction>(self, 0xBC).MotionFinished()) {
+    if (PLAYER_ACTION_DONE(PLAYER_ACTION(self))) {
         AdvancePlayerState(self);
     }
 }
 
 void FinishEatingWelcomush(ObjectSyosakuState* self) {
-    PlayerAction& player = Field<PlayerAction>(self, 0xBC);
-    if (player.MotionFinished()) {
+    PlayerAction& player = PLAYER_ACTION(self);
+    if (PLAYER_ACTION_DONE(player)) {
         player.status->item = NoItem;
         AdvancePlayerState(self);
     }
 }
 
 void AdvanceDigFindToDialogue(ObjectSyosakuState* self) {
-    if (Field<PlayerAction>(self, 0xBC).MotionFinished()) {
+    if (PLAYER_ACTION_DONE(PLAYER_ACTION(self))) {
         ChangePlayerState(self, DigFindDialogue);
     }
 }
@@ -174,14 +203,14 @@ void UpdatePlayerFishingWait(ObjectSyosakuState* self) {
 }
 
 void FinishMissedFishReel(ObjectSyosakuState* self) {
-    if (Field<PlayerAction>(self, 0xBC).MotionFinished()) {
+    if (PLAYER_ACTION_DONE(PLAYER_ACTION(self))) {
         DisableFishingManager(gFishingManager);
         ChangePlayerState(self, PlayerIdle);
     }
 }
 
 void AdvanceFishingCatchToFade(ObjectSyosakuState* self) {
-    if (Field<PlayerAction>(self, 0xBC).MotionFinished()) {
+    if (PLAYER_ACTION_DONE(PLAYER_ACTION(self))) {
         ChangePlayerState(self, FishingCatchFade);
     }
 }
@@ -193,14 +222,24 @@ void BeginFishingCatchFade() {
     StartScreenFadeBetweenColors(gScreenEffectsAlias, &from, &to, 0.2f, true, false);
 }
 
+#ifdef AWL_HOST
+static inline bool AlarmAvailable() {
+    return gSaveGame->flag299AB && IsAlarmEnabled(&gSaveGame->calendar);
+}
+#else
 enum { AlarmOffset = 0x27DDC };
 
 static inline bool AlarmAvailable() {
     return gSaveGame[0x299AB] != 0;
 }
+#endif
 
 void SchedulePlayerSleep(PlayerStatus* self) {
+#ifdef AWL_HOST
+    if (AlarmAvailable()) {
+#else
     if (AlarmAvailable() && IsAlarmEnabled(gSaveGame + AlarmOffset)) {
+#endif
         ScheduleTimedPlayerSleep(self);
     } else {
         ScheduleNormalPlayerSleep(self);
@@ -209,9 +248,14 @@ void SchedulePlayerSleep(PlayerStatus* self) {
 
 void StartFishingReturnFadeOut(ObjectSyosakuState* self) {
     gClockAlias->running = false;
-    PlayerAction& player = Field<PlayerAction>(self, 0xBC);
+    PlayerAction& player = PLAYER_ACTION(self);
+#ifdef AWL_HOST
+    PlayActorMotionSequence(player.display,
+                            SelectPlayerActionMotion(&player.animation, 0, 0x35, player.status->item, 0, 4, 0));
+#else
     PlayActorMotionSequence(player.display,
                             SelectPlayerActionMotion(&player.motion, 0, 0x35, player.status->item, 0, 4, 0));
+#endif
     u32 from;
     u32 to = lbl_8034A334;
     from = lbl_8034CC9C;
@@ -233,7 +277,11 @@ void BeginWelcomushFade() {
 }
 
 void ApplyPlayerSleep(PlayerStatus* self) {
+#ifdef AWL_HOST
+    if (AlarmAvailable()) {
+#else
     if (AlarmAvailable() && IsAlarmEnabled(gSaveGame + AlarmOffset)) {
+#endif
         ApplyTimedPlayerSleep(self);
     } else {
         ApplyNormalPlayerSleep(self);
@@ -283,10 +331,12 @@ void TransferPlayerStatus(PlayerStatus* self, SaveStream* stream) {
 
 #include "game/ObjectBoxStorage.h"
 
+#ifndef AWL_HOST
 struct BoxOwner : VirtualPrefix<4> {
     virtual ~BoxOwner();
     ObjectBoxStorage* box;
 };
+#endif
 
 extern "C" {
 bool ChangeOwnedBoxItem(BoxOwner* self, s32 item, s32 amount, s32 slot) {

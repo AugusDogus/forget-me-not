@@ -3,7 +3,12 @@
 
 #include "game/State.h"
 
+#ifdef AWL_HOST
+#include "game/PetController.h"
+struct VariantMotionStates : PetController {
+#else
 struct VariantMotionStates : StateObject<0x1E0> {
+#endif
     s32 StartVariant1(s32);
     s32 AdvanceCatWander(StateEvent*);
     s32 CheckCatWanderEnd(StateEvent*);

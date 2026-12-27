@@ -2,6 +2,12 @@
 #include "game/MapWorld.h"
 #include "game/states/FarmWorkStates.h"
 
+#ifdef AWL_HOST
+#include "game/FishingManager.h"
+#include "game/SaveGame.h"
+
+typedef FishingTask FishingBobber;
+#else
 struct BobberMotion;
 extern "C" s32 CalculateActorPathHeading(BobberMotion*, Vec);
 
@@ -60,15 +66,22 @@ struct FishingBobber : FarmWorkStates {
     u8 field318[8];
     f32 range;
 };
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gSaveGame;
 extern void* gFishingManager;
+#endif
 extern void* gEffectManager;
 f64 sin(f64);
 f32 GetCharacterModelHeight(s32);
 void InitFishingArc(CastTrajectory*, const Vec*, s32);
+#ifdef AWL_HOST
+void SetFishingArcVelocity(CastTrajectory*, s32, f32, f32);
+#else
 void SetFishingArcVelocity(CastTrajectory*, f32, s32, f32, f32);
+#endif
 void StepFishingCast(CastTrajectory*);
 void CreateWorldEffect(void*, s32, Vec*, Vec*, const Vec*, const Vec*, f32);
 bool IsWithinActorPathHorizontalRadius(BobberMotion*, Vec, Vec, f32);
@@ -86,7 +99,11 @@ void ChangeFishingBobberState(FishingBobber* self, s32 next) {
 }
 
 void PositionFishingBobberAtPlayer(FishingBobber* self) {
+#ifdef AWL_HOST
+    Vec point = gSaveGame->positions[0];
+#else
     Vec point = Field<Vec>(gSaveGame, 0x29C78);
+#endif
     f32 height = GetCharacterModelHeight(0) / 2.0f;
     point.y += height;
     self->motion.SetPosition(point);
@@ -94,8 +111,16 @@ void PositionFishingBobberAtPlayer(FishingBobber* self) {
 }
 
 void PrepareFishingCastPath(FishingBobber* self) {
+#ifdef AWL_HOST
+    Vec start = gSaveGame->positions[0];
+#else
     Vec start = Field<Vec>(gSaveGame, 0x29C78);
+#endif
+#ifdef AWL_HOST
+    Vec target = gFishingManager->cast.position;
+#else
     Vec target = Field<Vec>(gFishingManager, 0x54);
+#endif
     self->motion.SetTarget(target);
     self->motion.targetRoom = self->motion.room;
     self->range = PSVECDistance(&start, &target);
@@ -112,14 +137,22 @@ void PrepareFishingCastPath(FishingBobber* self) {
     PSVECAdd(&offset, &start, &start);
 
     self->motion.SetPosition(start);
+#ifdef AWL_HOST
+    self->motion.SetTarget(gFishingManager->cast.position);
+#else
     self->motion.SetTarget(Field<Vec>(gFishingManager, 0x54));
+#endif
     self->motion.SetDirection(direction);
     self->motion.SetTargetDirection(direction);
 }
 
 void PrepareFishingReturnPath(FishingBobber* self) {
     Vec start = self->motion.Position();
+#ifdef AWL_HOST
+    Vec target = gSaveGame->positions[0];
+#else
     Vec target = Field<Vec>(gSaveGame, 0x29C78);
+#endif
     target.y += 0.8;
     self->motion.SetTarget(target);
     self->motion.targetRoom = self->motion.room;
@@ -136,12 +169,20 @@ void PrepareFishingReturnPath(FishingBobber* self) {
 }
 
 void BeginFishingBobberCast(FishingBobber* self) {
+#ifdef AWL_HOST
+    self->mode = 1;
+#else
     Field<s32>(self, 0x26C) = 1;
+#endif
     PrepareFishingCastPath(self);
     f32 gravity = -0.05f / self->range;
     Vec point = self->motion.Position();
     InitFishingArc(&self->cast, &point, 45);
+#ifdef AWL_HOST
+    SetFishingArcVelocity(&self->cast, self->motion.targetAngle, 45.0f, 1.2 * self->range);
+#else
     SetFishingArcVelocity(&self->cast, 45.0f, self->motion.castDirection, 1.2 * self->range, gravity);
+#endif
     Vec acceleration = {0.0f, 0.0f, 0.0f};
     acceleration.y = gravity;
     self->cast.acceleration = acceleration;
@@ -153,7 +194,11 @@ s32 UpdateFishingBobberCast(FishingBobber* self) {
     f32 z = cast->position.z;
     StepFishingCast(&self->cast);
     Vec point;
+#ifdef AWL_HOST
+    if (!IsWithinActorPathHorizontalRadius(&self->motion, gSaveGame->positions[0], self->cast.position,
+#else
     if (!IsWithinActorPathHorizontalRadius(&self->motion, Field<Vec>(gSaveGame, 0x29C78), self->cast.position,
+#endif
                      self->range)) {
         point = self->cast.position;
         point.x = x;
@@ -175,7 +220,11 @@ s32 CheckFishingBobberLanding(FishingBobber* self) {
     if (!self->cast.landed)
         return 0;
     self->motion.onWater = true;
+#ifdef AWL_HOST
+    self->motion.SetPosition(gFishingManager->cast.position);
+#else
     self->motion.SetPosition(Field<Vec>(gFishingManager, 0x54));
+#endif
     Splash(self);
     ChangeFishingBobberState(self, 2);
     return 0;
@@ -201,9 +250,17 @@ s32 UpdateFishingBobberDrift(FishingBobber* self) {
     Vec clamped;
     gMapWorld->ClampFishingPoint(&clamped, &point);
     point = clamped;
+#ifdef AWL_HOST
+    if (IsWithinActorPathHorizontalRadius(&self->motion, gSaveGame->positions[0], point,
+#else
     if (IsWithinActorPathHorizontalRadius(&self->motion, Field<Vec>(gSaveGame, 0x29C78), point,
+#endif
                     1.0f + GetFishingCastDistance()) == true) {
+#ifdef AWL_HOST
+        s32 area = gFishingManager->cast.area;
+#else
         s32 area = Field<s32>(gFishingManager, 0x68);
+#endif
         if (area == 0 || area == 1)
             point.x -= 1.0f / 150.0f;
     }
@@ -224,7 +281,11 @@ s32 UpdateBobberNibble(FishingBobber* self) {
 
 void BeginBobberBite(FishingBobber* self) {
     self->phase = 0;
+#ifdef AWL_HOST
+    self->mode = 1;
+#else
     Field<s32>(self, 0x26C) = 1;
+#endif
     Splash(self);
 }
 

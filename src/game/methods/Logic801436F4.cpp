@@ -9,6 +9,11 @@
 #include "game/TaskCallbacks.inl"
 #include "game/Wind.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#include "sdk/field_objects.h"
+extern "C" void ResetEraseFade(ObjectId*);
+#else
 struct VisibilityObject {
     VisibilityObject();
     ~VisibilityObject();
@@ -28,6 +33,7 @@ struct ObjectId {
     virtual ~ObjectId() {}
     s32 id;
 };
+#endif
 
 struct PlantInstance {
     ObjectId state;
@@ -309,7 +315,9 @@ struct PlantBounds {
 };
 
 extern "C" {
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 s32 CountObjectTreePointsById(ObjectTreeData*, u16);
 extern void* gOcclusionManager;
 extern Mtx plantBillboardRotation;
@@ -336,7 +344,11 @@ void InitializePlantGraphics(PlantGraphics* self, void* data, GplResource* resou
     self->variants = variants;
     self->primary = new ("ObjectPlantGraphics.cpp", 199) PlantModel(data);
     PreparePlantInstances(self, self->primary);
+#ifdef AWL_HOST
+    if (!gSaveGame->flag299AC) {
+#else
     if (!gSaveGame[0x299AC]) {
+#endif
         secondaryPlantFile = new ("ObjectPlantGraphics.cpp", 207) PlantFile("map-field3.oqt");
         self->secondary = new ("ObjectPlantGraphics.cpp", 208) PlantModel(secondaryPlantFile->buffer);
     } else {

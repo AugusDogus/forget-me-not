@@ -3,38 +3,47 @@
 #include "game/FrameEvents.h"
 #include "game/Random.h"
 #include "game/Task.h"
-
+#ifdef AWL_HOST
+#include "game/LivestockRecord.h"
+#include "game/SaveGame.h"
+typedef Livestock CowRecord;
+#else
 struct CowRecord {
+    struct Stat {
+        s32 value;
+        s32 maximum;
+        s32 minimum;
+    };
+
     u32 kind;
     s32 variant;
     s32 id;
     u8 field0C[0x64];
-    s32 affection;
-    u8 field74[8];
-    s32 health;
-    u8 field80[8];
-    s32 stress;
-    u8 field8C[0x44];
-    s32 fieldD0;
-    s32 fieldD4;
-    s32 fieldD8;
-    s32 fieldDC;
-    s32 fieldE0;
-    s32 fieldE4;
+    Stat affection;
+    Stat health;
+    Stat stress;
+    u8 field94[0x3C];
+    Stat illness;
+    Stat treatment;
     u8 fieldE8[0x34];
-    GameTime due;
+    GameTime pregnancy;
     u8 field124[0x4F];
-    bool field173;
+    bool treated;
     u8 field174[3];
-    bool field177;
-    bool field178;
+    bool naturalPregnancy;
+    bool orderedPregnancy;
     u8 field179[0x26];
     bool notified;
-    bool warned;
+    bool field1A0;
 };
+#endif
 
 extern "C" {
+#ifdef AWL_HOST
+Barn* GetEventBarn(void*);
+#else
 extern u8* gSaveGame;
+#endif
 extern s32 lbl_8034775C;
 extern s32 lbl_80347760;
 extern s32 lbl_80347764;
@@ -46,17 +55,29 @@ extern u32 lbl_80347778;
 extern u32 lbl_8034777C;
 extern const Vec barnEntrance = {181.2484f, 13.0f, 148.5807f};
 extern const Vec barnTarget = {179.9f, 13.0f, 148.4f};
+#ifdef AWL_HOST
+u8 IsGameTimeUnset(const GameTime*);
+u32 GetCowPregnancyDays(const CowRecord*);
+s32 IsCalfKind(s32);
+s32 IsYoungCattleKind(u32);
+#else
 bool IsGameTimeUnset(const GameTime*);
 u32 GetCowPregnancyDays(CowRecord*);
 bool IsCalfKind(s32);
 bool IsYoungCattleKind(s32);
 void SetAnimalPresetDestination(void*, s32, s32, const Vec*, s32);
+#endif
 }
 
 static inline bool BirthEventEnabled() {
+#ifdef AWL_HOST
+    return gSaveGame->eventFlags.active.Test(304);
+#else
     return Field<PackedArray>(gSaveGame, 0x1213C).Get(304) != 0;
+#endif
 }
 
+#ifndef AWL_HOST
 struct OrderDetails {
     u8 prefix[0x1B];
     s8 saleId;
@@ -65,33 +86,38 @@ struct OrderDetails {
 struct OrderInput : virtual OrderDetails {
     virtual ~OrderInput();
 };
+#endif
 
 extern "C" s32 SelectNextCowStatusMessage(CowRecord* self, s32* stage) {
     s32 message = -1;
     u32 random = NextRandom();
     bool unwell;
-    if (self->stress >= lbl_8034775C || self->fieldD0 != self->fieldD8) {
+    if (self->stress.value >= lbl_8034775C || self->illness.value != self->illness.minimum) {
         unwell = true;
     } else {
         unwell = false;
     }
     s32 id = self->id;
+#ifdef AWL_HOST
+    bool forSale = gSaveGame->orderSelection.data.sale.slot == id;
+#else
     OrderDetails* order = &Field<OrderInput>(gSaveGame, 0x111DC);
     bool forSale = order->saleId == id;
+#endif
     switch (*stage) {
     case 0:
         *stage = 1;
-        if (self->fieldD0 != self->fieldD8) {
-            if (self->warned) {
-                if (self->field173) {
+        if (self->illness.value != self->illness.minimum) {
+            if (self->field1A0) {
+                if (self->treated) {
                     message = 67;
-                } else if (self->fieldDC != self->fieldE4) {
+                } else if (self->treatment.value != self->treatment.minimum) {
                     message = 68;
                 } else {
                     message = 69;
                 }
             } else {
-                self->warned = true;
+                self->field1A0 = true;
                 message = 71;
                 *stage = -1;
             }
@@ -100,8 +126,8 @@ extern "C" s32 SelectNextCowStatusMessage(CowRecord* self, s32* stage) {
         // fall through
     case 1:
         *stage = 2;
-        if (self->stress >= lbl_80347760) {
-            if (self->fieldD0 != self->fieldD8) {
+        if (self->stress.value >= lbl_80347760) {
+            if (self->illness.value != self->illness.minimum) {
                 message = 81 + random % 3;
             } else {
                 message = 78 + random % 3;
@@ -122,7 +148,7 @@ extern "C" s32 SelectNextCowStatusMessage(CowRecord* self, s32* stage) {
         // fall through
     case 3:
         *stage = 4;
-        if (!IsGameTimeUnset(&self->due)) {
+        if (!IsGameTimeUnset(&self->pregnancy)) {
             *stage = -1;
             u32 days = GetCowPregnancyDays(self);
             if (days >= 32) {
@@ -138,7 +164,11 @@ extern "C" s32 SelectNextCowStatusMessage(CowRecord* self, s32* stage) {
                     message = 17 + random % 3;
                 }
             } else if (days >= 26) {
+#ifdef AWL_HOST
+                Barn& barn = *GetEventBarn(gSaveGame);
+#else
                 Barn& barn = Field<Barn>(gSaveGame, 0x123D0);
+#endif
                 if (barn.Enabled(barn.Find(self->id))) {
                     if (unwell) {
                         message = 26 + random % 3;
@@ -146,9 +176,13 @@ extern "C" s32 SelectNextCowStatusMessage(CowRecord* self, s32* stage) {
                         message = 23 + random % 3;
                     }
                 } else {
+#ifdef AWL_HOST
+                    gSaveGame->eventFlags.story[self->id - 12].Set();
+#else
                     Field<PriorityMask>(gSaveGame, 0x1207C)[self->id - 12].Set();
+#endif
                     if (BirthEventEnabled() != 0) {
-                        if (self->field178) {
+                        if (self->orderedPregnancy) {
                             if (self->notified) {
                                 if (unwell) {
                                     message = 30;
@@ -182,7 +216,7 @@ extern "C" s32 SelectNextCowStatusMessage(CowRecord* self, s32* stage) {
                         *stage = -2;
                     } else {
                         self->notified = true;
-                        if (self->field178) {
+                        if (self->orderedPregnancy) {
                             message = unwell ? 64 : 63;
                             *stage = -2;
                         } else {
@@ -200,7 +234,7 @@ extern "C" s32 SelectNextCowStatusMessage(CowRecord* self, s32* stage) {
                     }
                 } else {
                     self->notified = true;
-                    if (self->field178) {
+                    if (self->orderedPregnancy) {
                         if (unwell) {
                             message = 44;
                         } else {
@@ -214,7 +248,7 @@ extern "C" s32 SelectNextCowStatusMessage(CowRecord* self, s32* stage) {
                         }
                     }
                 }
-            } else if (self->field178) {
+            } else if (self->orderedPregnancy) {
                 if (unwell) {
                     message = 52 + random % 3;
                 } else {
@@ -229,14 +263,14 @@ extern "C" s32 SelectNextCowStatusMessage(CowRecord* self, s32* stage) {
         }
         // fall through
     case 4:
-        if (self->field178) {
-            if (self->stress >= lbl_80347764) {
+        if (self->orderedPregnancy) {
+            if (self->stress.value >= lbl_80347764) {
                 message = 52 + random % 3;
             } else {
                 message = 49 + random % 3;
             }
         } else if (!unwell && !forSale) {
-            if (self->health >= lbl_80347768 && self->affection >= lbl_8034776C) {
+            if (self->health.value >= lbl_80347768 && self->affection.value >= lbl_8034776C) {
                 message = 84 + random % 5;
             } else {
                 message = 89 + random % 5;
@@ -252,17 +286,25 @@ extern "C" s32 SelectNextCowStatusMessage(CowRecord* self, s32* stage) {
 }
 
 extern "C" s32 SelectCowCalvingMessage(CowRecord* self) {
-    if (!IsGameTimeUnset(&self->due) && GetCowPregnancyDays(self) >= 26) {
+    if (!IsGameTimeUnset(&self->pregnancy) && GetCowPregnancyDays(self) >= 26) {
         if (BirthEventEnabled() != 0) {
+#ifdef AWL_HOST
+            Barn& barn = *GetEventBarn(gSaveGame);
+#else
             Barn& barn = Field<Barn>(gSaveGame, 0x123D0);
+#endif
             if (barn.Enabled(barn.Find(self->id))) {
                 return 148;
             }
+#ifdef AWL_HOST
+            gSaveGame->eventFlags.story[self->id - 12].Set();
+#else
             Field<PriorityMask>(gSaveGame, 0x1207C)[self->id - 12].Set();
+#endif
             s32 message;
             if (self->notified) {
                 message = 142;
-            } else if (self->field178) {
+            } else if (self->orderedPregnancy) {
                 message = 143;
             } else {
                 message = 144;
@@ -273,7 +315,7 @@ extern "C" s32 SelectCowCalvingMessage(CowRecord* self) {
         s32 message;
         if (self->notified) {
             message = 147;
-        } else if (self->field178) {
+        } else if (self->orderedPregnancy) {
             message = 146;
         } else {
             message = 145;
@@ -289,31 +331,31 @@ static inline void SetDueDate(CowRecord* self) {
     GameClock* clock = gClock;
     minute = lbl_80347770;
     minute += NextRandom() % (lbl_80347774 - minute + 1);
-    self->due.Set(clock->Chapter(), clock->YearInChapter(), clock->Season(), clock->Day() + 32, 0,
+    self->pregnancy.Set(clock->Chapter(), clock->YearInChapter(), clock->Season(), clock->Day() + 32, 0,
                   minute, 0);
 }
 
 extern "C" void StartNaturalCowPregnancy(CowRecord* self) {
     SetDueDate(self);
-    self->field177 = true;
-    self->field178 = false;
+    self->naturalPregnancy = true;
+    self->orderedPregnancy = false;
 }
 
 extern "C" void StartOrderedCowPregnancy(CowRecord* self) {
     SetDueDate(self);
-    self->field177 = false;
-    self->field178 = true;
+    self->naturalPregnancy = false;
+    self->orderedPregnancy = true;
 }
 
 extern "C" bool IsCowInEarlyPregnancy(CowRecord* self) {
-    if (IsGameTimeUnset(&self->due)) {
+    if (IsGameTimeUnset(&self->pregnancy)) {
         return false;
     }
-    if (self->due < *gClock) {
+    if (self->pregnancy < *gClock) {
         return false;
     }
     GameTime remaining;
-    remaining = self->due - *gClock;
+    remaining = self->pregnancy - *gClock;
     if (remaining.TotalDays() > 20) {
         return true;
     }
@@ -361,13 +403,22 @@ extern "C" bool RollCowBreedingSuccess(const CowRecord* self, u32 kind, u32 scor
         weight = 10;
         factor = 6;
     }
-    score = weight * (factor * (self->health + score) / 40000U + 6) / 10;
+    score = weight * (factor * (self->health.value + score) / 40000U + 6) / 10;
     if (RandomPercent() < score) {
         return true;
     }
     return false;
 }
 
+#ifdef AWL_HOST
+extern "C" void CheckCalfBarnApproach(Livestock* self, s32 room, const Vec* position) {
+    f32 playerDistance = PSVECDistance(&gSaveGame->positions[0], &barnEntrance);
+    f32 animalDistance = PSVECDistance(position, &barnTarget);
+    if (gSaveGame->rooms[0] == 1 && playerDistance <= 1.0f && animalDistance > 0.5f) {
+        SetAnimalPresetDestination(&self->movement, 7, room, position, -1);
+    }
+}
+#else
 extern "C" void CheckCalfBarnApproach(u8* self, s32 room, const Vec* position) {
     Vec entrance = barnEntrance;
     Vec target = barnTarget;
@@ -377,3 +428,4 @@ extern "C" void CheckCalfBarnApproach(u8* self, s32 room, const Vec* position) {
         SetAnimalPresetDestination(self + 0x24, 7, room, position, -1);
     }
 }
+#endif

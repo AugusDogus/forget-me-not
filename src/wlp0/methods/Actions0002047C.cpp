@@ -2,12 +2,19 @@
 #include "game/Field.h"
 #include "wlp0/states/MiniObjectFacility.h"
 
+#ifdef AWL_HOST
+#include "game/FacilityMenu.h"
+#endif
+
 struct Camera;
 struct MessageWindow;
 struct ParticleManager;
 struct DialogTask;
 struct RecordPlayer;
 
+#ifdef AWL_HOST
+extern "C" {
+#else
 struct RoomObject {
     u8 data[0xA8];
     Vec position, rotation, velocity, spin;
@@ -20,16 +27,21 @@ struct RecordSelection {
 
 extern "C" {
 void RewindRoomObjectAnimation(RoomObject*);
+#endif
 void DeleteAnimalActors(void*);
+#ifndef AWL_HOST
 s32 TryOpenDialogueWindow(DialogTask*, s32, s32, u32, s32, s32, u8, void (*)(u32));
 void* SetDialogueArgument(DialogTask*, s32, s32);
 void DrawChoiceMenu(MessageWindow*);
 s32 GetRecordIdByIndex(s32);
+#endif
 MtxPtr GetCameraView(Camera*);
 void DrawParticleSystem(ParticleManager*, MtxPtr, u32);
 extern ParticleManager* gParticleManager;
+#ifndef AWL_HOST
 extern DialogTask* gDialogTask;
 extern RecordPlayer* gRecordPlayer;
+#endif
 extern Camera* gCameraAlias;
 
 void DeleteRoomEntries(u8* room) {
@@ -42,6 +54,51 @@ s32 DrawMinigameRoomParticles() {
     return 0;
 }
 
+#ifdef AWL_HOST
+void RewindFacilityAnimation(FacilityObject* self) {
+    RewindFacilityPiece(self);
+}
+
+s32 DrawMiniLivingMenu(FacilityObject* self) {
+    return DrawFacilityChoice(self);
+}
+
+s32 DrawMiniFacilityOptionsMenu(FacilityObject* self) {
+    return DrawFacilityChoice(self);
+}
+
+s32 PromptMiniScheduleEvent() {
+    return ShowFacilityPrompt(0x9C);
+}
+
+s32 DrawMiniItemBoxMenu(FacilityObject* self) {
+    return DrawFacilityChoice(self);
+}
+
+s32 ShowMiniRecordPlayPrompt() {
+    return ShowFacilityRecordPrompt(0xA6);
+}
+
+s32 ShowMiniRecordStopPrompt() {
+    return ShowFacilityRecordPrompt(0xA4);
+}
+
+s32 ShowMiniRecordRemovalPrompt() {
+    return ShowFacilityRecordPrompt(0xA5);
+}
+
+s32 ShowMiniIncubationMessage() {
+    return ShowFacilityPrompt(0xD);
+}
+
+RoomPiece* BeginMiniFacilityQuarterTurn(FacilityObject* self) {
+    return TurnFacilityPiece(self, 0.06981317f);
+}
+
+RoomPiece* BeginMiniFacilityReturnTurn(FacilityObject* self) {
+    return TurnFacilityPiece(self, -0.06981317f);
+}
+#else
 void RewindFacilityAnimation(MiniObjectFacility* self) {
     RoomObject* object = Field<RoomObject*>(self, 0xFC);
     if (object != NULL) {
@@ -128,4 +185,5 @@ RoomObject* BeginMiniFacilityReturnTurn(MiniObjectFacility* self) {
     object->spin.y = step;
     return object;
 }
+#endif
 }

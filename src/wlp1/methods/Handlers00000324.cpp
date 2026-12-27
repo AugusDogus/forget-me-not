@@ -196,6 +196,7 @@ s32 PollDiaryScene(void* self) {
     return 0;
 }
 
+#ifndef AWL_HOST
 s32 PollNameEntryScene(u8* self) {
     u8* value;
     u8* value2;
@@ -285,6 +286,8 @@ s32 PollSystemScene(u8* self) {
     }
     return 0;
 }
+
+#endif
 
 u8 BeginDigsiteSelection(void* self) {
     u8 value;

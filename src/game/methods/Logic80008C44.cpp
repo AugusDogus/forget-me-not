@@ -3,15 +3,25 @@
 #include "game/Field.h"
 #include "game/MapItemActor.h"
 #include "dolphin/types.h"
+#ifdef AWL_HOST
+#include "game/MapItemEntity.h"
+#endif
 
 extern "C" {
 void PSMTXTrans(MtxPtr, f32, f32, f32);
 MtxPtr GetCameraView(Camera*);
 
+#ifdef AWL_HOST
+s32 DrawStoredItem(StoredItem* self, u32) {
+    const Vec& position = self->position;
+    PSMTXTrans(self->model->Matrix(), position.x, position.y, position.z);
+    self->model->Draw(gCamera->View(), 0);
+#else
 s32 DrawStoredItem(void* self, u32 events) {
     const Vec& position = Field<Vec>(self, 0x4C);
     PSMTXTrans(Field<GplInstance*>(self, 0xD8)->Matrix(), position.x, position.y, position.z);
     Field<GplInstance*>(self, 0xD8)->Draw(GetCameraView(gCamera), 0);
+#endif
     return 0;
 }
 }

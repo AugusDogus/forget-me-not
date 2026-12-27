@@ -3,6 +3,7 @@
 #include "game/WeatherParticles.h"
 #include "game/DayTimer.h"
 
+#ifndef AWL_HOST
 struct SnowDrawer : DrawTask, ParticleList {
     SnowDrawer(ObjectDrop*);
     virtual ~SnowDrawer();
@@ -17,6 +18,7 @@ struct SnowDrawer : DrawTask, ParticleList {
     Vec direction;
     ObjectDrop* parent;
 };
+#endif
 
 static CameraFrustum dropFrustum;
 

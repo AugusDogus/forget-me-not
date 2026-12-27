@@ -1,6 +1,12 @@
 #include "game/Message.h"
 #include "game/Rucksack.h"
 #include "game/RucksackPages.h"
+#ifdef AWL_HOST
+#include "game/TextBuffer.h"
+#include "game/RucksackWindow.h"
+#include "game/MapMenu.h"
+#include <new>
+#endif
 
 struct Agc;
 struct AgcHeader;
@@ -12,7 +18,11 @@ struct MapMenu;
 using RucksackPages::Menu;
 
 struct MessageFormat {
+#ifdef AWL_HOST
+    virtual ~MessageFormat() {}
+#else
     const void* vtable;
+#endif
     const u8* strings[8];
     s32 numbers[8];
     u32 arguments[8];
@@ -21,7 +31,11 @@ struct MessageFormat {
 
 struct MeasureMessage : Message {
     u32 size;
+#ifdef AWL_HOST
+    MenuFormatter* format;
+#else
     MessageFormat* format;
+#endif
 };
 
 struct NumberFormatter {
@@ -30,11 +44,13 @@ struct NumberFormatter {
     u8 pad;
 };
 
+#ifndef AWL_HOST
 struct TextBuffer {
     const void* vtable;
     u32 capacity;
     u8* data;
 };
+#endif
 
 extern "C" {
 void __register_global_object(void*, void (*)(void*, s32), void*);
@@ -48,10 +64,16 @@ s32 PollMapMenuFadeIn(MapMenu*);
 void ActivateMapMenuInput(MapMenu*);
 s32 DispatchMapMenuInput(MapMenu*);
 void StartMapMenuFadeOut(MapMenu*);
+#ifdef AWL_HOST
+s32 PollMapMenuFadeOut(MapMenu*);
+#else
 u8 PollMapMenuFadeOut(MapMenu*);
+#endif
 void ScheduleMapMenuElements(MapMenu*);
 void ResetMessageFormat(MessageFormat*);
+#ifndef AWL_HOST
 u32 MeasureFormattedMessageBytes(MessageFormat*, const u8*);
+#endif
 void SetTextBufferMessage(TextBuffer*, const u8*);
 const u8* GetLineMessage(u8);
 const u8* GetStructureMessage(u8);
@@ -74,8 +96,13 @@ extern TexturePalette* rucksackTextures;
 extern AgcHeader* mapMenuAgcHeader;
 extern TexturePalette* mapMenuTexturePalette;
 
+#ifdef AWL_HOST
+void ShowRucksackSlotHelp(RucksackMenu* menu) {
+    s32 item = menu->cursor.item;
+#else
 void ShowRucksackSlotHelp(Menu* menu) {
     s32 item = reinterpret_cast<const s32&>(menu->fields[0x4A04 - 0x804]);
+#endif
     if (s32(menu->selected->labelKind) != RucksackButton::FixedLabel) {
         if (item) {
             menu->Queue(item | 0x10000000, 0, 0);
@@ -104,6 +131,17 @@ void LoadRucksackResources() {
 #include "game/Field.h"
 
 extern "C" {
+#ifdef AWL_HOST
+void CancelRucksackWindowSelection(RucksackMenu* menu) {
+    s32& source = menu->source;
+    SoundManager* sound = menu->sound;
+    if (source == 0) {
+        PlaySoundEffect(sound, 2, 0);
+        menu->transition.exitMode = 1;
+        menu->transition.destination = 32;
+        menu->transition.savedCursor = menu->selected->id;
+        menu->phase = StartFadeOut;
+#else
 void CancelRucksackWindowSelection(Menu* menu) {
     s32& source = Field<s32>(menu, 0x5494);
     SoundManager*& sound = Field<SoundManager*>(menu, 0x5484);
@@ -114,6 +152,7 @@ void CancelRucksackWindowSelection(Menu* menu) {
         u8 selected = menu->selected->id;
         Field<s32>(menu, 0x54A8) = selected;
         Field<s32>(menu, 0x5488) = 4;
+#endif
         return;
     }
     if (source == 1) {
@@ -142,7 +181,11 @@ void LoadMapMenuResources() {
 s32 BeginMapMenuUpdate(MapMenu* menu, u32) {
     bool draw = true;
     UpdateMapCursorAnimation(menu);
+#ifdef AWL_HOST
+    u32 phase = menu->state;
+#else
     u32 phase = Field<u32>(menu, 0xD1C);
+#endif
     switch (phase) {
     case 0:
         StartMapMenuFadeIn(menu);
@@ -181,7 +224,11 @@ void InitializeMapMenuAgc() {
 }
 
 MessageFormat* ConstructMessageFormatter(MessageFormat* format) {
+#ifdef AWL_HOST
+    new (format) MessageFormat;
+#else
     format->vtable = lbl_802ADC6C;
+#endif
     ResetMessageFormat(format);
     return format;
 }
@@ -216,10 +263,14 @@ NumberFormatter* ConstructNumberFormatter(NumberFormatter* format, s32 digits, u
 }
 
 TextBuffer* ConstructTextBuffer(TextBuffer* buffer) {
+#ifdef AWL_HOST
+    return new (buffer) TextBuffer;
+#else
     buffer->vtable = lbl_802BCB8C;
     buffer->capacity = 0;
     buffer->data = NULL;
     return buffer;
+#endif
 }
 
 TextBuffer* ConstructTextBufferFromMessage(TextBuffer* buffer, const u8* message) {
@@ -232,3 +283,9 @@ TextBuffer* ConstructTextBufferFromMessage(TextBuffer* buffer, const u8* message
 typedef void (*ModuleInitializer)();
 __declspec(section ".ctors") extern ModuleInitializer const init_fn_800F50D8 = InitializeRucksackAgc;
 __declspec(section ".ctors") extern ModuleInitializer const init_fn_800F7170 = InitializeMapMenuAgc;
+
+#ifdef AWL_HOST
+void RucksackMenu::ShowHelp() { ShowRucksackSlotHelp(this); }
+void RucksackMenu::CancelSelection() { CancelRucksackWindowSelection(this); }
+s32 MapMenu::BeginUpdate(u32 events) { return BeginMapMenuUpdate(this, events); }
+#endif

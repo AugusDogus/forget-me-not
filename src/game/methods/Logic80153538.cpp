@@ -5,11 +5,17 @@
 #include "game/ResourceArchive.h"
 #include "game/WildPlant.h"
 
+#ifdef AWL_HOST
+#include "game/ObjectPool.h"
+#include "sdk/boot.h"
+typedef ObjectPool WildPlantPool;
+#else
 struct WildPlantPool {
     WildPlantPool();
     virtual ~WildPlantPool();
     u8 fields[0x20];
 };
+#endif
 
 ResourceArchive wildPlantArchive;
 WildPlantPool wildPlantPool;
@@ -17,15 +23,35 @@ WildPlantPool wildPlantPool;
 extern "C" {
 extern const char* lbl_80348800;
 extern const char* lbl_80348804;
+#ifdef AWL_HOST
+s32 SetActorPosition(ItemGroup59*, Vec*);
+#else
 void InitializeRingBuffer(WildPlantPool*, u8**, u32, u32, u8*);
 void ReleaseRingBufferStorage(WildPlantPool*);
 void* AllocateRingBufferSlot(WildPlantPool*, const char*, s32);
+#endif
 double cos(double);
 }
 
 inline void* WildPlant::operator new(size_t, const char* file, s32 line) {
+#ifdef AWL_HOST
+    return AllocateRingBufferSlot(&wildPlantPool);
+#else
     return AllocateRingBufferSlot(&wildPlantPool, file, line);
+#endif
 }
+
+#ifdef AWL_HOST
+extern "C" Task* AwlCreateWildPlantManager(const char* file, int line) {
+    WildPlantManager* manager = new (file, line) WildPlantManager;
+    manager->Load();
+    return manager;
+}
+
+extern "C" void AwlDestroyWildPlantManager() {
+    delete gWildPlantManager;
+}
+#endif
 
 WildPlantManager::~WildPlantManager() {
     Clear();
@@ -136,7 +162,11 @@ void WildPlantManager::Populate(s32 season) {
         if (cursor.stack[cursor.depth].node->Leaf()) {
             for (u32 i = 0; i < node->count; ++i) {
                 ObjectPoint* point = &node->points[i];
+#ifdef AWL_HOST
+                Spawn(point->id, &point->transform, &save->savedFlags[i]);
+#else
                 Spawn(point->id, &point->transform, &save->plants[i]);
+#endif
             }
         }
     }
@@ -165,7 +195,11 @@ void WildPlantManager::Spawn(s32 type, Mtx* transform, WildPlantState* data) {
     Vec heading;
     PSMTXMultVecSR(*transform, &unitZ, &heading);
     WildPlant* plant = new ("ObjectWildPlant.cpp", 564) WildPlant(type, nextId, data);
+#ifdef AWL_HOST
+    SetActorPosition(plant, &position);
+#else
     plant->SetPosition(&position);
+#endif
     plant->direction = heading;
     plant->cosine = cos(3.14159265358979323846f);
     plant->model = Model(type);

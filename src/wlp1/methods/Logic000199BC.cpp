@@ -1,3 +1,116 @@
+#ifdef AWL_HOST
+#include "wlp1/ShopMenu.h"
+
+extern "C" {
+void BuildRegisterRecords(ShopMenu*, s32 year, s32 season, s32 day);
+void RefreshRegisterPageIcons(ShopMenu*);
+void RefreshRegisterCursorDetails(ShopMenu*);
+void RefreshRegisterTotals(ShopMenu*);
+s32 HandleSpinnerInput(Spinner*, u32, u32);
+MenuTextBuffer* CopyConsoleYearLabel(MenuTextBuffer*, u16);
+void CopyMenuLabelText(MenuTextLabel*, const MenuTextBuffer*);
+void SetMenuSeasonLabel(CounterLabel*, s32);
+void SetMenuDayLabel(SplitLabel*, u16);
+
+void UpdateRegisterPageArrows(ShopMenu* menu) {
+    menu->left.visible = menu->page != 0;
+    menu->right.visible = menu->page != menu->count / 32 - 1;
+}
+
+void SelectRegisterButton(ShopMenu* menu, u32 id) {
+    ShopButton* previous = menu->current;
+    if (id == 44) id = 37 + menu->category;
+    if (id < ShopMenu::ButtonCount) {
+        menu->current = &menu->entries[id];
+        Point position;
+        menu->current->widget->GetPosition(&position);
+        menu->cursor.SetPosition(&position);
+    }
+    if (menu->current != previous) {
+        if (previous) previous->focus(menu, previous->widget, false);
+        menu->current->focus(menu, menu->current->widget, true);
+    }
+    RefreshRegisterCursorDetails(menu);
+}
+
+void RefreshRegisterPage(ShopMenu* menu) {
+    RefreshRegisterPageIcons(menu);
+    SelectRegisterButton(menu, menu->current->id);
+    RefreshRegisterTotals(menu);
+    UpdateRegisterPageArrows(menu);
+}
+
+static void RebuildPage(ShopMenu* menu, s32 year, s32 season, s32 day) {
+    BuildRegisterRecords(menu, year, season, day);
+    // A date preview can have fewer pages than the previous report.
+    const s32 lastPage = menu->count / 32 - 1;
+    if (menu->page > lastPage) menu->page = lastPage;
+    RefreshRegisterPage(menu);
+}
+
+static s32 EffectiveSeason(const ShopMenu* menu, s32 year, s32 season) {
+    return year == menu->lastYear && season > menu->lastSeason ? menu->lastSeason : season;
+}
+
+void RefreshRegisterSeason(ShopMenu* menu) {
+    menu->season = EffectiveSeason(menu, menu->year, menu->season);
+    SetMenuSeasonLabel(&menu->seasonLabel, menu->season);
+    RebuildPage(menu, menu->year, menu->season, menu->day);
+}
+
+u8 HandleRegisterDateListInput(ShopMenu* menu, u32 repeat, u32 pressed) {
+    switch (HandleSpinnerInput(&menu->spinner, repeat, pressed)) {
+    case 0:
+        return 1;
+    case 2:
+        if (menu->current->id == 32) {
+            // Keep the earlier year's season available when previewing another year.
+            const s32 year = menu->spinner.selected;
+            const s32 season = EffectiveSeason(menu, year, menu->season);
+            SetMenuSeasonLabel(&menu->seasonLabel, season);
+            RebuildPage(menu, year, season, menu->day);
+        } else if (menu->current->id == 33) {
+            const s32 season = EffectiveSeason(menu, menu->year, menu->spinner.selected);
+            RebuildPage(menu, menu->year, season, menu->day);
+        } else {
+            RefreshRegisterPage(menu);
+        }
+        break;
+    case 3:
+        if (menu->current->id == 32) {
+            menu->year = menu->spinner.selected;
+            TemporaryMenuText name;
+            CopyMenuLabelText(&menu->yearLabel, CopyConsoleYearLabel(&name, menu->year));
+        } else if (menu->current->id == 33) {
+            menu->season = menu->spinner.selected;
+        }
+        // Fall through to rebuild with the committed date, also restoring it on cancel.
+    case 4:
+        RefreshRegisterSeason(menu);
+        break;
+    }
+    return 0;
+}
+
+u8 HandleRegisterDayInput(ShopMenu* menu, u32 repeat, u32 pressed) {
+    switch (menu->picker.Update(repeat, pressed)) {
+    case 0:
+        return 1;
+    case 2:
+        RebuildPage(menu, menu->year, menu->season, menu->picker.current - 1);
+        break;
+    case 3:
+        menu->day = menu->picker.current - 1;
+        SetMenuDayLabel(&menu->dayLabel, menu->day);
+        // Fall through.
+    case 4:
+        RebuildPage(menu, menu->year, menu->season, menu->day);
+        break;
+    }
+    return 0;
+}
+}
+#else
 #include "game/Field.h"
 #include "game/Virtual.h"
 
@@ -195,3 +308,4 @@ void ConfirmRegisterDaySelection(InventoryMenu* menu) {
     RefreshPage(menu);
 }
 }
+#endif

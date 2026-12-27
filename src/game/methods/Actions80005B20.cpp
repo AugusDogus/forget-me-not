@@ -4,6 +4,10 @@
 #include "game/SaveDataManager.h"
 #include "game/states/MapItemStates.h"
 
+#ifdef AWL_HOST
+#include "game/MapItemEntity.h"
+#include "game/MapItemObjectManager.h"
+#else
 struct ItemMotion {
     Vec position;
     Vec velocity;
@@ -37,6 +41,7 @@ struct MapItemObjectManager {
     IdStack ids;
     MapDropSlot slots[24];
 };
+#endif
 
 extern "C" {
 void WriteMapItemData(void*, SaveStream*);

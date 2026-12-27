@@ -4,10 +4,14 @@
 #include "game/Memory.h"
 #include "game/Message.h"
 #include "game/Task.h"
+#ifdef AWL_HOST
+#include "sdk/particles.h"
+#endif
 
 struct HSD_CObj;
 struct HSD_JObj;
 
+#ifndef AWL_HOST
 struct ParticleGenerator {
     ParticleGenerator* next;
     u32 kind;
@@ -15,6 +19,7 @@ struct ParticleGenerator {
     HSD_JObj* joint;
     u16 lifetime;
 };
+#endif
 
 struct ParticleHandle {
     ParticleGenerator* generator;
@@ -104,8 +109,12 @@ void DrawParticleSystem(ParticleManager* self, MtxPtr view, u32 mask) {
     if (camera == NULL) {
         __assert("cobj.h", 418, "cobj");
     }
+#ifdef AWL_HOST
+    AwlSetParticleView(camera, view);
+#else
     Field<u32>(camera, 8) |= 0x80000002;
     PSMTXCopy(view, Field<Mtx>(camera, 0x54));
+#endif
     if (!SetCurrentHsdCamera(self->camera)) {
         return;
     }
@@ -180,6 +189,9 @@ struct MessageStep : Message {
     TextRenderer* layout;
 };
 
+#ifdef AWL_HOST
+#include "game/ScriptState.h"
+#else
 struct ScriptInstruction;
 
 struct ScriptState {
@@ -203,6 +215,7 @@ struct ScriptTask : ScriptState, Task {
     u32 priority;
     enum Status { Stopped, Running, Paused } status;
 };
+#endif
 
 extern "C" {
 void GXSetCullMode(GXCullMode);

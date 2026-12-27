@@ -5,7 +5,14 @@
 
 namespace Wind {
 struct Effect {
+#ifdef AWL_HOST
+    // WindSway stores the mode and frame after its native vtable pointer.
+    virtual ~Effect();
+    s32 mode;
+    s32 frame;
+#else
     u8 prefix[0xC];
+#endif
     s32 duration;
     Vec axis;
     Vec direction;

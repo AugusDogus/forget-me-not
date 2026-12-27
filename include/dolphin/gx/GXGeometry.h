@@ -19,6 +19,11 @@ void GXSetLineWidth(u8 width, GXTexOffset texOffsets);
 void GXSetPointSize(u8 pointSize, GXTexOffset texOffsets);
 void GXEnableTexOffsets(GXTexCoordID coord, GXBool line_enable, GXBool point_enable);
 void GXSetArray(GXAttr attr, const void* data, u8 stride);
+#ifdef AWL_HOST
+// A host renderer uploads the bounded array, not a physical memory address.
+void AWLGXSetArray(GXAttr attr, const void* data, u32 bytes, u8 stride);
+void AWLGDSetArray(GXAttr attr, const void* data, u32 bytes, u8 stride);
+#endif
 void GXInvalidateVtxCache(void);
 
 static inline void GXSetTexCoordGen(GXTexCoordID dst_coord, GXTexGenType func,

@@ -1,10 +1,17 @@
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#else
 #include "game/Field.h"
 #include "game/ObjectBoxStorage.h"
 #include "game/Rucksack.h"
+#endif
 #include "wlp1/OrderScreen.h"
 
 namespace OrderChoices {
 
+extern "C" bool IsOrderSelectionSlotActive(const OrderSelection*, u16);
+
+#ifndef AWL_HOST
 // The caption helpers use the module-local text constructor and destructor.
 struct OrderText {
     OrderText();
@@ -15,7 +22,6 @@ struct OrderText {
 };
 
 extern "C" {
-bool IsOrderSelectionSlotActive(const OrderSelection*, u16);
 void SetMenuCaptionName(OrderCursor*, const OrderText*);
 void CenterListMenu(OrderChoiceList*);
 OrderChoiceList* SetListMenuSelection(OrderChoiceList*, s32);
@@ -48,6 +54,7 @@ static inline void UpdateLabel(OrderMenu* self) {
         break;
     }
 }
+#endif
 
 static inline void GetPromptArgument(const OrderMenu* self, const OrderStep& step, s32& argument) {
     // Only prompts 0x19 (quantity) and 0x23 (partner) read the first word.
@@ -56,8 +63,13 @@ static inline void GetPromptArgument(const OrderMenu* self, const OrderStep& ste
     argument = 0;
 #endif
     if (step.kind == ChooseQuantity) {
+#ifdef AWL_HOST
+        const Rucksack* bag = &gSaveGame->rucksack;
+        const ItemBox* storage = &gSaveGame->shelf;
+#else
         const Rucksack* bag = &Field<Rucksack>(gSaveGame, 0x50);
         const ObjectBoxStorage* storage = &Field<ObjectBoxStorage>(gSaveGame, 0x14D0);
+#endif
         s32 quantity, id;
         argument = 0;
         s32 pos = bag->FindPosition(self->item, 0);
@@ -78,13 +90,23 @@ static inline void GetPromptArgument(const OrderMenu* self, const OrderStep& ste
 }
 
 static inline void ShowPrompt(OrderMenu* self, const OrderStep& step, s32 argument) {
+#ifdef AWL_HOST
+    self->Close();
+    self->Queue(orderPages[step.kind].message, argument, 0);
+    self->choices.Center();
+#else
     self->prompt->Clear();
     self->prompt->Show(orderPages[step.kind].message, argument, 0);
     CenterListMenu(&self->choices);
+#endif
 }
 
 static inline void RestorePrompt(OrderMenu* self, const OrderStep& step) {
+#ifdef AWL_HOST
+    if (!self->choices.active) {
+#else
     if (!self->choices.open) {
+#endif
         SetListMenuSelection(&self->choices, step.selection);
         OpenListMenu(&self->choices);
     }
@@ -119,6 +141,12 @@ s32 PopOrderMenuStep(OrderMenu* self) {
     if (self->depth <= 0) {
         self->depth = 0;
         CloseListMenu(&self->choices);
+#ifdef AWL_HOST
+        self->Close();
+        self->item = 0;
+        self->amount = 0;
+        SelectOrderMenuButton(self, self->selected->id);
+#else
         self->prompt->Clear();
         self->item = 0;
         self->amount = 0;
@@ -139,6 +167,7 @@ s32 PopOrderMenuStep(OrderMenu* self) {
             }
         }
         UpdateLabel(self);
+#endif
         hasParent = 0;
     } else {
         self->previous = self->depth - 1;

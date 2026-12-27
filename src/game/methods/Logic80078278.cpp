@@ -5,6 +5,10 @@
 #include "game/Camera.h"
 #include "game/ChildStats.h"
 #include "game/ResidentRecord.h"
+#ifdef AWL_HOST
+#include "game/EventCharacter.h"
+#include "game/ResidentSlots.h"
+#endif
 
 extern "C" void RecordResidentLocation(ResidentRecord* self, s16 value) {
     for (s32 i = 1; i < 3; ++i) {
@@ -67,10 +71,30 @@ void EndShadowShader();
 
 void DrawCatModel(void* self) {
     BeginShadowShader(1);
+#ifdef AWL_HOST
+    static_cast<ResidentSlot*>(self)->resources.model->Draw(GetCameraView(gCamera), 0);
+#else
     Field<ActorModel*>(self, 0x14)->Draw(GetCameraView(gCamera), 0);
+#endif
     EndShadowShader();
 }
 
+#ifdef AWL_HOST
+u8* AllocateRingBufferSlot(RingBuffer*);
+
+void* AcquireLivestockModelStorage(ResidentSlots* self) {
+    return AllocateRingBufferSlot(&self->pools[0]);
+}
+
+void* AcquireBirdModelStorage(ResidentSlots* self) {
+    return AllocateRingBufferSlot(&self->pools[1]);
+}
+
+void* GetCatModelStorage(const ResidentSlots* self, s32 id) {
+    return id == 43 ? self->catStorage : self->extraStorage[id - 41];
+}
+}
+#else
 extern const char lbl_802AABE0[];
 void* AllocateRingBufferSlot(void*, const char*, s32);
 
@@ -95,6 +119,7 @@ extern "C" void* GetCatModelStorage(const CharacterResources* self, s32 id) {
     }
     return self->resources[id];
 }
+#endif
 
 extern "C" {
 bool IsEventActorInInitState(const void*);
@@ -103,7 +128,11 @@ s32 EnterEventActorState(void*, s32);
 void EnableEventActor(void* self) {
     if (IsEventActorInInitState(self)) {
         EnterEventActorState(self, 1);
+#ifdef AWL_HOST
+        static_cast<Cast::Actor*>(self)->model->locked = false;
+#else
         Field<u8>(Field<void*>(self, 0xD4), 0x15C) = 0;
+#endif
     }
 }
 }

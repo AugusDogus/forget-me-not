@@ -1,5 +1,6 @@
 #include "game/Field.h"
 
+#ifndef AWL_HOST
 extern "C" {
 u8 HasWaypointData(u32);
 extern u32 unitZVector[];
@@ -11,3 +12,4 @@ u32* GetPathCursorHeading(u8* self) {
     return unitZVector;
 }
 }
+#endif

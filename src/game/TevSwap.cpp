@@ -1,7 +1,11 @@
 #include "game/TevSetup.h"
 #include "dolphin/gx/GXTev.h"
 
+#ifdef AWL_HOST
+u32 swappedStages;
+#else
 static u32 swappedStages;
+#endif
 
 void SetStageSwap(GXTevStageID stage, GXTevSwapSel raster, GXTevSwapSel texture) {
     // Only the lower eight stages participate in the game's swap cache.

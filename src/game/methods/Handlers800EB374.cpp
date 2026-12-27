@@ -1,5 +1,10 @@
 #include "game/ConsoleItem.h"
 #include "game/MenuIcon.h"
+#ifdef AWL_HOST
+#include "game/ListMenu.h"
+#include "game/NumberPicker.h"
+#include "game/Spinner.h"
+#endif
 
 extern "C" MenuIcon* StartMenuIconScale(MenuIcon*, f32);
 
@@ -26,6 +31,7 @@ extern "C" void SetMenuIconSize(MenuIcon* self, s32 mode) {
     }
 }
 
+#ifndef AWL_HOST
 struct MenuArrow : ConsoleElement {
     void SetPosition(const Point*);
     void GetPosition(Point*);
@@ -74,6 +80,7 @@ struct ListMenu : ConsoleElement {
         suffix.SetDepth(value);
     }
 };
+#endif
 
 extern "C" {
 void RegisterDrawTask(DrawQueue&, DrawTask*, u32);
@@ -181,3 +188,21 @@ s32 DrawSpinnerArrows(MenuDrawTask<Spinner, 0>* task, u32) {
     return 0;
 }
 }
+
+#ifdef AWL_HOST
+extern "C" s32 DrawNumberPickerMarkerPass(MenuDrawTask<NumberPicker>*);
+
+void ListMenu::SetDepth(f32 value) { SetListMenuDepth(this, value); }
+bool ListMenu::Register(TaskManager* tasks) { return RegisterListMenuDrawPasses(this, tasks); }
+
+void NumberPicker::SetDepth(f32 value) { SetNumberPickerDepth(this, value); }
+bool NumberPicker::Register(TaskManager* tasks) { return QueueNumberPickerDraw(this, tasks); }
+
+template <> s32 MenuDrawTask<NumberPicker>::Draw(u32) {
+    return DrawNumberPickerMarkerPass(this);
+}
+
+template <> s32 MenuDrawTask<NumberPicker, 1>::Draw(u32 events) {
+    return DrawNumberPickerCaption(this, events);
+}
+#endif

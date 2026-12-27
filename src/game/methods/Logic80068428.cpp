@@ -3,6 +3,9 @@
 #include "dolphin/mtx.h"
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentSequence.h"
+#else
 struct Class_802A00C8 {
     virtual ~Class_802A00C8() {}
 };
@@ -15,6 +18,7 @@ struct Class_802A97C0 : ResidentAction {
     Class_802A00C8 object;
 };
 
+#endif
 Class_802A97C0::~Class_802A97C0() {}
 
 struct ActionData {
@@ -51,6 +55,16 @@ void SetResidentHeading(void*, const Vec*);
 void UpdateResidentActionEffects(void*, s32, s32);
 }
 
+#ifdef AWL_HOST
+extern "C" bool HandleResidentSequenceExitOverride(ResidentAction*, u32);
+
+extern "C" bool UpdateResidentSequenceTurn(ResidentSequenceTurn* self, u32 flags) {
+    if (HandleResidentSequenceExitOverride(self, flags)) return true;
+    UpdateResidentActionEffects(self->resident, flags, -1);
+    SetResidentHeading(self->resident, UpdateTurnDirection(&self->turn));
+    return false;
+}
+#else
 static inline bool ChangeAction(void* self, u32 flags) {
     ActionEntryData value = emptyResidentActionEvent;
     value.entry.flag = 0;
@@ -72,3 +86,4 @@ extern "C" s32 UpdateResidentSequenceTurn(void* self, u32 flags) {
     }
     return 1;
 }
+#endif

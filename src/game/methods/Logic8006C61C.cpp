@@ -8,6 +8,72 @@
 #include "game/Room.h"
 #include "game/RoomActors.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentRoomChange.h"
+#include "game/Scene.h"
+
+struct ActionArgs {
+    s32 type;
+    RoomAction room;
+    s32 unused;
+};
+
+extern "C" {
+extern Vec lbl_8024F338;
+void SetResidentRoomAndPosition(Resident*, s32, const Vec&, bool);
+s32 MapForChangePoint(u32);
+}
+
+Class_802A95D0::Class_802A95D0(Resident* actor, const ActionArgs& args)
+    : ResidentRoomChange(Entering, actor, args.room) {
+    if (state == Refused) return;
+    state = Refused;
+    const MapChangePoint point(action.target);
+    IdMapController map = {};
+    const s32 mapId = MapForChangePoint(action.target);
+    if (mapId <= 0) return;
+    SetRouteMap(&map, mapId);
+    if (!map.resource) return;
+    const s32 key = map.KeyForValue(point.record->link);
+    if (key < 0) return;
+    const u32 offset = FindRoutePointOffset(&map, key);
+    if (offset >= map.resource->nodeCount * sizeof(PathNode)) return;
+    points[1] = map.NodeAt(offset)->Position();
+    points[2] = points[1];
+    Vec direction = point.record->direction;
+    PSVECScale(&direction, &direction, action.target == 91 ? -1.0f : -2.0f);
+    PSVECAdd(&points[1], &direction, &points[0]);
+    points[0].y = 0.0f;
+
+    switch (action.target) {
+    case 13:
+        points[0] = points[1] = lbl_8024F338;
+        points[0].y = -2.0f;
+        points[1].y = 0.0f;
+        SetResidentHeading(actor, unitZ);
+        actor->flags[3].Set();
+        SetResidentRoomAndPosition(actor, point.Room(), points[0], true);
+        StartClimb();
+        break;
+    case 81:
+        points[0] = points[1];
+        points[1].y = gMapWorld->GroundHeight(&points[1]);
+        points[0].y = 2.3f + points[1].y;
+        actor->flags[3].Set();
+        SetResidentRoomAndPosition(actor, point.Room(), points[0], true);
+        SetResidentHeading(actor, point.record->direction);
+        StartClimb();
+        break;
+    default:
+        SetResidentRoomAndPosition(actor, point.Room(), points[0], true);
+        SetResidentHeading(actor, point.record->direction);
+        PlayResidentStateMotion(actor, 0, 0);
+        break;
+    }
+    state = actor->room == gSceneController->currentMode ? Opening : Complete;
+    actor->flags[2].Set();
+}
+#else
 extern "C" {
 struct ActiveRoom {
     u8 data[0x68];
@@ -155,3 +221,4 @@ Class_802A95D0::Class_802A95D0(Resident* actor, const ActionArgs& args)
     }
     Field<PriorityMask>(resident, 0x15C)[2].Set();
 }
+#endif

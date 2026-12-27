@@ -1,6 +1,11 @@
 #include "game/List.h"
 #include "game/Screen.h"
 
+#ifdef AWL_HOST
+#include "game/SkyTasks.h"
+typedef SkySample ScreenRequest;
+typedef Screen::Queue ScreenQueue;
+#else
 struct ScreenRequest : ListNode<ScreenRequest> {
     ScreenRequest();
     virtual ~ScreenRequest();
@@ -10,13 +15,14 @@ struct ScreenRequest : ListNode<ScreenRequest> {
     bool processed;
 };
 
-struct RequestCursor {
-    ListNode<ScreenRequest>* link;
-};
-
 struct ScreenQueue {
     virtual ~ScreenQueue();
     IntrusiveList<ScreenRequest> requests;
+};
+#endif
+
+struct RequestCursor {
+    ListNode<ScreenRequest>* link;
 };
 
 extern "C" void ProcessScreenQueue(Screen::Queue* storage) {
@@ -29,12 +35,18 @@ extern "C" void ProcessScreenQueue(Screen::Queue* storage) {
     RequestCursor it = {list.head.next};
     while (it.link != &list.tail) {
         request = it.link->value;
+#ifdef AWL_HOST
+        bool visible = request->x < width && request->y < height;
+        if (visible) request->Read();
+        request->ready = visible;
+#else
         if (request->x < width && request->y < height) {
             request->Process();
             request->processed = true;
         } else {
             request->processed = false;
         }
+#endif
         it.link = it.link->next;
     }
     queue->requests.ClearLinks();

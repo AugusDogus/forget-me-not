@@ -3,6 +3,10 @@
 #include "game/OrderList.h"
 #include "game/SaveDataManager.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+extern "C" {
+#else
 struct MapMarkerSave {
     u8 data[0x29C78];
     Vec positions[65];
@@ -12,6 +16,7 @@ struct MapMarkerSave {
 
 extern "C" {
 extern MapMarkerSave* gSaveGame;
+#endif
 extern const Vec indoorMapMarkerPositions[];
 
 void GetMapMarkerWorldPosition(Vec* marker, s32 id) {

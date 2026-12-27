@@ -19,7 +19,11 @@ void OnDiscStreamStatus(s32, DVDCommandBlock*);
 }
 
 static char soundDirectory[] = "sound";
+#ifdef AWL_HOST
+static const vu32* const busClock = &__OSBusClock;
+#else
 static const vu32* const busClock = reinterpret_cast<const vu32*>(0x800000F8);
+#endif
 
 static inline s64 Milliseconds() {
     return OSGetTime() / ((*busClock >> 2) / 1000);
@@ -212,12 +216,19 @@ struct SoundArchives {
     ~SoundArchives();
 };
 
+#ifdef AWL_HOST
+struct SoundControlManager;
+typedef SoundControlManager SoundControl;
+extern "C" SoundControl* AwlCreateSoundControl(const char*, int);
+extern "C" void AwlDestroySoundControl(SoundControl*);
+#else
 struct SoundControl {
     u8 state[0x128];
 
     SoundControl();
     ~SoundControl();
 };
+#endif
 
 struct SoundManager;
 extern SoundManager* gSoundManager;
@@ -254,7 +265,11 @@ SoundManager::SoundManager() : Singleton<SoundManager, &gSoundManager>(this) {
     AIInit(NULL);
     studio = new ("SoundManager.cpp", 418) SoundStudio(0xA00000);
     archives = new ("SoundManager.cpp", 419) SoundArchives();
+#ifdef AWL_HOST
+    voices = AwlCreateSoundControl("SoundManager.cpp", 420);
+#else
     voices = new ("SoundManager.cpp", 420) SoundControl();
+#endif
     SetStudioReverb(studio, 0, 0, 1.5f, 0.0f, 0.5f, 0.5f, 0.0f, 0.8f);
     for (s32 i = 0; i < 5; ++i) {
         SetSoundGroupVolume(studio, (u8)i, 127, 0);
@@ -267,10 +282,44 @@ SoundManager::SoundManager() : Singleton<SoundManager, &gSoundManager>(this) {
 
 SoundManager::~SoundManager() {
     OnSoundManagerShutdown(this);
+#ifdef AWL_HOST
+    AwlDestroySoundControl(voices);
+#else
     delete voices;
+#endif
     delete archives;
     delete studio;
 }
+
+#ifdef AWL_HOST
+extern "C" {
+u8* ConstructSoundStudio(u8*, u32);
+SoundStudio* DestroySoundStudio(SoundStudio*, s16);
+s32 UpdateSoundManagerListener(SoundManager*);
+
+SoundManager* AwlCreateSoundManager(const char* source, int line) {
+    return new (source, line) SoundManager;
+}
+
+void* AwlGetSoundArchives(void* manager) {
+    return static_cast<SoundManager*>(manager)->archives;
+}
+
+void* AwlGetSoundStudio(void* manager) {
+    return static_cast<SoundManager*>(manager)->studio;
+}
+
+bool IsEventDiscStreamPlaying(const SoundManager* manager) { return manager->stream.playing; }
+
+DiscStream* GetEventDiscStream(SoundManager* manager) { return &manager->stream; }
+}
+
+SoundStudio::SoundStudio(u32 aramSize) { ConstructSoundStudio(state, aramSize); }
+SoundStudio::~SoundStudio() { DestroySoundStudio(this, 0); }
+
+// Let the host compiler emit the adjusting thunk for the UpdateTask base.
+s32 SoundManager::LateUpdate(u32) { return UpdateSoundManagerListener(this); }
+#endif
 
 s32 SoundManager::BeginUpdate(u32 events) {
     ReapFinishedSounds(voices);
@@ -291,7 +340,7 @@ struct ChannelLevel {
 };
 
 struct SequenceVoice {
-    u8 link[0x14];
+    u8 link[sizeof(ListNode<void>)];
     u16 group;
     u16 sequence;
     u32 id;

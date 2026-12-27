@@ -1,3 +1,20 @@
+#ifdef AWL_HOST
+#include "game/FacilityMenu.h"
+
+extern "C" {
+s32 UpdateMiniLivingMenu(FacilityObject* self) {
+    return UpdateFacilityChoice(self);
+}
+
+s32 UpdateMiniFacilityOptionsMenu(FacilityObject* self) {
+    return UpdateFacilityChoice(self);
+}
+
+s32 UpdateMiniItemBoxMenu(FacilityObject* self) {
+    return UpdateFacilityChoice(self);
+}
+}
+#else
 #include "game/Field.h"
 
 extern "C" {
@@ -41,3 +58,4 @@ s32 UpdateMiniItemBoxMenu(u8* self) {
     return 0;
 }
 }
+#endif

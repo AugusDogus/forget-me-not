@@ -2,16 +2,25 @@
 #include "game/FrameEvents.h"
 #include "game/Weather.h"
 #include "game/Task.h"
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gRuntimeState;
+#endif
 void LoadMotionSlot(s32, s32);
 void LoadWildAnimalModel(s32);
 void UnsetGameTime(GameTime*);
 
 void LoadWildlifeResources() {
     s32 resources[] = {0x43, 0x48, 0x44, 0x45, 0x46};
+#ifdef AWL_HOST
+    s32 actor = gRuntimeState->field3F8;
+#else
     s32 actor = Field<s32>(gRuntimeState, 0x3F8);
+#endif
     s32 index = actor - 0x2C;
     LoadMotionSlot(resources[index], 0);
     LoadWildAnimalModel(actor);
@@ -35,42 +44,7 @@ s32 GetWildlifeActorId(s32 actor) {
 }
 }
 
-struct WildlifeVisibility {
-    u8 data[0xBC];
-    bool active;
-    u8 fieldBD[3];
-    bool visible;
-    u8 fieldC1[0x140 - 0xC1];
-    bool enabled;
-
-    void SetActive(bool value) {
-        if (!visible) {
-            active = value;
-            enabled = value;
-        }
-    }
-};
-
-struct WeatherDelay {
-    bool waiting;
-    GameTime deadline;
-
-    void Reset() {
-        waiting = false;
-        UnsetGameTime(&deadline);
-    }
-};
-
-struct WildlifeTask : Task {
-    WildlifeTask();
-    virtual ~WildlifeTask();
-    s32 BeginUpdate(u32 events);
-    s32 EndUpdate(u32 events);
-    s32 Tick(u32 events);
-
-    WildlifeVisibility* actor;
-    WeatherDelay delay;
-};
+#include "game/WildlifeTask.h"
 
 WildlifeTask::WildlifeTask() {
     actor = NULL;
@@ -88,13 +62,13 @@ s32 WildlifeTask::BeginUpdate(u32) {
             delay.deadline.AddMinutes(10);
         } else {
             delay.Reset();
-            actor->SetActive(true);
+            SetActive(true);
         }
     } else if (weather->State() != 5) {
         delay.Reset();
-        actor->SetActive(true);
+        SetActive(true);
     } else if (delay.deadline <= *gClock) {
-        actor->SetActive(false);
+        SetActive(false);
     }
     return 0;
 }

@@ -4,9 +4,17 @@
 #include "game/ResidentMotion.h"
 #include "game/ResidentSchedules.h"
 #include "game/ResidentTargetActions.h"
+#ifdef AWL_HOST
+#include <new>
+#endif
 
 template <class T> struct ResidentRecordView {
+#ifdef AWL_HOST
+    explicit ResidentRecordView(const T* value = NULL) : record(value) {}
+    virtual ~ResidentRecordView() {}
+#else
     s32* vtable;
+#endif
     const T* record;
 };
 
@@ -20,7 +28,11 @@ typedef ResidentRecordView<ResidentProfiles::Preferences> GiftPreferences;
 typedef ResidentRecordView<ResidentTargetActions::Actions> TargetActions;
 
 struct ResidentLocations {
+#ifdef AWL_HOST
+    virtual ~ResidentLocations() {}
+#else
     s32* vtable;
+#endif
     const ResidentLocationData::Home* home;
     const ResidentLocationData::List* locations;
 };
@@ -90,71 +102,115 @@ extern s32 lbl_802C0D4C[];
 extern s32 lbl_802C4620[];
 
 ScheduleList* ConstructResidentScheduleList(ScheduleList* self, s32 actor) {
+#ifdef AWL_HOST
+    new (self) ScheduleList();
+#else
     self->vtable = lbl_802A8E84;
     self->record = NULL;
+#endif
     SelectResidentSchedule(self, actor);
     return self;
 }
 
 ScheduleDay* CopyResidentScheduleDay(ScheduleDay* self, const ScheduleDay* other) {
+#ifdef AWL_HOST
+    new (self) ScheduleDay(other->record);
+#else
     self->vtable = lbl_802A8E90;
     self->record = other->record;
+#endif
     return self;
 }
 
 ScheduleDay* InitResidentScheduleDay(ScheduleDay* self, const ResidentSchedules::Day* day) {
+#ifdef AWL_HOST
+    new (self) ScheduleDay(day);
+#else
     self->vtable = lbl_802A8E90;
     self->record = day;
+#endif
     return self;
 }
 
 ScheduleVisit* CopyResidentScheduleVisit(ScheduleVisit* self, const ScheduleVisit* other) {
+#ifdef AWL_HOST
+    new (self) ScheduleVisit(other->record);
+#else
     self->vtable = lbl_802A8E78;
     self->record = other->record;
+#endif
     return self;
 }
 
 ScheduleVisit* InitResidentScheduleVisit(ScheduleVisit* self, const ResidentSchedules::Visit* visit) {
+#ifdef AWL_HOST
+    new (self) ScheduleVisit(visit);
+#else
     self->vtable = lbl_802A8E78;
     self->record = visit;
+#endif
     return self;
 }
 
 ResidentLocations* ConstructResidentLocations(ResidentLocations* self, s32 actor) {
+#ifdef AWL_HOST
+    new (self) ResidentLocations();
+#else
     self->vtable = lbl_802A8E60;
     self->home = NULL;
     self->locations = NULL;
+#endif
     SelectResidentLocations(self, actor);
     return self;
 }
 
 LocationList* CopyResidentLocationList(LocationList* self, const LocationList* other) {
+#ifdef AWL_HOST
+    new (self) LocationList(other->record);
+#else
     self->vtable = lbl_802A8E54;
     self->record = other->record;
+#endif
     return self;
 }
 
 LocationList* InitResidentLocationList(LocationList* self, const ResidentLocationData::List* list) {
+#ifdef AWL_HOST
+    new (self) LocationList(list);
+#else
     self->vtable = lbl_802A8E54;
     self->record = list;
+#endif
     return self;
 }
 
 ResidentHome* InitResidentHome(ResidentHome* self, const ResidentLocationData::Home* home) {
+#ifdef AWL_HOST
+    new (self) ResidentHome(home);
+#else
     self->vtable = lbl_802A8E6C;
     self->record = home;
+#endif
     return self;
 }
 
 ResidentHome* CopyResidentHome(ResidentHome* self, const ResidentHome* other) {
+#ifdef AWL_HOST
+    new (self) ResidentHome(other->record);
+#else
     self->vtable = lbl_802A8E6C;
     self->record = other->record;
+#endif
     return self;
 }
 
 MotionSchedule* ConstructResidentMotionSchedule(MotionSchedule* self, s32 actor) {
+#ifdef AWL_HOST
+    new (self) MotionSchedule();
+#else
     self->vtable = lbl_802A9B18;
     self->record = NULL;
+#endif
     SelectResidentMotionSchedule(self, actor);
     return self;
 }
@@ -250,15 +306,23 @@ MotionWeights* CopyMotionWeights(MotionWeights* self, const MotionWeights* other
 }
 
 GiftPreferences* ConstructResidentGiftPreferences(GiftPreferences* self, s32 actor) {
+#ifdef AWL_HOST
+    new (self) GiftPreferences();
+#else
     self->vtable = lbl_802C0D4C;
     self->record = NULL;
+#endif
     SelectResidentGiftPreferences(self, actor);
     return self;
 }
 
 TargetActions* ConstructResidentTargetActions(TargetActions* self, s32 actor) {
+#ifdef AWL_HOST
+    new (self) TargetActions(lbl_80295890);
+#else
     self->vtable = lbl_802A98F4;
     self->record = lbl_80295890;
+#endif
     SelectResidentTargetActions(self, actor);
     return self;
 }

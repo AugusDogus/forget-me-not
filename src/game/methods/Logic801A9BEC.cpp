@@ -173,10 +173,12 @@ bool TryOpenDialogueWindow(u8*, s32, s32, u32, s32, s32, u8, void (*)(u32));
 extern u8* gDialogTask;
 extern u32 padCopyStatus[];
 }
+#ifndef AWL_HOST
 extern u32 __OSBusClock : 0x800000F8;
+#endif
 
 struct GbaDialog {
-    u8 data[0x40];
+    u8 data[sizeof(LinkProtocol)];
     bool shown;
     s64 start;
 
@@ -258,7 +260,7 @@ struct GbaPeer {
 
 struct GbaLink {
     s32* vtable;
-    u8 data[0x10];
+    u8 data[2 * sizeof(LinkStage*) + 2 * sizeof(u32)];
     GbaPeer* peer;
     GbaWord id;
     GbaWord flags;

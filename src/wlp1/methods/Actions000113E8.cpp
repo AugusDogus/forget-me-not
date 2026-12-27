@@ -1,4 +1,7 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "wlp1/NameEntry.h"
+#endif
 
 struct Agc;
 struct AgcFrame;
@@ -6,12 +9,19 @@ struct AgcHeader;
 struct ConsoleItem;
 struct DestructorEntry;
 struct FileManager;
+#ifdef AWL_HOST
+struct ShopMenu;
+typedef ShopMenu InventoryMenu;
+typedef ConsoleElement InventoryWidget;
+#else
 struct InventoryMenu;
 struct InventoryWidget;
+#endif
 struct NameEntry;
 struct StorageMenu;
 struct TexturePalette;
 
+#ifndef AWL_HOST
 struct NameEntryResult {
     s32 action;
     s32 choice;
@@ -19,6 +29,7 @@ struct NameEntryResult {
     s32 button;
     s32 field10, field14;
 };
+#endif
 
 struct StorageButton {
     u8 id;
@@ -245,19 +256,33 @@ void LoadNameEntryMenuResources() {
     }
 }
 
+#ifdef AWL_HOST
+s32 DrawNameEntryText(NameTextTask* self) {
+    NameEntry* owner = self->owner;
+#else
 s32 DrawNameEntryText(void* self) {
     NameEntry* owner = Field<NameEntry*>(self, 0x18);
+#endif
     DrawNameEntryKeyboard(owner);
     DrawEnteredName(owner);
     return 0;
 }
 
 void BeginNameEntryInput(NameEntry* self) {
+#ifdef AWL_HOST
+    PlayMenuSequence(self->audio, 0x1A);
+    self->state = NameEntry::ReadingInput;
+#else
     PlayMenuSequence(Field<u8*>(self, 0x10EC), 0x1A);
     Field<s32>(self, 0x1150) = 3;
+#endif
 }
 
 bool PollNameEntryResult(NameEntry* self, NameEntryResult* output) {
+#ifdef AWL_HOST
+    if (output) *output = self->result;
+    return self->finished;
+#else
     if (output != NULL) {
         output->action = Field<s32>(self, 0x1158);
         output->choice = Field<s32>(self, 0x115C);
@@ -267,8 +292,15 @@ bool PollNameEntryResult(NameEntry* self, NameEntryResult* output) {
         output->field14 = Field<s32>(self, 0x116C);
     }
     return Field<bool>(self, 0x1154);
+#endif
 }
 
+#ifdef AWL_HOST
+void ResetNameEntryBuffer(NameEntry* self) {
+    self->input = NameInput();
+    self->input.end = self->input.text;
+}
+#else
 void ResetNameEntryBuffer(u8* self) {
     Field<s16>(self, 0x110C) = 0;
     u8* name = self + 0x10F0;
@@ -276,6 +308,7 @@ void ResetNameEntryBuffer(u8* self) {
     memset(name, 0, 15);
     memset(self + 0x10FF, 0, 7);
 }
+#endif
 
 void ConstructDefaultMenuPicture(ConsoleItem* picture) {
     ConstructConsoleItem(picture, NULL, 0, 0, 0, NULL);

@@ -10,6 +10,13 @@ void AppendMapSoundNode(TrackList*, TrackLink*);
 void SetMapSoundListenerRoom(MapSoundListener*, s32);
 void DetachMapSound(MapSoundListener*, MapSound*);
 
+#ifdef AWL_HOST
+MapSoundListener* SetMapSoundListenerPosition(MapSoundListener* self, Vec* position) {
+    self->listener = *position;
+    return self;
+}
+#endif
+
 void SetMapSoundRoom(MapSoundListener* self, s32 room) {
     SetMapSoundListenerRoom(self, room);
     TrackLink* end = &self->sounds.tail;

@@ -17,6 +17,10 @@ struct MapObjectBase : MapObjectLink {
     virtual Vec* Position() = 0;
     virtual Vec* Heading() = 0;
     virtual void Matrices(Mtx world, Mtx inv) = 0;
+#ifdef AWL_HOST
+    // Only linked actor meshes supply a target for directional interaction.
+    virtual s32 ContactActorId() const { return -1; }
+#endif
 
     void ConfigureDefault();
     void ConfigureById(s32 id);

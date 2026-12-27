@@ -1,5 +1,10 @@
 #include "dolphin/gx.h"
 
+#ifdef AWL_HOST
+#include "wlp2/RoomTelevision.h"
+typedef MenuTab RoomChannelIcon;
+typedef RoomTelevision ChannelMenu;
+#else
 struct RoomChannelIcon {
     u8 header[0x64];
     bool selected;
@@ -10,6 +15,7 @@ struct ChannelMenu {
     u8 field00[0x5C];
     RoomChannelIcon icons[4];
 };
+#endif
 
 extern "C" {
 void DrawSelectableMenuIcon(RoomChannelIcon*);

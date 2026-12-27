@@ -3,6 +3,91 @@
 #include "game/Field.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/Agc.inl"
+#include "game/SaveGame.h"
+#include "wlp1/OrderScreen.h"
+
+extern AgcKeys<29> frameKeys_Wlp1_2030;
+
+namespace OrderChoices {
+extern "C" {
+extern Agc orderGraphics;
+extern Agc* activeMenu;
+void ConfigureConsoleItem(ConsoleItem*, Agc*, u16, u16, u8, AgcFrame*);
+void SetConsoleItemMovement(ConsoleItem*, bool, f32);
+void SetMoneyCounterColors(MoneyCounter*, u32, u32);
+MoneyCounter* SetMoneyCounterValue(MoneyCounter*, s32);
+}
+
+static Point OrderPosition(u32 index) {
+    const AgcKey& key = frameKeys_Wlp1_2030.entries[index];
+    const AgcFrameData* frame = orderGraphics.Frame(key.root, key.group, key.frame);
+    Point point = {static_cast<f32>(frame->x), static_cast<f32>(frame->y)};
+    return point;
+}
+
+static void InitSalePicture(ConsoleItem& picture, u32 index, AgcFrame* frame, f32 depth) {
+    const AgcKey& key = frameKeys_Wlp1_2030.entries[index];
+    ConfigureConsoleItem(&picture, &orderGraphics, key.root, key.group, key.frame, frame);
+    picture.SetDepth(depth);
+}
+
+static void InitSaleIcon(InventorySlot& slot, s32 index, u32 key) {
+    slot.Init(&orderGraphics, index);
+    const Point position = OrderPosition(key);
+    slot.SetPosition(&position);
+    slot.SetDepth(300.0f);
+}
+
+extern "C" void InitializeOrderMenuWidgets(OrderMenu* self) {
+    AgcFrame frame(&orderGraphics);
+    for (int i = 0; i < 8; ++i) {
+        self->buttons[i] = orderButtons[i];
+    }
+    InitSalePicture(self->background, 0, NULL, 1000.0f);
+    InitSalePicture(self->first, 16, &frame, 300.0f);
+    InitSalePicture(self->second, 15, &frame, 300.0f);
+    const Point counter = OrderPosition(11);
+    self->moneyCounter.SetPosition(&counter);
+    self->moneyCounter.SetDepth(300.0f);
+    SetMoneyCounterColors(&self->moneyCounter, labelWhite, labelBlack);
+    self->moneyCounter.visible = false;
+    SetMoneyCounterValue(&self->moneyCounter, ::gSaveGame->money.amount.value);
+    SetListMenuOverlayDepths(&self->choices);
+
+    const MenuIconKey& key = menuIconKeys[25];
+    SetNumberPickerIcon(&self->quantity, activeMenu, key.root, key.group, key.animated);
+    const Point quantity = {0.0f, 64.0f};
+    self->quantity.centered = true;
+    self->quantity.SetPosition(&quantity);
+    self->quantity.SetDepth(80.0f);
+
+    InitSaleIcon(self->itemSlot, 0, 6);
+    InitSaleIcon(self->named, 0, 6);
+    for (s32 i = 0; i < 3; ++i) {
+        InitSaleIcon(self->models[i], i, i + 7);
+    }
+    InitSaleIcon(self->product, 0, 14);
+    InitSaleIcon(self->alternate, 0, 10);
+    self->cursor.SetDepth(60.0f);
+    self->cursor.enabled = false;
+    SetConsoleItemMovement(&self->cursor, true, 0.3f);
+
+    self->Find(0)->icon = &self->itemSlot.overlay;
+    for (int i = 0; i < 3; ++i) {
+        self->Find(i + 1)->icon = &self->models[i].overlay;
+    }
+    self->Find(4)->icon = &self->product.overlay;
+    self->Find(5)->icon = &self->alternate.overlay;
+    self->Find(6)->icon = &self->first;
+    self->Find(7)->icon = &self->second;
+    self->selected = self->Find(0);
+    self->active = ::gSaveGame->orderSelection;
+    InitializeOrderMenuBalance(self);
+}
+} // namespace OrderChoices
+#else
 struct PriceMenu;
 
 struct PricePoint {
@@ -209,3 +294,4 @@ extern "C" void InitializeOrderMenuWidgets(PriceMenu* self) {
     InitializeOrderMenuBalance(self);
     frame.Destroy();
 }
+#endif

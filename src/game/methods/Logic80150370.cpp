@@ -3,6 +3,11 @@
 #include "game/MapWorld.h"
 #include "game/VectorMath.h"
 
+#ifdef AWL_HOST
+#include "game/SoundPlayback.h"
+typedef MapSoundListener ListenerAreas;
+typedef MapSound TrackRegion;
+#else
 struct ListenerAreas {
     u8 fields[0x50];
     AreaResult levels[16];
@@ -13,6 +18,7 @@ struct TrackRegion {
     s32 kind;
     SoundRegion region;
 };
+#endif
 
 struct WeatherSettings {
     u32 start, end;
@@ -26,7 +32,11 @@ void GetDayTimerWeatherSettings(DayTimer*, WeatherSettings*);
 void ResolveMapSoundArea(ListenerAreas* self, AreaResult* result, const TrackRegion* track, Vec* listener) {
     result->zone = AreaResult::Outside;
     result->weight = 0.0f;
+#ifdef AWL_HOST
+    switch (track->category) {
+#else
     switch (track->kind) {
+#endif
     case 0x20000:
         result->zone = AreaResult::Inside;
         result->weight = 1.0f;
@@ -83,8 +93,13 @@ void ResolveMapSoundArea(ListenerAreas* self, AreaResult* result, const TrackReg
         break;
     case 0x10003: {
         SoundRegion region;
+#ifdef AWL_HOST
+        CopyVector(&region.center, &track->position);
+        region.radius = track->radius;
+#else
         CopyVector(&region.center, &track->region.center);
         region.radius = track->region.radius;
+#endif
         gMapWorld->Measure(result, &region, 0, NULL, listener, 0.0f);
         break;
     }
@@ -131,7 +146,11 @@ void ResolveMapSoundArea(ListenerAreas* self, AreaResult* result, const TrackReg
         break;
     }
     default:
+#ifdef AWL_HOST
+        const AreaResult& level = self->levels[track->category];
+#else
         const AreaResult& level = self->levels[track->kind];
+#endif
         result->zone = level.zone;
         result->weight = level.weight;
         break;

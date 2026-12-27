@@ -16,6 +16,10 @@ void SaveDataManager::Transfer(void* data, u32 length) {
     case Measure:
         size += length;
         break;
+#ifdef AWL_HOST
+    case Rejected:
+        break;
+#endif
     }
 }
 

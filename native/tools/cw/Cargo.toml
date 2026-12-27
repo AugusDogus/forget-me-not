@@ -1,0 +1,12 @@
+[package]
+name = "awl-cw"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "awl-cw"
+path = "main.rs"
+
+[dependencies]
+cwdemangle = "=1.0.0"

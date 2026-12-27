@@ -8,7 +8,12 @@
 struct FieldGeometry {
     u16 shadow;
     u16 collision;
+#ifdef AWL_HOST
+    u8 obstacle;
+    u8 section;
+#else
     u16 section;
+#endif
     u16 alpha;
 };
 
@@ -18,6 +23,9 @@ struct GeometryRow {
 };
 
 struct GeometryTable {
+#ifdef AWL_HOST
+    virtual ~GeometryTable();
+#endif
     u32 count;
     const GeometryRow* rows;
     void* field08;
@@ -40,6 +48,10 @@ struct GeometryTable {
     }
 };
 
+#ifdef AWL_HOST
+#include "sdk/field_objects.h"
+typedef CollisionItem FieldItem;
+#else
 struct VisibilityObject {
     Vec center;
     f32 radius;
@@ -54,6 +66,7 @@ struct FieldItem {
     s32 condition;
     VisibilityObject visibility;
 };
+#endif
 
 struct FieldTree : ObjectTree {
     FieldItem* items;

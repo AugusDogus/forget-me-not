@@ -1,3 +1,16 @@
+#ifdef AWL_HOST
+#include "dolphin/gx.h"
+#include "game/TextureRenderer.h"
+
+extern "C" void BeginTextureRender(TextureRenderer* self) {
+    GXInvalidateTexAll();
+    GXSetViewport(0.0f, 0.0f, self->screenWidth, self->screenHeight, 0.0f, 1.0f);
+    GXSetScissor(0, 0, self->width, self->height);
+    GXSetProjection(self->projection, GX_ORTHOGRAPHIC);
+    GXSetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
+}
+#else
 #include "game/Field.h"
 
 extern "C" {
@@ -17,3 +30,4 @@ void BeginTextureRender(u8* self) {
     GXSetBlendMode(1, 4, 5, 0);
 }
 }
+#endif

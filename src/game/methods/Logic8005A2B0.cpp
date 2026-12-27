@@ -4,6 +4,9 @@
 #include "dolphin/mtx.h"
 #include "game/FrameEvents.h"
 #include "game/Task.h"
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#endif
 
 struct LocationList {
     LocationList(const LocationList&);
@@ -58,14 +61,18 @@ struct LocationCandidates : LocationScores {
 };
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gRuntimeState;
+#endif
 bool HasResidentLocation(ResidentSave*, s32);
 u32 GetResidentLocationScore(ResidentSave*, s32);
 }
 
 bool LocationCandidates::Collect(const LocationList& list, ResidentSave* save, u32 hour,
                                  bool type4) {
+#ifndef AWL_HOST
     void* state = gRuntimeState;
+#endif
     for (u32 i = 0; i < list.Count(); ++i) {
         s32 id = list.Get(i);
         if (HasResidentLocation(save, id)) {
@@ -104,7 +111,11 @@ bool LocationCandidates::Collect(const LocationList& list, ResidentSave* save, u
             }
             break;
         case 0x98:
+#ifdef AWL_HOST
+            if (!gRuntimeState->field3F1 && !gRuntimeState->field3F3) {
+#else
             if (!Field<u8>(state, 0x3F1) && !Field<u8>(state, 0x3F3)) {
+#endif
                 continue;
             }
             break;
@@ -116,12 +127,16 @@ bool LocationCandidates::Collect(const LocationList& list, ResidentSave* save, u
     return count != 0;
 }
 
+#ifdef AWL_HOST
+typedef ResidentPlaybackMode ResidentMode;
+#else
 struct ResidentMode {
     s32 mode;
     s32 variant;
     f32 time;
     s32 flags;
 };
+#endif
 
 extern "C" {
 void ApplyResidentMotionMode(Resident*, const ResidentMode&, s32);
@@ -130,16 +145,28 @@ ResidentMode BuildResidentModeWithExpression(const ResidentMode&, s32);
 ResidentMode BuildResidentModeWithSpeed(const ResidentMode&, f32);
 
 void PlayResidentIndexedMotion(Resident* self, s32 variant, s32 flags) {
+#ifdef AWL_HOST
+    ApplyResidentMotionMode(self, BuildResidentIndexedMotionMode(*self, variant), flags);
+#else
     ApplyResidentMotionMode(self, BuildResidentIndexedMotionMode(Field<ResidentMode>(self, 0x120), variant), flags);
+#endif
 }
 
 void PlayResidentIndexedMotionAtSpeed(Resident* self, s32 variant, s32 flags, f32 time) {
+#ifdef AWL_HOST
+    ApplyResidentMotionMode(self, BuildResidentModeWithSpeed(BuildResidentIndexedMotionMode(*self, variant), time),
+#else
     ApplyResidentMotionMode(self, BuildResidentModeWithSpeed(BuildResidentIndexedMotionMode(Field<ResidentMode>(self, 0x120), variant), time),
+#endif
                 flags);
 }
 
 void SetResidentMotionExpression(Resident* self, s32 modeFlags, s32 flags) {
+#ifdef AWL_HOST
+    ApplyResidentMotionMode(self, BuildResidentModeWithExpression(*self, modeFlags), flags);
+#else
     ApplyResidentMotionMode(self, BuildResidentModeWithExpression(Field<ResidentMode>(self, 0x120), modeFlags), flags);
+#endif
 }
 }
 
@@ -157,7 +184,11 @@ void RelaxActorDisplayGaze(void*, f32);
 void* UpdateResidentLookAt(Resident* self, u32 events) {
     void* display = GetActiveResidentDisplay(self);
     if (display) {
+#ifdef AWL_HOST
+        ResidentGaze& transition = self->gaze;
+#else
         DisplayTransition& transition = Field<DisplayTransition>(self, 0x134);
+#endif
         switch (transition.state) {
         case 1:
             AimActorDisplayAtTarget(display, &transition.target, transition.progress);
@@ -187,7 +218,11 @@ void* UpdateResidentLookAt(Resident* self, u32 events) {
 extern "C" {
 extern void* gDialogTask;
 s32 GetResidentDialogueSlot(u32);
+#ifdef AWL_HOST
+#include "game/DialoguePrompt.h"
+#else
 s32 TryOpenDialogueWindow(void*, s32, s32, s32, s32, s32, s32, s32);
+#endif
 
 s32 StartResidentPartnerDialogue(Resident* self, bool alternate, s32 index) {
     void* manager;
@@ -196,7 +231,11 @@ s32 StartResidentPartnerDialogue(Resident* self, bool alternate, s32 index) {
         const ResidentDialog& dialog = residentDialogs[slot];
         const s32* lines = alternate ? dialog.alternate : dialog.normal;
         manager = gDialogTask;
+#ifdef AWL_HOST
+        self->flags[1].Set();
+#else
         Field<PriorityMask>(self, 0x15C)[1].Set();
+#endif
         gClock->running = false;
         return TryOpenDialogueWindow(manager, 0, dialog.group, lines[index], -1, 0x70, 0, 0);
     }

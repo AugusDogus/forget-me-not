@@ -1,6 +1,10 @@
 #include "game/FrameEvents.h"
 #include "game/Random.h"
 #include "game/Field.h"
+#include "game/BirdRecord.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
 
 extern "C" {
 extern s32 lbl_80347318;
@@ -26,6 +30,14 @@ extern s32 lbl_80347364;
 }
 
 namespace {
+#ifdef AWL_HOST
+typedef CompanionData Decision;
+
+static inline bool Skip(const Decision* self, s32 divisor, s32 minimum, s32 maximum) {
+    s32 roll = minimum + NextRandom() % (maximum - minimum + 1);
+    return self->feed.value / divisor >= roll;
+}
+#else
 struct Decision {
     s32 kind;
     u8 field04[0x98];
@@ -55,6 +67,7 @@ struct Decision {
         return 0;
     }
 };
+#endif
 
 struct Action {
     s32 motion;
@@ -77,12 +90,22 @@ extern const u8 lbl_802502C0[][9];
 extern const u8 lbl_802502D4[];
 extern const Action lbl_802502F8[];
 extern const Action lbl_80250398[];
+#ifdef AWL_HOST
+void ScheduleSheepGoatMotion(Decision*);
+#endif
 
 static inline s32 ChooseAction(Decision* self, const u8* standard, const u8* alternate) {
+#ifdef AWL_HOST
+    if (*gClock <= self->timeE8) {
+        return 10;
+    }
+    ScheduleSheepGoatMotion(self);
+#else
     if (!self->Ready()) {
         return 10;
     }
     self->Schedule();
+#endif
     switch (self->kind) {
     case 24:
     default:
@@ -104,20 +127,35 @@ s32 ChooseCompanionRestMotion(Decision* self) {
 static inline s32 ChooseConditional(Decision* self, u32 row, const s32& divisor, const s32& minimum,
                                     const s32& maximum, const s32& altDivisor, const s32& altMin,
                                     const s32& altMax) {
+#ifdef AWL_HOST
+    if (*gClock <= self->timeE8) {
+        return 10;
+    }
+    ScheduleSheepGoatMotion(self);
+#else
     if (!self->Ready()) {
         return 10;
     }
     self->Schedule();
+#endif
     switch (self->kind) {
     case 24:
     default:
+#ifdef AWL_HOST
+        if (Skip(self, divisor, minimum, maximum)) {
+#else
         if (self->Skip(divisor, minimum, maximum)) {
+#endif
             return 0;
         }
         return ChooseWeighted(lbl_802502A4[row], 9);
     case 25:
     case 26:
+#ifdef AWL_HOST
+        if (Skip(self, altDivisor, altMin, altMax)) {
+#else
         if (self->Skip(altDivisor, altMin, altMax)) {
+#endif
             return 0;
         }
         return ChooseWeighted(lbl_80250240[row], 9);
@@ -167,6 +205,7 @@ void CopyCompanionActionPreset(const Decision* self, Action* action, s32 index) 
 }
 }
 
+#ifndef AWL_HOST
 namespace {
 struct Resident {
     u8 field00[0x1B];
@@ -175,34 +214,42 @@ struct Resident {
 
 struct ResidentLink : virtual Resident {};
 } // namespace
+#endif
 
 extern "C" {
 extern s32 lbl_80347368;
 extern s32 lbl_8034736C;
 extern s32 lbl_80347370;
 extern s32 lbl_80347374;
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 
-s32 NextCompanionDialogueMessage(void* self, s32* phase) {
+s32 NextCompanionDialogueMessage(CompanionData* self, s32* phase) {
     s32 result = -1;
     u32 roll = NextRandom();
     u8 selected = 0;
     u8 firstKind = 0;
-    s32 id = Field<s32>(self, 8);
+#ifdef AWL_HOST
+    selected = gSaveGame->orderSelection.data.sale.slot == self->id;
+    firstKind = self->kind == 24;
+#else
+    s32 id = self->id;
     Resident* owner = &Field<ResidentLink>(gSaveGame, 0x111DC);
     if (owner->animal == id) {
         selected = 1;
     }
-    if (Field<s32>(self, 0) == 24) {
+    if (self->kind == 24) {
         firstKind = 1;
     }
+#endif
     switch (*phase) {
     case 0:
         *phase = 1;
-        if (Field<s32>(self, 0x110) != Field<s32>(self, 0x118)) {
-            if (Field<u8>(self, 0xC2)) {
+        if (!self->illness.Empty()) {
+            if (self->treated) {
                 result = 0x43;
-            } else if (Field<s32>(self, 0x11C) == Field<s32>(self, 0x124)) {
+            } else if (self->treatments.Empty()) {
                 result = 0x45;
             } else {
                 result = 0x44;
@@ -212,8 +259,8 @@ s32 NextCompanionDialogueMessage(void* self, s32* phase) {
         // Fall through.
     case 1:
         *phase = 2;
-        if (Field<s32>(self, 0x84) >= lbl_80347368) {
-            if (Field<s32>(self, 0x110) != Field<s32>(self, 0x118)) {
+        if (self->stress.value >= lbl_80347368) {
+            if (!self->illness.Empty()) {
                 if (firstKind) {
                     result = 0x61 + roll % 3;
                 } else {
@@ -231,8 +278,7 @@ s32 NextCompanionDialogueMessage(void* self, s32* phase) {
     case 2:
         *phase = 3;
         if (selected) {
-            if (Field<s32>(self, 0x110) != Field<s32>(self, 0x118) ||
-                Field<s32>(self, 0x84) >= lbl_8034736C) {
+            if (!self->illness.Empty() || self->stress.value >= lbl_8034736C) {
                 result = 0x4B + roll % 3;
             } else {
                 result = 0x48 + roll % 3;
@@ -242,8 +288,8 @@ s32 NextCompanionDialogueMessage(void* self, s32* phase) {
         }
         // Fall through.
     case 3:
-        if (Field<s32>(self, 0x110) == Field<s32>(self, 0x118) && !selected) {
-            if (Field<s32>(self, 0x78) >= lbl_80347370 || Field<s32>(self, 0x6C) >= lbl_80347374) {
+        if (self->illness.Empty() && !selected) {
+            if (self->health.value >= lbl_80347370 || self->affection.value >= lbl_80347374) {
                 if (firstKind) {
                     result = 0x64 + roll % 5;
                 } else {

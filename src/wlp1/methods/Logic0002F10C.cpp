@@ -4,14 +4,20 @@
 #include "game/Agc.h"
 #include "game/FileManager.h"
 #include "game/Gpl.h"
+#ifdef AWL_HOST
+#include "wlp1/Calendar.h"
+#endif
 
 extern "C" {
 void ResetMenuAudio();
+#ifndef AWL_HOST
 void InitializeCalendarLayout(void*);
+#endif
 void InitializeDiaryPage(void*);
 void SetRecordsScreenPhase(void*, s32);
 }
 
+#ifndef AWL_HOST
 struct CalendarCell {
     CalendarCell();
     ~CalendarCell();
@@ -39,16 +45,23 @@ struct CalendarScreen : Task, virtual MenuDialog {
     s32 action;
     s32 arguments[3];
 };
+#endif
 
 CalendarScreen::CalendarScreen()
+#ifdef AWL_HOST
+    : background(NULL), today(NULL), phase(0), day(gClock->Day()), closed(false), result() {
+    result.current = result.next = 32;
+#else
     : mode(0), day(gClock->Day()), closed(0), destination(32), page(32), action(0) {
     arguments[0] = arguments[1] = arguments[2] = 0;
+#endif
     ResetMenuAudio();
     InitializeCalendarLayout(this);
 }
 
 CalendarScreen::~CalendarScreen() {}
 
+#ifndef AWL_HOST
 struct MenuSelection {
     s32 data[3];
 };
@@ -84,6 +97,7 @@ RecordsScreen::RecordsScreen()
     InitializeDiaryPage(this);
     SetRecordsScreenPhase(this, 0);
 }
+#endif
 
 struct CalendarFiles {
     struct Pair {

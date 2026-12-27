@@ -1,4 +1,5 @@
 #include "game/Field.h"
+#include "game/RingBuffer.h"
 #include "dolphin/mtx.h"
 
 struct ItemPoint {
@@ -8,7 +9,7 @@ struct ItemPoint {
 };
 
 extern "C" {
-extern u8 mapDropRecordPool[];
+extern RingBuffer mapDropRecordPool;
 ItemPoint* GetMapDropRecord(void*, u32);
 
 bool FindNearestMapDrop(void* self, Vec* out, s32 room, const Vec* point, f32 radius) {
@@ -21,7 +22,7 @@ bool FindNearestMapDrop(void* self, Vec* out, s32 room, const Vec* point, f32 ra
 #else
     Vec nearest = {};
 #endif
-    for (s32 i = 0; i < Field<u32>(mapDropRecordPool, 4); ++i) {
+    for (s32 i = 0; i < mapDropRecordPool.capacity; ++i) {
         ItemPoint* item = GetMapDropRecord(self, i);
         if (item && room == item->room) {
             f32 distance = PSVECSquareDistance(point, &item->position);

@@ -5,11 +5,16 @@ struct PlayerActor;
 struct PlayerStatus;
 struct FishingManager;
 
+#ifdef AWL_HOST
+#include "game/PlayerStatus.h"
+#else
 struct PlayerGauge {
     s32 value;
     s32 maximum;
     s32 minimum;
 };
+
+#endif
 
 extern "C" {
 void StopPlayerMovement(PlayerActor*, s32);
@@ -53,7 +58,11 @@ void CheckChildHoldInterrupts(PlayerActor* self) {
 }
 
 PlayerStatus* ApplyItemFullness(PlayerStatus* self, s32 item) {
+#ifdef AWL_HOST
+    Gauge<s32>& fullness = self->fullness;
+#else
     PlayerGauge& fullness = Field<PlayerGauge>(self, 0x14);
+#endif
     // The fullness calculation reads the item field as an unsigned halfword.
     fullness.value += Field<u16>(&itemTableBytes[item], 0xE) * 190000U / 100U / 10U;
     s32 result = fullness.value;
@@ -69,9 +78,17 @@ PlayerStatus* ApplyItemFullness(PlayerStatus* self, s32 item) {
 }
 
 s32 ApplyPlayerActionStaminaRecovery(PlayerStatus* self) {
+#ifdef AWL_HOST
+    Gauge<s32>& stamina = self->stamina;
+#else
     PlayerGauge& stamina = Field<PlayerGauge>(self, 4);
+#endif
     s32 divisor = GetPlayerAwakeStaminaFactor(self) * 20000;
+#ifdef AWL_HOST
+    s32& recoveryRate = self->recoveryRate;
+#else
     s32& recoveryRate = Field<s32>(self, 0x150);
+#endif
     stamina.value += recoveryRate * 200 *
         (GetStaminaRecoveryFullnessFactor(self) + GetStaminaRecoveryMoodFactor(self)) / divisor;
     // The caller gets the value before the gauge limits are applied.

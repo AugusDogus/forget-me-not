@@ -5,6 +5,13 @@
 #include "game/Task.h"
 #include "game/RoomActors.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentSequence.h"
+
+extern "C" s32 HandleResidentSequenceMotionEvent(ResidentAction* self, const FieldStateEvent& event) {
+    return HandleResidentTargetEvent(self, event, true);
+}
+#else
 struct ActionData {
     s32 kind;
     s32 values[3];
@@ -204,6 +211,8 @@ extern "C" s32 HandleResidentSequenceMotionEvent(void* self, const ActionEvent& 
     return 3;
 }
 
+#endif
+
 struct SaveStream;
 
 struct Class_802971E0 {
@@ -290,6 +299,14 @@ Class_802AAAF4::Class_802AAAF4(const Class_802AAAF4& other)
 inline Class_802A973C::~Class_802A973C() {}
 inline Class_802A9730::~Class_802A9730() {}
 
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+
+Class_802A96F8::~Class_802A96F8() {
+    if (leaving && resident->id == 36 && GetResidentSave(resident)->location == 0x81)
+        gRuntimeState->field3F3 = false;
+}
+#else
 extern "C" {
 extern void* gRuntimeState;
 }
@@ -308,3 +325,4 @@ Class_802A96F8::~Class_802A96F8() {
         Field<u8>(gRuntimeState, 0x3F3) = 0;
     }
 }
+#endif

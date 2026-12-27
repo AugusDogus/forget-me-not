@@ -3,7 +3,12 @@
 
 #include "game/State.h"
 
+#ifdef AWL_HOST
+#include "game/MotionActor.h"
+struct SimpleMotionStates : SimpleMotion {
+#else
 struct SimpleMotionStates : StateObject<0x154> {
+#endif
     s32 fn_80168A20(s32);
     s32 ChooseDogWanderSpeed(StateEvent*);
     s32 fn_80168ABC(StateEvent*);

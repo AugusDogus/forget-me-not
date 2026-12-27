@@ -1,5 +1,21 @@
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/ModelPreview.h"
+
+extern "C" void CloseGplResource(GplResource**);
+
+extern "C" void ReleasePreviewGround(ModelPreview* self) {
+    if (self->ground) {
+        ReleaseDisplayObject(&self->ground);
+        self->ground = NULL;
+    }
+    if (self->groundResource) {
+        CloseGplResource(&self->groundResource);
+        self->groundResource = NULL;
+    }
+}
+#else
 extern "C" {
 void ReleaseGplInstance(void*);
 void CloseGplResource(void*);
@@ -15,3 +31,4 @@ void ReleasePreviewGround(u8* self) {
     }
 }
 }
+#endif

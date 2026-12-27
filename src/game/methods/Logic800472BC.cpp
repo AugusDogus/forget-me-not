@@ -1,5 +1,5 @@
 #include "game/PlayerDirections.inl"
-#include "game/Field.h"
+#include "game/PlayerFields.h"
 #include "game/Item.h"
 #include "game/Room.h"
 #include "game/State.h"
@@ -8,6 +8,9 @@
 
 inline TargetEvent::~TargetEvent() {}
 
+#ifdef AWL_HOST
+#include "game/PlayerCommands.inl"
+#else
 inline ActionChoices::ActionChoices(s32 room, const Vec* position, const Vec* facing, s32 special,
                                     s32 kind, s32 index, s32 mode, ItemId item)
     : room(room), position(*position), facing(*facing), id(kind, index), mode(mode), item(item),
@@ -28,7 +31,7 @@ inline ActionChoices::ActionChoices(s32 room, const Vec* position, const Vec* fa
 }
 
 inline ActionChoices::ActionChoices(s32 room, const Vec* position, const Vec* facing, s32 special,
-                                    s32 kind, s32 index, s32 mode, ActorId carried)
+                                    s32 kind, s32 index, s32 mode, CarriedActorId carried)
     : room(room), position(*position), facing(*facing), id(kind, index), mode(mode), item(0),
       carried(carried) {
     s32 source, target;
@@ -52,18 +55,22 @@ inline ActionChoices::ActionChoices(s32 room, const Vec* position, const Vec* fa
     }
 }
 
+#endif
+
 extern "C" {
+#ifndef AWL_HOST
 s32 GetBaseToolId(s32);
 void StopPlayerMovement(void*, s32);
 s32 ChangePlayerState(void*, s32);
 void UpdateCommandSlotIcon(void*, s32, s32);
+void SetMotionSequenceSpeed(s32, f32);
+extern void* gRuntimeState;
+extern u8* gSaveGame;
+#endif
 void SetReportResult(void*, s32);
 void SetDialogueNumber(void*, s32, s32);
-void SetMotionSequenceSpeed(s32, f32);
 extern u32 padCopyStatus[];
-extern void* gRuntimeState;
 extern void* gDialogTask;
-extern u8* gSaveGame;
 }
 
 namespace {
@@ -75,12 +82,24 @@ inline s32 CarriedActor(const PlayerCommands::Status* status) {
     return status->carried;
 }
 
+#ifdef AWL_HOST
+typedef PlayerActor Actor;
+using PlayerCommands::Advance;
+using PlayerCommands::Count;
+using PlayerCommands::SetCommand;
+using PlayerCommands::SetPlacement;
+
+inline s32 Send(Actor* self, s32 to, s32 kind, saddr data = 0, s32 item = 0) {
+    TargetEvent event(to, self->id, kind, data, item);
+    return SendActorMessage(&event);
+}
+#else
 struct Actor {
     u8 data[0x14];
     PlayerCommands::ActorInfo* info;
     u8 data18[0x4C - 0x18];
     Vec position;
-    Vec heading;
+    Vec direction;
     s32 room;
     u8 data68[0xBC - 0x68];
     s32 model;
@@ -92,9 +111,9 @@ struct Actor {
     u8 data1351[0x135C - 0x1351];
     PlayerCommands::Status* status;
     u8 data1360[0x1384 - 0x1360];
-    u32 flags;
+    u32 events;
     s32 target;
-    PlayerTarget id;
+    PlayerTarget targetId;
     u8 data1394[0x14C0 - 0x1394];
     s32 message;
     s32 argument;
@@ -104,7 +123,7 @@ struct Actor {
     }
 };
 
-inline s32 Send(Actor* self, s32 to, s32 kind, s32 data = 0, s32 item = 0) {
+inline s32 Send(Actor* self, s32 to, s32 kind, saddr data = 0, s32 item = 0) {
     TargetEvent event(to, self->info->id, kind, data, static_cast<ItemId>(item));
     return SendActorMessage(&event);
 }
@@ -122,29 +141,31 @@ inline void Advance(Actor* self, s32 next) {
 
 inline void SetPlacement(Actor* self, PlayerCommands::Placement& pose) {
     pose.room = self->room;
-    CopyVector(&pose.position, &Field<Vec>(self, 0x58));
+    CopyVector(&pose.position, &PLAYER_FIELD(self, direction, Vec, 0x58));
     PSVECScale(&pose.position, &pose.position, 0.65f);
-    PSVECAdd(&pose.position, &Field<Vec>(self, 0x4C), &pose.position);
-    CopyVector(&pose.heading, &Field<Vec>(self, 0x58));
+    PSVECAdd(&pose.position, &PLAYER_FIELD(self, position, Vec, 0x4C), &pose.position);
+    CopyVector(&pose.heading, &PLAYER_FIELD(self, direction, Vec, 0x58));
 }
 
 inline s32 Count(s32 item) {
     s32 index = GetBaseToolId(item) - 0x4EC;
     return Field<s16>(gSaveGame + 0x27E4C, index * 2);
 }
+#endif
 } // namespace
 
 extern "C" void HandleDigsiteCommands(Actor* self, StateEvent*) {
     s32 carried = self->status->carried;
-    if (self->flags & 0x800) {
+    if (self->events & 0x800) {
         return;
     }
     Vec position, heading;
     s32 target, kind = 0, mode;
     PlayerTarget id(-1, -1);
     u8 found =
-        FindNearestActorTarget(gItemGroups, &target, &kind, &id, &position, &heading, &mode, self->info->room,
-                    0, &self->position, &self->heading, 0.785398163f, 0.0f, 3.0f);
+        FindNearestActorTarget(gItemGroups, &target, &kind, &id, &position, &heading, &mode,
+                               PLAYER_COMMAND_FIELD(self, group, info->room), 0, &self->position,
+                               &self->direction, 0.785398163f, 0.0f, 3.0f);
     s32 aCommand = 0;
     if (found) {
         if (target >= 0x4B5 && target < 0x534) {
@@ -160,19 +181,27 @@ extern "C" void HandleDigsiteCommands(Actor* self, StateEvent*) {
     SetCommand(self, 1, 0);
     SetCommand(self, 3, 0);
     SetCommand(self, 2, 0);
-    self->flag = 0;
+    PLAYER_COMMAND_FIELD(self, overlay.showSelection, flag) = 0;
+#ifdef AWL_HOST
+    gRuntimeState->field564 = found ? id.kind : 0x35;
+#else
     void* context = gRuntimeState;
     if (found) {
         Field<s32>(context, 0x564) = id.kind;
     } else {
         Field<s32>(context, 0x564) = 0x35;
     }
+#endif
     self->target = target;
-    self->id.kind = id.kind;
+    self->targetId.kind = id.kind;
 
     s32 next, result;
     if (padCopyStatus[2] & 0x100) {
+#ifdef AWL_HOST
+        ReportRecord* record = &gSaveGame->report;
+#else
         void* record = gSaveGame + 0x14C04;
+#endif
         switch (aCommand) {
         case 0x2F:
             result = Send(self, target, 0x18);
@@ -224,7 +253,7 @@ extern "C" void HandleDigsiteCommands(Actor* self, StateEvent*) {
 extern "C" void DispatchFishingSessionCommands(Actor* self, StateEvent*) {
     s32 carried = CarriedActor(self->status);
     s32 item = HeldItem(self->status);
-    if (self->flags & 0x800) {
+    if (self->events & 0x800) {
         return;
     }
 
@@ -232,21 +261,23 @@ extern "C" void DispatchFishingSessionCommands(Actor* self, StateEvent*) {
     s32 target, kind = 0, mode;
     PlayerTarget id(-1, -1);
     u8 found = FindNearestActorTarget(gItemGroups, &target, &kind, &id, &position, &heading, &mode,
-                           self->info->room, 0x600, &Field<Vec>(self, 0x4C),
-                           &Field<Vec>(self, 0x58), 0.785398163f, 0.0f, 3.0f);
+                           PLAYER_COMMAND_FIELD(self, group, info->room), 0x600, &PLAYER_FIELD(self, position, Vec, 0x4C),
+                           &PLAYER_FIELD(self, direction, Vec, 0x58), 0.785398163f, 0.0f, 3.0f);
     if (!found && carried != 0) {
         target = carried;
     }
     s32 result;
     s32 aCommand, yCommand, slot2Command;
     if (carried) {
-        ActionChoices choices(self->Room(), &Field<Vec>(self, 0x4C), &Field<Vec>(self, 0x58), 0,
-                              id.Kind(), id.Index(), mode, static_cast<ActorId>(carried));
+        ActionChoices choices(PLAYER_COMMAND_FIELD(self, room, Room()), &PLAYER_FIELD(self, position, Vec, 0x4C),
+                              &PLAYER_FIELD(self, direction, Vec, 0x58), 0,
+                              id.Kind(), id.Index(), mode, static_cast<CarriedActorId>(carried));
         aCommand = choices.aCommand;
         yCommand = choices.yCommand;
         slot2Command = choices.slot2Command;
     } else {
-        ActionChoices choices(self->Room(), &Field<Vec>(self, 0x4C), &Field<Vec>(self, 0x58), 0,
+        ActionChoices choices(PLAYER_COMMAND_FIELD(self, room, Room()), &PLAYER_FIELD(self, position, Vec, 0x4C),
+                              &PLAYER_FIELD(self, direction, Vec, 0x58), 0,
                               id.Kind(), id.Index(), mode, static_cast<ItemId>(item));
         aCommand = choices.aCommand;
         yCommand = choices.yCommand;
@@ -279,15 +310,19 @@ extern "C" void DispatchFishingSessionCommands(Actor* self, StateEvent*) {
     SetCommand(self, 1, 0);
     SetCommand(self, 3, yCommand);
     SetCommand(self, 2, slot2Command);
-    self->flag = 0;
+    PLAYER_COMMAND_FIELD(self, overlay.showSelection, flag) = 0;
+#ifdef AWL_HOST
+    gRuntimeState->field564 = found ? id.kind : 0x35;
+#else
     void* context = gRuntimeState;
     if (found) {
         Field<s32>(context, 0x564) = id.kind;
     } else {
         Field<s32>(context, 0x564) = 0x35;
     }
+#endif
     self->target = target;
-    self->id.kind = id.kind;
+    self->targetId.kind = id.kind;
 
     s32 next;
     if (padCopyStatus[2] & 0x100) {
@@ -358,7 +393,7 @@ extern "C" void DispatchFishingSessionCommands(Actor* self, StateEvent*) {
         case 29: {
             PlayerCommands::Placement pose;
             SetPlacement(self, pose);
-            result = Send(self, carried, 0x10, reinterpret_cast<s32>(&pose));
+            result = Send(self, carried, 0x10, reinterpret_cast<saddr>(&pose));
             next = 0x88;
             break;
         }
@@ -406,7 +441,7 @@ extern "C" void DispatchFishingSessionCommands(Actor* self, StateEvent*) {
             break;
         case 31:
             target = carried;
-            self->id.kind = 6;
+            self->targetId.kind = 6;
             self->target = target;
             // fall through
         case 30:
@@ -428,7 +463,7 @@ extern "C" void DispatchFishingSessionCommands(Actor* self, StateEvent*) {
         case 29: {
             PlayerCommands::Placement pose;
             SetPlacement(self, pose);
-            result = Send(self, carried, 0x10, reinterpret_cast<s32>(&pose));
+            result = Send(self, carried, 0x10, reinterpret_cast<saddr>(&pose));
             next = 0x88;
             break;
         }

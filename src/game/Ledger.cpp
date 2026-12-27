@@ -46,6 +46,30 @@ u32 lbl_80346BBC = 0;
 #pragma pop
 #endif
 
+#ifdef AWL_HOST
+#include "game/SaveDataManager.h"
+
+// The console uses SerializeShipmentStock for the same packed quantities.
+// Define the key function here so Clang also emits the virtual base table.
+void ReportStock::Serialize(void* out) {
+    static_cast<SaveStream*>(out)->TransferBits(&quantities);
+}
+
+bool ReportStock::HasProducts() const {
+    for (u32 i = 0; i < Stock::Products; ++i) {
+        if (quantities.Get(i)) return true;
+    }
+    return false;
+}
+
+bool ReportStock::HasCrops() const {
+    for (u32 i = Stock::Products; i < Stock::Products + Stock::Crops; ++i) {
+        if (quantities.Get(i)) return true;
+    }
+    return false;
+}
+#endif
+
 inline ReportStock::ReportStock() {
     quantities.Fill(lbl_80346BB8);
 }
@@ -94,7 +118,12 @@ inline void DailyStatement::CalculateTotals() {
     ReportQuantities& quantities = stock.quantities;
     s32 i;
     s32 revenue = 0;
+#ifdef AWL_HOST
+    // The remaining packed entries have no corresponding item ID.
+    for (i = 0; i < Stock::Products + Stock::Crops; ++i) {
+#else
     for (i = 0; i < Stock::Count; ++i) {
+#endif
         s32 item;
         if (static_cast<unsigned int>(i) < Stock::Products) {
             item = ProductId(i);

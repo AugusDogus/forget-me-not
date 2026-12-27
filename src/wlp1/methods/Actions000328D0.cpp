@@ -1,4 +1,7 @@
 #include "game/OrderSlots.h"
+#ifdef AWL_HOST
+#include "game/FileManager.h"
+#endif
 
 struct FileManager;
 
@@ -57,11 +60,19 @@ CardMenuSlot* DestroyCardMenuSlot(CardMenuSlot* slot, s16 deleteFlag) {
 
 void ReleaseCardMenuGraphics() {
     if (saveLoadTextures) {
+#ifdef AWL_HOST
+        gFiles->Release(saveLoadTextures);
+#else
         CloseDisplayTexturePalette(&saveLoadTextures);
+#endif
         saveLoadTextures = NULL;
     }
     if (saveLoadHeader) {
+#ifdef AWL_HOST
+        gFiles->Release(saveLoadHeader);
+#else
         ReleaseManagedFile(gFilesAlias, saveLoadHeader);
+#endif
         saveLoadHeader = NULL;
     }
     ReleaseAlternateMenuGraphics();

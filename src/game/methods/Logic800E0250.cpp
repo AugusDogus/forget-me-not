@@ -1,6 +1,11 @@
 #include "game/Memory.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/MapMenu.h"
+#include "game/RucksackWindow.h"
+#include "sdk/world.h"
+#else
 struct ConsoleScene {
     u8 data[0x14];
     ConsoleScene(s32);
@@ -38,16 +43,26 @@ struct RucksackScene : ConsoleScene {
     virtual ~RucksackScene();
     virtual s32 Update();
 };
+#endif
 
 extern "C" {
+#ifdef AWL_HOST
+bool SwitchRucksackSceneMenu(RucksackScene*, s32);
+s32 UpdateRucksackScene(RucksackScene*);
+#else
 s32 SwitchRucksackSceneMenu(RucksackScene*, s32);
+#endif
 void ReleaseRucksackResources();
 void ReleaseMapMenuResources();
 }
 
 RucksackScene::RucksackScene(s32 scene, s32 initialMode)
+#ifdef AWL_HOST
+    : Scene(scene), first(NULL), second(NULL), effects(AwlCreateWorldEffects()) {
+#else
     : ConsoleScene(scene), first(NULL), second(NULL) {
     effects = new ("SceneConsoleRucksack.cpp", 32) EffectManager;
+#endif
     switch (initialMode) {
     case 0:
     case 1:
@@ -76,7 +91,15 @@ RucksackScene::~RucksackScene() {
         second = NULL;
     }
     if (effects) {
+#ifdef AWL_HOST
+        AwlDestroyWorldEffects(effects);
+#else
         delete effects;
+#endif
         effects = NULL;
     }
 }
+
+#ifdef AWL_HOST
+s32 RucksackScene::Leave() { return UpdateRucksackScene(this); }
+#endif

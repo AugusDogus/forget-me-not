@@ -1,6 +1,74 @@
 #include "game/Task.h"
 #include "game/Agc.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#include "game/SoundPlayback.h"
+#include "wlp1/StorageWindow.h"
+
+extern "C" {
+void ResetMenuAudio();
+void SetMenuCaptionName(NamedLabel*, const MenuTextBuffer*);
+void ApplyMenuCaptionName(NamedLabel*);
+void ShowClippedLabel(ClippedLabel*);
+void HideClippedLabel(ClippedLabel*);
+void HandleStorageInput(StorageWindow*, u32, u32);
+StorageWindow* CloseStorageWindow(StorageWindow*);
+void SetStorageIconFocus(StorageWindow*, ConsoleElement*, bool);
+void PositionStorageIcons(StorageWindow*, MenuIcon*, Point*, Point*);
+}
+
+StorageWindow::StorageWindow()
+    : selected(NULL), entries(buttons), count(25), bag(&gSaveGame->rucksack), box(NULL),
+      hand(&gSaveGame->player), sound(gSoundManager), state(0), transfer(), selection(),
+      result(), finished(false) {
+    transfer.position = -1;
+    result.current = result.next = 0x20;
+    ResetMenuAudio();
+}
+
+StorageWindow::~StorageWindow() {}
+
+StorageButton* StorageWindow::Find(u32 id) {
+    for (u32 i = 0; i < count; ++i) {
+        if (entries[i].id == id) return &entries[i];
+    }
+    return NULL;
+}
+
+void StorageWindow::HandleControls(u32 repeat, u32 pressed) {
+    HandleStorageInput(this, repeat, pressed);
+}
+
+void StorageWindow::CloseMenu() {
+    CloseStorageWindow(this);
+}
+
+void StorageWindow::Focus(ConsoleElement* widget, bool selected) {
+    SetStorageIconFocus(this, widget, selected);
+}
+
+void StorageWindow::PositionIcons(MenuIcon* icons, Point* start, Point* end) {
+    PositionStorageIcons(this, icons, start, end);
+}
+
+void StorageWindow::ShowCaption() {
+    caption.enabled = true;
+    ShowClippedLabel(&caption);
+}
+
+void StorageWindow::ShowCaption(const StorageText& text) {
+    SetMenuCaptionName(&caption, &text);
+    ApplyMenuCaptionName(&caption);
+    ShowCaption();
+}
+
+void StorageWindow::HideCaption() {
+    caption.enabled = false;
+    HideClippedLabel(&caption);
+}
+
+#else
 extern "C" {
 void ResetMenuAudio();
 extern u8* gSaveGame;
@@ -248,3 +316,4 @@ Screen::Screen()
 
 Screen::~Screen() {}
 } // namespace StorageScreen
+#endif

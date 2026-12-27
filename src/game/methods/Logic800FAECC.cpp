@@ -244,3 +244,11 @@ u32 MeasureFormattedMessageBytes(MessageFormat* self, const u8* token) {
 LampGlow::~LampGlow() {}
 
 LampReflection::~LampReflection() {}
+
+#ifdef AWL_HOST
+#include "sdk/boot.h"
+#include "game/Memory.h"
+extern "C" void AwlCreateText(const char* source, int line, int load) {
+    new (source, line) Text(load);
+}
+#endif

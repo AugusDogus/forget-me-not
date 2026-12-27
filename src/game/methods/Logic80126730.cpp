@@ -2,11 +2,16 @@
 #include "game/Task.h"
 #include "game/ResourceArchive.h"
 
+#ifdef AWL_HOST
+#include "game/ItemMenu.h"
+typedef PagedMenu ItemMenu;
+#else
 struct ItemMenu {
     u8 state[0x23C];
     ItemMenu();
     ~ItemMenu();
 };
+#endif
 
 struct DialogueMenuDraw : DrawTask {
     virtual s32 Draw(u32);

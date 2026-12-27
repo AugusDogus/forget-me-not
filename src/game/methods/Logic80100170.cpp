@@ -5,6 +5,7 @@
 #include "game/Geometry.h"
 #include "game/Memory.h"
 #include "game/ObjectTree.h"
+#include "game/Preload.h"
 #include "game/Task.h"
 #include "dolphin/gx/GXPixel.h"
 
@@ -25,6 +26,11 @@ WaterPreset waterPresets[8] = {
     {{{4.74f, 0.04f, 0.51f}, {4.65f, 0.67f, 1.27f}}, 12},
 };
 
+#ifdef AWL_HOST
+#include "sdk/water.h"
+typedef DrawModifier WaterShader;
+typedef FadeEffect FoamLayer;
+#else
 struct WaterShader {
     virtual ~WaterShader() {}
 
@@ -92,22 +98,9 @@ struct FoamLayer : WaterLayer {
     f32 offset;
     f32 speed;
 };
+#endif
 
-struct MapWater : Task {
-    MapWater();
-    virtual ~MapWater();
-    s32 BeginUpdate(u32);
-    s32 LateUpdate(u32);
-    s32 Draw(u32);
-
-    void Load(ObjectTreeData* data, GplResource* resource);
-    void DrawTree(ObjectTreeData* data, bool foam);
-    void Unload();
-    void CreateEffects();
-    void ReleaseEffects();
-
-    ObjectTreeData* tree;
-};
+#include "game/MapWater.h"
 
 extern "C" {
 WaterPreset lbl_802F39F0;
@@ -339,7 +332,11 @@ struct WaterTint : WaterShader {
 
     void Apply();
     void Reset();
+#ifdef AWL_HOST
+    void SetColor(GXColor value) { color = value; }
+#else
     void SetColor(GXColor value);
+#endif
     GXColor color;
 };
 
@@ -424,17 +421,7 @@ void DrawMapWaterObject(const ObjectPoint* point, GplInstance* object, bool foam
 }
 }
 
-struct PreloadGroups;
-
-struct WaterTexture {
-    u8 data[0x14];
-    GXTexObj object;
-};
-
 extern "C" {
-extern PreloadGroups* gPreloadManager;
-WaterTexture* GetPreloadedTexture(PreloadGroups*, s32 group, s32 index);
-WaterTexture* GetPreloadedWaterBumpTexture(PreloadGroups*);
 f64 cos(f64);
 f64 sin(f64);
 }
@@ -470,17 +457,18 @@ static inline void SetupWaves(WaveLayer* layer, const WaterPreset& preset) {
     layer->SetMode(preset.mode);
 }
 
-static inline PreloadGroups* Textures() {
+static inline PreloadManager* Textures() {
     return gPreloadManager;
 }
 
 void MapWater::CreateEffects() {
-    PreloadGroups* textures = Textures();
+    PreloadManager* textures = Textures();
     mapWaterSurface = new ("MapWater.cpp", 569) WaterSurface;
-    mapWaterSurface->SetTextures(&GetPreloadedWaterBumpTexture(textures)->object, &GetPreloadedTexture(textures, 6, 1)->object,
-                              &GetPreloadedTexture(textures, 6, 2)->object);
+    mapWaterSurface->SetTextures(&GetPreloadedWaterBumpTexture(textures)->texture,
+                                 &GetPreloadedTexture(textures, 6, 1)->texture,
+                                 &GetPreloadedTexture(textures, 6, 2)->texture);
     mapFoamSurface = new ("MapWater.cpp", 574) FoamSurface;
-    mapFoamSurface->SetTexture(&GetPreloadedTexture(textures, 6, 0)->object);
+    mapFoamSurface->SetTexture(&GetPreloadedTexture(textures, 6, 0)->texture);
 
     mapWaterKind1Waves = new ("MapWater.cpp", 579) WaveLayer(mapWaterSurface);
     mapWaterKind2Waves = new ("MapWater.cpp", 581) WaveLayer(mapWaterSurface);

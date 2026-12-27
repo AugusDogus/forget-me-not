@@ -1,3 +1,8 @@
+#ifdef AWL_HOST
+#include "game/BirdRecord.h"
+
+typedef AnimalDisplay CompanionModel;
+#else
 #include "game/GameTime.h"
 
 namespace {
@@ -30,6 +35,7 @@ struct CompanionActor {
     u8 transition[0x24];
 };
 } // namespace
+#endif
 
 extern "C" {
 void PlaySheepActionMotion(CompanionModel*, s32, s32, u8);
@@ -39,7 +45,9 @@ s32 GetSheepGoatLongTalkDelayLimit(const CompanionData*, u8, u8);
 s32 GetSheepGoatShortTalkDelayLimit(const CompanionData*, u8, u8);
 s32 GetSheepGoatLongPetDelayLimit(const CompanionData*, u8, u8);
 s32 GetSheepGoatShortPetDelayLimit(const CompanionData*, u8, u8);
+#ifndef AWL_HOST
 void ResetAnimalMovement(void*);
+#endif
 
 void ApplyCompanionTalkInteraction(CompanionData* self, AnimalAction* action, u8 largeDelay, u8 smallDelay) {
     ResolveCompanionAffectionInteraction(self, action, 10,
@@ -55,11 +63,19 @@ void ApplyCompanionPetInteraction(CompanionData* self, AnimalAction* action, u8 
     self->petted = 1;
 }
 
+#ifdef AWL_HOST
+void StartCompanionGuide(CompanionController* self) {
+    CompanionData* animal = self->animal;
+    PlaySheepActionMotion(self->display, animal->kind, SelectLivestockGuideMotion(&self->guide, 0, 2, 26),
+                          animal->Sick());
+    ResetAnimalMovement(&animal->movement);
+#else
 void StartCompanionGuide(CompanionActor* self) {
     CompanionData* animal = self->data;
     s32 kind = animal->kind;
     PlaySheepActionMotion(self->model, kind, SelectLivestockGuideMotion(self->transition, 0, 2, 26),
                           animal->Sick());
     ResetAnimalMovement(self->data->movement);
+#endif
 }
 }

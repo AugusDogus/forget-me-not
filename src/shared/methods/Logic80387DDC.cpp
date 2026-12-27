@@ -14,11 +14,11 @@ static inline void* GetOwner() {
 }
 
 s32 HandleMiniRecordRemovalChoice(MiniObjectFacility* self, StateEvent*) {
-    if (Field<s32>(gDialogTask, 0x48) != 0) {
+    if (FacilityDialogueBusy(gDialogTask)) {
         return 0;
     }
 
-    switch (Field<s32>(gDialogTask, 0x1C0)) {
+    switch (FacilityAnswer(gDialogTask)) {
     case -1:
     case 1:
         break;

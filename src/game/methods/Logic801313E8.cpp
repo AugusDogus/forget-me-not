@@ -1,5 +1,31 @@
 #include "game/PackedArray.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+
+extern "C" s32 CheckFacilityOrderAvailability(s32* facility) {
+    const SaveGame* save = gSaveGame;
+    u16 pending = save->statement.orders.data.flags;
+    s32 active = save->upgradeOrder.state;
+    bool last = !save->eventFlags.completed.Test(0x131) || save->facility3 || (pending & 8) || active == 3;
+    if ((save->facility1 || (pending & 1) || active == 0) &&
+        (save->facility2 || (pending & 2) || active == 1) &&
+        (save->facility0 || (pending & 4) || active == 2) && last) {
+        return 1;
+    }
+    for (s32 i = 0; i < 4; ++i) {
+        if (pending & (1 << i)) {
+            if (facility) *facility = i;
+            return 2;
+        }
+    }
+    if (active != 5) {
+        if (facility) *facility = active;
+        return 2;
+    }
+    return 0;
+}
+#else
 namespace Facilities {
 struct FarmData {
     u8 fields[0x1540];
@@ -65,3 +91,4 @@ extern "C" s32 CheckFacilityOrderAvailability(s32* facility) {
     return 0;
 }
 } // namespace Facilities
+#endif

@@ -3,6 +3,10 @@
 #include "game/FrameEvents.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/EventCharacter.h"
+#include "game/EventInterpreter.h"
+#else
 struct ActorRecord : ListNode<ActorRecord> {
     u8 data[0xD0 - sizeof(ListNode<ActorRecord>)];
     s32 id;
@@ -43,10 +47,31 @@ static inline ActorRecord* FindActor(EventActors* event, int actor, ActorLink& s
     }
     return NULL;
 }
+#endif
 
 extern "C" {
 extern const s32 lbl_80251B70[3];
 extern void* gResidentManager;
+#ifdef AWL_HOST
+Cast::Model* FindSelectedResidentModel(void*, s32, bool);
+
+void ClearEventActors(EventInterpreter* event) {
+    event->DeleteActors();
+}
+
+void RemoveTemporaryEventActors(EventInterpreter* event) {
+    for (u32 i = 0; i < 3; ++i) {
+        delete event->Find(lbl_80251B70[i]);
+    }
+}
+
+Cast::Model* FindDialogueSpeakerActor(EventManager* controller, s32 id) {
+    Cast::Actor* actor = controller->script.Find(id);
+    if (actor && actor->model) return actor->model;
+    Cast::Model* model = FindSelectedResidentModel(gResidentManager, id, false);
+    return model && model->active ? model : NULL;
+}
+#else
 u8* FindSelectedResidentModel(void*, s32, s32);
 
 void ClearEventActors(EventActors* event) {
@@ -78,6 +103,7 @@ u8* FindDialogueSpeakerActor(EventController* controller, s32 id) {
     }
     return actor;
 }
+#endif
 
 extern u32 pendingEventMinutes;
 extern const u32 lbl_8034AFC8;

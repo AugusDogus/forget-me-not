@@ -1,6 +1,45 @@
 #include "game/Field.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "wlp1/ShopMenu.h"
+
+struct FileManager;
+
+extern "C" {
+extern u8 padCopyStatus[];
+void HandleShopMenuControls(ShopMenu*, u32, u32);
+void UpdateShopPageArrowInput(ShopMenu*, u32, u32);
+void ReleaseManagedFile(FileManager*, void*);
+void CloseDisplayTexturePalette(TexturePalette**);
+extern AgcHeader* commonIconHeader;
+extern TexturePalette* commonIconTextures;
+extern FileManager* gFilesAlias;
+
+s32 UpdateRegisterMenuInput(ShopMenu* self) {
+    u32 repeat = Field<u32>(padCopyStatus, 0xC);
+    u32 pressed = Field<u32>(padCopyStatus, 8);
+    UpdateShopPageArrowInput(self, repeat, pressed);
+    self->Dispatch();
+    if (!self->HandleInput(repeat, pressed) &&
+        HandleRegisterDayInput(self, repeat, pressed) &&
+        HandleRegisterDateListInput(self, repeat, pressed)) {
+        HandleShopMenuControls(self, repeat, pressed);
+    }
+    return 0;
+}
+
+void ReleaseOrderIconResources() {
+    if (commonIconTextures) {
+        CloseDisplayTexturePalette(&commonIconTextures);
+        commonIconTextures = NULL;
+    }
+    if (commonIconHeader) {
+        ReleaseManagedFile(gFilesAlias, commonIconHeader);
+        commonIconHeader = NULL;
+    }
+}
+#else
 extern "C" {
 void HandleShopMenuControls(void*, s32, s32);
 void UpdateShopPageArrowInput(void*, s32, s32);
@@ -40,4 +79,5 @@ void ReleaseOrderIconResources() {
         commonIconHeader = 0U;
     }
 }
+#endif
 }

@@ -28,7 +28,7 @@ static inline void BeginCompanionMotion(CompanionController* self, s32 frame, s3
 }
 
 static inline u8 CompanionMotionFinished(CompanionController* self) {
-    return IsCurrentMotionFinished(self->display->animation);
+    return IsCurrentMotionFinished(AnimalPlayback(self->display));
 }
 
 void PauseCompanionMovementAnimation(CompanionController* self) {

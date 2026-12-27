@@ -2,6 +2,23 @@
 #include "game/Storage.h"
 #include "wlp0/states/MiniObjectFacility.h"
 
+#ifdef AWL_HOST
+#include "game/FacilitySupplies.h"
+#include "game/FacilityMenu.h"
+
+extern "C" {
+bool TransferMiniSuppliesToRucksack(MiniObjectFacility* self) {
+    const s32 item = SelectedSupply(self);
+    SetDialogueArgument(gDialogTask, 0, item);
+    ShowFacilityPrompt(0x1F2);
+
+    const s32 amount = self->quantity->value;
+    delete self->quantity;
+    self->quantity = NULL;
+    AnimalSupplies& stock = gSaveGame->supplies;
+    stock.Add(stock.Find(item), -amount);
+    return gSaveGame->rucksack.Change(item, amount);
+#else
 struct SupplyInventory {
     u8 data[0x50];
     Rucksack pack;
@@ -84,5 +101,6 @@ bool TransferMiniSuppliesToRucksack(SupplyFacility* self) {
     self->selector = NULL;
     supplies.Add(supplies.Find(item), -amount);
     return game->pack.Change(item, amount);
+#endif
 }
 }

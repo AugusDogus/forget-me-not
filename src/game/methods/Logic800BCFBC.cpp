@@ -17,9 +17,11 @@ inline BirdMotion::BirdMotion()
 
 extern "C" f64 cos(f64);
 
+#ifndef AWL_HOST
 inline AnimalEventListener::~AnimalEventListener() {}
 
 inline AnimalIdentity::~AnimalIdentity() {}
+#endif
 
 inline AnimalActor::AnimalActor(s32 id)
     : AnimalLocation(id, 9, 0), removed(false), hidden(false), disabled(false) {
@@ -37,8 +39,13 @@ SmallAnimal::SmallAnimal(BirdData* animal)
     : AnimalActor(AllocateAnimalActorId(gAnimalActors, animal->id)), data(animal), state(6), model(NULL) {
     s32 index = data->Id();
     AnimalSave* save = gSaveGame;
+#ifdef AWL_HOST
+    ItemGroup59::SetLocation(save->rooms[index], &save->positions[index]);
+    direction = save->directions[index];
+#else
     AnimalLink<2>::Move(save->rooms[index], &save->positions[index]);
     direction = *save->Direction(index);
+#endif
     model = GetAnimalModelSlot(gResidentManager, index);
     LoadBirdModelSlot(model, data->variant);
     collision.ConfigureSmall(data->variant);
@@ -54,16 +61,28 @@ SmallAnimal::SmallAnimal(BirdData* animal)
 }
 
 SmallAnimal::~SmallAnimal() {
+#ifdef AWL_HOST
+    model->Release();
+#else
     model->Reset();
+#endif
     ReleaseAnimalActorId(gAnimalActors, id);
     collision.Detach();
 }
 
 s32 SmallAnimal::LateUpdate(u32 events) {
+#ifdef AWL_HOST
+    if (IsAnimalInEvent(data)) {
+#else
     if (IsActorControlledByEvent(gEventManager + 0x60, data->id)) {
+#endif
         return 0;
     }
+#ifdef AWL_HOST
+    if (model->Update(&position, &direction, &birdBoundsMin, &birdBoundsMax, 0.0f)) {
+#else
     if (model->Display(&position, &direction, birdBoundsMin, birdBoundsMax, 0.0f)) {
+#endif
         gTasks->DrawQueue::Register(this, 0x2003);
     }
     return 0;

@@ -37,6 +37,10 @@ struct ItemBox : virtual BoxInterface {
     virtual u32 Limit() const;
     virtual u32 Capacity() const;
     virtual void Serialize(void*);
+#ifdef AWL_HOST
+    const ItemSlot* Find(s32 item) const;
+    s32 TakeRandom();
+#endif
 
     u32 limit;
     u32 capacity;
@@ -74,6 +78,16 @@ struct BoxOwner : virtual BoxInterface {
     BoxOwner() : box(NULL) {}
 
     virtual ~BoxOwner();
+#ifdef AWL_HOST
+    bool CanChange(s32 item, s32 amount) const { return box->CanChange(item, amount); }
+    bool HasItem(s32 item) const { return box->HasItem(item); }
+    s32 Quantity(s32 item) const { return box->Quantity(item); }
+    s32 FindSlot(s32 item) const { return box->FindSlot(item); }
+    bool Change(s32 item, s32 amount, s32 slot) { return box->Change(item, amount, slot); }
+    void Read(s32* item, s32* quantity, u32 slot) const { box->Read(item, quantity, slot); }
+    void Swap(u32 first, u32 second) { box->Swap(first, second); }
+    void Serialize(void* stream) { box->Serialize(stream); }
+#else
     virtual bool CanChange(s32 item, s32 amount) const;
     virtual bool HasItem(s32 item) const;
     virtual s32 Quantity(s32 item) const;
@@ -82,6 +96,7 @@ struct BoxOwner : virtual BoxInterface {
     virtual void Read(s32* item, s32* quantity, u32 slot) const;
     virtual void Swap(u32 first, u32 second);
     virtual void Serialize(void*);
+#endif
 
     void Release() {
         if (box != NULL) {

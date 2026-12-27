@@ -3,7 +3,10 @@
 #include "game/Memory.h"
 #include "game/Task.h"
 #include "wlp2/DigTile.h"
-
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#include "sdk/modules.h"
+#else
 DigMapObject::DigMapObject(s32 first, s32 second, s32 third)
     : DigObjectLink<0>(first), DigObjectLink<1>(second), DigObjectLink<2>(third) {}
 
@@ -20,13 +23,20 @@ struct DigGroundManager : Task, Singleton<DigGroundManager, &gDigGroundManager> 
     s32 chapter;
     DigTile* tiles;
 };
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 s16 digCounts[6] = {12, 24, 46, 93, 93, 123};
 void CalculateDigItemChances(s32);
 void InitializeDigTile(DigTile*, s32);
+#ifdef AWL_HOST
+void UpdateDigTile(DigGroundStates*, u32);
+#else
 void UpdateDigTile(DigTile*, u32);
+#endif
 void ClearDigGroundTiles(DigGroundManager*);
 void UpdateDigReportStatus(DigGroundManager*);
 void DrawDigTileOutline(const Vec*, MtxPtr);
@@ -59,10 +69,28 @@ void InitializeDigGroundForChapter(DigGroundManager* self, s32 chapter) {
         InitializeDigTile(&self->tiles[i], i);
     }
 }
+
+#ifdef AWL_HOST
+Task* AwlCreateRoomChapterTask(u32 chapter) {
+    DigGroundManager* manager = new ("RoomObject.cpp", 499) DigGroundManager;
+    if (manager) {
+        InitializeDigGroundForChapter(manager, chapter);
+    }
+    return manager;
+}
+
+void AwlClearRoomChapterTask(Task* task) {
+    ClearDigGroundTiles(static_cast<DigGroundManager*>(task));
+}
+#endif
 }
 
 s32 DigGroundManager::BeginUpdate(u32 events) {
+#ifdef AWL_HOST
+    if (gSaveGame->report.active) {
+#else
     if (Field<u8>(gSaveGame, 0x14D35)) {
+#endif
         UpdateDigReportStatus(this);
         DigTile* activeTiles = tiles;
         s32 activeCount = count;
@@ -76,7 +104,11 @@ s32 DigGroundManager::BeginUpdate(u32 events) {
 
 extern "C" {
 void DrawActiveDigTileOutlines(DigGroundManager* self) {
+#ifdef AWL_HOST
+    if (gSaveGame->report.active) {
+#else
     if (Field<u8>(gSaveGame, 0x14D35)) {
+#endif
         DigTile* tile;
         DigTile* tiles = self->tiles;
         s32 count = self->count;

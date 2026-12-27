@@ -2,6 +2,10 @@
 #include "game/FrameEvents.h"
 #include "game/Random.h"
 #include "game/RoomActors.h"
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#endif
 
 struct LocationInfo {
     explicit LocationInfo(s32 location);
@@ -13,8 +17,10 @@ struct LocationInfo {
 };
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gRuntimeState;
 extern void* gSaveGame;
+#endif
 extern u32 lbl_80346C64;
 extern u32 lbl_80346C68;
 extern u32 lbl_80346C6C;
@@ -36,7 +42,11 @@ static inline s32 EarlyAction(Resident* self) {
     bool alternate = !LocationInfo(save->location).HasFlag(lbl_80346C64) &&
                      ResidentProfileValue(save, 0) >= Roll(lbl_80346C68, lbl_80346C6C) && !unavailable &&
                      !blocked && static_cast<s32>(Roll(lbl_80346C70, lbl_80346C74)) <= 50;
+#ifdef AWL_HOST
+    bool available = !gRuntimeState->field3F1 && !unavailable && !blocked;
+#else
     bool available = !Field<u8>(gRuntimeState, 0x3F1) && !unavailable && !blocked;
+#endif
     if (alternate) {
         s32 result = 8;
         if (available) {

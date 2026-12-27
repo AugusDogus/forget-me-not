@@ -2,6 +2,9 @@
 #include "dolphin/gx/GXTexture.h"
 #include "dolphin/mtx.h"
 
+#ifdef AWL_HOST
+#include "game/WorldLighting.h"
+#else
 struct LightData {
     u8 spot;
     u8 attenuation;
@@ -18,13 +21,18 @@ struct LightTable {
     u32 count;
     LightData lights[1];
 };
+#endif
 
 struct Billboard;
 enum BillboardMode { Fixed, Screen, LockY, LockX, Rolled, Facing, PivotY, PivotX };
 
 extern "C" {
 LightData* GetLightTableEntry(LightTable* table, s32 index) {
+#ifdef AWL_HOST
+    return table->Entry(index);
+#else
     return &table->lights[index];
+#endif
 }
 
 Billboard* ConstructBillboard(Billboard* sprite) {

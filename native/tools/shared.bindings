@@ -1,0 +1,7 @@
+# The console splits reuse one source body with distinct record-player imports.
+wlp0 _ZN18MiniObjectFacility26HandleMiniRecordStopChoiceEP10StateEvent HandleMiniRecordStopChoice
+wlp2 _ZN18RoomObjectFacility26HandleRoomRecordStopChoiceEP10StateEvent HandleMiniRecordStopChoice
+
+# PackedValue's assignment proxy is shared between the module builds.
+wlp0 lbl_1_data_DC0 _ZTV12FacilityFlag
+wlp2 lbl_1_data_DC0 _ZTV12FacilityFlag

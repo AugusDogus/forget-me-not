@@ -6,6 +6,10 @@
 
 struct GplInstance;
 struct GplResource;
+#ifdef AWL_HOST
+#include "game/ModelPreview.h"
+typedef ModelPreview MenuIconModel;
+#else
 struct PreviewModel;
 struct LargeAnimalModel;
 struct SmallAnimalModel;
@@ -36,6 +40,8 @@ struct MenuIconModel : ConsoleElement {
 
     void SetRotation(f32 x, f32 y, f32 z);
 };
+
+#endif
 
 struct MenuIcon : ConsoleElement {
     MenuIcon();

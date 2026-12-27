@@ -6,6 +6,9 @@
 #include "game/Task.h"
 #include "game/Random.h"
 #include "game/LivestockRecord.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
 
 extern "C" {
 extern s32 lbl_803475C8;
@@ -55,6 +58,7 @@ extern s32 lbl_80347674;
 extern s32 lbl_80347678;
 extern s32 lbl_8034767C;
 
+#ifndef AWL_HOST
 struct AnimalSave {
     u8 field00[0x27E54];
     s32 actor;
@@ -63,6 +67,7 @@ struct AnimalSave {
 };
 
 extern AnimalSave* gSaveGame;
+#endif
 
 s32 affinityActors[4] = {-1, 0, 1, 7};
 
@@ -84,7 +89,11 @@ u8 TrySelectCowAffinityTarget(Livestock* self, s32 room, const Vec* position) {
     u32 i;
     s32 id;
     u32 j;
+#ifdef AWL_HOST
+    affinityActors[0] = gSaveGame->spouse;
+#else
     affinityActors[0] = gSaveGame->actor;
+#endif
     for (i = 0; i < 4; ++i) {
         id = affinityActors[i];
         if (id == -1) {

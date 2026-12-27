@@ -125,6 +125,10 @@ void RemoveSoundListener(SoundListener* self) {
 }
 }
 
+#ifdef AWL_HOST
+#include "game/RouteSearch.h"
+typedef PathScoreList PathScores;
+#else
 struct RouteQueue {
     void* vtable;
     u32 first;
@@ -158,12 +162,15 @@ struct PathScores {
     u32 count;
     PathScore items[8];
 };
+#endif
 
 extern "C" {
 void ResetRouteSearch(RouteSearch*);
+#ifndef AWL_HOST
 void ClearRouteSearchQueues(RouteSearch*);
 void ClearPathNodeOffsetBlocks(RouteQueue*);
 void ClearPathRecordBlocks(RouteQueue*);
+#endif
 void SortPathScoreRange(PathScores*, u32, u32, bool);
 
 void SetRouteSearchMap(RouteSearch* self, const IdMapController* map) {
@@ -179,11 +186,16 @@ void ResetRouteSearch(RouteSearch* self) {
 }
 
 void FailRouteSearch(RouteSearch* self) {
+#ifdef AWL_HOST
+    self->path.Clear();
+    self->ClearBranches();
+#else
     ClearPathNodeOffsetBlocks(&self->path);
     ClearPathRecordBlocks(&self->queues[0]);
     ClearPathRecordBlocks(&self->queues[1]);
     ClearPathRecordBlocks(&self->queues[2]);
     ClearPathNodeOffsetBlocks(&self->visited);
+#endif
     self->result = 2;
 }
 
@@ -201,7 +213,11 @@ RouteQueue* RemoveLastPathEntries(RouteQueue* self, u32 count) {
         self->count = 0;
     }
     if (self->count == 0) {
+#ifdef AWL_HOST
+        self->offset = 0;
+#else
         self->first = 0;
+#endif
     }
     return self;
 }

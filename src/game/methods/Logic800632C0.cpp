@@ -2,6 +2,55 @@
 #include "game/RoomActors.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentBehavior.h"
+#include "game/ResidentLocations.h"
+
+struct ResidentTransition : ResidentTask {
+    u32 timer, threshold, reset;
+    bool restore;
+};
+
+extern "C" {
+void ChangeResidentActivity(Resident*, s32);
+s32 ChooseResidentDetour(const Resident*);
+ResidentSave* GetResidentSave(Resident*);
+bool HasResidentActionTimerExpired(ResidentSave*);
+bool HasResidentActionMinimumElapsed(ResidentSave*);
+s16 SetResidentLocation(ResidentSave*, s16);
+
+s32 CheckResidentDetourProgress(ResidentTransition* self, u32 flags) {
+    ResidentMode& mode = self->Mode();
+    if (mode.Change(flags) || (flags & 0x800)) return 0;
+    Resident* actor = self->resident;
+    ResidentAction* action = GetActiveResidentAction(&mode);
+    ResidentSave* save = GetResidentSave(actor);
+    if (action->Test()) {
+        if (action->Ready()) {
+            ChangeResidentActivity(actor, 3);
+        } else {
+            const u32 type = residentLocations[save->location].type;
+            const bool target = type == ResidentLocationData::ResidentTarget || type == ResidentLocationData::AnimalTarget;
+            self->restore = false;
+            ChangeResidentActivity(actor, target ? 4 : 5);
+        }
+    } else if (HasResidentActionTimerExpired(save)) {
+        ChangeResidentActivity(actor, 3);
+    } else if (HasResidentActionMinimumElapsed(save) && self->timer == self->threshold) {
+        self->timer = self->reset;
+        if (!(flags & 0x600) && action->Busy()) {
+            const s32 location = ChooseResidentDetour(actor);
+            if (location) {
+                SetResidentLocation(save, location);
+                self->restore = false;
+                ChangeResidentActivity(actor, 6);
+            }
+        }
+    }
+    return 0;
+}
+}
+#else
 struct Class_802A8E9C {
     explicit Class_802A8E9C(s32 location);
 
@@ -73,3 +122,4 @@ s32 CheckResidentDetourProgress(ResidentTransition* self, u32 flags) {
     return 0;
 }
 }
+#endif

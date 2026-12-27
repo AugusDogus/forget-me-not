@@ -2,6 +2,20 @@
 #include "game/Field.h"
 #include "game/PackedArray.h"
 
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/OrderManager.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+
+const DailyStatement& ActiveFarmOrder() {
+    const EventFlags& flags = gSaveGame->eventFlags;
+    if (gEventManager->state != 2 && !flags.story.Test(0x37) && !flags.story.Test(0x39)) {
+        return gRuntimeState->statement;
+    }
+    return gSaveGame->activeStatement;
+}
+#else
 struct OrderFlagData {
     u8 prefix[0x207C];
     PackedArray flags;
@@ -20,10 +34,14 @@ u8* GetActiveFarmOrder(void*) {
     return gSaveGame + 0x11568;
 }
 }
+#endif
 
 extern "C" void UnsetGameTime(GameTime*);
 
 OrderSchedule::OrderSchedule() {
+#ifdef AWL_HOST
+    reset = false;
+#endif
     enabled[0] = false;
     enabled[1] = false;
     enabled[2] = false;

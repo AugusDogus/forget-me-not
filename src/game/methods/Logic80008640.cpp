@@ -2,6 +2,30 @@
 #include "game/Item.h"
 #include "game/Singleton.h"
 
+#ifdef AWL_HOST
+#include "game/MapItemEntity.h"
+#include "game/MessagePlayer.h"
+
+extern "C" {
+extern ConversationWindow* gDialogTask;
+bool TryOpenDialogueWindow(ConversationWindow*, s32, s32, u32, s32, s32, u8, void (*)(u32));
+void SetDialogueArgument(ConversationWindow*, s32, u32);
+}
+
+static s32 ShowItem(s32 id) {
+    SetDialogueArgument(gDialogTask, 0, id);
+    TryOpenDialogueWindow(gDialogTask, 1, 0x33, 0x1D6, -1, 0x70, 0, NULL);
+    return 0;
+}
+
+s32 MapItemStates::OpenMapItemDialogue() {
+    return ShowItem(static_cast<MapItemEntity*>(this)->data->id);
+}
+
+s32 MapItemStates::OpenMapDropDialogue() {
+    return ShowItem(static_cast<StoredItem*>(this)->data->id);
+}
+#else
 struct ItemData {
     s32 id;
     u8 field04[0x1C];
@@ -48,3 +72,4 @@ void OpenMapDropDialogue(ItemStates* self) {
     ShowItem(self);
 }
 }
+#endif

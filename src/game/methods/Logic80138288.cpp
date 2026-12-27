@@ -11,6 +11,9 @@
 #include "game/TevSetup.h"
 #include "game/Texture.h"
 #include "game/Wind.h"
+#ifdef AWL_HOST
+#include "game/Scene.h"
+#endif
 
 struct LeafVertex {
     Vec position;
@@ -135,7 +138,20 @@ LeafManager::~LeafManager() {
     delete effect;
 }
 
+#ifdef AWL_HOST
+// The original doesn't initialize this word. Dolphin shows three allocations:
+// the title, a zeroed field on chapter entry, then the same slot reused across
+// field loads. Preserve that slot's phase without reading uninitialized memory.
+static u32 fieldSpawnTimer;
+#endif
+
 LeafEffect::LeafEffect() {
+#ifdef AWL_HOST
+    const bool title = gSceneController->currentScene == 42;
+    spawnTimer = title ? 29 : 0;
+    if (title) fieldSpawnTimer = 0;
+    if (gSceneController->lastScene == 2) fieldSpawnTimer = 29;
+#endif
     u32 season = gClock->Season();
     file = new (leafSource, 168) LeafFile(leafPaths[season]);
     tree = new (leafSource, 169) LeafTree(file->buffer);
@@ -147,6 +163,14 @@ LeafEffect::LeafEffect() {
     }
     candidates = new (leafSource, 185) LeafCandidate[tree->Root()->count];
 }
+
+#ifdef AWL_HOST
+extern "C" u32* AwlLeafSpawnTimer(LeafEffect* effect) {
+    if (gSceneController->currentScene == 4 && gSceneController->lastScene != 2)
+        return &fieldSpawnTimer;
+    return &effect->spawnTimer;
+}
+#endif
 
 LeafNode::LeafNode() : ListNode<LeafParticle>(&particle) {}
 
@@ -287,6 +311,15 @@ extern "C" void DrawLeafParticle(LeafEffect* self, LeafParticle* leaf) {
         GXTexCoord2f32(vertex->s, vertex->t);
     }
 }
+
+#ifdef AWL_HOST
+extern "C" void DrawActiveLeafParticles(LeafEffect* self) {
+    IntrusiveList<LeafParticle>& list = self->pool.active;
+    for (LeafLink* node = list.head.next; node != &list.tail; node = node->next) {
+        DrawLeafParticle(self, node->value);
+    }
+}
+#endif
 
 extern "C" void SpawnLeafParticle(LeafEffect* self, u32 index, f32 x, f32 z, f32 y, f32 floor,
                             u32 texture) {

@@ -5,6 +5,24 @@
 #include "game/Item.h"
 #include "game/Camera.h"
 
+#ifdef AWL_HOST
+#include "game/FishingTask.h"
+#include "game/FieldEvent.h"
+
+typedef BobberMotion FishingMotion;
+typedef StoredResidentSlot FishingModel;
+struct ItemMessage : FieldEvent {};
+
+s32 FishingTask::Receive(ItemMessage* message) {
+    FieldStateEvent event(*message);
+    return (this->*farmWorkStatesTable[state].handlers[3])(&event);
+}
+
+void FishingTask::GetTarget(TargetId* target) {
+    target->kind = 0x33;
+    target->index = -1;
+}
+#else
 struct EventTarget {
     virtual ~EventTarget() {}
 
@@ -152,6 +170,7 @@ struct FishingTask : PositionedActor, Task {
     virtual void Describe(void*);
     virtual void OnEvent(void*);
 };
+#endif
 
 extern "C" {
 void ResetActorPath(FishingMotion*);
@@ -165,8 +184,12 @@ void PSMTXTrans(MtxPtr, f32, f32, f32);
 }
 
 FishingTask::FishingTask()
+#ifdef AWL_HOST
+    : previousState(11), phase(0), wait(0), turn(false), verticalStep(0.0f), range(0.0f) {
+#else
     : PositionedActor(0x42, 1, 0), model(NULL), mode(0), field270(0), field274(0), itemId(0x4F4),
       stateIndex(11), previous(11) {
+#endif
     ResetActorPath(&motion);
     PositionFishingBobberAtPlayer(this);
     s32 id = itemId;
@@ -174,8 +197,13 @@ FishingTask::FishingTask()
     item += id;
     SetItemSymbolModel(&item, &model);
     Vec point = motion.position;
+#ifdef AWL_HOST
+    ItemGroup59::SetLocation(motion.room, &point);
+    direction = motion.Direction();
+#else
     ActorLink<2>::SetLocation(motion.roomId, &point);
     transform.direction = motion.Direction();
+#endif
     ChangeFishingBobberState(this, 0);
 }
 
@@ -198,8 +226,13 @@ s32 QueueFishingTaskDraw(FishingTask* self) {
     case 0:
         return 0;
     case 2:
+#ifdef AWL_HOST
+        if (!self->actor.Update(&self->motion.position, &self->motion.direction, &minimum, &maximum,
+                                0.0f))
+#else
         if (!self->actor.Prepare(self->motion.position, self->motion.direction, &minimum, &maximum,
                                  0.0f))
+#endif
             return 0;
         break;
     }

@@ -22,7 +22,26 @@ typedef union {
   f64 f64;
 } PPCWGPipe;
 
-#ifdef __MWERKS__
+#if defined(AWL_HOST) && defined(__cplusplus)
+// Raw FIFO stores and the inline helpers below share one host command stream.
+void AWLGXWrite(const void* value, u32 size);
+struct AWLGXPipe {
+#define AWL_GX_REGISTER(type) \
+  struct { void operator=(::type value) const { AWLGXWrite(&value, sizeof(value)); } } type
+  AWL_GX_REGISTER(u8);
+  AWL_GX_REGISTER(u16);
+  AWL_GX_REGISTER(u32);
+  AWL_GX_REGISTER(u64);
+  AWL_GX_REGISTER(s8);
+  AWL_GX_REGISTER(s16);
+  AWL_GX_REGISTER(s32);
+  AWL_GX_REGISTER(s64);
+  AWL_GX_REGISTER(f32);
+  AWL_GX_REGISTER(f64);
+#undef AWL_GX_REGISTER
+};
+static const AWLGXPipe GXWGFifo = {};
+#elif defined(__MWERKS__)
 volatile PPCWGPipe GXWGFifo : GXFIFO_ADDR;
 #else
 #define GXWGFifo (*(volatile PPCWGPipe*)GXFIFO_ADDR)
@@ -108,7 +127,11 @@ static inline void GXTexCoord2f32(const f32 u, const f32 v)
   GXWGFifo.f32 = v;
 }
 
+#ifdef AWL_HOST
+void GXEnd(void);
+#else
 static inline void GXEnd(void) {}
+#endif
 
 #ifdef __cplusplus
 }

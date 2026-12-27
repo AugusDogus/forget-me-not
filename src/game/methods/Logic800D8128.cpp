@@ -41,7 +41,12 @@ void GXGetViewportv(f32* viewport);
 void GXProject(f32 x, f32 y, f32 z, const Mtx view, const f32* projection, const f32* viewport,
                f32* screenX, f32* screenY, f32* depth);
 f32 skyDistance = 450.0f;
+#ifdef AWL_HOST
+// GYWEE9 lbl_8034ABA0 is shared with the 30-frame visibility scale.
+extern const f32 sunRadius = 30.0f;
+#else
 extern const f32 sunRadius;
+#endif
 extern const f32 moonRadius;
 extern PreloadGroups* gPreloadManager;
 void CalculateSkyOrbitPosition(DayTimer*, Vec*, f32, f32);

@@ -1,4 +1,7 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "game/MapItemEntity.h"
+#endif
 
 extern "C" {
 
@@ -12,7 +15,14 @@ void fn_80008500() {}
 
 s32 fn_80008504() { return 0; }
 
+#ifdef AWL_HOST
+s32 BeginMapItemBlink(MapItemEntity* self) {
+    self->blinkFrames = 0x1E;
+    return 0;
+}
+#else
 void BeginMapItemBlink(void* self) { Field<u32>(self, 0xD8) = 0x1E; }
+#endif
 
 void fn_80008618() {}
 

@@ -3,6 +3,12 @@
 #include "game/OrderList.h"
 #include "game/RoomActors.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentSlots.h"
+#include "game/ResidentTask.h"
+typedef ResidentSlot ResidentDisplay;
+typedef ResidentSlots CharData;
+#else
 struct ResidentDisplay {
     virtual void Release();
     virtual void Update();
@@ -15,6 +21,7 @@ struct ResidentTask {
     virtual ~ResidentTask();
     Resident* resident;
 };
+#endif
 
 struct LocationScore {
     s16 id;
@@ -27,7 +34,9 @@ template <u32 Capacity> struct LocationScores {
     LocationScore items[Capacity];
 };
 
+#ifndef AWL_HOST
 struct CharData;
+#endif
 
 extern "C" {
 ResidentSave* FindSavedResident(void*, s32);
@@ -104,6 +113,10 @@ s32 HandleResidentTaskEvent(ResidentTask* self, void* event) {
 }
 
 void QueryResidentInteractionTarget(ResidentTask* self, void* target) {
+#ifdef AWL_HOST
+    QueryActiveResidentAction(self->resident->behaviorStorage, target);
+#else
     QueryActiveResidentAction(&Field<u8>(self->resident, 0x198), target);
+#endif
 }
 }

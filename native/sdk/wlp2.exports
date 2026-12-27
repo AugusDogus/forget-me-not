@@ -1,0 +1,15 @@
+{
+    global:
+        _prolog;
+        _epilog;
+        _unresolved;
+        AwlCreateRoomActor38;
+        AwlCreateRoomActor39;
+        AwlCreateRoomChapterTask;
+        AwlClearRoomChapterTask;
+        AwlCreateRoomTelevision;
+        LoadRoomTelevisionResources;
+        ReleaseRoomTelevisionResources;
+        PollRoomTelevisionResult;
+    local: *;
+};

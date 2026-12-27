@@ -17,6 +17,10 @@ enum ItemCategoryId {
 };
 
 struct ItemSlot {
+#ifdef AWL_HOST
+    // Saves include all four bytes, even when a slot is empty.
+    ItemSlot() : item(NoItem), quantity(0), field03(0) {}
+#endif
     s16 item;
     s8 quantity;
     u8 field03;

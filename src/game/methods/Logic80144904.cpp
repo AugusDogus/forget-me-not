@@ -1,6 +1,9 @@
 #include "game/Camera.h"
 #include "game/DisplayObject.h"
 #include "game/Wind.h"
+#ifdef AWL_HOST
+#include "game/Task.h"
+#endif
 
 struct SceneGroup {
     u32 model;
@@ -17,15 +20,28 @@ struct InstanceList {
 };
 
 struct SceneInstances {
+#ifdef AWL_HOST
+    virtual ~SceneInstances();
+#endif
     u32 count;
     SceneGroup* groups;
     InstanceList* lists;
 };
 
+#ifdef AWL_HOST
+// PlantGraphics owns both trees and shares the display-object array with
+// the other map passes.
+struct SceneRenderer : Task {
+    GplResource* resource;
+    GplInstance** models;
+    u32 count;
+    void* variants;
+#else
 struct SceneRenderer {
     u8 prefix[0x50];
     GplInstance** models;
     u8 data[8];
+#endif
     void* mainTree;
     void* extraTree;
 };

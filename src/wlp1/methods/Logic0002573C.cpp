@@ -1,3 +1,96 @@
+#ifdef AWL_HOST
+#include "game/Ingredients.h"
+#include "game/MessagePlayer.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#include "wlp1/OrderScreen.h"
+
+namespace OrderChoices {
+extern "C" {
+extern ConversationWindow* gDialogTask;
+void ResetOrderMenuChoices(OrderMenu*);
+bool IsLivestockOrderKind(s32);
+void RemoveAnimalFromBarn(FeedBarn*, s32);
+void ClearAnimalPurchaseOrder(OrderList*);
+void ClearBreedingOrder(OrderList*);
+void RemoveFarmToolOrder(OrderList*, s32);
+void RemoveAnimalSupplyOrder(OrderList*, s32);
+void ClearFacilityUpgradeOrders(OrderList*);
+void ClearAnimalSaleOrder(OrderList*);
+void ClearOrderSelectionSlot(OrderSelection*, u16);
+void SetOrderSelectionSlot(OrderSelection*, s32, s16, u16);
+s16 GetOrderedSupplyQuantity(const OrderList*, u16);
+
+static void ConfirmItem(OrderMenu* self) {
+    const OrderStep& step = self->steps[self->confirmed];
+    s32 item = step.kind == FarmTools ? FarmToolId(self->tools[step.selection]) : self->item;
+    const u16 slot = self->selected->id - 1;
+    OrderSelection& order = self->active;
+    // Replacing a slot also moves an existing order for the same item.
+    for (u16 i = 0; i < 3; ++i) {
+        if (i == slot || order.slots[i].item == item) ClearOrderSelectionSlot(&order, i);
+    }
+    s16 quantity = IsAnimalSupply(item) ? GetOrderedSupplyQuantity(&order, FindAnimalSupply(item)) : 1;
+    SetOrderSelectionSlot(&order, item, quantity, slot);
+}
+
+static void ApplyOrderChoice(OrderMenu* self, s32 id) {
+    OrderSelection& order = self->active;
+    switch (id) {
+    case 7:
+        if (IsLivestockOrderKind(order.data.purchase)) RemoveAnimalFromBarn(&gSaveGame->barn, 0x42);
+        ClearAnimalPurchaseOrder(&order);
+        break;
+    case 8:
+    case 9:
+        ClearBreedingOrder(&order);
+        break;
+    case 12: {
+        u16 slot = self->selected->id - 1;
+        s32 item = order.slots[slot].item;
+        RemoveFarmToolOrder(&order, item);
+        RemoveAnimalSupplyOrder(&order, item);
+        ClearOrderSelectionSlot(&order, slot);
+        break;
+    }
+    case 14:
+        ClearAnimalSaleOrder(&order);
+        break;
+    case 16:
+        ClearFacilityUpgradeOrders(&order);
+        break;
+    case 10:
+    case 11:
+    case 13:
+    case 15:
+    case 17:
+    case 18:
+        order = self->pending;
+        if (id == 13) ConfirmItem(self);
+        break;
+    }
+    RefreshOrderSlotsAndBalance(self);
+    ResetOrderMenuChoices(self);
+    if (id == 11 && IsLivestockOrderKind(order.data.purchase)) {
+        gRuntimeState->field24 = 0x42;
+        self->next.scene = 6;
+        self->next.mode = 7;
+        self->next.timer = 0;
+        self->mode = 4;
+    } else if (id == 13) {
+        self->item = NoItem;
+        self->amount = 0;
+    }
+}
+
+void HandleOrderMenuChoice(OrderMenu* self, s32 id) {
+    if (id >= 7 && id <= 18) {
+        s32 choice = gDialogTask->dialog.playback.menu.result;
+        if (choice == 0) ApplyOrderChoice(self, id);
+        else if (choice == 1) PopOrderMenuStep(self);
+    }
+    switch (id) {
+#else
 #include "game/Barn.h"
 #include "game/Field.h"
 #include "game/Ingredients.h"
@@ -238,6 +331,7 @@ void HandleOrderMenuChoice(OrderEditor* self, const OrderMessage* message) {
             break;
         }
         break;
+#endif
     case 0x24:
     case 0x25:
     case 0x26:
@@ -280,6 +374,13 @@ void HandleOrderMenuChoice(OrderEditor* self, const OrderMessage* message) {
         PopOrderMenuStep(self);
         break;
     }
+#ifdef AWL_HOST
+    gDialogTask->dialog.kind = 0;
+#else
     gDialogTask->state = 0;
+#endif
 }
 }
+#ifdef AWL_HOST
+} // namespace OrderChoices
+#endif

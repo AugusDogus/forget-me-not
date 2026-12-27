@@ -3,6 +3,43 @@
 
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/KeyTrack.h"
+
+typedef ColorTrack LightCurve;
+typedef ScalarTrack LightScalarCurve;
+typedef RotationTrack LightRotationCurve;
+typedef ColorTrack::Data* ColorKeys;
+typedef ScalarTrack::Data* ScalarKeys;
+typedef RotationTrack::Data* RotationKeys;
+
+struct FogData {
+    u32 relocated;
+    s32 mode;
+    ScalarKeys start;
+    ScalarKeys end;
+    GXColor color;
+};
+
+struct LightData {
+    u8 spot;
+    u8 attenuation;
+    u8 reserved[2];
+    GXColor color;
+    f32 angle, width, distance;
+    Vec position;
+    Vec direction;
+    ColorKeys colorKeys;
+    ScalarKeys angleKeys;
+    ScalarKeys widthKeys;
+    ScalarKeys distanceKeys;
+    ScalarKeys xKeys;
+    ScalarKeys yKeys;
+    ScalarKeys zKeys;
+    RotationKeys rotationKeys;
+};
+
+#else
 struct LightCurve {
     const void* data;
     u32 start;
@@ -11,29 +48,41 @@ struct LightCurve {
     LightCurve() : data(0), time(0.0f), speed(1.0f) {}
 };
 
+typedef LightCurve LightScalarCurve;
+typedef LightCurve LightRotationCurve;
+typedef const void* ColorKeys;
 struct LightData;
 struct FogData;
+#endif
+
 struct LightHandle;
 
 struct LightTable {
     u32 relocated;
     u32 count;
+#ifdef AWL_HOST
+    LightData* Entry(u32 index) {
+        return static_cast<LightData*>(static_cast<void*>(this + 1)) + index;
+    }
+#endif
 };
 
 struct AmbientData {
     u32 relocated;
-    const void* colorKeys;
+    ColorKeys colorKeys;
 };
 
 struct FogAnimation {
     FogData* data;
-    LightCurve start, end;
+    LightScalarCurve start, end;
 };
 
 struct LightAnimation {
     LightData* data;
-    LightCurve color, angle, width, distance;
-    LightCurve x, y, z, rotation;
+    LightCurve color;
+    LightScalarCurve angle, width, distance;
+    LightScalarCurve x, y, z;
+    LightRotationCurve rotation;
 };
 
 struct WorldLighting {

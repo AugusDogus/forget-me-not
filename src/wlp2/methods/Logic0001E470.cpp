@@ -3,6 +3,19 @@
 #include "game/Item.h"
 #include "game/Random.h"
 
+#ifdef AWL_HOST
+#include "wlp2/TelevisionDisplay.h"
+
+TelevisionDisplay& TelevisionDisplay::Instance() {
+    // WLP0 and WLP1 import this library even in scenes that never use the TV.
+    static TelevisionDisplay display;
+    return display;
+}
+
+void TelevisionDisplay::SetLayer(u32 index, const AgcKey& key) {
+    ConfigureAgcSprite(&layers[index], &graphics, graphics.textures, key.root, key.group, key.frame);
+}
+#else
 struct ScreenLayer {
     ScreenLayer();
     ~ScreenLayer();
@@ -30,6 +43,7 @@ Agc televisionGraphics;
 TexturePalette* televisionTextures;
 TelevisionDisplay televisionDisplay;
 }
+#endif
 
 struct GiftItem {
     explicit GiftItem(s32 id) : data(itemTable) {
@@ -41,6 +55,10 @@ struct GiftItem {
     const ItemInfo* data;
 };
 
+#ifdef AWL_HOST
+#include "wlp2/states/RoomStates8040E9F8.h"
+typedef RoomStates8040E9F8 RoomGreeting;
+#else
 struct RoomGreeting {
     enum Speaker { First = 0x21, Second, Third };
 
@@ -48,10 +66,15 @@ struct RoomGreeting {
     s32 item;
     Speaker speaker;
 };
+#endif
 
 extern "C" {
 extern void* gDialogTask;
+#ifdef AWL_HOST
+#include "game/DialoguePrompt.h"
+#else
 s32 TryOpenDialogueWindow(void*, s32, s32, s32, s32, s32, s32, s32);
+#endif
 // Each speaker has ten greeting lines and three responses per gift group.
 u32 lbl_3_data_75F0 = 9, lbl_3_data_75F4 = 9, lbl_3_data_75F8 = 9;
 u32 lbl_3_data_75FC = 2, lbl_3_data_7600 = 2, lbl_3_data_7604 = 2;

@@ -1,4 +1,7 @@
 #include "game/SaveGame.h"
+#ifdef AWL_HOST
+#include "game/StoredMapItem.h"
+#endif
 
 struct RingBuffer;
 struct GplInstance;
@@ -14,8 +17,13 @@ extern RingBuffer lbl_802E8ECC;
 }
 
 MapItemDataManager::MapItemDataManager() : count(0) {
+#ifdef AWL_HOST
+    InitializeRingBuffer(&mapItemRecordPool, NULL, 300, sizeof(StoredMapItem), NULL);
+    InitializeRingBuffer(&mapDropRecordPool, NULL, 24, sizeof(StoredDrop), NULL);
+#else
     InitializeRingBuffer(&mapItemRecordPool, NULL, 300, 0x28, NULL);
     InitializeRingBuffer(&mapDropRecordPool, NULL, 24, 0x18, NULL);
+#endif
 }
 
 extern "C" {

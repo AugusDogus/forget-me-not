@@ -4,8 +4,29 @@
 #include "game/Camera.h"
 #include "game/DisplayObject.h"
 #include "game/Wind.h"
+#ifdef AWL_HOST
+#include "game/ResidentTraits.h"
+#include "game/SaveGame.h"
+#endif
 
 extern "C" {
+#ifdef AWL_HOST
+s32 ReadFirstResidentTraitScore(const ResidentTraits* self) {
+    return self->id == 1 ? gSaveGame->childStats.first : self->data->scores[0];
+}
+
+s32 ReadSecondResidentTraitScore(const ResidentTraits* self) {
+    return self->id == 1 ? gSaveGame->childStats.second : self->data->scores[1];
+}
+
+s32 ReadThirdResidentTraitScore(const ResidentTraits* self) {
+    return self->id == 1 ? gSaveGame->childStats.third : self->data->scores[2];
+}
+
+u32 GetResidentActivityScore(const ResidentTraits* self) {
+    return (ReadSecondResidentTraitScore(self) - ReadFirstResidentTraitScore(self) + 100u) / 2;
+}
+#else
 extern void* gSaveGame;
 
 s32 ReadFirstResidentTraitScore(const void* self) {
@@ -53,6 +74,7 @@ u32 GetResidentActivityScore(const void* self) {
     }
     return (second - first + 100u) / 2;
 }
+#endif
 }
 
 extern "C" void SetWindSpeedLevel(Wind::Speed* self, s32 value) {

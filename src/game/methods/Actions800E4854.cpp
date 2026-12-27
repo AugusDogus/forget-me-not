@@ -1,6 +1,9 @@
 #include "game/ConsoleItem.h"
 #include "game/MenuRenderer.h"
 
+#ifdef AWL_HOST
+#include "game/AgcSprite.h"
+#else
 struct AgcSprite {
     enum { Animated = 1 };
 
@@ -11,7 +14,12 @@ struct AgcSprite {
     AgcGroup group;
     AgcAnimation animation;
 };
+#endif
 
+#ifdef AWL_HOST
+#include "game/IconElement.h"
+typedef IconElement MenuArrow;
+#else
 struct MenuArrow : ConsoleElement {
     enum { FadeFlag = 2 };
 
@@ -23,6 +31,7 @@ struct MenuArrow : ConsoleElement {
     bool visible, steady;
     MenuDrawTask<MenuArrow> task;
 };
+#endif
 
 extern "C" {
 void UpdateConsoleItemAnimation(ConsoleItem*);
@@ -33,7 +42,11 @@ void UpdateAgcAnimation(AgcAnimation*);
 TextureEntry* GetAgcQuadTextureEntry(TexturePalette*, Agc*, u32, u32, u32, u32);
 
 TextureEntry* GetAgcSpriteQuadTexture(AgcSprite* sprite, u32 frame, u32 quad) {
+#ifdef AWL_HOST
+    return GetAgcQuadTextureEntry(sprite->texture, sprite->resource, sprite->animation.rootIndex,
+#else
     return GetAgcQuadTextureEntry(sprite->textures, sprite->resource, sprite->animation.rootIndex,
+#endif
                                   sprite->animation.groupIndex, frame, quad);
 }
 
@@ -79,6 +92,9 @@ void UpdateMenuArrowAnimation(MenuArrow* arrow) {
 }
 }
 
+#ifdef AWL_HOST
+#include "game/MenuCounters.h"
+#else
 struct CounterLabel : ConsoleElement {
     MenuTextBuffer text;
     MenuRenderer renderer;
@@ -97,6 +113,7 @@ struct SplitLabel : ConsoleElement {
     Point position;
     f32 depth;
 };
+#endif
 
 extern "C" {
 s32 DrawOutlinedText(MenuRenderer*, const u8*, u32, u32, u32);

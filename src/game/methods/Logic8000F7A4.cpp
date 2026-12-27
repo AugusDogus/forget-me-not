@@ -1,106 +1,7 @@
-#include "game/GameTime.h"
-#include "game/Singleton.h"
-#include "game/Directions.h"
-#include "dolphin/types.h"
-#include "game/Ledger.h"
-#include "game/PetSave.h"
-
-struct RuntimeResource {
-    u8 fields[0x18];
-    RuntimeResource();
-    virtual ~RuntimeResource();
-};
-
-struct RuntimeCoordinates {
-    s32 x;
-    s32 y;
-    s32 z;
-
-    RuntimeCoordinates() {
-        x = y = z = 0;
-    }
-};
-
-extern "C" void UnsetGameTime(GameTime*);
-
-struct RuntimeState;
-extern RuntimeState* gRuntimeState;
-
-struct RuntimeState : Singleton<RuntimeState, &gRuntimeState> {
-    RuntimeState();
-    virtual ~RuntimeState();
-
-    s32 field04;
-    s32 field08;
-    s32 field0C;
-    RuntimeCoordinates coordinates;
-    s32 field1C;
-    s32 field20;
-    s32 field24;
-    s32 field28;
-    s32 field2C;
-    s32 field30;
-    s32 field34;
-    s32 field38;
-    s32 field3C;
-    s32 field40;
-    s32 field44;
-    bool field48;
-    bool field49;
-    s32 field4C;
-    RuntimeResource resource;
-    DailyStatement statement;
-    s32 field390;
-    s32 field394;
-    s32 field398;
-    s32 field39C;
-    s32 values[7];
-    s32 field3BC;
-    Vec start;
-    Vec end;
-    f32 field3D8;
-    s32 field3DC;
-    s32 field3E0;
-    s32 field3E4;
-    s32 field3E8;
-    s32 field3EC;
-    bool field3F0;
-    bool field3F1;
-    bool field3F2;
-    bool field3F3;
-    bool field3F4;
-    bool field3F5;
-    s32 field3F8;
-    s32 field3FC;
-    s32 field400;
-    GameTime startTime;
-    GameTime endTime;
-    PetSave pets[2];
-    bool field53C;
-    s32 field540;
-    bool field544;
-    bool field545;
-    bool field546;
-    s32 field548;
-    Vec position;
-    Vec direction;
-    s32 field564;
-    s32 field568;
-    bool field56C;
-    f32 field570;
-    u8 field574;
-    bool field575;
-    bool field576;
-    bool field577;
-    s32 field578;
-    s32 field57C;
-    s32 field580;
-    s32 field584;
-    s32 field588;
-    s32 field58C;
-    s32 field590;
-    bool field594;
-};
+#include "game/RuntimeState.h"
+#ifdef AWL_HOST
+#include "sdk/pets.h"
+#endif
 
 RuntimeState::RuntimeState()
     : Singleton<RuntimeState, &gRuntimeState>(this), field04(32), field08(32), field0C(0),
@@ -113,6 +14,12 @@ RuntimeState::RuntimeState()
       field544(false), field545(false), field546(false), field548(0), field568(0), field56C(false),
       field570(0.0f), field575(false), field576(false), field577(false), field578(-1), field57C(-1),
       field580(-1), field584(0), field588(0), field594(false) {
+#ifdef AWL_HOST
+    carriedModel = NULL;
+    for (u32 i = 0; i < 8; ++i) {
+        modelChanged[i] = 0;
+    }
+#endif
     UnsetGameTime(&startTime);
     UnsetGameTime(&endTime);
     for (u32 i = 0; i < 7; ++i) {
@@ -127,6 +34,39 @@ RuntimeState::RuntimeState()
 }
 
 RuntimeState::~RuntimeState() {}
+
+#ifdef AWL_HOST
+#include "game/Memory.h"
+#include "sdk/modules.h"
+
+extern "C" void AwlCreateRuntimeState(const char* source, int line, s32 mode) {
+    RuntimeState* world = new (source, line) RuntimeState;
+    world->field568 = mode;
+    world->field56C = false;
+}
+
+extern "C" void AwlDestroyRuntimeState() {
+    delete gRuntimeState;
+}
+
+PetController*& AwlActivePet() { return gRuntimeState->field400; }
+PetSave& AwlTemporaryPet(u8 index) { return gRuntimeState->pets[index]; }
+GameTime& AwlPetLastUpdate() { return gRuntimeState->endTime; }
+ActorModel* AwlGetCarriedPetModel() { return gRuntimeState->carriedModel; }
+void AwlSetCarriedPetModel(ActorModel* model) { gRuntimeState->carriedModel = model; }
+void AwlSetPetFeeding(bool value) { gRuntimeState->field3F5 = value; }
+
+extern "C" s32 AwlCardChannel() { return gRuntimeState->field394; }
+extern "C" s32 AwlCardSlot() { return gRuntimeState->field398; }
+
+FishingData& AwlFishingData() { return gRuntimeState->resource; }
+bool& AwlFishingActive() { return gRuntimeState->field3F1; }
+
+extern "C" void AwlRememberCardSelection(s32 channel, s32 slot) {
+    gRuntimeState->field394 = channel;
+    gRuntimeState->field398 = slot;
+}
+#endif
 
 extern "C" void SetRuntimeCameraPose(RuntimeState* self, const Vec* position, const Vec* target) {
     Vec direction;

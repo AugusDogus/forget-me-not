@@ -1,5 +1,8 @@
 #include "game/Field.h"
 #include "dolphin/mtx.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
 
 namespace AnimalLookup {
 struct Location {
@@ -36,7 +39,9 @@ template <> bool Selection<Barn, 0xAE>::Matches(s32 kind) const {
 using namespace AnimalLookup;
 extern "C" {
 extern const Location lbl_80255660[45];
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 
 s32 ResolveLocationTargetActor(s32 location, s32 room, const Vec* point) {
     for (int i = 0; i < 45; ++i) {
@@ -45,19 +50,23 @@ s32 ResolveLocationTargetActor(s32 location, s32 room, const Vec* point) {
     }
     switch (location) {
     case 1:
+#ifdef AWL_HOST
+        return gSaveGame->spouse;
+#else
         return Field<s32>(gSaveGame, 0x27E54);
+#endif
     case 0xAC:
-        return Selection<Barn, 0xAC>().Nearest(room, point);
+        return Selection<AnimalLookup::Barn, 0xAC>().Nearest(room, point);
     case 0xAD:
-        return Selection<Barn, 0xAD>().Nearest(room, point);
+        return Selection<AnimalLookup::Barn, 0xAD>().Nearest(room, point);
     case 0xAE:
-        return Selection<Barn, 0xAE>().Nearest(room, point);
+        return Selection<AnimalLookup::Barn, 0xAE>().Nearest(room, point);
     case 0xAF:
-        return Selection<Barn, 0xAF>().Nearest(room, point);
+        return Selection<AnimalLookup::Barn, 0xAF>().Nearest(room, point);
     case 0xB0:
-        return Selection<Barn, 0xB0>().Nearest(room, point);
+        return Selection<AnimalLookup::Barn, 0xB0>().Nearest(room, point);
     case 0xB1:
-        return Selection<Barn, 0xB1>().Nearest(room, point);
+        return Selection<AnimalLookup::Barn, 0xB1>().Nearest(room, point);
     case 0xB2:
         return Selection<Coop, 0xB2>().Nearest(room, point);
     case 0xB3:

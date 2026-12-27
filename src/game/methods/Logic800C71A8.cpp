@@ -4,8 +4,16 @@
 #include "game/Random.h"
 #include "game/LivestockRecord.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
+
 extern "C" {
+#ifdef AWL_HOST
+Barn* GetEventBarn(void*);
+#else
 extern u8* gSaveGame;
+#endif
 extern s32 lbl_80347494;
 extern s32 lbl_80347498;
 extern s32 lbl_8034749C;
@@ -45,9 +53,17 @@ static inline s32 Roll(s32 minimum, const s32& maximum) {
 extern "C" void UpdateLivestockAtMidnight(Livestock* self, s32 room) {
     UpdateLivestockHalfDayStats(self, room);
     if (!IsGameTimeUnset(&self->pregnancy) && GetCowPregnancyDays(self) >= 28) {
+#ifdef AWL_HOST
+        Barn& barn = *GetEventBarn(gSaveGame);
+#else
         Barn& barn = Field<Barn>(gSaveGame, 0x123D0);
+#endif
         if (!barn.Enabled(barn.Find(self->id))) {
+#ifdef AWL_HOST
+            gSaveGame->eventFlags.story[self->id - 4].Set();
+#else
             Field<PriorityMask>(gSaveGame, 0x1207C)[self->id - 4].Set();
+#endif
         }
     }
     if (!self->illness.Empty()) {
@@ -114,7 +130,11 @@ extern "C" void UpdateLivestockAtMidnight(Livestock* self, s32 room) {
             roll = Roll(regularFeedMin, lbl_803474DC);
         }
         if (roll + self->affection.value / lbl_803474E0 <= self->illness.value * lbl_803474E4) {
+#ifdef AWL_HOST
+            gSaveGame->eventFlags.story[self->id - 45].Set();
+#else
             Field<PriorityMask>(gSaveGame, 0x1207C)[self->id - 45].Set();
+#endif
         }
     }
 

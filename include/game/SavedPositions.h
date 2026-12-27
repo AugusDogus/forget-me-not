@@ -4,6 +4,10 @@
 #include "game/Directions.h"
 #include "game/MapContacts.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+typedef SaveGame SavedPositions;
+#else
 // Indexed by actor slot, including the player, residents and animals.
 struct SavedPositions {
     static const s32 SlotCount = 65;
@@ -22,6 +26,8 @@ struct SavedPositions {
         headings[id] = heading;
     }
 };
+
+#endif
 
 extern "C" void* __memcpy(void*, const void*, u32);
 
@@ -46,7 +52,9 @@ struct ItemGroup59;
 struct Resident;
 
 extern "C" {
+#ifndef AWL_HOST
 extern SavedPositions* gSaveGame;
+#endif
 s32 SetActorLocation(ItemGroup59*, s32 room, Vec* point);
 void PlaceResidentAtLocation(Resident*, s32 location);
 void RestoreResidentPlacement(Resident*, ActorRoomChange);

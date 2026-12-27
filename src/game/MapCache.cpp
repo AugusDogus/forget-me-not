@@ -10,7 +10,11 @@
 template <> void IntrusiveList<MapListener>::Append(Link* node);
 
 extern "C" int sprintf(char*, const char*, ...);
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#else
 extern void* gSaveGame;
+#endif
 
 u8 mapTextureIndices[40] = {
     0,  1,  2,  2,  2,  2,  2,  2,  3,  4,
@@ -166,7 +170,11 @@ void CacheMapTextures(u32 chapter, u32 season, u32 day) {
 }
 
 static inline u8 RoomVariant() {
+#ifdef AWL_HOST
+    return gSaveGame->facility0;
+#else
     return Field<bool>(gSaveGame, 0x299A4);
+#endif
 }
 
 void LoadRoomMapArchives() {

@@ -1,16 +1,23 @@
 #include "game/Field.h"
 #include "game/OrderCatalog.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
 
 namespace FarmOrders {
 struct MessageBuffer;
 
 extern "C" {
+#ifdef AWL_HOST
+bool IsPoultryOrderKind(s32);
+#else
 s32 CountBirds(void*);
+s32 IsPoultryOrderKind(s32);
+extern u8* gSaveGame;
+#endif
 const u8* GetMessageText(void*, u32, u32);
 MessageBuffer* AssignTextBufferMessage(MessageBuffer*, const u8*);
-s32 IsPoultryOrderKind(s32);
 MessageBuffer* FormatOrderAnimalNameBySex(MessageBuffer*, const u8*, s32);
-extern u8* gSaveGame;
 extern void* gMessageBank;
 
 CatalogEntry orderCatalog[CatalogSize] = {
@@ -179,9 +186,14 @@ MessageBuffer* GetFacilityOrderName(MessageBuffer* output, s32 facility) {
 }
 
 s32 CheckCoopOrderCapacity(s32* used) {
+#ifdef AWL_HOST
+    s32 count = CountBirds(&gSaveGame->animals);
+    u8 pending = gSaveGame->statement.orders.data.purchase;
+#else
     u8* save = gSaveGame + 0x10000;
     s32 count = CountBirds(gSaveGame + 0x27E60);
     u8 pending = Field<u8>(save, 0x1536);
+#endif
     if (pending != 0x1F && static_cast<u8>(IsPoultryOrderKind(pending))) {
         ++count;
     }
@@ -189,7 +201,11 @@ s32 CheckCoopOrderCapacity(s32* used) {
         *used = count;
         return 4;
     }
+#ifdef AWL_HOST
+    if (gSaveGame->incubator.active) {
+#else
     if (Field<u8>(gSaveGame, 0x124C0)) {
+#endif
         ++count;
     }
     if (8 - count <= 0) {

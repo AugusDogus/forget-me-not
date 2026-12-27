@@ -31,6 +31,10 @@ void ClosePathDataArchive(ResourceArchive* archive) {
 #include "game/ChildStats.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/EraseManager.h"
+typedef EraseManager EraseView;
+#else
 struct EraseView : Task {
     Vec local[5];
     Vec world[5];
@@ -40,6 +44,7 @@ struct EraseView : Task {
     s32 actor;
     s32 mode;
 };
+#endif
 
 struct EraseFade {
     u32 field00;
@@ -48,11 +53,15 @@ struct EraseFade {
 
 struct AnimalActors;
 
+#ifdef AWL_HOST
+#include "game/RecordPlayer.h"
+#else
 struct RecordPlayer {
     RecordPlayerSelection* selection;
     u16 archive;
     u8* buffer;
 };
+#endif
 
 struct DefaultRoom {
     virtual ~DefaultRoom();

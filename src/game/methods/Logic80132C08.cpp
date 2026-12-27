@@ -1,3 +1,14 @@
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+
+extern "C" void CollectOrderBalance(s32 kind) {
+    if (kind != 0 && kind != 1) return;
+    LimitedValue<s32>& total = gSaveGame->money.amount;
+    Money& balance = kind == 0 ? gSaveGame->field11A4C : gSaveGame->field11A30;
+    total.Set(total.value + balance.amount.value);
+    balance.amount.Set(0);
+}
+#else
 #include "dolphin/types.h"
 #include "game/Singleton.h"
 
@@ -62,3 +73,4 @@ void CollectOrderBalance(s32 kind) {
     }
 }
 }
+#endif

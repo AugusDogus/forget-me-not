@@ -171,6 +171,10 @@ s32 CalculateActorPathHeading(ActorPath*, Vec direction) {
 }
 }
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+typedef SaveGame AreaSave;
+#else
 struct AnimalRecord {
     s32 kind;
 };
@@ -191,14 +195,18 @@ struct AreaSave {
     }
 };
 
+#endif
+
 struct ActorGroup {
     s32 first;
     u32 count;
 };
 
 extern "C" {
+#ifndef AWL_HOST
 extern AreaSave* gSaveGame;
 AnimalRecord* FindAnimalRecord(AnimalData*, s32);
+#endif
 s32 GetAnimalKindGroup(s32);
 
 s32 FindNearestActorByGroup(ActorPath* self, u8* mask, f32* radiusSquared, s32 exclude) {
@@ -223,7 +231,11 @@ s32 FindNearestActorByGroup(ActorPath* self, u8* mask, f32* radiusSquared, s32 e
     found = false;
     excludePair = false;
     save = gSaveGame;
+#ifdef AWL_HOST
+    animals = &save->animals;
+#else
     animals = save->Animals();
+#endif
     Vec position = self->position;
     const ActorGroup ranges[5] = {{0, 38}, {39, 4}, {44, 4}, {49, 7}, {57, 7}};
     *mask = 0;

@@ -1,6 +1,11 @@
 #include "game/LoadQueue.h"
 #include "game/Memory.h"
 
+#ifdef AWL_HOST
+#include "data/files.h"
+extern "C" void AWLHostPoll();
+#endif
+
 LoadQueue* gLoadQueue;
 
 LoadRequest::LoadRequest() {}
@@ -9,7 +14,11 @@ LoadRequest::~LoadRequest() {}
 
 inline void LoadRequest::Allocate() {
     File temp(0);
+#ifdef AWL_HOST
+    temp.Open(path, source);
+#else
     temp.Open(path);
+#endif
     u32 size = temp.Size();
     temp.Close();
     file->buffer = !file->useBlock ? gFiles->Allocate(size, path) : gFiles->AllocateBlock(size, path);
@@ -18,18 +27,24 @@ inline void LoadRequest::Allocate() {
 bool LoadRequest::Execute() {
     LoadQueue* queue = gLoadQueue;
     File* stream = &queue->file;
+#ifndef AWL_HOST
     FileManager* files = gFiles;
+#endif
     switch (op) {
     case AllocateForward:
         return false;
     case AllocateBackward:
         return false;
     case LoadTemporary:
+#ifndef AWL_HOST
         if (files->Locate(path) == FileManager::Archive) {
             source = FileManager::Archive;
             file->Load(path);
             return false;
         }
+#endif
+        // Host archive members already contain widened pointers. Cache the
+        // original DVD bytes so they still fit their reserved ARAM slots.
         source = FileManager::Dvd;
         Allocate();
         stream->callback = this;
@@ -44,11 +59,22 @@ bool LoadRequest::Execute() {
         stream->Open(path, source);
         stream->ReadAsync(file->buffer);
         return true;
-    case Write:
+    case Write: {
+#ifdef AWL_HOST
+        // The ARAM slot can hold the largest of several source files. Only
+        // transfer the preceding read's bytes, never the entire reservation.
+        u32 bytes = stream->DataSize();
+#endif
         stream->callback = this;
         stream->Open(path, FileManager::Aram);
+#ifdef AWL_HOST
+        stream->aram.callback = stream;
+        return stream->aram.WriteAsync(file->buffer, bytes, 0);
+#else
         stream->WriteAsync(file->buffer);
         return true;
+#endif
+    }
     case WaitForDecode:
         if (file->decoded) {
             return false;
@@ -97,6 +123,9 @@ inline bool LoadQueue::QueueRead(const char* path, FileBuffer* dest, FileManager
     allocate.op = op;
     allocate.file = dest;
     allocate.path = path;
+#ifdef AWL_HOST
+    allocate.source = source;
+#endif
     LoadRequest& read = Next();
     read.op = LoadRequest::Read;
     read.file = dest;
@@ -195,6 +224,9 @@ void LoadQueue::Start() {
 }
 
 bool LoadQueue::Busy() {
+#ifdef AWL_HOST
+    AWLHostPoll();
+#endif
     if (decoding && decoder->busy) {
         return true;
     }
@@ -204,7 +236,11 @@ bool LoadQueue::Busy() {
 void LoadQueue::Wait() {
     Start();
     while (Busy()) {
+#ifdef AWL_HOST
+        u32 busClock = __OSBusClock;
+#else
         u32 busClock = *reinterpret_cast<volatile u32*>(0x800000F8);
+#endif
         Sleep(((busClock / 4) / 1000) * 16);
         CheckDvdErrors(gDvdErrorScreen, true);
     }
@@ -252,8 +288,24 @@ void LoadQueue::Complete(s32 result, LoadRequest* request) {
     if (result >= 0) {
         switch (request->op) {
         case LoadRequest::Read:
+#ifdef AWL_HOST
+            // CacheAndRead writes the original bytes to ARAM before widening
+            // any pointer fields. Plain reads can be converted immediately.
+            if (index + 1 < count && requests[index + 1].op == LoadRequest::Write) break;
+            request->file->buffer = awl::data::convertFile(request->file->buffer, file.DataSize(),
+                                                          request->path, request->file->useBlock);
+#endif
             request->file->ready = 1;
             break;
+#ifdef AWL_HOST
+        case LoadRequest::Write:
+            if (index && requests[index - 1].op == LoadRequest::Read) {
+                request->file->buffer = awl::data::convertFile(request->file->buffer, file.aram.length,
+                                                              requests[index - 1].path, request->file->useBlock);
+                request->file->ready = 1;
+            }
+            break;
+#endif
         default: break;
         }
         ++index;

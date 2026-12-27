@@ -1,12 +1,16 @@
 #include "dolphin/mtx.h"
 #include "game/Field.h"
 #include "game/PackedArray.h"
+#ifdef AWL_HOST
+#include "sdk/crop_field.h"
+#endif
 
 struct Camera;
 struct CropSave;
 struct StateEvent;
 struct ObjectFarm;
 
+#ifndef AWL_HOST
 struct CropRowMask : PackedArray {
     u8 storage[5];
 };
@@ -32,12 +36,13 @@ struct CropField {
     CropRowMask visibleRows[3];
     CropSmallMask visibleSmall;
     u8 data100[0x134 - 0x100];
-    CropRowMask shadowRows[3];
-    CropSmallMask shadowSmall;
+    CropRowMask activeRows[3];
+    CropSmallMask activeSmall;
     u8 data1B0[0x460 - 0x1B0];
     CropPlant plants[4];
     CropGround ground;
 };
+#endif
 
 extern "C" {
 CropSave* GetSavedCropRecord(void*, u32);
@@ -76,22 +81,22 @@ void CheckCropRowVisibility(CropField*, PackedArray* visible, PackedArray* shado
 void DrawCropDisplayRows(CropField* self) {
     MtxPtr view = GetCameraView(gCameraAlias);
     if (HasVisibleCropRowPlots(&self->visibleRows[0])) {
-        DrawCropRowGrid(&self->visibleRows[0], &self->shadowRows[0], 6, view,
+        DrawCropRowGrid(&self->visibleRows[0], &self->activeRows[0], 6, view,
                         &self->plants[0], &self->ground, 171.0f, 200.0f, 12.0f);
     }
     if (HasVisibleCropRowPlots(&self->visibleRows[1])) {
-        DrawCropRowGrid(&self->visibleRows[1], &self->shadowRows[1], 6, view,
+        DrawCropRowGrid(&self->visibleRows[1], &self->activeRows[1], 6, view,
                         &self->plants[1], &self->ground, 163.0f, 200.0f, 11.5f);
     }
     if (HasVisibleCropRowPlots(&self->visibleRows[2])) {
-        DrawCropRowGrid(&self->visibleRows[2], &self->shadowRows[2], 6, view,
+        DrawCropRowGrid(&self->visibleRows[2], &self->activeRows[2], 6, view,
                         &self->plants[2], &self->ground, 155.0f, 200.0f, 11.0f);
     }
 }
 
 void DrawSmallCropDisplay(CropField* self) {
     if (HasVisibleSmallCropPlots(&self->visibleSmall)) {
-        DrawSmallCropGrid(&self->visibleSmall, &self->shadowSmall, 2, GetCameraView(gCameraAlias),
+        DrawSmallCropGrid(&self->visibleSmall, &self->activeSmall, 2, GetCameraView(gCameraAlias),
                           &self->plants[3], &self->ground, 131.0f, 96.0f, 8.6f);
     }
 }
@@ -116,12 +121,22 @@ void TryAdvanceTreeGrowthStage2(ObjectFarm* self, u32 events) {
 }
 
 s32 SetCropPlotState(CropSave* plot, s32 state) {
+#ifdef AWL_HOST
+    plot->field07 = state;
+    return static_cast<s8>(plot->field07);
+#else
     Field<u8>(plot, 7) = state;
     return Field<s8>(plot, 7);
+#endif
 }
 
 s32 SetPreviousCropPlotState(CropSave* plot, s32 state) {
+#ifdef AWL_HOST
+    plot->field08 = state;
+    return static_cast<s8>(plot->field08);
+#else
     Field<u8>(plot, 8) = state;
     return Field<s8>(plot, 8);
+#endif
 }
 }

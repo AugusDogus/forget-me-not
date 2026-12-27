@@ -1,82 +1,93 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "sdk/modules.h"
+#endif
 
 extern "C" {
 
-extern u32 gClock;
-extern u32 gTasks;
-extern u32 gWeather;
-extern u32 roomActorsAlias;
-extern u32 gMapSoundListener;
-extern u32 gRoomObjects;
-extern u32 gRuntimeState;
-extern u32 gAnimalActors;
-extern u32 gEraseManager;
-extern u32 gScreenEffectsAlias;
-extern u32 gEventManager;
-extern u32 gDialogTask;
-extern u32 gSaveGame;
-extern u32 gSoundManager;
-extern u32 gIconManager;
-extern u32 gOrderManager;
-extern u32 gMessageBank;
-extern u32 gMapItemObjects;
-extern u32 gCropField;
-extern u32 gMapWorldAlias;
-extern u32 gSceneController;
-extern u32 gScreenProjection;
-extern u32 gFieldView;
-extern u32 gEffectManager;
+extern uaddr gClock;
+extern uaddr gTasks;
+extern uaddr gWeather;
+extern uaddr roomActorsAlias;
+extern uaddr gMapSoundListener;
+extern uaddr gRoomObjects;
+extern uaddr gRuntimeState;
+extern uaddr gAnimalActors;
+extern uaddr gEraseManager;
+extern uaddr gScreenEffectsAlias;
+extern uaddr gEventManager;
+extern uaddr gDialogTask;
+extern uaddr gSaveGame;
+extern uaddr gSoundManager;
+extern uaddr gIconManager;
+extern uaddr gOrderManager;
+extern uaddr gMessageBank;
+extern uaddr gMapItemObjects;
+extern uaddr gCropField;
+extern uaddr gMapWorldAlias;
+extern uaddr gSceneController;
+extern uaddr gScreenProjection;
+extern uaddr gFieldView;
+extern uaddr gEffectManager;
 
+#ifndef AWL_HOST
 u32 GetEventTriggerType(const void* self) { return Field<u32>(self, 0x4568); }
+#endif
 
-u32 EventMessageBank() { return gMessageBank; }
+uaddr EventMessageBank() { return gMessageBank; }
 
-u32 EventTasks() { return gTasks; }
+uaddr EventTasks() { return gTasks; }
 
-u32 EventRoomObjects() { return gRoomObjects; }
+uaddr EventRoomObjects() { return gRoomObjects; }
 
-u32 EventIconManager() { return gIconManager; }
+uaddr EventIconManager() { return gIconManager; }
 
-u32 EventEffectManager() { return gEffectManager; }
+uaddr EventEffectManager() { return gEffectManager; }
 
-u32 EventWorld() { return gMapWorldAlias; }
+uaddr EventWorld() { return gMapWorldAlias; }
 
-u32 EventClock() { return gClock; }
+uaddr EventClock() { return gClock; }
 
-u32 EventMapSoundListener() { return gMapSoundListener; }
+uaddr EventMapSoundListener() { return gMapSoundListener; }
 
-u32 EventSound() { return gSoundManager; }
+uaddr EventSound() { return gSoundManager; }
 
-u32 EventWeather() { return gWeather; }
+uaddr EventWeather() { return gWeather; }
 
-u32 EventEraseManager() { return gEraseManager; }
+uaddr EventEraseManager() { return gEraseManager; }
 
-u32 EventScreenProjection() { return gScreenProjection; }
+uaddr EventScreenProjection() { return gScreenProjection; }
 
-u32 EventFieldView() { return gFieldView; }
+#ifdef AWL_HOST
+// The native task links precede the OrbitView used by the event camera.
+const OrbitView* EventFieldView() { return AwlFieldOrbitView(); }
+#else
+uaddr EventFieldView() { return gFieldView; }
+#endif
 
-u32 EventScreenFade() { return gScreenEffectsAlias; }
+uaddr EventScreenFade() { return gScreenEffectsAlias; }
 
-u32 EventManagerInstance() { return gEventManager; }
+uaddr EventManagerInstance() { return gEventManager; }
 
-u32 EventMessages() { return gDialogTask; }
+uaddr EventMessages() { return gDialogTask; }
 
-u32 EventCropField() { return gCropField; }
+uaddr EventCropField() { return gCropField; }
 
-u32 EventRoomActors() { return roomActorsAlias; }
+uaddr EventRoomActors() { return roomActorsAlias; }
 
-u32 EventMapItemObjects() { return gMapItemObjects; }
+uaddr EventMapItemObjects() { return gMapItemObjects; }
 
-u32 EventAnimalActors() { return gAnimalActors; }
+uaddr EventAnimalActors() { return gAnimalActors; }
 
-u32 EventOrderManager() { return gOrderManager; }
+uaddr EventOrderManager() { return gOrderManager; }
 
-u32 EventScenes() { return gSceneController; }
+uaddr EventScenes() { return gSceneController; }
 
-u32 EventRuntimeState() { return gRuntimeState; }
+uaddr EventRuntimeState() { return gRuntimeState; }
 
-u32 EventSaveGame() { return gSaveGame; }
+uaddr EventSaveGame() { return gSaveGame; }
 
+#ifndef AWL_HOST
 u8 GetUnlockedRecordCount(const void* self) { return Field<u8>(self, 0x12); }
 
 u8 GetResidentScheduleIndex(const void* self) { return Field<u8>(self, 0x24); }
@@ -140,6 +151,7 @@ void SetEventChapterLoadBypass(void* self, u8 value) { Field<u8>(self, 0x56C) = 
 u32 GetEventSceneMode(const void* self) { return Field<u32>(self, 0x68); }
 
 u32 GetEventSceneId(const void* self) { return Field<u32>(self, 0x5C); }
+#endif
 
 u32 GetEventLinkRank(const void* self) { return Field<u32>(self, 0x60); }
 
@@ -147,6 +159,7 @@ u32 GetEventLinkResult(const void* self) { return Field<u32>(self, 0x5C); }
 
 u8 IsEventLinkFinished(const void* self) { return Field<u8>(self, 0x58); }
 
+#ifndef AWL_HOST
 u8 IsRoomObjectAnimationFinished(const void* self) { return Field<u8>(self, 0xA4); }
 
 u32 GetEventAnimalSex(const void* self) { return Field<u32>(self, 0xC); }
@@ -166,9 +179,11 @@ u32 GetEventActorId(const void* self) { return Field<u32>(self, 0xD0); }
 u8* GetEventActorDirection(u8* self) { return self + 0x28; }
 
 u8* GetEventActorPosition(u8* self) { return self + 0x1C; }
+#endif
 
 u8* GetEventMapChangePosition(const void* self) { return static_cast<u8*>(Field<void*>(self, 0)) + 8; }
 
+#ifndef AWL_HOST
 u32 GetEventCarriedActor(const void* self) { return Field<u32>(self, 0x148); }
 
 u32 GetEventHeldItem(const void* self) { return Field<u32>(self, 0x144); }
@@ -188,5 +203,6 @@ u32 GetEventMessageAnswer(const void* self) { return Field<u32>(self, 0x1C0); }
 bool IsEventMessageFinished(const void* self) { return Field<u32>(self, 0x48) == 0; }
 
 u32 GetBirdEggItemId(const void* self) { return Field<u32>(self, 0x128); }
+#endif
 
 } // extern "C"

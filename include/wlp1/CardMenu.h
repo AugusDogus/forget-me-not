@@ -30,6 +30,13 @@ enum Result {
 };
 } // namespace CardErrors
 
+#ifdef AWL_HOST
+#include "wlp1/CardConsole.h"
+
+Task* CreateCardSaveMenu(const char* file, s32 line);
+
+struct CardMenuScreen : CardConsole::Menu {
+#else
 struct IconGauge : ConsoleElement {
     virtual void SetPosition(const Point*);
     virtual void GetPosition(Point*);
@@ -66,6 +73,7 @@ template <> struct CardMenuSlots<0x54> : CardMenuSlots<0x50> {
 // The mode constructors use the exported MenuController and reserved slot names.
 // Both interfaces place the dialog pointer at 0x4C and the first picture at 0x50.
 template <int LastSlot, class Dialog> struct CardMenuLayout : CardMenuSlots<LastSlot>, virtual Dialog {
+#endif
     enum Mode { Load, Save, SystemSave };
     enum State {
         ProbeChannels = 2,
@@ -97,6 +105,11 @@ template <int LastSlot, class Dialog> struct CardMenuLayout : CardMenuSlots<Last
         CreateFile = 0x29
     };
 
+#ifdef AWL_HOST
+    using CardConsole::Menu::Queue;
+    void Queue(s32 kind, s32 index, s32 number) { dialog->Show(kind, index, number); }
+    s32 UpdateDialog(u32 pressed, u32 repeat) { return CardConsole::Menu::WaitDialog(pressed, repeat); }
+#else
     IconPicture background;
     MenuLabelBase cursor;
     IconLabel title;
@@ -137,6 +150,7 @@ struct CardMenuScreen : CardMenuLayout<0x10C, MenuDialog> {
     virtual s32 CreateError(s32 result);
     virtual s32 WriteError(s32 result);
     virtual s32 AttributeError(s32 result);
+#endif
 
     void Show(s32 message, s32 slotNumber = 0) {
         Queue(message, channel, slotNumber);

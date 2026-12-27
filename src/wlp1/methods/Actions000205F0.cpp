@@ -1,4 +1,7 @@
 #include "game/Texture.h"
+#ifdef AWL_HOST
+#include "wlp1/OrderScreen.h"
+#endif
 
 struct Agc;
 struct AgcHeader;
@@ -17,7 +20,11 @@ void PromptSeedShelfAction(SeedShelfMenu::SeedShelf*, SeedShelfMenu::ShelfSlot*)
 void DestroyConsoleAgc(void*, s32);
 void* RegisterConsoleModuleDestructor(void*, void (*)(void*, s32), DestructorEntry*);
 void OnMenuGraphicsLoaded();
+#ifdef AWL_HOST
+void UpdateConsoleItemAnimation(ConsoleItem*);
+#else
 void UpdateConsoleItemAnimation(void*);
+#endif
 Agc* ConstructAgcResource(Agc*);
 void SetAgcResources(Agc*, AgcHeader*, TexturePalette*);
 void* LoadManagedFile(FileManager*, const char*);

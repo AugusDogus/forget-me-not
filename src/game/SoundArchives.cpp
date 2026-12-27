@@ -53,7 +53,11 @@ GroupInfo* FindSoundGroupInfo(BankInfo*, u16);
 u32 ARGetDMAStatus();
 u32 ARQGetChunkSize();
 void sndSetSampleDataUploadCallback(void* (*)(u32, u32), u32);
+#ifdef AWL_HOST
+bool sndPushGroup(void*, u16, void*, void*, void*, u32, u32, u32);
+#else
 bool sndPushGroup(void*, u16, void*, void*, void*);
+#endif
 bool sndPopGroup();
 int sprintf(char*, const char*, ...);
 char* strcpy(char*, const char*);
@@ -139,6 +143,14 @@ SoundBank* FindLoadedSoundBank(SoundArchives*, u16);
 BankInfo* FindSoundBankInfo(SoundArchives*, u16);
 
 void* ReadSoundSampleChunk(u32 offset, u32 bytes) {
+#ifdef AWL_HOST
+    // The PC renderer requests the exact encoded length. DvdFile transfers
+    // whole cache lines, including up to 31 bytes of padding at EOF.
+    if (!uploadFile || !uploadFile->IsOpen() || !uploadBuffer || (offset & 3) ||
+        bytes > ARQGetChunkSize() || offset > uploadFile->DataSize() ||
+        bytes > uploadFile->DataSize() - offset) return NULL;
+    bytes = (bytes + 31) & ~31u;
+#endif
     // Wait for the previous upload to release the shared transfer buffer.
     while (ARGetDMAStatus() != 0) {
     }
@@ -151,7 +163,11 @@ static inline u8 PushSoundGroup(ResourceArchive* arc, u16 id, SoundGroup* group)
     void* project = arc->At(2);
     void* sampleDir = arc->At(3);
     void* pool = arc->At(1);
+#ifdef AWL_HOST
+    return sndPushGroup(project, id, NULL, sampleDir, pool, arc->Size(2), arc->Size(3), arc->Size(1));
+#else
     return sndPushGroup(project, id, NULL, sampleDir, pool);
+#endif
 }
 
 static inline bool OpenBank(SoundBank* bank) {
@@ -190,11 +206,18 @@ s32 PushSoundArchiveGroup(SoundArchives* self, u16 id, void* memory) {
 
     SoundGroup* group = new (filename, 616) SoundGroup(FindSoundGroupInfo(entry, id));
     self->groups.Append(group);
-    // The first group owns the sample upload for the whole bank.
     if (!bank->first) {
         bank->first = group;
+#ifndef AWL_HOST
+        // The first group owns the sample upload for the whole bank.
         BeginSampleUpload(bank);
+#endif
     }
+#ifdef AWL_HOST
+    // The title bank shares an archive between a song and sound effects.
+    // Only the effects group uploads samples on the host.
+    BeginSampleUpload(bank);
+#endif
 
     u8 pushed = PushSoundGroup(&bank->archive, id, group);
     sndSetSampleDataUploadCallback(NULL, 0);
@@ -202,6 +225,12 @@ s32 PushSoundArchiveGroup(SoundArchives* self, u16 id, void* memory) {
     uploadBuffer = NULL;
     delete uploadFile;
     uploadFile = NULL;
+#ifdef AWL_HOST
+    if (!pushed) {
+        if (bank->first == group) delete bank;
+        delete group;
+    }
+#endif
     return pushed != 0;
 }
 

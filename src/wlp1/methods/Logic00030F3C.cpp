@@ -5,6 +5,10 @@
 #include "game/Screen.h"
 #include "game/ScreenEffect.h"
 
+#ifdef AWL_HOST
+#include "game/Memory.h"
+#include "wlp1/SystemScreens.h"
+#else
 struct DiaryPoint {
     f32 x, y;
 };
@@ -19,8 +23,12 @@ struct DiarySprite {
     u8 data[0x154 - 8];
     ~DiarySprite();
 };
+#endif
 
 struct DiaryPage : Task {
+#ifdef AWL_HOST
+    DiaryPage();
+#endif
     virtual ~DiaryPage();
     virtual s32 BeginUpdate(u32 events);
     virtual s32 Draw(u32 events);
@@ -33,7 +41,11 @@ struct DiaryPage : Task {
     void Update(s32 state);
     void SetState(s32 state);
 
+#ifdef AWL_HOST
+    ConsoleItem background;
+#else
     DiarySprite background;
+#endif
     f32 projection[4][4];
     Mtx view;
     ActorModel* model;
@@ -49,7 +61,9 @@ struct DiaryPage : Task {
 extern "C" {
 void QueueMenuBlending(TaskManager*);
 void QueueMenuAgcPass(TaskManager*);
+#ifndef AWL_HOST
 void ConfigureConsoleItem(DiarySprite*, Agc*, u16, u16, u16, void*);
+#endif
 extern Agc lbl_2_bss_364;
 extern TexturePalette* calendarDayTextures;
 extern u8 menuLight[];
@@ -60,7 +74,11 @@ void SetLightDistanceAttenuation(void*, s32, f32, f32);
 void SetLightColor(void*, const GXColor*);
 void ClearDisplayLights();
 void AddDiffuseLight(void*);
+#ifdef AWL_HOST
+void SetAmbientLighting(GXColor);
+#else
 void SetAmbientLighting(const GXColor*);
+#endif
 void GXGetViewportv(f32*);
 void C_MTXFrustum(f32 projection[4][4], f32, f32, f32, f32, f32, f32);
 f64 tan(f64);
@@ -84,8 +102,13 @@ s32 DiaryPage::BeginUpdate(u32 events) {
 
 void DiaryPage::Initialize() {
     ConfigureConsoleItem(&background, &lbl_2_bss_364, 0, 0, 0, NULL);
+#ifdef AWL_HOST
+    Point point = {-320.0f, -240.0f};
+    background.SetPosition(&point);
+#else
     DiaryPoint point = {-320.0f, -240.0f};
     background.SetPosition(point);
+#endif
     background.SetDepth(1000.0f);
     Load();
     SetupCamera();
@@ -114,7 +137,11 @@ void DiaryPage::Render() {
     ClearDisplayLights();
     AddDiffuseLight(menuLight);
     GXColor ambient = lbl_803477BC;
+#ifdef AWL_HOST
+    SetAmbientLighting(ambient);
+#else
     SetAmbientLighting(&ambient);
+#endif
 
     f32 savedProjection[7], viewport[6];
     GXGetProjectionv(savedProjection);
@@ -180,6 +207,35 @@ inline void DiaryPage::SetState(s32 state) {
     }
     }
 }
+
+#ifdef AWL_HOST
+// The RecordsScreen constructor and DiaryPage vtable describe the same task.
+// Its three selection words are the calendar model's initial Euler angles.
+DiaryPage::DiaryPage()
+    : background(NULL), model(NULL), pose(NULL), animation(NULL), rotation(),
+      current(32), next(32), status(0), args(), finished(0), state(0) {
+    Initialize();
+    SetState(0);
+}
+
+Task* CreateDiaryPage() {
+    return new ("SceneConsoleDiary.cpp", 0x2C) DiaryPage;
+}
+
+bool IsDiaryPageFinished(const Task* task) {
+    return static_cast<const DiaryPage*>(task)->finished != 0;
+}
+
+void DiaryPage::Release() {
+    if (animation) CloseAnimation(&animation);
+    if (model) ReleaseModel(&model);
+}
+
+s32 DiaryPage::Draw(u32) {
+    Render();
+    return 0;
+}
+#endif
 
 void DiaryPage::Update(s32 state) {
     switch (state) {

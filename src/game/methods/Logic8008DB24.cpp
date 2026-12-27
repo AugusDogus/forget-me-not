@@ -79,7 +79,14 @@ void RandomizeBroadcastChoices(BroadcastSchedule* self) {
 void AdvanceWatchedBroadcastEpisodes(BroadcastSchedule* self) {
     ProgramHistory* history = &self->history;
     // The save format copies nine halfwords from the word-sized episode table.
+#ifdef AWL_HOST
+    for (s32 i = 0; i < 9; ++i) {
+        const u32 count = episodeCounts[i / 2];
+        self->limits[i] = static_cast<s16>(i % 2 == 0 ? count >> 16 : count);
+    }
+#else
     memcpy(self->limits, episodeCounts, sizeof(self->limits));
+#endif
     for (s32 i = 0; i < 9; ++i) {
         if (history->seen[i]) {
             ++history->episode[i];

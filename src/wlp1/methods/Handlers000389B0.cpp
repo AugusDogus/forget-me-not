@@ -3,6 +3,11 @@
 #include "game/ScreenEffect.h"
 #include "wlp1/CardMenu.h"
 
+#ifdef AWL_HOST
+#include "wlp1/SystemScreens.h"
+typedef TitleScreen::Screen TitleMenuScreen;
+typedef ConsoleLogo::Screen LogoScreen;
+#else
 struct TitleScreen : Task {
     IconPicture logo;
     IconPicture subtitle;
@@ -22,12 +27,14 @@ struct TitleScreen : Task {
     s32 field5C4;
     s32 selection;
 };
+typedef TitleScreen TitleMenuScreen;
 
 struct LogoScreen : Task {
     IconPicture sprite;
     SoundManager* sound;
     s32 state;
 };
+#endif
 
 extern "C" {
 void BeforeLogoUpdate();
@@ -155,7 +162,7 @@ s32 HandleCardMenuFileAttributeError(CardMenuScreen* self, s32 result) {
     return state;
 }
 
-s32 AwaitTitleScreenFadeIn(TitleScreen* self) {
+s32 AwaitTitleScreenFadeIn(TitleMenuScreen* self) {
     if (!IsScreenFading(&gScreenEffectsAlias->fade)) {
         self->state = 2;
         return 1;
@@ -163,11 +170,15 @@ s32 AwaitTitleScreenFadeIn(TitleScreen* self) {
     return 0;
 }
 
-s32 FinishTitleScreenFadeOut(TitleScreen* self) {
+s32 FinishTitleScreenFadeOut(TitleMenuScreen* self) {
     if (!IsScreenFading(&gScreenEffectsAlias->fade)) {
         self->finished = true;
         self->state = 6;
+#ifdef AWL_HOST
+        switch (self->next.arg0) {
+#else
         switch (self->selection) {
+#endif
         case 2:
             break;
         case 0:

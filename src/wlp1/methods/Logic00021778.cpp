@@ -1,6 +1,26 @@
 #include "game/Field.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/SoundPlayback.h"
+#include "wlp1/OrderScreen.h"
+
+namespace OrderChoices {
+typedef OrderMenu SaleMenu;
+typedef OrderButton SaleButton;
+
+extern "C" {
+extern u8 padCopyStatus[];
+void SetMenuCaptionName(NamedLabel*, const MenuTextBuffer*);
+}
+
+static void CloseSaleMenu(OrderMenu* self) {
+    self->next.scene = 6;
+    self->next.mode = 32;
+    self->next.timer = 0;
+    self->mode = 4;
+}
+#else
 struct SaleMenu;
 
 struct SalePoint {
@@ -69,6 +89,7 @@ static inline void CloseSaleMenu(SaleMenu* self) {
     Field<s32>(self, 0x47A0) = 0;
     Field<s32>(self, 0x459C) = 4;
 }
+#endif
 
 extern "C" void HandleOrderMenuNavigation(SaleMenu* self, u32 repeat, u32 pressed) {
     u8 left = padCopyStatus[0x1C];
@@ -84,9 +105,15 @@ extern "C" void HandleOrderMenuNavigation(SaleMenu* self, u32 repeat, u32 presse
     } else if (pressed & 0x10) {
         PlaySoundEffect(gSoundManager, 5, 0);
         self->selected->buttonZ(self, self->selected);
+#ifdef AWL_HOST
+        self->next.mode = 5;
+        self->next.timer = 0;
+        self->mode = 4;
+#else
         Field<s32>(self, 0x4798) = 5;
         Field<s32>(self, 0x47A0) = 0;
         Field<s32>(self, 0x459C) = 4;
+#endif
         PlaySoundEffect(gSoundManager, 3, 0);
     } else if (pressed & 0x100) {
         PlaySoundEffect(gSoundManager, 3, 0);
@@ -121,8 +148,16 @@ extern "C" void HandleOrderMenuNavigation(SaleMenu* self, u32 repeat, u32 presse
             } else {
                 return;
             }
+#ifdef AWL_HOST
+            if (index >= self->entryCount) {
+                return;
+            }
+            button = &self->buttons[index];
+        } while (button->icon == NULL);
+#else
             button = &self->buttons[index];
         } while (button->widget == NULL);
+#endif
         if (index != 9) {
             SelectOrderMenuButton(self, index);
             RefreshOrderMenuCaption(self);
@@ -131,6 +166,21 @@ extern "C" void HandleOrderMenuNavigation(SaleMenu* self, u32 repeat, u32 presse
     }
 }
 
+#ifdef AWL_HOST
+extern "C" void RefreshOrderMenuCaption(OrderMenu* self) {
+    if (self->selected->type == 1 && self->selected->label != 0) {
+        TemporaryMenuText message(GetMessageText(gMessageBank, 0x41, self->selected->label));
+        SetMenuCaptionName(&self->cursor, &message);
+        ApplyMenuCaptionName(&self->cursor);
+        self->cursor.enabled = true;
+        ShowClippedLabel(&self->cursor);
+    } else {
+        self->cursor.enabled = false;
+        HideClippedLabel(&self->cursor);
+    }
+}
+} // namespace OrderChoices
+#else
 static inline void HideSaleText(SaleMenu* self) {
     Field<u8>(self, 0x3B79) = 0;
     HideClippedLabel(&self->cursor);
@@ -157,3 +207,4 @@ extern "C" void RefreshOrderMenuCaption(SaleMenu* self) {
         break;
     }
 }
+#endif

@@ -1,6 +1,12 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "game/SoundPlayback.h"
+#include "wlp1/CookingMenu.h"
+#include "wlp1/StorageWindow.h"
+#else
 #include "game/RucksackMenu.h"
 #include "wlp1/StorageMenu.h"
+#endif
 
 struct Agc;
 struct AgcHeader;
@@ -19,6 +25,7 @@ struct ConsoleResult {
     s32 args[3];
 };
 
+#ifndef AWL_HOST
 struct StorageWindow : StorageMenu {
     ConsoleResult result;
     u8 finished;
@@ -34,6 +41,7 @@ struct CookingMenu : RucksackMenu {
     ItemIcon ingredients[3];
     s32 step;
 };
+#endif
 
 extern "C" {
 void DestroyConsoleAgc(void*, s32);
@@ -48,12 +56,20 @@ void LoadChapterCharacterModel(s32);
 u32 GetRucksackPageCapacity(const Rucksack*, u32);
 void OnMenuGraphicsLoaded();
 void InitializeMenuShadows();
+#ifdef AWL_HOST
+void UpdateConsoleItemAnimation(ConsoleItem*);
+void UpdateMenuArrowAnimation(IconElement*);
+void UpdateModelPreviewActors(ModelPreview*);
+void ConstructMenuLabel(Label*, s32);
+void CacheConsoleDateLabels();
+#else
 void UpdateConsoleItemAnimation(void*);
 void ConstructMenuLabel(Label*, s32);
 void UpdateMenuArrowAnimation(void*);
 void UpdateModelPreviewActors(RucksackPreview*);
 void CacheConsoleDateLabels();
 s32 PlaySoundEffect(SoundManager*, s32, s32);
+#endif
 Agc* ConstructAgcResource(Agc*);
 void SetAgcResources(Agc*, AgcHeader*, TexturePalette*);
 void* LoadManagedFile(FileManager*, const char*);
@@ -107,15 +123,27 @@ void LoadCookingMenuResources() {
 }
 }
 
+#ifdef AWL_HOST
+static void UpdateControls(RucksackMenu* self) {
+    UpdateConsoleItemAnimation(&self->cursor);
+    UpdateMenuArrowAnimation(&self->left);
+    UpdateMenuArrowAnimation(&self->right);
+}
+#else
 inline void RucksackMenu::UpdateControls() {
     UpdateConsoleItemAnimation(&cursor);
     UpdateMenuArrowAnimation(&left);
     UpdateMenuArrowAnimation(&right);
 }
+#endif
 
 extern "C" {
 void UpdateCookingMenuWidgets(CookingMenu* self) {
+#ifdef AWL_HOST
+    UpdateControls(self);
+#else
     self->UpdateControls();
+#endif
 }
 
 void BeginCookingSelection(CookingMenu* self) {
@@ -160,7 +188,11 @@ void InitializeBreedingMenuAgc() {
 }
 
 void UpdateBreedingWidgets(RucksackMenu* self) {
+#ifdef AWL_HOST
+    UpdateControls(self);
+#else
     self->UpdateControls();
+#endif
     UpdateModelPreviewActors(&self->model);
 }
 
@@ -185,7 +217,11 @@ void LoadBreedingMenuResources() {
 
 u8 PollStorageWindowResult(StorageWindow* self, ConsoleResult* result) {
     if (result) {
+#ifdef AWL_HOST
+        const StorageResult& current = self->result;
+#else
         const ConsoleResult& current = self->result;
+#endif
         result->current = current.current;
         result->next = current.next;
         result->status = current.status;
@@ -199,17 +235,30 @@ u8 PollStorageWindowResult(StorageWindow* self, ConsoleResult* result) {
 StorageWindow* CloseStorageWindow(StorageWindow* self) {
     self->result.next = 0x20;
     self->result.args[0] = 0;
+#ifdef AWL_HOST
+    self->state = 4;
+#else
     Field<s32>(self, 0x4DBC) = 4;
+#endif
     return self;
 }
 
 void UpdateStorageAnimations(StorageMenu* self) {
+#ifdef AWL_HOST
+    UpdateConsoleItemAnimation(&self->left);
+    UpdateConsoleItemAnimation(&self->right);
+    UpdateMenuArrowAnimation(&self->bagPanel.left);
+    UpdateMenuArrowAnimation(&self->bagPanel.right);
+    UpdateMenuArrowAnimation(&self->boxPanel.left);
+    UpdateMenuArrowAnimation(&self->boxPanel.right);
+#else
     UpdateConsoleItemAnimation(&Field<u8>(self, 0x9BC));
     UpdateConsoleItemAnimation(&Field<u8>(self, 0xB10));
     UpdateMenuArrowAnimation(self->bagPanel.controls);
     UpdateMenuArrowAnimation(self->bagPanel.controls + 0x190);
     UpdateMenuArrowAnimation(self->boxPanel.controls);
     UpdateMenuArrowAnimation(self->boxPanel.controls + 0x190);
+#endif
     UpdateConsoleItemAnimation(&self->caption);
 }
 

@@ -1,3 +1,13 @@
+#ifdef AWL_HOST
+#include "game/BirdRecord.h"
+
+extern "C" void RestoreCompanionHealthFromAffection(CompanionData* self) {
+    s32 amount = self->affection.value * 200 / 170 - 352;
+    if (amount > 0) {
+        self->health.Set(self->health.value + amount);
+    }
+}
+#else
 #include "game/Field.h"
 
 extern "C" void RestoreCompanionHealthFromAffection(void* self) {
@@ -22,3 +32,4 @@ extern "C" void RestoreCompanionHealthFromAffection(void* self) {
         }
     }
 }
+#endif

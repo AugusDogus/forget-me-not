@@ -19,7 +19,9 @@ struct ToolRack {
     void UpdateUpgrades();
     void ClearUpgrades();
 
+#ifndef AWL_HOST
     u8 field00[8];
+#endif
     u8 flags[Count];
 
 private:

@@ -5,23 +5,42 @@
 #include "game/List.h"
 #include "game/MapWorld.h"
 #include "game/Memory.h"
+#ifdef AWL_HOST
+#include "dolphin/dvd.h"
+#include "game/ResourceArchive.h"
+#include "game/Task.h"
+#endif
 
 struct SoundControl;
 
 struct SoundVoice {
+#ifdef AWL_HOST
+    u8 data[sizeof(ListNode<void>) + sizeof(u32)];
+#else
     u8 data[0x18];
+#endif
     u32 handle;
 };
 
 struct DiscStream {
+#ifdef AWL_HOST
+    u8 data[2 * sizeof(DVDFileInfo) + 2 * sizeof(DVDCommandBlock) + sizeof(u32)];
+#else
     u8 data[0xDC];
+#endif
     bool playing;
 };
 
 struct SoundManager {
+#ifdef AWL_HOST
+    u8 data[sizeof(Task) + 2 * sizeof(void*)];
+    SoundControl* voices;
+    u8 field58[sizeof(ResourceArchive)];
+#else
     u8 data[0x54];
     SoundControl* voices;
     u8 field58[0x28];
+#endif
     DiscStream stream;
 };
 
@@ -163,7 +182,9 @@ inline void SoundKey::Stop() const {
 }
 
 extern "C" s64 OSGetTime();
+#ifndef AWL_HOST
 extern u32 __OSBusClock : 0x800000F8;
+#endif
 
 static inline s64 NowMilliseconds() {
     return OSGetTime() / ((__OSBusClock / 4) / 1000);
@@ -196,7 +217,11 @@ inline void SoundFade::Start(f32 from, f32 to, f32 ms) {
 }
 
 struct MapSoundListener {
+#ifdef AWL_HOST
+    u8 field00[sizeof(Task)];
+#else
     u8 field00[0x4C];
+#endif
     bool enabled;
     AreaResult levels[16];
     IntrusiveList<MapSound> sounds;

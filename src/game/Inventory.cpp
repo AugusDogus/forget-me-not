@@ -1,6 +1,21 @@
 #include "game/Money.h"
 #include "game/Rucksack.h"
 #include "game/SaveDataManager.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+
+extern "C" {
+ItemBox* GetEventFacilityInventory(SaveGame* save) { return &save->collectionBox; }
+ItemBox* GetEventShelfStorage(SaveGame* save) { return &save->shelf; }
+ItemBox* GetEventFoodStock(SaveGame* save) { return &save->foodStock; }
+BoxOwner* GetEventCropStorage(SaveGame* save) { return &save->cropStorage; }
+BoxOwner* GetEventDairyStorage(SaveGame* save) { return &save->productStorage; }
+Rucksack* GetEventRucksack(SaveGame* save) { return &save->rucksack; }
+ToolRack* GetEventToolRack(SaveGame* save) { return &save->toolRack; }
+Money* GetEventMoneyAccount(SaveGame* save) { return &save->money; }
+s32 GetEventMoneyBalance(const Money* account) { return account->amount.value; }
+}
+#endif
 
 template <int N> static inline void ClearSlots(s16 (&slots)[N]) {
     for (s32 i = 0; i < N; ++i) {

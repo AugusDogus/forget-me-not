@@ -1,3 +1,6 @@
+#ifdef AWL_HOST
+#include "game/FacilityStorage.h"
+#endif
 #include "game/Field.h"
 #include "game/Virtual.h"
 #include "wlp0/states/MiniObjectFacility.h"
@@ -10,10 +13,16 @@ extern "C" {
 extern const s32 facilityItemBoxChoices[4];
 extern MessageSource* gMessageBank;
 extern void* gDialogTask;
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 
 void SetDialogueString(void*, s32, const u8*);
+#ifdef AWL_HOST
+#include "game/DialoguePrompt.h"
+#else
 s32 TryOpenDialogueWindow(void*, s32, s32, s32, s32, s32, s32, s32);
+#endif
 
 static inline void* GetMessageWindow() {
     return gDialogTask;
@@ -24,9 +33,12 @@ static inline MessageSource* Messages() {
 }
 
 static inline s32 GetFacilityItem(MiniObjectFacility* self) {
+#ifdef AWL_HOST
+    return FacilityBoxItem(self->item);
+#else
     typedef Method1<4, 0x24, s32, s32> Inventory;
     Inventory& inventory = Field<Inventory>(gSaveGame, 0x118C8);
-    s32 selection = Field<s32>(self, 0x108);
+    s32 selection = FACILITY_ITEM(self);
     u32 i = 0;
     s32 count = 0;
     for (; i < 4; ++i) {
@@ -35,6 +47,7 @@ static inline s32 GetFacilityItem(MiniObjectFacility* self) {
         }
     }
     return 0;
+#endif
 }
 
 s32 ShowMiniItemWithdrawalPrompt(MiniObjectFacility* self) {

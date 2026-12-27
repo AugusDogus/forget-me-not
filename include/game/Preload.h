@@ -37,4 +37,11 @@ struct PreloadManager : Singleton<PreloadManager, &gPreloadManager> {
     PreloadBank banks[2];
 };
 
+extern "C" {
+void PreloadFontAndMapTextures(PreloadManager* self);
+PreloadTexture* GetPreloadedTexture(PreloadManager* self, s32 group, s32 index);
+PreloadTexture* GetPreloadedWaterBumpTexture(PreloadManager* self);
+void BindPreloadedTexture(PreloadTexture* self, GXTexMapID map);
+}
+
 #endif

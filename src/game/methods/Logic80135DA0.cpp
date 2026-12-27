@@ -4,6 +4,21 @@
 #include "game/ObjectBoxStorage.h"
 #include "dolphin/types.h"
 
+#ifdef AWL_HOST
+#include "game/OrderManager.h"
+#include "game/SaveGame.h"
+
+extern "C" {
+bool HasPendingAnimalSale(void*) { return ActiveFarmOrder().orders.data.sale.slot != -1; }
+s32 GetAnimalIdForSaleOrder(void*) { return ActiveFarmOrder().orders.data.sale.slot; }
+
+static inline s32 PartnerId(s32 which) {
+    const Service& service = ActiveFarmOrder().orders.data.service;
+    if (service.slot == -1) return -1;
+    if (which == 1) return service.slot;
+    return which == 0 ? service.partner : -1;
+}
+#else
 struct OrderFlagData {
     u8 prefix[0x207C];
     PackedArray flags;
@@ -50,6 +65,7 @@ static inline s32 PartnerId(s32 which) {
     }
     return id;
 }
+#endif
 
 s32 GetBreedingOrderAnimalId(void*, s32 which) {
     return PartnerId(which);
@@ -60,6 +76,10 @@ s32 GetBreedingEventAnimalId(void*, s32 which) {
 }
 
 bool IsAnimalSaleWindowOpen(void*) {
+#ifdef AWL_HOST
+    const OrderSchedule& schedule = gSaveGame->orderSchedule;
+    return schedule.saleStart <= *gClock && schedule.saleEnd >= *gClock && HasPendingAnimalSale(NULL);
+#else
     u8 beforeEnd;
     u8* save = gSaveGame + 0x10000;
     GameTime* clock = gClock;
@@ -73,9 +93,23 @@ bool IsAnimalSaleWindowOpen(void*) {
         }
     }
     return false;
+#endif
 }
 }
 
+#ifdef AWL_HOST
+extern "C" {
+bool HasShippableBoxItems(const BoxOwner*);
+
+void FlagUnshippableItems(void*) {
+    const BoxOwner& first = gSaveGame->productStorage;
+    const BoxOwner& second = gSaveGame->cropStorage;
+    if ((!first.box->Empty() && !HasShippableBoxItems(&first)) ||
+        (!second.box->Empty() && !HasShippableBoxItems(&second))) {
+        gSaveGame->animalOrders.data.flags |= 0x20;
+    }
+}
+#else
 struct OrderListing {
     u8 prefix[8];
     ObjectBoxStorage* items;
@@ -92,6 +126,7 @@ void FlagUnshippableItems(void*) {
         Field<u32>(gSaveGame, 0x11AFC) |= 0x20;
     }
 }
+#endif
 
 extern const u16 linkNameCharacterCodes[];
 extern const u32 lbl_8034BDE8;

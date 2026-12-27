@@ -39,6 +39,39 @@ extern u8 defaultActionTripleThird;
 void* ReplaceResidentAction(s32, void*, void*, void*);
 }
 
+#ifdef AWL_HOST
+#include "game/ResidentSequence.h"
+#include "game/SaveGame.h"
+
+extern "C" {
+bool AdvanceResidentSequenceMotion(ResidentSequenceMotion* self, bool option) {
+    ActionTriple value = {};
+    value.data.pair.first = 1;
+    value.third = option;
+    ActionArgs args(value);
+    Resident* actor = self->resident;
+    ReplaceResidentAction(13, actor->mainStorage, actor, &args);
+    return true;
+}
+
+bool CheckResidentActivityCondition(s32, s32, s32, s32);
+void TakeRandomRefrigeratorItemForSpouse(ItemBox*);
+void TakeRandomRefrigeratorItemForChild(ItemBox*);
+
+void TryTakeFamilyBoxItem(ResidentSequenceMotion* self, s32 action) {
+    Resident* actor = self->resident;
+    const s32 id = actor->id;
+    if (GetResidentSave(actor)->location != 0x58) return;
+    if (id == 1 && CheckResidentActivityCondition(8, id, action, -1)) {
+        TakeRandomRefrigeratorItemForChild(&gSaveGame->refrigerator);
+    } else if (id >= 2 && id <= 4 && id == gSaveGame->spouse &&
+               CheckResidentActivityCondition(11, id, action, -1) && !gSaveGame->childStats.field68) {
+        TakeRandomRefrigeratorItemForSpouse(&gSaveGame->refrigerator);
+        gSaveGame->childStats.field68 = 1;
+    }
+}
+}
+#else
 static inline u8* Storage(void* self) {
     return Field<u8*>(self, 8) + 0x1B8;
 }
@@ -111,3 +144,4 @@ void TryTakeFamilyBoxItem(void* self, s32 action) {
     }
 }
 }
+#endif

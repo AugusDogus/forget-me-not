@@ -1,7 +1,13 @@
 #include "game/Field.h"
 #include "game/Scene.h"
 
+#ifdef AWL_HOST
+#include "game/PetController.h"
+#include "game/SaveGame.h"
+typedef PetController VariantTask;
+#else
 struct VariantTask;
+#endif
 struct MotionPose;
 struct PathModel;
 
@@ -12,11 +18,17 @@ struct ModelDraw : DrawTask {
 extern "C" {
 void LoadCatPalettes(s32);
 void ReleaseCatPalettes(s32);
+#ifdef AWL_HOST
+void DrawCatModel(ResidentSlot*);
+#else
 void DrawCatModel(PathModel*);
+#endif
 void SetPetMotionState(VariantTask*, s32, u32, u32);
 void RegisterDrawTask(DrawQueue&, DrawTask*, u32);
 extern TaskManager* gTasksAlias;
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 extern SceneController* gSceneController;
 
 void QueueActorShadowDraw(ModelDraw* draw, void* model) {
@@ -24,9 +36,17 @@ void QueueActorShadowDraw(ModelDraw* draw, void* model) {
     RegisterDrawTask(*gTasksAlias, draw, 0x21);
 }
 
+static inline s32 SavedCatId() {
+#ifdef AWL_HOST
+    return gSaveGame->catId;
+#else
+    return Field<s32>(gSaveGame, 0x29A64);
+#endif
+}
+
 void LoadScenePetTextures(bool saved, s32 id) {
     if (saved) {
-        id = Field<s32>(gSaveGame, 0x29A64);
+        id = SavedCatId();
     }
     LoadCatPalettes(id);
 }
@@ -41,7 +61,7 @@ bool IsTemporaryPetRoom() {
 
 void ReleaseScenePetTextures(bool saved, s32 id) {
     if (saved) {
-        id = Field<s32>(gSaveGame, 0x29A64);
+        id = SavedCatId();
         if (id == -1) {
             return;
         }
@@ -50,7 +70,7 @@ void ReleaseScenePetTextures(bool saved, s32 id) {
 }
 
 bool HasSavedPet() {
-    s32 id = Field<s32>(gSaveGame, 0x29A64);
+    s32 id = SavedCatId();
     if (id == 41 || id == 42 || id == 43) {
         return true;
     }
@@ -58,7 +78,11 @@ bool HasSavedPet() {
 }
 
 s32 DrawCatActor(VariantTask* self, u32) {
+#ifdef AWL_HOST
+    DrawCatModel(self->model);
+#else
     DrawCatModel(Field<PathModel*>(self, 0xC0));
+#endif
     return 0;
 }
 

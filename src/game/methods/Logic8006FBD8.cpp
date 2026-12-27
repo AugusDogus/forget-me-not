@@ -25,6 +25,37 @@ struct ActionArgs {
     }
 };
 
+#ifdef AWL_HOST
+#include "game/ResidentSequence.h"
+#include "game/FieldEvent.h"
+
+extern "C" {
+void* ReplaceResidentAction(s32, void*, void*, void*);
+s32 FindResidentRoomPartner(Resident*, bool, s32);
+u8 IsResidentInView(Resident*);
+s32 SendActorMessage(FieldEvent*);
+s32 ResolveEventActorId(s32);
+
+bool TryStartResidentRoomPartnerInteraction(ResidentPartnerSearch* self, u32) {
+    if (self->target != -1) return false;
+    Resident* actor = self->resident;
+    self->target = FindResidentRoomPartner(actor, self->finalStep != 0, -1);
+    if (self->target == 0) {
+        PairData value = {{self->alternate, self->finalStep}};
+        ActionArgs args(value);
+        ReplaceResidentAction(30, actor->mainStorage, actor, &args);
+    } else if (self->target != -1) {
+        FieldEvent event(ResolveEventActorId(self->target), 26, actor->ActorId::id);
+        SendActorMessage(&event);
+    } else {
+        if (self->finalStep && IsResidentInView(actor)) return false;
+        ActionArgs args;
+        ReplaceResidentAction(self->alternate ? 15 : 14, actor->mainStorage, actor, &args);
+    }
+    return true;
+}
+}
+#else
 struct ChangeEvent {
     s32 sender;
     s32 type;
@@ -85,3 +116,4 @@ s32 TryStartResidentRoomPartnerInteraction(void* self) {
     return 0;
 }
 }
+#endif

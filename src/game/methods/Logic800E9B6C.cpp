@@ -11,7 +11,14 @@ struct ItemBounds {
     f32 radius;
 };
 
+#ifdef AWL_HOST
+#include "game/ModelPreview.h"
+#endif
+
 namespace PreviewItem {
+#ifdef AWL_HOST
+typedef ModelPreview View;
+#else
 struct Character;
 
 struct View {
@@ -20,7 +27,7 @@ struct View {
     u8 data[8];
     f32 x;
     f32 y;
-    Vec angles;
+    Vec rotation;
     u8 data1C[0x70];
     s32 id;
     s32 kind;
@@ -31,13 +38,13 @@ struct View {
     Character* guest;
     s32 fieldA8;
     GplInstance* overlay;
-    GplInstance* object;
+    GplInstance* item;
     f32 depth;
-    f32 scale;
-    f32 height;
     f32 width;
-    f32 fov;
-    f32 zoom;
+    f32 height;
+    f32 scale;
+    f32 angle;
+    f32 radius;
     bool drawOverlay;
     bool flagCD;
     bool usePreset;
@@ -50,6 +57,8 @@ struct View {
         return visible;
     }
 };
+
+#endif
 
 typedef f32 Projection[4][4];
 
@@ -68,7 +77,11 @@ void SetLightColor(void*, const GXColor*);
 void TransformLightToView(void*, Mtx);
 void ClearDisplayLights();
 void AddDiffuseLight(void*);
+#ifdef AWL_HOST
+void SetAmbientLighting(GXColor);
+#else
 void SetAmbientLighting(const GXColor*);
+#endif
 }
 
 static inline void SetViewport(View* self, Projection projection, f32* saved, f32* viewport) {
@@ -107,25 +120,25 @@ extern "C" s32 DrawItemModelPreview(View* self, u32) {
         __memcpy(&bounds, &source, sizeof(bounds));
 
         f32 focalY;
-        f32 zoom = self->zoom;
-        f32 cot = 1.0f / f32(tan(0.017453292f * self->fov));
+        f32 zoom = self->radius;
+        f32 cot = 1.0f / f32(tan(0.017453292f * self->angle));
         position.x = 0.0f;
         position.y = -(bounds.maximum.y - bounds.minimum.y) / 2.0f;
         position.z = 0.0f;
         PSMTXIdentity(transform);
         PSMTXTransApply(transform, transform, position.x, position.y, position.z);
-        f32 scale = 0.8f * self->scale;
+        f32 scale = 0.8f * self->width;
         PSMTXScaleApply(transform, transform, scale, scale, scale);
-        self->object->SetMatrix(transform);
+        self->item->SetMatrix(transform);
 
         eye.z = 2.0f * bounds.radius * (focalY = 240.0f * cot) / zoom;
         PSMTXIdentity(transform);
         PSMTXIdentity(rotation);
-        PSMTXRotRad(rotation, 'z', self->angles.z);
+        PSMTXRotRad(rotation, 'z', self->rotation.z);
         PSMTXConcat(transform, rotation, transform);
-        PSMTXRotRad(rotation, 'y', self->angles.y);
+        PSMTXRotRad(rotation, 'y', self->rotation.y);
         PSMTXConcat(transform, rotation, transform);
-        PSMTXRotRad(rotation, 'x', self->angles.x);
+        PSMTXRotRad(rotation, 'x', self->rotation.x);
         PSMTXConcat(transform, rotation, transform);
         PSMTXMultVec(transform, &eye, &eye);
         C_MTXLookAt(camera, &eye, &up, &target);
@@ -138,7 +151,11 @@ extern "C" s32 DrawItemModelPreview(View* self, u32) {
         ClearDisplayLights();
         AddDiffuseLight(menuLight);
         GXColor ambient = lbl_803477C4;
+#ifdef AWL_HOST
+        SetAmbientLighting(ambient);
+#else
         SetAmbientLighting(&ambient);
+#endif
 
         f32 focalX = 320.0f * cot;
         s32 width = gScreen->mode->fbWidth;
@@ -146,12 +163,17 @@ extern "C" s32 DrawItemModelPreview(View* self, u32) {
         width = 640 - width;
         f32 x = 0.5f * width;
         f32 y = 0.5f * (480 - height);
+#ifdef AWL_HOST
+        f32 px = self->position.x;
+        f32 py = self->position.y;
+#else
         f32 px = self->x;
         f32 py = self->y;
+#endif
         C_MTXFrustum(projection, -(-240.0f + y - py) / focalY, -(240.0f - y - py) / focalY,
                      (-320.0f + x - px) / focalX, (320.0f - x - px) / focalX, 1.0f, 1024.0f);
         SetViewport(self, projection, saved, viewport);
-        self->object->Draw(camera, 0);
+        self->item->Draw(camera, 0);
         Restore(saved, viewport);
     }
     return 0;

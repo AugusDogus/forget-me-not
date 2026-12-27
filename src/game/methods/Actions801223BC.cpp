@@ -9,6 +9,11 @@
 #include "game/ChildStats.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+typedef SaveGame DialogueSave;
+typedef EventFlags DialogueFlags;
+#else
 struct DialogueSave {
     u8 prefix[0x11CEC];
     bool playerFlag;
@@ -22,6 +27,7 @@ struct DialogueFlags {
     u8 prefix[0x33C];
     PackedArray pendingTopics;
 };
+#endif
 
 extern "C" {
 ResidentSave* FindSavedResident(void*, s32 actor);
@@ -47,7 +53,9 @@ bool MatchesEventCalendarMask(u32, s32);
 bool CompareEventPropertyValue(s32, u32, u16);
 s32 GetEventProperty(s32 property, s32 index);
 u32 GetPackedArrayValue(const PackedArray*, u32 index);
+#ifndef AWL_HOST
 extern DialogueSave* gSaveGame;
+#endif
 extern GameTime* gClockAlias;
 
 bool HasChildPreferredResident(u32 threshold) {
@@ -152,7 +160,11 @@ u32 ChildStats::FarmingInterest() const {
 
 extern "C" {
 u8 HasPendingTopic(const DialogueFlags* flags, s32 index) {
+#ifdef AWL_HOST
+    return flags->pending.Test(index);
+#else
     return static_cast<u8>(GetPackedArrayValue(&flags->pendingTopics, index) != 0);
+#endif
 }
 
 u8 IsDialogueResponseCountBelow(const s16* count, const s32& limit) {
@@ -160,7 +172,11 @@ u8 IsDialogueResponseCountBelow(const s16* count, const s32& limit) {
 }
 
 const s16* GetDialogueResponseCounter(const DialogueSave* save) {
+#ifdef AWL_HOST
+    return &save->dialogueCounter.value;
+#else
     return &save->responseCount;
+#endif
 }
 
 bool MatchesEventSeasonMask(u32 mask) {
@@ -180,7 +196,11 @@ bool MatchesEventPlayerFlagRestriction(u32 ignoreFlag) {
     if (ignoreFlag) {
         return true;
     }
+#ifdef AWL_HOST
+    return !gSaveGame->player.staminaResting;
+#else
     return !gSaveGame->playerFlag;
+#endif
 }
 
 bool IsWeatherGroupInMask(u32 mask, s32 index) {
@@ -352,6 +372,11 @@ void ResetSceneSoundListener(SoundManager* self) {
 }
 
 struct ShadowManager;
+#ifdef AWL_HOST
+#include "game/ResidentSlot.h"
+typedef ResidentResources ActorSkin;
+typedef ActorModelDraw ShadowDraw;
+#else
 struct ActorSkin;
 
 struct ShadowDraw : DrawTask {
@@ -360,8 +385,9 @@ struct ShadowDraw : DrawTask {
 
 struct ActorSkin {
     u8 prefix[0x28];
-    ShadowDraw shadow;
+    ShadowDraw draw;
 };
+#endif
 
 extern "C" {
 void QueueActorShadowDraw(ShadowDraw*, ActorSkin*);
@@ -392,7 +418,7 @@ s32 EnableShadowAlphaBlending() {
 
 void RegisterActorShadowDraw(ActorSkin* skin) {
     if (shadowManagerInitialized) {
-        QueueActorShadowDraw(&skin->shadow, skin);
+        QueueActorShadowDraw(&skin->draw, skin);
     }
 }
 }

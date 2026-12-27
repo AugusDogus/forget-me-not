@@ -1,4 +1,9 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "game/CropGraphic.h"
+#include "game/RideAnimal.h"
+#include "sdk/grass.h"
+#endif
 
 extern "C" {
 
@@ -6,11 +11,19 @@ void IgnoreFoliageCropSeason() {}
 
 void IgnoreRootCropSeason() {}
 
+#ifdef AWL_HOST
+void SetTreeACondition(CropGraphic* self, s32 value) { self->state = value; }
+#else
 void SetTreeACondition(void* self, u8 value) { Field<u8>(self, 0x11) = value; }
+#endif
 
 void IgnoreTreeAPose() {}
 
+#ifdef AWL_HOST
+void SetTreeBCondition(CropGraphic* self, s32 value) { self->state = value; }
+#else
 void SetTreeBCondition(void* self, u8 value) { Field<u8>(self, 0x11) = value; }
+#endif
 
 void IgnoreTreeBPose() {}
 
@@ -48,9 +61,15 @@ void InitializeGrassForChapter() {}
 
 void fn_800A53B8() {}
 
+#ifdef AWL_HOST
+void ClearGrassDrawList(GrassList* self) { self->count = 0; }
+
+u16 GetGrassGrowth(const GrassRecord* self) { return self->growth; }
+#else
 void ClearGrassDrawList(void* self) { Field<u32>(self, 4) = 0; }
 
 u16 GetGrassGrowth(const void* self) { return Field<u16>(self, 4); }
+#endif
 
 void fn_800A8110() {}
 
@@ -84,7 +103,11 @@ void fn_800A8A00() {}
 
 void fn_800A8A4C() {}
 
+#ifdef AWL_HOST
+void ResetHorseDialogueStep(RideAnimal* self) { self->dialogueStep = 0; }
+#else
 void ResetHorseDialogueStep(void* self) { Field<u32>(self, 0x268) = 0; }
+#endif
 
 void fn_800A8A5C() {}
 
@@ -222,7 +245,11 @@ void fn_800A9830() {}
 
 void fn_800A994C() {}
 
+#ifdef AWL_HOST
+void TickHorseGuideTurnDelay(RideAnimal* self) { ++self->timer; }
+#else
 void TickHorseGuideTurnDelay(void* self) { ++Field<u32>(self, 0x2A4); }
+#endif
 
 void fn_800A9A94() {}
 

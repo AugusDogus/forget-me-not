@@ -10,7 +10,7 @@ s32 StartRoomFacilityQuarterTurn(RoomObjectFacility* self, StateEvent* event) {
     if (event->kind != 0x1C) {
         return 3;
     }
-    Field<s32>(self, 0x108) = Field<s32>(event, 8);
+    FACILITY_ITEM(self) = FacilityArgument(event);
     ++self->state;
     (self->*roomObjectFacilityTable[self->state].enter)();
     return 0;
@@ -35,7 +35,7 @@ s32 AdvanceRoomFacilityAfterItemAction(RoomObjectFacility* self, StateEvent* eve
 }
 
 s32 PollRoomFacilityTreeDialogue(RoomObjectFacility* self) {
-    if (Field<s32>(gDialogTask, 0x48) != 0) {
+    if (FacilityDialogueBusy(gDialogTask)) {
         return 0;
     }
     self->state = 8;

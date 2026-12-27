@@ -1,5 +1,8 @@
 #include "game/Dvd.h"
 #include "game/Memory.h"
+#ifdef AWL_HOST
+#include "data/files.h"
+#endif
 
 extern "C" char* strchr(const char* text, int c);
 
@@ -137,6 +140,16 @@ s32 DvdFile::Read(void* dest, u32 count, s32 position) {
 }
 
 static void AlignTransfer(void** dest, s32* count, s32* position);
+
+#ifdef AWL_HOST
+// Direct archive reads bypass FileManager's conversion of the disc directory.
+s32 DvdFile::ReadArchive(void* dest, const char* path) {
+    if (!IsOpen() || !DataSize()) return -1;
+    s32 result = Read(dest, Size(), 0);
+    if (result >= 0) awl::data::convertInPlace(dest, DataSize(), path);
+    return result;
+}
+#endif
 
 bool DvdFile::ReadAsync(void* dest, u32 count, s32 position) {
     readOK = false;

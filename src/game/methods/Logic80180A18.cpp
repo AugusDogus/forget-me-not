@@ -4,6 +4,10 @@
 #include "game/Agc.h"
 #include "game/Gpl.h"
 #include "game/TextureBlocks.h"
+#ifdef AWL_HOST
+#include "game/Memory.h"
+#include "sdk/particles.h"
+#endif
 
 static inline void Swap(void*& left, void*& right) {
     void* previous = left;
@@ -50,7 +54,11 @@ struct ParticleBank {
         Swap(previous.forms, forms);
     }
 
+#ifdef AWL_HOST
+    bool Read(const char* name, u32 sizes[3]) {
+#else
     bool Read(const char* name) {
+#endif
         FileManager* files = gFiles;
         char path[112];
         Clear();
@@ -63,6 +71,9 @@ struct ParticleBank {
             if (files->Exists(path)) {
                 void*& data = this->*file.slot;
                 data = files->Load(path);
+#ifdef AWL_HOST
+                sizes[i] = files->Size(path);
+#endif
                 found = true;
             } else {
                 found = false;
@@ -89,11 +100,17 @@ void ParticleBank::Clear() {
 
 extern "C" s32 LoadParticleBank(ParticleBank* banks, const char* name) {
     ParticleBank bank;
+#ifdef AWL_HOST
+    u32 sizes[3] = {};
+    if (!bank.Read(name, sizes)) return -1;
+    s32 index = AwlLoadParticleBank(bank.commands, bank.textures, bank.references, sizes);
+#else
     if (!bank.Read(name)) {
         return -1;
     }
     s32 index = bank.Index();
     InitializeParticleDataBank(index, bank.commands, bank.textures, bank.references, bank.forms);
+#endif
     bank.Exchange(banks[index]);
     return index;
 }
@@ -101,11 +118,15 @@ extern "C" s32 LoadParticleBank(ParticleBank* banks, const char* name) {
 struct ParticleManager;
 struct ParticleGenerator;
 
+#ifdef AWL_HOST
+typedef HSD_Particle Particle;
+#else
 struct Particle {
     u8 state[0x94];
     f32 parameter;
     s32 (*callback)(Particle*);
 };
+#endif
 
 typedef s32 (*ParticleCallback)(Particle*);
 typedef ParticleGenerator* (*StartGenerator)(s32, s32, s32, void*);
@@ -139,6 +160,9 @@ struct ParticleManager : Singleton<ParticleManager, &gParticleManager> {
 };
 
 ParticleManager::ParticleManager() : Singleton<ParticleManager, &gParticleManager>(this) {
+#ifdef AWL_HOST
+    camera = NULL;
+#endif
     psInit(1500);
     InitializeParticleGenerators(16);
     InitializeParticleTransformPool(8, 0x74);
@@ -153,10 +177,26 @@ ParticleManager::ParticleManager() : Singleton<ParticleManager, &gParticleManage
     SetParticleCallbackTable(callbacks);
 }
 
+#ifdef AWL_HOST
+extern "C" void AwlCreateParticleManager(const char* file, int line) {
+    new (file, line) ParticleManager;
+}
+
+extern "C" void AwlClearParticleBank(s32 index) {
+    if (index < 0 || index >= 64) return;
+    AwlUnloadParticleBank(index);
+    gParticleManager->banks[index].Clear();
+}
+#endif
+
 extern "C" s32 SetParticleCallback(Particle* particle, u8 index, f32 parameter) {
     ParticleCallback* callbacks = gParticleManager->callbacks;
+#ifdef AWL_HOST
+    AwlSetParticleCallback(particle, parameter, callbacks[index]);
+#else
     particle->parameter = parameter;
     particle->callback = callbacks[index];
+#endif
     return 0;
 }
 
@@ -180,6 +220,10 @@ __declspec(section ".rodata") const ParticleFile lbl_8026AB24[3] = {
 extern const ParticleCallbacks particleCallbacks = {NULL, NULL, SetParticleCallback};
 }
 
+#ifdef AWL_HOST
+#include "game/AgcWindow.h"
+
+#else
 struct AgcWindow;
 
 struct WindowTimer {
@@ -198,12 +242,34 @@ static inline WindowTimer& Timer(AgcWindow* window) {
 static inline bool Finished(const void* window) {
     return Field<u32>(window, 0x28) == Field<u32>(window, 0x2C);
 }
+#endif
 
 extern "C" {
 u32 AdvanceWindowTimer(void* timer);
 u32 FinishWindowTimer(void* timer);
 f32 GetWindowAnimationProgress(void* timer);
 
+#ifdef AWL_HOST
+void UpdateAgcWindowTransition(AgcWindow* window) {
+    AdvanceWindowTimer(&window->timer);
+    WindowState& state = window->state;
+    if ((state == Opening || state == Closing) && window->timer.current == window->timer.end) {
+        state = state == Opening ? Open : Closed;
+        FinishWindowTimer(&window->timer);
+    }
+}
+
+void ComputeAgcWindowBounds(AgcWindow* window, f32* x, f32* y, f32* width, f32* height) {
+    WindowState state = window->state;
+    bool opening = state == Opening || state == Open;
+    f32 scale = opening ? GetWindowAnimationProgress(&window->timer) : 1.0f - GetWindowAnimationProgress(&window->timer);
+
+    const f32& left = window->left;
+    const f32& top = window->top;
+    const f32& w = window->width;
+    const f32& h = window->height;
+    switch (window->alignment & 0x30) {
+#else
 void UpdateAgcWindowTransition(u8* window) {
     AdvanceWindowTimer(window + 0x28);
     WindowState& state = Field<WindowState>(window, 0x20);
@@ -233,6 +299,7 @@ void ComputeAgcWindowBounds(AgcWindow* window, f32* x, f32* y, f32* width, f32* 
     const f32& w = Field<f32>(window, 0xC);
     const f32& h = Field<f32>(window, 0x10);
     switch (Field<u8>(window, 0x24) & 0x30) {
+#endif
     case 0x10:
         *y = top;
         *height = h * scale;
@@ -254,7 +321,11 @@ void ComputeAgcWindowBounds(AgcWindow* window, f32* x, f32* y, f32* width, f32* 
         break;
     }
 
+#ifdef AWL_HOST
+    switch (window->alignment & 3) {
+#else
     switch (Field<u8>(window, 0x24) & 3) {
+#endif
     case 1:
         *x = left;
         *width = w * scale;

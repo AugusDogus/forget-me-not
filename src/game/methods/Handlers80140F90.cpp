@@ -7,6 +7,9 @@
 #include "game/ScheduleController.h"
 #include "game/Virtual.h"
 #include "game/Wind.h"
+#ifdef AWL_HOST
+#include "game/EraseManager.h"
+#endif
 
 struct AnimalActors;
 struct EffectManager;
@@ -52,13 +55,26 @@ s32 PlaySoundEffect(SoundSystem*, u16, u32);
 s32 FindStaticActorId(s32, s32);
 void CloseDisplayTexturePalette(TexturePalette**);
 extern AnimalActors* gAnimalActors;
+#ifndef AWL_HOST
 extern Task* gEraseManager;
+#endif
 extern Weather* gWeatherAlias;
 extern SoundSystem* gSoundManager;
 extern MapWorld* gMapWorldAlias;
 extern SceneController* gSceneController;
 extern EffectManager* gEffectManager;
 
+#ifdef AWL_HOST
+void ReleaseEraseManager(EraseManager* manager) {
+    if (manager->active) {
+        manager->active = false;
+        delete manager->projection;
+        manager->projection = NULL;
+        CloseDisplayTexturePalette(&manager->palette);
+        static_cast<ScheduledTask*>(manager)->Unlink();
+    }
+}
+#else
 void ReleaseEraseManager(Task* manager) {
     if (Field<bool>(manager, 0x208)) {
         Field<bool>(manager, 0x208) = false;
@@ -68,10 +84,15 @@ void ReleaseEraseManager(Task* manager) {
         static_cast<ScheduledTask*>(manager)->Unlink();
     }
 }
+#endif
 
 void* EndEraseFade(EraseFade* fade) {
     if (fade->level > 0) {
+#ifdef AWL_HOST
+        gEraseManager->projection->End();
+#else
         return Field<Method0<0, 0x10, void*>*>(gEraseManager, 0xE0)->Invoke();
+#endif
     }
     return fade;
 }
@@ -162,6 +183,19 @@ s32 GetMotionCommandActionId(const MotionCommand* command, s32 kind) {
 
 void RecordPlayerSelection::Transfer(void* out) {
     SaveStream* stream = static_cast<SaveStream*>(out);
+#ifdef AWL_HOST
+    if (stream->mode == SaveStream::Read) {
+        s32 index;
+        u8 flag;
+        stream->Transfer(&index, sizeof(index));
+        stream->Transfer(&flag, sizeof(flag));
+        // A missing record is -1. All other indices address the 12-entry catalog.
+        if (index < -1 || index >= 12 || flag > 1) return stream->Reject();
+        recordIndex = index;
+        enabled = flag != 0;
+        return;
+    }
+#endif
     stream->Transfer(&recordIndex, sizeof(recordIndex));
     stream->Transfer(&enabled, sizeof(enabled));
 }
@@ -171,8 +205,21 @@ void Wind::Manager::Transfer(void* out) {
     direction.Transfer(out);
 }
 
+#ifdef AWL_HOST
+static bool ValidWindIndices(SaveStream* stream, u32 count) {
+    if (stream->mode != SaveStream::Read) return true;
+    // Validate both current and target before replacing the live wind state.
+    u32 indices[2];
+    stream->Peek(indices, sizeof(indices));
+    return indices[0] < count && indices[1] < count;
+}
+#endif
+
 void Wind::Speed::Transfer(void* out) {
     SaveStream* stream = static_cast<SaveStream*>(out);
+#ifdef AWL_HOST
+    if (!ValidWindIndices(stream, 4)) return stream->Reject();
+#endif
     stream->Transfer(&current, sizeof(current));
     stream->Transfer(&target, sizeof(target));
     stream->Transfer(&begin, sizeof(begin));
@@ -182,6 +229,9 @@ void Wind::Speed::Transfer(void* out) {
 
 void Wind::Direction::Transfer(void* out) {
     SaveStream* stream = static_cast<SaveStream*>(out);
+#ifdef AWL_HOST
+    if (!ValidWindIndices(stream, 8)) return stream->Reject();
+#endif
     stream->Transfer(&current, sizeof(current));
     stream->Transfer(&target, sizeof(target));
     stream->Transfer(&turn, sizeof(turn));

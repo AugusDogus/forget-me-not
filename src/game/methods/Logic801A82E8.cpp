@@ -31,14 +31,14 @@ FrameArchive* RelocateFrameArchive(void* data) {
         return archive;
     }
     archive->version = 0xFFFFFFFF;
-    const u32 base = reinterpret_cast<u32>(archive);
+    const uaddr base = reinterpret_cast<uaddr>(archive);
     for (u32 i = 0; i < archive->count; ++i) {
         u32 j;
         FrameGroup* group = &archive->groups[i];
-        group->tracks = reinterpret_cast<FrameTrack**>(reinterpret_cast<u32>(group->tracks) + base);
+        group->tracks = reinterpret_cast<FrameTrack**>(reinterpret_cast<uaddr>(group->tracks) + base);
         for (j = 0; j < group->count; ++j) {
             group->tracks[j] =
-                reinterpret_cast<FrameTrack*>(base + reinterpret_cast<u32>(group->tracks[j]));
+                reinterpret_cast<FrameTrack*>(base + reinterpret_cast<uaddr>(group->tracks[j]));
         }
     }
     return archive;

@@ -17,6 +17,17 @@ struct ActionState {
     s32 action;
 };
 
+#ifdef AWL_HOST
+#include "game/ResidentSlots.h"
+typedef ResidentResources DisplayModel;
+typedef ResidentPlayback ActorAnimation;
+typedef ResidentFace ActorFace;
+typedef ResidentSlot ActorDisplay;
+typedef ResidentExpression TextureSequence;
+typedef ResidentExpressions PairedTextures;
+typedef SmallResidentSlot AnimalDisplay;
+typedef LargeResidentSlot CatDisplay;
+#else
 struct DisplayModel {
     Skeleton* skeleton;
     ActorModel* model;
@@ -42,12 +53,12 @@ struct ActorFace {
 
 struct ActorDisplay {
     u32 field00;
-    s32 actor, variant;
-    bool ready;
-    DisplayModel body;
-    ActorAnimation animation;
+    s32 id, variant;
+    bool active;
+    DisplayModel resources;
+    ActorAnimation playback;
     ActorFace face;
-    bool field15C, field15D, checkOcclusion, visible;
+    bool field15C, field15D, testOcclusion, alternateDraw;
 };
 
 struct TextureAnimation {
@@ -79,6 +90,8 @@ struct CatDisplay : ActorDisplay {
     PairedTextures expression;
 };
 
+#endif
+
 extern "C" {
 const MotionStep* SelectPlayerMotionWithDefaultMode(ActionState*, s32, s32, s32, s32, u8);
 const MotionStep* SelectPlayerActionMotion(ActionState*, s32, s32, s32, s32, s32, u8);
@@ -90,7 +103,11 @@ const MotionStep* SelectDogActionMotion(ActionState*, s32, s32);
 const MotionStep* SelectHiActorMotion(ActionState*, s32, s32);
 const MotionStep* SelectCatMotion(ActionState*, s32, s32);
 void ApplyLivestockPalettes(DisplayModel*, s32);
+#ifdef AWL_HOST
+u8 GetCharacterLookAtJoint(s32, s32);
+#else
 s32 GetCharacterLookAtJoint(s32, s32);
+#endif
 void SetCharacterFaceExpression(ActorFace*, s32);
 void SetFaceSpeakingState(ActorFace*, u8);
 void AdvanceCharacterFaceAnimation(ActorFace*);
@@ -115,11 +132,19 @@ void SetMotionChildAttachment(ActorAnimation*, ActorModel*);
 extern void* gSaveGame;
 
 u8 IsOtherResidentRandomRouteActive(const RoomActors* self) {
+#ifdef AWL_HOST
+    return self->groups.Get(1) != 0;
+#else
     return static_cast<u8>(GetPackedArrayValue(&Field<PackedArray>(self, 0xC4), 1) != 0);
+#endif
 }
 
 u8 IsResident13RandomRouteActive(const RoomActors* self) {
+#ifdef AWL_HOST
+    return self->groups.Get(0) != 0;
+#else
     return static_cast<u8>(GetPackedArrayValue(&Field<PackedArray>(self, 0xC4), 0) != 0);
+#endif
 }
 
 void MarkAllResidentStatTopics(void*) {
@@ -130,7 +155,11 @@ void MarkAllResidentStatTopics(void*) {
 }
 
 bool IsChildInterestType4Pending(const RoomActors* self) {
+#ifdef AWL_HOST
+    return (self->childInterestFlags & 1) != 0;
+#else
     return (Field<u32>(self, 0x88) & 1) != 0;
+#endif
 }
 
 bool IsResidentHeldItemSlotFree(const HeldItem* self) {
@@ -142,7 +171,7 @@ bool IsResidentHeldItemSlotFree(const HeldItem* self) {
 }
 
 void AdvanceResidentModelAnimation(ActorDisplay* self) {
-    UpdateMotionSequence(&self->animation);
+    UpdateMotionSequence(&self->playback);
     AdvanceCharacterFaceAnimation(&self->face);
 }
 
@@ -155,13 +184,13 @@ void PlayPlayerActionMotionAtSpeed(ActorDisplay* self, s32 action, s32 actor, s3
                                    f32 speed) {
     ActionState selector;
     PlayActorMotionSequence(self, SelectPlayerActionMotion(&selector, action, actor, item, target, mode, 0));
-    SetMotionSequenceSpeed(&self->animation, speed);
+    SetMotionSequenceSpeed(&self->playback, speed);
 }
 
 void PlayPlayerActionVariantAtSpeed(ActorDisplay* self, s32 action, s32 actor, s32 item, s32 target, u8 alternate,
                                     f32 speed) {
     PlayPlayerActionVariant(self, action, actor, item, target, alternate);
-    SetMotionSequenceSpeed(&self->animation, speed);
+    SetMotionSequenceSpeed(&self->playback, speed);
 }
 
 void PlayPlayerActionVariant(ActorDisplay* self, s32 action, s32 actor, s32 item, s32 target, u8 alternate) {
@@ -177,7 +206,7 @@ void PlayHorseActionMotion(ActorDisplay* self, s32 action, u8 alternate) {
 void PlayHorseActionMotionAtSpeed(ActorDisplay* self, s32 action, u8 alternate, f32 speed) {
     ActionState selector;
     PlayActorMotionSequence(self, SelectHorseActionMotion(&selector, action, alternate));
-    SetMotionSequenceSpeed(&self->animation, speed);
+    SetMotionSequenceSpeed(&self->playback, speed);
 }
 
 void PlayCowActionMotion(ActorDisplay* self, s32 kind, s32 action, u8 sick) {
@@ -190,7 +219,7 @@ void PlayCowActionMotionAtSpeed(ActorDisplay* self, s32 kind, s32 action, u8 sic
     ActionState selector;
     selector.action = kind;
     PlayActorMotionSequence(self, SelectCowActionMotion(&selector, action, sick));
-    SetMotionSequenceSpeed(&self->animation, speed);
+    SetMotionSequenceSpeed(&self->playback, speed);
 }
 
 void PlaySheepActionMotion(ActorDisplay* self, s32, s32 action, u8 sick) {
@@ -203,7 +232,7 @@ void PlaySheepActionMotionAtSpeed(ActorDisplay* self, s32, s32 action, u8 sick, 
     ActionState selector;
     selector.action = 0x1D;
     PlayActorMotionSequence(self, SelectSheepGoatActionMotion(&selector, action, sick));
-    SetMotionSequenceSpeed(&self->animation, speed);
+    SetMotionSequenceSpeed(&self->playback, speed);
 }
 
 void PlayBirdActionMotion(ActorDisplay* self, s32 variant, s32 action, u8 sick, u8 obstructed) {
@@ -216,13 +245,13 @@ void PlayBirdActionMotionAtSpeed(ActorDisplay* self, s32 variant, s32 action, u8
     ActionState selector;
     selector.action = variant;
     PlayActorMotionSequence(self, SelectPoultryActionMotion(&selector, action, sick, obstructed));
-    SetMotionSequenceSpeed(&self->animation, speed);
+    SetMotionSequenceSpeed(&self->playback, speed);
 }
 
 void PlayDogActionMotionAtSpeed(ActorDisplay* self, s32 action, f32 speed, s32 alternate) {
     ActionState selector;
     PlayActorMotionSequence(self, SelectDogActionMotion(&selector, action, alternate));
-    SetMotionSequenceSpeed(&self->animation, speed);
+    SetMotionSequenceSpeed(&self->playback, speed);
 }
 
 void PlayActor38ActionMotion(ActorDisplay* self, s32 action, s32 state) {
@@ -233,16 +262,16 @@ void PlayActor38ActionMotion(ActorDisplay* self, s32 action, s32 state) {
 void PlayCatActionMotionAtSpeed(ActorDisplay* self, s32 action, s32 state, f32 speed) {
     ActionState selector;
     PlayActorMotionSequence(self, SelectCatMotion(&selector, action, state));
-    SetMotionSequenceSpeed(&self->animation, speed);
+    SetMotionSequenceSpeed(&self->playback, speed);
 }
 
 void PlayActorMotionSequence(ActorDisplay* self, const MotionStep* sequence) {
-    ChangeMotionSequence(&self->animation, sequence);
+    ChangeMotionSequence(&self->playback, sequence);
 }
 
 void PlayActorMotionSequenceAtSpeed(ActorDisplay* self, const MotionStep* sequence, f32 speed) {
-    ChangeMotionSequence(&self->animation, sequence);
-    SetMotionSequenceSpeed(&self->animation, speed);
+    ChangeMotionSequence(&self->playback, sequence);
+    SetMotionSequenceSpeed(&self->playback, speed);
 }
 
 void SetActorDisplayExpression(ActorDisplay* self, s32 expression) {
@@ -254,19 +283,19 @@ void SetActorDisplaySpeaking(ActorDisplay* self, u8 speaking) {
 }
 
 void SetActorDisplayHeldItem(ActorDisplay* self, GplInstance* object) {
-    SetMotionChildObject(&self->animation, object);
+    SetMotionChildObject(&self->playback, object);
 }
 
 void SetActorDisplayHeldModel(ActorDisplay* self, ActorModel* model) {
-    SetMotionChildAttachment(&self->animation, model);
+    SetMotionChildAttachment(&self->playback, model);
 }
 
 void RelaxActorDisplayGaze(ActorDisplay* self, f32 blend) {
-    RelaxActorModelCorrection(self->body.model, GetCharacterLookAtJoint(self->actor, self->variant), blend);
+    RelaxActorModelCorrection(self->resources.model, GetCharacterLookAtJoint(self->id, self->variant), blend);
 }
 
 void AdvanceAnimalModelAnimation(AnimalDisplay* self) {
-    UpdateMotionSequence(&self->animation);
+    UpdateMotionSequence(&self->playback);
     AdvanceAnimalEyeAnimation(&self->expression);
 }
 
@@ -283,11 +312,11 @@ void SetDogModelTextureFrame(AnimalDisplay* self, s32 character, s32 frame) {
 }
 
 void RefreshLivestockModelTextures(AnimalDisplay* self) {
-    ApplyLivestockPalettes(&self->body, self->actor - 0x31);
+    ApplyLivestockPalettes(&self->resources, self->id - 0x31);
 }
 
 void AdvanceCatModelAnimation(CatDisplay* self) {
-    UpdateMotionSequence(&self->animation);
+    UpdateMotionSequence(&self->playback);
     AdvanceCatFaceAnimation(&self->expression);
 }
 

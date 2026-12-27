@@ -30,7 +30,7 @@ struct SequenceVoice : ListNode<SequenceVoice> {
 
 extern "C" {
 void ApplyConsoleItemPosition(ConsoleItem*, const Point*);
-s32 PlaySoundSequence(SoundManager*, u16, s32, s32);
+s32 PlaySoundSequence(SoundManager*, u16, u8, u32*);
 void InitializeShadowManager(ShadowManager*, bool);
 void BeginAgcDrawPass();
 void EndAgcDrawPass();
@@ -97,11 +97,18 @@ s32 PushMenuSoundGroup(u16 group) {
 void PlayMenuSequence(SoundManager* sound, u16 sequence) {
     PlaySoundSequence(sound, sequence, 127, 0);
     SequenceVoice* voice = FindNextSongSequence(sound->voices, sequence, NULL);
+#ifdef AWL_HOST
+    if (!voice) return;
+#endif
     sndSeqVolume(127, 0, voice->id, 0);
 }
 
 void FadeOutMenuSequence(SoundManager* sound, u16 sequence, u16 duration) {
     SequenceVoice* voice = FindNextSongSequence(sound->voices, sequence, NULL);
+#ifdef AWL_HOST
+    // Unavailable voices are already reclaimed on the next sound task update.
+    if (!voice) return;
+#endif
     sndSeqVolume(0, duration, voice->id, 1);
 }
 

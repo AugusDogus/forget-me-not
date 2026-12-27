@@ -2,6 +2,9 @@
 #include "game/RoomActors.h"
 #include "game/Random.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentSequence.h"
+#else
 struct Class_802A9854 {
     Class_802A9854(const Class_802A9854&);
 
@@ -51,6 +54,7 @@ struct Class_802A9B18 {
     Class_802A9B30 At(u32 index) const;
 };
 
+#endif
 struct Class_802A8E0C {
     explicit Class_802A8E0C(s32 id);
 
@@ -129,6 +133,32 @@ static inline u32 RandomRange(const u32& first, const u32& end) {
     return first + NextRandom() % (end - first + 1);
 }
 
+#ifdef AWL_HOST
+extern "C" bool TryChangeResidentSequenceMotion(ResidentSequenceMotion* self, u32) {
+    Resident* actor = self->resident;
+    Class_802A8E0C profile(actor->id);
+    if (self->elapsed == self->duration) {
+        ActionTriple value = {};
+        ReplaceResidentAction(13, actor->mainStorage, actor, ActionArgs(value));
+        return true;
+    }
+    if (self->elapsed >= self->minimum) {
+        if (ReadFirstResidentTraitScore(&profile) > RandomRange(lbl_80346DC0, lbl_80346DC4))
+            self->elapsed = self->duration;
+    } else if (self->timer == self->interval) {
+        self->timer = 0;
+        if (100 - ReadFirstResidentTraitScore(&profile) > RandomRange(lbl_80346DC8, lbl_80346DCC)) {
+            const s32 action = ResidentSequence(actor).GroupAction();
+            if (action >= 0) {
+                ActionArgs args(MakeIndexedResidentMotion(action, 0));
+                ReplaceResidentAction(17, actor->priorityStorage, actor, args);
+                return true;
+            }
+        }
+    }
+    return false;
+}
+#else
 static inline s32 ResidentId(void* self) {
     return Field<Resident*>(self, 8)->id;
 }
@@ -179,3 +209,4 @@ extern "C" s32 TryChangeResidentSequenceMotion(void* self) {
     }
     return 0;
 }
+#endif

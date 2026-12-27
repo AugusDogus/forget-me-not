@@ -73,6 +73,10 @@ void SetTimeToNextChapter(GameTime* time) {
 }
 }
 
+#ifdef AWL_HOST
+#include "game/FieldActor.h"
+typedef ItemGroup ItemActorLink;
+#else
 struct ActorHandle {
     u32 field00;
     s32 id;
@@ -81,6 +85,7 @@ struct ActorHandle {
 struct ItemActorLink : ListNode<ItemActorLink> {
     ActorHandle* handle;
 };
+#endif
 
 extern "C" {
 extern ItemActorLink lbl_802E8EFC;
@@ -91,7 +96,11 @@ ItemActorLink* FindActorLinkById(IntrusiveList<ItemActorLink>* list, s32 id) {
     while (link != end) {
         ItemActorLink* actor = link->value;
         ListNode<ItemActorLink>* next = link->next;
+#ifdef AWL_HOST
+        if (actor->id == id) {
+#else
         if (actor->handle->id == id) {
+#endif
             return actor;
         }
         link = next;

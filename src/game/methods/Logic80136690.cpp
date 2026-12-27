@@ -1,3 +1,45 @@
+#ifdef AWL_HOST
+#include "game/OrderList.inl"
+#include "game/OrderManager.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+
+extern "C" {
+bool ReviewFarmOrders(OrderManager*, OrderList*);
+bool StartFacilityUpgrade(UpgradeOrder*, s32);
+void QueueFacilityUpgradeEvent(UpgradeOrder*);
+void ClearAnimalPurchaseOrder(OrderList*);
+void ClearBreedingOrder(OrderList*);
+void ClearFacilityUpgradeOrders(OrderList*);
+
+void StageDeferredFarmOrders(OrderManager* self) {
+    SaveGame* save = gSaveGame;
+    OrderSelection& input = save->orderSelection;
+    DailyStatement& order = gRuntimeState->statement;
+    order.Clear();
+    order.orders.data.purchase = input.data.purchase;
+    order.orders.data.service.Copy(input.data.service);
+    order.orders.data.flags = input.data.flags;
+    ReviewFarmOrders(self, &order.orders);
+    const OrderList::Data& data = order.orders.data;
+    if (data.purchase != OrderList::NoKind) {
+        self->ReassignStall(0x42, 0x44);
+        save->eventFlags.story.Set(0x42);
+    }
+    if (data.service.slot != -1) save->eventFlags.story.Set(0x43);
+    for (s32 i = 0; i < 4; ++i) {
+        if (data.flags & (1 << i)) {
+            StartFacilityUpgrade(&save->upgradeOrder, i);
+            QueueFacilityUpgradeEvent(&save->upgradeOrder);
+        }
+    }
+    ClearAnimalPurchaseOrder(&input);
+    ClearBreedingOrder(&input);
+    ClearFacilityUpgradeOrders(&input);
+    self->orders = order;
+}
+}
+#else
 #include "game/Barn.h"
 #include "game/Field.h"
 #include "game/Storage.h"
@@ -126,3 +168,4 @@ void StageDeferredFarmOrders(OrderManager* self) {
     CopyDailyStatement(&self->shipment, &order);
 }
 }
+#endif

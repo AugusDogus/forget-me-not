@@ -1,3 +1,60 @@
+#ifdef AWL_HOST
+#include "game/FrameSelection.h"
+#include "wlp1/OrderPrices.h"
+
+struct IconPosition {
+    f32 x, y;
+};
+
+extern AgcKeys<29> frameKeys_Wlp1_2030;
+extern "C" IconPosition orderIconPositions[5];
+
+namespace OrderChoices {
+extern "C" void InitializeOrderSlotOrigins(Agc* resource) {
+    // The first five frames supply columns. Row positions supply all of the Y offsets.
+    for (s32 i = 0; i < 5; ++i) {
+        const AgcKey& key = frameKeys_Wlp1_2030.entries[i + 1];
+        orderIconPositions[i].x = resource->Frame(key.root, key.group, key.frame)->x;
+        orderIconPositions[i].y = 0.0f;
+    }
+}
+
+static void Place(ConsoleElement& widget, s32 column, f32 y, f32 offset = 0.0f) {
+    Point point = {orderIconPositions[column].x + offset, y};
+    widget.SetPosition(&point);
+}
+
+void InventorySlot::SetPosition(const Point* point) {
+    const f32 y = point->y;
+    origin.x = orderIconPositions[0].x;
+    origin.y = y;
+    Place(price, 4, y - 16.0f);
+    Place(background, 0, y);
+    Place(overlay, 1, y);
+    Place(caption, 4, y - 4.0f, 80.0f);
+}
+
+void ItemPriceSlot::SetPosition(const Point* point) {
+    Place(picture, 2, point->y);
+    Place(badge, 3, point->y, 16.0f);
+    InventorySlot::SetPosition(point);
+}
+
+void InventorySlot::PositionContent(ConsoleElement& picture, ConsoleElement& label, const Point* point) {
+    Place(picture, 2, point->y);
+    Place(label, 3, point->y - 8.0f);
+    InventorySlot::SetPosition(point);
+}
+
+void TextPriceSlot::SetPosition(const Point* point) {
+    PositionContent(picture, name, point);
+}
+
+void ModelPriceSlot::SetPosition(const Point* point) {
+    PositionContent(model, name, point);
+}
+} // namespace OrderChoices
+#else
 #include "game/OrderSlots.h"
 #include "game/Directions.h"
 #include "game/FrameSelection.h"
@@ -101,3 +158,4 @@ void NamedPriceSlot::SetPosition(IconOrigin& origin) {
 ItemPriceSlot::~ItemPriceSlot() {}
 
 NamedPriceSlot::~NamedPriceSlot() {}
+#endif

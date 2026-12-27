@@ -4,6 +4,10 @@
 #include "game/ScreenEffect.h"
 #include "game/FieldEvent.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+typedef SaveGame BarnSave;
+#else
 struct BarnSave {
     u8 field00[0x123D0];
     Barn barn;
@@ -13,6 +17,7 @@ struct BarnSave {
     Vec directions[65];
     s32 rooms[65];
 };
+#endif
 
 struct BarnPlacement {
     s32 room;
@@ -29,7 +34,11 @@ static const Vec pasturePositions[8] = {
 };
 
 extern "C" {
+#ifdef AWL_HOST
+Barn* GetEventBarn(SaveGame*);
+#else
 extern BarnSave* gSaveGame;
+#endif
 extern SceneController* gSceneController;
 extern void* gAnimalActors;
 extern GXColor lbl_8034CD90;
@@ -38,7 +47,11 @@ s32 GetActorIdForAnimal(void*, s32);
 void MoveAnimalToBarnStall(Barn*, s32);
 
 static inline Barn* GetBarn(BarnSave* save) {
+#ifdef AWL_HOST
+    return GetEventBarn(save);
+#else
     return &save->barn;
+#endif
 }
 
 static inline void* GetActors() {
@@ -58,7 +71,11 @@ void RelocateBarnLivestock(FieldActor80* self) {
     Barn* barn = GetBarn(save);
     void* actors = GetActors();
     MapWorld* map = GetWorld();
+#ifdef AWL_HOST
+    s32 excluded = FindCalfId(&save->animals);
+#else
     s32 excluded = FindCalfId(save->livestock);
+#endif
     s32 room = CurrentRoom();
     for (s32 id = 49; id <= 56; ++id) {
         u32 slot = barn->Find(id);

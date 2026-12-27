@@ -1,3 +1,74 @@
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#include "game/ScreenFade.h"
+#include "game/SoundPlayback.h"
+#include "wlp1/NameEntry.h"
+#include "wlp1/StorageWindow.h"
+
+extern "C" void SetStorageIconFocus(StorageWindow*, ConsoleElement* icon, bool selected) {
+    if (icon) icon->SetState(selected ? 2 : 3);
+}
+
+void StorageWindow::PreviousPage() {
+    StoragePanel& panel = OnBag() ? bagPanel : boxPanel;
+    if (panel.page > 0) {
+        --panel.page;
+        RefreshPanels();
+    }
+}
+
+void StorageWindow::NextPage() {
+    const bool onBag = OnBag();
+    StoragePanel& panel = onBag ? bagPanel : boxPanel;
+    const u32 pages = onBag ? BagPages() : PageCount();
+    if (panel.page + 1 < pages) {
+        ++panel.page;
+        RefreshPanels();
+    }
+}
+
+void StorageWindow::CancelSelection() {
+    if (selection.source == StorageSelection::None) {
+        PlaySoundEffect(sound, 2, NULL);
+        CloseMenu();
+    } else {
+        selection.source = StorageSelection::None;
+        Highlight();
+        PlaySoundEffect(sound, 2, NULL);
+    }
+}
+
+void StorageWindow::Confirm() {
+    if (selected->id == 20 && hand->item == 0 && hand->carried != 0) return;
+    if (selection.source != StorageSelection::None) {
+        CompleteSelection();
+    } else {
+        BeginSelection();
+    }
+}
+
+template <class Page> static void SelectStorageTab(Page* self) {
+    if (self->selection.source != StorageSelection::None) return;
+    self->tabs.Set(self->selected->id - 21);
+    self->SetGroup(self->tabs.index);
+    self->RefreshPanels();
+    PlaySoundEffect(self->sound, 5, NULL);
+}
+
+void ShelfPage::Switch(s32) { SelectStorageTab(this); }
+void CropPage::Switch(s32) { SelectStorageTab(this); }
+
+u32 DairyPage::Capacity() { return gSaveGame->productStorage.box->Capacity(); }
+u32 DairyPage::PageCount() { return (Capacity() + 9) / 10; }
+
+u32 CropPage::Capacity() { return gSaveGame->cropStorage.box->Capacity(); }
+u32 CropPage::PageCount() { return (Capacity() + 9) / 10; }
+
+extern "C" {
+void PopMenuSoundGroups();
+bool IsScreenFading(const ScreenFade*);
+extern ScreenFade* gScreenEffectsAlias;
+#else
 #include "game/ConsoleElement.h"
 #include "game/Field.h"
 #include "game/ObjectBoxStorage.h"
@@ -141,6 +212,8 @@ void SelectCropPageTab(CropPage* self) {
         PlaySoundEffect(self->sound, 5, 0);
     }
 }
+
+#endif
 
 s32 PollNameEntryFadeIn(NameEntry* self) {
     if (!IsScreenFading(gScreenEffectsAlias)) {

@@ -1,5 +1,8 @@
 #include "dolphin/types.h"
 #include "game/ResidentAction.h"
+#ifdef AWL_HOST
+#include <new>
+#endif
 
 // Classes are identified by their virtual tables.
 extern "C" {
@@ -12,6 +15,9 @@ void DestroyPackedArray(void*, int);
 }
 
 struct Class_802A92C0 : ResidentAction {
+#ifdef AWL_HOST
+    explicit Class_802A92C0(Resident* actor) : ResidentAction(0, actor) {}
+#endif
     virtual ~Class_802A92C0();
     bool Finished();
     bool Change(u32 flags);
@@ -19,6 +25,15 @@ struct Class_802A92C0 : ResidentAction {
 };
 
 Class_802A92C0::~Class_802A92C0() {}
+
+#ifdef AWL_HOST
+// Keep the native virtual table in the unit that binds the default actions.
+ResidentAction::~ResidentAction() {}
+
+extern "C" ResidentAction* ConstructEmptyResidentAction(void* storage, Resident* resident) {
+    return storage ? new (storage) Class_802A92C0(resident) : NULL;
+}
+#endif
 
 struct Class_802A9B30 {
     virtual ~Class_802A9B30();

@@ -9,7 +9,11 @@
 #include "game/VectorMath.h"
 
 extern "C" double atan2(double y, double x);
+#ifdef AWL_HOST
+#include "game/Scene.h"
+#else
 extern void* gSceneController;
+#endif
 extern s32 groundKind;
 extern const f32 defaultGroundHeight;
 
@@ -59,7 +63,11 @@ void MapWorld::LoadField() {
 }
 
 s32 MapWorld::GroundForRoom(s32 room) {
+#ifdef AWL_HOST
+    if (room == gSceneController->currentMode) {
+#else
     if (room == Field<s32>(gSceneController, 0x68)) {
+#endif
         return groundKind;
     }
     switch (room) {
@@ -159,7 +167,11 @@ extern "C" void ResolveFieldMovement(MapWorld* world, Vec* result, const Vec* fr
     Vec point;
     CopyVector(&point, to);
     u32 flags = 0;
+#ifdef AWL_HOST
+    s32 room = gSceneController->currentMode;
+#else
     s32 room = Field<s32>(gSceneController, 0x68);
+#endif
     if (world->MoveInField(&point, from, &point, 0, 0, 0.3f)) {
         flags |= 1;
     }
@@ -226,7 +238,11 @@ u32 MapWorld::Resolve(Vec* result, s32 room, const Vec* from, const Vec* to, Map
     Vec point;
     CopyVector(&point, to);
     u32 contact = 0;
+#ifdef AWL_HOST
+    if ((mask & 0x80) && room != gSceneController->currentMode) {
+#else
     if ((mask & 0x80) && room != Field<s32>(gSceneController, 0x68)) {
+#endif
         CopyVector(result, &point);
         result->y = defaultGroundHeight;
         return 0;

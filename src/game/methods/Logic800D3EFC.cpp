@@ -2,6 +2,12 @@
 #include "game/AnimalData.h"
 #include "game/Random.h"
 
+#ifdef AWL_HOST
+#include "game/LivestockRecord.h"
+#include "game/SaveGame.h"
+
+typedef Livestock BarnAnimal;
+#else
 struct BarnAnimal : AnimalRecord {
     u8 field24[0x70 - 0x24];
     s32 field70;
@@ -20,16 +26,28 @@ struct BarnAnimal : AnimalRecord {
         return field7C;
     }
 };
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 extern u32 lbl_80347780;
+#ifdef AWL_HOST
+s32 IsCalfKind(s32);
+s32 IsYoungCattleKind(u32);
+bool IsCowInEarlyPregnancy(BarnAnimal*);
+s32 IsCowPregnant(BarnAnimal*);
+u8 HasCowRecentlyCalved(BarnAnimal*);
+bool RollCowBreedingSuccess(const BarnAnimal*, u32, u32);
+#else
 bool IsCalfKind(s32);
 bool IsYoungCattleKind(s32);
 bool IsCowInEarlyPregnancy(BarnAnimal*);
 bool IsCowPregnant(BarnAnimal*);
 bool HasCowRecentlyCalved(BarnAnimal*);
 bool RollCowBreedingSuccess(BarnAnimal*, s32, s32);
+#endif
 void StartNaturalCowPregnancy(BarnAnimal*);
 }
 
@@ -106,7 +124,11 @@ s32 GetDuckPairHatchCounter(AnimalData* self) {
         }
     }
     if (sexes == 3) {
+#ifdef AWL_HOST
+        return gSaveGame->eventFlags.counters[34] - 1;
+#else
         return Field<s32>(gSaveGame, 0x1221C) - 1;
+#endif
     }
     return 0;
 }
@@ -165,7 +187,11 @@ void TryNaturalCowBreeding(AnimalData* self) {
     if (femaleCount >= 2) {
         for (s32 i = 0; i < femaleCount; i++) {
             for (s32 j = 0; j < femaleCount; j++) {
+#ifdef AWL_HOST
+                if (females[i]->affection.value > females[j]->affection.value) {
+#else
                 if (females[i]->Score() > females[j]->Score()) {
+#endif
                     BarnAnimal* temp = females[i];
                     females[i] = females[j];
                     females[j] = temp;
@@ -175,7 +201,11 @@ void TryNaturalCowBreeding(AnimalData* self) {
     }
     for (s32 i = 0; i < femaleCount; i++) {
         u32 index = RandomRange(lbl_80347780, maleCount - 1);
+#ifdef AWL_HOST
+        if (RollCowBreedingSuccess(females[i], males[index]->Kind(), males[index]->health.value)) {
+#else
         if (RollCowBreedingSuccess(females[i], males[index]->Kind(), males[index]->ParentValue())) {
+#endif
             StartNaturalCowPregnancy(females[i]);
             return;
         }

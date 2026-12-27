@@ -3,8 +3,13 @@
 
 struct GameTime;
 struct ScreenEffectTask;
+#ifdef AWL_HOST
+#include "wlp2/states/RoomStates8040E9F8.h"
+typedef RoomStates8040E9F8 RoomCharacter;
+#include "wlp2/RoomTelevision.h"
+typedef RoomTelevision ChannelSelection;
+#else
 struct RoomCharacter;
-
 struct ChannelDialog : VirtualSlots<0, 0xC> {
     virtual void Queue(s32 report, s32, s32) = 0;
 };
@@ -13,6 +18,7 @@ struct ChannelSelection {
     u8 data[0x4C];
     ChannelDialog* dialog;
 };
+#endif
 
 extern "C" {
 void SelectRoomTelevisionChannel(ChannelSelection*, s32);
@@ -27,7 +33,11 @@ extern u32 lbl_3_rodata_19E4;
 
 s32 UpdateRoomTelevisionFadeIn(ChannelSelection* self) {
     if (!IsScreenFading(gScreenEffectsAlias)) {
+#ifdef AWL_HOST
+        self->state = 2;
+#else
         Field<s32>(self, 0x26C) = 2;
+#endif
         return 1;
     }
     return 0;
@@ -38,13 +48,21 @@ void StartRoomTelevisionFadeOut(ChannelSelection* self) {
     target = lbl_3_rodata_19E4;
     start = lbl_3_rodata_19E0;
     StartScreenFadeBetweenColors(gScreenEffectsAlias, &start, &target, true, false, 0.25f);
+#ifdef AWL_HOST
+    self->state = 5;
+#else
     Field<s32>(self, 0x26C) = 5;
+#endif
 }
 
 s32 UpdateRoomTelevisionFadeOut(ChannelSelection* self) {
     if (!IsScreenFading(gScreenEffectsAlias)) {
         SelectRoomTelevisionChannel(self, 5);
+#ifdef AWL_HOST
+        self->state = 6;
+#else
         Field<s32>(self, 0x26C) = 6;
+#endif
         return 1;
     }
     return 0;
@@ -71,7 +89,11 @@ void QueueTelevisionChannelReport(ChannelSelection* self, s32* nextChannel) {
 }
 
 static inline s32 CheckIdleDeadline(RoomCharacter* self) {
+#ifdef AWL_HOST
+    if (IsGameTimeAtOrBefore(&self->deadline, gClockAlias)) {
+#else
     if (IsGameTimeAtOrBefore(&Field<GameTime>(self, 0x160), gClockAlias)) {
+#endif
         ChooseRoomCharacterIdleState(self);
     }
     return 0;

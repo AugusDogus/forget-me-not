@@ -1,6 +1,9 @@
 #include "game/ActorModel.h"
 #include "game/Field.h"
 #include "game/Task.h"
+#ifdef AWL_HOST
+#include "game/PetSave.h"
+#endif
 
 struct WindSway {
     enum Mode { Periodic, Spatial };
@@ -60,13 +63,22 @@ void ReleaseWildlifeResources() {
     ReleaseMotionSlot(0x48);
 }
 
+#ifdef AWL_HOST
+void ResetPetForChapter(PetSave* self) {
+    self->timer = 0;
+    self->interval = 5;
+#else
 void ResetPetForChapter(void* self) {
     Field<s32>(self, 0x6C) = 0;
     Field<s32>(self, 0x70) = 5;
+#endif
     PlacePetAtDefaultSpawn(self);
 }
 }
 
+#ifdef AWL_HOST
+#include "game/ResidentSlot.h"
+#else
 struct ActorDrawModel {
     u32 field00;
     ActorModel* model;
@@ -76,6 +88,7 @@ struct ActorModelDraw : DrawTask {
     virtual s32 Draw(u32);
     ActorDrawModel* character;
 };
+#endif
 
 s32 ActorModelDraw::Draw(u32) {
     SetDisplayMatrix(1, GetShadowLightViewMatrix());

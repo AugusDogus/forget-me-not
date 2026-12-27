@@ -1,6 +1,11 @@
 #include "game/DecodeQueue.h"
 #include "game/Clz.h"
 
+#ifdef AWL_HOST
+#include "data/files.h"
+extern "C" void AWLHostPoll();
+#endif
+
 extern "C" void DCFlushRange(void* data, u32 size);
 
 DecodeQueue::DecodeQueue() {}
@@ -44,6 +49,9 @@ static inline void Decode(FileBuffer* file) {
     void* dest = !file->useBlock ? files->AllocateBlock(size, "DecodeQueue::decode()")
                                  : files->Allocate(size, "DecodeQueue::decode()");
     DecodeClz(dest, source);
+#ifdef AWL_HOST
+    dest = awl::data::convertFile(dest, size, "DecodeQueue::decode()", !file->useBlock);
+#endif
     DCFlushRange(dest, size);
     file->Release();
     file->buffer = dest;
@@ -55,6 +63,9 @@ void* DecodeQueue::Run(void* arg) {
     while (queue->index < queue->count) {
         FileBuffer* file = queue->files[queue->index];
         if (!file->ready) {
+#ifdef AWL_HOST
+            AWLHostPoll();
+#endif
             continue;
         }
         Decode(file);

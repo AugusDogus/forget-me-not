@@ -1,26 +1,17 @@
 #include "game/Memory.h"
-
-struct RingBuffer {
-    u8** slots;
-    u32 capacity;
-    u32 stride;
-    u8* storage;
-    bool ownsSlots;
-    bool ownsStorage;
-    u16 head;
-    u16 tail;
-
-    bool Contains(const u8* p) const {
-        if ((size_t)storage <= (size_t)p && ((size_t)p - (size_t)storage) % stride == 0 &&
-            ((size_t)p - (size_t)storage) / stride < capacity) {
-            return true;
-        }
-        return false;
-    }
-};
+#include "game/RingBuffer.h"
 
 extern "C" {
 void ReleaseRingBufferStorage(RingBuffer*);
+
+#ifdef AWL_HOST
+// Initialize the native layout. The console constructor also writes a
+// 32-bit vtable at 0x20, beyond the native ring buffer.
+RingBuffer* ConstructRingBuffer(RingBuffer* buffer) {
+    *buffer = RingBuffer();
+    return buffer;
+}
+#endif
 
 void InitializeRingBuffer(RingBuffer* self, u8** slots, u32 capacity, u32 stride, u8* storage) {
     ReleaseRingBufferStorage(self);
@@ -30,6 +21,9 @@ void InitializeRingBuffer(RingBuffer* self, u8** slots, u32 capacity, u32 stride
     self->stride = stride;
     self->storage = storage == 0 ? new ("RingBuffer.cpp", 254) u8[stride * capacity] : storage;
     self->ownsStorage = storage == 0;
+#ifdef AWL_HOST
+    self->ResetSlots();
+#else
     u8* p = self->storage;
     for (u32 i = 0; i < capacity; ++i) {
         self->slots[i] = p;
@@ -37,6 +31,7 @@ void InitializeRingBuffer(RingBuffer* self, u8** slots, u32 capacity, u32 stride
     }
     self->head = 0;
     self->tail = 0;
+#endif
 }
 
 u32 CountFreeRingBufferSlots(RingBuffer* self) {

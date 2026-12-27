@@ -1,4 +1,10 @@
+#ifdef AWL_HOST
+#include "game/FieldView.h"
+#include "game/RideAnimal.h"
+#include "game/Scene.h"
+#else
 #include "game/AnimalAction.h"
+#endif
 #include "game/AnimalMovement.h"
 #include "game/Barn.h"
 #include "game/Directions.h"
@@ -94,6 +100,15 @@ struct ItemMessage {
     virtual ~ItemMessage() {}
 };
 
+#ifdef AWL_HOST
+typedef Horse RideRecord;
+struct LivestockGuideRequest {
+    Vec position;
+    Vec direction;
+    s32 mode;
+};
+extern "C" void ResetLivestockGuideCounters(LivestockGuide*);
+#else
 struct AnimalActor : PositionedActor, ListNode<AnimalActor> {
     AnimalActor(s32);
     virtual ~AnimalActor();
@@ -261,6 +276,11 @@ struct AnimalSave {
         return &directions[index];
     }
 };
+#endif
+
+#ifndef AWL_HOST
+typedef AnimalData RideRecord;
+#endif
 
 struct RideStateEntry {
     s32 (RideAnimal::*enter)(s32);
@@ -270,6 +290,9 @@ struct RideStateEntry {
     s32 (RideAnimal::*event)(ItemMessage*);
 };
 
+#ifdef AWL_HOST
+typedef FieldView RidingCamera;
+#else
 struct AnimalScene {
     u8 field00[0x5C];
     s32 state;
@@ -288,6 +311,7 @@ struct RidingCamera {
     u8 field20[0x78];
     u8 active;
 };
+#endif
 
 inline void CopyPosition(Vec& to, const Vec& from) {
     to.x = from.x;
@@ -309,6 +333,7 @@ static const s32 commandStates[5][13] = {
 extern "C" {
 double atan2(double, double);
 double cos(double);
+#ifndef AWL_HOST
 extern u8* gRuntimeState;
 extern void* gAnimalActors;
 extern u8* gEventManager;
@@ -316,6 +341,7 @@ extern AnimalSave* gSaveGame;
 extern void* gResidentManager;
 extern AnimalScene* gSceneController;
 extern RidingCamera* gFieldView;
+#endif
 extern const u32 padCopyStatus[];
 extern u8 barnActorPool[];
 extern RideStateEntry rideActions[];
@@ -324,27 +350,35 @@ void UnsetGameTime(GameTime*);
 void SetActorPosition(ItemGroup59&, const Vec*);
 void DrawActorDisplay(AnimalModel*);
 void PlayHorseActionMotion(AnimalModel*, s32, u8);
+#ifdef AWL_HOST
+Barn* GetEventBarn(void*);
+#else
 void LoadLivestockModelSlot(AnimalModel*, u32, u32, s32);
 void RefreshLivestockModelTextures(AnimalModel*);
 AnimalModel* GetAnimalModelSlot(void*, u32);
+#endif
 void StartFieldCameraYawTransition(RidingCamera*, f32);
 void RefreshFieldCameraPlane(RidingCamera*);
 void AdjustFieldCameraForTerrain(RidingCamera*);
 void UpdateFieldCameraPointPlane(RidingCamera*, Vec*);
+#ifndef AWL_HOST
 s32 HandleAnimalLifecycleEvent(RideAnimal*, ItemMessage*, u32);
 s32 HandleAnimalPlacementEvent(RideAnimal*, ItemMessage*, u32);
+#endif
 void ResumeRideAnimal(RideAnimal*);
 void UpdateSavedHorseStateFlag(const RideAnimal*);
 bool IsHorseBeingRidden(RideAnimal*);
 u8 ShouldPauseRidingForEvent(RideAnimal*);
 u8 ShouldPauseRidingForScene(RideAnimal*);
-void UpdateHorseMinuteStats(AnimalData*, u32, s32, Vec*, f32, bool, u32);
-void UpdateHorseFeedAtNoon(AnimalData*, s32);
-void UpdateHorseAtMidnight(AnimalData*, s32);
+void UpdateHorseMinuteStats(RideRecord*, u32, s32, Vec*, f32, bool, u32);
+void UpdateHorseFeedAtNoon(RideRecord*, s32);
+void UpdateHorseAtMidnight(RideRecord*, s32);
+#ifndef AWL_HOST
 s32 AllocateAnimalActorId(void*, u32);
 void ReleaseAnimalActorId(void*, s32);
 bool IsActorControlledByEvent(void*, u32);
 void SetAnimationEventTrack(AnimalTransform*, s32);
+#endif
 void FreeRingBufferSlot(void*, void*);
 void ClearMotionChildAttachment(void*);
 }
@@ -355,8 +389,28 @@ inline AnimalActor::AnimalActor(s32 number)
     rangeSquared = 4.0f;
 }
 
-RideAnimal::RideAnimal(AnimalData* record)
+RideAnimal::RideAnimal(RideRecord* record)
     : AnimalActor(AllocateAnimalActorId(gAnimalActors, record->id)), data(record), state(3), model(0),
+#ifdef AWL_HOST
+      transform(), slope(0), view(gRuntimeState), targetSpeed(0), speed(0), acceleration(0),
+      velocity(origin), moving(0), paused(0) {
+    s32 index = data->Id();
+    ItemGroup59::SetLocation(gSaveGame->rooms[index], &gSaveGame->positions[index]);
+    direction = gSaveGame->directions[index];
+    model = GetAnimalModelSlot(gResidentManager, index);
+    LoadLivestockModelSlot(model, index, data->kind, 2);
+    model->playback.effect = &transform;
+    transform.position = &position;
+    transform.direction = &direction;
+    transform.model = model->resources.model;
+    SetAnimationEventTrack(&transform, NULL);
+    view->field3BC = model;
+    view->field3D8 = 0.0f;
+    view->field3E0 = data;
+    view->start = position;
+    view->end = direction;
+    view->field3DC = id;
+#else
       slope(0), view(&Field<AnimalView>(gRuntimeState, 0x3BC)), field220(0), paused(0) {
     u32 index = data->Id();
     AnimalSave* save = gSaveGame;
@@ -373,6 +427,7 @@ RideAnimal::RideAnimal(AnimalData* record)
     view->position = position;
     view->direction = direction;
     view->id = id;
+#endif
     UnsetGameTime(&time);
     linked.ConfigureLarge();
     linked.pose = this;
@@ -390,6 +445,18 @@ inline void RideAnimal::operator delete(void* ptr) {
 }
 
 RideAnimal::~RideAnimal() {
+#ifdef AWL_HOST
+    view->field3BC = NULL;
+    view->field3D8 = 0.0f;
+    view->field3E0 = NULL;
+    view->start = origin;
+    view->end = origin;
+    view->field3DC = 0;
+    model->playback.effect = NULL;
+    ClearMotionChildAttachment(&model->playback);
+    model->Release();
+    ReleaseAnimalActorId(gAnimalActors, id);
+#else
     Field<AnimalView>(gRuntimeState, 0x3BC).model = 0;
     ClearMotionChildAttachment(model->motion);
     model->Release();
@@ -399,6 +466,7 @@ RideAnimal::~RideAnimal() {
     view->position = origin;
     view->direction = origin;
     view->id = 0;
+#endif
     linked.Detach();
 }
 
@@ -429,7 +497,11 @@ s32 RideAnimal::BeginUpdate(u32 events) {
             paused = 1;
             result = 0;
         } else {
+#ifdef AWL_HOST
+            if (gSceneController->currentScene != 39) {
+#else
             if (gSceneController->state != 39) {
+#endif
                 (this->*rideActions[state].update)();
             }
             paused = 0;
@@ -451,7 +523,11 @@ s32 RideAnimal::BeginUpdate(u32 events) {
         if (events & 0x10) {
             UpdateHorseAtMidnight(data, room);
         }
+#ifdef AWL_HOST
+        if (gSceneController->currentScene != 39) {
+#else
         if (gSceneController->state != 39) {
+#endif
             (this->*rideActions[state].update)();
         }
         result = 0;
@@ -462,9 +538,15 @@ s32 RideAnimal::BeginUpdate(u32 events) {
     save->positions[index] = position;
     Vec* directions = save->directions;
     directions[data->id] = direction;
+#ifdef AWL_HOST
+    view->start = position;
+    view->end = direction;
+    if (room == gSceneController->currentMode) {
+#else
     view->position = position;
     view->direction = direction;
     if (room == gSceneController->Room()) {
+#endif
         gTasks->UpdateQueue::Register(this, 0x1000);
     }
     return result;
@@ -474,7 +556,11 @@ s32 RideAnimal::Tick(u32) {
     if (paused) {
         return 0;
     }
+#ifdef AWL_HOST
+    if (gSceneController->currentScene == 39) {
+#else
     if (gSceneController->state == 39) {
+#endif
         return 0;
     }
     (this->*rideActions[state].tick)();
@@ -485,7 +571,11 @@ s32 RideAnimal::EndUpdate(u32) {
     if (paused) {
         return 0;
     }
+#ifdef AWL_HOST
+    if (gSceneController->currentScene == 39) {
+#else
     if (gSceneController->state == 39) {
+#endif
         return 0;
     }
     (this->*rideActions[state].end)();
@@ -493,12 +583,20 @@ s32 RideAnimal::EndUpdate(u32) {
 }
 
 inline bool IsVisible(RideAnimal* self, Vec lower, Vec upper) {
+#ifdef AWL_HOST
+    return self->model->Update(&self->position, &self->direction, &lower, &upper,
+#else
     return self->model->Visible(&self->position, &self->direction, &lower, &upper,
+#endif
                                 57.29578f * self->slope);
 }
 
 s32 RideAnimal::LateUpdate(u32) {
+#ifdef AWL_HOST
+    if (IsAnimalInEvent(data)) {
+#else
     if (IsActorControlledByEvent(gEventManager + 0x60, data->id)) {
+#endif
         return 0;
     }
     if (IsVisible(this, lowerBound, upperBound)) {
@@ -514,11 +612,20 @@ s32 RideAnimal::Draw(u32) {
 
 s32 RideAnimal::Receive(ItemMessage* event) {
     s32 result;
+#ifdef AWL_HOST
+    AnimalMessage* message = reinterpret_cast<AnimalMessage*>(event);
+    s32 initial = HandleAnimalLifecycleEvent(this, message, data->id);
+#else
     s32 initial = HandleAnimalLifecycleEvent(this, event, data->id);
+#endif
     if (initial != 3) {
         return initial;
     }
+#ifdef AWL_HOST
+    result = HandleAnimalPlacementEvent(this, message, data->id);
+#else
     result = HandleAnimalPlacementEvent(this, event, data->id);
+#endif
     if (result != 3) {
         if (event->kind == 0x22) {
             SetState(9);
@@ -543,24 +650,38 @@ void RideAnimal::Move() {
     Vec step;
     CopyPosition(step, direction);
     PSVECScale(&step, &step, speed / 30.0f);
+#ifdef AWL_HOST
+    view->field3D8 = speed;
+#else
     view->speed = speed;
+#endif
     Vec* current = &position;
     PSVECAdd(current, &step, &next);
     linked.Move(&next, current, &next);
     SetActorPosition(*this, &next);
     UpdateSlope();
     CopyPosition(next, *current);
+#ifdef AWL_HOST
+    CopyPosition(view->start, next);
+    RidingCamera* const camera = gFieldView;
+    camera->settings.position = next;
+#else
     CopyPosition(view->position, next);
     RidingCamera* const camera = gFieldView;
     camera->position = next;
+#endif
     StartFieldCameraYawTransition(camera, 3.1415927f + static_cast<f32>(atan2(direction.x, direction.z)));
     RefreshFieldCameraPlane(camera);
     AdjustFieldCameraForTerrain(camera);
     if (padCopyStatus[2] & 0x01000000) {
         f32 angle = atan2(-direction.x, -direction.z);
+#ifdef AWL_HOST
+        camera->SetYaw(angle);
+#else
         if (camera->active) {
             camera->angle = angle;
         }
+#endif
     }
     UpdateFieldCameraPointPlane(camera, &next);
 }
@@ -593,11 +714,11 @@ void RideAnimal::Pause() {
 
 extern "C" {
 s32 SendActorMessage(ItemMessage*);
-s32 ChooseHorseCommandWhileMoving(AnimalData*, const Vec*, const Vec*, s32, u8, u8, s32);
-u8 ShouldResumeHorseMovement(AnimalData*);
-s32 ChooseRoamingHorseMotion(AnimalData*);
-void RollHorseRestDuration(AnimalData*);
-void CopyHorseActionPreset(AnimalData*, AnimalAction*, s32);
+s32 ChooseHorseCommandWhileMoving(RideRecord*, const Vec*, const Vec*, s32, u8, u8, s32);
+u8 ShouldResumeHorseMovement(RideRecord*);
+s32 ChooseRoamingHorseMotion(RideRecord*);
+void RollHorseRestDuration(RideRecord*);
+void CopyHorseActionPreset(RideRecord*, AnimalAction*, s32);
 struct ItemGroups;
 extern ItemGroups* gItemGroups;
 u8 FindNearestActorTarget(ItemGroups*, s32*, s32*, void*, Vec*, Vec*, s32*, s32, u32, const Vec*, const Vec*,
@@ -620,7 +741,7 @@ void ResolveHorseTravelAction(RideAnimal* self) {
     }
 
     AnimalSave* save = gSaveGame;
-    AnimalData* animal = self->data;
+    RideRecord* animal = self->data;
     if (!animal->movement.arrived) {
         s32 mode = animal->movement.mode;
         switch (mode) {
@@ -644,7 +765,11 @@ void ResolveHorseTravelAction(RideAnimal* self) {
         stall = static_cast<s8>(animal->movement.stall);
         goto feed;
     case 13:
+#ifdef AWL_HOST
+        stall = GetEventBarn(save)->Find(animal->id);
+#else
         stall = save->barn.Find(animal->id);
+#endif
     feed:
         if (TryTakeBarnFeed(self, &self->feedId, &self->item, self->id, stall)) {
             self->SetState(5);
@@ -694,15 +819,21 @@ void ResolveHorseTravelAction(RideAnimal* self) {
 
 extern "C" {
 void SpawnAnimalMedicineEffect(RideAnimal*, s32, const Vec*, const Vec*);
-void ApplyHorseMedicine(AnimalData*, AnimalAction*);
-u8 CanHorseReactToShownItem(AnimalData*, s32);
+void ApplyHorseMedicine(RideRecord*, AnimalAction*);
+u8 CanHorseReactToShownItem(RideRecord*, s32);
 s32 GetAnimalItemReaction(const ItemInfo**, s32);
-void SetHorseAnnoyanceReaction(AnimalData*, AnimalAction*, s32);
-u8 CanHandFeedHorse(AnimalData*, s32);
-u8 ShouldHorseApproachPlayer(AnimalData*, const Vec*, const Vec*);
+void SetHorseAnnoyanceReaction(RideRecord*, AnimalAction*, s32);
+u8 CanHandFeedHorse(RideRecord*, s32);
+u8 ShouldHorseApproachPlayer(RideRecord*, const Vec*, const Vec*);
 
 static inline void SetRequest(RideAnimal* self, LivestockGuideRequest request) {
+#ifdef AWL_HOST
+    self->guide.position = request.position;
+    self->guide.direction = request.direction;
+    self->guide.mode = request.mode;
+#else
     SetLivestockGuideRequest(&self->guide.request, &request);
+#endif
 }
 
 s32 HandleHorseInteraction(RideAnimal* self, const ItemMessage* event) {
@@ -925,7 +1056,11 @@ void RideAnimal::Command(s32 command) {
         state = next;
         UpdateSavedHorseStateFlag(this);
     }
+#ifdef AWL_HOST
+    SetAnimationEventTrack(&transform, NULL);
+#else
     SetAnimationEventTrack(model->transform, 0);
+#endif
     (this->*rideActions[state].enter)(action);
 }
 
@@ -934,7 +1069,11 @@ s32 RideAnimal::NextState() {
     return (this->*rideActions[state].enter)(27);
 }
 
+#ifdef AWL_HOST
+s32 RideAnimal::CheckPosition(s32 area, Vec* point) {
+#else
 s32 RideAnimal::MoveTo(s32 area, Vec* point) {
+#endif
     s32 oldRoom;
     Vec* current = &position;
     oldRoom = room;
@@ -944,4 +1083,6 @@ s32 RideAnimal::MoveTo(s32 area, Vec* point) {
     return 1;
 }
 
+#ifndef AWL_HOST
 inline AnimalActor::~AnimalActor() {}
+#endif

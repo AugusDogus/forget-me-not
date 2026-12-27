@@ -17,7 +17,11 @@ void SetLightDistanceAttenuation(Light* light, GXDistAttnFn attenuation, f32 dis
     GXInitLightDistAttn(&light->object, distance, brightness, attenuation);
 }
 
+#ifdef AWL_HOST
+void SetLightColor(Light* light, const GXColor* color) {
+#else
 void SetLightColor(Light* light, GXColor* color) {
+#endif
     light->color.r = color->r;
     light->color.g = color->g;
     light->color.b = color->b;

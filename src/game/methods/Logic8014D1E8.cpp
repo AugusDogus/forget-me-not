@@ -4,6 +4,10 @@
 #include "game/SoundPlayback.h"
 #include "game/Task.h"
 #include "game/VectorMath.h"
+#ifdef AWL_HOST
+#include "game/RingBuffer.h"
+#include <new>
+#endif
 
 inline void SoundKey::Play() {
     switch (type) {
@@ -80,7 +84,11 @@ inline void SoundLevel::Reset() {
 extern "C" {
 SoundLevel daytimeMapVolume, residentMapSoundAttenuation;
 u8 lbl_802FC488[0xC];
+#ifdef AWL_HOST
+RingBuffer mapSoundPool[1];
+#else
 u8 mapSoundPool[0x24];
+#endif
 extern Task8014E150* gMapSoundListener;
 
 u32 mapRecordTrackCode;
@@ -357,15 +365,34 @@ extern "C" f32 GetMapSoundRoomVolume(const MapSound* self, s32 room) {
     return 0.0f;
 }
 
-inline void MapSound::operator delete(void* p) {
+#ifndef AWL_HOST
+inline
+#endif
+void MapSound::operator delete(void* p) {
     FreeRingBufferSlot(mapSoundPool, p);
 }
 
-inline MapSound::~MapSound() {}
+#ifndef AWL_HOST
+inline
+#endif
+MapSound::~MapSound() {}
 
 Task8014E150::Task8014E150() : Singleton<Task8014E150, &gMapSoundListener>(this) {
     enabled = false;
 }
+
+#ifdef AWL_HOST
+extern "C" MapSound* ConstructMapSound(MapSound* storage) {
+    return ::new (storage) MapSound;
+}
+
+extern "C" void AwlCreateSoundListener(const char* source, int line) {
+    new (source, line) Task8014E150;
+}
+
+extern "C" s32 LateUpdateMapSoundListener(Task8014E150*, u32);
+s32 Task8014E150::LateUpdate(u32 events) { return LateUpdateMapSoundListener(this, events); }
+#endif
 
 Task8014E150::~Task8014E150() {
     ShutdownMapSoundListener(this);

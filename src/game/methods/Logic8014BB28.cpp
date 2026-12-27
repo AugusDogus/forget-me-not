@@ -1,5 +1,9 @@
 #include "game/MapWorld.h"
+#ifdef AWL_HOST
+#include "game/SoundPlayback.h"
+#else
 #include "game/Field.h"
+#endif
 
 struct AnimationEvent;
 
@@ -101,12 +105,14 @@ struct SoundVoice;
 
 extern "C" {
 extern ActorLocations* gSaveGame;
-extern void* gSoundManager;
 extern void* gIconManager;
 extern EffectManager* gEffectManager;
+#ifndef AWL_HOST
+extern void* gSoundManager;
 u32 PlaySoundEffect(void*, u16, u32);
 SoundVoice* FindNextSoundEffectVoice(void*, u16, SoundVoice*);
 u8 ReleaseSoundEffectVoice(SoundVoice*);
+#endif
 void CreateEffectOnJoint(EffectManager*, s32, void*, u32, Vec*, Vec*, f32);
 void CreateWorldEffect(EffectManager*, s32, Vec*, Vec*, Vec*, Vec*, f32);
 s32 PlayGroundStep(AnimationPlayer*, u8);
@@ -124,7 +130,11 @@ void DispatchAnimationFrameEvents(AnimationPlayer* self, EventFrame* frame) {
             PlaySoundEffect(gSoundManager, event->sound, 0);
             break;
         case 1: {
+#ifdef AWL_HOST
+            SoundVoice* voice = FindNextSoundEffectVoice(gSoundManager->voices, event->sound, NULL);
+#else
             SoundVoice* voice = FindNextSoundEffectVoice(Field<void*>(gSoundManager, 0x54), event->sound, NULL);
+#endif
             if (voice)
                 ReleaseSoundEffectVoice(voice);
             break;

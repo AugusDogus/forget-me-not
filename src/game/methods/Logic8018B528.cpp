@@ -1,6 +1,10 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "game/RouteSearch.h"
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 void ApplyMonoStreamMix(void*);
 
 void SetAllStreamChannelVolumes(u8* self, u8 volume) {
@@ -17,7 +21,15 @@ void EnableStreamLooping(u8* self) {
         Field<bool>(Field<void*>(node, 0xC), 0x9C) = true;
     }
 }
+#endif
 
+#ifdef AWL_HOST
+f32 SumRoutePathCosts(RouteQueue* self, u32 start) {
+    f32 total = 0.0f;
+    for (u32 index = start; index < self->count; ++index) total += self->At(index).cost;
+    return total;
+}
+#else
 const void* GetPathEntry(void*, u32);
 
 f32 SumRoutePathCosts(void* self, u32 start) {
@@ -27,4 +39,5 @@ f32 SumRoutePathCosts(void* self, u32 start) {
     }
     return total;
 }
+#endif
 }

@@ -3,7 +3,11 @@
 
 #include "game/State.h"
 
+#ifdef AWL_HOST
+struct ObjectSyosakuState {
+#else
 struct ObjectSyosakuState : StateObject<0x1364> {
+#endif
     s32 RestorePlayerHeldDisplay();
     s32 UpdatePlayerDisplayExpression(StateEvent*);
     s32 CheckPlayerIdleTransition(StateEvent*);

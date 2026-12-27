@@ -20,6 +20,9 @@ struct Shader {
     virtual void Restore() = 0;
 };
 
+#ifdef AWL_HOST
+#include "sdk/water.h"
+#else
 struct ShaderEffect {
     virtual ~ShaderEffect() {}
 
@@ -43,6 +46,7 @@ struct FadeEffect : ShaderEffect {
 FadeEffect::FadeEffect(Shader* shader) {
     this->shader = shader;
 }
+#endif
 
 static inline f32 FadeAlpha(s32 t) {
     if (t < 30)
@@ -75,6 +79,9 @@ void FadeEffect::Apply() {
     SetFadeColor(color);
 }
 
+#ifdef AWL_HOST
+#include "sdk/shadow_receiver.h"
+#else
 struct ShaderTileEdge : Shader {
     ShaderTileEdge();
     virtual ~ShaderTileEdge();
@@ -99,6 +106,7 @@ struct ShaderReceiver : Shader {
     u8 alphaOnly, tileEdge;
     ShaderTileEdge* edge;
 };
+#endif
 
 ShaderReceiver::~ShaderReceiver() {
     Release();

@@ -5,13 +5,21 @@
 
 extern "C" {
 static inline void ChangeBoardState(BoardSearchState* self, s32 state) {
+#ifdef AWL_HOST
+    self->previous = self->state;
+#else
     Field<s32>(self, 0x50) = self->state;
+#endif
     self->state = state;
     (self->*miniStates8037E2B8Table[self->state].enter)();
 }
 
 void AdvanceBoardSearchPhase(BoardSearchState* self) {
+#ifdef AWL_HOST
+    switch (self->previous) {
+#else
     switch (Field<s32>(self, 0x50)) {
+#endif
     case 8:
         ChangeBoardState(self, 2);
         break;

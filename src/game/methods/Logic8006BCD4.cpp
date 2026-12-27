@@ -41,6 +41,132 @@ extern const ActionData defaultResidentActionData;
 void UpdateResidentActionEffects(void*, s32, s32);
 }
 
+#ifdef AWL_HOST
+#include "game/ResidentRoomChange.h"
+
+extern "C" {
+extern const u8 residentClimbMotions[3];
+extern Vec lbl_8024F32C;
+const Vec* UpdateTurnDirection(void*);
+void PlayResidentStateMotionAtSpeed(Resident*, s32, s32, f32);
+void PlayResidentIndexedMotion(Resident*, s32, s32);
+}
+
+bool ResidentRoomChange::BeginFrame(u32 flags) {
+    if (flags & 0x800) {
+        ActionEntryData value = emptyResidentActionEvent;
+        value.entry.flag = 0;
+        value.entry.data = defaultResidentActionData;
+        ActionArgs args(value);
+        ReplaceResidentAction(16, resident->priorityStorage, resident, &args);
+        return true;
+    }
+    UpdateResidentActionEffects(resident, flags, -1);
+    if (state == Waiting && (flags & 0x600)) state = Complete;
+    return false;
+}
+
+void ResidentRoomChange::StartWalk() {
+    state = Walking;
+    const f32 speed = ActorSpeed(resident->id).Get();
+    SetWaypointPathData(&path, points, 2, speed);
+    StartWaypointPath(&path, &resident->position);
+    PlayResidentStateMotionAtSpeed(resident, 1, 0, speed);
+}
+
+void ResidentRoomChange::StartClimb() {
+    const s32 index = resident->id == 22 ? 0 : resident->id == 23 ? 1 : 2;
+    PlayResidentIndexedMotion(resident, residentClimbMotions[index], 0);
+}
+
+void ResidentRoomChange::StepMovement() {
+    if (state == Walking) {
+        AdvanceWaypointPath(&path, 1);
+        SetResidentPosition(resident, path.position, false);
+        SetResidentHeading(resident, *GetWaypointPathHeading(&path));
+        if (IsWaypointPathFinished(&path)) state = Closing;
+    } else if (state == Ascending || state == Descending) {
+        const bool ascending = state == Ascending;
+        Vec position = resident->position;
+        position.y += ascending ? 0.1f : -0.1f;
+        if (ascending ? position.y > points[1].y : position.y < points[1].y) {
+            if (type == Entering) position = points[1];
+            else position.y = points[1].y;
+            if (ascending == (type == Entering)) PlayResidentStateMotion(resident, 0, 0);
+            state = Closing;
+        }
+        SetResidentPosition(resident, position, false);
+    }
+}
+
+extern "C" bool UpdateResidentRoomExit(ResidentRoomExit* self, u32 flags) {
+    if (self->BeginFrame(flags)) return true;
+    Resident* actor = self->resident;
+    if (self->state != ResidentRoomChange::Waiting) {
+        self->StepMovement();
+        return false;
+    }
+    SetResidentHeading(actor, *UpdateTurnDirection(&self->facing));
+    if (self->time > *gClock) return false;
+
+    const s32 target = self->action.target;
+    Vec* points = self->points;
+    if (target == 13 || target == 81) {
+        self->state = target == 13 ? ResidentRoomChange::Ascending : ResidentRoomChange::Descending;
+        points[0] = target == 13 ? actor->position : lbl_8024F32C;
+        points[1] = points[0];
+        points[1].y += target == 13 ? 2.3f : -2.0f;
+        actor->flags[3].Set();
+        SetResidentPosition(actor, points[0], true);
+        self->StartClimb();
+    } else {
+        const MapChangePoint other(MapChangePoint(target).record->link);
+        points[0] = actor->position;
+        Vec direction = other.record->direction;
+        PSVECScale(&direction, &direction, target == 92 ? -1.0f : -2.0f);
+        PSVECAdd(&points[0], &direction, &points[1]);
+        points[0].y = points[1].y = 1.0f;
+        self->StartWalk();
+    }
+    return false;
+}
+
+bool ResidentRoomChange::ProcessDoorEvents(u32 flags) {
+    if (state == Opening) {
+        if (flags & 0x600) {
+            state = Complete;
+            return false;
+        }
+        switch (Send(0x2E)) {
+        case 0:
+        case 1:
+            state = Waiting;
+            time = *gClock;
+            time.AddSeconds(90);
+            if (type == Entering) resident->flags[2].value = 0;
+            return true;
+        case 4:
+            if (type == Entering) SetResidentPosition(resident, points[1], true);
+            state = Complete;
+            return true;
+        }
+    } else if (state == Closing) {
+        CloseDoor();
+        state = Complete;
+    }
+    return false;
+}
+
+extern "C" bool ProcessResidentRoomExitEvents(ResidentRoomExit* self, u32 flags) {
+    return self->ProcessDoorEvents(flags);
+}
+
+Class_802A95D0::~Class_802A95D0() {
+    resident->flags[2].value = 0;
+    resident->flags[3].value = 0;
+    PlayResidentStateMotion(resident, 0, 0);
+}
+#else
 static inline bool ChangeAction(void* self, u32 flags) {
     ActionEntryData value = emptyResidentActionEvent;
     value.entry.flag = 0;
@@ -267,3 +393,4 @@ Class_802A95D0::~Class_802A95D0() {
     Field<PriorityMask>(resident, 0x15C)[3].value = 0;
     PlayResidentStateMotion(resident, 0, 0);
 }
+#endif

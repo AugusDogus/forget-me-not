@@ -1,20 +1,23 @@
+#ifdef AWL_HOST
+#include "game/RideAnimal.h"
+#else
 #include "game/AnimalAction.h"
 #include "game/AnimalMovement.h"
 #include "game/Directions.h"
 
 namespace {
-struct AnimalData : AnimalType {
+struct Horse : AnimalType {
     AnimalMovement movement;
 };
 
-struct AnimalController {
+struct RideAnimal {
     u8 field00[0x4C];
     Vec position;
     Vec direction;
     s32 room;
     u8 field68[0x68];
-    AnimalData* animal;
-    s32 mode;
+    Horse* data;
+    s32 state;
     u8* model;
     u8 fieldDC[0x11C];
     Vec velocity;
@@ -23,7 +26,7 @@ struct AnimalController {
     LivestockGuide guide;
 
     s32 Kind() const {
-        return animal->kind;
+        return data->kind;
     }
 };
 
@@ -32,50 +35,56 @@ struct AnimalSave {
     Vec positions[65];
 };
 } // namespace
+#endif
 
 extern "C" {
+#ifdef AWL_HOST
+void PlayHorseActionMotion(AnimalModel*, s32, u8);
+void PlayHorseActionMotionAtSpeed(AnimalModel*, s32, u8, f32);
+#else
 extern AnimalSave* gSaveGame;
 f32 GetLivestockModelScale(s32);
 void PlayHorseActionMotion(void*, s32, u8);
 void PlayHorseActionMotionAtSpeed(void*, s32, u8, f32);
 void SetLivestockModelTextureFrame(void*, s32, s32);
+#endif
 s32 SelectLivestockGuideMotion(const LivestockGuide*, s32, s32, s32);
-void SetHorseState(AnimalController*, s32);
+void SetHorseState(RideAnimal*, s32);
 
 static inline f32 WalkRate(f32 speed, s32 kind) {
     return 30.0f * speed / (1.5f * GetLivestockModelScale(kind));
 }
 
-static inline void PlayWalk(AnimalController* self) {
-    f32 rate = WalkRate(self->animal->movement.speed, self->Kind());
-    PlayHorseActionMotionAtSpeed(self->model, 1, self->animal->Sick(), rate);
+static inline void PlayWalk(RideAnimal* self) {
+    f32 rate = WalkRate(self->data->movement.speed, self->Kind());
+    PlayHorseActionMotionAtSpeed(self->model, 1, self->data->Sick(), rate);
 }
 
-void ResumeRideAnimal(AnimalController* self) {
+void ResumeRideAnimal(RideAnimal* self) {
     self->velocity = origin;
-    if (self->mode == 0) {
+    if (self->state == 0) {
         PlayWalk(self);
-    } else if (self->mode == 10) {
+    } else if (self->state == 10) {
         SetHorseState(self, 13);
-    } else if (self->mode == 11) {
-        PlayHorseActionMotion(self->model, 24, self->animal->Sick());
-    } else if (self->mode == 12) {
-        PlayHorseActionMotion(self->model, 14, self->animal->Sick());
+    } else if (self->state == 11) {
+        PlayHorseActionMotion(self->model, 24, self->data->Sick());
+    } else if (self->state == 12) {
+        PlayHorseActionMotion(self->model, 14, self->data->Sick());
     }
 }
 
-void BeginHorseRoaming(AnimalController* self) {
-    SetLivestockModelTextureFrame(self->model, self->animal->kind, 0);
+void BeginHorseRoaming(RideAnimal* self) {
+    SetLivestockModelTextureFrame(self->model, self->data->kind, 0);
     PlayWalk(self);
-    AnimalMovement* movement = &self->animal->movement;
+    AnimalMovement* movement = &self->data->movement;
     if (movement->arrived) {
         ResetAnimalMovement(movement);
-        ChooseAnimalWanderTarget(&self->animal->movement, self->room, &self->position, &self->direction);
+        ChooseAnimalWanderTarget(&self->data->movement, self->room, &self->position, &self->direction);
     }
 }
 
-void BeginHorsePlayerApproach(AnimalController* self) {
-    SetLivestockModelTextureFrame(self->model, self->animal->kind, 0);
+void BeginHorsePlayerApproach(RideAnimal* self) {
+    SetLivestockModelTextureFrame(self->model, self->data->kind, 0);
     PlayWalk(self);
     Vec* current = &self->position;
     Vec target = gSaveGame->positions[0];
@@ -95,13 +104,13 @@ void BeginHorsePlayerApproach(AnimalController* self) {
         PSVECScale(&back, &back, 1.5f);
         PSVECAdd(&back, &target, &target);
     }
-    SetAnimalPointTarget(&self->animal->movement, &target, self->room, &from);
+    SetAnimalPointTarget(&self->data->movement, &target, self->room, &from);
 }
 
-void StartGuidingHorse(AnimalController* self) {
-    f32 rate = WalkRate(self->animal->movement.speed, self->Kind());
+void StartGuidingHorse(RideAnimal* self) {
+    f32 rate = WalkRate(self->data->movement.speed, self->Kind());
     PlayHorseActionMotionAtSpeed(self->model, SelectLivestockGuideMotion(&self->guide, 0, 1, 14),
-                                 self->animal->Sick(), rate);
-    ResetAnimalMovement(&self->animal->movement);
+                                 self->data->Sick(), rate);
+    ResetAnimalMovement(&self->data->movement);
 }
 }

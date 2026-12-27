@@ -1,3 +1,45 @@
+#ifdef AWL_HOST
+#include "game/FrameEvents.h"
+#include "wlp1/ShopTabs.h"
+
+extern "C" {
+MenuTextBuffer* CopyConsoleYearLabel(MenuTextBuffer*, u16);
+void CopyMenuLabelText(MenuTextLabel*, const MenuTextBuffer*);
+void SetMenuSeasonLabelColors(CounterLabel*, u32, u32);
+void SetMenuSeasonLabel(CounterLabel*, s32);
+void SetMenuDayNumberColors(SplitLabel*, u32, u32);
+void SetMenuDaySuffixColors(SplitLabel*, u32, u32);
+void SetMenuDayLabel(SplitLabel*, u16);
+}
+
+static void SetSeason(CounterLabel& label, u32 position, s32 season) {
+    Register::Place(label, position);
+    SetMenuSeasonLabelColors(&label, labelWhite, labelBlack);
+    SetMenuSeasonLabel(&label, season);
+}
+
+extern "C" void ShowDailyRegisterTab(ShopMenu* self) {
+    self->Find(32)->widget = NULL;
+    self->Find(33)->widget = &self->dayLabel;
+    SetSeason(self->seasonLabel, 11, gClock->Season());
+    Register::Place(self->dayLabel, 12);
+    SetMenuDayNumberColors(&self->dayLabel, labelWhite, labelBlack);
+    SetMenuDaySuffixColors(&self->dayLabel, labelWhite, labelBlack);
+    SetMenuDayLabel(&self->dayLabel, self->day);
+    Register::RefreshTab(self, Register::Daily);
+}
+
+extern "C" void ShowSeasonalRegisterTab(ShopMenu* self) {
+    self->Find(32)->widget = &self->yearLabel;
+    self->Find(33)->widget = &self->seasonLabel;
+    TemporaryMenuText text;
+    CopyMenuLabelText(&self->yearLabel, CopyConsoleYearLabel(&text, self->year));
+    const Point position = Register::Position(9);
+    self->yearLabel.SetPosition(&position);
+    SetSeason(self->seasonLabel, 10, self->season);
+    Register::RefreshTab(self, Register::Seasonal);
+}
+#else
 #include "game/Directions.h"
 #include "game/Field.h"
 #include "game/FrameEvents.h"
@@ -148,3 +190,4 @@ extern "C" void ShowSeasonalRegisterTab(u8* self) {
     RefreshInventory(self, 1);
     DestroyTemporaryTextBuffer(&text, -1);
 }
+#endif

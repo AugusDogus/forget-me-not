@@ -4,6 +4,13 @@
 #include "game/ResidentAction.h"
 #include "game/RoomActors.h"
 
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+#include "game/ResidentBehavior.h"
+typedef FieldStateEvent ResidentCommand;
+typedef ResidentMode ResidentActionState;
+struct ResidentRouteTask : ResidentTask {
+#else
 struct ResidentCommand;
 
 struct ResidentActionState {
@@ -17,13 +24,18 @@ struct ResidentActionState {
 struct ResidentRouteTask {
     u8 data[8];
     Resident* resident;
+#endif
     u32 timer;
     u32 threshold;
     u32 reset;
 };
 
 static inline ResidentActionState& Action(Resident* resident) {
+#ifdef AWL_HOST
+    return *GetResidentBehavior(resident);
+#else
     return Field<ResidentActionState>(resident, 0x198);
+#endif
 }
 
 extern "C" {
@@ -40,12 +52,20 @@ ResidentAction* GetResidentSecondaryAction(Resident*);
 u8 TestActiveResidentAction(ResidentActionState*);
 u8 IsActiveResidentActionReady(ResidentActionState*);
 u8 IsActiveResidentActionBusy(ResidentActionState*);
+#ifdef AWL_HOST
+s16 SetResidentLocation(ResidentSave*, s16);
+#else
 s16 SetResidentLocation(ResidentSave*, s32);
+#endif
 s16 SetPreviousResidentLocation(ResidentSave*, s16);
 extern GameTime* gClockAlias;
 
 s32 CheckResidentRouteProgress(ResidentRouteTask* self, u32 events) {
+#ifdef AWL_HOST
+    if (!self->Mode().Change(events) && !(events & 0x800)) {
+#else
     if (!Action(self->resident).Finish() && !(events & 0x800)) {
+#endif
         if (TestActiveResidentAction(&Action(self->resident))) {
             if (IsActiveResidentActionReady(&Action(self->resident))) {
                 AdvanceResidentSchedule(self->resident, ChooseUnscheduledResidentLocation(self->resident));
@@ -60,6 +80,9 @@ s32 CheckResidentRouteProgress(ResidentRouteTask* self, u32 events) {
                     SetPreviousResidentLocation(save, save->location);
                     SetResidentLocation(save, location);
                     ChangeResidentActivity(self->resident, 6);
+#ifdef AWL_HOST
+                    return 0;
+#endif
                 }
             }
             self->timer = self->reset;

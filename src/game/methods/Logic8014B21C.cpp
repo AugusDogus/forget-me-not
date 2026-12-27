@@ -5,6 +5,10 @@
 #include "game/FileManager.h"
 #include "game/Geometry.h"
 #include "game/Memory.h"
+#ifdef AWL_HOST
+#include "game/Camera.h"
+#include "game/SaveGame.h"
+#endif
 
 extern "C" bool MatchesYoungCattleLocation(void*, s32 kind) {
     return kind == 2 || kind == 3 || kind == 8 || kind == 9 || kind == 14 || kind == 15 ||
@@ -29,7 +33,12 @@ struct VariantTable {
 };
 
 extern "C" s32 GetModelVariantId(VariantTable* self, s32 id, s32 variation) {
+#ifdef AWL_HOST
+    // The first bit on disc is the most significant bit of the first byte.
+    if (!(self->entries[id].variants[0] & 0x80))
+#else
     if (!self->entries[id].flags.active)
+#endif
         return id;
     return !variation ? id : self->entries[id].variants[variation];
 }
@@ -48,15 +57,24 @@ struct TerrainPart : Task {
     Vec position;
     GplInstance* instance;
     GplResource* resource;
+#ifdef AWL_HOST
+    Bounds bounds;
+#else
     u8 bounds[sizeof(Bounds)];
+#endif
     u32 field7C;
 
     TerrainPart(const char* path) : instance(NULL), resource(NULL) {
         LoadGpl(&resource, path);
         CreateDisplayObject(&instance, resource, 0, NULL);
         const TerrainGeometry& geometry = Field<TerrainGeometry>(resource->Aux(), 0);
+#ifdef AWL_HOST
+        bounds.Set(geometry.minimum.x, geometry.minimum.y, geometry.minimum.z,
+                   geometry.maximum.x, geometry.maximum.y, geometry.maximum.z);
+#else
         Field<Bounds>(bounds, 0).Set(geometry.minimum.x, geometry.minimum.y, geometry.minimum.z,
                                      geometry.maximum.x, geometry.maximum.y, geometry.maximum.z);
+#endif
         position.x = 0.0f;
         position.y = 0.0f;
         position.z = 0.0f;
@@ -117,13 +135,16 @@ static const char* alternateParts[32] = {
 };
 
 extern "C" {
+#ifndef AWL_HOST
 struct TerrainSave;
 extern TerrainSave* gSaveGame;
+#endif
 TexturePalette* GetMapGroundPalette();
 void LoadTerrainParts(TerrainManager*, u8);
 void ReleaseTerrainParts(TerrainManager*);
 }
 
+#ifndef AWL_HOST
 struct TerrainSave : Singleton<TerrainSave, &gSaveGame> {
     u8 data[0x299A4];
     u8 alternate;
@@ -133,8 +154,14 @@ struct TerrainSave : Singleton<TerrainSave, &gSaveGame> {
     }
 };
 
+#endif
+
 TerrainManager::TerrainManager() : parts(NULL), palette(NULL) {
+#ifdef AWL_HOST
+    LoadTerrainParts(this, gSaveGame->facility0);
+#else
     LoadTerrainParts(this, TerrainSave::Instance()->Alternate());
+#endif
 }
 
 TerrainManager::~TerrainManager() {
@@ -190,3 +217,29 @@ void TerrainManager::Bind() {
     if (bottom)
         bottom->resource->Bind(palette);
 }
+
+#ifdef AWL_HOST
+struct OcclusionManager;
+extern OcclusionManager* gOcclusionManager;
+extern "C" bool AreBoundsInFrustum(OcclusionManager*, const Bounds*);
+extern "C" void BeginShadowShader(s32);
+extern "C" void EndShadowShader();
+
+s32 TerrainPart::Draw(u32) {
+    if (!AreBoundsInFrustum(gOcclusionManager, &bounds)) {
+        return 0;
+    }
+    BeginShadowShader(3);
+    instance->Draw(gCamera->View(), 0);
+    EndShadowShader();
+    return 0;
+}
+
+void TerrainManager::Unbind() {
+    palette = NULL;
+}
+
+extern "C" Task* AwlCreateTerrainManager(const char* file, int line) {
+    return new (file, line) TerrainManager;
+}
+#endif

@@ -378,7 +378,11 @@ s32 ObjectFarm::FinishFoliageCropHarvest(StateEvent*) {
     ClearFarmAction(this);
     {
         CropPattern pattern;
+#ifdef AWL_HOST
+        (visual.*visual.handlers->setFruit)(pattern);
+#else
         (visual.*callbacks->apply)(&pattern);
+#endif
     }
     GetCropActorSave(this)->Assign(2, false);
     return 1;

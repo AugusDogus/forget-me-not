@@ -17,6 +17,12 @@ struct MenuCaption {
     u8 data[0x98];
 };
 
+#ifdef AWL_HOST
+#include "wlp1/CardConsole.h"
+namespace CardConsole {
+typedef CardChannelWidget Channel;
+}
+#else
 namespace CardConsole {
 struct Dialog {
     u8 field00[0xC];
@@ -62,7 +68,11 @@ struct Menu : Task {
     s32 total;
 };
 } // namespace CardConsole
+#endif
 
+#ifdef AWL_HOST
+#include "wlp1/SystemScreens.h"
+#else
 namespace TitleScreen {
 struct Screen : Task {
     ConsoleItem logo;
@@ -93,13 +103,18 @@ struct Screen : Task {
     ConsoleMovie::Transition next;
 };
 } // namespace ConsoleLogo
+#endif
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#else
 namespace ConsoleDream {
 struct SaveData {
     u8 field00[0x11C9C];
     GameTime wake;
 };
 } // namespace ConsoleDream
+#endif
 
 extern "C" {
 void __dl__FPv(void*);
@@ -140,14 +155,25 @@ extern const u32 lbl_2_data_3410[];
 extern AgcKeys<19> saveLoadFrameKeys;
 extern FileManager* gFilesAlias;
 extern DialogTask* gDialogTask;
+#ifndef AWL_HOST
 extern ConsoleDream::SaveData* gSaveGame;
+#endif
 extern SoundManager* gSoundManager;
 extern GameTime* gClockAlias;
 
 s32 LoadCardMenuSaveSlot(CardConsole::Menu* self) {
     UnblockSystemReset();
     ReadSaveFileHeader(self->file);
+#ifdef AWL_HOST
+    if (!LoadSaveSlotData(self->file, self->slot)) {
+        // Use the same damaged-file dialog as VerifyCardMenuFile.
+        self->dialog->Close();
+        self->dialog->Show(0x2B, 0, 0);
+        return 0x2F;
+    }
+#else
     LoadSaveSlotData(self->file, self->slot);
+#endif
     return 0x22;
 }
 
@@ -212,6 +238,7 @@ void OpenCardMenuDialog(CardConsole::Menu* self, u32 message, s32 mode, s32 stat
     self->dialog->state = state;
 }
 
+#ifndef AWL_HOST
 CardConsole::Slot* ConstructCardMenuSlot(CardConsole::Slot* self) {
     ConstructConsoleItem(&self->panel, NULL, 0, 0, 0, NULL);
     ConstructMenuLabel(&self->player, 1);
@@ -240,6 +267,8 @@ CardConsole::Channel* DestroyCardMenuChannel(CardConsole::Channel* self, s16 del
     return self;
 }
 
+#endif
+
 void InitializeCardMenuAtlas() {
     RegisterConsoleModuleDestructor(ConstructAgcResource(&saveLoadGraphics), &DestroyConsoleAgc,
                                     &lbl_2_bss_3B4);
@@ -247,9 +276,16 @@ void InitializeCardMenuAtlas() {
 
 void LoadTitleScreenAssets() {
     if (!titleHeader) {
+#ifdef AWL_HOST
+        titleHeader = static_cast<AgcHeader*>(gFiles->Load("title.agc"));
+        titleTextures = static_cast<TexturePalette*>(gFiles->Load("title.tpl"));
+        titleTextures->Unpack();
+        lbl_2_bss_3EC.Set(titleHeader, titleTextures);
+#else
         titleHeader = static_cast<AgcHeader*>(LoadManagedFile(gFilesAlias, "title.agc"));
         LoadDisplayTexturePalette(&titleTextures, "title.tpl");
         SetAgcResources(&lbl_2_bss_3EC, titleHeader, titleTextures);
+#endif
     }
 }
 
@@ -300,7 +336,11 @@ void RoundDreamClockUpToMinute(ConsoleDream::Sleep*) {
 }
 
 void SetDreamWakeMinute(ConsoleDream::Sleep*) {
+#ifdef AWL_HOST
+    wakeTime = gSaveGame->player.wakeTime;
+#else
     wakeTime = gSaveGame->wake;
+#endif
     AddGameTimeSeconds(&wakeTime, -GetGameTimeSecond(&wakeTime));
 }
 }

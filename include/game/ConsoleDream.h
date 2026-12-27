@@ -2,6 +2,9 @@
 #define GAME_CONSOLEDREAM_H
 
 #include "game/ConsoleMovie.h"
+#ifdef AWL_HOST
+#include "game/Scene.h"
+#endif
 
 namespace ConsoleDream {
 struct Sleep {
@@ -9,6 +12,9 @@ struct Sleep {
     ~Sleep();
 };
 
+#ifdef AWL_HOST
+typedef ::Scene SceneBase;
+#else
 struct SceneBase {
     u8 data[0x14];
     explicit SceneBase(s32);
@@ -17,6 +23,7 @@ struct SceneBase {
     virtual void BeginFrame(u32);
     virtual void EndFrame(u32);
 };
+#endif
 
 struct Scene : SceneBase {
     Scene(s32 id, s32 mode);

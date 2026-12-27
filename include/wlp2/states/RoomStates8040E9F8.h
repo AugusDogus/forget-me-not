@@ -3,7 +3,32 @@
 
 #include "game/State.h"
 
+#ifdef AWL_HOST
+#include "game/GameTime.h"
+#include "game/MotionPose.h"
+#include "game/ResidentSlot.h"
+#include "wlp2/RoomCollision.h"
+
+struct RoomStates8040E9F8 : PositionedActor, Task {
+    enum Slot { Left, Middle, Right };
+    enum Speaker { First = 0x21, Second, Third };
+
+    RoomStates8040E9F8(s32 actor, s32 objectId)
+        : PositionedActor(objectId, 1, 0), model(NULL), id(actor), slot(Left), state(0), previous(0),
+          hasGift(false), item(0), speaker(objectId), sender(-1), savedHeading(0) {}
+
+    ResidentSlot* model;
+    s32 id; // Model and save index. ActorId::id is the interaction target.
+    Slot slot;
+    s32 state, previous;
+    MotionPose path;
+    RoomCollision collision;
+    GameTime deadline;
+    bool hasGift;
+    s32 item, speaker, sender, savedHeading;
+#else
 struct RoomStates8040E9F8 : StateObject<0xCC> {
+#endif
     s32 BeginRoomCharacterDefaultIdle();
     s32 fn_3_1F9F8(StateEvent*);
     s32 CheckRoomCharacterDefaultIdleDeadline(StateEvent*);

@@ -5,6 +5,10 @@
 #include "game/SoundPlayback.h"
 #include "game/VectorMath.h"
 
+#ifdef AWL_HOST
+#include "game/RecordPlayer.h"
+#include "game/SaveGame.h"
+#else
 struct TrackSelection {
     u32 field00;
     s32 index;
@@ -15,6 +19,7 @@ struct ListenerLocations {
     u8 fields[0x29C78];
     Vec positions[65];
 };
+#endif
 
 inline void SoundLevel::Set(f32 amount) {
     value = amount;
@@ -58,11 +63,15 @@ inline void SoundLevel::Subtract(f32 amount) {
 }
 
 extern "C" {
+#ifdef AWL_HOST
+u16 GetSelectedRecordSong(const RecordPlayer*);
+#else
 extern TrackSelection** gRecordPlayer;
 extern ListenerLocations* gSaveGame;
+u16 GetSelectedRecordSong(TrackSelection**);
+#endif
 extern u32 lbl_803487E8, lbl_803487EC;
 extern f32 lbl_803487F0, lbl_803487F4, lbl_803487F8, lbl_803487FC;
-u16 GetSelectedRecordSong(TrackSelection**);
 MapSound* FindMapSoundByRegion(MapSoundListener*, s32);
 void AttachMapSound(MapSoundListener*, MapSound*);
 void DetachMapSound(MapSoundListener*, MapSound*);
@@ -98,9 +107,14 @@ void UpdateMapSoundListener(MapSoundListener* self) {
     ListNode<MapSound>* end;
     ListNode<MapSound>* link;
     Vec* listener = &self->listener;
+#ifdef AWL_HOST
+    u16 sound = GetSelectedRecordSong(gRecordPlayer);
+    bool selected = gRecordPlayer->selection->enabled && sound != 0xFFFF;
+#else
     TrackSelection** selection = gRecordPlayer;
     u16 sound = GetSelectedRecordSong(selection);
     bool selected = (*selection)->enabled && sound != 0xFFFF;
+#endif
     u32 code = selected ? (SoundKey::Sequence << 16) | sound : 0;
     if (mapRecordTrackCode != code) {
         mapRecordTrackCode = code;

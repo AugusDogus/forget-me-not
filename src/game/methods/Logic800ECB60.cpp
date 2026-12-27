@@ -1,5 +1,10 @@
 #include "game/ConsoleItem.h"
 
+#ifdef AWL_HOST
+#include "game/NumberPicker.h"
+#include "game/SoundPlayback.h"
+typedef TemporaryMenuText TemporaryText;
+#else
 template <class T, int pass> struct MenuDrawTask : DrawTask {
     explicit MenuDrawTask(T* value) : owner(value) {}
 
@@ -45,26 +50,32 @@ struct TemporaryText : MenuText {
     explicit TemporaryText(const u8*);
     virtual ~TemporaryText();
 };
+#endif
 
 extern "C" {
 extern void* gMessageBank;
 const u8* GetMessageText(void*, u32, u32);
+#ifndef AWL_HOST
 u32 MeasureFormattedMessageBytes(MenuFormatter*, const u8*);
 u8* FormatMessageIntoBuffer(MenuFormatter*, u8*, const u8*);
 u8* GetTextBufferData(const MenuText*);
 MenuText* AssignTextBufferMessage(MenuText*, const u8*);
 void ReserveTextBuffer(MenuText*, u32);
 TemporaryText* AssignTemporaryTextMessage(TemporaryText*, const u8*);
+#endif
 
 u8* WriteMessageNumber(u8*, s32);
+#ifndef AWL_HOST
 extern u8* gSoundManager;
 s32 PlaySoundEffect(u8*, s32, s32);
+#endif
 extern Point lbl_8034CE18, lbl_8034CE20, lbl_8034CE28, lbl_8034CE30, lbl_8034CE38, lbl_8034CE40;
 extern const u32 consoleFadeFlag;
 extern Agc* activeMenu;
 extern AgcKey consoleIconKeys[];
 }
 
+#ifndef AWL_HOST
 struct Label : ConsoleElement {
     Label(s32 font);
     virtual ~Label();
@@ -170,6 +181,9 @@ struct NumberPicker : ConsoleElement {
     void Refresh();
 
     void Move(s32 delta) {
+#else
+void NumberPicker::Move(s32 delta) {
+#endif
         if (delta < 0) {
             delta = -delta;
             if (minimum + delta <= current) {
@@ -185,6 +199,23 @@ struct NumberPicker : ConsoleElement {
             }
         }
     }
+#ifdef AWL_HOST
+extern "C" void ConfigureIconElement(IconElement*, Agc*, u16, u16, u8, AgcFrame*);
+extern "C" void StartMenuArrowFade(IconElement*);
+
+static void SetupPickerArrow(IconElement& arrow, const AgcKey& key, f32 depth) {
+    ConfigureIconElement(&arrow, activeMenu, key.root, key.group, key.frame, NULL);
+    arrow.SetDepth(depth);
+    arrow.fadeOut = true;
+    arrow.frames = 30 / arrow.speed;
+    StartMenuArrowFade(&arrow);
+}
+
+void NumberPicker::SetupArrows() {
+    SetupPickerArrow(up, consoleIconKeys[10], depth);
+    SetupPickerArrow(down, consoleIconKeys[11], depth);
+}
+#else
 };
 
 void NumberPicker::SetupArrows() {
@@ -195,6 +226,7 @@ void NumberPicker::SetupArrows() {
     down.SetDepth(depth);
     down.Blink();
 }
+#endif
 
 void NumberPicker::SetRange(s32 first, s32 second, s32 value) {
     if (second < first) {

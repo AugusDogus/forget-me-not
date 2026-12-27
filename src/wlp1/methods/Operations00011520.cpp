@@ -1,3 +1,16 @@
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#include "wlp1/StorageWindow.h"
+
+u32 RefrigeratorPage::Capacity() { return gSaveGame->refrigerator.Capacity(); }
+u32 RefrigeratorPage::PageCount() { return (Capacity() + 9) / 10; }
+
+u32 FoodStockPage::Capacity() { return gSaveGame->foodStock.Capacity(); }
+u32 FoodStockPage::PageCount() { return (Capacity() + 9) / 10; }
+
+u32 ShelfPage::Capacity() { return gSaveGame->shelf.Capacity(); }
+u32 ShelfPage::PageCount() { return (Capacity() + 9) / 10; }
+#else
 #include "game/Field.h"
 #include "game/Virtual.h"
 
@@ -40,3 +53,4 @@ u32 GetStoreShelfPageCount() {
            (u32)10U;
 }
 }
+#endif

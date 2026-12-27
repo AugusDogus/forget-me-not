@@ -1,5 +1,8 @@
 #include "game/Field.h"
 #include "game/ResidentRecord.h"
+#ifdef AWL_HOST
+#include "game/RoomActors.h"
+#endif
 
 extern "C" {
 
@@ -87,6 +90,28 @@ u8 SetResidentActionSequenceStep(ResidentRecord* self, u8 value) {
     return self->actionStep;
 }
 
+#ifdef AWL_HOST
+bool IsChildActionCounterActive(const RoomActors* self) { return self->childActionTicks != 0; }
+
+void SetChildInterestFlags(RoomActors* self, u32 value) { self->childInterestFlags = value; }
+
+void ClearChildInterestFlags(RoomActors* self) { self->childInterestFlags = 0; }
+
+u32 IsChildInterestType1Pending(const RoomActors* self) { return (self->childInterestFlags >> 1) & 1; }
+
+u32 IsChildInterestType6Pending(const RoomActors* self) { return (self->childInterestFlags >> 2) & 1; }
+
+u32 IsChildInterestType5Pending(const RoomActors* self) { return (self->childInterestFlags >> 3) & 1; }
+
+u32 IsChildInterestType2Pending(const RoomActors* self) { return (self->childInterestFlags >> 4) & 1; }
+
+u32 IsChildInterestType3Pending(const RoomActors* self) { return (self->childInterestFlags >> 5) & 1; }
+
+void ResetResidentHeldItemSlot(ResidentHeldItem* self) {
+    self->actor = -1;
+    self->item = 0;
+}
+#else
 bool IsChildActionCounterActive(const void* self) { return Field<u32>(self, 0x8C) != 0; }
 
 void SetChildInterestFlags(void* self, u32 value) { Field<u32>(self, 0x88) = value; }
@@ -107,6 +132,7 @@ void ResetResidentHeldItemSlot(void* self) {
     Field<u32>(self, 4) = -1;
     Field<u32>(self, 8) = 0;
 }
+#endif
 
 void SetActorDisplayEyes(void* self, u32 value) { Field<u32>(self, 0x124) = value; }
 

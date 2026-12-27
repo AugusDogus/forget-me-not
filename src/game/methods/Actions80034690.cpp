@@ -1,4 +1,4 @@
-#include "game/FieldEvent.h"
+#include "game/PlayerStateEvent.h"
 #include "game/FrameEvents.h"
 #include "game/states/ObjectSyosakuState.h"
 
@@ -12,13 +12,17 @@ extern GameClock* gClockAlias;
 
 s32 BeginPlayerStaminaRest(ObjectSyosakuState* self) {
     StopPlayerMovement(self, 1);
-    PlayPlayerConditionAction(self, &Field<s32>(self, 0x1498));
+    PlayPlayerConditionAction(self, &PLAYER_FIELD(self, condition.action, s32, 0x1498));
+#ifdef AWL_HOST
+    Player(self).status->staminaResting = true;
+#else
     Field<s8>(Field<void*>(self, 0x135C), 0x16C) = 1;
+#endif
     return PlaySoundEffect(gSoundManager, 0xFD, 0);
 }
 
-s32 ReturnPlayerToIdleOnCompletion(ObjectSyosakuState* self, FieldEvent* event) {
-    if (event->sender == Field<ActorId*>(self, 0x14)->id) {
+s32 ReturnPlayerToIdleOnCompletion(ObjectSyosakuState* self, PlayerStateEvent* event) {
+    if (PLAYER_EVENT_SENDER(event) == PLAYER_ID(self)) {
         return 3;
     }
     if (event->kind == 0x1C) {
@@ -29,19 +33,19 @@ s32 ReturnPlayerToIdleOnCompletion(ObjectSyosakuState* self, FieldEvent* event) 
     return 3;
 }
 
-s32 HandlePlayerStateRequest(ObjectSyosakuState* self, FieldEvent* event) {
-    if (event->sender == Field<ActorId*>(self, 0x14)->id) {
+s32 HandlePlayerStateRequest(ObjectSyosakuState* self, PlayerStateEvent* event) {
+    if (PLAYER_EVENT_SENDER(event) == PLAYER_ID(self)) {
         return 3;
     }
     if (event->kind == 0x31) {
-        ChangePlayerState(self, event->data);
+        ChangePlayerState(self, static_cast<s32>(event->data));
         return 0;
     }
     return 3;
 }
 
-s32 ResumeCarryingChildOnCompletion(ObjectSyosakuState* self, FieldEvent* event) {
-    if (event->sender == Field<ActorId*>(self, 0x14)->id) {
+s32 ResumeCarryingChildOnCompletion(ObjectSyosakuState* self, PlayerStateEvent* event) {
+    if (PLAYER_EVENT_SENDER(event) == PLAYER_ID(self)) {
         return 3;
     }
     if (event->kind == 0x1C) {

@@ -8,6 +8,11 @@
 static const Vec defaultFocus = {0.0f, 0.0f, 0.0f};
 static const Vec defaultRotation = {0.0f, 0.0f, 0.0f};
 
+#ifdef AWL_HOST
+#include "game/FishingManager.h"
+#include "game/SaveGame.h"
+extern "C" {
+#else
 struct OrbitView {
     OrbitView();
     CameraPreset settings;
@@ -44,12 +49,15 @@ extern TrackedActor* gFishingManager;
 extern ActorPositions* gSaveGame;
 void ApplyOrbitCameraSettings(OrbitView*, const CameraPreset*);
 void UpdateOrbitCameraView(OrbitView*);
+#endif
+
 Vec* GetOrbitCameraPosition(OrbitView*);
 f64 atan2(f64, f64);
 }
 
 static const f32 RADIANS = 0.017453292f;
 
+#ifndef AWL_HOST
 struct FocusView;
 extern FocusView* gFocusView;
 
@@ -75,6 +83,7 @@ struct FocusView : OrbitView, Task, Singleton<FocusView, &gFocusView> {
     Vec offset;
     Vec direction;
 };
+#endif
 
 static const Vec north = axisNorth;
 static const Vec south = axisSouth;
@@ -117,11 +126,19 @@ extern "C" void UpdateFocusCameraView(FocusView* camera) {
     Vec position;
     switch (camera->mode) {
     case 0: {
+#ifdef AWL_HOST
+        camera->target = gFishingManager->cast.position;
+#else
         camera->target = gFishingManager->position;
+#endif
         camera->settings.position = camera->target;
         camera->settings.distance = 18.0f;
         position = gSaveGame->positions[0];
+#ifdef AWL_HOST
+        direction = gFishingManager->cast.position;
+#else
         direction = gFishingManager->position;
+#endif
         direction.x -= position.x;
         direction.y -= position.y;
         direction.z -= position.z;

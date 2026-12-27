@@ -1,10 +1,18 @@
 #include "game/Dvd.h"
 #include "game/Memory.h"
+#ifdef AWL_HOST
+#include "game/RecordPlayer.h"
+#include "game/Task.h"
+#endif
 
 struct SoundArchives;
 
 struct SoundSystem {
+#ifdef AWL_HOST
+    u8 data[sizeof(Task) + sizeof(void*)];
+#else
     u8 data[0x50];
+#endif
     SoundArchives* archives;
 };
 
@@ -14,6 +22,9 @@ struct Record {
     s32 id;
 };
 
+#ifdef AWL_HOST
+typedef RecordPlayerSelection RecordSelection;
+#else
 struct RecordSelection {
     s32 first;
     s32 second;
@@ -24,6 +35,7 @@ struct RecordPlayer {
     u16 archive;
     u8* buffer;
 };
+#endif
 
 extern "C" {
 extern SoundSystem* gSoundManager;
@@ -69,7 +81,11 @@ static inline u16 CurrentArchive(SoundSystem* sound) {
 }
 
 bool LoadSelectedRecordArchive(RecordPlayer* self) {
+#ifdef AWL_HOST
+    s32 index = self->selection->recordIndex;
+#else
     s32 index = self->selection->second;
+#endif
     u16 archive = ArchiveIndex(index);
     if (archive == 0xFFFF) {
         return true;
@@ -84,7 +100,12 @@ bool LoadSelectedRecordArchive(RecordPlayer* self) {
     s32 result;
     {
         DvdFile file(path, 2);
+#ifdef AWL_HOST
+        result = file.ReadArchive(self->buffer, path);
+        if (result < 0) return false;
+#else
         result = file.Read(self->buffer, file.Size(), 0);
+#endif
     }
     self->archive = archive;
     PushSoundArchiveGroup(sound->archives, self->archive, self->buffer);

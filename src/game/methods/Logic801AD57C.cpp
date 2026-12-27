@@ -4,6 +4,10 @@
 #include "game/Texture.h"
 #include "game/TextureBlocks.h"
 
+#ifdef AWL_HOST
+#include "sdk/water.h"
+typedef WaterSurface IndirectMaterial;
+#else
 struct IndirectMaterial {
     u32 field00;
     bool active;
@@ -13,6 +17,7 @@ struct IndirectMaterial {
     f32 indirect[2][3];
     GXColor tint;
 };
+#endif
 
 struct ImageSize {
     u32 width, height;
@@ -196,6 +201,10 @@ extern "C" void UpdateWaterSurfaceProjection(IndirectMaterial* self, const Vec* 
     PSMTXConcat(projection, view, self->projection);
 }
 
+#ifdef AWL_HOST
+#include "game/RuntimeTexture.h"
+typedef RuntimeTexture NormalMap;
+#else
 struct NormalMap {
     u32 field00;
     u32 width, height;
@@ -204,6 +213,7 @@ struct NormalMap {
     u32 field14;
     u32 size;
 };
+#endif
 
 extern "C" void DCFlushRange(void* data, u32 size);
 
@@ -217,7 +227,11 @@ extern "C" void GenerateWaterNormalMap(NormalMap* self, const TextureEntry* sour
     u32 x, y;
     u32 width = self->width;
     u32 height = self->height;
+#ifdef AWL_HOST
+    u8* pixels = self->data;
+#else
     u8* pixels = self->pixels;
+#endif
     for (y = 0; y < height; ++y) {
         for (x = 0; x < width; ++x) {
             f32 h = HeightAt(source, x, y);

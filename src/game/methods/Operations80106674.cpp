@@ -1,5 +1,8 @@
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/QuantityMenu.h"
+#else
 struct QuantityMenu;
 
 struct QuantityState {
@@ -13,17 +16,27 @@ struct QuantityState {
     QuantityMenu* menu;
 };
 
+#endif
+
+static inline QuantityState& CurrentQuantityState(QuantityMenu* menu) {
+#ifdef AWL_HOST
+    return *menu->State();
+#else
+    return Field<QuantityState>(menu, 0x50);
+#endif
+}
+
 extern "C" {
 bool TryOpenQuantityMenu(QuantityMenu* menu, s32 value, s32 maximum, s32 minimum, s8 cancel,
                          f32 x, f32 y) {
-    return Field<QuantityState>(menu, 0x50).Open(value, maximum, minimum, cancel, x, y);
+    return CurrentQuantityState(menu).Open(value, maximum, minimum, cancel, x, y);
 }
 
 void UpdateQuantityMenu(QuantityMenu* menu) {
-    Field<QuantityState>(menu, 0x50).Update();
+    CurrentQuantityState(menu).Update();
 }
 
 void DrawQuantityMenu(QuantityMenu* menu) {
-    Field<QuantityState>(menu, 0x50).Draw();
+    CurrentQuantityState(menu).Draw();
 }
 }

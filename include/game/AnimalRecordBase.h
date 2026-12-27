@@ -29,10 +29,28 @@ struct AnimalOwner {
     s32 group;
 };
 
+#ifdef AWL_HOST
+#include "game/FieldActor.h"
+
+struct SmallResidentSlot;
+typedef SmallResidentSlot AnimalDisplay;
+void* AnimalPlayback(AnimalDisplay* display);
+
+// The state callbacks operate on the positioned actor and its three task links.
+struct AnimalControllerLinks : PositionedActor, ListNode<AnimalOwner> {
+    bool removed, hidden, disabled;
+};
+
+template <class Data> struct AnimalController : AnimalControllerLinks, TaskLinks {
+    ItemGroup59* LocationLink() { return this; }
+    s32 ActorNumber() const { return id; }
+#else
 struct AnimalDisplay {
     u8 field00[0x54];
     u8 animation[0xD0];
 };
+
+inline void* AnimalPlayback(AnimalDisplay* display) { return display->animation; }
 
 template <class Data> struct AnimalController {
     u8 field00[0x14];
@@ -43,6 +61,9 @@ template <class Data> struct AnimalController {
     Vec direction;
     s32 room;
     u8 field68[0x68];
+    void* LocationLink() { return placement; }
+    s32 ActorNumber() const { return owner->id; }
+#endif
     Data* animal;
     s32 state;
     AnimalDisplay* display;

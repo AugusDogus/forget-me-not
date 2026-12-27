@@ -4,10 +4,24 @@
 
 extern "C" {
 ResidentSave* GetResidentSave(Resident*);
+#ifdef AWL_HOST
+s16 SetResidentLocation(ResidentSave*, s16);
+s16 SetPreviousResidentLocation(ResidentSave*, s16);
+#else
 s16 SetResidentLocation(ResidentSave*, s32);
 s16 SetPreviousResidentLocation(ResidentSave*, s32);
+#endif
 }
 
+#ifdef AWL_HOST
+#include "game/ResidentTask.h"
+typedef ResidentTask Class_802A90A8;
+void ResidentTask::RestoreLocation() {
+    ResidentSave* save = GetResidentSave(resident);
+    SetResidentLocation(save, save->previousLocation);
+    SetPreviousResidentLocation(save, 0);
+}
+#else
 struct Class_802A90A8 {
     s32 type;
 
@@ -27,6 +41,8 @@ struct Class_802A90A8 {
         SetPreviousResidentLocation(save, 0);
     }
 };
+
+#endif
 
 struct Class_802A9020 : Class_802A90A8 {
     virtual ~Class_802A9020();

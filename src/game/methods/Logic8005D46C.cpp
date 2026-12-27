@@ -7,6 +7,18 @@
 #include "game/Task.h"
 #include "game/VectorMath.h"
 
+#ifdef AWL_HOST
+extern "C" void SetResidentRoomAndPosition(Resident*, s32, const Vec&, bool);
+extern "C" void SetResidentHeading(Resident*, const Vec&);
+
+extern "C" void RestoreResidentPlacement(Resident* self, ActorRoomChange placement) {
+    self->flags[3].value = 0;
+    SetResidentRoomAndPosition(self, placement.room, placement.position, true);
+    SetResidentHeading(self, placement.heading);
+    self->flags[4].value = 0;
+    self->object.enabled = true;
+}
+#else
 extern "C" {
 extern void* gSceneController;
 extern const ContactTarget lbl_8024EF20;
@@ -55,3 +67,4 @@ extern "C" void RestoreResidentPlacement(Resident* self, ActorRoomChange placeme
     status.flags[4].value = 0;
     Field<MapObjectBase>(self, 0xC0).enabled = true;
 }
+#endif

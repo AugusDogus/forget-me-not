@@ -4,6 +4,12 @@
 #include "game/SaveDataManager.h"
 #include "game/State.h"
 
+#ifdef AWL_HOST
+#include "game/StoredMapItem.h"
+#include "sdk/save.h"
+
+DogMotionRecord& AwlSavedDogMotion() { return gSaveGame->dogMotion; }
+#else
 struct StoredMapItem {
     s32 id, room;
     Vec position, rotation;
@@ -16,6 +22,11 @@ struct StoredDrop {
     u32 stamp;
 };
 
+#endif
+
+#ifdef AWL_HOST
+#include "game/MapItemEntity.h"
+#else
 struct GplInstance;
 
 struct MapItemEntity : MapItemActor, TaskLinks {
@@ -32,6 +43,7 @@ struct StoredItem : MapItemActor, TaskLinks {
     s32 state;
     GplInstance* model;
 };
+#endif
 
 static inline void TransferTime(SaveStream* stream, GameTime& time) {
     stream->TransferInt(reinterpret_cast<s32*>(&time.ticks));
@@ -79,7 +91,11 @@ void TransferMapItemRecord(StoredMapItem* item, SaveStream* stream) {
     stream->Transfer(&item->room, sizeof(item->room));
     stream->Transfer(&item->position, sizeof(item->position));
     stream->Transfer(&item->rotation, sizeof(item->rotation));
+#ifdef AWL_HOST
+    AwlTransferGameTime(stream, item->expiry);
+#else
     stream->Transfer(&item->expiry, sizeof(item->expiry));
+#endif
 }
 
 void TransferMapDropRecord(StoredDrop* drop, SaveStream* stream) {

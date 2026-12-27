@@ -1,5 +1,17 @@
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/OrderList.inl"
+#include "game/OrderManager.h"
+extern "C" {
+bool AreAnimalOrdersClear(void*, bool);
+
+bool AreFarmOrdersClear(void* self) {
+    const OrderList& orders = ActiveFarmOrder().orders;
+    return AreAnimalOrdersClear(self, false) && !orders.HasSupplies() && !orders.data.tools && !orders.data.flags;
+}
+}
+#else
 extern "C" {
 extern u8* gSaveGame;
 extern void* gOrderManager;
@@ -34,3 +46,4 @@ bool AreFarmOrdersClear(void*) {
     return available;
 }
 }
+#endif

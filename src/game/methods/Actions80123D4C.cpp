@@ -5,6 +5,9 @@
 
 struct PathCursor;
 
+#ifdef AWL_HOST
+#include "game/WaypointPath.h"
+#else
 struct WaypointPath {
     virtual ~WaypointPath();
     Vec* points;
@@ -16,6 +19,7 @@ struct WaypointPath {
     s32 room;
     Vec roomPosition;
 };
+#endif
 
 extern "C" {
 ResidentRecord* FindSavedResident(void*, s32);
@@ -49,7 +53,11 @@ bool MatchesEventCalendarMask(u32 mask, s32 index) {
 }
 
 extern "C" {
+#ifdef AWL_HOST
+WaypointPath* SetWaypointPathRoom(WaypointPath* path, s32 room, const Vec* position) {
+#else
 WaypointPath* SetWaypointPathRoom(WaypointPath* path, s32 room, Vec* position) {
+#endif
     path->room = room;
     CopyVector(&path->roomPosition, position);
     return path;
@@ -67,7 +75,11 @@ const Vec* GetWaypointPathHeading(WaypointPath* path) {
     return GetPathCursorHeading(path->cursor);
 }
 
+#ifdef AWL_HOST
+WaypointPath* SetWaypointPathData(WaypointPath* path, const Vec* points, u32 count, f32 speed) {
+#else
 WaypointPath* SetWaypointPathData(WaypointPath* path, Vec* points, u32 count, f32 speed) {
+#endif
     path->points = points;
     path->count = count;
     path->speed = speed / 30.0f;

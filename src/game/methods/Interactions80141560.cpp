@@ -9,6 +9,9 @@ struct EraseFade {
     s32 level;
 };
 
+#ifdef AWL_HOST
+#include "game/EraseManager.h"
+#else
 struct EraseView : Task {
     Vec local[5];
     Vec world[5];
@@ -24,6 +27,7 @@ struct EraseView : Task {
     u8 field209;
     bool reset;
 };
+#endif
 
 struct AnimalDistance {
     s32 actor;
@@ -38,7 +42,9 @@ struct DistanceList {
 
 extern "C" {
 extern GXTexObj* materialTextureSlots[8];
+#ifndef AWL_HOST
 extern EraseView* gEraseManager;
+#endif
 
 void BeginEraseFade(const EraseFade* self) {
     if (self->level > 0) {

@@ -2,6 +2,29 @@
 #include "game/RoomActors.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentSlot.h"
+#include "game/RuntimeState.h"
+
+extern "C" {
+ResidentSlot* GetActiveResidentDisplay(Resident*);
+u32 GetMotionStepAction(const MotionSequence*);
+void InitResidentMotionFlags(s32*, s32);
+
+void GetResidentMotionFlags(s32* result, Resident* self) {
+    ResidentSlot* display = GetActiveResidentDisplay(self);
+    InitResidentMotionFlags(result, display ? GetMotionStepAction(&display->playback) : 0);
+}
+
+void AttachResidentForCarrying(Resident* self) {
+    ResidentSlot* display = GetActiveResidentDisplay(self);
+    gRuntimeState->carriedModel = display ? display->resources.model : NULL;
+    self->flags[3].Set();
+    self->flags[4].Set();
+    self->object.enabled = false;
+}
+}
+#else
 struct ResidentStatus : Resident {
     u8 field154[8];
     PriorityMask flags;
@@ -40,3 +63,4 @@ void AttachResidentForCarrying(ResidentStatus* self) {
     Field<bool>(self, 0xD4) = false;
 }
 }
+#endif

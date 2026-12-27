@@ -3,6 +3,20 @@
 
 struct ActionArgs;
 
+#ifdef AWL_HOST
+#include "game/ResidentBehavior.h"
+
+extern "C" {
+ResidentAction* ReplaceResidentAction(s32, ResidentAction*, Resident*, const ActionArgs&);
+
+bool TryStartResidentActionOverride(ResidentAction* self, u32 flags, const ActionArgs& args) {
+    if (!(flags & 0x800)) return false;
+    Resident* actor = self->resident;
+    ReplaceResidentAction(16, GetResidentPriorityAction(actor), actor, args);
+    return true;
+}
+}
+#else
 struct ActionState {
     u8 header[8];
     Resident* actor;
@@ -23,3 +37,4 @@ s32 TryStartResidentActionOverride(ActionState* self, u32 flags, const ActionArg
     return 0;
 }
 }
+#endif

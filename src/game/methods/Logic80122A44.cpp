@@ -2,12 +2,19 @@
 #include "game/Field.h"
 #include "game/RoomActors.h"
 
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/SaveGame.h"
+#else
 struct EventManager;
 struct EventInterpreter;
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 extern EventManager* gEventManager;
 extern void* gSaveGame;
+#endif
 
 void ResetEventScene(EventInterpreter* script);
 bool TryStartEventById(EventManager* manager, s32 id, s32 first, s32 second);
@@ -66,7 +73,11 @@ extern "C" s32 SelectResidentDialogueByRule(s32 actor, s32 spouse, s32* bank, s3
                 continue;
             }
             if (condition == 28) {
+#ifdef AWL_HOST
+                ResetEventScene(&gEventManager->script);
+#else
                 ResetEventScene(&Field<EventInterpreter>(gEventManager, 0x60));
+#endif
                 TryStartEventById(gEventManager, 388, 0, 0);
                 return -2;
             }

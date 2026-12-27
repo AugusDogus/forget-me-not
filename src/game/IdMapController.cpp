@@ -6,7 +6,11 @@
 #include "game/MapWorld.h"
 #include "game/VectorMath.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#else
 extern void* gSaveGame;
+#endif
 
 extern "C" s32 GetMapPathFileIndex(u32 arg0) {
     switch (arg0) {
@@ -443,7 +447,11 @@ extern "C" s32 MapForChangePoint(u32 id) {
 
     result = 0;
     chapter = gClock->Chapter();
+#ifdef AWL_HOST
+    flag = gSaveGame->flag299AE;
+#else
     flag = *reinterpret_cast<const bool*>(static_cast<const u8*>(gSaveGame) + 0x299AE);
+#endif
     switch (id) {
     case 0x0:
     case 0x1F:
@@ -1623,6 +1631,7 @@ void IdHistory::Clear() {
     }
 }
 
+#ifndef AWL_HOST
 struct RouteStart {
     virtual ~RouteStart() {}
 
@@ -1636,6 +1645,7 @@ struct RouteStart {
 
     RouteStart(const IdMapController*, const Vec&);
 };
+#endif
 
 extern "C" {
 void ResetRouteStartSearch(RouteStart*, const IdMapController*, const Vec&);

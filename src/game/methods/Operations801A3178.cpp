@@ -1,6 +1,7 @@
 #include "dolphin/gx/GXStruct.h"
 #include "dolphin/mtx.h"
 
+#ifndef AWL_HOST
 struct ShaderDepthReceiver {
     const void* vtable;
     bool enabled;
@@ -22,3 +23,4 @@ ShaderDepthReceiver* ConstructDepthReceiver(ShaderDepthReceiver* receiver) {
     return receiver;
 }
 }
+#endif

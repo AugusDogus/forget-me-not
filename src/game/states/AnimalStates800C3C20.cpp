@@ -13,6 +13,13 @@
 #include "game/Task.h"
 #include "game/states/AnimalStates800C3C20.h"
 
+#ifdef AWL_HOST
+#include "game/ActorModel.h"
+#include "game/ResidentSlots.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#endif
+
 typedef AnimalStates800C3C20 Owner;
 
 CommandStateEntry<AnimalStates800C3C20> animalStates800C3C20Table[] = {
@@ -81,6 +88,7 @@ struct Item {
     s32 kind;
 };
 
+#ifndef AWL_HOST
 struct FlagBlock {
     s32 field00;
     PriorityMask mask;
@@ -96,6 +104,7 @@ struct Save {
     u8 field27E60[0x29C78 - 0x27E60];
     Vec positions[65];
 };
+#endif
 
 struct Placement {
     s32 room;
@@ -121,10 +130,16 @@ struct Controller : BirdController {
 } // namespace
 
 extern "C" {
+#ifndef AWL_HOST
 extern Save* gSaveGame;
+#endif
 extern const f32 lbl_8034AA58;
 extern const f32 lbl_8034AA5C;
+#ifdef AWL_HOST
+bool IsDialogueWindowActive();
+#else
 extern void* gRuntimeState;
+#endif
 extern void* gDialogTask;
 extern void* gIconManager;
 extern void* gMapItemObjects;
@@ -163,13 +178,35 @@ s32 TrySelectMovingBirdCommand(BirdData*);
 s32 TrySelectRoamingBirdCommand(BirdData*);
 s32 TrySelectSpecialBirdCommand(BirdData*);
 void StartItemMotion(BirdController::Motion*, const Vec*);
+#ifdef AWL_HOST
+#include "game/DialoguePrompt.h"
+#else
 s32 TryOpenDialogueWindow(void*, s32, s32, s32, s32, s32, s32, s32);
+#endif
 void SetDialogueArgument(void*, s32, s32);
+#ifndef AWL_HOST
 s32 CountPendingBirdHatches(const FlagBlock*);
+#endif
 s32 CheckCoopOrderCapacity(s32*);
 void CreateObjectIconForRoom(void*, s32, s32, const Vec*, s32, f32, f32);
 u8 IsCurrentMotionFinished(void*);
 }
+
+#ifdef AWL_HOST
+static inline void MoveBird(Controller* self, const Vec* position) {
+    SetActorPosition(self->LocationLink(), position);
+}
+
+static inline bool BirdMotionFinished(Controller* self) {
+    return IsCurrentMotionFinished(&self->display->playback);
+}
+
+static inline MapItemDataManager* SavedDrops() { return &gSaveGame->mapItems; }
+#else
+#define MoveBird(self, position) SetActorPosition((self)->placement, position)
+#define BirdMotionFinished(self) IsCurrentMotionFinished((self)->display->animation)
+#define SavedDrops() gSaveGame->items
+#endif
 
 namespace {
 inline u8 TimerElapsed(const BirdData* bird) {
@@ -216,7 +253,7 @@ void UpdateBirdMovement(Controller* self) {
             PSMTXMultVec(rotation, &direction, &direction);
             SetBirdState(self, 6);
             self->direction = direction;
-            SetActorPosition(self->placement, &self->animal->movement.position);
+            MoveBird(self, &self->animal->movement.position);
             ResetAnimalMovement(&self->animal->movement);
             return;
         }
@@ -224,7 +261,7 @@ void UpdateBirdMovement(Controller* self) {
         AdvanceAnimalMovement(movement, true);
     }
     Vec position = self->animal->movement.position;
-    SetActorPosition(self->placement, &position);
+    MoveBird(self, &position);
     self->direction = self->animal->movement.direction;
     s32 type = self->animal->variant;
     SetBirdModelTextureFrame(self->display, type, GetBirdStressMotionMode(self->animal));
@@ -250,7 +287,7 @@ void ChooseMovingBirdAction(Controller* self) {
     if (self->animal->variant == 1 && self->animal->movement.mode != 21) {
         Vec target;
         Vec* position = &self->position;
-        if (FindNearestMapDrop(gSaveGame->items, &target, self->room, position, lbl_8034AA5C)) {
+        if (FindNearestMapDrop(SavedDrops(), &target, self->room, position, lbl_8034AA5C)) {
             AnimalMovement saved = self->animal->movement;
             SetAnimalTargetOnModeChange(&self->animal->movement, 15, &target, self->room, position, -1);
             bool moved = AdvanceAnimalMovement(&self->animal->movement, true);
@@ -305,7 +342,11 @@ void ChooseMovingBirdAction(Controller* self) {
         SetBirdState(self, 6);
         break;
     case 0: {
+#ifdef AWL_HOST
+        if (gSaveGame->coopFeed.feed.value != gSaveGame->coopFeed.feed.minimum) {
+#else
         if (!gSaveGame->coopFeed.Empty()) {
+#endif
             SetBirdState(self, 4);
             return;
         }
@@ -354,12 +395,20 @@ void UpdateBirdRestAndEggLaying(Controller* self) {
             return;
         }
         if (TimerActive(self->animal)) {
-            Item* egg = FindMapDropByStamp(gSaveGame->items, self->animal->eggId);
+            Item* egg = FindMapDropByStamp(SavedDrops(), self->animal->eggId);
             if (!egg) {
                 UnsetGameTime(&self->animal->incubationTimer);
                 return;
             }
             if (TimerElapsed(self->animal) && egg->kind == 30) {
+#ifdef AWL_HOST
+                EventFlags& flags = gSaveGame->eventFlags;
+                s32 count;
+                if (CheckCoopOrderCapacity(&count) == 0 && !flags.story.Test(54) && !flags.story.Test(55) &&
+                    !flags.story.Test(66) && u32(count + CountPendingBirdHatches(&flags)) < 8) {
+                    flags.story.Set(self->animal->id - 29);
+                }
+#else
                 FlagBlock& flags = gSaveGame->flags;
                 s32 count;
                 if (CheckCoopOrderCapacity(&count) == 0 && !flags.mask.Get(54) && !flags.mask.Get(55) &&
@@ -367,6 +416,7 @@ void UpdateBirdRestAndEggLaying(Controller* self) {
                     AnimalFlagIndex index = AnimalFlagIndex(self->animal->id - 29);
                     gSaveGame->flags.mask[index].Set();
                 }
+#endif
             } else {
                 DispatchBirdCommand(self, TrySelectSpecialBirdCommand(self->animal));
             }
@@ -376,7 +426,7 @@ void UpdateBirdRestAndEggLaying(Controller* self) {
             ChooseAction(self);
             return;
         }
-        if (!HasFreeMapDropSlot(gSaveGame->items)) {
+        if (!HasFreeMapDropSlot(SavedDrops())) {
             ChooseAction(self);
             return;
         }
@@ -400,12 +450,16 @@ void ShowBirdTreatmentIcon(Controller* self) {
 }
 
 static inline void NotifyTarget(Controller* self, s32 target) {
+#ifdef AWL_HOST
+    AnimalEvent event(self->ActorNumber(), 28, NULL, target, 0, origin, 0.0f);
+#else
     AnimalEvent event(self->owner->id, 28, NULL, target, 0, origin, 0.0f);
+#endif
     SendActorMessage(&event);
 }
 
 static inline void FinishAction(Controller* self) {
-    if (IsCurrentMotionFinished(self->display->animation)) {
+    if (BirdMotionFinished(self)) {
         NotifyTarget(self, self->target);
         SetBirdState(self, self->previous);
     }
@@ -420,10 +474,16 @@ void FinishBirdHandFeeding(Controller* self) {
 }
 
 static inline void DisableCollision(Controller* self) {
+#ifdef AWL_HOST
+    gRuntimeState->carriedModel = self->display->resources.model;
+    self->collision.enabled = 0;
+    gSaveGame->eventFlags.story.Set(self->animal->id - 29, false);
+#else
     Field<s32>(gRuntimeState, 0x3EC) = Field<s32>(self->display, 0x14);
     self->collision.enabled = 0;
     AnimalFlagIndex index = AnimalFlagIndex(self->animal->id - 29);
     gSaveGame->flags.mask[index].value = 0;
+#endif
 }
 
 void PrepareBirdPickup(Controller* self) {
@@ -461,7 +521,11 @@ void PlayBirdPickupMotion(Controller* self) {
 }
 
 void FinishBirdPickupDialogue(Controller* self) {
+#ifdef AWL_HOST
+    if (!IsDialogueWindowActive()) {
+#else
     if (Field<s32>(gDialogTask, 0x48) == 0) {
+#endif
         NotifyTarget(self, self->target);
         switch (self->previous) {
         case 2:
@@ -485,7 +549,7 @@ void PlaceCarriedBird(Controller* self) {
     }
     Vec position = self->placementRequest.position;
     self->collision.Move(&position, &self->position, &position);
-    SetActorPosition(self->placement, &position);
+    MoveBird(self, &position);
     self->direction = self->placementRequest.direction;
     self->collision.enabled = 1;
 }
@@ -499,11 +563,15 @@ static inline void PlayMotion(Controller* self, s32 motion) {
 void PlayBirdLaunchPreparation(Controller* self) {
     SetBirdModelTextureFrame(self->display, self->animal->variant, 3);
     PlayMotion(self, 5);
+#ifdef AWL_HOST
+    self->direction = gSaveGame->directions[0];
+#else
     self->direction = Field<Vec>(gSaveGame, 0x29F84);
+#endif
 }
 
 void FinishBirdLaunchPreparation(Controller* self) {
-    if (IsCurrentMotionFinished(self->display->animation)) {
+    if (BirdMotionFinished(self)) {
         NotifyTarget(self, self->target);
         AdvanceBirdState(self);
     }
@@ -529,7 +597,11 @@ void FinishTimedBirdReaction(Controller* self) {
 void StartBirdLaunch(Controller* self) {
     Vec velocity;
     Vec position;
+#ifdef AWL_HOST
+    GplInstance* instance = self->display->resources.model->object;
+#else
     GplInstance* instance = Field<GplInstance*>(Field<void*>(self->display, 0x14), 0x14);
+#endif
     MtxPtr matrix = instance->Matrix();
     Vec translation = {0.0f, 0.0f, 0.0f};
     translation.x = matrix[0][3];
@@ -547,7 +619,7 @@ void StartBirdLaunch(Controller* self) {
     Vec acceleration = {0.0f, -0.016f, 0.0f};
     self->motion.acceleration = acceleration;
     PlayMotion(self, 8);
-    SetActorPosition(self->placement, &self->motion.position);
+    MoveBird(self, &self->motion.position);
 }
 
 void StartBirdLandingWalk(Controller* self) {
@@ -563,7 +635,7 @@ void StartBirdLandingWalk(Controller* self) {
     PSVECScale(&target, &target, self->launch.distance);
     PSVECAdd(&start, &target, &target);
     self->collision.Move(&start, position, &start);
-    SetActorPosition(self->placement, &start);
+    MoveBird(self, &start);
     self->collision.Move(&target, &start, &target);
     SetAnimalPointTarget(&self->animal->movement, &target, self->room, position);
 }
@@ -571,7 +643,7 @@ void StartBirdLandingWalk(Controller* self) {
 void UpdateBirdLandingWalk(Controller* self) {
     bool moved = AdvanceAnimalMovement(&self->animal->movement, true);
     Vec position = self->animal->movement.position;
-    SetActorPosition(self->placement, &position);
+    MoveBird(self, &position);
     self->direction = self->animal->movement.direction;
     if (!moved) {
         ResetAnimalMovement(&self->animal->movement);

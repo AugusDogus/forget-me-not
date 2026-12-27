@@ -1,7 +1,11 @@
 #include "wlp1/NameEntry.h"
 
 extern "C" {
+#ifdef AWL_HOST
+void UpdateConsoleItemAnimation(ConsoleItem*);
+#else
 void UpdateConsoleItemAnimation(NameSprite*);
+#endif
 void UpdateModelPreviewActors(ModelPreview*);
 
 void UpdateNameEntryAnimations(NameEntry* self) {

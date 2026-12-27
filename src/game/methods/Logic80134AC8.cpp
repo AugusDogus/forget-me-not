@@ -1,3 +1,104 @@
+#ifdef AWL_HOST
+#include "game/FrameEvents.h"
+#include "game/OrderManager.h"
+#include "game/SaveGame.h"
+
+extern "C" {
+void RemoveFarmToolOrder(OrderList*, s32);
+void RemoveAnimalSupplyOrder(OrderList*, s32);
+OrderList* RemoveFacilityUpgradeOrder(OrderList*, s32);
+void ClearAnimalPurchaseOrder(OrderList*);
+void ClearBreedingOrder(OrderList*);
+void ClearAnimalSaleOrder(OrderList*);
+s32 ResolveSavedNameIndex(s32);
+s32 GetAnimalPurchasePrice(s32);
+s32 GetBreedingOrderPrice(u32);
+s32 GetFacilityPurchasePrice(s32);
+s32 CheckAnimalPurchaseOrder(const OrderList*, const Money*, u8);
+s32 CheckCowBreedingOrder(const OrderList*, const Money*, u8);
+s32 CheckBreedingPartner(const OrderList*, u8);
+s32 CheckAnimalSupplyOrder(s32, s32, const Money*, s32);
+s32 CheckFarmToolOrder(s32, const Money*, u8);
+s32 CheckFacilityPurchaseOrder(s32, const Money*, s32*, u8);
+s32 CheckAnimalSaleOrder(const OrderList*);
+s32 RecordAnimalSaleNotice(AnimalOrders*, const char*, s32, const u32*, s32);
+u32 RecordBreedingNotice(AnimalOrders*, const char*, const u8*, s32, s32, const u32*, s16, u8, u32);
+void RecordSupplyOrderNotice(AnimalOrders*, s32, const u32*, s32, u32);
+
+static void RefundFarmOrder(s32 amount) {
+    LimitedValue<s32>& balance = gSaveGame->field11A30.amount;
+    balance.Set(balance.value + amount);
+}
+
+static void ReviewBreedingOrder(OrderList* order) {
+    const Service& service = order->data.service;
+    if (service.slot == -1) return;
+    s32 status = CheckCowBreedingOrder(order, &gSaveGame->money, true);
+    bool primary = true;
+    if (!status && service.partner != -1) {
+        status = CheckBreedingPartner(order, true);
+        primary = false;
+    }
+    if (!status) return;
+    AnimalOrders* notices = &gSaveGame->animalOrders;
+    s32 price = GetBreedingOrderPrice(service.kind);
+    if (status == 1 || status == 11) {
+        SetOrderNoticeFlag(notices, 7);
+    } else if (status == 5 || status == 6 || status == 9) {
+        const u8* other = service.partner == -1 ? NULL :
+            GetSavedName(&gSaveGame->names, ResolveSavedNameIndex(service.partner));
+        RecordBreedingNotice(notices, service.name.text, other, service.slot, service.partner,
+                             &gClock->ticks, price, primary, status == 5 ? 2 : 3);
+    }
+    RefundFarmOrder(price);
+    ClearBreedingOrder(order);
+}
+
+bool ReviewFarmOrders(OrderManager*, OrderList* order) {
+    Money* account = &gSaveGame->money;
+    AnimalOrders* notices = &gSaveGame->animalOrders;
+    const OrderList::Data& data = order->data;
+    if (data.purchase != OrderList::NoKind && CheckAnimalPurchaseOrder(order, account, true)) {
+        SetOrderNoticeFlag(notices, 7);
+        RefundFarmOrder(GetAnimalPurchasePrice(data.purchase));
+        ClearAnimalPurchaseOrder(order);
+    }
+    ReviewBreedingOrder(order);
+    for (s32 i = 0; i < 3; ++i) {
+        s32 quantity = data.supplies[i];
+        if (quantity <= 0) continue;
+        s32 status = CheckAnimalSupplyOrder(i, quantity, account, true);
+        if (!status) continue;
+        s32 item = AnimalSupplyId(i);
+        if (status == 3 || status == 4) RecordSupplyOrderNotice(notices, item, &gClock->ticks, i, 4);
+        RefundFarmOrder(static_cast<u16>(itemTable[item].price) * 10 * quantity);
+        RemoveAnimalSupplyOrder(order, item);
+    }
+    for (s32 i = 0; i < 8; ++i) {
+        if ((data.tools & (1 << i)) && CheckFarmToolOrder(i, account, true)) {
+            s32 item = FarmToolId(i);
+            RefundFarmOrder(static_cast<u16>(itemTable[item].price) * 10);
+            RemoveFarmToolOrder(order, item);
+        }
+    }
+    for (s32 i = 0; i < 4; ++i) {
+        s32 unavailable;
+        if ((data.flags & (1 << i)) && CheckFacilityPurchaseOrder(i, account, &unavailable, true)) {
+            RefundFarmOrder(GetFacilityPurchasePrice(i));
+            RemoveFacilityUpgradeOrder(order, i);
+        }
+    }
+    if (data.sale.slot != -1) {
+        s32 status = CheckAnimalSaleOrder(order);
+        if (status >= 2 && status <= 4) {
+            RecordAnimalSaleNotice(notices, data.sale.name.text, data.sale.slot, &gClock->ticks, status != 2);
+        }
+        if (status) ClearAnimalSaleOrder(order);
+    }
+    return true;
+}
+}
+#else
 #include "game/Barn.h"
 #include "game/Field.h"
 #include "game/FrameEvents.h"
@@ -227,3 +328,4 @@ bool ReviewFarmOrders(void*, PurchaseRequest* order) {
     return ReviewPurchases(order);
 }
 }
+#endif

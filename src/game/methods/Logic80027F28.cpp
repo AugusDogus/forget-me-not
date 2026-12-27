@@ -3,13 +3,7 @@
 #include "game/FrameEvents.h"
 #include "game/LoadQueue.h"
 #include "game/Motion.h"
-#include "game/ResourceArchive.h"
-
-struct MotionSlot {
-    AnimationBank* motion;
-    ResourceArchive archive;
-    AnimationBank* extra;
-};
+#include "game/MotionSlot.h"
 
 extern "C" {
 extern const char wildAnimalMotionCacheKey[];

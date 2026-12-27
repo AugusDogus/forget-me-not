@@ -10,7 +10,7 @@ extern "C" {
 void LoadMapLightTable(WorldLighting*, LightTable**, const char*);
 void LoadMapAmbientData(WorldLighting*, AmbientData**, const char*);
 void LoadMapFogData(WorldLighting*, FogData**, const char*);
-s32 StartColorTrack(LightCurve*, const void*);
+u32 StartColorTrack(LightCurve*, ColorKeys);
 void InitializeFogAnimation(FogAnimation*, FogData*);
 void SampleFogAnimation(FogAnimation*, GXColor*, GXFogType*, f32*, f32*, f32);
 void RelocateLightTable(LightTable*);
@@ -29,7 +29,11 @@ void SetLightSpotParameters(LightHandle*, s32, f32);
 void SetLightDistanceAttenuation(LightHandle*, s32, f32, f32);
 void SetLightPosition(LightHandle*, f32, f32, f32);
 void SetLightDirection(LightHandle*, f32, f32, f32);
+#ifdef AWL_HOST
+void SetLightColor(LightHandle*, const GXColor*);
+#else
 void SetLightColor(LightHandle*, GXColor);
+#endif
 void TransformLightToView(LightHandle*, MtxPtr);
 void ClearDisplayLights();
 void AddDiffuseLight(LightHandle*);
@@ -125,7 +129,11 @@ s32 RoomLighting::Draw(u32) {
 
     LightHandle* light = handles[0];
     const GXColor black = {0, 0, 0, 255};
+#ifdef AWL_HOST
+    SetLightColor(light, &black);
+#else
     SetLightColor(light, black);
+#endif
     SetLightPosition(light, 0.0f, 10000.0f, 0.0f);
     SetLightDirection(light, 0.0f, -1.0f, 0.0f);
     TransformLightToView(light, GetCameraView(gCamera));

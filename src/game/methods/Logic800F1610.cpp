@@ -1,3 +1,134 @@
+#ifdef AWL_HOST
+#include "game/RucksackWindow.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#include "game/ScreenEffect.h"
+
+struct RucksackInput {
+    u8 data[0x1C];
+    u8 leftTrigger, rightTrigger;
+};
+
+extern "C" {
+extern RucksackInput padCopyStatus;
+extern SoundManager* gSoundManager;
+void ResetMenuAudio();
+void KillAllParticles();
+void KillAllParticleGenerators();
+s32 BeginRucksackMenuUpdate(RucksackMenu*, u32);
+u8 TryPlayRucksackFatigueWarning(RucksackMenu*);
+s32 GetStaminaEffectPercent(PlayerStatus*);
+void PlayCriticalStaminaPreviewMotion(ModelPreview*, f32);
+void PlayLowStaminaPreviewMotion(ModelPreview*, f32);
+void PlayPreviewCharacterMotion(ModelPreview*, s32, f32);
+void UpdateRucksackPageNumber(RucksackMenu*);
+void StartRucksackFadeIn(RucksackMenu*);
+s32 WaitForRucksackFadeIn(RucksackMenu*);
+void StartRucksackFadeOut(RucksackMenu*);
+void SelectRucksackWindowTab(RucksackMenu*);
+void ScrollRucksackWindowTabs(RucksackMenu*, s32);
+void SelectRucksackWindowItem(RucksackMenu*);
+void SelectRucksackWindowHeldItem(RucksackMenu*);
+void BuildRucksackWindowSlots(RucksackMenu*);
+void HandleRucksackWindowInput(RucksackMenu*, u32, u32);
+void QueueRucksackWindowWidgets(RucksackMenu*);
+u8 BeginRucksackSelection(RucksackMenu*);
+s32 UpdateRucksackSelectionInput(RucksackMenu*);
+void UpdateRucksackSelectionOverlay(RucksackMenu*);
+void UpdateConsoleItemAnimation(ConsoleItem*);
+void UpdateModelPreviewActors(ModelPreview*);
+void UpdateMenuArrowAnimation(IconElement*);
+void SetMenuIconActor(MenuIcon*, s32);
+s32 GetMenuActorPreviewIndex(s32);
+}
+
+TabSet::TabSet(MenuTab* items, s32 size) : tabs(items), count(size), current(0) {
+    SelectMenuTab(this, current);
+}
+
+RucksackMenu::RucksackMenu()
+    : selected(NULL), entries(slots), count(RucksackButton::Count), panel(NULL),
+      left(1, NULL, 0, 0, 0, NULL), right(1, NULL, 0, 0, 0, NULL), pageLabel(3),
+      money(12, 500.0f), clock(0, 3), season(0), day(3, 0), model(500.0f),
+      bag(&gSaveGame->rucksack), player(&gSaveGame->player), sound(gSoundManager),
+      phase(StartFadeIn), group(0), page(0), source(0), closing(false),
+      control1(NULL), control2(NULL), categories(tabs, 7) {
+    ResetMenuAudio();
+}
+
+RucksackInventory::RucksackInventory() {
+    BuildSlots();
+    UpdateItems();
+    UpdatePageArrows();
+    UpdateFocus();
+    Select(selected->id);
+    Focus(selected->icon, true);
+}
+
+RucksackMenu::~RucksackMenu() {}
+
+s32 RucksackMenu::BeginUpdate(u32 events) { return BeginRucksackMenuUpdate(this, events); }
+u8 RucksackMenu::TryPlayFatigueWarning() { return TryPlayRucksackFatigueWarning(this); }
+u32 RucksackMenu::Pages() { return (bag->Size(group) + 24) / 25; }
+void RucksackMenu::UpdatePageNumber() { UpdateRucksackPageNumber(this); }
+void RucksackMenu::FadeIn() { StartRucksackFadeIn(this); }
+s32 RucksackMenu::WaitFadeIn() { return WaitForRucksackFadeIn(this); }
+void RucksackMenu::FadeOut() { StartRucksackFadeOut(this); }
+void RucksackMenu::SelectTab() { SelectRucksackWindowTab(this); }
+void RucksackMenu::ScrollTabs(s32 direction) { ScrollRucksackWindowTabs(this, direction); }
+void RucksackMenu::SelectItem() { SelectRucksackWindowItem(this); }
+void RucksackMenu::SelectHeldItem() { SelectRucksackWindowHeldItem(this); }
+void RucksackMenu::BuildSlots() { BuildRucksackWindowSlots(this); }
+void RucksackMenu::HandleControls(u32 repeat, u32 pressed) {
+    HandleRucksackWindowInput(this, repeat, pressed);
+}
+void RucksackMenu::DrawWidgets() { QueueRucksackWindowWidgets(this); }
+u8 RucksackMenu::BeginSelection() { return BeginRucksackSelection(this); }
+s32 RucksackMenu::UpdateSelectionInput() { return UpdateRucksackSelectionInput(this); }
+void RucksackMenu::UpdateFocus() { UpdateRucksackSelectionOverlay(this); }
+
+void RucksackMenu::Focus(void* icon, bool selected) {
+    static_cast<ConsoleElement*>(icon)->SetState(selected ? 2 : 3);
+}
+
+void RucksackMenu::UpdateWidgets() {
+    UpdateConsoleItemAnimation(&cursor);
+    UpdateModelPreviewActors(&model);
+    UpdateMenuArrowAnimation(&left);
+    UpdateMenuArrowAnimation(&right);
+}
+
+void RucksackMenu::UpdatePageArrows() {
+    left.visible = page != 0;
+    right.visible = page != Pages() - 1;
+}
+
+void RucksackMenu::UpdatePreview() {
+    SetMenuIconItem(&equipped, player->item);
+    if (player->item) {
+        SetMenuIconRotation(&equipped, -0.5235988f, 0.2617994f, 0.0f);
+    } else if (player->carried) {
+        SetMenuIconActor(&equipped, GetMenuActorPreviewIndex(player->carried));
+        SetMenuIconRotation(&equipped, 0.0f, 0.0f, 0.0f);
+    }
+}
+
+s32 RucksackMenu::GetStaminaMotion() {
+    const u32 percent = GetStaminaEffectPercent(player);
+    if (percent <= 20) return 20;
+    if (percent <= 40) return 22;
+    return 0;
+}
+
+u8 RucksackMenu::PlayStaminaMotion() {
+    switch (GetStaminaMotion()) {
+    case 20: PlayCriticalStaminaPreviewMotion(&model, 0.5f); break;
+    case 22: PlayLowStaminaPreviewMotion(&model, 0.5f); break;
+    default: PlayPreviewCharacterMotion(&model, 0, 0.5f); break;
+    }
+    return model.kind == 1;
+}
+#else
 #include "game/ScreenEffect.h"
 #include "game/Rucksack.h"
 #include "game/RucksackMenu.h"
@@ -263,13 +394,23 @@ RucksackMenu::RucksackMenu()
 }
 
 RucksackMenu::~RucksackMenu() {}
+#endif
 
 u8 RucksackMenu::Finish() {
     if (!gScreenEffects->fade.IsFading()) {
         OnClose();
         KillAllParticles();
         KillAllParticleGenerators();
+#ifdef AWL_HOST
+        gRuntimeState->field04 = transition.current;
+        gRuntimeState->field08 = transition.destination;
+        gRuntimeState->field0C = transition.exitMode;
+        gRuntimeState->coordinates.x = transition.savedCursor;
+        gRuntimeState->coordinates.y = transition.field10;
+        gRuntimeState->coordinates.z = transition.field14;
+#else
         gRuntimeState->transition = transition;
+#endif
         phase = Closing;
         return 1;
     }
@@ -279,6 +420,11 @@ u8 RucksackMenu::Finish() {
 void RucksackMenu::UpdateTabs(u32 repeat, u32 pressed) {
     u8 leftTrigger = padCopyStatus.leftTrigger;
     u8 rightTrigger = padCopyStatus.rightTrigger;
+#ifdef AWL_HOST
+    left.steady = (pressed & 0x01000000) || ((repeat & 0x01000000) && leftTrigger >= 145);
+    right.steady = !left.steady &&
+                   ((pressed & 0x02000000) || ((repeat & 0x02000000) && rightTrigger >= 145));
+#else
     if ((pressed & 0x01000000) || ((repeat & 0x01000000) && leftTrigger >= 145)) {
         left.pressed = true;
         right.pressed = false;
@@ -289,15 +435,27 @@ void RucksackMenu::UpdateTabs(u32 repeat, u32 pressed) {
         left.pressed = false;
         right.pressed = false;
     }
+#endif
 }
 
+#ifdef AWL_HOST
+void RucksackMenu::UpdateItems() {
+#else
 void RucksackMenu::RefreshPage() {
+#endif
     u32 start = page * 25;
     for (u32 i = 0; i < 25; ++i) {
         s32 item, quantity;
         bag->Read(&item, &quantity, group, start + i);
+#ifdef AWL_HOST
+        SetMenuIconItem(&items[i], item);
+        SetMenuIconQuantity(&items[i], quantity);
+    }
+    UpdatePreview();
+#else
         items[i].SetItem(item);
         items[i].SetQuantity(quantity);
     }
     RefreshEquipped();
+#endif
 }

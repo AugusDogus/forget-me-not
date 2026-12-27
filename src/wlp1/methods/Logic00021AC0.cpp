@@ -1,6 +1,46 @@
 #include "game/Virtual.h"
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "wlp1/OrderScreen.h"
+
+namespace OrderChoices {
+extern "C" {
+void AdjustEventMoneyBalance(void*, s32);
+MoneyCounter* SetMoneyCounterValue(MoneyCounter*, s32);
+
+void SelectOrderMenuButton(OrderMenu* menu, u32 index) {
+    OrderButton* previous = menu->selected;
+    if (index < 8) {
+        menu->selected = &menu->buttons[index];
+        Point position;
+        menu->selected->icon->GetPosition(&position);
+        menu->cursor.SetPosition(&position);
+    }
+    if (menu->selected != previous) {
+        if (previous) {
+            previous->focus(menu, previous->icon, false);
+        }
+        if (menu->selected) {
+            menu->selected->focus(menu, menu->selected->icon, true);
+        }
+    }
+    RefreshOrderMenuCaption(menu);
+}
+
+void RefreshOrderMenuBalance(OrderMenu* self) {
+    self->balance.amount = self->initialBalance.amount;
+    AdjustEventMoneyBalance(&self->balance, CalculateOrderBalanceDelta(self));
+    SetMoneyCounterValue(&self->moneyCounter, self->balance.amount.value);
+}
+
+void RefreshOrderSlotsAndBalance(OrderMenu* self) {
+    RefreshOrderMenuSlots(self);
+    RefreshOrderMenuBalance(self);
+}
+}
+} // namespace OrderChoices
+#else
 struct MenuPoint {
     f32 x;
     f32 y;
@@ -93,3 +133,4 @@ extern "C" void RefreshOrderSlotsAndBalance(u8* self) {
     RefreshOrderMenuSlots(self);
     UpdateAmount(self);
 }
+#endif

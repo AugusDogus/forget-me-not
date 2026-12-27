@@ -3,13 +3,23 @@
 #include "game/Item.h"
 #include "game/ToolRack.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#else
 extern void* gSaveGame;
+#endif
 
 bool HasTool(s32 item) {
+#ifdef AWL_HOST
+    s32 held = gSaveGame->player.item;
+    const Rucksack& bag = gSaveGame->rucksack;
+    const ToolRack& tools = gSaveGame->toolRack;
+#else
     u8* save = static_cast<u8*>(gSaveGame);
     s32& held = Field<s32>(save, 0x11CC4);
     Rucksack& bag = Field<Rucksack>(save, 0x50);
     ToolRack& tools = Field<ToolRack>(save, 0x1550);
+#endif
     s32 upgrade = tools.UpgradedItem(item);
     if (item == held) {
         return true;
@@ -109,6 +119,12 @@ bool Rucksack::Change(s32 item, s32 amount, s32 slot) {
 }
 
 bool Rucksack::ChangeAt(s32 item, s32 amount, s32 slot, s32 page, s32 position) {
+#ifdef AWL_HOST
+    if (item <= NoItem || item > LastItem || slot >= Capacity ||
+        (position >= 0 && page != NoPage && static_cast<u32>(position) >= Size(page))) {
+        return false;
+    }
+#endif
     s32 index = FindSlot(item);
     if (index < 0) {
         if (slot < 0) {
@@ -120,13 +136,22 @@ bool Rucksack::ChangeAt(s32 item, s32 amount, s32 slot, s32 page, s32 position) 
             return false;
         }
         Entry* entry = &entries[index];
+#ifdef AWL_HOST
+        if (entry->item != NoItem) {
+            return false;
+        }
+#endif
         if (amount <= 0 || static_cast<u32>(entry->quantity + amount) > 99U) {
             return false;
         }
         entry->item = item;
         entry->quantity = amount;
         Insert(index, page, position);
+#ifdef AWL_HOST
+        gSaveGame->toolRack.Register(item);
+#else
         Field<ToolRack>(gSaveGame, 0x1550).Register(item);
+#endif
     } else {
         Entry* entry = &entries[index];
         if (entry->quantity + amount < 0 || static_cast<u32>(entry->quantity + amount) > 99U) {

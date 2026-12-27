@@ -5,6 +5,12 @@
 #include "game/ConsoleIcon.h"
 #include "game/VectorMath.h"
 
+#ifdef AWL_HOST
+#include "game/MapMenu.h"
+#include "game/RucksackWindow.h"
+typedef RucksackMenu RucksackTask;
+typedef MapMenu SelectionTask;
+#else
 struct RucksackTask : Task {
     RucksackTask(bool);
     virtual ~RucksackTask();
@@ -31,6 +37,7 @@ struct RucksackScene : Scene {
     s32 mode, active;
     MenuTransition firstMenu, secondMenu;
 };
+#endif
 
 extern "C" {
 extern SceneController* gSceneController;
@@ -47,14 +54,22 @@ s32 UpdateRucksackScene(RucksackScene* self) {
         if (PollRucksackMenuResult(self->first, &self->firstMenu)) {
             delete self->first;
             self->first = NULL;
+#ifdef AWL_HOST
+            next = self->firstMenu.destination;
+#else
             next = self->firstMenu.next;
+#endif
             changed = true;
         }
     } else if (self->second) {
         if (PollMapMenuResult(self->second, &self->secondMenu)) {
             delete self->second;
             self->second = NULL;
+#ifdef AWL_HOST
+            next = self->secondMenu.destination;
+#else
             next = self->secondMenu.next;
+#endif
             changed = true;
         }
     }
@@ -81,13 +96,21 @@ bool SwitchRucksackSceneMenu(RucksackScene* self, s32 menu) {
     switch (menu) {
     case 0:
         LoadRucksackResources();
+#ifdef AWL_HOST
+        self->first = new ("SceneConsoleRucksack.cpp", 157) RucksackInventory;
+#else
         self->first = new ("SceneConsoleRucksack.cpp", 157) RucksackTask(true);
+#endif
         gTasks->Register(self->first, 0xe001);
         self->active = 0;
         break;
     case 1:
         LoadMapMenuResources();
+#ifdef AWL_HOST
+        self->second = new ("SceneConsoleRucksack.cpp", 164) MapMenu;
+#else
         self->second = new ("SceneConsoleRucksack.cpp", 164) SelectionTask(true);
+#endif
         gTasks->Register(self->second, 0xe001);
         self->active = 1;
         break;

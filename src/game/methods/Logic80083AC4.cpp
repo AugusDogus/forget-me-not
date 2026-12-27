@@ -5,6 +5,17 @@
 #include "game/ConsoleItem.h"
 #include "game/MenuIcon.h"
 
+#ifdef AWL_HOST
+#include "game/Memory.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#include "game/Shortcut.h"
+#include "sdk/world.h"
+
+Task* AwlCreateShortcutMenu() {
+    return new ("ObjectSyosakuState.cpp", 0x48A) Shortcut;
+}
+#else
 struct Shortcut;
 
 struct IconElement : ConsoleElement {
@@ -56,14 +67,18 @@ struct ShortcutSave {
     s32 cursor[7];
 };
 
+#endif
+
 struct ShortcutInput {
     u8 data00[8];
     u32 pressed, repeat;
 };
 
 extern "C" {
+#ifndef AWL_HOST
 extern ShortcutSave* gRuntimeState;
 extern u8* gSaveGame;
+#endif
 extern void* gSoundManager;
 extern void* gMessageBank;
 extern ShortcutInput padCopyStatus;
@@ -103,25 +118,40 @@ void EndAgcDrawPass();
 }
 
 Shortcut::Shortcut()
+#ifdef AWL_HOST
+    : resource(GetOperationGuideGraphics()), inventory(&gSaveGame->rucksack),
+      skills(&gSaveGame->player), sound(gSoundManager), panel(NULL),
+#else
     : resource(GetOperationGuideGraphics()), inventory(&Field<Rucksack>(gSaveGame, 0x50)),
       skills(gSaveGame + 0x11B80), sound(gSoundManager), panel(NULL),
+#endif
       previous(2, NULL, 0, 0, 0, NULL), next(2, NULL, 0, 0, 0, NULL), categoryName(0), itemName(1),
       empty(NULL), draw(this), panelAnchor(lbl_8034CCC0),
       categoryAnchor(lbl_8034CCC8), nameAnchor(lbl_8034CCD0), currentAnchor(lbl_8034CCD8),
       previousAnchor(lbl_8034CCE0), nextAnchor(lbl_8034CCE8), leftAnchor(lbl_8034CCF0),
       rightAnchor(lbl_8034CCF8), offset(lbl_8034CD00), selected(0), active(0) {
+#ifdef AWL_HOST
+    page = gRuntimeState->field39C;
+    for (s32 i = 0; i < 7; ++i) cursor[i] = gRuntimeState->values[i];
+#else
     page = gRuntimeState->page;
     for (s32 i = 0; i < 7; ++i) {
         cursor[i] = gRuntimeState->cursor[i];
     }
+#endif
     InitializeShortcutLayout(this);
 }
 
 Shortcut::~Shortcut() {
+#ifdef AWL_HOST
+    gRuntimeState->field39C = page;
+    for (s32 i = 0; i < 7; ++i) gRuntimeState->values[i] = cursor[i];
+#else
     gRuntimeState->page = page;
     for (s32 i = 0; i < 7; ++i) {
         gRuntimeState->cursor[i] = cursor[i];
     }
+#endif
 }
 
 extern "C" {

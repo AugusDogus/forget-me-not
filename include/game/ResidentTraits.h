@@ -6,6 +6,20 @@
 #include "game/ResidentSchedules.h"
 
 // GameTime with the inline calendar constructor used for wake-up schedules.
+#ifdef AWL_HOST
+#include "game/ResidentRecordData.h"
+
+struct WakeTime : GameTime {
+    WakeTime(const GameTime& time) : GameTime(time) {}
+    WakeTime(u32 chapter, u32 year, u32 season, u32 day, u32 hour, u32 minute, u32 second) {
+        Set(chapter, year, season, day, hour, minute, second);
+    }
+    virtual ~WakeTime();
+};
+
+typedef ResidentRecord TravelSave;
+typedef ResidentRecord SleepSave;
+#else
 struct WakeTime {
     u32 ticks;
 
@@ -49,6 +63,7 @@ template <class Time> struct ResidentScheduleSave {
 
 typedef ResidentScheduleSave<GameTime> TravelSave;
 typedef ResidentScheduleSave<WakeTime> SleepSave;
+#endif
 
 struct ResidentTraits {
     explicit ResidentTraits(s32 id);

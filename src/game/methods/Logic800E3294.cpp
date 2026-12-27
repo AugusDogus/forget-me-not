@@ -1,5 +1,9 @@
 #include "game/ConsoleItem.h"
 #include "game/MenuRenderer.h"
+#ifdef AWL_HOST
+#include "game/MenuCounters.h"
+#include <new>
+#endif
 
 extern "C" {
 extern Point lbl_8034CDC8, lbl_8034CDD0;
@@ -19,6 +23,7 @@ extern "C" void SetMenuLabelColors(MenuTextLabel* self, u32 foreground, u32 back
     self->SetColors(foreground, background);
 }
 
+#ifndef AWL_HOST
 struct CounterLabel : ConsoleElement {
     CounterLabel(s32 font);
     virtual ~CounterLabel();
@@ -36,6 +41,7 @@ struct CounterLabel : ConsoleElement {
     s32 count;
     MenuDrawTask<CounterLabel> task;
 };
+#endif
 
 extern "C" void SetMenuSeasonLabelColors(CounterLabel*, u32, u32);
 extern "C" void SetMenuSeasonLabel(CounterLabel*, s32);
@@ -50,6 +56,7 @@ CounterLabel::CounterLabel(s32 font)
 
 CounterLabel::~CounterLabel() {}
 
+#ifndef AWL_HOST
 struct LabelPart {
     LabelPart(s32 font) : renderer(font, labelWhite, labelTransparent) {}
 
@@ -57,7 +64,9 @@ struct LabelPart {
     MenuRenderer renderer;
     s32 width, height;
 };
+#endif
 
+#ifndef AWL_HOST
 struct SplitLabel : ConsoleElement {
     SplitLabel(s32 firstFont, s32 secondFont);
     virtual ~SplitLabel();
@@ -73,6 +82,7 @@ struct SplitLabel : ConsoleElement {
     u16 count;
     MenuDrawTask<SplitLabel> task;
 };
+#endif
 
 extern "C" void SetMenuDayNumberColors(SplitLabel*, u32, u32);
 extern "C" void SetMenuDaySuffixColors(SplitLabel*, u32, u32);
@@ -116,6 +126,7 @@ void SplitLabel::SetPosition(const Point* point) {
                                 position.y + (first.height - second.height));
 }
 
+#ifndef AWL_HOST
 struct PairLabel : ConsoleElement {
     PairLabel(s32 font);
     virtual ~PairLabel();
@@ -128,8 +139,18 @@ struct PairLabel : ConsoleElement {
     u8 data138[0x14];
     s32 mode, index, timer;
 };
+#endif
 
+#ifdef AWL_HOST
+PairLabel::PairLabel(s32 font) : first(font), second(font), digits(2), firstNumber(0), secondNumber(0) {}
+
+void CounterLabel::SetPosition(const Point* point) {
+    position = *point;
+    renderer.SetPosition(point->x, point->y);
+}
+#else
 PairLabel::PairLabel(s32 font) : first(font), second(font), mode(2), index(0), timer(0) {}
+#endif
 
 PairLabel::~PairLabel() {}
 
@@ -291,6 +312,12 @@ extern "C" void DrawConsoleItem(ConsoleItem* self) {
         }
     }
 }
+
+#ifdef AWL_HOST
+extern "C" NamedLabel* ConstructNamedLabel(NamedLabel* self) {
+    return new (self) NamedLabel();
+}
+#endif
 
 NamedLabel::~NamedLabel() {}
 

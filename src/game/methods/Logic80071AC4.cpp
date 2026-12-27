@@ -1,6 +1,7 @@
 #include "game/Field.h"
 #include "game/RoomActors.h"
 
+#ifndef AWL_HOST
 void* operator new(unsigned long, void*);
 
 struct ActionArgs {
@@ -53,3 +54,4 @@ struct IdleBehavior : ResidentBehavior {
 extern "C" IdleBehavior* ConstructIdleResidentMode(void* storage, Resident* actor) {
     return new (storage) IdleBehavior(actor);
 }
+#endif

@@ -4,6 +4,61 @@
 #include "game/Virtual.h"
 #include "game/Scene.h"
 
+#ifdef AWL_HOST
+#include "game/ConsoleDream.h"
+#include "game/SaveGame.h"
+#include "game/SoundPlayback.h"
+
+extern "C" {
+bool GetConsoleMovieTransition(ConsoleMovie::Movie*, ConsoleMovie::Transition*);
+u8 IsAlarmEnabled(const CalendarState*);
+void PrepareChapterEnding(SceneController*);
+void ReleaseCardMenuGraphics();
+extern bool wakeTimeReached;
+extern u32 padCopyStatus[];
+
+void ReleaseDreamMovie(ConsoleDream::Scene* scene) {
+    if (scene->movie) {
+        gMapWorld->Release();
+        SetFrameCallback(NULL);
+        delete scene->movie;
+        scene->movie = NULL;
+    }
+}
+
+void UpdateDreamSceneExit(ConsoleDream::Scene* scene) {
+    if (scene->endFrame <= GetFrameCount() && wakeTimeReached) {
+        SetFrameCallback(NULL);
+        scene->movie->flagC2 = true;
+        if (!scene->flag24) {
+            scene->flag24 = true;
+            if ((scene->id == 0x1C || scene->id == 0x1E) && IsAlarmEnabled(&gSaveGame->calendar)) {
+                PlaySoundEffect(gSoundManager, 0xB5, NULL);
+            }
+        }
+    }
+    SoundVoice* sound = FindNextSoundEffectVoice(gSoundManager->voices, 0xB5, NULL);
+    if (padCopyStatus[2] && sound) {
+        ReleaseSoundEffectVoice(sound);
+    }
+    if (scene->flag24 && GetConsoleMovieTransition(scene->movie, NULL) && !sound) {
+        if (scene->changingChapter) {
+            PrepareChapterEnding(gSceneController);
+        } else {
+            gSceneController->Return();
+        }
+    }
+}
+
+void ReleaseDreamCardMenu(ConsoleDream::Scene* scene) {
+    if (scene->cardMenu) {
+        ReleaseCardMenuGraphics();
+        delete scene->cardMenu;
+        scene->cardMenu = NULL;
+    }
+}
+}
+#else
 extern "C" void ReleaseDreamMovie(void* self) {
     if (Field<Polymorphic<0x10>*>(self, 0x18)) {
         gMapWorld->Release();
@@ -65,3 +120,4 @@ void ReleaseDreamCardMenu(void* self) {
     }
 }
 }
+#endif

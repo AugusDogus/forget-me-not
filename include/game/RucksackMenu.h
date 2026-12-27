@@ -100,10 +100,14 @@ struct RucksackDialog {
     MessageRequest request;
 };
 
+#ifdef AWL_HOST
+#include "game/PlayerStatus.h"
+#else
 struct PlayerStatus {
     u8 fields[0x144];
     s32 item, carried;
 };
+#endif
 
 struct SoundManager;
 struct Rucksack;

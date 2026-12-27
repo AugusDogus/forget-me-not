@@ -3,6 +3,11 @@
 #include "game/Virtual.h"
 #include "game/FrameEvents.h"
 
+#ifdef AWL_HOST
+#include "wlp1/Calendar.h"
+typedef CalendarScreen CalendarLayout;
+typedef TemporaryMenuText CalendarText;
+#else
 struct CalendarPoint {
     f32 x, y;
 };
@@ -134,6 +139,7 @@ struct CalendarDay {
     CalendarImage market;
     u32 flags;
 };
+#endif
 
 struct CalendarEvent {
     enum Kind { Market = 4, Holiday = 8 };
@@ -171,17 +177,21 @@ extern "C" {
 extern const CalendarEvent lbl_2_rodata_14BC[4];
 extern void* gMessageBank;
 const u8* GetMessageText(void*, u32, u32);
+#ifndef AWL_HOST
 void ClearTextBuffer(CalendarText*);
 void AssignTextBufferMessage(CalendarText*, const u8*);
 void AssignTemporaryTextMessage(CalendarText*, const u8*);
+#endif
 }
 
 extern "C" bool BuildCalendarDayEvents(CalendarLayout* self, CalendarDay* day, u32 chapter, u32 year,
                            u32 season, u32 dayIndex) {
     CalendarText marker, market, holiday;
+#ifndef AWL_HOST
     ConstructTemporaryTextBuffer(&marker);
     ConstructTemporaryTextBuffer(&market);
     ConstructTemporaryTextBuffer(&holiday);
+#endif
     void* messages = gMessageBank;
     const CalendarEvent* event;
     CalendarText* label;
@@ -203,6 +213,33 @@ extern "C" bool BuildCalendarDayEvents(CalendarLayout* self, CalendarDay* day, u
         }
     }
 
+#ifdef AWL_HOST
+    MenuFormatter formatter;
+    s32 count = 0;
+    if (day->flags & 1) {
+        self->PlaceEvent(day->marker, 2, dayIndex, count);
+        formatter.text[count++] = GetTextBufferData(&marker);
+    }
+    if (day->flags & CalendarEvent::Market) {
+        self->PlaceEvent(day->market, 3, dayIndex, count);
+        formatter.text[count++] = GetTextBufferData(&market);
+    }
+    if (day->flags & CalendarEvent::Holiday) {
+        self->PlaceEvent(day->holiday, 4, dayIndex, count);
+        formatter.text[count++] = GetTextBufferData(&holiday);
+    }
+    ClearTextBuffer(&day->text);
+    if (count) {
+        // The original loop fills only the first unused line.
+        if (count < 3) {
+            formatter.text[count] = GetMessageText(messages, 0x41, 0x128);
+        }
+        CalendarText format(GetMessageText(messages, 0x29, 0xC5));
+        formatter.Format(day->text, format);
+    } else {
+        AssignTemporaryTextMessage(&day->text, GetMessageText(messages, 0x29, 0xC4));
+    }
+#else
     CalendarFrame frame(&calendarGraphics, origin);
     CalendarFormatter formatter;
     ConstructMessageFormatter(&formatter);
@@ -264,5 +301,6 @@ extern "C" bool BuildCalendarDayEvents(CalendarLayout* self, CalendarDay* day, u
     DestroyTemporaryTextBuffer(&holiday, -1);
     DestroyTemporaryTextBuffer(&market, -1);
     DestroyTemporaryTextBuffer(&marker, -1);
+#endif
     return true;
 }

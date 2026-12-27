@@ -1,6 +1,85 @@
 #include "game/Field.h"
 #include "game/RoomActors.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentSequence.h"
+
+extern "C" {
+u8 SetResidentActionSequenceStep(ResidentSave*, u8);
+u32 SelectResidentWeight(const u8*, u32);
+
+void PlayResidentIndexedMotion(Resident*, s32, s32);
+}
+
+u32 ResidentSequence::Next(bool alternate) const {
+    if (!command) return 0;
+    u32 offset;
+    switch (command->kind) {
+    case ResidentMotion::MoveCommand:
+        offset = schedule.moves[command->index].weights;
+        break;
+    case ResidentMotion::BranchCommand: {
+        const ResidentMotion::Branch& branch = schedule.branches[command->index];
+        offset = alternate ? branch.alternateWeights : branch.weights;
+        break;
+    }
+    case ResidentMotion::TargetCommand:
+        offset = schedule.targets[command->index].weights;
+        break;
+    default:
+        return 0;
+    }
+    const u32 next = SelectResidentWeight(schedule.weights + offset, rule->commandCount);
+    return next < rule->commandCount ? next : 0;
+}
+
+s32 ResidentSequence::GroupAction() const {
+    const ResidentMotion::Move* move = Movement();
+    if (!move || move->group < 0) return -1;
+    const ResidentMotion::ActionGroup& group = schedule.groups[move->group];
+    const u32 index = SelectResidentWeight(schedule.weights + group.weights, group.count);
+    return index < group.count ? schedule.actions[group.firstAction + index] : -1;
+}
+
+struct ActionArgs {
+    s32 type;
+    u8 active, alternate, finalStep;
+};
+
+Class_802A981C::Class_802A981C(Resident* actor, const ActionArgs& args)
+    : ResidentAction(10, actor), active(args.active != 0), state(active ? -1 : 7) {
+    const u32 next = active ? ResidentSequence(actor).Next(args.alternate != 0) : 0;
+    SetResidentActionSequenceStep(GetResidentSave(actor), next);
+}
+
+Class_802A96F8::Class_802A96F8(Resident* actor, const ActionArgs& args)
+    : ResidentAction(13, actor), leaving(args.active != 0), alternate(args.alternate != 0),
+      finalStep(args.finalStep != 0), done(false), state(leaving ? 8 : -1) {
+    const s32 motion = ResidentSequence(actor).Action(true);
+    if (motion != -1 && !alternate) {
+        PlayResidentIndexedMotion(actor, motion, 0);
+    } else {
+        done = true;
+    }
+}
+
+Class_802A9330::Class_802A9330(Resident* actor, const ActionArgs& args)
+    : ResidentAction(29, actor), alternate(args.active), finalStep(args.alternate), target(-1) {}
+
+void* operator new(unsigned long, void*);
+
+extern "C" ResidentAction* ConstructResidentSequenceAction(s32 type, void* storage, Resident* actor,
+                                                           const ActionArgs& args) {
+    switch (type) {
+    case 10: return new (storage) ResidentSequenceSelect(actor, args);
+    case 11: return new (storage) ResidentSequenceTurn(actor);
+    case 12: return new (storage) ResidentSequenceMotion(actor);
+    case 13: return new (storage) ResidentSequenceExit(actor, args);
+    case 29: return new (storage) ResidentPartnerSearch(actor, args);
+    default: return NULL;
+    }
+}
+#else
 struct Class_802A9854 {
     Class_802A9854(const Class_802A9854&);
 
@@ -107,3 +186,4 @@ Class_802A981C::Class_802A981C(Resident* actor, const ActionArgs& args)
         state = 7;
     }
 }
+#endif

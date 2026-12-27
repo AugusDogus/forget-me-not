@@ -34,6 +34,11 @@ struct ResidentActionState {
     virtual bool Finish() = 0;
 };
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#include "game/ResidentTask.h"
+extern "C" void SetRouteMap(IdMapController*, s32);
+#else
 struct MapResource {
     MapResource();
 
@@ -87,6 +92,7 @@ struct ResidentTask {
 
     Resident* resident;
 };
+#endif
 
 struct ResidentSleep : ResidentTask {
     virtual ~ResidentSleep();
@@ -103,20 +109,29 @@ extern u32 lbl_80346CA0, lbl_80346CA4;
 extern u32 lbl_80346CA8, lbl_80346CAC;
 extern u32 lbl_80346CB0, lbl_80346CB4;
 extern u32 lbl_80346CB8, lbl_80346CBC;
-extern void* gSaveGame;
 TravelSave* GetResidentSave(Resident*);
+#ifdef AWL_HOST
+ResidentPlaybackMode MakeResidentStateMotion(s32, s32);
+void ApplyResidentMotionMode(Resident*, const ResidentPlaybackMode&, s32);
+#else
+extern void* gSaveGame;
 u32 SetResidentEnergy(TravelSave*, u32);
 u32 SetResidentMood(TravelSave*, u32);
+void UpdateDailyChildSkills(ResidentStats*);
+void ApplyResidentMotionMode(Resident*, const ResidentMode&, s32);
+GameTime& AddGameTimeHours(GameTime*, u32);
+#endif
 void ApplyDailyPartnerAffection(ResidentSleep*);
 void ResetDailyResidentRecord(TravelSave*);
 bool IsChildPastFirstChapter(Resident*);
-void UpdateDailyChildSkills(ResidentStats*);
 void SelectDailyResidentSchedule(ResidentSleep*);
 GameTime* SetResidentSleepTransitionTime(TravelSave*, const GameTime&);
-GameTime& AddGameTimeHours(GameTime*, u32);
 void SetResidentModelVariant(Resident*, s32);
-void ApplyResidentMotionMode(Resident*, const ResidentMode&, s32);
+#ifdef AWL_HOST
+s16 SetResidentLocation(TravelSave*, s16);
+#else
 s32 SetResidentLocation(TravelSave*, s32);
+#endif
 void PlaceResidentAtLocation(Resident*, s32);
 void SetResidentHeading(Resident*, const Vec&);
 }
@@ -125,6 +140,7 @@ static inline u32 Roll(const u32& low, const u32& high) {
     return low + NextRandom() % (high - low + 1);
 }
 
+#ifndef AWL_HOST
 struct ScheduleTime {
     ScheduleTime(const GameTime& base) : time(base) {}
 
@@ -134,6 +150,7 @@ struct ScheduleTime {
 
     GameTime time;
 };
+#endif
 
 ResidentSleep::~ResidentSleep() {
     ResidentTraits traits(resident->id);
@@ -162,7 +179,11 @@ ResidentSleep::~ResidentSleep() {
     ApplyDailyPartnerAffection(this);
     ResetDailyResidentRecord(save);
     if (IsChildPastFirstChapter(resident)) {
+#ifdef AWL_HOST
+        UpdateDailyChildSkills(&gSaveGame->childStats);
+#else
         UpdateDailyChildSkills(&Field<ResidentStats>(gSaveGame, 0x14A68));
+#endif
     }
     SelectDailyResidentSchedule(this);
     {
@@ -171,14 +192,35 @@ ResidentSleep::~ResidentSleep() {
             SetResidentSleepTransitionTime(save, ScheduleEntry(schedule.Entry(schedule.Count() - 1))
                                   .At(save->scheduleStart));
         } else {
+#ifdef AWL_HOST
+            GameTime next(*clock);
+            next.AddHours(14);
+            SetResidentSleepTransitionTime(save, next);
+#else
             SetResidentSleepTransitionTime(save, ScheduleTime(*clock).AddHours(14));
+#endif
         }
     }
     id = resident->id;
     DefaultRoom home(Residence(id).Default());
+#ifdef AWL_HOST
+    IdMapController map = {};
+    SetRouteMap(&map, MapForRoom(home.Room(), &resident->position));
+    s32 spouse = gSaveGame->spouse;
+#else
     MapSelection map(MapForRoom(home.Room(), &Field<Vec>(resident, 0x4C)));
     s32 spouse = Field<s32>(gSaveGame, 0x27E54);
+#endif
     clock->Chapter();
+#ifdef AWL_HOST
+    if (id == 1 || (id >= 2 && id <= 4 && id == spouse)) {
+        SetResidentModelVariant(resident, -1);
+        ApplyResidentMotionMode(resident, MakeResidentStateMotion(0, 0), 1);
+    } else {
+        resident->object.enabled = true;
+        resident->flags[2].value = 0;
+    }
+#else
     switch (id) {
     case 1:
         SetResidentModelVariant(resident, -1);
@@ -197,6 +239,7 @@ ResidentSleep::~ResidentSleep() {
         Field<PriorityMask>(resident, 0x15C)[2].value = 0;
         break;
     }
+#endif
     SetResidentLocation(GetResidentSave(resident), home.Location());
     PlaceResidentAtLocation(resident, home.Location());
     SetResidentHeading(resident, unitZ);

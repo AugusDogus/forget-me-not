@@ -1,6 +1,18 @@
 #include "dolphin/mtx.h"
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/RouteSearch.h"
+
+typedef IdMapController Routes;
+typedef PathNode RoutePoint;
+typedef PathRecord RouteNode;
+extern void (*states8018FC28Table[])(RouteSearch*);
+
+static inline void AppendPathNodeOffset(PathBlocks<u32>* path, const RouteStep& step) {
+    path->Append(step.point);
+}
+#else
 extern "C" Vec lbl_8026AB78;
 
 struct RouteKey {
@@ -123,18 +135,25 @@ struct RouteSearch {
 };
 
 typedef void (RouteSearch::*RouteAction)();
+#endif
 
 extern "C" {
 void ClearPathEntries(RouteQueue*);
+#ifdef AWL_HOST
+void ClearPathNodeOffsetBlocks(PathBlocks<u32>*);
+const RouteNode* GetPathEntry(RouteQueue*, u32);
+u32 FindPathNodeOffsetIndex(PathBlocks<u32>*, const RouteStep&, u8);
+#else
 void ClearPathNodeOffsetBlocks(RouteQueue*);
-f32 SumRoutePathCosts(RouteQueue*, u32);
 RouteNode* GetPathEntry(RouteQueue*, u32);
-RouteNode* GetMutablePathEntry(RouteQueue*, u32);
-RouteNode PopPathEntry(RouteQueue*);
-u32 FindPathEntryIndex(RouteQueue*, const RouteNode&, u8);
 u32 FindPathNodeOffsetIndex(RouteQueue*, const RouteStep&, u8);
 void AppendPathNodeOffset(RouteQueue*, const RouteStep&);
 RouteNode BuildRouteSearchEntry(RouteSearch*, const RouteStep&);
+RouteNode PopPathEntry(RouteQueue*);
+#endif
+f32 SumRoutePathCosts(RouteQueue*, u32);
+RouteNode* GetMutablePathEntry(RouteQueue*, u32);
+u32 FindPathEntryIndex(RouteQueue*, const RouteNode&, u8);
 void AppendPathRecord(RouteQueue*, const RouteNode&);
 bool PrepareNextRouteBranch(RouteSearch*);
 
@@ -143,6 +162,13 @@ Vec GetRoutePointPosition(const RoutePoint* point) {
 }
 
 u32 FindRoutePointOffset(const Routes* self, u32 key) {
+#ifdef AWL_HOST
+    for (u32 i = 0; i < self->resource->count; ++i) {
+        const IdPair* pair = self->PairAt(i * sizeof(IdPair));
+        if (static_cast<u32>(pair->key) == key) return pair->value;
+    }
+    return self->resource->nodeCount * sizeof(PathNode);
+#else
     u32 count = self->KeyCount();
     for (u32 i = 0; i < count; ++i) {
         const RouteKey& record = self->Key(i * sizeof(RouteKey));
@@ -151,16 +177,23 @@ u32 FindRoutePointOffset(const Routes* self, u32 key) {
         }
     }
     return self->PointCount() * sizeof(RoutePoint);
+#endif
 }
 
+#ifndef AWL_HOST
 extern RouteAction lbl_802CAF84[];
+#endif
 void ResetRouteSearch(RouteSearch*);
 
 s32 StepRouteSearch(RouteSearch* self) {
     if (self->result) {
         ResetRouteSearch(self);
     } else {
+#ifdef AWL_HOST
+        states8018FC28Table[self->phase](self);
+#else
         (self->*lbl_802CAF84[self->phase])();
+#endif
     }
     return self->result;
 }
@@ -174,7 +207,11 @@ u32 CopyRoutePositions(RouteSearch* self, Vec* output, u32 capacity) {
         count = capacity;
     }
     for (u32 i = 0; i < count; ++i) {
+#ifdef AWL_HOST
+        Vec v = self->map->NodeAt(self->path.At(i))->Position();
+#else
         Vec v = self->routes->Point(*GetPathNodeOffset(&self->path, i)).Position();
+#endif
         output[i].x = v.x;
         output[i].y = v.y;
         output[i].z = v.z;
@@ -185,8 +222,12 @@ u32 CopyRoutePositions(RouteSearch* self, Vec* output, u32 capacity) {
 extern const RouteStep lbl_8034CF80;
 
 void InitializeRouteSearch(RouteSearch* self) {
+#ifdef AWL_HOST
+    if (self->ContainsNode(self->start) && self->ContainsNode(self->goal)) {
+#else
     if (self->routes->PointCount() > self->start / sizeof(RoutePoint) &&
         self->routes->PointCount() > self->goal / sizeof(RoutePoint)) {
+#endif
         RouteStep step = lbl_8034CF80;
         step.point = self->start;
         RouteQueue* queue = self->Queue(0);
@@ -213,13 +254,21 @@ void ExploreInitialRoute(RouteSearch* self) {
         self->phase = phase;
         return;
     }
+#ifdef AWL_HOST
+    const RoutePoint& point = *self->map->NodeAt(node->point);
+#else
     const RoutePoint& point = self->routes->Point(node->point);
+#endif
     for (u32 i = 0; i < point.count; ++i) {
         RouteLink& link = node->links[i];
         if (link.State() == 3) {
             continue;
         }
+#ifdef AWL_HOST
+        const RouteStep& step = self->Link(point.links, link.Index());
+#else
         const RouteStep& step = self->routes->Link(point.links, link.Index());
+#endif
         u32 visitedCount = self->visited.count;
         if (visitedCount < FindPathNodeOffsetIndex(&self->visited, step, 1)) {
             if (link.State() == 1) {
@@ -281,14 +330,22 @@ void ExploreAlternateRoutes(RouteSearch* self) {
     bool longer = SumRoutePathCosts(best, 0) < SumRoutePathCosts(queue, 0);
     RouteNode* node = GetMutablePathEntry(queue, queue->Size() - 1);
     if (node->point != self->goal) {
+#ifdef AWL_HOST
+        const RoutePoint& point = *self->map->NodeAt(node->point);
+#else
         const RoutePoint& point = self->routes->Point(node->point);
+#endif
         if (!longer) {
             for (u32 i = 0; i < point.count; ++i) {
                 RouteLink& link = node->links[i];
                 if (link.State() == 3) {
                     continue;
                 }
+#ifdef AWL_HOST
+                const RouteStep& step = self->Link(point.links, link.Index());
+#else
                 const RouteStep& step = self->routes->Link(point.links, link.Index());
+#endif
                 u32 visitedCount = self->visited.count;
                 if (visitedCount < FindPathNodeOffsetIndex(&self->visited, step, 1)) {
                     if (link.State() == 1) {

@@ -1,7 +1,12 @@
 #include "game/Field.h"
 #include "game/Message.h"
 
+#ifdef AWL_HOST
+#include "game/MessagePlayer.h"
+typedef ConversationWindow DialogTask;
+#else
 struct DialogTask;
+#endif
 struct MessageFormat;
 
 struct MeasureMessage : Message {
@@ -24,6 +29,9 @@ struct NumericField {
     bool leadingZeros;
 };
 
+#ifdef AWL_HOST
+#include "game/TextBuffer.h"
+#else
 struct TextBuffer {
     virtual ~TextBuffer();
     u32 capacity;
@@ -31,7 +39,12 @@ struct TextBuffer {
 };
 
 struct TemporaryTextBuffer : TextBuffer {};
+#endif
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+typedef SavedNames NameList;
+#else
 struct NameList {
     u8 fields[8];
     u8 names[58][15];
@@ -39,8 +52,9 @@ struct NameList {
 
 struct NameSave {
     u8 fields[0x11D00];
-    NameList list;
+    NameList names;
 };
+#endif
 
 extern "C" {
 s32 abs(s32);
@@ -64,7 +78,9 @@ void* AllocateHighArenaBlock(u32, const char*, s32);
 void FreeHighArenaBlock(void*);
 u32 GetMessageTokenArgument(const Message*, const u8* token, s32 index);
 extern DialogTask* gDialogTask;
+#ifndef AWL_HOST
 extern NameSave* gSaveGame;
+#endif
 }
 
 inline void MeasureMessage::MeasureName(const u8* name) {
@@ -82,7 +98,11 @@ inline void WriteMessage::WriteName(const u8* name) {
 
 extern "C" {
 bool IsDialogueWindowActive() {
+#ifdef AWL_HOST
+    return gDialogTask->dialog.status != DialogContents::Idle;
+#else
     return Field<s32>(gDialogTask, 0x48) != 0;
+#endif
 }
 
 bool MeasureLivestockNameToken(MeasureMessage* self, const u8* token) {
@@ -201,19 +221,19 @@ u32 MeasureMessageNumberBytes(s32 number) {
 }
 
 const u8* GetSavedLivestockName(s32 index) {
-    const NameList* names = &gSaveGame->list;
+    const NameList* names = &gSaveGame->names;
     return names->names[index + 37];
 }
 
 const u8* GetSavedNameForToken24() {
-    return gSaveGame->list.names[3];
+    return gSaveGame->names.names[3];
 }
 
 const u8* GetSavedDogName() {
-    return gSaveGame->list.names[53];
+    return gSaveGame->names.names[53];
 }
 
 const u8* GetSavedCatName() {
-    return gSaveGame->list.names[54];
+    return gSaveGame->names.names[54];
 }
 }

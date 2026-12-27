@@ -6,7 +6,9 @@
 #include "game/RoomObjects.h"
 #include "game/Task.h"
 
+#ifndef AWL_HOST
 inline RoomPieceFlag::~RoomPieceFlag() {}
+#endif
 
 inline RoomObjectCursor::RoomObjectCursor(ObjectTreeData* tree) : depth(-1) {
     if (tree) {
@@ -58,6 +60,10 @@ inline RoomObjectCursor RoomObjectCursor::operator++(int) {
     return previous;
 }
 
+#ifdef AWL_HOST
+#include "game/List.inl"
+#include "game/RoomFacility.h"
+#else
 struct RoomPlacedEntry : RoomEntry {
     RoomPlacedEntry(s32 id, s32 kind, const Vec* position, const Vec* direction, f32 a, f32 b,
                     RoomPiece* owner, GplResource* resource);
@@ -72,6 +78,7 @@ struct RoomPlacedEntry : RoomEntry {
     s32 parameter;
     u32 field108;
 };
+#endif
 
 extern "C" {
 extern const RoomArchive roomArchives[];
@@ -170,11 +177,20 @@ extern "C" void PlaceRoomObjects(RoomObject* self, s32 room) {
     if (place) {
         for (s32 entryId = 0xD3; place->kind != -1; ++place, ++entryId) {
             owner = FindRoomObjectById(pieces, place->id);
+#ifdef AWL_HOST
+            Vec position = place->position;
+            FacilityObject* entry = new ("RoomObject.cpp", 826)
+                FacilityObject(entryId, place->kind, &position, &place->direction, owner,
+                               GetRoomGplResource(self), place->field24, place->field28);
+            taskAddress = entry;
+            entry->message = place->parameter;
+#else
             RoomPlacedEntry* entry = new ("RoomObject.cpp", 826)
                 RoomPlacedEntry(entryId, place->kind, &place->position, &place->direction,
                                 place->field24, place->field28, owner, GetRoomGplResource(self));
             taskAddress = entry;
             entry->parameter = place->parameter;
+#endif
             self->entries.Append(entry);
 
             // Mirror the nullable base conversion emitted for the Task subobject.

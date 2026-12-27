@@ -5,5 +5,8 @@
 
 u32 NextRandom();
 u32 ChooseWeighted(const u8* weights, u32 count);
+#ifdef AWL_HOST
+u32 AwlRandomState();
+#endif
 
 #endif

@@ -1,12 +1,16 @@
-#include "game/FieldEvent.h"
+#include "game/PlayerStateEvent.h"
 #include "game/states/ObjectSyosakuState.h"
 
 namespace {
+#ifdef AWL_HOST
+typedef PlayerStatus SyosakuStatus;
+#else
 struct SyosakuStatus {
     u8 data[0x144];
-    s32 primary;
-    s32 secondary;
+    s32 item;
+    s32 carried;
 };
+#endif
 }
 
 extern "C" {
@@ -17,15 +21,15 @@ void ClearMotionChildAttachment(void*);
 extern void* gSoundManager;
 
 void ReleasePlayerStorageItem(ObjectSyosakuState* self) {
-    if (Field<s32>(self, 0x1368) >= 10) {
-        ClearMotionChildAttachment(Field<u8*>(self, 0xBC) + 0x54);
-        Field<SyosakuStatus*>(self, 0x135C)->primary = 0;
+    if (PLAYER_FIELD(self, timer, s32, 0x1368) >= 10) {
+        ClearMotionChildAttachment(PLAYER_PLAYBACK(self));
+        PLAYER_FIELD(self, status, SyosakuStatus*, 0x135C)->item = 0;
         PlaySoundEffect(gSoundManager, 0x107, 0);
         AdvancePlayerState(self);
     }
 }
 
-s32 HandlePlayerControlEvent(ObjectSyosakuState* self, const FieldEvent* event) {
+s32 HandlePlayerControlEvent(ObjectSyosakuState* self, const PlayerStateEvent* event) {
     s32 result = 3;
     switch (event->kind) {
     case 25:
@@ -37,10 +41,10 @@ s32 HandlePlayerControlEvent(ObjectSyosakuState* self, const FieldEvent* event) 
         result = 0;
         break;
     case 6: {
-        Field<s32>(self, 0x1388) = event->sender;
-        Field<s32>(self, 0x138C) = 0x10;
-        const SyosakuStatus* status = Field<SyosakuStatus*>(self, 0x135C);
-        if (status->primary == 0 && status->secondary == 0) {
+        PLAYER_FIELD(self, target, s32, 0x1388) = PLAYER_EVENT_SENDER(event);
+        PLAYER_FIELD(self, targetId.kind, s32, 0x138C) = 0x10;
+        const SyosakuStatus* status = PLAYER_FIELD(self, status, SyosakuStatus*, 0x135C);
+        if (status->item == 0 && status->carried == 0) {
             ChangePlayerState(self, 0xD2);
         } else {
             ChangePlayerState(self, 0xD5);
@@ -49,7 +53,7 @@ s32 HandlePlayerControlEvent(ObjectSyosakuState* self, const FieldEvent* event) 
         break;
     }
     case 49:
-        ChangePlayerState(self, event->data);
+        ChangePlayerState(self, static_cast<s32>(event->data));
         result = 0;
         break;
     }

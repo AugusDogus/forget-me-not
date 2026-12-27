@@ -8,6 +8,19 @@
 #include "game/State.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/EventCharacter.h"
+#include "game/EventInterpreter.h"
+#include "game/FieldEvent.h"
+#include "game/ResidentSlots.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+
+// The host must construct the actual virtual ActorId base and its list links.
+typedef PositionedActor AnimalLocation;
+typedef FieldEvent AnimalMessage;
+#else
+typedef StateEvent AnimalMessage;
 // The animal vtables name these links separately from the field actor hierarchy.
 struct AnimalEventListener {
     virtual ~AnimalEventListener();
@@ -42,6 +55,7 @@ struct AnimalLocation : AnimalLink<0>, AnimalLink<1>, AnimalLink<2> {
     AnimalLocation(s32 id, s32 kind, s32 group);
     virtual ~AnimalLocation();
 };
+#endif
 
 struct AnimalActor : AnimalLocation, ListNode<AnimalActor> {
     bool removed;
@@ -58,6 +72,10 @@ struct AnimalActor : AnimalLocation, ListNode<AnimalActor> {
 // The linked collision object reads position and heading from its owner.
 struct AnimalBody : MapObjectBase {
     AnimalBody() : pose(NULL) {}
+#ifdef AWL_HOST
+    virtual ~AnimalBody();
+    virtual s32 ContactActorId() const { return pose->id; }
+#endif
 
     void Attach();
     void Detach();
@@ -69,6 +87,9 @@ struct AnimalBody : MapObjectBase {
     AnimalLocation* pose;
 };
 
+#ifdef AWL_HOST
+typedef SaveGame AnimalSave;
+#else
 struct AnimalSave : AnimalMotion::Save {
     Vec directions[LastAnimalId + 1];
     s32 rooms[LastAnimalId + 1];
@@ -80,6 +101,7 @@ struct AnimalSave : AnimalMotion::Save {
         directions[id] = direction;
     }
 };
+#endif
 
 struct BirdData;
 struct CompanionData;
@@ -87,6 +109,10 @@ struct Livestock;
 struct ActorModel;
 struct Skeleton;
 
+#ifdef AWL_HOST
+typedef SmallResidentSlot AnimalModel;
+typedef Cast::Path AnimalRoute;
+#else
 struct AnimalRuntime {
     u8 field00[0x3EC];
     ActorModel* carriedModel;
@@ -116,6 +142,7 @@ struct AnimalRoute {
 
     u8 field04[0x6C];
 };
+#endif
 
 struct BirdMotion {
     Vec position;
@@ -147,8 +174,13 @@ struct SmallAnimal : AnimalActor, TaskLinks {
     virtual s32 EndUpdate(u32 events);
     virtual s32 LateUpdate(u32 events);
     virtual s32 Draw(u32 events);
+#ifdef AWL_HOST
+    virtual s32 Receive(ItemMessage*);
+    virtual void GetTarget(TargetId*);
+#else
     virtual s32 Dispatch(StateEvent*);
     virtual void Check(StateEvent*);
+#endif
     static void operator delete(void* memory);
 };
 
@@ -170,8 +202,13 @@ struct LargeAnimal : AnimalActor, TaskLinks {
     virtual s32 EndUpdate(u32 events);
     virtual s32 LateUpdate(u32 events);
     virtual s32 Draw(u32 events);
+#ifdef AWL_HOST
+    virtual s32 Receive(ItemMessage*);
+    virtual void GetTarget(TargetId*);
+#else
     virtual s32 Dispatch(StateEvent*);
     virtual void Check(StateEvent*);
+#endif
     static void operator delete(void* memory);
 };
 
@@ -183,8 +220,21 @@ struct CompanionActor : AnimalActor, TaskLinks {
     s32 previous;
     u8 field118[0x20];
     bool paused;
+#ifdef AWL_HOST
+    u8 field139[0x3F];
 
+    explicit CompanionActor(CompanionData*);
+#endif
     virtual ~CompanionActor();
+#ifdef AWL_HOST
+    virtual s32 CheckPosition(s32 room, Vec* point);
+    virtual s32 EndUpdate(u32);
+    virtual s32 Draw(u32);
+    virtual s32 Receive(ItemMessage*);
+    virtual void GetTarget(TargetId*);
+    static void operator delete(void* memory);
+#endif
+
     virtual s32 BeginUpdate(u32);
     virtual s32 Tick(u32);
     virtual s32 LateUpdate(u32);
@@ -195,7 +245,7 @@ template <class Actor, class Tick = void (Actor::*)()> struct AnimalState {
     void (Actor::*update)();
     Tick tick;
     void (Actor::*end)();
-    s32 (Actor::*event)(StateEvent*);
+    s32 (Actor::*event)(AnimalMessage*);
 };
 
 typedef AnimalState<CompanionActor, void (CompanionActor::*)(u32)> CompanionState;
@@ -206,9 +256,11 @@ struct SceneController;
 
 extern "C" {
 extern AnimalActors* gAnimalActors;
+#ifndef AWL_HOST
 extern u8* gEventManager;
 extern AnimalSave* gSaveGame;
 extern AnimalRuntime* gRuntimeState;
+#endif
 extern ResidentSlots* gResidentManager;
 extern SceneController* gSceneController;
 extern AnimalState<SmallAnimal> birdStateTable[];
@@ -217,8 +269,8 @@ extern CompanionState companionStateTable[];
 
 s32 AllocateAnimalActorId(AnimalActors*, s32 animal);
 void ReleaseAnimalActorId(AnimalActors*, s32 actor);
-s32 HandleAnimalLifecycleEvent(AnimalActor*, StateEvent*, s32 id);
-s32 HandleAnimalPlacementEvent(AnimalActor*, StateEvent*, s32 id);
+s32 HandleAnimalLifecycleEvent(AnimalActor*, AnimalMessage*, s32 id);
+s32 HandleAnimalPlacementEvent(AnimalActor*, AnimalMessage*, s32 id);
 bool IsActorControlledByEvent(void*, s32 id);
 s32 PlayAnimalSoundInCurrentRoom(u16, s32, const Vec*, s32, s32, s32, f32);
 
@@ -239,7 +291,11 @@ void ResumeLargeAnimalWalkMotion(LargeAnimal*);
 }
 
 inline bool IsAnimalInEvent(const AnimalRecord* data) {
+#ifdef AWL_HOST
+    return IsActorControlledByEvent(&gEventManager->script, data->id);
+#else
     return IsActorControlledByEvent(gEventManager + 0x60, data->id);
+#endif
 }
 
 #endif

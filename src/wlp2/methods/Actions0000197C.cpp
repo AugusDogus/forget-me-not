@@ -3,6 +3,10 @@
 #include "game/RoomActors.h"
 #include "game/Task.h"
 #include "wlp2/states/DigGroundStates.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#include "wlp2/DigTile.h"
+#endif
 
 void ScheduledTask::Unlink() {
     Detach();
@@ -22,11 +26,13 @@ struct RoomObject;
 struct RoomList;
 struct ParticleManager;
 
+#ifndef AWL_HOST
 struct DigGroundManager : Task {
     s32 count;
     s32 chapter;
     DigTile* tiles;
 };
+#endif
 
 namespace Hybrid {
 struct Plant;
@@ -44,7 +50,9 @@ void SetReportResult(ReportRecord*, s32);
 MtxPtr GetCameraView(Camera*);
 void DrawParticleSystem(ParticleManager*, MtxPtr, u32);
 extern ParticleManager* gParticleManager;
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 extern Camera* gCameraAlias;
 
 s32 ForwardDugTileEvent(DigGroundStates* tile, StateEvent* event) {
@@ -53,7 +61,11 @@ s32 ForwardDugTileEvent(DigGroundStates* tile, StateEvent* event) {
 
 void ClearDigGroundTiles(DigGroundManager* manager) {
     if (manager->tiles) {
+#ifdef AWL_HOST
+        delete[] manager->tiles;
+#else
         __destroy_new_array(manager->tiles, &DestroyDigTile);
+#endif
         manager->tiles = NULL;
     }
     manager->count = 0;
@@ -61,6 +73,15 @@ void ClearDigGroundTiles(DigGroundManager* manager) {
 }
 
 void UpdateDigReportStatus(DigGroundManager*) {
+#ifdef AWL_HOST
+    ResidentSave* resident = SavedResident(gSaveGame, 6);
+    if (resident->taskType == 3 && resident->location != 0xA2) {
+        SetReportResult(&gSaveGame->report, 2);
+    }
+    if (gSaveGame->rooms[6] != 40) {
+        SetReportResult(&gSaveGame->report, 3);
+    }
+#else
     ResidentSave* resident = FindSavedResident(gSaveGame, 6);
     s32 task = Field<u8>(resident, 6);
     if (task == 3 && resident->location != 0xA2) {
@@ -69,6 +90,7 @@ void UpdateDigReportStatus(DigGroundManager*) {
     if (Field<s32>(gSaveGame, 0x2A2A8) != 0x28) {
         SetReportResult(&Field<ReportRecord>(gSaveGame, 0x14C04), 3);
     }
+#endif
 }
 
 void DeleteRoomObjectEntries(RoomObject* room) {

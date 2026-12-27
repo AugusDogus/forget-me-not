@@ -2,6 +2,12 @@
 #include "game/Field.h"
 #include "game/Memory.h"
 #include "game/VectorMath.h"
+#ifdef AWL_HOST
+#include "game/OrbitCamera.h"
+#include "game/RoomFacility.h"
+#include "game/SaveGame.h"
+#include "sdk/modules.h"
+#endif
 
 struct FacilityPlacement {
     s32 room;
@@ -29,6 +35,62 @@ struct FacilityEvent {
     virtual ~FacilityEvent() {}
 };
 
+#ifdef AWL_HOST
+struct CameraTask : Task, OrbitCamera {
+    CameraTask();
+    virtual ~CameraTask();
+    virtual s32 BeginUpdate(u32);
+    virtual s32 LateUpdate(u32);
+    virtual s32 Draw(u32);
+    Vec up;
+    Mtx view;
+    u32 drawPriority;
+};
+
+extern "C" {
+s32 SendActorMessage(FacilityEvent*);
+void ApplyOrbitCameraState(CameraTask*, const OrbitView*);
+void ActivateCameraTask(CameraTask*, u32);
+
+static void SendPlacement(FacilityObject* self, s32 room, const Vec& position, const Vec& direction) {
+    FacilityPlacement placement = {room, position, direction, {0}};
+    FacilityEvent event(self->id, &placement);
+    SendActorMessage(&event);
+}
+
+void RestoreMiniPlayerAfterTelevision(FacilityObject* self) {
+    SendPlacement(self, self->fieldE0, self->first, self->second);
+}
+
+void StartMiniTelevisionSession(FacilityObject* self) {
+    self->television = AwlCreateRoomTelevision(self->flags);
+    CameraTask* view = new ("ObjectFacility.cpp", 0x586) CameraTask;
+    self->fieldDC = view;
+    ApplyOrbitCameraState(view, AwlFieldOrbitView());
+    view->center = self->position;
+    PSVECScale(&self->direction, &view->eye, 3.0f);
+    PSVECAdd(&self->position, &view->eye, &view->eye);
+    RecomputeCameraOrbit(*view);
+    view->center.y += 0.4f;
+    view->eye.y += 0.4f;
+    view->changed = true;
+    ActivateCameraTask(view, 3);
+
+    self->fieldE0 = gSaveGame->rooms[0];
+    self->first = gSaveGame->positions[0];
+    self->second = gSaveGame->directions[0];
+    SendPlacement(self, self->fieldE0, origin, self->second);
+}
+
+void AwlReleaseTelevisionTasks(void* object) {
+    FacilityObject* self = static_cast<FacilityObject*>(object);
+    delete self->television;
+    self->television = NULL;
+    delete self->fieldDC;
+    self->fieldDC = NULL;
+}
+}
+#else
 struct FacilityView {
     FacilityView();
 
@@ -96,3 +158,4 @@ void StartMiniTelevisionSession(void* self) {
     SendPlacement(self, &placement);
 }
 }
+#endif

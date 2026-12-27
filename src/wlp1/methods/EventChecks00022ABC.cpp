@@ -1,16 +1,35 @@
 #include "wlp1/OrderScreen.h"
+#ifdef AWL_HOST
+#include "game/OrderCatalog.h"
+#include "game/Rucksack.h"
+#include "game/Storage.h"
+#endif
 
 namespace OrderChoices {
+#ifdef AWL_HOST
+static void SetAnimalPurchaseOrder(OrderList& order, s32 kind) {
+    if (kind < FarmOrders::FirstBreeding) order.data.purchase = kind;
+}
+#endif
+
 extern "C" {
+#ifdef AWL_HOST
+void ClearBreedingOrder(OrderList*);
+#else
 s32 GetFarmToolId(u16);
 bool HasToolOrUpgrade(s32);
 OrderList* SetAnimalPurchaseOrder(OrderList&, s32);
 void ClearBreedingOrder(OrderList&);
+#endif
 
 s32 CountUnownedOrderTools() {
     s32 missing = 0;
     for (s32 i = 0; i < 8; ++i) {
+#ifdef AWL_HOST
+        if (!HasTool(FarmToolId(i))) {
+#else
         if (!HasToolOrUpgrade(GetFarmToolId(i))) {
+#endif
             ++missing;
         }
     }
@@ -34,7 +53,11 @@ void PrepareAnimalPurchaseOrder(OrderMenu* self, OrderSelection* pending) {
         }
         break;
     }
+#ifdef AWL_HOST
+    ClearBreedingOrder(pending);
+#else
     ClearBreedingOrder(*pending);
+#endif
 }
 }
 } // namespace OrderChoices

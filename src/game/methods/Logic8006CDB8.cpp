@@ -4,6 +4,23 @@
 #include "game/VectorMath.h"
 #include "game/RoomActors.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentRoomChange.h"
+extern "C" bool UpdateResidentRoomEntry(ResidentRoomEntry* self, u32 flags) {
+    if (self->BeginFrame(flags)) return true;
+    if (self->state == ResidentRoomChange::Waiting && self->time <= *gClock) {
+        if (self->action.target == 13 || self->action.target == 81) {
+            self->StartClimb();
+            self->state = self->action.target == 13 ? ResidentRoomChange::Ascending : ResidentRoomChange::Descending;
+        } else {
+            self->StartWalk();
+        }
+    } else {
+        self->StepMovement();
+    }
+    return false;
+}
+#else
 struct ActionData {
     s32 kind;
     s32 values[3];
@@ -146,3 +163,4 @@ extern "C" s32 UpdateResidentRoomEntry(ChangeActionState* self, u32 flags) {
     }
     return 1;
 }
+#endif

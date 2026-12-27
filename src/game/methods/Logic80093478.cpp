@@ -4,6 +4,13 @@
 
 struct OcclusionManager;
 
+#ifdef AWL_HOST
+#include "game/CropGraphic.h"
+typedef PlotGraphic PlotRenderer;
+typedef CropGraphic CropRenderer;
+typedef Mtx CropView;
+#else
+typedef const Mtx CropView;
 struct PlotRenderer {
     virtual ~PlotRenderer();
     virtual void Draw(const Mtx view, const Vec& point);
@@ -21,6 +28,7 @@ struct CropRenderer : PlotRenderer {
     u8 fields[0xC4 - 4];
     CropRenderMethods* methods;
 };
+#endif
 
 extern "C" {
 extern OcclusionManager* gOcclusionManager;
@@ -32,9 +40,13 @@ void PreparePlotGraphicDraw(PlotRenderer*);
 void PSMTXTrans(Mtx, f32, f32, f32);
 }
 
+#ifdef AWL_HOST
+typedef PackedArray PlotMask;
+#else
 struct PlotMask : PackedArray {
     PriorityBit operator[](u32 index);
 };
+#endif
 
 template <u32 count> struct PlotGrid {
     template <bool centered> static Vec Position(f32 x, f32 y, f32 z) {
@@ -54,7 +66,7 @@ template <u32 count> struct PlotGrid {
     }
 
     static void DrawPlots(const PackedArray* visible, const PackedArray* shadows, u32 width,
-                          const Mtx view, CropRenderer* crop, PlotRenderer* soil, f32 startX,
+                          CropView view, CropRenderer* crop, PlotRenderer* soil, f32 startX,
                           f32 startZ, f32 y);
     static void CheckPlots(PlotMask* visible, PlotMask* shadows, u32 width, const Mtx, f32 startX,
                            f32 startZ, f32 y);
@@ -62,10 +74,15 @@ template <u32 count> struct PlotGrid {
 
 template <u32 count>
 void PlotGrid<count>::DrawPlots(const PackedArray* visible, const PackedArray* shadows, u32 width,
-                                const Mtx view, CropRenderer* crop, PlotRenderer* soil, f32 startX,
+                                CropView view, CropRenderer* crop, PlotRenderer* soil, f32 startX,
                                 f32 startZ, f32 y) {
+#ifdef AWL_HOST
+    (crop->*crop->handlers->setPose)(origin, 270.0f);
+    (crop->*crop->handlers->update)();
+#else
     (crop->*crop->methods->position)(origin, 270.0f);
     (crop->*crop->methods->prepare)();
+#endif
     for (u32 i = 0; i < count; ++i) {
         if (!visible->Get(i)) {
             continue;
@@ -108,3 +125,28 @@ void PlotGrid<count>::CheckPlots(PlotMask* visible, PlotMask* shadows, u32 width
 
 template struct PlotGrid<8>;
 template struct PlotGrid<36>;
+
+#ifdef AWL_HOST
+// The original symbols name the console-only renderer and mask types.
+extern "C" {
+void DrawSmallCropGrid(const PackedArray* visible, const PackedArray* shadows, u32 width, Mtx view,
+                       CropGraphic* crop, PlotGraphic* soil, f32 x, f32 z, f32 y) {
+    PlotGrid<8>::DrawPlots(visible, shadows, width, view, crop, soil, x, z, y);
+}
+
+void DrawCropRowGrid(const PackedArray* visible, const PackedArray* shadows, u32 width, Mtx view,
+                     CropGraphic* crop, PlotGraphic* soil, f32 x, f32 z, f32 y) {
+    PlotGrid<36>::DrawPlots(visible, shadows, width, view, crop, soil, x, z, y);
+}
+
+void CheckSmallCropGridVisibility(PackedArray* visible, PackedArray* shadows, u32 width,
+                                  const Mtx view, f32 x, f32 z, f32 y) {
+    PlotGrid<8>::CheckPlots(visible, shadows, width, view, x, z, y);
+}
+
+void CheckCropRowGridVisibility(PackedArray* visible, PackedArray* shadows, u32 width,
+                                const Mtx view, f32 x, f32 z, f32 y) {
+    PlotGrid<36>::CheckPlots(visible, shadows, width, view, x, z, y);
+}
+}
+#endif

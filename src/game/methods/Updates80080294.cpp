@@ -1,6 +1,11 @@
 #include "game/FieldActor.h"
 #include "game/Scene.h"
 #include "game/ScreenFade.h"
+#ifdef AWL_HOST
+#include "game/EventCharacter.h"
+#include "game/EventInterpreter.h"
+#include "game/SaveGame.h"
+#endif
 
 struct MapChangeRecord;
 struct MapChangePointStorage {
@@ -12,6 +17,11 @@ struct ActorModel;
 struct GplInstance;
 struct ResidentChildModelStorage;
 
+#ifdef AWL_HOST
+typedef Cast::Actor EventActor;
+typedef Cast::Model ActorDisplay;
+typedef ResidentPlayback ActorAnimation;
+#else
 struct ActorAnimation {
     u8 data[0xCC];
     ResidentChildModelStorage* childStorage;
@@ -72,9 +82,10 @@ struct EventInterpreter {
 };
 
 struct EventManager : Task {
-    u8 field4C[0x60 - sizeof(Task)];
+    u8 field4C[0x60 - 0x4C];
     EventInterpreter script;
 };
+#endif
 
 struct EffectManager;
 struct MapSoundListener;
@@ -96,7 +107,9 @@ void StartScreenFadeBetweenColors(ScreenFade*, GXColor, GXColor, f32, bool, bool
 extern MapSoundListener* gMapSoundListener;
 extern ScreenFade* gScreenEffectsAlias;
 extern EventManager* gEventManager;
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 extern SoundSystem* gSoundManager;
 extern SceneController* gSceneController;
 extern EffectManager* gEffectManager;
@@ -107,10 +120,18 @@ static inline void AttachEventActor(EventActor* actor, s32 id, ActorModel* model
     SetEventActorItemModel(actor, 0);
     SetEventActorAttachment(actor, id, model);
     if (!actor->heldModel) {
+#ifdef AWL_HOST
+        ClearMotionChildAttachment(&actor->model->playback);
+#else
         ClearMotionChildAttachment(&actor->display->animation);
+#endif
         actor->Play(0, 1.0f);
     } else {
+#ifdef AWL_HOST
+        SetActorDisplayHeldModel(actor->model, actor->heldModel);
+#else
         SetActorDisplayHeldModel(actor->display, actor->heldModel);
+#endif
     }
 }
 
@@ -119,7 +140,11 @@ void SetCarriedEventActor(EventActor* actor, EventActor* carried) {
         AttachEventActor(actor, 0, NULL);
         return;
     }
+#ifdef AWL_HOST
+    AttachEventActor(actor, carried->ActorId::id, carried->model->resources.model);
+#else
     AttachEventActor(actor, carried->ActorId::id, carried->display->model);
+#endif
     carried->displayPosition = &actor->position;
 }
 
@@ -143,13 +168,24 @@ void SpawnAnimalMedicineEffect(void*, s32 room, const Vec* position, const Vec* 
 }
 
 void OverrideEventActorMotion(EventActor* actor, s32 clip, bool suppress) {
+#ifdef AWL_HOST
+    actor->model->locked = true;
+#else
     actor->display->enabled = true;
+#endif
     actor->suppress = suppress;
     if (clip >= 0) {
         actor->PlayClip(clip);
     }
 }
 
+#ifdef AWL_HOST
+enum FeedFlagOffset { PetFoodAvailable, CalfFeedQueued };
+
+static inline bool& FeedFlag(FeedFlagOffset flag) {
+    return flag == PetFoodAvailable ? gSaveGame->petFoodAvailable : gSaveGame->calfFeedPending;
+}
+#else
 enum FeedFlagOffset {
     PetFoodAvailable = 0x299AA,
     CalfFeedQueued = 0x299B0
@@ -158,6 +194,7 @@ enum FeedFlagOffset {
 static inline u8& FeedFlag(FeedFlagOffset flag) {
     return gSaveGame[flag];
 }
+#endif
 
 void GetPetFoodTarget(FieldActor<78>*, TargetId* target) {
     s32 index = 0x41;

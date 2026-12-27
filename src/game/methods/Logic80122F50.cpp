@@ -3,20 +3,43 @@
 #include "game/FrameEvents.h"
 #include "game/PackedArray.h"
 #include "game/RoomActors.h"
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#endif
 
 inline DialogueProfile::~DialogueProfile() {}
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gRuntimeState;
 extern void* gSaveGame;
+#endif
 
 bool CheckResident9Condition12(const RoomActors*);
 bool IsOtherResidentRandomRouteActive(RoomActors*);
 bool IsResident13RandomRouteActive(RoomActors*);
 bool IsResidentScheduledDay(const DialogueProfile* profile, const GameTime* time);
+#ifdef AWL_HOST
+bool HasResidentSeenTopicLine(ResidentSave*, s32 topic, s32 index);
+#else
 u8 HasResidentSeenTopicLine(ResidentSave*, s32 topic, s32 index);
+#endif
 }
 
+#ifdef AWL_HOST
+static inline u8 EventFlag(s32 bit) {
+    return gSaveGame->eventFlags.active.Test(bit);
+}
+
+static inline bool EmptyHands() {
+    return gSaveGame->player.item == 0 && gSaveGame->player.carried == 0;
+}
+
+static inline u8 ResidentMood(s32 actor) {
+    return SavedResident(gSaveGame, actor)->mood;
+}
+#else
 struct DialogueEvents {
     u8 field00[0xC4];
     PackedArray active;
@@ -30,17 +53,19 @@ static inline u8 EventFlag(s32 bit) {
     return Field<DialogueEvents>(gSaveGame, 0x12078).IsActive(bit);
 }
 
+#define EmptyHands() (!Field<s32>(gSaveGame, 0x11CC4) && !Field<s32>(gSaveGame, 0x11CC8))
+#define ResidentMood(actor) Field<u8>(SavedResident(gSaveGame, actor), 7)
+#endif
+
 static inline void CheckTopic(s32 actor, s32 topic, bool& available) {
     if (ResidentProfileValue(SavedResident(gSaveGame, actor), 0) > 75 &&
-        !HasResidentSeenTopicLine(SavedResident(gSaveGame, actor), topic, 0) &&
-        !Field<s32>(gSaveGame, 0x11CC4) && !Field<s32>(gSaveGame, 0x11CC8)) {
+        !HasResidentSeenTopicLine(SavedResident(gSaveGame, actor), topic, 0) && EmptyHands()) {
         available = true;
     }
 }
 
 static inline void CheckEvent(s32 actor, s32 flag, bool& available) {
-    if (ResidentProfileValue(SavedResident(gSaveGame, actor), 0) > 75 && !EventFlag(flag) &&
-        !Field<s32>(gSaveGame, 0x11CC4) && !Field<s32>(gSaveGame, 0x11CC8)) {
+    if (ResidentProfileValue(SavedResident(gSaveGame, actor), 0) > 75 && !EventFlag(flag) && EmptyHands()) {
         available = true;
     }
 }
@@ -104,12 +129,16 @@ extern "C" bool MatchesResidentDialogueCondition(s32 actor, u8 condition) {
         available = !IsResidentScheduledDay(&profile, time);
         break;
     case 15:
-        if (Field<u8>(SavedResident(gSaveGame, actor), 7) > 70) {
+        if (ResidentMood(actor) > 70) {
             available = true;
         }
         break;
     case 16:
+#ifdef AWL_HOST
+        if (gRuntimeState->field3F3) {
+#else
         if (Field<u8>(gRuntimeState, 0x3F3)) {
+#endif
             available = true;
         }
         break;
@@ -120,7 +149,7 @@ extern "C" bool MatchesResidentDialogueCondition(s32 actor, u8 condition) {
         available = roomActors->Check17_14();
         break;
     case 19:
-        if (!Field<s32>(gSaveGame, 0x11CC4) && !Field<s32>(gSaveGame, 0x11CC8)) {
+        if (EmptyHands()) {
             available = !roomActors->Check17_14();
         }
         break;
@@ -161,9 +190,12 @@ extern "C" bool MatchesResidentDialogueCondition(s32 actor, u8 condition) {
         }
         break;
     case 28:
+#ifdef AWL_HOST
+        if (roomActors->Check5_11() && gSaveGame->eventFlags.counters[65] < 2000 &&
+#else
         if (roomActors->Check5_11() && Field<s32>(gSaveGame, 0x12298) < 2000 &&
-            !Field<s32>(gSaveGame, 0x11CC4) && !Field<s32>(gSaveGame, 0x11CC8) &&
-            !EventFlag(44)) {
+#endif
+            EmptyHands() && !EventFlag(44)) {
             available = true;
         }
         break;
@@ -173,7 +205,7 @@ extern "C" bool MatchesResidentDialogueCondition(s32 actor, u8 condition) {
         }
         break;
     case 30:
-        if (Field<u8>(SavedResident(gSaveGame, actor), 7) > 60) {
+        if (ResidentMood(actor) > 60) {
             available = true;
         }
         break;
@@ -186,7 +218,11 @@ extern "C" bool MatchesResidentDialogueCondition(s32 actor, u8 condition) {
         }
         break;
     case 33:
+#ifdef AWL_HOST
+        if (gSaveGame->spouse != 3) {
+#else
         if (Field<s32>(gSaveGame, 0x27E54) != 3) {
+#endif
             available = true;
         }
         break;
@@ -225,12 +261,12 @@ extern "C" bool MatchesResidentDialogueCondition(s32 actor, u8 condition) {
         available = roomActors->CheckSpouse();
         break;
     case 42:
-        if (!Field<s32>(gSaveGame, 0x11CC4) && !Field<s32>(gSaveGame, 0x11CC8)) {
+        if (EmptyHands()) {
             available = roomActors->Check22_11();
         }
         break;
     case 43:
-        if (!Field<s32>(gSaveGame, 0x11CC4) && !Field<s32>(gSaveGame, 0x11CC8)) {
+        if (EmptyHands()) {
             available = roomActors->Check23_11();
         }
         break;
@@ -259,12 +295,16 @@ extern "C" bool MatchesResidentDialogueCondition(s32 actor, u8 condition) {
         CheckTopic(actor, 150, available);
         break;
     case 52:
-        if (!Field<s32>(gSaveGame, 0x11CC4) && !Field<s32>(gSaveGame, 0x11CC8)) {
+        if (EmptyHands()) {
             available = true;
         }
         break;
     case 53:
+#ifdef AWL_HOST
+        if (gSaveGame->report.active) {
+#else
         if (Field<u8>(gSaveGame, 0x14D35)) {
+#endif
             available = true;
         }
         break;
@@ -295,3 +335,8 @@ extern "C" bool MatchesResidentDialogueCondition(s32 actor, u8 condition) {
     }
     return available;
 }
+
+#ifndef AWL_HOST
+#undef EmptyHands
+#undef ResidentMood
+#endif

@@ -8,7 +8,11 @@ extern void* gDialogTask;
 extern u32 lbl_80346E00, lbl_80346E04;
 extern const s32 lbl_8024F344[2][3];
 bool IsResidentActivityScoreLow(Resident*);
+#ifdef AWL_HOST
+#include "game/DialoguePrompt.h"
+#else
 void TryOpenDialogueWindow(void*, s32, s32, s32, s32, s32, s32, s32);
+#endif
 
 static inline void* Manager() {
     return gDialogTask;

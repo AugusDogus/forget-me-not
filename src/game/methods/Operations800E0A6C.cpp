@@ -1,5 +1,8 @@
 #include "dolphin/mtx.h"
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "game/MenuIcon.h"
+#endif
 
 struct Agc;
 struct AgcHeader;
@@ -17,7 +20,11 @@ struct MenuClearColor {
 
 extern "C" {
 void __destroy_new_array(void*, void (*)(void*, s16));
+#ifdef AWL_HOST
+void ConfigureConsoleItemScaling(ConsoleItem*, bool, s32, f32, f32, bool);
+#else
 void ConfigureConsoleItemScaling(void*, s32, s32, s32, f32, f32);
+#endif
 void ConstructClippedLabel(void*);
 void ConstructTextBuffer(void*);
 void DestroyTextBuffer(void*, s16);
@@ -76,10 +83,17 @@ void ReleaseAlternateMenuGraphics() {
     }
 }
 
+#ifdef AWL_HOST
+u8 GetConsoleIconRootIndex(const ConsoleIcon* icon) {
+    return menuIconKeys[icon->id].root;
+}
+#else
 u8 GetConsoleIconRootIndex(void* icon) {
     return consoleIconKeys[Field<s32>(icon, 4)][0];
 }
+#endif
 
+#ifndef AWL_HOST
 void QueueMenuClearColor(u8* tasks, u8 red, u8 green, u8 blue, u8 alpha) {
     if (Field<void*>(&lbl_802F3788, 8) == NULL) {
         Field<s8>(&lbl_803492A8, 4) = red;
@@ -119,6 +133,7 @@ void QueueMenuLightingUpdate(u8* tasks) {
         RegisterUpdateTask(tasks + 0x74, &lbl_802F3828, 0x1000);
     }
 }
+#endif
 
 void InitializeMenuLight() {
     SetLightPosition(&menuLight, 20.0f, 20.0f, 100.0f);
@@ -129,6 +144,15 @@ void InitializeMenuLight() {
     SetLightColor(&menuLight, &diffuse);
 }
 
+#ifdef AWL_HOST
+void SetConsoleItemScale(ConsoleItem* item, const Vec* scale) {
+    if (item->flags & 4) {
+        ConfigureConsoleItemScaling(item, false, 0, 0.1f, 2.0f, false);
+    }
+    item->scale = *scale;
+    item->savedScale = *scale;
+}
+#else
 void SetConsoleItemScale(void* item, Vec* scale) {
     if (Field<s32>(item, 0x120) & 4) {
         ConfigureConsoleItemScaling(item, 0, 0, 0, 0.1f, 2.0f);
@@ -140,7 +164,9 @@ void SetConsoleItemScale(void* item, Vec* scale) {
     Field<f32>(item, 0xDC) = Field<f32>(scale, 4);
     Field<f32>(item, 0xE0) = Field<f32>(scale, 8);
 }
+#endif
 
+#ifndef AWL_HOST
 u8* ConstructNamedLabel(u8* self) {
     ConstructClippedLabel(self);
     Field<s32*>(self, 4) = lbl_802BB018;
@@ -148,7 +174,16 @@ u8* ConstructNamedLabel(u8* self) {
     Field<s32>(self, 0x280) = 0;
     return self;
 }
+#endif
 
+#ifdef AWL_HOST
+void UpdateMenuIconSpin(MenuIcon* icon) {
+    if (icon->showOverlay || icon->spinning) {
+        icon->spin.y += 0.034906585f;
+        if (57.29578f * icon->spin.y > 360.0f) icon->spin.y -= 6.2831855f;
+    }
+}
+#else
 void UpdateMenuIconSpin(void* icon) {
     if (Field<u8>(icon, 0x1F7) || Field<u8>(icon, 0x1F5)) {
         Field<f32>(icon, 0x1E0) += 0.034906585f;
@@ -159,13 +194,27 @@ void UpdateMenuIconSpin(void* icon) {
     }
 }
 
+#endif
+
+#ifdef AWL_HOST
+void DeleteMenuDateLabels(MenuText*);
+#endif
+
 void ReleaseMenuDateLabels() {
     if (menuSeasonLabels) {
+#ifdef AWL_HOST
+        DeleteMenuDateLabels(menuSeasonLabels);
+#else
         __destroy_new_array(menuSeasonLabels, &DestroyTextBuffer);
+#endif
         menuSeasonLabels = NULL;
     }
     if (menuYearLabels) {
+#ifdef AWL_HOST
+        DeleteMenuDateLabels(menuYearLabels);
+#else
         __destroy_new_array(menuYearLabels, &DestroyTextBuffer);
+#endif
         menuYearLabels = NULL;
     }
 }

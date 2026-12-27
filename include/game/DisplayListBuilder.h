@@ -5,7 +5,14 @@
 #include "game/GplModifier.h"
 #include "dolphin/gd/GDBase.h"
 
+#ifdef AWL_HOST
+// One setup list holds up to 11 extended array commands (22 bytes each)
+// plus 18 bytes of vertex formats and 25 bytes of matrix selection.
+enum { HostSetupBytes = 288, HostTextureBytes = 128 };
+extern u32 gDisplayListBuffer[HostSetupBytes / sizeof(u32)];
+#else
 extern u32 gDisplayListBuffer[64];
+#endif
 extern GDLObj gDisplayListObject;
 
 static inline void BeginList() {

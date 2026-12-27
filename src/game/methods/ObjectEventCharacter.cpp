@@ -6,8 +6,38 @@
 #include "game/FieldActor.inl"
 #include "game/ActorSpeed.h"
 #include "game/VectorMath.h"
+#ifdef AWL_HOST
+#include "game/EventCharacter.h"
+#include "game/List.inl"
+#include "game/RingBuffer.h"
+#include "game/SaveGame.h"
+#endif
 
 namespace Cast {
+#ifdef AWL_HOST
+typedef RingBuffer Pool;
+// Both the character constructors and EventManager use these same pools.
+extern "C" {
+Pool lbl_802F320C;
+Pool lbl_802F323C;
+}
+static Pool& actorPool = lbl_802F320C;
+static Pool& displayPool = lbl_802F323C;
+
+union ActorStorage {
+    u8 actor[sizeof(Actor)];
+    u8 resident[sizeof(Resident)];
+    u8 group[sizeof(GroupActor)];
+    u8 small[sizeof(SmallActor)];
+    u8 visitor[sizeof(Visitor)];
+    u8 extra[sizeof(Extra)];
+};
+extern "C" const u32 AwlEventActorSize = sizeof(ActorStorage);
+
+extern "C" void DetachEventActorNode(ListNode<Actor>* node) {
+    node->Detach();
+}
+#else
 struct Pool {
     Pool();
     u8** slots;
@@ -28,184 +58,10 @@ extern "C" void ReleaseRingBufferStorage(Pool*);
 inline Pool::~Pool() {
     ReleaseRingBufferStorage(this);
 }
-
-struct Binding {
-    u8 fields[0xC];
-    Vec* position;
-    Vec* rotation;
-};
-
-struct Model {
-    void PlayClip(s32 clip, s32 variant);
-    virtual void Release();
-    virtual void Update();
-    virtual bool Visible(Vec*, Vec*, const Vec&, const Vec&, f32);
-    s32 field04;
-    s32 variant;
-    u8 loaded;
-    u8 fields0D[0x58 - 0xD];
-    s32 field58;
-    u8 fields5C[0x90 - 0x5C];
-    Binding* binding;
-    u8 fields94[0x15C - 0x94];
-    bool enabled;
-};
-
-struct Path {
-    Path();
-    virtual ~Path();
-    void Reset();
-    void Begin(void*, u8, f32);
-    void SetPosition(Vec*);
-    void Advance(s32);
-    Vec* Position();
-    Vec* Rotation();
-    bool Finished();
-    u8 fields[0x6C];
-};
-
-inline Turn::Turn() : angle(0.0f), speed(0.0f) {}
-
-struct Actor : PositionedActor, Task, ListNode<Actor> {
-    Actor(s32);
-    virtual ~Actor();
-    virtual s32 Kind();
-    virtual s32 GroupId();
-    virtual void Play(s32, f32);
-    virtual void PlayPlayer(s32, f32);
-    virtual void PlayKind27(s32, f32);
-    virtual void PlayActor(s32, f32);
-    virtual void PlayGroup(s32, f32);
-    virtual void PlayVariant(s32, f32);
-    virtual void PlayLargeAnimal(s32, f32);
-    virtual void PlaySmallAnimal(s32, f32);
-    virtual void PlayGroup17(s32, f32);
-    virtual void PlayGroup16(s32, f32);
-    virtual void PlayClip(s32);
-    virtual f32 Speed() const;
-    virtual void SetMotion(s32);
-    virtual s32 BeginUpdate(u32 events);
-    virtual s32 Tick(u32 events);
-    virtual s32 EndUpdate(u32 events);
-    virtual s32 LateUpdate(u32 events);
-    virtual s32 Draw(u32 events);
-    virtual s32 Receive(ItemMessage*);
-    static void operator delete(void* object);
-
-    s32 id;
-    Model* model;
-    f32 speed;
-    s32 item;
-    s32 fieldE0;
-    GplInstance* held;
-    u32 fieldE8;
-    Vec* displayPosition;
-    bool flagF0, suppress, ownsModel;
-    u8 fieldF3;
-    Path path;
-    Vec pathData[8];
-    u8 moving;
-    Turn turn;
-    s32 state;
-
-    f32 HorizontalDistance(const Vec* point) const;
-    f32 Bearing(const Vec* point) const;
-    void SetItem(s32 item);
-    void PlayAnimation(s32 clip);
-
-    void Init();
-    s32 BeginInit(u32 events);
-    s32 TickInit(u32 events);
-    s32 EndInit(u32 events);
-    void Idle();
-    s32 BeginIdle(u32 events);
-    s32 TickIdle(u32 events);
-    s32 EndIdle(u32 events);
-    void BeginPath();
-    s32 FollowPath(u32 events);
-    s32 EndPath(u32 events);
-    s32 FinishPath(u32 events);
-    void StartTurn();
-    s32 UpdateTurn(u32 events);
-    s32 EndTurn(u32 events);
-    s32 FinishTurn(u32 events);
-    void StartClip();
-    s32 UpdateClip(u32 events);
-    s32 EndClip(u32 events);
-    s32 FinishClip(u32 events);
-
-    void Enter(s32 next);
-    s32 ClipCategory();
-
-    void PlayMovement(s32 clip, f32 rate) {
-        bool enabled = true;
-        if (!suppress) {
-            Play(clip, rate);
-            if (clip == 0) {
-                enabled = false;
-            }
-        }
-        model->enabled = enabled;
-    }
-
-    void ReleaseModel() {
-        if (ownsModel) {
-            ownsModel = false;
-            model->Release();
-        }
-    }
-};
-
-struct Resident : Actor {
-    Resident(s32 id, u8 variant);
-    virtual ~Resident();
-    virtual void PlayPlayer(s32, f32);
-    u8 variant;
-};
-
-struct GroupActor : Actor {
-    GroupActor(s32 id, s32 kind, u8 variant, s32 group, u8 option, u8 clip);
-    virtual ~GroupActor();
-    virtual s32 Kind();
-    virtual void Play(s32, f32);
-    virtual void PlayKind27(s32, f32);
-    virtual void PlayActor(s32, f32);
-    virtual void PlayGroup(s32, f32);
-    virtual f32 Speed() const;
-    virtual void SetMotion(s32);
-    s32 kind, group;
-    u8 variant, option, clip;
-};
-
-struct SmallActor : Actor {
-    SmallActor(s32 id, s32 group, u8 option);
-    virtual ~SmallActor();
-    virtual s32 GroupId();
-    virtual void Play(s32, f32);
-    virtual void PlayVariant(s32, f32);
-    virtual f32 Speed() const;
-    virtual void SetMotion(s32);
-    s32 group;
-    u8 option;
-};
-
-struct Visitor : Actor {
-    Visitor(s32 id);
-    virtual ~Visitor();
-    virtual void Play(s32, f32);
-    virtual void PlayLargeAnimal(s32, f32);
-    virtual void SetMotion(s32);
-};
-
-struct Extra : Actor {
-    Extra(s32 id);
-    virtual ~Extra();
-    virtual void Play(s32, f32);
-    virtual void PlaySmallAnimal(s32, f32);
-    virtual void SetMotion(s32);
-};
-
-typedef StateEntry<Actor, 4, void (Actor::*)(), s32 (Actor::*)(u32)> ActorState;
+} // namespace Cast
+#include "game/EventCharacter.h"
+namespace Cast {
+#endif
 
 struct ClipRule {
     bool (*test)(s32);
@@ -216,21 +72,31 @@ struct ClipRules {
     ClipRule rules[4];
 };
 
+#ifndef AWL_HOST
 struct PlayerAppearance {
     u8 data[0x11CC4];
     s32 first;
     s32 second;
 };
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 extern PlayerAppearance* gSaveGame;
+#endif
 void PlaceItemModel(GplInstance**, void*);
 void LoadChapterCharacterModel(s32);
 void ReleaseChapterCharacterModel(s32);
 void InitializeActorDisplay(Model*, s32, s32);
 Model* FindSelectedResidentModel(void*, s32, bool);
 void DisableEventActor(Actor*);
+#ifdef AWL_HOST
+u8* AllocateRingBufferSlot(Pool*);
+bool FreeRingBufferSlot(Pool*, u8*);
+#else
 void* AllocateRingBufferSlot(Pool*, const char*, s32);
+void FreeRingBufferSlot(Pool*, void*);
+#endif
 bool IsStandardCharacterId(s32);
 bool IsPetActorId(s32);
 bool IsCompanionActorId(s32);
@@ -240,12 +106,18 @@ f32 WrapEventActorBearing(f32);
 f32 WrapAngleRadians(f32);
 s32 SetActorPosition(ItemGroup59&, Vec*);
 void SetItemDisplayModel(const ItemInfo**, GplInstance**);
+#ifdef AWL_HOST
+const MotionStep* GetMotionBankEntry(s32, s32);
+void PlayDogActionMotionAtSpeed(Model*, s32, f32, s32);
+void PlayIndexedActorMotionAtSpeed(Model*, s32, s32, s32, f32);
+void PlayActorMotionSequenceAtSpeed(Model*, const MotionStep*, f32);
+#else
 s32 GetMotionBankEntry(s32, s32);
 void PlayDogActionMotionAtSpeed(Model*, s32, s32, f32);
 void PlayIndexedActorMotionAtSpeed(Model*, s32, s32, s32, f32);
 void PlayActorMotionSequenceAtSpeed(Model*, s32, f32);
+#endif
 extern void* gResidentManager;
-void FreeRingBufferSlot(Pool*, void*);
 Model* GetAnimalModelSlot(void*, s32);
 Model* FindDogModelSlot(void*, s32);
 Model* GetCatModelSlot(void*, s32);
@@ -332,36 +204,59 @@ ActorState states[] = {
 };
 
 inline void Actor::operator delete(void* object) {
+#ifdef AWL_HOST
+    FreeRingBufferSlot(&actorPool, static_cast<u8*>(object));
+#else
     FreeRingBufferSlot(&actorPool, object);
+#endif
 }
+
+#ifdef AWL_HOST
+void* Actor::operator new(size_t size, const char*, s32) throw() {
+    return size <= actorPool.stride ? AllocateRingBufferSlot(&actorPool) : NULL;
+}
+#endif
 
 Actor::Actor(s32 character)
     : PositionedActor(character + 320, 1, 0), ListNode<Actor>(this), id(character),
-      speed(1.0f), item(0), fieldE0(0), held(NULL), fieldE8(0), displayPosition(NULL),
-      flagF0(false), suppress(false), ownsModel(false), moving(0) {
+      speed(1.0f), item(0), carried(0), held(NULL), heldModel(0), displayPosition(NULL),
+      flagF0(false), suppress(false), ownsModel(false), waypointCount(0) {
     if (id >= 39) {
         return;
     }
     model = FindSelectedResidentModel(gResidentManager, character, false);
-    if (!model->loaded) {
+    if (!model->active) {
         ownsModel = true;
         LoadChapterCharacterModel(id);
         InitializeActorDisplay(model, id, -1);
     }
-    model->enabled = false;
+    model->locked = false;
+#ifdef AWL_HOST
+    PlaceItemModel(&held, AllocateRingBufferSlot(&displayPool));
+#else
     PlaceItemModel(&held, AllocateRingBufferSlot(&displayPool, "ObjectEventCharacter.cpp", 240));
+#endif
     DisableEventActor(this);
 }
 
 Actor::~Actor() {
+#ifdef AWL_HOST
+    FreeRingBufferSlot(&displayPool, reinterpret_cast<u8*>(held));
+#else
     FreeRingBufferSlot(&displayPool, held);
+#endif
     held = NULL;
     if (model) {
-        model->enabled = false;
+        model->locked = false;
         switch (id) {
         case 0:
-            if (item != gSaveGame->first || fieldE0 != gSaveGame->second) {
+#ifdef AWL_HOST
+            if (item != gSaveGame->player.item || carried != gSaveGame->player.carried) {
+                model->playback.first = NULL;
+#else
+            if (item != gSaveGame->first || carried != gSaveGame->second) {
                 model->field58 = 0;
+#endif
             }
             break;
         }
@@ -374,7 +269,11 @@ Actor::~Actor() {
 }
 
 Resident::Resident(s32 id, u8 variant) : Actor(id), variant(variant) {
+#ifdef AWL_HOST
+    Binding* binding = static_cast<Binding*>(model->playback.effect);
+#else
     Binding* binding = model->binding;
+#endif
     if (binding) {
         binding->position = &position;
         binding->rotation = &direction;
@@ -385,7 +284,7 @@ GroupActor::GroupActor(s32 id, s32 kind, u8 variant, s32 group, u8 option, u8 cl
     : Actor(id), kind(kind), group(group), variant(variant), option(option), clip(clip) {
     Model* actor = GetAnimalModelSlot(gResidentManager, id);
     model = actor;
-    if (!model->loaded) {
+    if (!model->active) {
         ownsModel = true;
         LoadLivestockModelSlot(actor, id, kind, group);
     }
@@ -395,7 +294,7 @@ GroupActor::GroupActor(s32 id, s32 kind, u8 variant, s32 group, u8 option, u8 cl
 SmallActor::SmallActor(s32 id, s32 group, u8 option) : Actor(id), group(group), option(option) {
     Model* actor = GetAnimalModelSlot(gResidentManager, id);
     model = actor;
-    if (!model->loaded) {
+    if (!model->active) {
         ownsModel = true;
         LoadBirdModelSlot(actor, group);
     }
@@ -405,7 +304,7 @@ SmallActor::SmallActor(s32 id, s32 group, u8 option) : Actor(id), group(group), 
 Visitor::Visitor(s32 id) : Actor(id) {
     Model* actor = FindDogModelSlot(gResidentManager, id);
     model = actor;
-    if (!model->loaded) {
+    if (!model->active) {
         s32 character;
         switch (id) {
         default:
@@ -427,7 +326,7 @@ Visitor::Visitor(s32 id) : Actor(id) {
 Extra::Extra(s32 id) : Actor(id) {
     Model* actor = GetCatModelSlot(gResidentManager, id);
     model = actor;
-    if (!model->loaded) {
+    if (!model->active) {
         LoadCatModelSlot(actor, id);
     }
     EnterEventActorState(this, 0);
@@ -497,10 +396,14 @@ void Actor::SetItem(s32 value) {
 }
 
 void Visitor::PlayLargeAnimal(s32 clip, f32 rate) {
-    bool previous = model->enabled;
-    model->enabled = false;
+    bool previous = model->locked;
+    model->locked = false;
+#ifdef AWL_HOST
+    PlayDogActionMotionAtSpeed(model, clip, rate, 0);
+#else
     PlayDogActionMotionAtSpeed(model, clip, 0, rate);
-    model->enabled = previous;
+#endif
+    model->locked = previous;
 }
 
 s32 Actor::BeginUpdate(u32 events) {
@@ -545,7 +448,12 @@ s32 Actor::LateUpdate(u32 events) {
         point = displayPosition;
     }
 
+#ifdef AWL_HOST
+    Vec minimum = BoundsMin(), maximum = BoundsMax();
+    if (model->Update(point, &direction, &minimum, &maximum, 0.0f)) {
+#else
     if (model->Visible(point, &direction, BoundsMin(), BoundsMax(), 0.0f)) {
+#endif
         TaskManager::Instance()->DrawQueue::Register(this, 0x2003);
     }
     return 0;
@@ -568,7 +476,7 @@ void Actor::BeginPath() {
         }
     }
     path.Reset();
-    path.Begin(pathData, moving, magnitude);
+    path.Begin(pathData, waypointCount, magnitude);
     path.SetPosition(&position);
     PlayMovement(clip, magnitude / 1.5f);
 }
@@ -589,7 +497,10 @@ s32 Actor::FollowPath(u32 events) {
     return 0;
 }
 
-inline void Actor::Enter(s32 next) {
+#ifndef AWL_HOST
+inline
+#endif
+void Actor::Enter(s32 next) {
     state = next;
     (this->*states[state].enter)();
 }
@@ -597,7 +508,7 @@ inline void Actor::Enter(s32 next) {
 s32 Actor::EndPath(u32 events) {
     if (path.Finished()) {
         path.Reset();
-        moving = 0;
+        waypointCount = 0;
         // The path state runs the idle entry callback twice on completion.
         if (state == 2) {
             Enter(1);
@@ -658,9 +569,11 @@ void Actor::PlayAnimation(s32 clip) {
     }
 }
 
+#ifndef AWL_HOST
 inline void Model::PlayClip(s32 clip, s32 variant) {
     PlayActorMotionSequenceAtSpeed(this, GetMotionBankEntry(clip, variant), 1.0f);
 }
+#endif
 
 void Actor::PlayClip(s32 variant) {
     s32 clip;
@@ -706,7 +619,11 @@ void Actor::PlayClip(s32 variant) {
     if (clip == 74) {
         PlayIndexedActorMotionAtSpeed(model, id, model->variant, variant, 1.0f);
     } else {
+#ifdef AWL_HOST
+        PlayActorMotionSequenceAtSpeed(model, GetMotionBankEntry(clip, variant), 1.0f);
+#else
         model->PlayClip(clip, variant);
+#endif
     }
 }
 } // namespace Cast

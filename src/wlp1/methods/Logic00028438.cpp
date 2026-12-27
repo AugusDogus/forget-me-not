@@ -209,6 +209,10 @@ void ShowSeedShelfMessage(SeedShelf* self, const ShelfMessage* message) {
 }
 }
 
+#ifdef AWL_HOST
+typedef TemporaryMenuText ShelfText;
+typedef MenuFormatter ShelfFormatter;
+#else
 struct ShelfText {
     ShelfText();
     explicit ShelfText(const u8* text);
@@ -222,29 +226,38 @@ struct ShelfFormatter {
 
     virtual ~ShelfFormatter() {}
 
-    const u8* strings[8];
+    const u8* text[8];
     s32 numbers[8];
     u32 arguments[8];
     u32 actor;
 };
+#endif
 
 extern "C" {
 extern void* gMessageBank;
+#ifndef AWL_HOST
 void FormatMenuItemName(ShelfText*, s32);
+#endif
 s32 ShowClippedLabel(void*);
 void HideClippedLabel(void*);
 void SetMenuCaptionName(void*, const ShelfText*);
 void ApplyMenuCaptionName(void*);
 const u8* GetMessageText(void*, u32, u32);
+#ifndef AWL_HOST
 u32 MeasureFormattedMessageBytes(ShelfFormatter*, const u8*);
 u8* FormatMessageIntoBuffer(ShelfFormatter*, u8*, const u8*);
 u8* GetTextBufferData(const ShelfText*);
 void ReserveTextBuffer(ShelfText*, u32);
+#endif
 
 static inline void SetLabel(SeedShelf* self, const ShelfText& text) {
     SetMenuCaptionName(&self->label, &text);
     ApplyMenuCaptionName(&self->label);
+#ifdef AWL_HOST
+    self->label.enabled = true;
+#else
     Field<bool>(&self->label, 0x255) = true;
+#endif
     ShowClippedLabel(&self->label);
 }
 
@@ -262,7 +275,7 @@ void RefreshSeedShelfCaption(SeedShelf* self) {
             ReadSeedMakerOutput(self->storage, &item, &amount, id);
             const u8* pattern = GetMessageText(messages, 0x41, 0x3F);
             FormatMenuItemName(&name, item);
-            format.strings[0] = GetTextBufferData(&name);
+            format.text[0] = GetTextBufferData(&name);
             format.numbers[0] = amount;
             ReserveTextBuffer(&label, MeasureFormattedMessageBytes(&format, pattern));
             FormatMessageIntoBuffer(&format, GetTextBufferData(&label), pattern);
@@ -274,7 +287,11 @@ void RefreshSeedShelfCaption(SeedShelf* self) {
         ShelfText label(GetMessageText(messages, 0x41, self->selected->label));
         SetLabel(self, label);
     } else {
+#ifdef AWL_HOST
+        self->label.enabled = false;
+#else
         Field<bool>(&self->label, 0x255) = false;
+#endif
         HideClippedLabel(&self->label);
     }
 }
@@ -350,7 +367,7 @@ static inline void SetPicture(MenuPicture* picture, const AgcKey& key) {
     ConfigureConsoleItem(picture, &seedShelfGraphics, root, group, frame, NULL);
 }
 
-static inline void InitLabel(MenuLabel& label) {
+static inline void InitLabel(ShelfLabel& label) {
     label.SetDepth(660.0f);
     SetConsoleItemMovement(&label, 1, lbl_2_rodata_135C[0]);
 }

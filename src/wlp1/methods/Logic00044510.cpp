@@ -11,11 +11,21 @@ void CompleteMovieDvdRead(s32, DVDFileInfo*);
 
 s32 ReadMovieFile(DVDFileInfo* file, void* data, s32 length, s32 offset) {
     movieReadPending = TRUE;
+#ifdef AWL_HOST
+    if (!DVDReadAsyncPrio(file, data, length, offset, CompleteMovieDvdRead, 2)) {
+        movieReadPending = FALSE;
+        return DVD_RESULT_FATAL_ERROR;
+    }
+#else
     DVDReadAsyncPrio(file, data, length, offset, CompleteMovieDvdRead, 2);
+#endif
     while (movieReadPending) {
         if (movieReadWaitCallback) {
             movieReadWaitCallback();
         }
+#ifdef AWL_HOST
+        DVDGetDriveStatus();
+#endif
     }
     return lbl_2_bss_FF8;
 }

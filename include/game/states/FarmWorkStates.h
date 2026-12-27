@@ -3,7 +3,23 @@
 
 #include "game/State.h"
 
+#ifdef AWL_HOST
+#include "game/FieldActor.h"
+#include "game/ResidentSlot.h"
+
+struct FarmWorkStates : PositionedActor, Task {
+    FarmWorkStates()
+        : PositionedActor(0x42, 1, 0), model(NULL), mode(0), fishIndex(0), modelIndex(0),
+          itemId(0x4F4), state(11) {}
+
+    GplInstance* model;
+    StoredResidentSlot actor;
+    s32 mode;
+    u32 fishIndex, modelIndex;
+    s32 itemId, state;
+#else
 struct FarmWorkStates : StateObject<0x27C> {
+#endif
     s32 EnterFishingActorIdleState();
     s32 fn_80170C88(StateEvent*);
     s32 fn_80170C90(StateEvent*);

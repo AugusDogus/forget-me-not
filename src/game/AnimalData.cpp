@@ -203,7 +203,11 @@ AnimalRecord* GetSheepOrGoatRecordByIndex(AnimalData* self, s32 kind, u32 index)
 
 void InitializeAnimalSlots(AnimalData*, AnimalSlot* slot, u32 count, s32 firstId) {
     for (u32 i = 0; i < count; ++i, ++slot) {
+#ifdef AWL_HOST
+        slot->ClearStorage();
+#else
         memset(slot->storage, 0, sizeof(slot->storage));
+#endif
         slot->type = 6;
         slot->id = firstId + i;
     }

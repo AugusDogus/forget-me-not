@@ -1,3 +1,16 @@
+#ifdef AWL_HOST
+#include "game/List.inl"
+#include "wlp0/BoardSearch.h"
+
+// The native ABI places the virtual pointer before the link fields.
+BorderLink::BorderLink() : ListNode<BorderLink>(this) {}
+BorderLink::~BorderLink() {}
+EdgeLink::EdgeLink() : ListNode<EdgeLink>(this) {}
+EdgeLink::~EdgeLink() {}
+BorderList::BorderList() {}
+BorderList::~BorderList() {}
+EdgeList::~EdgeList() {}
+#else
 #include "game/Field.h"
 #include "game/List.h"
 
@@ -30,3 +43,4 @@ EdgeLink* ConstructBoardEdgeLink(EdgeLink* self) {
     return InitializeBoardLink(self, boardEdgeListNodeVtable, lbl_1_data_A14);
 }
 }
+#endif

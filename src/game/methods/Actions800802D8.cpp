@@ -5,9 +5,23 @@
 #include "game/OrbitCamera.h"
 #include "game/Scene.h"
 
+#ifdef AWL_HOST
+struct ResidentSlots;
+typedef ResidentSlots CharData;
+#else
 struct CharData;
+#endif
 struct GplInstance;
 
+#ifdef AWL_HOST
+#include "game/EventCharacter.h"
+typedef Cast::Model EventModel;
+typedef Cast::Path EventPath;
+typedef Cast::Actor EventActor;
+typedef Cast::Resident EventResident;
+typedef Cast::GroupActor EventLivestock;
+typedef Cast::SmallActor EventBird;
+#else
 struct EventModel {
     u8 fields00[0x54];
     u8 motion[0xD0];
@@ -62,6 +76,7 @@ struct EventBird : EventActor {
     s32 group;
     u8 option;
 };
+#endif
 
 extern "C" {
 bool IsPointInFieldObstacles(MapWorld*, s32, const Vec*);
@@ -93,11 +108,19 @@ extern SceneController* gSceneController;
 extern TaskManager* gTasksAlias;
 
 void SetEventActorMotionDuration(EventActor* actor, s32 milliseconds) {
+#ifdef AWL_HOST
+    SetMotionSequenceDuration(&actor->model->playback, milliseconds);
+#else
     SetMotionSequenceDuration(actor->model->motion, milliseconds);
+#endif
 }
 
 void SetEventActorMotionCycles(EventActor* actor, u32 cycles) {
+#ifdef AWL_HOST
+    SetMotionSequenceCycleLimit(&actor->model->playback, cycles);
+#else
     SetMotionSequenceCycleLimit(actor->model->motion, cycles);
+#endif
 }
 
 EventModel* SelectEventActorModelVariant(EventActor* actor, s32 variant) {
@@ -261,6 +284,12 @@ struct CommandSlots;
 struct ClockLabel;
 struct Rucksack;
 
+#ifdef AWL_HOST
+#include "game/Shortcut.h"
+typedef MenuTextBuffer MenuText;
+typedef MenuTextLabel Label;
+typedef IconElement MenuArrow;
+#else
 struct MenuText {
     void* vtable;
     u32 capacity;
@@ -319,6 +348,8 @@ struct Shortcut : Task {
     s32 selected;
 };
 
+#endif
+
 extern "C" {
 void AdvanceCommandSlotAnimations(CommandSlots*);
 void DrawCommandSlots(CommandSlots*);
@@ -342,12 +373,14 @@ void ConstructDefaultConsoleItem(ConsoleItem* item) {
     ConstructConsoleItem(item, NULL, 0, 0, 0, NULL);
 }
 
+#ifndef AWL_HOST
 s32 UpdateCommandSlotDisplay(CommandSlots* slots) {
     AdvanceCommandSlotAnimations(slots);
     SetClockLabelTime(&Field<ClockLabel>(slots, 0x1064), gClockAlias);
     DrawCommandSlots(slots);
     return 0;
 }
+#endif
 
 void UpdateShortcutCategoryName(Shortcut* menu) {
     SetMenuLabelText(&menu->categoryName, GetMessageText(gMessageBank, 0x41, menu->page + 10));
@@ -355,13 +388,19 @@ void UpdateShortcutCategoryName(Shortcut* menu) {
 }
 
 void UpdateShortcutItemName(Shortcut* menu) {
+#ifdef AWL_HOST
+    TemporaryMenuText name;
+#else
     MenuText name;
     ConstructTemporaryTextBuffer(&name);
+#endif
     ClearTextBuffer(&menu->itemName.text);
     CopyMenuLabelText(&menu->itemName, FormatMenuItemName(&name, menu->selected));
     CenterConsoleLabel(&menu->itemName);
     SetMenuLabelColors(&menu->itemName, labelWhite, labelBlack);
+#ifndef AWL_HOST
     DestroyTemporaryTextBuffer(&name, -1);
+#endif
 }
 
 void AnimateShortcutArrows(Shortcut* menu) {
@@ -406,6 +445,9 @@ Shortcut* SetShortcutPage(Shortcut* menu, s32 page) {
 
 struct RuntimeState;
 
+#ifdef AWL_HOST
+#include "game/FieldView.h"
+#else
 struct ViewSnapshot {
     Vec position, target, rotation, orbit;
     f32 distance;
@@ -416,6 +458,7 @@ struct FieldView : OrbitView {
     ViewSnapshot snapshot;
     bool saved;
 };
+#endif
 
 extern "C" {
 void SetRuntimeCameraPose(RuntimeState*, const Vec*, const Vec*);
@@ -426,7 +469,11 @@ void SetCameraView(Camera*, MtxPtr);
 extern RuntimeState* gRuntimeState;
 extern Camera* gCameraAlias;
 
+#ifdef AWL_HOST
+s32 ApplyFieldCameraView(FieldView* view) {
+#else
 s32 ApplyFieldCameraView(OrbitView* view) {
+#endif
     Camera* camera = gCameraAlias;
     SetCameraView(camera, GetOrbitCameraView(view));
     ApplyOrbitCameraProjection(view);

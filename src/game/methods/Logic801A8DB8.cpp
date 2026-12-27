@@ -1,5 +1,15 @@
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/LinkProtocol.h"
+typedef LinkProtocol LinkFlow;
+
+// Clang initializes the live tables directly. No CodeWarrior initializer
+// copies precede them, and the linker can place each in its own section.
+struct LinkStagePair {
+    const LinkStage& live;
+};
+#else
 struct LinkFlow;
 
 struct LinkStage {
@@ -15,6 +25,7 @@ struct LinkStagePair {
     LinkStage initial;
     LinkStage live;
 };
+#endif
 
 struct LinkStages {
     LinkStagePair connect;
@@ -27,6 +38,7 @@ struct LinkStages {
     LinkStagePair error;
 };
 
+#ifndef AWL_HOST
 struct LinkHeader {
     u32 id;
     u32 peer;
@@ -67,10 +79,22 @@ struct LinkFlow : VirtualSlots<0, 0x20> {
 };
 
 extern u32 __OSBusClock : 0x800000F8;
+#endif
 
 extern "C" {
 s64 OSGetTime();
+#ifdef AWL_HOST
+extern LinkStage virtualCommandsTable0, virtualCommandsTable1, virtualCommandsTable2,
+    virtualCommandsTable3, virtualCommandsTable4, virtualCommandsTable5,
+    virtualCommandsTable6, virtualCommandsTable7;
+static const LinkStages lbl_802DF268 = {
+    {virtualCommandsTable0}, {virtualCommandsTable1}, {virtualCommandsTable2},
+    {virtualCommandsTable3}, {virtualCommandsTable4}, {virtualCommandsTable5},
+    {virtualCommandsTable6}, {virtualCommandsTable7},
+};
+#else
 extern LinkStages lbl_802DF268;
+#endif
 extern LinkStage lbl_802DF2A4;
 extern LinkStage lbl_802DF394;
 extern LinkStage lbl_802DF574;

@@ -23,6 +23,9 @@ struct PathCursor {
     Vec heading;
 };
 
+#ifdef AWL_HOST
+#include "game/WaypointPath.h"
+#else
 struct WaypointPath {
     virtual ~WaypointPath();
     Vec* points;
@@ -34,6 +37,7 @@ struct WaypointPath {
     s32 otherRoom;
     Vec otherPosition;
 };
+#endif
 
 extern "C" {
 bool HasWaypointData(const WaypointPath*);
@@ -71,8 +75,13 @@ void StartWaypointPath(WaypointPath* path, const Vec* position) {
 bool TryGetPathContactTarget(const WaypointPath* path, ContactTarget* target) {
     if (IsPathCursorAtLastWaypoint(path->cursor)) {
         CopyVector(&target->position, &path->points[path->cursor->index]);
+#ifdef AWL_HOST
+        target->otherRoom = path->room;
+        CopyVector(&target->otherPosition, &path->roomPosition);
+#else
         target->otherRoom = path->otherRoom;
         CopyVector(&target->otherPosition, &path->otherPosition);
+#endif
         return true;
     }
     return false;

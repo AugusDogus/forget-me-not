@@ -32,7 +32,7 @@ extern "C" u8 IsCoopActorId(s32 id) {
     }
 }
 
-extern "C" u8 IsStandardCharacterId(s32 id) {
+extern "C" bool IsStandardCharacterId(s32 id) {
     switch (id) {
     case 0:
     case 1:
@@ -77,7 +77,7 @@ extern "C" u8 IsStandardCharacterId(s32 id) {
     }
 }
 
-extern "C" u8 IsCompanionActorId(s32 id) {
+extern "C" bool IsCompanionActorId(s32 id) {
     switch (id) {
     case 41:
     case 42:

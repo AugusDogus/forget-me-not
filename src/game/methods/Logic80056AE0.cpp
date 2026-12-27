@@ -5,6 +5,15 @@
 #include "game/Memory.h"
 #include "game/ObjectBoxStorage.h"
 
+#ifdef AWL_HOST
+#include "game/Ledger.h"
+
+extern "C" void ClearDailyLedgerAtSeasonStart(Ledger* self) {
+    if (gClock->Day() == 0) {
+        self->ClearDays();
+    }
+}
+#else
 struct DailyRecord : VirtualPrefix<0x318> {
     virtual ~DailyRecord();
     virtual void Clear();
@@ -27,6 +36,7 @@ extern "C" void ClearDailyLedgerAtSeasonStart(DailyLog* self) {
         self->Clear();
     }
 }
+#endif
 
 inline BoxInterface::~BoxInterface() {}
 
@@ -51,8 +61,13 @@ CollectionBox::~CollectionBox() {
     ReleaseEntries(this);
 }
 
+#ifdef AWL_HOST
+bool CollectionBox::Change(s32 item, s32 amount, s32 slot) {
+    CollectionBox* self = this;
+#else
 extern "C" {
 bool ChangeCollectionBoxItem(SpecialItemBox* self, s32 item, s32 amount, s32 slot) {
+#endif
     switch (item) {
     case 0x459:
         self->collected[0] = 1;
@@ -72,6 +87,12 @@ bool ChangeCollectionBoxItem(SpecialItemBox* self, s32 item, s32 amount, s32 slo
         break;
     }
 
+#ifdef AWL_HOST
+    return ItemBox::Change(item, amount, slot);
+}
+
+extern "C" {
+#else
     s32 index = self->FindSlot(item);
     if (index < 0) {
         if (slot < 0) {
@@ -99,6 +120,7 @@ bool ChangeCollectionBoxItem(SpecialItemBox* self, s32 item, s32 amount, s32 slo
     }
     return true;
 }
+#endif
 
 u8 WasSpecialItemCollected(const SpecialItemBox* self, s32 item) {
     switch (item) {

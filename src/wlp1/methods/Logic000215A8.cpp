@@ -2,6 +2,77 @@
 #include "game/Task.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "wlp1/OrderScreen.h"
+
+namespace OrderChoices {
+extern "C" {
+extern Agc orderGraphics;
+bool IsOrderSelectionSlotActive(const ::OrderSelection*, u16);
+void QueueMenuBlending(TaskManager*);
+void QueueMenuAgcPass(TaskManager*);
+bool IsDialogueWindowActive();
+
+void RegisterOrderMenuWidgets(OrderMenu* self) {
+    TaskManager* tasks = gTasks;
+    QueueMenuBlending(tasks);
+    QueueMenuAgcPass(tasks);
+    self->choices.Register(tasks);
+    self->quantity.Register(tasks);
+    if (!self->choices.active && !self->quantity.enabled && !IsDialogueWindowActive()) {
+        self->cursor.Register(tasks);
+    }
+    self->itemSlot.Register(tasks);
+    self->named.Register(tasks);
+    for (s32 i = 0; i < 3; ++i) {
+        self->models[i].Register(tasks);
+    }
+    self->product.Register(tasks);
+    self->alternate.Register(tasks);
+    self->moneyCounter.Register(tasks);
+    self->first.Register(tasks);
+    self->second.Register(tasks);
+    self->background.Register(tasks);
+}
+
+void RefreshOrderMenuSlots(OrderMenu* self) {
+    const ::OrderSelection& active = self->active;
+    if (active.data.purchase != OrderList::NoKind) {
+        self->itemSlot.SetItem(&active, &orderGraphics);
+    } else {
+        self->itemSlot.Clear(&orderGraphics);
+    }
+    if (active.data.service.slot != -1) {
+        self->named.SetItem(&active, &orderGraphics);
+    } else {
+        self->named.Clear(&orderGraphics);
+    }
+    for (u16 i = 0; i < 3; ++i) {
+        if (IsOrderSelectionSlotActive(&active, i)) {
+            self->models[i].SetItem(active.slots[i].item, active.slots[i].quantity, &orderGraphics);
+        } else {
+            self->models[i].Clear(&orderGraphics);
+        }
+    }
+    if (active.data.flags) {
+        for (s32 i = 0; i < 4; ++i) {
+            if (active.data.flags & (1 << i)) {
+                self->product.SetItem(i, &orderGraphics);
+                break;
+            }
+        }
+    } else {
+        self->product.Clear(&orderGraphics);
+    }
+    if (active.data.sale.slot != -1) {
+        self->alternate.SetItem(&active, &orderGraphics);
+    } else {
+        self->alternate.Clear(&orderGraphics);
+    }
+}
+}
+} // namespace OrderChoices
+#else
 struct Agc;
 
 struct InventoryData {
@@ -126,3 +197,4 @@ extern "C" void RefreshOrderMenuSlots(InventoryViews* self) {
         Field<ItemSlotView>(self, 0x3288).Clear(&orderGraphics);
     }
 }
+#endif

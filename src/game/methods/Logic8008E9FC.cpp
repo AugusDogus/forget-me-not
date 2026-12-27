@@ -5,6 +5,12 @@
 #include "game/PlotActor.h"
 #include "game/Directions.h"
 
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+#include "game/states/ObjectFarm.h"
+struct ItemMessage : FieldEvent {};
+extern "C" f64 cos(f64);
+#else
 struct ItemMessage : StateEvent {};
 
 struct CropTransform {
@@ -92,7 +98,7 @@ inline CropLocation InitialLocation() {
 
 struct SoilPlot {
     u8 field00[8];
-    u8 soilMask;
+    u8 soil;
 };
 
 struct CropActor : PlotActor {
@@ -116,9 +122,25 @@ struct CropActor : PlotActor {
     MapObject collision;
     u8 field2F0[4];
 };
+#endif
 
 #include "game/MapObject.inl"
 
+#ifdef AWL_HOST
+CropActor::CropActor()
+    : plot(NULL), index(0), field75(0), phase(0), action(0), result(0), hits(0),
+      payload(), effect(NULL), cell(0) {
+    cosine = cos(3.141592653589793f);
+}
+
+CropActor::~CropActor() {
+    collision.Unload();
+    visual.effect = NULL;
+    delete effect;
+}
+
+typedef CropSave SavedCrop;
+#else
 CropActor::CropActor()
     : plot(NULL), index(0), plotIndex(0), event(0), row(0), directionTimer(0), field79(0),
       location(InitialLocation()) {
@@ -136,13 +158,14 @@ CropActor::~CropActor() {
 
 struct SavedCrop {
     u32 field00;
-    s16 item;
+    s16 seed;
     s8 field06;
-    s8 stage;
+    s8 field07;
     s8 previous;
     u8 field09[0x24 - 9];
     PackedArray flags;
 };
+#endif
 
 typedef s32 (CropActor::*CropHandler)(StateEvent*);
 
@@ -168,9 +191,13 @@ bool IsCropCrowded(SavedCrop*);
 bool HasUnsuitableCropConditions(SavedCrop*);
 bool IsCropWilting(SavedCrop*);
 // Species returns its signed halfword extended to the full register.
-s32 GetCropSpecies(const CropItem*);
+CropItemShort GetCropSpecies(const CropItem*);
 void SetDialogueArgument(void*, s32, s32);
+#ifdef AWL_HOST
+#include "game/DialoguePrompt.h"
+#else
 u8 TryOpenDialogueWindow(void*, s32, s32, s32, s32, s32, s32, s32);
+#endif
 }
 
 inline SavedCrop* Record(CropActor* self) {
@@ -178,18 +205,32 @@ inline SavedCrop* Record(CropActor* self) {
 }
 
 inline s32 DispatchCrop(CropActor* self, StateEvent* event) {
+#ifdef AWL_HOST
+    s32 stage = Record(self)->field07;
+    return (self->*farmPlotStateTable[stage].handlers[self->action][self->phase])(event);
+#else
     s32 row = self->row;
-    s32 stage = GetSavedCropRecord(gSaveGame, self->index)->stage;
+    s32 stage = GetSavedCropRecord(gSaveGame, self->index)->field07;
     return (self->*farmPlotStateTable[stage].handlers[row][self->event])(event);
+#endif
 }
 
 s32 CropActor::Receive(ItemMessage* event) {
+#ifdef AWL_HOST
+    FarmRequest input;
+    input.field00 = event->sender;
+    input.kind = event->kind;
+    input.data = event->data;
+    input.item = event->item;
+    return DispatchCrop(this, &input);
+#else
     return DispatchCrop(this, event);
+#endif
 }
 
 extern "C" {
 s32 EnterCropActorState(CropActor* self, s32 stage, StateEvent* event) {
-    s32 previous = Record(self)->stage;
+    s32 previous = Record(self)->field07;
     SetPreviousCropPlotState(Record(self), previous);
     s32 next = SetCropPlotState(Record(self), stage);
     return (self->*farmPlotStateTable[next].enter)(event);
@@ -224,20 +265,20 @@ static inline s32 MessageResult(u32 active) {
 s32 TryOpenCropInspection(CropActor* self) {
     void* window = MessageWindow();
     ClearFarmAction(self);
-    s32 stage = Record(self)->stage;
+    s32 stage = Record(self)->field07;
     SavedCrop* record = Record(self);
     s32 message = lbl_8024FACC[stage];
-    CropItem crop(record->item);
+    CropItem crop(record->seed);
     if (IsCropCrowded(record) || HasUnsuitableCropConditions(record) || (stage == 9 && !record->flags.Get(2))) {
         message = 36;
     }
     s32 detail = 51;
     if (!record->flags.Get(3)) {
-        if (self->plot->soilMask & 4)
+        if (self->plot->soil & 4)
             detail = 49;
-        if (self->plot->soilMask & 2)
+        if (self->plot->soil & 2)
             detail = 48;
-        if (self->plot->soilMask & 1)
+        if (self->plot->soil & 1)
             detail = 47;
     } else if (IsCropCrowded(record)) {
         detail = 44;

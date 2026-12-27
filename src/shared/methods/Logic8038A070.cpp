@@ -4,6 +4,9 @@
 #include "game/Field.h"
 #include "wlp0/states/MiniObjectFacility.h"
 
+#ifdef AWL_HOST
+#include "game/FacilitySupplies.h"
+#else
 struct SupplySave {
     u8 header[0x50];
     Rucksack bag;
@@ -16,13 +19,21 @@ struct SupplySave {
         return Field<AnimalSupplies>(this, 0x118B4);
     }
 };
+#endif
 
 extern "C" {
 extern void* gDialogTask;
+#ifndef AWL_HOST
 extern SupplySave* gSaveGame;
+#endif
 
+#ifdef AWL_HOST
+#include "game/DialoguePrompt.h"
+#else
 s32 TryOpenDialogueWindow(void*, s32, s32, s32, s32, s32, s32, s32);
+#endif
 
+#ifndef AWL_HOST
 static inline u32 SupplyIndex(u32 i) {
     return facilitySupplySlotOrder[i];
 }
@@ -39,12 +50,17 @@ static inline s32 SupplyItem(s32 selection) {
     }
     return 0;
 }
+#endif
 
 s32 OpenMiniSupplyCapacityWarning(MiniObjectFacility* self) {
+#ifdef AWL_HOST
+    s32 message = gSaveGame->rucksack.HasItem(SelectedSupply(self)) ? 0x1EF : 0x1F0;
+#else
     SupplyMenu* menu = Field<SupplyMenu*>(self, 0xD8);
     s32 message = !gSaveGame->Bag().HasItem(SupplyItem(menu == NULL ? -1 : menu->selection))
                       ? 0x1F0
                       : 0x1EF;
+#endif
     return TryOpenDialogueWindow(gDialogTask, 1, 0x33, message, -1, 0x70, 0, 0);
 }
 }

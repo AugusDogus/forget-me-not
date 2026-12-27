@@ -2,6 +2,9 @@
 #include "game/Directions.h"
 #include "game/Field.h"
 #include "game/MapWorld.h"
+#ifdef AWL_HOST
+#include "game/SoundPlayback.h"
+#endif
 
 struct SoundGroup {
     const u16* effects;
@@ -16,7 +19,12 @@ bool IsSoundIdInGroup(const SoundGroup*, u16 id, const u16* list, u16 end);
 extern const SoundGroup lbl_80254638[5];
 
 void UpdateSoundListenerPose(void* view, Vec* position, Vec* direction) {
+#ifdef AWL_HOST
+    SoundManager* sound = static_cast<SoundManager*>(view);
+    BindSoundListenerVectors(GetSoundListener(sound->voices), position, &origin, direction, &axisUp);
+#else
     BindSoundListenerVectors(GetSoundListener(Field<void*>(view, 0x54)), position, &origin, direction, &axisUp);
+#endif
 }
 
 void AssignSoundEffectVolumeGroups() {

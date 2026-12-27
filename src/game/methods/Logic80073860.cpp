@@ -1,6 +1,9 @@
 #include "game/IdMapController.h"
 #include "game/PathBlocks.h"
 
+#ifdef AWL_HOST
+#include "game/RouteSearch.h"
+#else
 struct RouteSearch {
     virtual ~RouteSearch();
     const IdMapController* map;
@@ -9,6 +12,7 @@ struct RouteSearch {
     PathBlocks<PathRecord> choices[3];
     PathBlocks<u32> path;
 };
+#endif
 
 RouteSearch::~RouteSearch() {}
 

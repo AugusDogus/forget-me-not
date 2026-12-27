@@ -1,6 +1,6 @@
 #include "game/CameraPreset.h"
 #include "game/Directions.h"
-#include "game/Field.h"
+#include "game/PlayerFields.h"
 #include "game/MapWorld.h"
 #include "game/VectorMath.h"
 #include "game/states/ObjectSyosakuState.h"
@@ -10,6 +10,12 @@ struct ItemGroup59;
 struct ItemMotion;
 struct SyosakuActionEvent;
 
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+#include "game/FieldView.h"
+#include "game/RuntimeState.h"
+typedef ResidentSlot ActorDisplay;
+#else
 struct ActorDisplay {
     u8 data[0x14];
     ActorModel* model;
@@ -32,6 +38,7 @@ struct ActorPose {
     Vec position;
     Vec heading;
 };
+#endif
 
 extern "C" {
 s32 SetActorPosition(ItemGroup59&, const void*);
@@ -45,17 +52,36 @@ void SetActorDisplayHeldModel(ActorDisplay*, ActorModel*);
 void RefreshFieldCameraPlane(FieldView*);
 void AdjustFieldCameraForTerrain(FieldView*);
 ItemMotion* StartItemMotion(void*, const void*);
+#ifdef AWL_HOST
+void StepItemMotionToGround(Vec*);
+#else
 void StepItemMotionToGround(ItemMotion*);
+#endif
 void SetJumpVelocity(void*, const void*, f32);
 f32 SetJumpArcForDistance(void*, f32);
 s32 PlaySoundEffect(void*, s32, s32);
 u8 IsCurrentMotionFinished(const void*);
+#ifndef AWL_HOST
 extern ActorPose* gRuntimeState;
+#endif
 extern void* gSoundManager;
+#ifndef AWL_HOST
 extern FieldView* gFieldView;
+#endif
 }
 
 namespace {
+#ifdef AWL_HOST
+inline void StartAction(u8* self, s32 action) {
+    PlayerActor& player = Player(self);
+    SetActorPosition(player, &gRuntimeState->start);
+    player.direction = gRuntimeState->end;
+    SetActorDisplayHeldModel(gRuntimeState->field3BC, player.display->resources.model);
+    PlayPlayerActionMotion(player.display, action, 0x35, 0, 0, 4);
+    player.timer = 0;
+    SetDefaultPlayerActionMask(self, 1);
+}
+#else
 struct SyosakuStatus {
     u8 data[0x144];
     s32 item;
@@ -78,8 +104,15 @@ inline void StartAction(u8* self, s32 action) {
     Field<s32>(self, 0x1368) = 0;
     SetDefaultPlayerActionMask(self, 1);
 }
+#endif
 } // namespace
 
+#ifdef AWL_HOST
+static inline s32 SendActionEvent(ObjectSyosakuState* self) {
+    PlayerActor& player = Player(self);
+    return FieldEvent(player.target, 0x1C, player.id).Send();
+}
+#else
 struct SyosakuActionEvent {
     s32 sender;
     s32 kind;
@@ -103,6 +136,7 @@ static inline s32 SendActionEvent(ObjectSyosakuState* self) {
     SyosakuActionEvent event(Field<s32>(self, 0x1388), Field<s32>(Field<void*>(self, 0x14), 4));
     return SendActorMessage(&event);
 }
+#endif
 
 extern "C" {
 f32 ComputeDistanceSquareRoot(f32 value) {
@@ -110,6 +144,16 @@ f32 ComputeDistanceSquareRoot(f32 value) {
 }
 
 void BeginPlayerJump(u8* self) {
+#ifdef AWL_HOST
+    PlayerActor& player = Player(self);
+    StartItemMotion(&player.start, &player.position);
+    SetJumpVelocity(&player.start, &player.direction, 0.18f);
+    player.duration = SetJumpArcForDistance(&player.start, 2.0f);
+    PlayPlayerActionMotionAtSpeed(player.display, 5, 0x35, player.status->item, player.status->carried, 4,
+                                  2.0f * (48.0f / player.duration));
+    PlaySoundEffect(gSoundManager, 0xF2, 0);
+    SetPlayerActionMaskForCarriedActor(self, player.status->carried, 8);
+#else
     StartItemMotion(self + 0x1460, self + 0x4C);
     SetJumpVelocity(self + 0x1460, self + 0x58, 0.18f);
     Field<f32>(self, 0x1494) = SetJumpArcForDistance(self + 0x1460, 2.0f);
@@ -119,24 +163,33 @@ void BeginPlayerJump(u8* self) {
                                   2.0f * (48.0f / Field<f32>(self, 0x1494)));
     PlaySoundEffect(gSoundManager, 0xF2, 0);
     SetPlayerActionMaskForCarriedActor(self, Field<SyosakuStatus*>(self, 0x135C)->Carried(), 8);
+#endif
 }
 }
 
+#ifndef AWL_HOST
 inline void FieldView::SetYaw(f32 yaw) {
     if (enabled) {
         settings.rotation.y = yaw;
     }
 }
+#endif
 
 extern "C" {
 void UpdatePlayerJump(u8* self, StateEvent*) {
+#ifdef AWL_HOST
+    PlayerActor& player = Player(self);
+    StepItemMotionToGround(&player.start);
+    SetActorPosition(player, &player.start);
+#else
     StepItemMotionToGround(&Field<ItemMotion>(self, 0x1460));
     SetActorPosition(Field<ItemGroup59>(self, 0x30), self + 0x1460);
-    Vec position = Field<Vec>(self, 0x4C);
+#endif
+    Vec position = PLAYER_FIELD(self, position, Vec, 0x4C);
     position.y = gMapWorld->GroundHeight(&position);
     FieldView* view = gFieldView;
     Vec movement;
-    PSVECScale(&Field<Vec>(self, 0x1374), &movement, 0.18f);
+    PSVECScale(&PLAYER_FIELD(self, stick, Vec, 0x1374), &movement, 0.18f);
     f32 yaw = view->settings.rotation.y - 0.017453292f * (4.0f * movement.x);
     view->SetYaw(yaw);
     CopyVector(&view->settings.position, &position);
@@ -153,10 +206,10 @@ void BeginPlayerMountFromLeft(u8* self) {
 }
 
 void FinishPlayerMount(ObjectSyosakuState* self, StateEvent*) {
-    if (IsCurrentMotionFinished(Field<u8*>(self, 0xBC) + 0x54)) {
+    if (IsCurrentMotionFinished(PLAYER_PLAYBACK(self))) {
         ChangePlayerState(self, 0x12);
         SendActionEvent(self);
-        Field<u8>(self, 0x145C) = 1;
+        PLAYER_FIELD(self, flag145C, u8, 0x145C) = 1;
     }
 }
 }

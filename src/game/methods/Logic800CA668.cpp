@@ -1,7 +1,15 @@
 #include "game/FrameEvents.h"
 #include "game/Random.h"
 
+#ifdef AWL_HOST
+#include "game/LivestockRecord.h"
+#endif
+
 namespace {
+#ifdef AWL_HOST
+typedef Livestock Cow;
+typedef AnimalDate Birthday;
+#else
 struct CowRange {
     s32 value, maximum, minimum;
 
@@ -41,13 +49,13 @@ struct CowRange {
         }
     }
 
-    void Increase() {
+    void Increment() {
         if (value < maximum) {
             ++value;
         }
     }
 
-    void Decrease() {
+    void Decrement() {
         if (minimum < value) {
             --value;
         }
@@ -76,25 +84,26 @@ struct Cow {
     CowRange affection, health, stress;
     CowRange cleanliness, feed, stamina;
     GameTime fieldB8;
-    GameTime interaction, lastBrush;
+    GameTime lastPet, lastBrush;
     CowRange illness, treatment;
     CowRange stressTimer;
-    CowRange patience, annoyance, treats;
+    CowRange statF4, annoyances, treats;
     u8 growthAge, maturityAge;
     GameTime pregnancy;
     u8 data124[0xC];
     CowRange trait;
     u8 data13C[0x28];
     CowRange grade;
-    u8 fed, flag171, flag172;
+    u8 fed, hungry, field172;
     u8 data173[0x11];
-    u8 flag184;
-    CowRange delay;
-    GameTime nextAction;
+    u8 field184;
+    CowRange countdown;
+    GameTime field194;
     u8 petted, brushed;
     u8 data19E[2];
-    u8 flag1A0;
+    u8 field1A0;
 };
+#endif
 
 struct CowResponse {
     s32 motion, mode;
@@ -190,14 +199,14 @@ s32 GetSeasonalMilkQualityRate(Cow* self) {
 }
 
 void ApplyPendingCowIllnessChange(Cow* self) {
-    if (self->flag184 && self->delay.Empty() && self->illness.Empty()) {
+    if (self->field184 && self->countdown.Empty() && self->illness.Empty()) {
         self->illness.Set(lbl_803476DC);
-    } else if (!self->flag184 && self->delay.Empty() && !self->illness.Empty()) {
+    } else if (!self->field184 && self->countdown.Empty() && !self->illness.Empty()) {
         self->health.Set(lbl_803476E0);
         self->stress.value = self->stress.minimum;
         self->illness.value = self->illness.minimum;
         self->treatment.value = self->treatment.minimum;
-        self->flag1A0 = 0;
+        self->field1A0 = 0;
     }
 }
 
@@ -274,7 +283,7 @@ static inline s32 TimeLimit(Cow* self, u8 first, u8 second, u8 third, u32 level,
         modifier = timing.third;
     } else if (second) {
         modifier = timing.second;
-    } else if (self->flag172) {
+    } else if (self->field172) {
         modifier = timing.other;
     } else {
         modifier = 0;
@@ -314,14 +323,14 @@ static inline s32 RandomBetween(const s32& low, const s32& high) {
 
 static inline s32 ChooseActivity(Cow* self, const u8 adult[][6], const u8 calf[][6], s32 rate,
                                  u32 first, u32 second, u32 third) {
-    u8 ready = (*gClock > self->nextAction) != 0;
+    u8 ready = (*gClock > self->field194) != 0;
     if (!ready) {
         return 7;
     }
-    self->nextAction = *gClock;
-    self->nextAction.AddMinutes(RandomBetween(lbl_803476F0, lbl_803476F4) + 10);
+    self->field194 = *gClock;
+    self->field194.AddMinutes(RandomBetween(lbl_803476F0, lbl_803476F4) + 10);
     if (IsCalfKind(self->kind)) {
-        if (self->flag171) {
+        if (self->hungry) {
             return ChooseWeighted(calf[0], 6);
         }
         return ChooseWeighted(calf[1], 6);
@@ -332,7 +341,7 @@ static inline s32 ChooseActivity(Cow* self, const u8 adult[][6], const u8 calf[]
     if (!self->illness.Empty()) {
         return ChooseWeighted(adult[0], 6);
     }
-    if (self->flag171) {
+    if (self->hungry) {
         return ChooseWeighted(adult[1], 6);
     }
     if (self->stress.value >= lbl_8034771C) {
@@ -378,7 +387,7 @@ void SelectLivestockAffectionReaction(Cow*, CowResponse*, s32);
 
 static inline void Accept(Cow* self, CowResponse* response, s32 change) {
     self->affection.Add(change);
-    self->patience.value = self->patience.maximum;
+    self->statF4.value = self->statF4.maximum;
     SelectLivestockAffectionReaction(self, response, 6);
     response->effect = 0;
 }
@@ -396,13 +405,13 @@ static inline void Refuse(Cow* self, CowResponse* response, s32 reason = 4) {
     switch (reason) {
     case 0:
     default:
-        if (self->annoyance.Full()) {
+        if (self->annoyances.Full()) {
             response->sound = 0xD2;
         } else {
             response->mode = 2;
             response->effect = 3;
             self->affection.Subtract(livestockAnnoyanceAffectionLoss);
-            self->annoyance.Increase();
+            self->annoyances.Increment();
         }
         break;
     case 1:
@@ -414,7 +423,7 @@ static inline void Refuse(Cow* self, CowResponse* response, s32 reason = 4) {
         response->mode = 2;
         response->effect = 3;
         self->affection.Subtract(livestockRefusalAffectionLoss);
-        self->annoyance.Increase();
+        self->annoyances.Increment();
         break;
     }
 }
@@ -422,21 +431,21 @@ static inline void Refuse(Cow* self, CowResponse* response, s32 reason = 4) {
 extern "C" void ResolveCowCareReaction(Cow* self, CowResponse* response, s32 change, s32 limit,
                             s32 repeatLimit, u8 timed) {
     SetCowResponseFromTable(self, response, 0);
-    if (self->annoyance.Full() && RandomBetween(lbl_80347700, lbl_80347704) >= 5) {
+    if (self->annoyances.Full() && RandomBetween(lbl_80347700, lbl_80347704) >= 5) {
         response->sound = 0xD1;
     } else if (!timed) {
         Accept(self, response, change);
     } else {
         GameTime elapsed;
-        elapsed = *gClock - self->interaction;
+        elapsed = *gClock - self->lastPet;
         if (elapsed.TotalMinutes() <= RandomBetween(lbl_80347708, limit)) {
             if (elapsed.TotalMinutes() <= RandomBetween(lbl_8034770C, repeatLimit)) {
-                if (self->patience.Empty()) {
+                if (self->statF4.Empty()) {
                     if (elapsed.TotalMinutes() > 10) {
                         Refuse(self, response);
                     }
                 } else {
-                    self->patience.Decrease();
+                    self->statF4.Decrement();
                     SelectLivestockAffectionReaction(self, response, 0);
                 }
             } else {
@@ -446,7 +455,7 @@ extern "C" void ResolveCowCareReaction(Cow* self, CowResponse* response, s32 cha
             Accept(self, response, change);
         }
     }
-    self->interaction = *gClock;
+    self->lastPet = *gClock;
 }
 
 extern "C" void SetCowResponseFromTable(Cow*, CowResponse* response, s32 index) {

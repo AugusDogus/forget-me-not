@@ -38,6 +38,9 @@ struct SoundVoice : SoundNode<SoundVoice> {
     }
 };
 
+#ifdef AWL_HOST
+struct SoundStream;
+#else
 struct SoundStream : SoundNode<SoundStream> {
     u8 data14[4];
     u32 id;
@@ -50,6 +53,7 @@ struct SoundStream : SoundNode<SoundStream> {
     u8 auxA;
     u8 auxB;
 };
+#endif
 
 struct SoundGroup : SoundNode<SoundGroup> {
     SoundList<SoundStream> streams;
@@ -70,16 +74,24 @@ static inline u8 IsEffectActive(SoundVoice* voice) {
     return sndFXCheck(voice->id) != -1U;
 }
 
+#ifdef AWL_HOST
+bool AwlMonoStreamFinished(const SoundStream*);
+#else
 static inline s32 CurrentState(const SoundStream* stream) {
     return stream->state;
 }
+#endif
 
 static inline u8 Finished(SoundGroup* group) {
     u8 done = 0;
     for (SoundNode<SoundStream>* t = group->streams.First(); t != group->streams.End();
          t = t->Next()) {
         done = 1;
+#ifdef AWL_HOST
+        if (!AwlMonoStreamFinished(t->value)) {
+#else
         if (CurrentState(t->value) != 0) {
+#endif
             done = 0;
             break;
         }

@@ -3,6 +3,13 @@
 
 struct OcclusionManager;
 
+#ifdef AWL_HOST
+#include "game/ResidentSlots.h"
+typedef ResidentResources ResidentSkin;
+typedef ResidentSlot ResidentView;
+typedef SmallResidentSlot ResidentTextureView;
+typedef LargeResidentSlot ResidentFaceView;
+#else
 struct ResidentSkin {
     Skeleton* skeleton;
     ActorModel* model;
@@ -14,7 +21,7 @@ struct ResidentSkin {
 
 struct ResidentView {
     u8 field00[0x10];
-    ResidentSkin skin;
+    ResidentSkin resources;
     u8 field28[0x124 - 0x28];
     u8 face[0x38];
     bool locked;
@@ -31,6 +38,7 @@ struct ResidentTextureView : ResidentView {
 struct ResidentFaceView : ResidentView {
     u8 expression[0x2C];
 };
+#endif
 
 extern "C" {
 extern OcclusionManager* gOcclusionManager;
@@ -63,9 +71,9 @@ static inline bool IsVisible(ResidentView* self, const Vec* position, const Vec*
 static inline void UpdatePose(ResidentView* self, const Vec* position, const Vec* heading,
                               f32 pitch) {
     f32 yaw = atan2(heading->x, heading->z);
-    self->skin.model->Pose()->SetEuler(pitch, 57.29578f * yaw, 0.0f);
-    self->skin.model->Pose()->SetTranslation(position->x, position->y, position->z);
-    self->skin.model->Update();
+    self->resources.model->Pose()->SetEuler(pitch, 57.29578f * yaw, 0.0f);
+    self->resources.model->Pose()->SetTranslation(position->x, position->y, position->z);
+    self->resources.model->Update();
 }
 
 bool UpdateResidentModelPose(ResidentView* self, const Vec* position, const Vec* heading, const Vec* low,
@@ -73,9 +81,9 @@ bool UpdateResidentModelPose(ResidentView* self, const Vec* position, const Vec*
     if (low->x <= high->x && !IsVisible(self, position, low, high))
         return false;
     UpdatePose(self, position, heading, pitch);
-    ApplyCharacterFaceTextures(self->face, self->skin.model, self->skin.eyes, self->skin.mouth, self->skin.base);
+    ApplyCharacterFaceTextures(&self->face, self->resources.model, self->resources.eyes, self->resources.mouth, self->resources.base);
     if (self->alternateDraw && self->submit) {
-        RegisterActorShadowDraw(&self->skin);
+        RegisterActorShadowDraw(&self->resources);
     }
     return true;
 }
@@ -84,8 +92,8 @@ bool UpdateAnimalModelPose(ResidentTextureView* self, const Vec* position, const
                  const Vec* high, f32 pitch) {
     if (IsVisible(self, position, low, high)) {
         UpdatePose(self, position, heading, pitch);
-        ApplyAnimalEyeTexture(self->expression, self->skin.model, self->skin.eyes);
-        RegisterActorShadowDraw(&self->skin);
+        ApplyAnimalEyeTexture(&self->expression, self->resources.model, self->resources.eyes);
+        RegisterActorShadowDraw(&self->resources);
         return true;
     }
     return false;
@@ -95,8 +103,8 @@ bool UpdateCatModelPose(ResidentFaceView* self, const Vec* position, const Vec* 
                  const Vec* high, f32 pitch) {
     if (IsVisible(self, position, low, high)) {
         UpdatePose(self, position, heading, pitch);
-        ApplyCatFaceTextures(self->expression, self->skin.model, self->skin.eyes, self->skin.mouth);
-        RegisterActorShadowDraw(&self->skin);
+        ApplyCatFaceTextures(&self->expression, self->resources.model, self->resources.eyes, self->resources.mouth);
+        RegisterActorShadowDraw(&self->resources);
         return true;
     }
     return false;
@@ -106,7 +114,7 @@ bool UpdateStoredResidentModelPose(ResidentView* self, const Vec* position, cons
                  const Vec* high, f32 pitch) {
     if (IsVisible(self, position, low, high)) {
         UpdatePose(self, position, heading, pitch);
-        RegisterActorShadowDraw(&self->skin);
+        RegisterActorShadowDraw(&self->resources);
         return true;
     }
     return false;

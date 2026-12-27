@@ -3,13 +3,28 @@
 
 #include "game/Message.h"
 #include "game/RoomActors.h"
+#ifdef AWL_HOST
+#include "game/ChoiceMenu.h"
+#include "game/Task.h"
+#endif
 
 struct ActorDisplay;
 struct Agc;
 struct ConversationWindow;
+#ifdef AWL_HOST
+struct EventManager;
+typedef EventManager EventController;
+#else
 struct EventController;
+#endif
 struct SoundManager;
 
+#ifdef AWL_HOST
+typedef MenuFrame WindowBase;
+typedef MenuLine ChoiceText;
+typedef MenuPoint WindowPoint;
+typedef MenuMarker DialogMarker;
+#else
 struct WindowBase {
     virtual ~WindowBase();
     virtual void Draw(Agc* atlas);
@@ -48,7 +63,12 @@ struct DialogMarker {
     u8 flag;
     u8 fields0D[0x9C - 0xD]; // AGC group and animation follow the marker flags.
 };
+#endif
 
+#ifdef AWL_HOST
+struct ChoiceWindow : ChoiceMenu {
+    enum Mode { Standard, Alternate };
+#else
 struct ChoiceWindow {
     enum Mode { Standard, Alternate };
     typedef void (ChoiceWindow::*Handler)();
@@ -64,6 +84,7 @@ struct ChoiceWindow {
     Handler* state;
     DialogMarker cursor;
     MenuPanel standard, alternate;
+#endif
 
     WindowPoint Size() const;
 
@@ -108,7 +129,12 @@ struct MessagePlayer : Message {
 };
 
 struct MessageFormatter {
+#ifdef AWL_HOST
+    MessageFormatter() : strings(), numbers(), arguments(), field64(0) {}
+    virtual ~MessageFormatter() {}
+#else
     virtual ~MessageFormatter();
+#endif
     const u8* strings[8];
     s32 numbers[8];
     u32 arguments[8];
@@ -131,7 +157,11 @@ struct DialogContents {
 
 // Playback stores the address of the task that owns the dialogue.
 struct ConversationWindow {
+#ifdef AWL_HOST
+    u8 taskLinks[sizeof(TaskLinks)];
+#else
     u8 taskLinks[0x48];
+#endif
     DialogContents dialog;
 };
 
@@ -143,9 +173,15 @@ extern EventController* gEventManager;
 s32 PlaySoundEffect(SoundManager*, u16, u32*);
 u32 GetMessageTokenArgument(const Message*, const u8*, s32);
 void AdvanceMessagePage(MessagePlayer*);
+#ifdef AWL_HOST
+bool TryOpenChoiceMenu(ChoiceMenu*, int mode, u32 count, const u8* choices, s32 selected,
+                       u8 cancel, const u8** end, f32 x, f32 y);
+void PositionChoiceMenuAboveAnchor(ChoiceMenu*, const WindowPoint&);
+#else
 bool TryOpenChoiceMenu(ChoiceWindow*, int mode, u32 count, const u8* choices, s32 selected,
                        u8 cancel, const u8** end, f32 x, f32 y);
 void PositionChoiceMenuAboveAnchor(ChoiceWindow*, const WindowPoint&);
+#endif
 
 ActorDisplay* FindDialogueSpeakerActor(EventController*, s32);
 bool CanAnimateResidentDialogue(RoomActors*, s32);

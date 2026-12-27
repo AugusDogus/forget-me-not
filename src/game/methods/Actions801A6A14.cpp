@@ -3,7 +3,7 @@
 
 struct Playback;
 struct ActorModel;
-struct MotionBlend;
+#include "game/MotionSequence.h"
 
 static inline f32 BlendProgress(const u32& elapsed, const u32& duration) {
     return static_cast<f32>(elapsed) / static_cast<f32>(duration);
@@ -17,6 +17,32 @@ Playback* GetActorModelPlayback(const ActorModel*);
 extern void* gSaveGame;
 
 void ApplyMotionBlend(MotionBlend* blend, ActorModel* model) {
+#ifdef AWL_HOST
+    const u32& elapsed = blend->elapsed;
+    const u32& duration = blend->duration;
+    Playback* const& player = blend->player;
+    if (elapsed >= duration) {
+        CopyPlaybackState(player, GetActorModelPlayback(model));
+        return;
+    }
+    s32 depth = blend->depth;
+    switch (depth) {
+    case 0:
+        CopyPlaybackState(player, GetActorModelPlayback(model));
+        UnlinkPlaybackChain(GetActorModelPlayback(model));
+        return;
+    case 1:
+        CopyPlaybackState(blend->previous, GetActorModelPlayback(model));
+        LinkPlaybackBlend(GetActorModelPlayback(model), player, BlendProgress(elapsed, duration));
+        return;
+    case 2:
+        CopyPlaybackState(blend->older, GetActorModelPlayback(model));
+        LinkPlaybackBlend(GetActorModelPlayback(model), blend->previous,
+                          blend->weight);
+        LinkPlaybackBlend(blend->previous, player, BlendProgress(elapsed, duration));
+        return;
+    }
+#else
     const u32& elapsed = Field<u32>(blend, 0);
     const u32& duration = Field<u32>(blend, 4);
     Playback* const& player = Field<Playback*>(blend, 8);
@@ -41,6 +67,7 @@ void ApplyMotionBlend(MotionBlend* blend, ActorModel* model) {
         LinkPlaybackBlend(Field<Playback*>(blend, 0xC), player, BlendProgress(elapsed, duration));
         return;
     }
+#endif
 }
 
 s32 GetLinkPeerId() {

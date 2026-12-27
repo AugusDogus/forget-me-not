@@ -1,6 +1,9 @@
 #include "dolphin/mtx.h"
 #include "game/Field.h"
 #include "game/SaveGame.h"
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#endif
 
 struct ItemMotion {
     Vec position;
@@ -14,13 +17,19 @@ s32 GetLastDigFind(const DigFindBox*);
 bool AddDigFindsToRucksack(DigFindBox*);
 void InitializeAnimalSlots(AnimalData*, AnimalSlot*, u32, s32);
 void ScaleVectorComponents(const Vec*, Vec*, f32);
+#ifndef AWL_HOST
 extern void* gRuntimeState;
+#endif
 
 void FinishReportSession(ReportRecord* self) {
     SaveGame* save = gSaveGame;
     DigFindBox* finds = &save->digFindBox;
     if (self->active) {
+#ifdef AWL_HOST
+        save->player.item = gRuntimeState->field4C;
+#else
         save->player.item = Field<s32>(gRuntimeState, 0x4C);
+#endif
         self->hasTablet = HasDigTablet(finds);
         self->lastFind = GetLastDigFind(finds);
         self->findCount = CountDigFinds(finds);

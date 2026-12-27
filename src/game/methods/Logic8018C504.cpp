@@ -1,4 +1,5 @@
 #include "game/Field.h"
+#include "game/SoundVoiceLayout.h"
 
 struct SoundVector {
     f32 x, y, z;
@@ -25,14 +26,15 @@ u8 sndUpdateListener(SoundListener*, SoundVector*, SoundVector*, SoundVector*, S
 void RemoveSoundListener(SoundListener*);
 
 bool StartSoundEmitter(void* self, SoundVector* position, u8 maxVolume, u8 minVolume, f32 distance) {
-    if (Field<u32>(self, 0x18) != -1U) {
+    using namespace SoundVoiceLayout;
+    if (Field<u32>(self, Id) != -1U) {
         return 0;
     }
-    u32 voice = sndAddEmitterEx(NULL, position, &origin, distance, 0.0f, 0, Field<u16>(self, 0x14),
+    u32 voice = sndAddEmitterEx(NULL, position, &origin, distance, 0.0f, 0, Field<u16>(self, Effect),
                                 0, maxVolume, minVolume, NULL);
-    Field<u32>(self, 0x18) = voice;
-    *Field<u32*>(self, 0x1C) = voice;
-    return Field<u32>(self, 0x18) != -1U;
+    Field<u32>(self, Id) = voice;
+    *Field<u32*>(self, Output) = voice;
+    return Field<u32>(self, Id) != -1U;
 }
 
 void ResetSoundListener(SoundListener* self) {

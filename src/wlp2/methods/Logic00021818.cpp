@@ -1,6 +1,17 @@
 #include "game/Field.h"
 #include "game/Memory.h"
 
+#ifdef AWL_HOST
+#include "game/Scene.h"
+
+Scene* AwlCreateRoomScene(u32 flags);
+
+extern "C" void CreateRoomScene() {
+    if (gSceneController->currentScene == 6) {
+        gSceneController->current = AwlCreateRoomScene(gSceneController->transitionEvents);
+    }
+}
+#else
 struct RoomScene {
     explicit RoomScene(u32 flags);
 
@@ -20,3 +31,4 @@ void CreateRoomScene() {
     }
 }
 }
+#endif

@@ -8,9 +8,15 @@
 #include "game/Random.h"
 #include "game/LivestockRecord.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
+
 extern "C" {
 extern const s8 lbl_80250F14[];
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 extern s32 lbl_80347480;
 extern s32 lbl_80347484;
 extern s32 lbl_80347488;
@@ -118,7 +124,11 @@ void UpdateLivestockMinuteStats(Livestock* self, u32 events, u8 resting, s32 roo
             self->health.Decrement();
         }
         if (self->pregnancy < *gClock) {
+#ifdef AWL_HOST
+            gSaveGame->eventFlags.story[self->id - 29].Set();
+#else
             Field<PriorityMask>(gSaveGame, 0x1207C)[self->id - 29].Set();
+#endif
         }
         RollLivestockHunger(self);
     }
@@ -141,7 +151,11 @@ void UpdateLivestockHalfDayStats(Livestock* self, s32 room) {
         self->health.Subtract(lbl_80347488);
     }
     if (room == 7) {
+#ifdef AWL_HOST
+        if (u32(self->cleanliness.Get()) <= u32(gSaveGame->barn.feed.value)) {
+#else
         if (u32(self->cleanliness.Get()) <= Field<u32>(gSaveGame, 0x123D4)) {
+#endif
             self->cleanliness.Subtract(lbl_8034748C);
         } else {
             ReduceCowCleanlinessInBarn(self);

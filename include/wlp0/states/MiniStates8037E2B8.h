@@ -3,7 +3,12 @@
 
 #include "game/State.h"
 
+#ifdef AWL_HOST
+#include "game/Task.h"
+struct MiniStates8037E2B8 : StateObject<sizeof(Task)> {
+#else
 struct MiniStates8037E2B8 : StateObject<0x4C> {
+#endif
     s32 fn_1_1A3B0();
     s32 fn_1_1A3B4(StateEvent*);
     s32 BeginOpponentBoardMoveSearch();

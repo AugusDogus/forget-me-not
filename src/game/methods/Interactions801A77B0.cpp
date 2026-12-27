@@ -50,8 +50,13 @@ s16 GetRoomDialogueOptionAction(s32 index, s32 option) {
 }
 
 void EnterLinkDataExchange(LinkProtocol* self) {
+#ifdef AWL_HOST
+    self->started = false;
+    self->startTime = OSGetTime();
+#else
     Field<bool>(self, 0x30) = false;
     Field<s64>(self, 0x38) = OSGetTime();
+#endif
 }
 
 void CreateGbaLinkThread(u8 channel, LinkWorker* worker, OSThread* thread, void* stack,

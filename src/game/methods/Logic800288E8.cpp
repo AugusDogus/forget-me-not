@@ -33,10 +33,14 @@ template <s32 Width> struct ActionRows {
 template <s32 Base, s32 Width>
 static inline s32 ActionIndex(const u16 (*rows)[Width], s32 action, s32 column) {
     // Rows are indexed by the action ID. Each table starts at its own base ID.
+#ifdef AWL_HOST
+    return rows[action - Base][column];
+#else
     ActionRows<Width> table(rows);
     table.Advance(action);
     const u16* row = reinterpret_cast<const u16*>(table.rows - Base * sizeof(*rows));
     return row[column];
+#endif
 }
 
 extern "C" {
@@ -44,6 +48,20 @@ static inline s32 ItemCategory(const ItemInfo* const& info) {
     return info->category;
 }
 
+#ifdef AWL_HOST
+// Host data symbols are independent of the resident table's console address.
+static inline const MotionTables* PlayerTables(const MotionTables* page) {
+    return page;
+}
+
+static inline s32 BasicAction(const MotionTables* page, s32 action, s32 column) {
+    return page->basic[action][column];
+}
+
+static inline s32 ToolTarget(const MotionTables* page, s32 column) {
+    return page->tool[6][column];
+}
+#else
 static inline const MotionTables* PlayerTables(const u8* page) {
     return reinterpret_cast<const MotionTables*>(page - 0x5B30);
 }
@@ -61,13 +79,18 @@ static inline s32 ToolTarget(const u8* page, s32 column) {
     table += column;
     return table[6 * 11];
 }
+#endif
 
 const MotionStep* SelectPlayerActionMotion(ActionState* self, s32 action, s32 actor, s32 item, s32 target,
                               s32 mode, u8 alternate) {
     const MotionStep* result = NULL;
 
+#ifdef AWL_HOST
+    const MotionTables* page = &motionActionTables;
+#else
     // The action tables are grouped in the resident data pool.
     const u8* page = residentMotionDataPool + 0x10000;
+#endif
 
     if (action == 40) {
         if (item) {

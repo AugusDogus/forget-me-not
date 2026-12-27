@@ -8,6 +8,26 @@
 #include "game/Field.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/Agc.inl"
+#include "game/MessagePlayer.h"
+#include "game/SaveGame.h"
+#include "wlp1/CookingMenu.h"
+
+typedef MenuIcon CookingIcon;
+typedef Point CookingPoint;
+
+extern "C" {
+extern ConversationWindow* gDialogTask;
+extern const u32 labelBlue;
+s32 RefreshCookingStep(CookingMenu*);
+s32 HandleCookingCategoryInput(CookingMenu*, u32, u32);
+s32 AdvanceCookingStep(CookingMenu*);
+s32 RewindCookingStep(CookingMenu*);
+MenuIcon* SetMenuIconOverlayVisible(MenuIcon*, bool);
+bool IsDialogueWindowActive();
+}
+#else
 struct CookingIcon {
     u8 data[0x1E8];
     s32 item;
@@ -23,7 +43,7 @@ struct CookingOption {
 
 struct CookingMenu {
     u8 prefix[0x50];
-    RucksackButton buttons[RucksackButton::Count];
+    RucksackButton slots[RucksackButton::Count];
     RucksackButton* selected;
     RucksackButton* entries;
     u32 entryCount;
@@ -36,9 +56,9 @@ struct CookingMenu {
     u8 left[0x190];
     u8 right[0x190];
     u8 caption[0x547C - 0x4D6C];
-    Rucksack* rucksack;
+    Rucksack* bag;
     CookingSkill* skill;
-    u8* audio;
+    u8* sound;
     s32 mode;
     s32 page;
     u8 field5490[0x10];
@@ -52,7 +72,7 @@ struct CookingMenu {
     s32 step;
     s32 ids[5];
     s32 index;
-    s32 count;
+    s32 total;
     s32 category;
 };
 
@@ -69,7 +89,6 @@ struct MenuPrompt : VirtualSlots<0x10, 0xE4> {
 };
 
 extern "C" {
-extern u8 padCopyStatus[];
 // The caller uses the sign-extended CookingData::Experience result as a full word.
 s32 GetCookingExperience(const CookingData*);
 extern const u32 labelWhite;
@@ -79,28 +98,37 @@ extern void* gDialogTask;
 extern u8* gSaveGame;
 s32 RefreshCookingStep(void*);
 s32 HandleCookingCategoryInput(void*, u32, u32);
-void PositionCookingCategoryCursor(CookingMenu*);
 s32 AdvanceCookingStep(void*);
 s32 RewindCookingStep(void*);
-void QueueMenuBlending(TaskManager*);
-void QueueMenuAgcPass(TaskManager*);
 void SetMenuLabelColors(void*, u32, u32);
 void SetMenuIconItem(void*, s32);
 void SetMenuIconOverlayVisible(void*, s32);
 u8 IsDialogueWindowActive(void*);
 s32 PlaySoundEffect(u8*, s32, s32);
 }
+#endif
+
+extern "C" {
+extern u8 padCopyStatus[];
+void PositionCookingCategoryCursor(CookingMenu*);
+void QueueMenuBlending(TaskManager*);
+void QueueMenuAgcPass(TaskManager*);
+}
 
 static inline void ReturnIngredient(CookingMenu* self, s32 item) {
     if (item != 0 && (itemTable[item].flags & 0x10)) {
-        self->rucksack->Change(item, 1);
+        self->bag->Change(item, 1);
     }
 }
 
 static inline void SelectSlot(CookingMenu* self, s32 active) {
     u8 index = self->selected->id;
+#ifdef AWL_HOST
+    self->Focus(&self->items[index], active != 0);
+#else
     reinterpret_cast<Method2<0x10, 0xB8, void, CookingIcon*, s32>*>(self)->Invoke(
         &self->inventory[index], active);
+#endif
 }
 
 static inline void CollectIngredients(CookingMenu* self, s32* items, bool restore) {
@@ -116,6 +144,15 @@ extern "C" {
 s32 UpdateCookingSelectionInput(CookingMenu* self) {
     u32 repeat = Field<u32>(padCopyStatus, 0xC);
     u32 pressed = Field<u32>(padCopyStatus, 8);
+#ifdef AWL_HOST
+    if (self->step >= 1) {
+        self->UpdateTabs(repeat, pressed);
+    }
+    self->Dispatch();
+    if (!self->HandleInput(repeat, pressed) && HandleCookingCategoryInput(self, repeat, pressed)) {
+        self->HandleControls(repeat, pressed);
+    }
+#else
     if (self->step >= 1) {
         reinterpret_cast<Method2<0x10, 0x94, void, u32, u32>*>(self)->Invoke(repeat, pressed);
     }
@@ -124,6 +161,7 @@ s32 UpdateCookingSelectionInput(CookingMenu* self) {
         static_cast<u8>(HandleCookingCategoryInput(self, repeat, pressed))) {
         reinterpret_cast<Method2<0x10, 0xC8, void, u32, u32>*>(self)->Invoke(repeat, pressed);
     }
+#endif
     return 0;
 }
 
@@ -132,12 +170,16 @@ void HandleCookingMenuInput(CookingMenu* self, u32 repeat, u32 pressed) {
     u8 right = padCopyStatus[0x1D];
 
     if (pressed & 0x1000) {
-        PlaySoundEffect(self->audio, 3, 0);
+        PlaySoundEffect(self->sound, 3, 0);
+#ifdef AWL_HOST
+        self->Queue(self->step > 1 ? 0 : 1, 0, 0);
+#else
         if (self->step > 1) {
             Field<MenuAction*>(self, 0x4C)->Invoke(0, 0, 0);
         } else {
             Field<MenuAction*>(self, 0x4C)->Invoke(1, 0, 0);
         }
+#endif
     } else if (pressed & 0x100) {
         self->selected->confirm(self, self->selected);
     } else if (pressed & 0x200) {
@@ -145,10 +187,10 @@ void HandleCookingMenuInput(CookingMenu* self, u32 repeat, u32 pressed) {
     } else if (pressed & 0x800) {
         self->selected->buttonY(self, self->selected);
     } else if ((pressed & 0x1000000) || ((repeat & 0x1000000) && left >= 0x91)) {
-        PlaySoundEffect(self->audio, 7, 0);
+        PlaySoundEffect(self->sound, 7, 0);
         self->selected->prevPage(self, self->selected);
     } else if ((pressed & 0x2000000) || ((repeat & 0x2000000) && right >= 0x91)) {
-        PlaySoundEffect(self->audio, 7, 0);
+        PlaySoundEffect(self->sound, 7, 0);
         self->selected->nextPage(self, self->selected);
     } else if (repeat & 0x400000) {
         self->selected->scroll(self, 2, self->selected);
@@ -170,14 +212,18 @@ void HandleCookingMenuInput(CookingMenu* self, u32 repeat, u32 pressed) {
                 return;
             }
             if (index == RucksackButton::CurrentTab) {
-                button = &self->buttons[25];
+                button = &self->slots[25];
             } else {
-                button = &self->buttons[index];
+                button = &self->slots[index];
             }
         } while (button->icon == NULL);
         if (index != 0x24) {
+#ifdef AWL_HOST
+            self->Select(index);
+#else
             reinterpret_cast<Method1<0x10, 0x70, void, u32>*>(self)->Invoke(index);
-            PlaySoundEffect(self->audio, 1, 0);
+#endif
+            PlaySoundEffect(self->sound, 1, 0);
         }
     }
 }
@@ -186,10 +232,31 @@ void DrawCookingMenuWidgets(CookingMenu* self) {
     TaskManager* scheduler = TaskManager::Instance();
     QueueMenuBlending(scheduler);
     QueueMenuAgcPass(scheduler);
+#ifdef AWL_HOST
+    if (!IsDialogueWindowActive() && self->phase == Input) {
+        self->cursor.Register(scheduler);
+    }
+    for (int i = 0; i < self->total; ++i) {
+        self->options[i].Register(scheduler);
+    }
+    for (int i = 0; i < 3; ++i) {
+        self->ingredients[i].Register(scheduler);
+    }
+    for (int i = 0; i < 25; ++i) {
+        self->items[i].Register(scheduler);
+    }
+    if (self->preview.item != NoItem || self->preview.actor != -1) {
+        self->preview.Register(scheduler);
+    }
+    self->left.Register(scheduler);
+    self->right.Register(scheduler);
+    self->pageLabel.Register(scheduler);
+    self->panel.Register(scheduler);
+#else
     if (!IsDialogueWindowActive(Field<void*>(self, 0x4C)) && self->mode == 3) {
         reinterpret_cast<DrawElement*>(self->cursor)->Invoke(scheduler);
     }
-    for (int i = 0; i < self->count; ++i) {
+    for (int i = 0; i < self->total; ++i) {
         reinterpret_cast<DrawElement*>(&self->options[i])->Invoke(scheduler);
     }
     for (int i = 0; i < 3; ++i) {
@@ -206,6 +273,7 @@ void DrawCookingMenuWidgets(CookingMenu* self) {
     reinterpret_cast<DrawElement*>(self->right)->Invoke(scheduler);
     reinterpret_cast<DrawElement*>(self->caption)->Invoke(scheduler);
     reinterpret_cast<DrawElement*>(self->background)->Invoke(scheduler);
+#endif
 }
 
 s32 BeginCookingCategorySelection(CookingMenu* self) {
@@ -216,12 +284,22 @@ s32 BeginCookingCategorySelection(CookingMenu* self) {
         SetMenuIconItem(slot, 0);
     }
     SelectSlot(self, 0);
-    for (i = 0; i < self->count; ++i) {
+    for (i = 0; i < self->total; ++i) {
+#ifdef AWL_HOST
+        self->options[i].SetColors(labelWhite, labelBlack);
+#else
         SetMenuLabelColors(&self->options[i], labelWhite, labelBlack);
+#endif
     }
     PositionCookingCategoryCursor(self);
+#ifdef AWL_HOST
+    self->cursor.enabled = false;
+    self->Queue(0x200000F2, 0, 0);
+    return 0;
+#else
     Field<u8>(self, 0x4A1D) = 0;
     return Field<MenuAction*>(self, 0x4C)->Invoke(0x200000F2, 0, 0);
+#endif
 }
 
 s32 BeginFirstCookingIngredient(CookingMenu* self) {
@@ -233,7 +311,12 @@ s32 BeginFirstCookingIngredient(CookingMenu* self) {
     }
     SetMenuIconOverlayVisible(&self->ingredients[0], 1);
     SelectSlot(self, 1);
+#ifdef AWL_HOST
+    self->Queue(0x200000F3, 0, 0);
+    return 0;
+#else
     return Field<MenuAction*>(self, 0x4C)->Invoke(0x200000F3, 0, 0);
+#endif
 }
 
 void BeginSecondCookingIngredient(CookingMenu* self) {
@@ -252,16 +335,27 @@ void BeginSecondCookingIngredient(CookingMenu* self) {
 void PositionCookingCategoryCursor(CookingMenu* self) {
     CookingPoint cursor;
     s32 index = self->index;
+#ifdef AWL_HOST
+    self->options[index].GetPosition(&cursor);
+    cursor.y += 12.0f;
+    self->cursor.SetPosition(&cursor);
+#else
     reinterpret_cast<Method1<4, 0xC, void, CookingPoint*>*>(&self->options[index])->Invoke(&cursor);
     cursor.y += 12.0f;
     Field<Method1<4, 8, void, CookingPoint*> >(self, 0x47C8).Invoke(&cursor);
+#endif
 }
 
 s32 ConfirmCookingCategory(CookingMenu* self) {
     s32 index = self->index;
     self->category = self->ids[index];
+#ifdef AWL_HOST
+    self->options[index].SetColors(labelBlue, labelWhite);
+    self->Select(self->selected->id);
+#else
     SetMenuLabelColors(&self->options[index], lbl_8034BBA8, labelWhite);
     reinterpret_cast<Method1<0x10, 0x70, void, u8>*>(self)->Invoke(self->selected->id);
+#endif
     return AdvanceCookingStep(self);
 }
 
@@ -277,11 +371,15 @@ void AddCookingIngredient(CookingMenu* self) {
         SetMenuIconItem(&self->ingredients[self->step - 1], item);
         const ItemInfo& info = itemTable[item];
         if (info.flags & 0x10) {
-            self->rucksack->Change(item, -1);
+            self->bag->Change(item, -1);
         }
-        PlaySoundEffect(self->audio, 3, 0);
+        PlaySoundEffect(self->sound, 3, 0);
         if (!static_cast<u8>(AdvanceCookingStep(self))) {
+#ifdef AWL_HOST
+            self->Queue(0, 0, 0);
+#else
             Field<MenuAction*>(self, 0x4C)->Invoke(0, 0, 0);
+#endif
         }
         break;
     }
@@ -291,27 +389,39 @@ void AddCookingIngredient(CookingMenu* self) {
 void CancelCookingStep(CookingMenu* self) {
     switch (self->step) {
     case 0:
+#ifdef AWL_HOST
+        self->Queue(1, 0, 0);
+#else
         Field<MenuAction*>(self, 0x4C)->Invoke(1, 0, 0);
+#endif
         break;
     case 1:
     case 2:
     case 3:
         RewindCookingStep(self);
-        PlaySoundEffect(self->audio, 2, 0);
+        PlaySoundEffect(self->sound, 2, 0);
         break;
     }
 }
 
 void FinalizeCookingMenuResult(CookingMenu* self) {
+#ifdef AWL_HOST
+    switch (self->transition.exitMode) {
+#else
     switch (self->choice) {
+#endif
     case 0: {
         CookingData* cooking = CookingData::Instance();
         s32 items[3];
         CollectIngredients(self, items, false);
         cooking->Choose(self->category, items[0], items[1], items[2]);
+#ifdef AWL_HOST
+        RecordCookedDish(cooking->Result(), cooking->Experience() * 8);
+#else
         DishHistory& history = Field<DishHistory>(gSaveGame, 0x11A68);
         history.Register(cooking->Result());
         self->skill->AddExperience(GetCookingExperience(cooking) * 8);
+#endif
         break;
     }
     case 1: {
@@ -322,7 +432,11 @@ void FinalizeCookingMenuResult(CookingMenu* self) {
     }
 }
 
+#ifdef AWL_HOST
+void ShowCookingMenuPrompt(CookingMenu* self, const s32* choice, s32 context) {
+#else
 void ShowCookingMenuPrompt(MenuPrompt* self, const s32* choice, void* context) {
+#endif
     switch (*choice) {
     case 0:
         self->Show(0x69, 0, 0, context);
@@ -334,6 +448,21 @@ void ShowCookingMenuPrompt(MenuPrompt* self, const s32* choice, void* context) {
 }
 
 void HandleCookingPromptResult(CookingMenu* self, const s32* choice) {
+#ifdef AWL_HOST
+    if (*choice != 0 && *choice != 1) {
+        return;
+    }
+    if (gDialogTask->dialog.playback.menu.result == 0) {
+        self->transition.exitMode = *choice;
+        self->transition.destination = 0x20;
+        self->transition.savedCursor = self->selected->id;
+        self->phase = StartFadeOut;
+    } else if (*choice == 0) {
+        self->Queue(1, 0, 0);
+    } else if (self->step == 3) {
+        RefreshCookingStep(self);
+    }
+#else
     void* state = gDialogTask;
     switch (*choice) {
     case 0:
@@ -367,9 +496,110 @@ void HandleCookingPromptResult(CookingMenu* self, const s32* choice) {
         }
         break;
     }
+#endif
 }
 }
 
+#ifdef AWL_HOST
+struct CookingCategory {
+    u32 requiredLevel;
+    s32 category;
+    u32 message;
+};
+
+extern AgcKeys<18> frameKeys_Wlp1_0800;
+extern "C" {
+extern Agc cookingGraphics;
+extern CookingCategory cookingCategories[];
+void CopyMenuLabelText(MenuTextLabel*, const MenuTextBuffer*);
+void IgnoreRucksackScroll(void*, s32, RucksackButton*);
+void ConfigureConsoleItem(ConsoleItem*, Agc*, u16, u16, u8, AgcFrame*);
+void ConfigureIconElement(IconElement*, Agc*, u16, u16, u8, AgcFrame*);
+void PositionMenuPageLabels(PairLabel*, const Point*, const Point*);
+MenuIcon* SetMenuIconSpinning(MenuIcon*, bool);
+void SetConsoleItemMovement(ConsoleItem*, bool, f32);
+}
+
+static Point CookingPosition(u32 index) {
+    const AgcKey& key = frameKeys_Wlp1_0800.entries[index];
+    const AgcFrameData* frame = cookingGraphics.Frame(key.root, key.group, key.frame);
+    Point position = {static_cast<f32>(frame->x), static_cast<f32>(frame->y)};
+    return position;
+}
+
+extern "C" void BuildCookingCategoryOptions(CookingMenu* self) {
+    const u8 level = gSaveGame->player.cookingSkill.level;
+    int count = 0;
+    for (int i = 0; i < 5; ++i) {
+        const CookingCategory& entry = cookingCategories[i];
+        if (level >= entry.requiredLevel) {
+            const u8* text = GetMessageText(gMessageBank, 0x41, entry.message);
+            AssignTextBufferMessage(&self->labels[count], text);
+            Point position = CookingPosition(count + 9);
+            MenuTextLabel& option = self->options[count];
+            option.SetPosition(&position);
+            option.SetDepth(800.0f);
+            CopyMenuLabelText(&option, &self->labels[count]);
+            option.SetColors(labelWhite, labelBlack);
+            self->ids[count] = entry.category;
+            ++count;
+        }
+    }
+    self->total = count;
+}
+
+static void SetIcon(MenuIcon& icon, const Point& position, f32 depth) {
+    SetMenuIconItem(&icon, NoItem);
+    icon.SetPosition(&position);
+    SetMenuIconRotation(&icon, -0.5235988f, 0.2617994f, 0.0f);
+    icon.SetDepth(depth);
+    icon.showBackground = false;
+}
+
+static void SetCookingArrow(IconElement& arrow, u32 frame, u32 index) {
+    const AgcKey& key = frameKeys_Wlp1_0800.entries[frame];
+    ConfigureIconElement(&arrow, &cookingGraphics, key.root, key.group, key.frame, NULL);
+    Point position = CookingPosition(index);
+    arrow.SetPosition(&position);
+    arrow.SetDepth(900.0f);
+}
+
+extern "C" void BuildCookingMenuSlots(CookingMenu* self) {
+    const AgcKey& panel = frameKeys_Wlp1_0800.entries[0];
+    ConfigureConsoleItem(&self->panel, &cookingGraphics, panel.root, panel.group, panel.frame, NULL);
+    self->panel.SetDepth(1000.0f);
+    SetCookingArrow(self->left, 16, 5);
+    SetCookingArrow(self->right, 17, 6);
+    Point first = CookingPosition(14);
+    Point second = CookingPosition(15);
+    PositionMenuPageLabels(&self->pageLabel, &first, &second);
+    self->pageLabel.SetDepth(900.0f);
+
+    for (int i = 0; i < 3; ++i) {
+        SetIcon(self->ingredients[i], CookingPosition(i + 2), 900.0f);
+        SetMenuIconSelected(&self->ingredients[i], 1);
+    }
+    Point preview = {0.0f, 0.0f};
+    SetIcon(self->preview, preview, 640.0f);
+    SetMenuIconSpinning(&self->preview, true);
+
+    const Point grid = CookingPosition(7);
+    for (int i = 0; i < 25; ++i) {
+        Point cell = {grid.x + 24.0f + (i % 5) * 48, grid.y + 24.0f + (i / 5) * 48};
+        SetIcon(self->items[i], cell, 720.0f);
+    }
+    for (int i = 0; i < RucksackButton::Count; ++i) {
+        self->slots[i] = rucksackNavigation[i];
+        self->slots[i].icon = i < 25 ? &self->items[i] : NULL;
+        self->slots[i].scroll = IgnoreRucksackScroll;
+    }
+    self->group = 8;
+    self->selected = &self->slots[0];
+    SetConsoleItemMovement(&self->cursor, true, 0.3f);
+    self->cursor.enabled = false;
+    self->cursor.SetDepth(660.0f);
+}
+#else
 struct CategoryEntry {
     u32 level;
     s32 category;
@@ -458,7 +688,7 @@ extern "C" void BuildCookingCategoryOptions(CookingMenu* self) {
             ++count;
         }
     }
-    self->count = count;
+    self->total = count;
 }
 
 extern "C" {
@@ -537,9 +767,9 @@ extern "C" void BuildCookingMenuSlots(CookingMenu* self) {
     }
 
     for (int i = 0; i < RucksackButton::Count; ++i) {
-        self->buttons[i] = rucksackNavigation[i];
-        self->buttons[i].icon = NULL;
-        self->buttons[i].scroll = IgnoreRucksackScroll;
+        self->slots[i] = rucksackNavigation[i];
+        self->slots[i].icon = NULL;
+        self->slots[i].scroll = IgnoreRucksackScroll;
     }
     RucksackButton* grid = FindButton(self, 0);
     for (int i = 0; i < 25; ++i) {
@@ -558,3 +788,4 @@ extern "C" void BuildCookingMenuSlots(CookingMenu* self) {
     Field<u8>(self, 0x4A1D) = 0;
     reinterpret_cast<SetDepth*>(self->cursor)->Invoke(660.0f);
 }
+#endif

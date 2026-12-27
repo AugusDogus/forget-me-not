@@ -1,3 +1,23 @@
+#ifdef AWL_HOST
+#include "wlp1/OrderScreen.h"
+
+namespace OrderChoices {
+extern "C" {
+void ResetMenuAudio();
+extern Agc orderGraphics;
+}
+
+OrderMenu::OrderMenu()
+    : entries(buttons), entryCount(8), selected(NULL), first(&orderGraphics), second(&orderGraphics),
+      moneyCounter(12, 300.0f), mode(0), state(0), page(), tools(), depth(0), confirmed(0),
+      previous(0), item(0), amount(0), next(), finished(false) {
+    next.scene = next.mode = 32;
+    ResetMenuAudio();
+    InitializeOrderMenuWidgets(this);
+    SelectOrderMenuButton(this, 0);
+}
+} // namespace OrderChoices
+#else
 #include "game/OrderMenu.h"
 
 extern "C" {
@@ -16,3 +36,4 @@ InventoryScreen::InventoryScreen()
     InitializeOrderMenuWidgets(this);
     SelectOrderMenuButton(this, 0);
 }
+#endif

@@ -5,6 +5,46 @@
 #include "game/Random.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#include "game/ResidentTarget.h"
+#include <new>
+
+extern "C" {
+s32 SendActorMessage(FieldEvent*);
+bool IsActorNearResident(const Resident*, s32);
+s32 ResolveEventActorId(s32);
+
+ResidentAction* ConstructResidentTargetAction(s32 type, void* storage, Resident* actor,
+                                               const ResidentTarget& target) {
+    switch (type) {
+    case 6: return new (storage) ResidentTargetCheck(actor, target);
+    case 7: return new (storage) ResidentTargetTurn(actor, target);
+    case 8: return new (storage) ResidentTargetAction(actor, target);
+    case 9: return new (storage) ResidentTargetScript(actor, target);
+    default: return NULL;
+    }
+}
+
+bool TryStartResidentTargetInteraction(ResidentTargetCheck* self, u32) {
+    if (self->state != ResidentTargetCheck::Pending) return false;
+    Resident* actor = self->resident;
+    const s32 id = self->target.id;
+    if (!IsActorNearResident(actor, id)) {
+        self->state = ResidentTargetCheck::Rejected;
+        return false;
+    }
+    self->state = ResidentTargetCheck::Accepted;
+    if (id == 0 || RoomActors::Slot(id) != 0) {
+        FieldEvent event(ResolveEventActorId(id), 6, actor->ActorId::id);
+        if (SendActorMessage(&event) != 0) self->state = ResidentTargetCheck::Rejected;
+    }
+    return true;
+}
+}
+#else
 struct Class_802971C8 {
     s32 owner;
     s32 type;
@@ -223,8 +263,76 @@ Class_802A9918::Class_802A9918(Resident* actor, const ActionArgs& args)
     Field<PriorityMask>(resident, 0x15C)[1].value = active ? 1 : 0;
 }
 
+#endif
+
+#ifdef AWL_HOST
+extern "C" {
+void BeginTurnTowardPoint(void*, const Vec*, const Vec*, const Vec*);
+bool IsChildActionCounterActive(const RoomActors*);
+void StartResidentLookAt(Resident*, s32);
+void EndResidentLookAt(Resident*);
+void PlayResidentStateMotion(Resident*, s32, s32);
+void GetResidentMotionFlags(s32*, Resident*);
+s32 GetResidentMovementResponse(const s32*, s32);
+u8 CanMoveDuringResidentMotion(const s32*);
+bool IsResidentMoodLow(Resident*);
+bool IsResidentMoodHigh(Resident*);
+}
+
+Class_802A9918::Class_802A9918(Resident* actor, const ResidentTarget& value)
+    : ResidentAction(7, actor), target(value), saved(*actor), lookAt(false), settled(false),
+      state(target.id == 0 ? Idle : Prepared), turn() {
+    const bool activate = (target.flags & 4) != 0;
+    const bool child = actor->id == 1;
+    if (activate && child && target.id == 0 &&
+        (IsChildActionCounterActive(roomActors) || roomActors->Blocked(1) ||
+         roomActors->FirstMode7() || roomActors->FirstMode8())) {
+        settled = true;
+    } else if (activate && child && target.id != 0 && (target.flags & 8)) {
+        lookAt = true;
+    } else {
+        s32 motion = 0;
+        GetResidentMotionFlags(&motion, actor);
+        if (activate) {
+            const s32 mood = child ? 2 : IsResidentMoodLow(actor) ? 0 : IsResidentMoodHigh(actor) ? 2 : 1;
+            const s32 response = GetResidentMovementResponse(&motion, mood);
+            if (response == 1) PlayResidentStateMotion(actor, 0, 0);
+            lookAt = response == 2;
+            settled = response < 0 || response > 2;
+        } else {
+            lookAt = CanMoveDuringResidentMotion(&motion) != 0;
+            if (!lookAt) PlayResidentStateMotion(actor, 0, 0);
+        }
+    }
+    if (lookAt) {
+        StartResidentLookAt(actor, target.id);
+    } else if (!settled) {
+        EndResidentLookAt(actor);
+        BeginTurnTowardPoint(&turn, &gSaveGame->positions[target.id], &actor->position, &actor->direction);
+    }
+    actor->flags[1].value = lookAt || settled;
+}
+#endif
+
 Class_802A9918::~Class_802A9918() {}
 
+#ifdef AWL_HOST
+void ResidentCounter::Add(s32 amount) {
+    if (amount < 0) {
+        const u32 delta = 0U - static_cast<u32>(amount);
+        value = delta > value - minimum ? minimum : value - delta;
+    } else {
+        const u32 delta = static_cast<u32>(amount);
+        value = delta > maximum - value ? maximum : value + delta;
+    }
+}
+
+Class_802A98BC::~Class_802A98BC() {
+    gRuntimeState->field578 = -1;
+    resident->flags[1].value = 0;
+    EndResidentLookAt(resident);
+}
+#else
 extern "C" {
 extern void* gRuntimeState;
 }
@@ -278,6 +386,8 @@ Class_802A98BC::~Class_802A98BC() {
     EndResidentLookAt(resident);
 }
 
+#endif
+
 struct Class_802A8E0C {
     explicit Class_802A8E0C(s32 id);
 
@@ -313,11 +423,21 @@ bool Class_802A98BC::Interrupt(u32) {
             TryStartWeightedResidentTargetAction(this)) {
             return true;
         }
+#ifdef AWL_HOST
+        s32 id = target.id;
+#else
         s32 id = target.target.id;
+#endif
         s32 chance = 70;
         if (RoomActors::Slot(id) != 0) {
+#ifdef AWL_HOST
+            FieldEvent event(ResolveEventActorId(id), 28, resident->ActorId::id);
+            event.data = 0x10000000;
+            if (SendActorMessage(&event) == 1) {
+#else
             s32 actor = Field<s32>(Field<void*>(resident, 0x14), 4);
             if (SendActorMessage(Class_802971C8(actor, ResolveEventActorId(id), 28, 0x10000000)) == 1) {
+#endif
                 chance = 30;
             }
         }
@@ -332,15 +452,20 @@ bool Class_802A98BC::Interrupt(u32) {
 }
 
 extern "C" {
+#ifdef AWL_HOST
+bool HandleResidentSequenceExitOverride(ResidentAction*, u32);
+#else
 void* ReplaceResidentAction(s32, void*, void*, void*);
 
 extern const ActionEntryData emptyResidentActionEvent;
 extern const ActionData defaultResidentActionData;
+#endif
 extern s32 lbl_80346D98;
 extern s32 lbl_80346D9C;
 void UpdateResidentActionEffects(void*, s32, s32);
 }
 
+#ifndef AWL_HOST
 inline bool Class_802A98BC::ChangeAction(u32 flags) {
     ActionEntryData value = emptyResidentActionEvent;
     value.entry.flag = 0;
@@ -353,9 +478,16 @@ inline bool Class_802A98BC::ChangeAction(u32 flags) {
     return false;
 }
 
+#endif
+
 bool Class_802A98BC::Handle(u32 flags) {
+#ifdef AWL_HOST
+    if (!HandleResidentSequenceExitOverride(this, flags)) {
+        UpdateResidentActionEffects(resident, flags, target.id);
+#else
     if (!ChangeAction(flags)) {
         UpdateResidentActionEffects(resident, flags, target.target.id);
+#endif
         first.Add(lbl_80346D98);
         second.Add(lbl_80346D9C);
         return false;

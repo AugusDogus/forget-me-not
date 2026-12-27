@@ -38,7 +38,12 @@ struct RoomEntry : RoomActor, ListNode<RoomEntry>, Task {
     s32 BeginUpdate(u32 events);
 };
 
+#ifdef AWL_HOST
+struct InteractableActor;
+struct RoomList : IntrusiveList<InteractableActor> {};
+#else
 struct RoomList : IntrusiveList<RoomEntry> {};
+#endif
 
 struct RoomActor39 : RoomActor, Task {
     RoomActor39();
@@ -59,11 +64,16 @@ struct RoomChapterTask : Task {
     u8 data[0xC];
 };
 
+#ifdef AWL_HOST
+#include "game/MapWater.h"
+typedef MapWater RoomGeometry;
+#else
 struct RoomGeometry : Task {
     RoomGeometry();
     s32 BeginUpdate(u32 events);
     u32 field4C;
 };
+#endif
 
 struct RoomAnimation {
     Skeleton* skeleton;
@@ -90,11 +100,21 @@ struct RoomObject : Task {
     GplInstance** instances;
     ActorModel** models;
     RoomAnimation* animations;
+#ifdef AWL_HOST
+    IntrusiveList<struct FacilityObjectBase> entries;
+#else
     RoomList entries;
+#endif
     RoomList changes;
+#ifdef AWL_HOST
+    Task* taskF4;
+    Task* taskF8;
+    Task* taskFC;
+#else
     RoomActor39* taskF4;
     RoomActor38* taskF8;
     RoomChapterTask* taskFC;
+#endif
     bool enabled;
 };
 
@@ -128,48 +148,7 @@ struct RoomObjectCursor {
     }
 };
 
-struct RoomPieceFlag : PackedValue {
-    RoomPieceFlag(const PackedValue& bit) : PackedValue(bit) {}
-
-    virtual ~RoomPieceFlag();
-
-    void Set() {
-        value = 1;
-    }
-
-    void Clear() {
-        value = 0;
-    }
-};
-
-struct RoomPieceFlags : BitMask<1> {
-    RoomPieceFlag operator[](u32 index);
-};
-
-// Room pieces are the display tasks created by the main executable's RoomObjects list.
-struct RoomPiece : Task, ListNode<RoomPiece> {
-    s32 BeginUpdate(u32 events);
-    s32 Draw(u32 events);
-
-    typedef const f32 (*ParentMatrix)[4];
-
-    s32 id, index;
-    ParentMatrix parent;
-    Mtx matrix;
-    GplInstance** geometry;
-    ActorModel** models;
-    u8 finished, alpha;
-    Vec position, rotation, velocity, spin;
-    RoomPieceFlags flags;
-};
-
-struct RoomPieces;
-extern "C" RoomPieces* gRoomObjects;
-
-struct RoomPieces : Singleton<RoomPieces, &gRoomObjects>, IntrusiveList<RoomPiece> {
-    RoomPieces();
-    virtual ~RoomPieces();
-};
+#include "game/RoomPiece.h"
 
 extern "C" {
 extern const s32 lbl_1_rodata_1C70[22];

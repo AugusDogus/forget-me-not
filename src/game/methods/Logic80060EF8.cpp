@@ -10,6 +10,14 @@
 
 inline WakeTime::~WakeTime() {}
 
+#ifdef AWL_HOST
+#include "game/FrameEvents.h"
+#include "game/OrderManager.h"
+#include "game/ResidentTask.h"
+#include "game/SaveGame.h"
+
+struct ResidentSleep : ResidentTask {};
+#else
 extern WakeTime* gClock;
 
 struct OrderHeader {
@@ -63,10 +71,15 @@ struct ResidentSleep {
     Resident* resident;
 };
 
+#endif
+
 inline ResidentTraits::~ResidentTraits() {}
 inline ResidentSchedule::~ResidentSchedule() {}
 inline ScheduleList::~ScheduleList() {}
 
+#ifdef AWL_HOST
+typedef IdCandidates ScheduleFilters;
+#else
 struct ScheduleFilters {
     ScheduleFilters() : count(0) {
         Reset();
@@ -84,6 +97,7 @@ struct ScheduleFilters {
     u32 count;
     u32 keys[8];
 };
+#endif
 
 struct DeliverySlot {
     u8 mask;
@@ -132,6 +146,15 @@ extern u32 lbl_80346CC0, lbl_80346CC4, lbl_80346CC8, lbl_80346CCC;
 extern u32 lbl_80346CD0, lbl_80346CD4, lbl_80346CD8, lbl_80346CDC;
 extern u32 lbl_80346CE0, lbl_80346CE4, lbl_80346CE8, lbl_80346CEC;
 extern u32 lbl_80346CF0;
+#ifdef AWL_HOST
+SleepSave* GetResidentSave(Resident*);
+u8 SetResidentDailySchedule(SleepSave*, u8);
+u8 SetResidentScheduleStep(SleepSave*, u8);
+GameTime* SetResidentScheduleStartTime(SleepSave*, const GameTime&);
+bool HasShippableBoxItems(const BoxOwner*);
+bool HasAnimalSupplyOrders(const OrderList*);
+void FlagUnshippableItems(void*);
+#else
 extern Save* gSaveGame;
 extern OrderManager* gOrderManager;
 SleepSave* GetResidentSave(Resident*);
@@ -146,26 +169,47 @@ void SetAnimalSaleWindow(OrderTimes*, const WakeTime&);
 void SetAnimalDeliveryTime(OrderTimes*, const WakeTime&);
 void SetShipmentSettlementWindow(OrderTimes*, const WakeTime&);
 u32 GetChildSkillInterest(const ResidentStats*, s32);
+#endif
 }
 
 static inline u32 Roll(const u32& low, const u32& high) {
     return low + NextRandom() % (high - low + 1);
 }
 
+#ifndef AWL_HOST
 static inline OrderDetails* Details(Save* data) {
     return &data->input;
 }
+#endif
 
 extern "C" void SelectDailyResidentSchedule(ResidentSleep* self) {
     s32 id = self->resident->id;
     ResidentTraits traits(id);
+#ifdef AWL_HOST
+    GameClock* clock = gClock;
+#else
     WakeTime* clock = Singleton<WakeTime, &gClock>::Instance();
+#endif
     bool scheduled = traits.Scheduled(*clock);
     SleepSave* save = GetResidentSave(self->resident);
     SetResidentScheduleStep(save, 0);
     SetResidentScheduleStartTime(save, WakeTime(clock->Chapter(), clock->YearInChapter(), clock->Season(),
                                clock->Day(), 0, 0, 0));
     if (id == 7) {
+#ifdef AWL_HOST
+        const OrderList& order = gSaveGame->orderSelection;
+        u32 mask = 0;
+        if (HasShippableBoxItems(&gSaveGame->cropStorage) ||
+            HasShippableBoxItems(&gSaveGame->productStorage)) {
+            mask = shipmentMask;
+        }
+        if (order.data.purchase != OrderList::NoKind || order.data.service.slot != -1)
+            mask |= animalOrderMask;
+        if (order.data.tools || HasAnimalSupplyOrders(&order)) mask |= suppliesMask;
+        if (order.data.sale.slot != -1) mask |= animalSaleMask;
+        if (!mask && order.data.flags) mask |= upgradeMask;
+        OrderSchedule* times = &gSaveGame->orderSchedule;
+#else
         Save* data = Singleton<Save, &gSaveGame>::Instance();
         u32 mask = 0;
         if (HasShippableBoxItems(&Field<u8>(data, 0x111BC)) || HasShippableBoxItems(&Field<u8>(data, 0x1119C))) {
@@ -184,6 +228,7 @@ extern "C" void SelectDailyResidentSchedule(ResidentSleep* self) {
             mask |= lbl_8034A468;
         }
         OrderTimes* times = &Field<OrderTimes>(data, 0x11B08);
+#endif
         OrderManager* manager = Singleton<OrderManager, &gOrderManager>::Instance();
         WakeTime base(clock->Chapter(), clock->YearInChapter(), clock->Season(), clock->Day(), 5,
                       10, 0);
@@ -232,7 +277,11 @@ extern "C" void SelectDailyResidentSchedule(ResidentSleep* self) {
                 filters.Append(scheduled ? 4 : 2);
             }
         } else {
+#ifdef AWL_HOST
+            ChildStats* stats = &gSaveGame->childStats;
+#else
             ResidentStats* stats = &Field<ResidentStats>(gSaveGame, 0x14A68);
+#endif
             u32 value = traits.Activity();
             s32 low;
             s32 rain = wet ? 1 : 0;

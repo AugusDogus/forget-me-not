@@ -1,4 +1,7 @@
 #include "game/Affection.h"
+#ifdef AWL_HOST
+#include "game/WildPlant.h"
+#endif
 
 extern "C" {
 extern const u8 lbl_8034B620[4];
@@ -27,6 +30,12 @@ bool MeetsPartnerAffectionThreshold(const Affection* self, s32 level) {
 }
 }
 
+#ifdef AWL_HOST
+GplInstance* WildPlantManager::Model(s32 index) const {
+    return models[index];
+}
+#else
 extern "C" s32 GetWildPlantModel(const u8* self, s32 index) {
     return reinterpret_cast<const s32*>(self + 0x80)[index];
 }
+#endif

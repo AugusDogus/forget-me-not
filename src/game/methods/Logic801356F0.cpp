@@ -1,3 +1,46 @@
+#ifdef AWL_HOST
+#include "game/LivestockRecord.h"
+#include "game/OrderManager.h"
+#include "game/Random.h"
+#include "game/SaveGame.h"
+
+extern "C" {
+extern s32 lbl_80348498;
+extern s32 lbl_8034849C;
+AnimalRecord* FindCowRecordById(AnimalData*, s32);
+void StartOrderedCowPregnancy(Livestock*);
+
+static void FulfillBreeding(u32 flag) {
+    EventBits<16>& story = gSaveGame->eventFlags.story;
+    if (!story.Test(flag)) return;
+    const Service& order = ActiveFarmOrder().orders.data.service;
+    AnimalData* animals = &gSaveGame->animals;
+    Livestock* cow = static_cast<Livestock*>(FindCowRecordById(animals, order.slot));
+    if (!cow) return;
+    if (order.partner == -1) {
+        s32 kind = cow->kind;
+        if (kind == 1 || kind == 7 || kind == 13 || kind == 19) --kind;
+        cow->field1A8 = kind;
+        cow->field1A4 = lbl_80348498 + NextRandom() % (lbl_8034849C - lbl_80348498 + 1);
+    } else {
+        Livestock* partner = static_cast<Livestock*>(FindCowRecordById(animals, order.partner));
+        if (!partner) return;
+        cow->field1A8 = partner->kind;
+        cow->field1A4 = partner->disposition;
+    }
+    StartOrderedCowPregnancy(cow);
+    story.Set(flag, false);
+}
+
+void FulfillBreedingOrder(void*) {
+    FulfillBreeding(0x38);
+}
+
+void FulfillDeferredBreedingOrder(void*) {
+    FulfillBreeding(gSaveGame->eventFlags.story.Test(0x39) ? 0x39 : 0x43);
+}
+}
+#else
 #include "game/Field.h"
 #include "game/Random.h"
 #include "game/Task.h"
@@ -138,3 +181,4 @@ void FulfillDeferredBreedingOrder(void*) {
     }
 }
 }
+#endif

@@ -2,8 +2,16 @@
 #define GAME_BARN_H
 
 #include "dolphin/mtx.h"
+#ifdef AWL_HOST
+#include "game/FeedAmount.h"
+#include "game/SaveRecord.h"
+#endif
 
+#ifdef AWL_HOST
+struct Barn : SaveRecord {
+#else
 struct Barn {
+#endif
     struct Stall {
         void Reset();
 
@@ -36,9 +44,18 @@ struct Barn {
     static s32 DoubleFeedId(u32 slot, u32 index);
     static s32 SingleFeedId(u32 slot, u32 index);
 
-    u8 field00[0x10];
+#ifdef AWL_HOST
+    FeedAmount feed;
+    Stall stalls[8];
+    s32 maximum;
+
+    Barn() : feed(36000, 36000), stalls(), maximum(36000) {}
+#else
+    // FeedBarn's SaveRecord vtable and three feed counters precede its stalls.
+    u8 field00[sizeof(void*) + 3 * sizeof(s32)];
     Stall stalls[8];
     s32 fieldD0;
+#endif
 };
 
 struct FeedStock {

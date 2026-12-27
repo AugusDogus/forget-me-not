@@ -162,9 +162,9 @@ CropSlot* SetTreeFruitStage(CropSlot*, s8);
 u32 CountOtherVisibleFruit(const CropSave*, u32);
 
 // These accessors return sign-extended values in the caller's register.
-s32 GetCropSpecies(const CropItem&);
-s32 GetCropFertilizerRequirement(const CropItem&);
-s32 GetCropDrynessLimit(const CropItem&);
+CropItemShort GetCropSpecies(const CropItem&);
+CropItemShort GetCropFertilizerRequirement(const CropItem&);
+CropItemShort GetCropDrynessLimit(const CropItem&);
 
 bool TrySetCropSeed(CropSave* self, s32 id) {
     if (!CropItem(id).Empty()) {

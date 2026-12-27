@@ -1,3 +1,13 @@
+#ifdef AWL_HOST
+#include "game/ItemMenu.h"
+#include "game/Memory.h"
+
+void* operator new(size_t, void*);
+
+extern "C" void ConstructIdleItemMenuState(PagedMenu* menu) {
+    new (menu->state) IdleState(menu);
+}
+#else
 #include "game/Field.h"
 
 struct PagedMenu;
@@ -23,3 +33,4 @@ ItemMenuState* ConstructIdleItemMenuState(PagedMenu* menu) {
     return state;
 }
 }
+#endif

@@ -2,11 +2,37 @@
 #include "game/Task.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/MenuIcon.h"
+
+extern "C" {
+extern Point lbl_8034CE00;
+extern Vec lbl_80251560, lbl_8025156C;
+}
+
+MenuIcon::MenuIcon()
+    : background(8, 500.0f), overlay(1, 500.0f), renderer(1, labelWhite, labelTransparent),
+      position(lbl_8034CE00), rotation(lbl_80251560), depth(500.0f), model(NULL), resource(NULL),
+      group(NULL), animation(NULL), scale(1.0f), target(1.0f), step(0.0f), timer(0),
+      spin(lbl_8025156C), item(0), actor(-1), count(0), enlarged(false), spinning(false),
+      selected(false), showOverlay(false), hasIcon(false), animated(false), showBackground(true),
+      back(this), label(this), front(this) {
+    renderer.defaultColor = renderer.color = labelBlack;
+    renderer.outline = labelWhite;
+}
+
+void MenuIcon::GetPosition(Point* point) {
+    *point = position;
+}
+#endif
+
 namespace MenuText {
 
+#ifndef AWL_HOST
 struct Point {
     f32 x, y;
 };
+#endif
 
 struct Widget : VirtualPrefix<4> {
     virtual void SetPosition(const Point&) = 0;

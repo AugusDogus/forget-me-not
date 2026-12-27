@@ -10,10 +10,20 @@
 
 inline WakeTime::~WakeTime() {}
 
+#ifdef AWL_HOST
+#include "game/FrameEvents.h"
+#include "game/ResidentTask.h"
+#include "game/SaveGame.h"
+#else
 extern WakeTime* gClock;
+#endif
 
 struct ResidentMode {
+#ifdef AWL_HOST
+    ResidentMode(s32 v, s32 f) : mode(1), variant(v), time(0.0f), flags(f) {}
+#else
     ResidentMode(s32 variant, s32 flags);
+#endif
     s32 mode;
     s32 variant;
     f32 time;
@@ -46,12 +56,19 @@ void* __memcpy(void*, const void*, u32);
 extern const s8 lbl_8034A458[2][3];
 extern u32 lbl_80346C78, lbl_80346C7C, lbl_80346C80, lbl_80346C84;
 extern u32 lbl_80346C88, lbl_80346C8C, lbl_80346C90, lbl_80346C94;
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 void ConstructIdleResidentMode(void*, Resident*);
 void ReplaceResidentMode(s32, void*, Resident*);
 SleepSave* GetResidentSave(Resident*);
+#ifdef AWL_HOST
+u8 IsGameTimeUnset(const GameTime*);
+GameTime* SetResidentSleepTransitionTime(SleepSave*, const GameTime&);
+#else
 u8 IsGameTimeUnset(const WakeTime*);
 WakeTime* SetResidentSleepTransitionTime(SleepSave*, const WakeTime&);
+#endif
 void MarkResidentGreeted(SleepSave*);
 void SetResidentRoomAndPosition(Resident*, s32, const Vec&, bool);
 void SetResidentHeading(Resident*, const Vec&);
@@ -61,6 +78,7 @@ void ClearChildRoomEvent(Resident*);
 void PlaceResidentAtLocation(Resident*, s32);
 }
 
+#ifndef AWL_HOST
 struct ResidentTask {
     s32 type;
 
@@ -71,6 +89,7 @@ struct ResidentTask {
     virtual ~ResidentTask();
     Resident* resident;
 };
+#endif
 
 struct ResidentSleep : ResidentTask {
     ResidentSleep(Resident* actor, bool resume);
@@ -94,12 +113,20 @@ static inline Vec BedPosition(const Vec& position) {
 }
 
 ResidentSleep::ResidentSleep(Resident* actor, bool resume)
+#ifdef AWL_HOST
+    : ResidentTask(1, actor), syncChild(false), started(false), action(-1) {
+#else
     : ResidentTask(actor, 1), syncChild(false), started(false), action(-1) {
+#endif
     SleepSave* save = GetResidentSave(resident);
     if (!resume) {
         s32 id = resident->id;
         ResidentTraits traits(id);
+#ifdef AWL_HOST
+        GameClock* clock = gClock;
+#else
         WakeTime* clock = Singleton<WakeTime, &gClock>::Instance();
+#endif
         u32 hour = traits.WakeHour();
         if (!IsGameTimeUnset(&save->sleepTransition)) {
             WakeTime afterEight = *clock;
@@ -110,7 +137,11 @@ ResidentSleep::ResidentSleep(Resident* actor, bool resume)
             wake.AddHours(hour);
             WakeTime latest = wake;
             latest.AddHours(4);
+#ifdef AWL_HOST
+            if (id != gSaveGame->spouse && id != 1) {
+#else
             if (id != Field<s32>(gSaveGame, 0x27E54) && id != 1) {
+#endif
                 afterEight.AddSeconds(NextRandom() % (lbl_80346C78 + 1));
                 wake.AddSeconds(NextRandom() % (lbl_80346C7C + 1));
                 latest.AddSeconds(NextRandom() % (lbl_80346C80 + 1));
@@ -135,7 +166,11 @@ ResidentSleep::ResidentSleep(Resident* actor, bool resume)
         MarkResidentGreeted(save);
     }
     s32 id = resident->id;
+#ifdef AWL_HOST
+    s32 spouse = gSaveGame->spouse;
+#else
     s32 spouse = Field<s32>(gSaveGame, 0x27E54);
+#endif
     s32 chapter = gClock->Chapter();
     switch (id) {
     case 1:
@@ -167,11 +202,21 @@ ResidentSleep::ResidentSleep(Resident* actor, bool resume)
         }
     default:
         DefaultRoom home(Residence(id).Default());
+#ifdef AWL_HOST
+        resident->object.enabled = false;
+        resident->flags[2].Set();
+#else
         Field<bool>(resident, 0xD4) = false;
         Field<PriorityMask>(resident, 0x15C)[2].Set();
+#endif
         PlaceResidentAtLocation(resident, home.Location());
         break;
     }
+#ifdef AWL_HOST
+    actor->contact.Remove();
+    Start(1);
+#else
     Field<MapContact>(actor, 0xF8).Remove();
     ReplaceResidentMode(1, &Field<u8>(resident, 0x198), resident);
+#endif
 }

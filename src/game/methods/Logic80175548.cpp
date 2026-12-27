@@ -65,12 +65,7 @@ extern "C" Vec* UpdateTurnDirection(TurnController* self) {
     return &self->direction;
 }
 
-struct QueueItem : ListNode<QueueItem> {
-    QueueItem();
-
-    u32 marked;
-    u32 queue;
-};
+#include "game/QueueItem.h"
 
 struct Task8017617C;
 extern Task8017617C* gTask8017617C;
@@ -152,3 +147,13 @@ s32 Task8017617C::BeginUpdate(u32) {
 QueueItem::QueueItem() : ListNode<QueueItem>(this), marked(0), queue(0) {}
 
 template struct IntrusiveList<QueueItem>;
+#ifdef AWL_HOST
+template struct ListNode<QueueItem>;
+#endif
+
+#ifdef AWL_HOST
+#include "sdk/boot.h"
+extern "C" Task* AwlCreateTaskQueues(const char* source, int line) {
+    return new (source, line) Task8017617C;
+}
+#endif

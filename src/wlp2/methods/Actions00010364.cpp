@@ -1,3 +1,60 @@
+#ifdef AWL_HOST
+#include "game/FacilityMenu.h"
+
+extern "C" {
+void RewindRoomFacilityAnimation(FacilityObject* self) {
+    RewindFacilityPiece(self);
+}
+
+s32 DrawRoomLivingMenu(FacilityObject* self) {
+    return DrawFacilityChoice(self);
+}
+
+s32 DrawRoomFacilityOptionsMenu(FacilityObject* self) {
+    return DrawFacilityChoice(self);
+}
+
+s32 PromptRoomScheduleEvent() {
+    return ShowFacilityPrompt(0x9C);
+}
+
+s32 DrawRoomItemBoxMenu(FacilityObject* self) {
+    return DrawFacilityChoice(self);
+}
+
+s32 ShowRoomRecordPlayPrompt() {
+    return ShowFacilityRecordPrompt(0xA6);
+}
+
+s32 ShowRoomRecordStopPrompt() {
+    return ShowFacilityRecordPrompt(0xA4);
+}
+
+s32 ShowRoomRecordRemovalPrompt() {
+    return ShowFacilityRecordPrompt(0xA5);
+}
+
+s32 ShowRoomIncubationMessage() {
+    return ShowFacilityPrompt(0xD);
+}
+
+RoomPiece* BeginRoomFacilityQuarterTurn(FacilityObject* self) {
+    return TurnFacilityPiece(self, 0.06981317f);
+}
+
+RoomPiece* BeginRoomFacilityReturnTurn(FacilityObject* self) {
+    return TurnFacilityPiece(self, -0.06981317f);
+}
+
+s32 DrawRoomSupplyChoiceMenu(FacilityObject* self) {
+    return DrawFacilityChoice(self);
+}
+
+s32 DrawRoomSupplyQuantityMenu(FacilityObject* self) {
+    return DrawFacilityQuantity(self);
+}
+}
+#else
 #include "game/Field.h"
 
 extern "C" {
@@ -134,3 +191,4 @@ s32 DrawRoomSupplyQuantityMenu(void* self) {
     return 0;
 }
 }
+#endif

@@ -1,4 +1,7 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "game/LivestockRecord.h"
+#endif
 
 extern "C" {
 
@@ -154,9 +157,15 @@ void fn_800C36C4() {}
 
 s32 IgnoreBusyBirdEvent() { return 3; }
 
+#ifdef AWL_HOST
+void MarkLivestockFeedSearchFailed(Livestock* self) { self->field172 = 1; }
+
+s32 GetCowAffection(const Livestock* self) { return self->affection.value; }
+#else
 void MarkLivestockFeedSearchFailed(void* self) { Field<u8>(self, 0x172) = 1; }
 
 u32 GetCowAffection(const void* self) { return Field<u32>(self, 0x70); }
+#endif
 
 void fn_800CE0C0() {}
 
@@ -218,7 +227,11 @@ void fn_800CF37C() {}
 
 void fn_800CF3A4() {}
 
+#ifdef AWL_HOST
+void ResetCowStatusMessageStage(CowController* self) { self->result = 0; }
+#else
 void ResetCowStatusMessageStage(void* self) { Field<u32>(self, 0x134) = 0; }
+#endif
 
 void fn_800CF3B4() {}
 

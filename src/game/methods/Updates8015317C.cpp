@@ -2,10 +2,12 @@
 
 struct MapWorld;
 
+#ifndef AWL_HOST
 struct TargetId {
     s32 kind;
     s32 index;
 };
+#endif
 
 extern "C" {
 bool IsPointInFarm(MapWorld*, s32, const Vec*);
@@ -32,3 +34,9 @@ void DescribeCatInteraction(void*, TargetId* target) {
     target->index = 0x44;
 }
 }
+
+#ifdef AWL_HOST
+void WildPlant::GetTarget(TargetId* target) {
+    DescribeWildPlantInteraction(this, target);
+}
+#endif

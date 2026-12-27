@@ -5,6 +5,9 @@
 #include "game/LoadQueue.h"
 #include "game/Memory.h"
 #include "game/TextureBlocks.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
 
 struct CharacterInfo {
     const char* path;
@@ -18,7 +21,9 @@ struct CharacterPath {
 };
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 extern const char boyModel0Path[];
 extern const char boyModel1Path[];
 extern const char boyModel2Path[];
@@ -395,18 +400,28 @@ static ArchiveSlot44 characters[76];
 static ArchiveSlot44 firstGroup[5];
 static ArchiveSlot44 secondGroup[5];
 static ArchiveSlot34 models[11];
+#ifdef AWL_HOST
+__attribute__((used)) // The original linker exports this pool entry as catPalettes.
+#endif
 static TexturePalette* texturePalettes[3][3];
 static ArchiveSlot44 extraModels[22];
 // Keep the original pool offsets. The unresolved 16 bytes are omitted from the linked units.
 static u8 unknownAfterModels[0x10];
 static u8* paletteData[9];
 static ArchiveSlot30 palettes[9];
+#ifdef AWL_HOST
+__attribute__((used)) // QueueLivestockPalette updates this pool through lbl_802ED604.
+#endif
 static u8 slotState[9];
 static ArchiveSlot30 specialPalettes[2];
 static ArchiveSlot other;
 
 static inline const CharacterInfo* ChildInfo(s32 index) {
+#ifdef AWL_HOST
+    switch (gSaveGame->spouse) {
+#else
     switch (Field<s32>(gSaveGame, 0x27E54)) {
+#endif
     default:
     case -1:
     case 2:
@@ -537,8 +552,9 @@ static inline void LoadAnimals() {
 }
 
 static inline void CreatePaletteBuffers() {
-    s32 size;
     lbl_803490EC = 0;
+#ifndef AWL_HOST
+    s32 size;
     s32 maxSize = 0;
     for (u32 i = 0; i < 46; ++i) {
         {
@@ -552,6 +568,7 @@ static inline void CreatePaletteBuffers() {
     for (u32 i = 0; i < 9; ++i) {
         paletteData[i] = new (charDesignSource, 806) u8[maxSize];
     }
+#endif
     ResetLivestockPaletteRequests();
 }
 
@@ -590,8 +607,14 @@ static inline void ReleaseModels() {
 
 static inline void ReleasePaletteData() {
     for (u32 i = 0; i < 9; ++i) {
+#ifdef AWL_HOST
+        palettes[i].first = NULL;
+        palettes[i].second = NULL;
+        palettes[i].archive.Close();
+#else
         delete[] paletteData[i];
         paletteData[i] = NULL;
+#endif
     }
 }
 
@@ -608,14 +631,23 @@ void ReleaseCharacterDesignData() {
 }
 
 void LoadPendingLivestockPalettes() {
+#ifndef AWL_HOST
     File file(NULL);
     ResourceDirectory directory;
+#endif
     for (u32 i = 0; i < 9; ++i) {
         if (slotState[i] != 0x2F) {
+#ifdef AWL_HOST
+            // Conversion widens the texture descriptors and can grow the archive.
+            ResourceArchive& directory = palettes[i].archive;
+            directory.Close();
+            directory.Load(characterPaths[slotState[i]]);
+#else
             file.Open(characterPaths[slotState[i]]);
             file.Read(paletteData[i]);
             file.Close();
             directory.Open(paletteData[i]);
+#endif
             palettes[i].first = static_cast<TexturePalette*>(directory.At(1))->Unpack();
             palettes[i].second = static_cast<TexturePalette*>(directory.At(2))->Unpack();
             slotState[i] = 0x2F;

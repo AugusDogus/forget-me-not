@@ -4,7 +4,15 @@
 #include "game/Singleton.h"
 #include "game/Storage.h"
 
+#ifdef AWL_HOST
+#include "game/LivestockRecord.h"
+#include "game/SaveGame.h"
+#endif
+
 namespace FarmOrders {
+#ifdef AWL_HOST
+typedef AnimalRecord Animal;
+#else
 struct Order {
     u8 fields[0x1B];
     s8 sale;
@@ -33,6 +41,8 @@ struct Animal {
     u8 flag178;
 };
 
+#endif
+
 struct Formatter {
     Formatter();
 
@@ -51,6 +61,7 @@ struct MessageBuffer {
     u8* Data();
 };
 
+#ifndef AWL_HOST
 struct Save;
 extern "C" Save* gSaveGame;
 
@@ -64,8 +75,21 @@ struct Save : Singleton<Save, &gSaveGame> {
     }
 };
 
+#endif
+
 extern "C" {
 extern void* gMessageBank;
+#ifdef AWL_HOST
+u32 CountLivestockByKind(AnimalData*, s32);
+u32 CountBirdsBySpecies(AnimalData*, s32);
+AnimalRecord* GetCowRecordByIndex(AnimalData*, u32);
+AnimalRecord* FindCowRecordById(AnimalData*, s32);
+s32 IsCowPregnant(Livestock*);
+u8 HasCowRecentlyCalved(Livestock*);
+u32 GetCowPregnancyDays(const Livestock*);
+s32 IsCalfKind(s32);
+s32 IsYoungCattleKind(u32);
+#else
 s32 CountLivestockByKind(void*, s32);
 s32 CountBirdsBySpecies(void*, s32);
 Animal* GetCowRecordByIndex(void*, s32);
@@ -75,6 +99,7 @@ bool HasCowRecentlyCalved(Animal*);
 u32 GetCowPregnancyDays(Animal*);
 bool IsCalfKind(s32);
 bool IsYoungCattleKind(s32);
+#endif
 u8 IsOrderAnimalFemale(s32);
 s32 CheckBarnOrderCapacity(s32);
 s32 GetBreedingFeeQuote(u32);
@@ -85,6 +110,16 @@ s32 GetPoultryVariantFromOrderKind(s32 animalKind) {
 }
 
 u8 IsFacilityOwnedOrUnderConstruction(s32 facility) {
+#ifdef AWL_HOST
+    if (facility == gSaveGame->upgradeOrder.state) return 1;
+    switch (facility) {
+    case 0: return gSaveGame->facility1;
+    case 1: return gSaveGame->facility2;
+    case 2: return gSaveGame->facility0;
+    case 3: return gSaveGame->facility3;
+    default: return 0;
+    }
+#else
     Save* save = Save::Instance();
     u8 owned = 0;
     switch (facility) {
@@ -105,6 +140,7 @@ u8 IsFacilityOwnedOrUnderConstruction(s32 facility) {
         owned = 1;
     }
     return owned;
+#endif
 }
 
 MessageBuffer* FormatOrderAnimalNameBySex(MessageBuffer* output, const u8* name, s32 kind) {
@@ -123,7 +159,11 @@ MessageBuffer* FormatOrderAnimalNameBySex(MessageBuffer* output, const u8* name,
 }
 
 bool HasFemaleCattle() {
+#ifdef AWL_HOST
+    AnimalData* records = &gSaveGame->animals;
+#else
     void* records = Save::Instance()->Records();
+#endif
     s32 count = CountLivestockByKind(records, 1);
     for (s32 i = 0; i < count; ++i) {
         Animal* animal = GetCowRecordByIndex(records, i);
@@ -135,7 +175,11 @@ bool HasFemaleCattle() {
 }
 
 bool HasCattleBreedingPair() {
+#ifdef AWL_HOST
+    AnimalData* records = &gSaveGame->animals;
+#else
     void* records = Save::Instance()->Records();
+#endif
     s32 count = CountLivestockByKind(records, 1);
     s32 i;
     bool male, female;
@@ -161,7 +205,11 @@ bool HasCattleBreedingPair() {
 
 bool HasAnimalsForSale() {
     s32 count = 0;
+#ifdef AWL_HOST
+    AnimalData* records = &gSaveGame->animals;
+#else
     void* records = Save::Instance()->Records();
+#endif
     count += CountLivestockByKind(records, 1);
     count += CountLivestockByKind(records, 24);
     count += CountBirdsBySpecies(records, 0);
@@ -169,6 +217,51 @@ bool HasAnimalsForSale() {
     return count > 0 ? 1 : 0;
 }
 
+#ifdef AWL_HOST
+s32 CheckCowBreedingOrder(const OrderList* order, const Money* balance, u8 ignorePrice) {
+    AnimalData* records = &gSaveGame->animals;
+    s32 id = order->data.service.slot;
+    s32 pending = gSaveGame->statement.orders.data.service.slot;
+    if (id == -1) return -1;
+    if (pending != -1) return id == pending ? 10 : 11;
+    if (CheckBarnOrderCapacity(-1)) return 1;
+    u32 count = CountLivestockByKind(records, 1);
+    for (u32 i = 0; i < count; ++i) {
+        Livestock* other = static_cast<Livestock*>(GetCowRecordByIndex(records, i));
+        if (other && other->id != id && IsCowPregnant(other)) {
+            u32 days = GetCowPregnancyDays(other);
+            if ((other->orderedPregnancy || days > 2) && days < 13) return 2;
+        }
+    }
+    Livestock* animal = static_cast<Livestock*>(FindCowRecordById(records, id));
+    if (!animal) return 11;
+    if (!ignorePrice && GetBreedingFeeQuote(animal->kind) > balance->amount.value) return 3;
+    if (IsCalfKind(animal->kind) || IsYoungCattleKind(animal->kind)) return 4;
+    if (animal->Sick()) return 5;
+    if (animal->orderedPregnancy) return 9;
+    if (IsCowPregnant(animal) && GetCowPregnancyDays(animal) > 2) return 6;
+    if (HasCowRecentlyCalved(animal)) return 7;
+    return id == order->data.sale.slot ? 8 : 0;
+}
+
+s32 CheckBreedingPartner(const OrderList* order, u8) {
+    s32 id = order->data.service.partner;
+    if (id == -1) return 0;
+    AnimalRecord* animal = FindCowRecordById(&gSaveGame->animals, id);
+    if (!animal) return 11;
+    if (IsCalfKind(animal->kind) || IsYoungCattleKind(animal->kind)) return 4;
+    if (animal->Sick()) return 5;
+    return id == order->data.sale.slot ? 8 : 0;
+}
+
+s32 CheckFarmToolOrder(s32 slot, const Money* balance, u8 ignorePrice) {
+    s32 item = FarmToolId(slot);
+    if ((1 << slot) & gSaveGame->statement.orders.data.tools) return 2;
+    if (HasTool(item)) return 3;
+    if (!ignorePrice && static_cast<u16>(itemTable[item].price) * 10 > balance->amount.value) return 4;
+    return 0;
+}
+#else
 s32 CheckCowBreedingOrder(const Order* order, const Balance* balance, u8 ignorePrice) {
     void* records = Save::Instance()->Records();
     Order* pending = Save::Instance()->Orders();
@@ -249,5 +342,6 @@ s32 CheckFarmToolOrder(s32 slot, const Balance* balance, u8 ignorePrice) {
     }
     return 0;
 }
+#endif
 }
 } // namespace FarmOrders

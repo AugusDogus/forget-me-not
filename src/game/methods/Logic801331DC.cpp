@@ -2,6 +2,52 @@
 #include "game/FrameEvents.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/OrderManager.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+
+extern "C" {
+bool AreFarmOrdersClear(void*);
+bool HasShipmentStock(void*);
+bool HasPendingAnimalSale(void*);
+bool MatchesDeliverySchedule(PendingOrder*, s32);
+
+bool AreAnimalOrdersClear(void*, bool ignoreKind) {
+    const OrderList::Data& orders = ActiveFarmOrder().orders.data;
+    return !(gSaveGame->animalOrders.data.flags & 0xF) &&
+           (ignoreKind || orders.purchase == OrderList::NoKind) &&
+           orders.service.slot == -1 && orders.sale.slot == -1;
+}
+
+void TryQueueFarmOrderPickup(PendingOrder* self) {
+    const OrderSchedule& schedule = gSaveGame->orderSchedule;
+    if (schedule.pickupStart <= *gClock && schedule.pickupEnd >= *gClock &&
+        gSaveGame->rooms[7] == 10 && !AreFarmOrdersClear(self)) {
+        gSaveGame->eventFlags.story.Set(0x3A);
+    }
+}
+
+void TryQueueAnimalOrderEvent(PendingOrder* self) {
+    const OrderSchedule& schedule = gSaveGame->orderSchedule;
+    if (schedule.pickupStart <= *gClock && schedule.pickupEnd >= *gClock &&
+        gSaveGame->rooms[0] != 10 && !AreAnimalOrdersClear(self, true) && !gRuntimeState->field3F0) {
+        gSaveGame->eventFlags.story.Set(0x3B);
+        self->state = 1;
+    }
+}
+
+void TryQueueShipmentSettlement(PendingOrder* self) {
+    const OrderSchedule& schedule = gSaveGame->orderSchedule;
+    if (schedule.settlementStart <= *gClock && schedule.settlementEnd >= *gClock &&
+        gSaveGame->rooms[7] == 10 && (HasShipmentStock(gOrderManager) || HasPendingAnimalSale(gOrderManager)) &&
+        (MatchesDeliverySchedule(self, 2) || MatchesDeliverySchedule(self, 3) ||
+         MatchesDeliverySchedule(self, 5) || MatchesDeliverySchedule(self, 6))) {
+        gSaveGame->eventFlags.story.Set(0x3C);
+    }
+}
+}
+#else
 struct OrderTimeData {
     u8 prefix[0x1B38];
     GameTime begin;
@@ -93,3 +139,4 @@ bool AreAnimalOrdersClear(void*, bool ignoreKind) {
     return true;
 }
 }
+#endif

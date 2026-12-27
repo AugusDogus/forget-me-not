@@ -1,11 +1,23 @@
+#ifdef AWL_HOST
+#include "game/ScriptState.h"
+#endif
 #include "game/Field.h"
 #include "game/ObjectTree.h"
 
+#ifdef AWL_HOST
+extern "C" bool ActivateScriptTask(ScriptTask* self) {
+    switch (self->status) {
+#else
 extern "C" bool ActivateScriptTask(void* self) {
     switch (Field<s32>(self, 0x52C)) {
+#endif
     case 0:
     case 2:
+#ifdef AWL_HOST
+        self->status = ScriptTask::Running;
+#else
         Field<s32>(self, 0x52C) = 1;
+#endif
         // Fall through.
     case 1:
         return true;
@@ -14,10 +26,17 @@ extern "C" bool ActivateScriptTask(void* self) {
     }
 }
 
+#ifdef AWL_HOST
+extern "C" s32 ExecuteScriptInstruction(ScriptState* self);
+
+extern "C" s32 RunScriptUntilYield(ScriptState* self) {
+    switch (self->running) {
+#else
 extern "C" s32 ExecuteScriptInstruction(void* self);
 
 extern "C" s32 RunScriptUntilYield(void* self) {
     switch (Field<s32>(self, 4)) {
+#endif
     case 0:
         break;
     case 1:
@@ -25,7 +44,11 @@ extern "C" s32 RunScriptUntilYield(void* self) {
         }
         break;
     }
+#ifdef AWL_HOST
+    return self->running;
+#else
     return Field<s32>(self, 4);
+#endif
 }
 
 struct ObjectCountCursor {

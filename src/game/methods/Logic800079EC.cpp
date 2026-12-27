@@ -7,6 +7,10 @@
 #include "game/Field.h"
 #include "game/Camera.h"
 
+#ifdef AWL_HOST
+#include "game/MapItemEntity.h"
+typedef StoredMapItem GroundItem;
+#else
 struct GroundItem {
     s32 id;
     s32 room;
@@ -46,6 +50,7 @@ struct MapItemEntity : MapItemActor, TaskLinks {
     virtual s32 Receive(ItemMessage*);
     static void operator delete(void* memory);
 };
+#endif
 
 extern "C" {
 extern void* gMapItemObjects;
@@ -63,7 +68,11 @@ void EnterMapItemState(MapItemEntity*, s32);
 }
 
 MapItemEntity::MapItemEntity(GroundItem* item)
+#ifdef AWL_HOST
+    : MapItemStates(PopMapItemId(gMapItemObjects)), data(item), blinkFrames(0), hidden(false) {
+#else
     : MapItemActor(PopMapItemId(gMapItemObjects)), data(item), hidden(false) {
+#endif
     Vec point = item->position;
     f32 height = gMapWorld->GroundHeight(&point);
     if (point.y < height) {
@@ -100,6 +109,14 @@ extern "C" {
 void PSMTXTrans(MtxPtr, f32, f32, f32);
 MtxPtr GetCameraView(Camera*);
 
+#ifdef AWL_HOST
+s32 DrawMapItemEntity(MapItemEntity* self, u32) {
+    if (!self->hidden) {
+        const Vec& position = self->position;
+        PSMTXTrans(self->model->Matrix(), position.x, position.y, position.z);
+        self->model->Draw(gCamera->View(), 0);
+    }
+#else
 s32 DrawMapItemEntity(void* self) {
     if (Field<bool>(self, 0x114)) {
         return 0;
@@ -107,6 +124,7 @@ s32 DrawMapItemEntity(void* self) {
     Vec& position = Field<Vec>(self, 0x4C);
     PSMTXTrans(Field<GplInstance*>(self, 0x110)->Matrix(), position.x, position.y, position.z);
     Field<GplInstance*>(self, 0x110)->Draw(GetCameraView(gCamera), 0);
+#endif
     return 0;
 }
 }

@@ -53,13 +53,20 @@ inline s32 FindStall(const Barn* barn, s32 animal) {
 extern "C" {
 void* __memcpy(void*, const void*, u32);
 extern void* gSaveGame;
+#ifdef AWL_HOST
+Barn* GetEventBarn(void*);
+#endif
 extern u32 lbl_80346EB0;
 extern u32 lbl_80346EB4;
 s32 SendActorMessage(const ChangeEvent&);
 s32 ResolveEventActorId(s32);
 
 u8 TryTakeBarnFeed(void*, s32* id, s32* feed, s32 sender, s32 slot) {
+#ifdef AWL_HOST
+    Barn* barn = GetEventBarn(gSaveGame);
+#else
     Barn* barn = &Field<Barn>(gSaveGame, 0x123D0);
+#endif
     *id = 0;
     *feed = 0;
     if (slot < 0 || slot >= 8) {
@@ -111,6 +118,10 @@ void MoveAnimalToBarnStall(Barn* barn, s32 animal) {
 }
 }
 
+#ifdef AWL_HOST
+#include "game/FieldActor.h"
+typedef PositionedActor AnimalLocation;
+#else
 struct AnimalEventListener {
     virtual ~AnimalEventListener() {}
 
@@ -146,6 +157,7 @@ struct AnimalLocation : AnimalLink<0>, AnimalLink<1>, AnimalLink<2> {
     AnimalLocation(s32 id, s32 kind, s32 group);
     virtual ~AnimalLocation();
 };
+#endif
 
 extern "C" f64 cos(f64);
 

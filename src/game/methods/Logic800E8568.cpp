@@ -3,6 +3,10 @@
 #include "game/Memory.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/ModelPreview.h"
+#include "game/SaveGame.h"
+#else
 struct Point {
     f32 x, y;
 };
@@ -55,6 +59,7 @@ struct LargeAnimalModel : PreviewModel {
 };
 
 struct SmallAnimalModel;
+
 struct ModelPreview;
 
 struct PreviewUpdate : UpdateTask {
@@ -101,8 +106,12 @@ struct ModelPreview : ConsoleElement {
     bool active, dataCD, visible;
 };
 
+#endif
+
 extern "C" {
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 void ClearModelPreview(ModelPreview*);
 PreviewInstance* GetPreviewActorRender(ModelPreview*);
 void SetPreviewAnimalTextureFrame(ModelPreview*, s32);
@@ -119,7 +128,9 @@ f32 GetLivestockPreviewScale(s32);
 void LoadBirdModelSlot(LargeAnimalModel*, s32);
 void LoadLivestockModelSlot(LargeAnimalModel*, s32, s32, s32);
 void LoadDogModelSlot(LargeAnimalModel*, s32, s32);
+#ifndef AWL_HOST
 ProfileRecord* FindAnimalRecord(void*, s32);
+#endif
 }
 
 static inline void SetDimensions(ModelPreview* self, s32 id) {
@@ -133,7 +144,11 @@ static inline void ClearPose(ModelPreview* self) {
 }
 
 extern "C" void LoadLargeAnimalPreview(ModelPreview* self, s32 id) {
+#ifdef AWL_HOST
+    AnimalRecord* animal = FindAnimalRecord(&gSaveGame->animals, id);
+#else
     ProfileRecord* animal = FindAnimalRecord(gSaveGame + 0x27E60, id);
+#endif
     if (!animal && id >= 49 && id <= 64) {
         return;
     }
@@ -144,7 +159,11 @@ extern "C" void LoadLargeAnimalPreview(ModelPreview* self, s32 id) {
     self->animal = new ("ConsoleCommon.cpp", 3186) LargeAnimalModel;
     if (animal) {
         s32 kind = animal->kind;
+#ifdef AWL_HOST
+        s32 variant = animal->variant;
+#else
         s32 variant = animal->subtype;
+#endif
         if (kind == 29) {
             LoadBirdModelSlot(self->animal, variant);
             self->variant = 3;

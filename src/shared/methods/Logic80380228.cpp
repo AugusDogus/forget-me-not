@@ -1,7 +1,12 @@
 #include "game/Field.h"
 #include "game/FrameEvents.h"
 
+#ifdef AWL_HOST
+#include "game/MapResources.h"
+#include "game/SaveGame.h"
+#else
 extern void* gSaveGame;
+#endif
 
 static inline void SelectSpouseRoom(s32& room, s32 spouse, s32 base) {
     switch (spouse) {
@@ -18,6 +23,12 @@ static inline void SelectSpouseRoom(s32& room, s32 spouse, s32 base) {
 }
 
 extern "C" s32 ResolveRoomVariant(s32 room) {
+#ifdef AWL_HOST
+    // Collision and model archives select the same chapter and farm upgrades.
+    room = MapResources::RoomVariant(room);
+    if (!gSaveGame->flag299AD) {
+        s32 spouse = gSaveGame->spouse;
+#else
     s32 chapter = gClock->Chapter();
     switch (room) {
     case 3:
@@ -111,6 +122,7 @@ extern "C" s32 ResolveRoomVariant(s32 room) {
     void* save = gSaveGame;
     if (!Field<bool>(save, 0x299AD)) {
         s32 spouse = Field<s32>(save, 0x27E54);
+#endif
         switch (room) {
         case 45:
             SelectSpouseRoom(room, spouse, 53);

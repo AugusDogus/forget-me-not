@@ -2,6 +2,9 @@
 #include "game/RoomActors.h"
 #include "game/Location.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentSequence.h"
+#else
 struct Class_802A9810 {
     Class_802A9810(const Class_802A9810&);
 
@@ -46,6 +49,7 @@ struct Class_802A9B18 {
 
 extern "C" ResidentSave* GetResidentSave(Resident*);
 
+#endif
 struct ActionData {
     s32 kind;
     s32 values[3];
@@ -95,7 +99,7 @@ struct ActionArgs {
     }
 };
 
-enum ActorId { NoActor = -1, LastActor = 64 };
+enum ResidentActorId { NoActor = -1, LastActor = 64 };
 
 extern "C" {
 extern const ActionTargetData emptyResidentActionTarget;
@@ -135,6 +139,44 @@ static inline RoomActionData MakeRoomAction(s32 action, s32 location, bool speci
     return data;
 }
 
+#ifdef AWL_HOST
+extern "C" bool DispatchResidentActionSequenceStep(ResidentSequenceSelect* self, u32 flags) {
+    Resident* actor = self->resident;
+    ResidentSave* save = GetResidentSave(actor);
+    if (flags & 0x600) self->state = -1;
+    if (self->state != -1) {
+        TryStartMatchingEvent(gEventManager, self->state, actor->id, save->location);
+        self->state = -1;
+        return false;
+    }
+
+    const ResidentSequence step(actor);
+    if (!step.command) return true;
+    switch (step.command->kind) {
+    case ResidentMotion::MoveCommand:
+        ReplaceResidentAction(11, actor->mainStorage, actor, ActionArgs());
+        break;
+    case ResidentMotion::BranchCommand: {
+        const s32 selected = FindResidentInteractionTarget(actor);
+        ReplaceResidentAction(6, actor->mainStorage, actor, ActionArgs(MakeTarget(selected)));
+        break;
+    }
+    case ResidentMotion::TargetCommand: {
+        const ResidentMotion::Target& target = step.schedule.targets[step.command->index];
+        s32 location = save->location;
+        if (target.facing == ResidentMotion::TowardLocation && LocationAvailable(target.location))
+            location = target.location;
+        const s32 action = target.variant == ResidentMotion::NoVariant ? -1 : target.variant;
+        const bool special = save->location == 0xA6 &&
+            CheckResidentActivityCondition(18, actor->id, action, -1);
+        RoomActionData data = MakeRoomAction(action, location, special);
+        ReplaceResidentAction(2, actor->mainStorage, actor, ActionArgs(data));
+        break;
+    }
+    }
+    return true;
+}
+#else
 extern "C" s32 DispatchResidentActionSequenceStep(void* self, u32 flags) {
     s32& state = Field<s32>(self, 0x10);
     if (flags & 0x600) {
@@ -184,9 +226,10 @@ extern "C" s32 DispatchResidentActionSequenceStep(void* self, u32 flags) {
     }
     if (state != -1) {
         s32 location = GetResidentSave(Field<Resident*>(self, 8))->location;
-        ActorId id = static_cast<ActorId>(Field<Resident*>(self, 8)->id);
+        ResidentActorId id = static_cast<ResidentActorId>(Field<Resident*>(self, 8)->id);
         TryStartMatchingEvent(gEventManager, state, id, location);
         state = -1;
     }
     return 0;
 }
+#endif

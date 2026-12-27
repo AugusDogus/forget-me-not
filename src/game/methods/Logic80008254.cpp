@@ -2,6 +2,56 @@
 #include "game/FrameEvents.h"
 #include "game/Directions.h"
 
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+#include "game/MapItemEntity.h"
+#include "game/MessagePlayer.h"
+
+extern "C" {
+extern ConversationWindow* gDialogTask;
+s32 SendActorMessage(FieldEvent*);
+
+void EnterMapItemState(MapItemEntity* self, s32 state) {
+    self->state = state;
+    (self->*mapItemStatesTable0[state].enter)();
+}
+
+void EnterStoredItemState(StoredItem* self, s32 state) {
+    self->state = state;
+    (self->*mapItemStatesTable1[state].enter)();
+}
+}
+
+s32 MapItemStates::CheckMapItemLanding(StateEvent*) {
+    MapItemEntity* item = static_cast<MapItemEntity*>(this);
+    if (item->motion.active) EnterMapItemState(item, 0);
+    return 0;
+}
+
+s32 MapItemStates::CheckMapItemExpiry(StateEvent*) {
+    MapItemEntity* item = static_cast<MapItemEntity*>(this);
+    if (item->data->expiry <= *gClock) EnterMapItemState(item, 2);
+    return 0;
+}
+
+s32 MapItemStates::FinishMapItemDialogue(StateEvent*) {
+    if (gDialogTask->dialog.status == DialogContents::Idle) {
+        FieldEvent reply(1, 28, id);
+        SendActorMessage(&reply);
+        EnterMapItemState(static_cast<MapItemEntity*>(this), 0);
+    }
+    return 0;
+}
+
+s32 MapItemStates::FinishMapDropDialogue(StateEvent*) {
+    if (gDialogTask->dialog.status == DialogContents::Idle) {
+        FieldEvent reply(1, 28, id);
+        SendActorMessage(&reply);
+        EnterStoredItemState(static_cast<StoredItem*>(this), 0);
+    }
+    return 0;
+}
+#else
 struct ItemHandle {
     u32 field00;
     s32 id;
@@ -99,3 +149,4 @@ void FinishMapDropDialogue(ItemStates* self) {
     }
 }
 }
+#endif

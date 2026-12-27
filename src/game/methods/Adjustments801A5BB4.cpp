@@ -1,3 +1,19 @@
+#ifdef AWL_HOST
+#include "game/DisplayCache.h"
+#include "game/Light.h"
+
+extern "C" void AllocateDisplayLight(Light** self) {
+    Light* light = static_cast<Light*>(DisplayAlloc(sizeof(Light), "LITAlloc"));
+    Vec position = {0.0f, 0.0f, 0.0f};
+    Vec direction = {0.0f, 0.0f, 1.0f};
+    light->position = position;
+    light->direction = direction;
+    light->parent = NULL;
+    light->next = NULL;
+    light->pose.flags = 0;
+    *self = light;
+}
+#else
 #include "game/Field.h"
 
 extern "C" {
@@ -19,3 +35,4 @@ void AllocateDisplayLight(void** self) {
     Field<s8>(value, 0x74) = 0;
 }
 }
+#endif

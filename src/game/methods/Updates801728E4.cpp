@@ -1,5 +1,9 @@
 #include "game/Field.h"
 #include "game/FishingMotion.h"
+#ifdef AWL_HOST
+#include "game/FishingManager.h"
+#include "game/SaveGame.h"
+#endif
 #include "game/FrameEvents.h"
 #include "dolphin/mtx.h"
 #include "dolphin/gx/GXTransform.h"
@@ -24,7 +28,9 @@ void SetFishingReelView(FishingManager*);
 void StartScreenFadeBetweenColors(ScreenFade*, const u32*, const u32*, f32, bool, bool);
 static s32 rumbleId = 1;
 extern ScreenFade* gScreenEffectsAlias;
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 extern MapWorld* gMapWorldAlias;
 extern GameClock* gClockAlias;
 extern u32 lbl_8034B9D0;
@@ -40,8 +46,12 @@ bool CanFishAtCastPoint(FishingManager* self, const Vec* start, const Vec* direc
 
 void BeginReelingFish(FishingManager* self) {
     SetFishingReelView(self);
+#ifdef AWL_HOST
+    self->cast.reelTimer = GetFishReelFrames(self, self->cast.fishIndex);
+#else
     s32 fishIndex = Field<s32>(self, 0x60);
     Field<s16>(self, 0x78) = GetFishReelFrames(self, fishIndex);
+#endif
 }
 
 void StartFishingEntryFade() {
@@ -61,7 +71,11 @@ void StartFishingExitFade() {
 }
 
 s32 PlayRumblePattern(s32 pattern) {
+#ifdef AWL_HOST
+    if (gSaveGame->rumbleEnabled &&
+#else
     if (Field<u8>(gSaveGame, 0x29A00) != 0 &&
+#endif
         HSD_PadRumbleAdd(0, rumbleId, -2, 0, const_cast<RumbleCommand*>(rumblePatterns[pattern])) != 0) {
         s32 nextId = rumbleId + 1;
         rumbleId = nextId;
@@ -75,15 +89,21 @@ s32 PlayRumblePattern(s32 pattern) {
 }
 
 extern "C" {
+#ifdef AWL_HOST
+typedef OrbitView ProjectionView;
+#else
+typedef OrbitCamera ProjectionView;
 Vec* ComputeOrbitCameraPosition(const OrbitCamera*, Vec*);
 Vec* ClampOrbitCameraPosition(OrbitCamera*, Vec*);
 Vec* ComputeOrbitCameraTarget(const OrbitCamera*, Vec*);
 Vec* ComputeOrbitCameraUp(const OrbitCamera*, Vec*);
+#endif
+
 void BuildLookAtMatrix(Mtx, const Vec*, const Vec*, const Vec*);
 void BuildPerspectiveMatrix(f32 projection[4][4], f32 fov, f32 aspect, f32 nearZ, f32 farZ);
 u32 GetFrameClockMilliseconds();
 
-void ApplyOrbitCameraProjection(OrbitCamera* self) {
+void ApplyOrbitCameraProjection(ProjectionView* self) {
     f32 projection[4][4];
     const CameraPreset& settings = self->settings;
     BuildPerspectiveMatrix(projection, settings.fieldOfView, settings.aspect, settings.nearPlane,
@@ -91,13 +111,22 @@ void ApplyOrbitCameraProjection(OrbitCamera* self) {
     GXSetProjection(projection, GX_PERSPECTIVE);
 }
 
-void UpdateOrbitCameraView(OrbitCamera* self) {
+void UpdateOrbitCameraView(ProjectionView* self) {
     Vec target, up;
+#ifdef AWL_HOST
+    Vec& eye = self->position.value;
+    ComputeOrbitCameraPosition(self, &eye);
+    ClampOrbitCameraPosition(self, &eye);
+    ComputeOrbitCameraTarget(self, &target);
+    ComputeOrbitCameraUp(self, &up);
+    BuildLookAtMatrix(self->view, &eye, &up, &target);
+#else
     ComputeOrbitCameraPosition(self, &self->position);
     ClampOrbitCameraPosition(self, &self->position);
     ComputeOrbitCameraTarget(self, &target);
     ComputeOrbitCameraUp(self, &up);
     BuildLookAtMatrix(self->view, &self->position, &up, &target);
+#endif
 }
 
 void SetMotionSequenceDuration(MotionSequence* self, u32 duration) {
@@ -111,6 +140,7 @@ void SetMotionSequenceDuration(MotionSequence* self, u32 duration) {
 
 struct ScalarKey;
 
+#ifndef AWL_HOST
 struct FogData {
     u32 relocated;
     s32 mode;
@@ -136,6 +166,7 @@ struct LightData {
     const void* zKeys;
     const void* rotationKeys;
 };
+#endif
 
 struct Billboard {
     enum Mode { Fixed, Screen, LockY, LockX, Rolled, Facing, PivotY, PivotX };
@@ -143,23 +174,27 @@ struct Billboard {
 };
 
 extern "C" {
+#ifdef AWL_HOST
+u32 StartScalarTrack(ScalarTrack*, ScalarKeys);
+#else
 void StartColorTrack(LightCurve*, const void*);
 void TickColorTrack(LightCurve*);
 void SetColorTrackProgress(LightCurve*, f32);
 void StartScalarTrack(LightCurve*, const void*);
 void TickScalarTrack(LightCurve*);
 void SetScalarTrackProgress(LightCurve*, f32);
-void FindScalarTrackKeys(LightCurve*, ScalarKey**, ScalarKey**, f32);
-f32 InterpolateScalarKeys(LightCurve*, const ScalarKey*, const ScalarKey*, f32);
 void StartRotationTrack(LightCurve*, const void*);
 void TickRotationTrack(LightCurve*);
 void SetRotationTrackProgress(LightCurve*, f32);
+#endif
+void FindScalarTrackKeys(LightScalarCurve*, ScalarKey**, ScalarKey**, f32);
+f32 InterpolateScalarKeys(LightScalarCurve*, const ScalarKey*, const ScalarKey*, f32);
 void AlignBillboardAroundY(Billboard*, const Mtx, Mtx);
 void AlignBillboardAroundX(Billboard*, const Mtx, Mtx);
 void AlignBillboardToView(Billboard*, const Mtx, Mtx);
 void BuildRolledBillboardMatrix(Billboard*, const Mtx, Mtx);
 
-f32 SampleScalarTrack(LightCurve* self) {
+f32 SampleScalarTrack(LightScalarCurve* self) {
     ScalarKey* left;
     ScalarKey* right;
     FindScalarTrackKeys(self, &left, &right, self->time);
@@ -173,6 +208,51 @@ void InitializeFogAnimation(FogAnimation* self, FogData* data) {
 }
 }
 
+#ifdef AWL_HOST
+// The console aliases the three callback signatures. On the host, dispatch
+// through each track's own key type and retain the original optional channels.
+template <class Action> static void ForLightTracks(LightAnimation* self, Action apply) {
+    LightData* data = self->data;
+    if (data->colorKeys) apply(self->color, data->colorKeys);
+    if (data->angleKeys) apply(self->angle, data->angleKeys);
+    if (data->widthKeys) apply(self->width, data->widthKeys);
+    if (data->distanceKeys) apply(self->distance, data->distanceKeys);
+    if (data->xKeys) apply(self->x, data->xKeys);
+    if (data->yKeys) apply(self->y, data->yKeys);
+    if (data->zKeys) apply(self->z, data->zKeys);
+    if (data->rotationKeys) apply(self->rotation, data->rotationKeys);
+}
+
+struct StartLightTrack {
+    template <class T> void operator()(T& curve, typename T::Data* data) const { curve.Start(data); }
+};
+
+struct TickLightTrack {
+    template <class T> void operator()(T& curve, typename T::Data*) const { curve.Tick(); }
+};
+
+struct SetLightTrackProgress {
+    f32 progress;
+    template <class T> void operator()(T& curve, typename T::Data*) const {
+        curve.time = curve.TimeAtProgress(progress);
+    }
+};
+
+extern "C" {
+void InitializeLightAnimation(LightAnimation* self, LightData* data) {
+    self->data = data;
+    ForLightTracks(self, StartLightTrack());
+}
+
+void TickLightAnimation(LightAnimation* self) {
+    ForLightTracks(self, TickLightTrack());
+}
+
+void SetLightAnimationProgress(LightAnimation* self, f32 progress) {
+    SetLightTrackProgress set = {progress};
+    ForLightTracks(self, set);
+}
+#else
 template <void (*start)(LightCurve*, const void*)>
 static inline void StartTrack(LightCurve* curve, const void* keys) {
     if (keys != NULL) {
@@ -228,6 +308,8 @@ void SetLightAnimationProgress(LightAnimation* self, f32 progress) {
     SetTrackProgress<SetScalarTrackProgress>(&self->z, self->data->zKeys, progress);
     SetTrackProgress<SetRotationTrackProgress>(&self->rotation, self->data->rotationKeys, progress);
 }
+
+#endif
 
 void OrientBillboardMatrix(Billboard* self, const Mtx view, const Mtx local, Mtx out) {
     Mtx modelView;

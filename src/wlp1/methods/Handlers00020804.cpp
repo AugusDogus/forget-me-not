@@ -1,6 +1,49 @@
 #include "game/Field.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/MessagePlayer.h"
+#include "game/ScreenEffect.h"
+#include "wlp1/OrderScreen.h"
+
+namespace OrderChoices {
+extern "C" {
+extern const GXColor opaqueBlack, transparentBlack;
+extern ConversationWindow* gDialogTask;
+
+void StartOrderMenuFadeIn(OrderMenu* self) {
+    gScreenEffects->fade.Start(opaqueBlack, transparentBlack, 0.25f, false, false);
+    self->mode = 1;
+}
+
+s32 PollOrderMenuFadeIn(OrderMenu* self) {
+    if (gScreenEffects->fade.IsFading()) return 0;
+    self->mode = 2;
+    return 1;
+}
+
+void StartOrderMenuFadeOut(OrderMenu* self) {
+    gScreenEffects->fade.Start(transparentBlack, opaqueBlack, 0.25f, true, false);
+    self->mode = 5;
+}
+
+void RequestOrderSummary(OrderMenu* self) {
+    self->Queue(0xBF, 0, 0);
+}
+
+void ShowOrderButtonHelp(OrderMenu* self) {
+    if (self->selected->help) {
+        gDialogTask->dialog.kind = 2;
+        self->Queue(self->selected->help | 0x20000000, 0, 0);
+    }
+}
+
+void ShowEmptyOrderChoiceList(OrderMenu* self) {
+    self->ShowList(0, NULL);
+}
+}
+} // namespace OrderChoices
+#else
 struct OrderPrompt : VirtualSlots<0, 0xC> {
     virtual void Show(s32 id, s32 first, s32 second) = 0;
 };
@@ -69,3 +112,4 @@ void ShowEmptyOrderChoiceList(u8* self) {
     OpenListMenu(self + 0x3CF8);
 }
 }
+#endif

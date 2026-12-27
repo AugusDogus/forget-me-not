@@ -3,6 +3,9 @@
 #include "game/Field.h"
 #include "game/Scene.h"
 #include "game/ScreenEffect.h"
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#endif
 
 static inline bool IsItemGroup(s32 id) {
     if (static_cast<u32>(id - 7) <= 14 || id == 22) {
@@ -63,13 +66,20 @@ SceneState::SceneState(s32 id) : id(-1), state(0), callback(&SceneState::Idle) {
 }
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gRuntimeState;
+#endif
 extern void* gFileUpdater;
 extern SceneController* gSceneController;
 void AdvanceGameClock(GameClock*);
 void UpdateWeather(Weather*, u32);
 void SelectFileUpdate(void*, s32);
 
+#ifdef AWL_HOST
+void UpdateSceneClockAndWeather(Scene* self, u32 events) {
+    GameClock* clock = gClock;
+    clock->flag09 = !gRuntimeState->field3F0;
+#else
 void UpdateSceneClockAndWeather(void* self, u32 events) {
     GameClock* clock = gClock;
     if (Field<bool>(gRuntimeState, 0x3F0)) {
@@ -77,15 +87,24 @@ void UpdateSceneClockAndWeather(void* self, u32 events) {
     } else {
         clock->flag09 = true;
     }
+#endif
     AdvanceGameClock(clock);
     UpdateWeather(gWeather, events);
     ScreenFade& fade = gScreenEffects->fade;
+#ifdef AWL_HOST
+    switch (self->state) {
+#else
     switch (Field<s32>(self, 4)) {
+#endif
     case 0:
         if (clock->flag0B) {
             clock->AddSeconds(-2);
             clock->running = false;
+#ifdef AWL_HOST
+            self->state = 1;
+#else
             Field<s32>(self, 4) = 1;
+#endif
             GXColor clear = {0, 0, 0, 0};
             GXColor black = {0, 0, 0, 255};
             fade.Start(clear, black, 1.0f, true, false);

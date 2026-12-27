@@ -4,16 +4,22 @@
 #include "game/Agc.h"
 
 struct AgcSprite {
-    AgcSprite(Agc*, GXTexObj*, u32, u32, u8);
+#ifdef AWL_HOST
+    typedef TexturePalette Textures;
+    enum { Animated = 1 };
+#else
+    typedef GXTexObj Textures;
+#endif
+    AgcSprite(Agc*, Textures*, u32, u32, u8);
     virtual ~AgcSprite();
 
     u8 frame;
-    GXTexObj* texture;
+    Textures* texture;
     Agc* resource;
     AgcGroup group;
     AgcAnimation animation;
 };
 
-extern "C" void ConfigureAgcSprite(AgcSprite*, Agc*, GXTexObj*, u32, u32, u8);
+extern "C" void ConfigureAgcSprite(AgcSprite*, Agc*, AgcSprite::Textures*, u32, u32, u8);
 
 #endif

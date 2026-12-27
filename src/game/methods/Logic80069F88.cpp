@@ -1,5 +1,8 @@
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentRoute.h"
+#else
 struct RoomAction {
     u8 flags;
     s32 id;
@@ -11,6 +14,7 @@ union RoomActionData {
     RoomAction action;
     u32 words[4];
 };
+#endif
 
 struct ActionArgs {
     s32 type;
@@ -46,6 +50,16 @@ static inline RoomActionData MakeRoomAction(s32 id, s32 location, s32 first, u32
     return data;
 }
 
+#ifdef AWL_HOST
+void RestartResidentRoute(Resident* resident, const RoomAction& action) {
+    ActionArgs args(MakeRoomAction(action.id, action.location, action.flags & 1, action.flags & 4));
+    ReplaceResidentAction(2, resident->mainStorage, resident, &args);
+}
+
+extern "C" void RestartResidentRouteSearch(ResidentRoute* self) {
+    RestartResidentRoute(self->resident, self->action);
+}
+#else
 static inline s32 GetId(void* self) {
     return Field<s32>(self, 0x10);
 }
@@ -60,3 +74,4 @@ extern "C" void RestartResidentRouteSearch(void* self) {
     u8* resident = Field<u8*>(self, 8);
     ReplaceResidentAction(2, resident + 0x1B8, resident, &args);
 }
+#endif

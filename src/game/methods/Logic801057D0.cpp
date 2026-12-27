@@ -1,4 +1,5 @@
 #include "game/Agc.h"
+#include "game/ChoiceMenu.h"
 #include "game/DialogText.h"
 #include "game/Field.h"
 #include "game/Item.h"
@@ -8,141 +9,20 @@
 
 void* operator new(size_t, void*);
 
-struct PagedMenu;
-struct QuantityMenu;
-struct MenuFrame;
-struct MenuLines;
-struct MenuTextBlock;
+#include "game/ItemMenu.h"
 
-extern "C" {
-void ClearItemMenuLines(MenuLines*);
-void BeginOpeningAgcWindow(MenuFrame*);
-void BeginClosingAgcWindow(MenuFrame*);
-void HideMenuFrame(MenuFrame*);
-void ConstructStandardItemMenuPanel(PagedMenu*);
-void ConstructIdleItemMenuState(PagedMenu*);
+#ifdef AWL_HOST
+extern "C" void ConstructPagedItemMenu(PagedMenu*);
+
+PagedMenu::PagedMenu() {
+    ConstructPagedItemMenu(this);
 }
-
-struct MenuFrame {
-    MenuFrame(s32, s32, s32, s32, s32, f32, f32, f32, f32, f32);
-
-    virtual ~MenuFrame() {}
-    virtual void Draw(Agc* atlas);
-
-    f32 x, y, width, height;
-    u8 fields14[0x25 - 0x14];
-    u8 visible;
-    u8 fields26[0x38 - 0x26];
-};
-
-struct MenuPanel : MenuFrame {
-    MenuPanel(s32 type, s32 kind, f32 width, f32 height)
-        : MenuFrame(-1, type, 3, 0, 0, 0.0f, 0.0f, width, height, 0.8f), style(kind) {}
-
-    virtual ~MenuPanel() {}
-
-    s32 style;
-};
-
-struct StandardMenuPanel : MenuPanel {
-    StandardMenuPanel(f32 width = 0.0f, f32 height = 0.0f) : MenuPanel(5, 0, width, height) {}
-
-    virtual ~StandardMenuPanel() {}
-};
-
-struct AlternateMenuPanel : MenuPanel {
-    AlternateMenuPanel() : MenuPanel(0, 1, 0.0f, 0.0f) {}
-
-    virtual ~AlternateMenuPanel() {}
-};
-
-struct MenuLine {
-    MenuLine();
-    virtual ~MenuLine();
-    virtual u8* Allocate(u32 size);
-    virtual void Release(u8* data);
-    MenuLine& operator=(const MenuLine&);
-    u32 capacity;
-    u8* data;
-};
-
-struct MenuLines {
-    virtual ~MenuLines() {
-        ClearItemMenuLines(this);
-    }
-
-    u32 offset, count, blocks;
-    MenuTextBlock* first;
-};
-
-struct MenuState {
-    explicit MenuState(PagedMenu* menu) : menu(menu) {}
-
-    virtual ~MenuState() = 0;
-    virtual bool Open(s32, const u32*, s32, u8, s32, f32, f32) { return false; }
-    virtual void Update() {}
-    virtual void Draw() {}
-    virtual bool IsIdle() const { return false; }
-
-    PagedMenu* menu;
-};
-
-inline MenuState::~MenuState() {}
-
-struct IdleState : MenuState {
-    explicit IdleState(PagedMenu* owner) : MenuState(owner) {}
-
-    virtual ~IdleState();
-    virtual bool Open(s32 count, const u32* items, s32 selected, u8 cancel, s32 style, f32 x, f32 y);
-    virtual bool IsIdle() const { return true; }
-};
-
-struct PagedMenu {
-    virtual ~PagedMenu();
-    u32 selected;
-    u8 cancel;
-    MenuLines lines;
-    u8 panel[0x3C];
-    u8 state[0x1DC];
-
-    MenuPanel* Panel() {
-        return reinterpret_cast<MenuPanel*>(panel);
-    }
-
-    MenuState* State() {
-        return reinterpret_cast<MenuState*>(state);
-    }
-};
+#endif
 
 PagedMenu::~PagedMenu() {
     Panel()->~MenuPanel();
     State()->~MenuState();
 }
-
-struct MenuPoint {
-    f32 x, y;
-};
-
-struct MenuMarker {
-    MenuMarker(s32, f32);
-    virtual void Draw();
-    virtual void Move(const MenuPoint& point);
-    virtual void GetPosition(MenuPoint& point);
-    virtual void SetDepth(f32 depth);
-    virtual void SetScale(f32 scale);
-    virtual void SetScale(f32 x, f32 y);
-    virtual void SetFlag(u8 flag);
-    virtual void Select(s32 index);
-    virtual void GetOffset(MenuPoint& point);
-    virtual u8 RootIndex();
-    virtual u8 GroupIndex();
-
-    s32 index;
-    f32 depth;
-    u8 flag;
-    AgcGroup group;
-    AgcAnimation animation;
-};
 
 struct OpeningState : MenuState {
     explicit OpeningState(PagedMenu* owner) : MenuState(owner) {
@@ -183,20 +63,7 @@ ClosingState::~ClosingState() {
     ClearItemMenuLines(&menu->lines);
 }
 
-struct QuantityState {
-    QuantityState(s32 kind, QuantityMenu* menu) : kind(kind), menu(menu) {}
-
-    s32 kind;
-
-    virtual ~QuantityState() = 0;
-    virtual void Update() {}
-    virtual void Draw() {}
-    virtual bool Open(s32, s32, s32, s8, f32, f32) { return false; }
-
-    QuantityMenu* menu;
-};
-
-inline QuantityState::~QuantityState() {}
+#include "game/QuantityState.h"
 
 struct QuantityIdle : QuantityState {
     explicit QuantityIdle(QuantityMenu* menu) : QuantityState(0, menu) {}
@@ -267,18 +134,12 @@ extern "C" void ChangeQuantityMenuState(s32 kind, QuantityState* state, Quantity
     CreateState(kind, state, menu);
 }
 
-struct QuantityMenu {
-    QuantityMenu();
-    virtual ~QuantityMenu();
-    u8 cancel;
-    s32 maximum, minimum, value;
-    StandardMenuPanel panel;
-    u8 state[0x14C];
+#include "game/QuantityMenu.h"
 
-    QuantityState* State() {
-        return reinterpret_cast<QuantityState*>(state);
-    }
-};
+#ifdef AWL_HOST
+typedef char ItemMenuStorageFits[sizeof(ActiveState) <= sizeof(((PagedMenu*)0)->state) ? 1 : -1];
+typedef char QuantityMenuStorageFits[sizeof(QuantitySelection) <= sizeof(((QuantityMenu*)0)->state) ? 1 : -1];
+#endif
 
 QuantityMenu::QuantityMenu() : cancel(1), maximum(199), minimum(0), value(-1) {
     ConstructQuantityMenuState(0, state, this);
@@ -288,11 +149,7 @@ QuantityMenu::~QuantityMenu() {
     State()->~QuantityState();
 }
 
-struct MoneyPanel : StandardMenuPanel {
-    MoneyPanel();
-    virtual ~MoneyPanel();
-    u8 text[0x2C];
-};
+#include "game/MoneyPanel.h"
 
 MoneyPanel::MoneyPanel() : StandardMenuPanel(280.0f, 32.0f) {
     HideMenuFrame(this);
@@ -584,21 +441,10 @@ extern "C" void DrawMoneyPanel(MoneyPanel* panel) {
 IdleState::~IdleState() {}
 MoneyPanel::~MoneyPanel() {}
 
-struct ChoiceMenu {
-    ChoiceMenu();
-    virtual ~ChoiceMenu() {}
-    s32 result;
-    MenuPoint position;
-    MenuLine text;
-    MenuPanel* panel;
-    u32 color, shadow;
-    s32 selected, count;
-    u8 cancel;
-    u8* state;
-    MenuMarker cursor;
-    StandardMenuPanel standard;
-    AlternateMenuPanel alternate;
-};
+#ifndef AWL_HOST
+inline
+#endif
+ChoiceMenu::~ChoiceMenu() {}
 
 struct ChoiceLayout : Message {
     virtual ~ChoiceLayout();
@@ -617,7 +463,9 @@ struct ChoiceLayout : Message {
 };
 
 extern "C" {
+#ifndef AWL_HOST
 extern u8 choiceMenuStateHandlers[];
+#endif
 extern const u32 labelBlack, labelTransparent;
 
 void ReserveTextBuffer(void*, u32);
@@ -693,7 +541,11 @@ extern "C" bool TryOpenChoiceMenu(ChoiceMenu* self, int mode, u32 count, const u
         frame->width = width;
         frame->height = height;
         BeginOpeningAgcWindow(self->panel);
+#ifdef AWL_HOST
+        self->state = &choiceMenuStateHandlers[ChoiceState::Opening];
+#else
         self->state = choiceMenuStateHandlers + 0x18;
+#endif
         return true;
     }
     return false;
@@ -740,7 +592,11 @@ static inline bool HandleChoices(ChoiceMenu* self) {
 extern "C" void HandleChoiceMenuInput(ChoiceMenu* self) {
     if (HandleChoices(self)) {
         BeginClosingAgcWindow(self->panel);
+#ifdef AWL_HOST
+        self->state = &choiceMenuStateHandlers[ChoiceState::Closing];
+#else
         self->state = choiceMenuStateHandlers + 0x48;
+#endif
     }
 }
 
@@ -762,6 +618,35 @@ inline void AgcAnimation::Draw() {
     CurrentGroup().Draw();
 }
 
+#ifdef AWL_HOST
+extern "C" {
+void SkipIdleChoiceMenuUpdate();
+void SkipIdleChoiceMenuDraw();
+void UpdateAgcWindowTransition(MenuFrame*);
+void UpdateChoiceMenuClosing(ChoiceMenu*);
+}
+
+static void UpdateIdleChoice(ChoiceMenu*) { SkipIdleChoiceMenuUpdate(); }
+static void DrawIdleChoice(ChoiceMenu*) { SkipIdleChoiceMenuDraw(); }
+
+static void UpdateChoiceMenuOpening(ChoiceMenu* menu) {
+    UpdateAgcWindowTransition(menu->panel);
+    if (menu->panel->state == MenuFrame::Open) {
+        menu->state = &choiceMenuStateHandlers[ChoiceState::Active];
+    }
+}
+
+static void DrawChoiceTransition(ChoiceMenu* menu) {
+    DrawAgcWindowIfVisible(menu->panel);
+}
+
+const ChoiceState choiceMenuStateHandlers[] = {
+    {UpdateIdleChoice, DrawIdleChoice},
+    {UpdateChoiceMenuOpening, DrawChoiceTransition},
+    {HandleChoiceMenuInput, DrawActiveChoiceMenu},
+    {UpdateChoiceMenuClosing, DrawChoiceTransition},
+};
+#else
 // The choice, paged and quantity menus share this state table's data pool.
 typedef States80107BA8 Owner;
 
@@ -775,6 +660,7 @@ s32 (States80107BA8::*states80107BA8Table[])() = {
     &Owner::UpdateChoiceMenuClosing,
     &Owner::DrawClosingChoiceMenu,
 };
+#endif
 
 struct ArrayBlock {
     static void* operator new(size_t, const char*, s32);

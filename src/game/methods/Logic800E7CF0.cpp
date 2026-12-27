@@ -3,6 +3,23 @@
 #include "game/Memory.h"
 #include "game/ConsoleElement.h"
 
+#ifdef AWL_HOST
+#include "game/ModelPreview.h"
+
+PreviewUpdate::~PreviewUpdate() {}
+
+void ModelPreview::GetPosition(Point* point) {
+    *point = position;
+}
+
+void ModelPreview::SetDepth(f32 value) {
+    depth = value;
+}
+
+DrawTask* ModelPreview::FourthPass() {
+    return &background;
+}
+#else
 struct PreviewModel {
     PreviewModel();
     virtual void Release();
@@ -108,6 +125,8 @@ struct ModelPreview : ConsoleElement {
     bool active, dataCD, visible;
 };
 
+#endif
+
 struct ItemModel {
     ItemModel(s32 id) : info(itemTable) {
         info = &itemTable[id];
@@ -119,7 +138,11 @@ struct ItemModel {
 extern "C" {
 extern Point lbl_8034CDF8;
 extern Vec lbl_80251500;
+#ifdef AWL_HOST
+void PlaceItemModel(GplInstance**, void*);
+#else
 void PlaceItemModel(GplInstance**, s32);
+#endif
 void SetItemSymbolModel(ItemModel*, GplInstance**);
 void ClearModelPreview(ModelPreview*);
 void CreateCharacterPreview(ModelPreview*, s32);
@@ -145,7 +168,11 @@ void LoadCatModelSlot(SmallAnimalModel*, s32);
 ModelPreview::ModelPreview(f32 z)
     : position(lbl_8034CDF8), rotation(lbl_80251500), update(this), background(this), draw(this),
       foreground(this), id(0), kind(6), variant(6), actor(NULL), animal(NULL), pet(NULL),
+#ifdef AWL_HOST
+      groundResource(NULL), ground(NULL), item(NULL), depth(z), width(1.0f), height(1.55f), scale(1.0f),
+#else
       dataA8(NULL), dataAC(NULL), item(NULL), depth(z), width(1.0f), height(1.55f), scale(1.0f),
+#endif
       angle(0.5270894f), radius(40.0f), active(false), visible(false) {
     PlaceItemModel(&item, 0);
 }

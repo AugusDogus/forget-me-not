@@ -3,6 +3,9 @@
 #include "game/Horse.h"
 #include "game/MapWorld.h"
 #include "game/State.h"
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+#endif
 
 extern "C" {
 s32 SetActorLocation(void*, s32, Vec*);
@@ -13,9 +16,9 @@ template <class Data>
 inline s32 AnimalController<Data>::CheckPosition(s32 targetRoom, Vec* point) {
     Vec* current = &position;
     s32 previousRoom = room;
-    SetActorLocation(placement, targetRoom, current);
+    SetActorLocation(LocationLink(), targetRoom, current);
     MoveMapObject(&collision, point, point, point);
-    SetActorLocation(placement, previousRoom, current);
+    SetActorLocation(LocationLink(), previousRoom, current);
     return 1;
 }
 
@@ -222,7 +225,11 @@ void FinishCompanionExitApproach(CompanionController* self) {
     }
 }
 
+#ifdef AWL_HOST
+s32 ResumeCompanionOnSignal(CompanionController* self, const FieldEvent* event) {
+#else
 s32 ResumeCompanionOnSignal(CompanionController* self, const StateEvent* event) {
+#endif
     if (event->kind != 28) {
         return 3;
     }

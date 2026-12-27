@@ -1,3 +1,5 @@
+// The native implementation uses the complete LeafEffect in Logic80138288.
+#ifndef AWL_HOST
 #include "game/Field.h"
 #include "game/List.h"
 
@@ -14,3 +16,4 @@ void DrawActiveLeafParticles(void* self) {
     }
 }
 }
+#endif

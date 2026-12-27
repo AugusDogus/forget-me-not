@@ -152,6 +152,11 @@ struct BoardSnapshot {
 struct BoardHistory {
     BoardSnapshot* stack;
     s32 size;
+#ifdef AWL_HOST
+    void Initialize(BoardSnapshot* buffer);
+    BoardSnapshot Pop();
+    void Push(BoardSnapshot state);
+#endif
 };
 
 struct Board;
@@ -177,6 +182,20 @@ struct Board : Singleton<Board, &gBoardGame> {
     u32 converted;
     u32 maxCapture;
     u32 maxConversion;
+
+#ifdef AWL_HOST
+    ~Board();
+    void Save();
+    void Restore();
+    s32 Sort(s32* values, s32 count);
+    template <int Player> s32 Capture(BoardTriangle* cell);
+    template <int Player> void Visit(BoardTriangle* cell, BoardEdge*& edge);
+    template <int Axis, int Along, int Group> s32 Check(BoardEdge* edge);
+    template <int Player> void Mark(BoardEdge* edge);
+    void CompletePath();
+    s32 Preview(BoardEdge* edge, bool first);
+    s32 Test(BoardEdge* edge, bool first);
+#endif
 };
 
 struct BoardMove : ListNode<BoardMove> {
@@ -232,7 +251,11 @@ template <class T> struct MoveList : IntrusiveList<T> {
         return &this->tail;
     }
 
+#ifdef AWL_HOST
+    virtual ~MoveList() {}
+#else
     virtual ~MoveList();
+#endif
     u32 count;
     u32 field30;
 

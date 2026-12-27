@@ -2,9 +2,14 @@
 #include "game/Field.h"
 #include "game/ChildStats.h"
 #include "game/ResidentRecord.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 void UnsetGameTime(GameTime*);
 void ClearResidentLocationHistory(ResidentRecord*);
 }
@@ -44,7 +49,11 @@ void ResidentRecord::Reset(u32 mode) {
         SetSavedResidentTaskType(this, active ? 0 : 1);
         break;
     case 4: {
+#ifdef AWL_HOST
+        s32 spouse = gSaveGame->spouse;
+#else
         s32 spouse = Field<s32>(gSaveGame, 0x27E54);
+#endif
         if (spouse != id) {
             SetSavedResidentTaskType(this, mode != 1 ? 1 : 0);
         } else {

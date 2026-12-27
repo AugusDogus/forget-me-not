@@ -1,4 +1,7 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "wlp2/RoomTelevision.h"
+#endif
 
 extern "C" {
 
@@ -12,9 +15,15 @@ s32 fn_3_18CB0() { return 0; }
 
 s32 fn_3_18CB8() { return 0; }
 
+#ifdef AWL_HOST
+void ActivateRoomTelevisionMenu(RoomTelevision* self) { self->state = RoomTelevision::Menu; }
+
+void MarkRoomTelevisionFinished(RoomTelevision* self) { self->finished = true; }
+#else
 void ActivateRoomTelevisionMenu(void* self) { Field<u32>(self, 0x26C) = 3; }
 
 void MarkRoomTelevisionFinished(void* self) { Field<u8>(self, 0x298) = 1; }
+#endif
 
 void OnRoomTelevisionMenuFinish() {}
 

@@ -2,6 +2,17 @@
 #include "game/Virtual.h"
 #include "dolphin/types.h"
 
+#ifdef AWL_HOST
+#include "game/EventCharacter.h"
+
+extern "C" bool CanStartEventActorMovement(const Cast::Actor* self) {
+    return self->state == 0 || self->state == 1;
+}
+
+extern "C" void EnterEventActorIdle(Cast::Actor* self) { self->PlayMovement(0, 1.0f); }
+
+extern "C" void EnterEventActorTurn(Cast::Actor* self) { self->PlayMovement(0, 1.0f); }
+#else
 extern "C" bool CanStartEventActorMovement(const void* self) {
     switch (Field<s32>(self, 0x214)) {
     case 0:
@@ -30,11 +41,19 @@ extern "C" void EnterEventActorTurn(Method2<0x10, 0x88, void, s32, f32>* self) {
     Field<bool>(Field<void*>(self, 0xD4), 0x15C) = enabled;
 }
 
+#endif
+
+#ifdef AWL_HOST
+#include "game/SlotDisplay.h"
+#include "game/Shortcut.h"
+typedef SlotDisplay::Screen SlotSettings;
+#else
 struct SlotSettings {
     u8 data[0x4C];
     s32 slots[4];
     s32 selection;
 };
+#endif
 
 extern "C" {
 void UpdateCommandSlotIcon(SlotSettings*, s32, s32);
@@ -55,9 +74,16 @@ extern void* gSoundManager;
 bool TryOpenShortcutMenu(void* self) {
     if (IsShortcutMenuClosed(self)) {
         RefreshShortcutMenu(self);
+#ifdef AWL_HOST
+        Shortcut* menu = static_cast<Shortcut*>(self);
+        menu->active = 1;
+        menu->offset.x = 0.0f;
+        menu->offset.y = -480.0f;
+#else
         Field<u8>(self, 0xECC) = 1;
         Field<f32>(self, 0xEC0) = 0.0f;
         Field<f32>(self, 0xEC4) = -480.0f;
+#endif
         PlaySoundEffect(gSoundManager, 3, 0);
     } else {
         return false;

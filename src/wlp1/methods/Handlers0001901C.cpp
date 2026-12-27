@@ -1,6 +1,59 @@
 #include "game/Field.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/MessagePlayer.h"
+#include "game/ScreenEffect.h"
+#include "wlp1/ShopMenu.h"
+
+extern "C" {
+extern const GXColor opaqueBlack, transparentBlack;
+extern ConversationWindow* gDialogTask;
+
+void StartShopMenuFadeIn(ShopMenu* self) {
+    gScreenEffects->fade.Start(opaqueBlack, transparentBlack, 0.25f, false, false);
+    self->state = 1;
+}
+
+s32 PollShopMenuFadeIn(ShopMenu* self) {
+    if (gScreenEffects->fade.IsFading()) {
+        return 0;
+    }
+    self->state = 2;
+    return 1;
+}
+
+void StartShopMenuFadeOut(ShopMenu* self) {
+    gScreenEffects->fade.Start(transparentBlack, opaqueBlack, 0.25f, true, false);
+    self->state = 5;
+}
+
+u8 PollShopMenuFadeOut(ShopMenu* self) {
+    if (gScreenEffects->fade.IsFading()) {
+        return 0;
+    }
+    self->finished = true;
+    self->state = 6;
+    return 1;
+}
+
+void DrawRegisterOverallPicture(ShopMenu* self, TaskManager* tasks) {
+    if (self->category == Register::Overall) {
+        self->picture.Register(tasks);
+    }
+}
+
+void SetRegisterCellFocus(ShopMenu*, ConsoleElement* widget, bool focused) {
+    widget->SetState(focused ? 2 : 3);
+}
+
+void ShowRegisterButtonHelp(ShopMenu* self) {
+    if (self->current->help != 0) {
+        gDialogTask->dialog.kind = 2;
+        self->Queue(self->current->help | 0x20000000, 0, 0);
+    }
+}
+#else
 extern "C" {
 void StartScreenFadeBetweenColors(s32, void*, void*, s32, s32, f32);
 u8 IsScreenFading(s32);
@@ -86,7 +139,71 @@ void* ShowRegisterButtonHelp(void* self) {
     }
     return value;
 }
+#endif
 
+#ifdef AWL_HOST
+}
+#include "wlp1/OrderPrices.h"
+
+namespace OrderChoices {
+void InventorySlot::SetDepth(f32 z) {
+    price.SetDepth(z);
+    depth = z;
+    background.SetDepth(z);
+    overlay.SetDepth(z);
+    caption.SetDepth(z);
+}
+
+bool InventorySlot::Register(TaskManager* tasks) {
+    if (occupied) price.Register(tasks);
+    background.Register(tasks);
+    bool result = overlay.Register(tasks);
+    return occupied ? caption.Register(tasks) : result;
+}
+
+void ItemPriceSlot::SetDepth(f32 z) {
+    picture.SetDepth(z);
+    badge.SetDepth(z);
+    InventorySlot::SetDepth(z);
+}
+
+bool ItemPriceSlot::Register(TaskManager* tasks) {
+    if (occupied) {
+        picture.Register(tasks);
+        badge.Register(tasks);
+    }
+    return InventorySlot::Register(tasks);
+}
+
+void TextPriceSlot::SetDepth(f32 z) {
+    picture.SetDepth(z);
+    name.SetDepth(z);
+    InventorySlot::SetDepth(z);
+}
+
+bool TextPriceSlot::Register(TaskManager* tasks) {
+    if (occupied) {
+        picture.Register(tasks);
+        name.Register(tasks);
+    }
+    return InventorySlot::Register(tasks);
+}
+
+void ModelPriceSlot::SetDepth(f32 z) {
+    model.SetDepth(z);
+    name.SetDepth(z);
+    InventorySlot::SetDepth(z);
+}
+
+bool ModelPriceSlot::Register(TaskManager* tasks) {
+    if (occupied) {
+        model.Register(tasks);
+        name.Register(tasks);
+    }
+    return InventorySlot::Register(tasks);
+}
+} // namespace OrderChoices
+#else
 s32 SetInventorySlotDepth(u8* self, f32 farg0) {
     Field<f32>(self, 0x34C) = farg0;
     reinterpret_cast<Method0<0x4, 0x10, s32>*>(self + 4)->Invoke();
@@ -235,3 +352,4 @@ s32 SetAlternatePriceSlotVisible(u8* self, s32 arg1) {
     return value;
 }
 }
+#endif

@@ -1,3 +1,4 @@
+#ifndef AWL_HOST
 #include "dolphin/types.h"
 
 struct LetterSprite {
@@ -47,3 +48,4 @@ void RefreshNameEntryLetterSlots(NameLetters* self) {
     }
 }
 }
+#endif

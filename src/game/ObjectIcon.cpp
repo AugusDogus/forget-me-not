@@ -9,6 +9,12 @@
 #include "game/Memory.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/FieldActor.h"
+#include "game/ObjectPool.h"
+#include "game/Scene.h"
+#include "sdk/boot.h"
+#else
 struct TargetId {
     s32 kind;
     s32 index;
@@ -38,6 +44,7 @@ struct PositionedActor : ActorLink<0>, ActorLink<1>, ActorLink<2> {
     PositionedActor(s32 id, s32 type, s32 group);
     virtual ~PositionedActor();
 };
+#endif
 
 static const u32 iconCapacity = 10;
 
@@ -53,6 +60,9 @@ struct IconStack {
     void Push(u32 id);
 };
 
+#ifdef AWL_HOST
+typedef ObjectPool IconPool;
+#else
 struct IconPool {
     IconPool();
     virtual ~IconPool();
@@ -68,6 +78,7 @@ struct IconPool {
     u16 head, tail;
     u8 field16[0x20 - 0x16];
 };
+#endif
 
 static IconStack iconIds;
 static IconPool iconPool;
@@ -85,10 +96,12 @@ struct IconList : ListNode<IconBase> {
 struct IconManager;
 IconManager* gIconManager;
 
+#ifndef AWL_HOST
 extern "C" {
 extern void* gSceneController;
 void RegisterScheduledTask(TaskManager*, TaskLinks*, u32);
 }
+#endif
 
 struct IconManager : PositionedActor, Singleton<IconManager, &gIconManager> {
     IconList icons;
@@ -98,7 +111,11 @@ struct IconManager : PositionedActor, Singleton<IconManager, &gIconManager> {
 
     IconManager();
     virtual ~IconManager();
+#ifdef AWL_HOST
+    virtual s32 Receive(ItemMessage*);
+#else
     virtual s32 Category();
+#endif
 
     void Load();
     void Release();
@@ -159,6 +176,17 @@ struct ObjectIcon : IconBase, TaskLinks {
     virtual s32 EndUpdate(u32);
     virtual s32 Tick(u32);
     virtual s32 Draw(u32);
+#ifdef AWL_HOST
+    virtual s32 Receive(ItemMessage*);
+
+    static void* operator new(size_t, const char*, s32) throw() {
+        return AllocateRingBufferSlot(&iconPool);
+    }
+
+    static void operator delete(void* memory) {
+        FreeRingBufferSlot(&iconPool, static_cast<u8*>(memory));
+    }
+#else
     virtual s32 Category();
 
     static void* operator new(size_t, const char* file, s32 line) {
@@ -168,10 +196,15 @@ struct ObjectIcon : IconBase, TaskLinks {
     static void operator delete(void* memory) {
         iconPool.Free(memory);
     }
+#endif
 };
 
 IconManager::IconManager() : PositionedActor(0x13C, 7, 0), Singleton(this) {
+#ifdef AWL_HOST
+    InitializeRingBuffer(&iconPool, NULL, iconCapacity, sizeof(ObjectIcon), NULL);
+#else
     iconPool.Init(NULL, iconCapacity, sizeof(ObjectIcon), NULL);
+#endif
     iconIds.Init();
     for (u32 i = 0; i < iconCapacity; ++i) {
         iconIds.Push(i + 0x7A8);
@@ -180,10 +213,24 @@ IconManager::IconManager() : PositionedActor(0x13C, 7, 0), Singleton(this) {
 }
 
 IconManager::~IconManager() {
+#ifdef AWL_HOST
+    ReleaseRingBufferStorage(&iconPool);
+#else
     iconPool.Release();
+#endif
     iconIds.Release();
     Release();
 }
+
+#ifdef AWL_HOST
+void AwlCreateIconManager(const char* file, int line) {
+    new (file, line) IconManager;
+}
+
+void AwlDestroyIconManager() {
+    delete gIconManager;
+}
+#endif
 
 void IconManager::Load() {
     header = static_cast<AgcHeader*>(gFiles->Load("icon.agc"));
@@ -199,15 +246,27 @@ void IconManager::Release() {
 }
 
 void IconManager::Create(s32 kind, const Vec* point, bool sound, f32 height, f32 duration) {
+#ifdef AWL_HOST
+    Create(kind, gSceneController->currentMode, point, sound, height, duration);
+#else
     Create(kind, Field<s32>(gSceneController, 0x68), point, sound, height, duration);
+#endif
 }
 
 void IconManager::Create(s32 kind, s32 room, const Vec* point, bool sound, f32 height,
                          f32 duration) {
+#ifdef AWL_HOST
+    if (kind != 12 && room == gSceneController->currentMode) {
+        ObjectIcon* task = new ("ObjectIcon.cpp", 96) ObjectIcon(kind, point, sound, height, duration);
+        if (task) {
+            gTasks->Scheduler::Schedule(task, 0xD000);
+        }
+#else
     if (kind != 12 && room == Field<s32>(gSceneController, 0x68)) {
         TaskLinks* task =
             new ("ObjectIcon.cpp", 96) ObjectIcon(kind, point, sound, height, duration);
         RegisterScheduledTask(gTasks, task, 0xD000);
+#endif
     }
 }
 
@@ -309,7 +368,11 @@ s32 ObjectIcon::Draw(u32) {
     return 0;
 }
 
+#ifdef AWL_HOST
+s32 ObjectIcon::Receive(ItemMessage*) {
+#else
 s32 ObjectIcon::Category() {
+#endif
     return 3;
 }
 
@@ -317,7 +380,11 @@ s32 ObjectIcon::EndUpdate(u32) {
     return 0;
 }
 
+#ifdef AWL_HOST
+s32 IconManager::Receive(ItemMessage*) {
+#else
 s32 IconManager::Category() {
+#endif
     return 3;
 }
 

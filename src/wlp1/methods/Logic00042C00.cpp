@@ -5,8 +5,14 @@
 #include "game/ReportRecord.h"
 #include "wlp1/SaveSlot.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
+
 extern "C" {
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 void* memcpy(void*, const void*, size_t);
 
 void RestoreSaveSlotClock(const SaveDataManager* self, s32 slot) {
@@ -16,9 +22,13 @@ void RestoreSaveSlotClock(const SaveDataManager* self, s32 slot) {
 }
 
 void TransferSavedReportTotal(SaveDataManager* manager) {
+#ifdef AWL_HOST
+    SerializeDigAttempts(&gSaveGame->report, manager);
+#else
     u8* save = gSaveGame;
     SaveStream* stream = manager;
     SerializeDigAttempts(&Field<ReportRecord>(save, 0x14C04), stream);
+#endif
 }
 
 extern BOOL movieReadPending;

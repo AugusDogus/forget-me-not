@@ -5,6 +5,7 @@
 #include "game/TaskCallbacks.inl"
 #include "game/states/GuideStates.h"
 
+#ifndef AWL_HOST
 struct OrbitView {
     OrbitView();
     CameraPreset settings;
@@ -24,54 +25,8 @@ struct OrbitView {
     }
 };
 
-struct ViewSnapshot {
-    Vec position;
-    Vec target;
-    Vec rotation;
-    Vec orbit;
-    f32 distance;
-
-    Vec Rotation(f32 yaw) const {
-        Vec value = {rotation.x, yaw, rotation.z};
-        return value;
-    }
-};
-
-struct FieldView;
-extern FieldView* gFieldView;
-
-struct FieldView : OrbitView, Task, Singleton<FieldView, &gFieldView> {
-    FieldView();
-    virtual ~FieldView();
-    s32 BeginUpdate(u32 events);
-
-    s32 Tick(u32 events) {
-        return 0;
-    }
-
-    s32 EndUpdate(u32 events) {
-        return 0;
-    }
-
-    s32 LateUpdate(u32 events);
-    s32 Draw(u32 events);
-
-    s32 state;
-    u32 yawTimer;
-    f32 targetYaw;
-    f32 startYaw;
-    u8 data114[8];
-    Vec from;
-    Vec to;
-    s32 timer;
-    s32 duration;
-    ViewSnapshot snapshot;
-    bool saved;
-    Vec normal;
-    f32 pointPlane;
-    f32 cameraPlane;
-    bool inFront;
-};
+#endif
+#include "game/FieldView.h"
 
 CameraPreset guideCamera = {
     {0.0f, 0.0f, 0.0f},
@@ -106,7 +61,11 @@ FieldView::FieldView() : Singleton<FieldView, &gFieldView>(this), state(0), save
 }
 
 extern "C" s32 BeginFieldCameraUpdate(FieldView* camera) {
+#ifdef AWL_HOST
+    (camera->*guideStatesTable[camera->state].handlers[1])(NULL);
+#else
     (camera->*lbl_802AB9F0[camera->state].handlers[1])();
+#endif
     gTasks->UpdateQueue::Register(camera, 1);
     gTasks->DrawQueue::Register(camera, 1);
     return 0;
@@ -218,3 +177,21 @@ void RotateFieldCameraFromStick(FieldView* camera) {
 }
 
 FieldView::~FieldView() {}
+
+#ifdef AWL_HOST
+#include "game/Memory.h"
+#include "sdk/lighting.h"
+#include "sdk/modules.h"
+
+extern "C" const CameraPreset* AwlFieldViewSettings() {
+    return &gFieldView->settings;
+}
+
+extern "C" const OrbitView* AwlFieldOrbitView() { return gFieldView; }
+
+extern "C" Task* AwlCreateFieldView(const char* source, int line, CameraPreset* preset) {
+    FieldView* view = new (source, line) FieldView;
+    *preset = view->settings;
+    return view;
+}
+#endif

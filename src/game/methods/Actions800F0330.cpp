@@ -9,9 +9,19 @@ struct MessageFormat;
 
 struct MeasureMessage : Message {
     u32 size;
+#ifdef AWL_HOST
+    struct MenuFormatter* format;
+#else
     MessageFormat* format;
+#endif
 };
 
+#ifdef AWL_HOST
+#include "game/IconGauge.h"
+#include "game/ListMenu.h"
+#include "game/RucksackWindow.h"
+#include "game/MapMenu.h"
+#else
 struct MenuDialog {
     virtual ~MenuDialog();
     s32 previous;
@@ -27,6 +37,7 @@ struct MenuTransition {
     s32 current, next, state;
     s32 field0C, field10, field14;
 };
+#endif
 
 static inline void CopyPosition(Point* output, Point& position) {
     output->x = position.x;
@@ -42,7 +53,9 @@ void DrawConsoleItem(ConsoleItem*);
 void UpdateMenuArrowAnimation(void*);
 void UpdateModelPreviewActors(void*);
 void ReleaseMenuDateLabels();
+#ifndef AWL_HOST
 u32 MeasureFormattedMessageBytes(MessageFormat*, const u8*);
+#endif
 const u8* GetItemName(s32);
 const u8* GetFarmCropName(u32);
 bool TryOpenDialogueWindow(DialogWindow*, s32, s32, u32, s32, s32, u8, void (*)(u32));
@@ -58,28 +71,50 @@ extern TexturePalette* rucksackTextures;
 extern AgcHeader* mapMenuAgcHeader;
 extern TexturePalette* mapMenuTexturePalette;
 
+#ifdef AWL_HOST
+void GetMenuLabelPosition(MenuTextLabel* label, Point* output) {
+    CopyPosition(output, label->position);
+}
+#else
 void GetMenuLabelPosition(ConsoleElement* label, Point* output) {
     CopyPosition(output, Field<Point>(label, 8));
 }
+#endif
 
 void DrawConsoleItemIcon(ConsoleItem* item) {
     DrawConsoleItem(item);
 }
 
+#ifdef AWL_HOST
+void GetIconGaugePosition(IconGauge* gauge, Point* output) {
+    CopyPosition(output, gauge->position);
+}
+#else
 void GetIconGaugePosition(ConsoleElement* gauge, Point* output) {
     CopyPosition(output, Field<Point>(gauge, 8));
 }
+#endif
 
+#ifdef AWL_HOST
+void GetListMenuPosition(ListMenu* menu, Point* output) {
+    menu->GetPosition(output);
+}
+#else
 void GetListMenuPosition(ConsoleElement* menu, Point* output) {
     CopyPosition(output, Field<Point>(menu, 0x2A4));
 }
+#endif
 
 void GetSpinnerPosition(ConsoleElement* spinner, Point* output) {
     CopyPosition(output, Field<Point>(spinner, 8));
 }
 
 void GetNumberPickerPosition(ConsoleElement* picker, Point* output) {
+#ifdef AWL_HOST
+    picker->GetPosition(output);
+#else
     CopyPosition(output, Field<Point>(picker, 0x514));
+#endif
 }
 
 void GetMenuTabPosition(ConsoleElement* tab, Point* output) {
@@ -123,10 +158,17 @@ void GetConsoleItemPosition(ConsoleItem* item, Point* output) {
 }
 
 void QueueMenuDialog(MenuDialog* dialog, s32 type, s32 message, s32 value) {
+#ifdef AWL_HOST
+    dialog->request.type = type;
+    dialog->request.message = message;
+    dialog->request.value = value;
+    dialog->request.pending = true;
+#else
     dialog->type = type;
     dialog->message = message;
     dialog->value = value;
     dialog->pending = true;
+#endif
 }
 
 void CancelMenuDialog(MenuDialog* dialog) {
@@ -139,12 +181,19 @@ void ShowMenuDialog(MenuDialog* dialog, s32 message, u8 flags, s32 mode, s32 y) 
     dialog->mode = mode;
 }
 
+#ifdef AWL_HOST
+bool PollRucksackMenuResult(RucksackMenu* menu, MenuTransition* result) {
+    if (result) *result = menu->transition;
+    return menu->closing;
+}
+#else
 bool PollRucksackMenuResult(void* menu, MenuTransition* result) {
     if (result) {
         *result = Field<MenuTransition>(menu, 0x549C);
     }
     return Field<bool>(menu, 0x5498);
 }
+#endif
 
 u32 GetRucksackPageCount(void* menu) {
     return (GetRucksackPageCapacity(Field<Rucksack*>(menu, 0x547C), Field<u32>(menu, 0x548C)) + 24) / 25;
@@ -183,6 +232,16 @@ void ReleaseMapMenuResources() {
     ReleaseAlternateMenuGraphics();
 }
 
+#ifdef AWL_HOST
+bool PollMapMenuResult(MapMenu* menu, MenuTransition* result) {
+    if (result) *result = menu->transition;
+    return menu->finished;
+}
+
+void UpdateMapCursorAnimation(MapMenu* menu) {
+    UpdateConsoleItemAnimation(&menu->cursor);
+}
+#else
 bool PollMapMenuResult(void* menu, MenuTransition* result) {
     if (result) {
         *result = Field<MenuTransition>(menu, 0xD24);
@@ -193,6 +252,7 @@ bool PollMapMenuResult(void* menu, MenuTransition* result) {
 void UpdateMapCursorAnimation(void* menu) {
     UpdateConsoleItemAnimation(&Field<ConsoleItem>(menu, 0x1A4));
 }
+#endif
 
 bool MeasureLiteralMessageToken(MeasureMessage* reader, const u8* token) {
     reader->size += GetMessageTokenLength(reader, token);

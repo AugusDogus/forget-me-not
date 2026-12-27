@@ -1,5 +1,6 @@
 #include "game/Field.h"
 
+#ifndef AWL_HOST
 struct ActionArgs {
     s32 type;
     u8 payload[0x14];
@@ -21,3 +22,4 @@ s32 RestoreResidentMotionAfterOverride(u8* self) {
     return 1;
 }
 }
+#endif

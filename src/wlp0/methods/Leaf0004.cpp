@@ -1,8 +1,15 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "game/RoomObjects.h"
+#endif
 
 extern "C" {
 
+#ifdef AWL_HOST
+GplResource* GetRoomGplResource(const RoomObject* self) { return self->resource; }
+#else
 u32 GetRoomGplResource(const void* self) { return Field<u32>(self, 0x8C); }
+#endif
 
 s32 TickDefaultMinigameTask() { return 0; }
 

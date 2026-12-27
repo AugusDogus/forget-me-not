@@ -1,20 +1,29 @@
 #include "game/Field.h"
 #include "game/State.h"
 
-struct AnimalController;
+#ifdef AWL_HOST
+#include "game/RideAnimal.h"
+#else
+struct RideAnimal;
+typedef StateEvent AnimalMessage;
 struct AnimalAction;
 struct AnimationLookup {};
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 s32 SelectPlayerActionMotion(const AnimationLookup*, s32, s32, s32, s32, s32, s32);
-void SetHorseState(AnimalController*, s32);
-void AdvanceHorseState(AnimalController*);
-void PlayHorseAction(AnimalController*, const AnimalAction*);
+#endif
+void SetHorseState(RideAnimal*, s32);
+void AdvanceHorseState(RideAnimal*);
+void PlayHorseAction(RideAnimal*, const AnimalAction*);
+#ifndef AWL_HOST
 void ChangeMotionSequence(void*, s32);
 extern AnimationLookup lbl_80349144;
 extern void* gRuntimeState;
+#endif
 
-s32 AdvanceHorseTalkOrItemAction(AnimalController* horse, StateEvent* event) {
+s32 AdvanceHorseTalkOrItemAction(RideAnimal* horse, AnimalMessage* event) {
     if (event->kind != 0x1C) {
         return 3;
     }
@@ -22,7 +31,7 @@ s32 AdvanceHorseTalkOrItemAction(AnimalController* horse, StateEvent* event) {
     return 0;
 }
 
-s32 AdvanceHorseCareAction(AnimalController* horse, StateEvent* event) {
+s32 AdvanceHorseCareAction(RideAnimal* horse, AnimalMessage* event) {
     if (event->kind != 0x1C) {
         return 3;
     }
@@ -30,7 +39,7 @@ s32 AdvanceHorseCareAction(AnimalController* horse, StateEvent* event) {
     return 1;
 }
 
-s32 FinishHorseMount(AnimalController* horse, StateEvent* event) {
+s32 FinishHorseMount(RideAnimal* horse, AnimalMessage* event) {
     if (event->kind != 0x1C) {
         return 3;
     }
@@ -38,7 +47,7 @@ s32 FinishHorseMount(AnimalController* horse, StateEvent* event) {
     return 1;
 }
 
-s32 FinishHorseDismount(AnimalController* horse, StateEvent* event) {
+s32 FinishHorseDismount(RideAnimal* horse, AnimalMessage* event) {
     if (event->kind != 0x1C) {
         return 3;
     }
@@ -46,11 +55,16 @@ s32 FinishHorseDismount(AnimalController* horse, StateEvent* event) {
     return 1;
 }
 
-void StartMountedHorseReaction(AnimalController* horse) {
+void StartMountedHorseReaction(RideAnimal* horse) {
+#ifdef AWL_HOST
+    PlayHorseAction(horse, &horse->action);
+    horse->SetRiderMotion(78);
+#else
     PlayHorseAction(horse, &Field<AnimalAction>(horse, 0x204));
     void* rider = gRuntimeState;
     AnimationLookup lookup = lbl_80349144;
     ChangeMotionSequence(Field<void*>(rider, 0x3E8),
                          SelectPlayerActionMotion(&lookup, 78, 53, 0, 0, 4, 0));
+#endif
 }
 }

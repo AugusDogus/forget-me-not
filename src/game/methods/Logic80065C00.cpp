@@ -1,9 +1,15 @@
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentTarget.h"
+typedef ResidentPlaybackMode ActionData;
+#else
 struct ActionData {
     s32 kind;
     s32 values[3];
 };
+
+#endif
 
 struct ActionTarget {
     s16 id;
@@ -69,6 +75,33 @@ void* ReplaceResidentAction(s32, void*, void*, void*);
 
 extern "C" const PairData defaultResidentActionPair;
 
+#ifdef AWL_HOST
+extern "C" bool AdvanceResidentTargetInteraction(ResidentTargetCheck* self, u32) {
+    Resident* actor = self->resident;
+    switch (self->state) {
+    case ResidentTargetCheck::Accepted: {
+        ActionArgs args;
+        args.type = 1;
+        args.target.id = self->target.id;
+        args.target.flags = self->target.flags;
+        args.target.data = self->target.motion;
+        ReplaceResidentAction(7, actor->mainStorage, actor, &args);
+        return true;
+    }
+    case ResidentTargetCheck::Rejected:
+        if (self->target.flags & 2) {
+            PairData next = {{1, 1}};
+            ActionArgs args(next);
+            ReplaceResidentAction(10, actor->mainStorage, actor, &args);
+        } else {
+            ActionArgs args;
+            ReplaceResidentAction(15, actor->mainStorage, actor, &args);
+        }
+        return true;
+    default: return false;
+    }
+}
+#else
 extern "C" s32 AdvanceResidentTargetInteraction(void* self) {
     switch (Field<s32>(self, 0x20)) {
     case 1: {
@@ -95,3 +128,4 @@ extern "C" s32 AdvanceResidentTargetInteraction(void* self) {
         return 0;
     }
 }
+#endif

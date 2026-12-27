@@ -2,6 +2,37 @@
 #include "game/Random.h"
 #include "game/RoomActors.h"
 
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+#include "game/ResidentSequence.h"
+#include "game/ResidentTarget.h"
+
+struct ActionArgs {
+    s32 type;
+    ResidentTarget target;
+};
+
+extern "C" {
+void* ReplaceResidentAction(s32, void*, void*, void*);
+s32 ResolveActorSlot(s32);
+extern const ResidentPlaybackMode defaultResidentActionData;
+
+s32 HandleResidentTargetActionEvent(ResidentTargetAction* self, const FieldStateEvent& event) {
+    if (event.kind == 6) {
+        Resident* actor = self->resident;
+        const s32 target = ResolveActorSlot(event.field00);
+        if (target < 0 || target >= 65) return 3;
+        ActionArgs args = {1, {static_cast<s16>(target), static_cast<u8>((self->target.flags & 3) | 12),
+                               defaultResidentActionData}};
+        void* storage = (args.target.flags & 1) ? actor->secondaryStorage : actor->mainStorage;
+        ReplaceResidentAction(7, storage, actor, &args);
+        return 0;
+    }
+    if (event.kind == 28 && event.data == 0x10000000) return self->active ? 1 : 3;
+    return HandleResidentTargetEvent(self, event, (self->target.flags & 2) != 0);
+}
+}
+#else
 struct ActionData {
     s32 kind;
     s32 values[3];
@@ -151,3 +182,4 @@ extern "C" s32 HandleResidentTargetActionEvent(void* self, const ActionEvent& ev
     }
     return 3;
 }
+#endif

@@ -1,6 +1,12 @@
 #include "game/WorldLighting.h"
+#ifdef AWL_HOST
+#include <new>
+#endif
 
 extern "C" LightAnimation* ConstructLightAnimation(LightAnimation* animation) {
+#ifdef AWL_HOST
+    return new (animation) LightAnimation;
+#else
     // Each track gets its start time only when playback begins.
     const LightCurve defaults;
     animation->color.data = defaults.data;
@@ -28,6 +34,7 @@ extern "C" LightAnimation* ConstructLightAnimation(LightAnimation* animation) {
     animation->rotation.time = defaults.time;
     animation->rotation.speed = defaults.speed;
     return animation;
+#endif
 }
 
 #include "game/CharacterArchive.h"

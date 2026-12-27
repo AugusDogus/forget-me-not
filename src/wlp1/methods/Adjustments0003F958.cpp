@@ -1,3 +1,22 @@
+#ifdef AWL_HOST
+#include "game/Task.h"
+
+extern "C" void ConfigureDreamBeginFrameBlocks() {
+    gTasks->blocked.Clear();
+    gTasks->Block(0x1000);
+    for (u32 group = 0x4000; group <= 0xD000; group += 0x1000) {
+        gTasks->Block(group);
+    }
+}
+
+extern "C" void ConfigureDreamEndFrameBlocks() {
+    gTasks->blocked.Clear();
+    const u32 priorities[] = {1, 0x2000, 0x3000, 0x5000, 0xE000, 0xE001, 0x10000};
+    for (u32 priority : priorities) {
+        gTasks->Block(priority);
+    }
+}
+#else
 #include "game/Field.h"
 
 extern "C" {
@@ -37,3 +56,4 @@ void ConfigureDreamEndFrameBlocks() {
     BlockTaskPriorityGroup(value, 0x10000);
 }
 }
+#endif

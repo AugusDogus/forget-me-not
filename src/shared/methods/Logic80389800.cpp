@@ -3,6 +3,12 @@
 #include "game/Storage.h"
 #include "wlp0/states/MiniObjectFacility.h"
 
+#ifdef AWL_HOST
+#include "game/FacilitySupplies.h"
+#include "game/QuantityMenu.h"
+
+extern "C" {
+#else
 struct SupplyInventory {
     u8 data[0x50];
     Rucksack pack;
@@ -51,11 +57,22 @@ static inline s32 SupplyItem(s32 selection) {
 static inline Rucksack& GetRucksack() {
     return gSaveGame->pack;
 }
+#endif
 
 extern const char lbl_1_data_7A28[];
 extern const f32 lbl_8034AF5C;
 extern const f32 lbl_8034AF60;
 
+#ifdef AWL_HOST
+bool TryOpenQuantityMenu(QuantityMenu*, s32, s32, s32, s8, f32, f32);
+
+s32 OpenMiniSupplyQuantityMenu(MiniObjectFacility* self) {
+    const s32 available = SupplyCount(self->menu->result);
+    const s32 space = 99 - gSaveGame->rucksack.Quantity(SelectedSupply(self));
+    const s32 limit = available < space ? available : space;
+    self->quantity = new (lbl_1_data_7A28, 3013) QuantityMenu;
+    return TryOpenQuantityMenu(self->quantity, limit, limit, 1, 1, lbl_8034AF5C, lbl_8034AF60);
+#else
 struct QuantitySelector {
     QuantitySelector();
     virtual ~QuantitySelector();
@@ -83,5 +100,6 @@ s32 OpenMiniSupplyQuantityMenu(SupplyFacility* self) {
 
     self->selector = new (lbl_1_data_7A28, 3013) QuantitySelector;
     return TryOpenQuantityMenu(self->selector, initial, limit, 1, 1, lbl_8034AF5C, lbl_8034AF60);
+#endif
 }
 }

@@ -3,7 +3,12 @@
 
 #include "game/State.h"
 
+#ifdef AWL_HOST
+#include "game/Task.h"
+struct States801048C4 : StateObject<sizeof(TaskLinks)> {
+#else
 struct States801048C4 : StateObject<0x48> {
+#endif
     s32 fn_801023D4();
     s32 fn_801023D8();
     s32 BeginDialogueWindowOpening();

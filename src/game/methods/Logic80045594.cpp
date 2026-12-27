@@ -24,7 +24,7 @@ ActionChoices::ActionChoices(s32 room, const Vec* position, const Vec* facing, s
 }
 
 ActionChoices::ActionChoices(s32 room, const Vec* position, const Vec* facing, s32 special,
-                             s32 kind, s32 index, s32 mode, ActorId carried)
+                             s32 kind, s32 index, s32 mode, CarriedActorId carried)
     : room(room), position(*position), facing(*facing), id(kind, index), mode(mode), item(0),
       carried(carried) {
     s32 source, target;
@@ -48,6 +48,6 @@ ActionChoices::ActionChoices(s32 room, const Vec* position, const Vec* facing, s
     }
 }
 
-TargetEvent::TargetEvent(s32 to, s32 from, s32 kind, s32 data, s32 item)
+TargetEvent::TargetEvent(s32 to, s32 from, s32 kind, saddr data, s32 item)
     : sender(from), kind(kind), data(data), item(item), target(to), type(-1), area(-1), room(0),
       position(origin), radius(0.0f) {}

@@ -4,6 +4,13 @@
 #include "wlp2/states/RoomObjectFacility.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/QuantityMenu.h"
+#include "game/RecordPlayer.h"
+#include "game/SaveGame.h"
+struct SceneController;
+struct ScreenFade;
+#else
 struct TrackSelection {
     u32 field00;
     s32 index;
@@ -22,10 +29,18 @@ struct ScreenFade;
 struct QuantityMenu {
     virtual ~QuantityMenu();
 };
+#endif
 
 extern "C" {
+#ifdef AWL_HOST
+void AwlReleaseTelevisionTasks(void* self);
+#endif
 void SendRoomFacilityEvent(void*, s32, s32);
+#ifdef AWL_HOST
+void StartEggIncubation(EggIncubator*);
+#else
 s32 StartEggIncubation(u8*);
+#endif
 s32 GetQuantityMenuValue(const QuantityMenu*);
 bool IsQuantityMenuIdle(const QuantityMenu*);
 void RequestSceneChange(SceneController*, int, bool);
@@ -35,8 +50,10 @@ extern const FacilityConfig lbl_3_rodata_175C[];
 extern u32 lbl_3_rodata_1904;
 extern ScreenFade* gScreenEffectsAlias;
 extern void* gDialogTask;
+#ifndef AWL_HOST
 extern u8* gSaveGame;
 extern RecordPlayer* gRecordPlayer;
+#endif
 extern SceneController* gSceneController;
 
 s32 EndRoomFacilityUpdate(RoomObjectFacility* self, StateEvent* event) {
@@ -48,7 +65,7 @@ s32 HandleRoomFacilityEvent(RoomObjectFacility* self, StateEvent* event) {
 }
 
 s32 AdvanceRoomFacilityDialogue(RoomObjectFacility* self) {
-    if (Field<s32>(gDialogTask, 0x48) != 0) {
+    if (FacilityDialogueBusy(gDialogTask)) {
         return 0;
     }
     ++self->state;
@@ -64,8 +81,8 @@ static inline u8 IsReady(FacilityActor* actor) {
 }
 
 s32 DispatchRoomFacilityAfterAnimation(RoomObjectFacility* self) {
-    if (IsReady(Field<FacilityActor*>(self, 0xFC))) {
-        const FacilityConfig* config = &lbl_3_rodata_175C[Field<s32>(self, 0xD0)];
+    if (IsReady(FACILITY_ACTOR(self))) {
+        const FacilityConfig* config = &lbl_3_rodata_175C[FACILITY_KIND(self)];
         switch (config->kind) {
         case 1:
             self->state = 6;
@@ -88,7 +105,7 @@ s32 DispatchRoomFacilityAfterAnimation(RoomObjectFacility* self) {
 }
 
 s32 AdvanceRoomSleepDialogue(RoomObjectFacility* self) {
-    if (Field<s32>(gDialogTask, 0x48) != 0) {
+    if (FacilityDialogueBusy(gDialogTask)) {
         return 0;
     }
     ++self->state;
@@ -106,12 +123,16 @@ s32 AwaitRoomTelevisionEntryFade(RoomObjectFacility* self) {
 
 s32 ReleaseRoomTelevisionTasks(RoomObjectFacility* self) {
     if (!IsScreenFading(gScreenEffectsAlias)) {
+#ifdef AWL_HOST
+        AwlReleaseTelevisionTasks(self);
+#else
         Polymorphic<0x10>*& television = Field<Polymorphic<0x10>*>(self, 0xD8);
         delete television;
         television = NULL;
         Polymorphic<0x10>*& view = Field<Polymorphic<0x10>*>(self, 0xDC);
         delete view;
         view = NULL;
+#endif
         u32 to = lbl_3_rodata_1904;
         StartScreenFadeToColor(gScreenEffectsAlias, &to, 0.25f, false, false);
         ++self->state;
@@ -121,7 +142,7 @@ s32 ReleaseRoomTelevisionTasks(RoomObjectFacility* self) {
 }
 
 s32 FinishRoomChildScheduleMessage(RoomObjectFacility* self) {
-    if (Field<s32>(gDialogTask, 0x48) != 0) {
+    if (FacilityDialogueBusy(gDialogTask)) {
         return 0;
     }
     self->state = 0x12;
@@ -130,10 +151,10 @@ s32 FinishRoomChildScheduleMessage(RoomObjectFacility* self) {
 }
 
 s32 HandleRoomScheduleEventReply(RoomObjectFacility* self) {
-    if (Field<s32>(gDialogTask, 0x48) != 0) {
+    if (FacilityDialogueBusy(gDialogTask)) {
         return 0;
     }
-    switch (Field<s32>(gDialogTask, 0x1C0)) {
+    switch (FacilityAnswer(gDialogTask)) {
     case 0:
         ++self->state;
         (self->*roomObjectFacilityTable[self->state].enter)();
@@ -148,7 +169,7 @@ s32 HandleRoomScheduleEventReply(RoomObjectFacility* self) {
 }
 
 s32 FinishRoomScheduleEventMessage(RoomObjectFacility* self) {
-    if (Field<s32>(gDialogTask, 0x48) != 0) {
+    if (FacilityDialogueBusy(gDialogTask)) {
         return 0;
     }
     self->state = 0x12;
@@ -163,7 +184,7 @@ s32 ResetRoomItemBoxState(RoomObjectFacility* self) {
 }
 
 s32 WaitForRoomItemBoxDialogue(RoomObjectFacility* self) {
-    if (Field<s32>(gDialogTask, 0x48) != 0) {
+    if (FacilityDialogueBusy(gDialogTask)) {
         return 0;
     }
     ++self->state;
@@ -179,7 +200,7 @@ s32 RequestRoomRecordReturn(RoomObjectFacility* self) {
 }
 
 s32 WaitForRoomIncubationMessage(RoomObjectFacility* self) {
-    if (Field<s32>(gDialogTask, 0x48) != 0) {
+    if (FacilityDialogueBusy(gDialogTask)) {
         return 0;
     }
     ++self->state;
@@ -188,7 +209,7 @@ s32 WaitForRoomIncubationMessage(RoomObjectFacility* self) {
 }
 
 s32 PollRoomSupplyQuantityPrompt(RoomObjectFacility* self) {
-    if (Field<s32>(gDialogTask, 0x48) != 0) {
+    if (FacilityDialogueBusy(gDialogTask)) {
         return 0;
     }
     ++self->state;
@@ -197,14 +218,14 @@ s32 PollRoomSupplyQuantityPrompt(RoomObjectFacility* self) {
 }
 
 s32 PollRoomSupplyQuantity(RoomObjectFacility* self) {
-    if (!IsQuantityMenuIdle(Field<QuantityMenu*>(self, 0xDC))) {
+    if (!IsQuantityMenuIdle(FACILITY_QUANTITY(self))) {
         return 0;
     }
-    QuantityMenu* menu = Field<QuantityMenu*>(self, 0xDC);
+    QuantityMenu* menu = FACILITY_QUANTITY(self);
     s32 quantity = menu == NULL ? -1 : GetQuantityMenuValue(menu);
     if (quantity <= 0) {
-        delete Field<QuantityMenu*>(self, 0xDC);
-        Field<QuantityMenu*>(self, 0xDC) = NULL;
+        delete FACILITY_QUANTITY(self);
+        FACILITY_QUANTITY(self) = NULL;
         self->state = 0x45;
         (self->*roomObjectFacilityTable[self->state].enter)();
         return 0;
@@ -215,11 +236,16 @@ s32 PollRoomSupplyQuantity(RoomObjectFacility* self) {
 }
 
 s32 PollRoomSupplyCapacityWarning(RoomObjectFacility* self) {
-    if (Field<s32>(gDialogTask, 0x48) != 0) {
+    if (FacilityDialogueBusy(gDialogTask)) {
         return 0;
     }
+#ifdef AWL_HOST
+    delete self->menu;
+    self->menu = NULL;
+#else
     delete Field<SupplyMenu*>(self, 0xD8);
     Field<SupplyMenu*>(self, 0xD8) = NULL;
+#endif
     self->state = 0x4A;
     (self->*roomObjectFacilityTable[self->state].enter)();
     return 0;
@@ -228,15 +254,20 @@ s32 PollRoomSupplyCapacityWarning(RoomObjectFacility* self) {
 s32 HandleRoomRecordPlayerEvent(RoomObjectFacility* self, StateEvent* event) {
     switch (event->kind) {
     case 1:
-        Field<s32>(self, 0x108) = Field<s32>(event, 0xC);
+        FACILITY_ITEM(self) = FacilityItem(event);
         self->state = 0x24;
         (self->*roomObjectFacilityTable[self->state].enter)();
         break;
     case 10:
-        if (Field<s32>(event, 8) == 0) {
+        if (FacilityArgument(event) == 0) {
+#ifdef AWL_HOST
+            RecordPlayerSelection* selection = gRecordPlayer->selection;
+            if (selection->recordIndex == -1) {
+#else
             TrackSelection* selection = gRecordPlayer->selection;
             if (selection->index == -1) {
-                Field<s32>(self, 0x104) = 0xA7;
+#endif
+                FACILITY_MESSAGE(self) = 0xA7;
                 self->state = 1;
                 (self->*roomObjectFacilityTable[self->state].enter)();
             } else if (!selection->enabled) {
@@ -247,7 +278,7 @@ s32 HandleRoomRecordPlayerEvent(RoomObjectFacility* self, StateEvent* event) {
                 (self->*roomObjectFacilityTable[self->state].enter)();
             }
         } else {
-            Field<s32>(self, 0x104) = 0x1CC;
+            FACILITY_MESSAGE(self) = 0x1CC;
             self->state = 1;
             (self->*roomObjectFacilityTable[self->state].enter)();
         }
@@ -282,7 +313,11 @@ s32 StartRoomEggIncubation(RoomObjectFacility* self, StateEvent* event) {
     if (event->kind != 0x1C) {
         return 3;
     }
+#ifdef AWL_HOST
+    StartEggIncubation(&gSaveGame->incubator);
+#else
     StartEggIncubation(gSaveGame + 0x124B4);
+#endif
     ++self->state;
     (self->*roomObjectFacilityTable[self->state].enter)();
     return 0;

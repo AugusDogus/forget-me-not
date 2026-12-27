@@ -1,4 +1,10 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#include "game/ScreenEffect.h"
+#include "wlp1/Calendar.h"
+#include "wlp1/StallMenu.h"
+#endif
 
 enum MenuState {
     StartFadeIn,
@@ -19,7 +25,11 @@ struct SeedShelf;
 struct ModelPreview;
 struct StallMenu;
 struct AlarmMenu;
+#ifdef AWL_HOST
+typedef CalendarScreen CalendarMenu;
+#else
 struct CalendarMenu;
+#endif
 struct ScreenFade;
 struct SoundManager;
 
@@ -53,7 +63,11 @@ extern PackedColor lbl_2_rodata_1574;
 extern PackedColor lbl_2_rodata_157C;
 extern PackedColor lbl_2_rodata_1580;
 extern ScreenFade* gScreenEffectsAlias;
+#ifdef AWL_HOST
+extern const GXColor opaqueBlack, transparentBlack;
+#else
 extern u8* gSaveGame;
+#endif
 extern SoundManager* gSoundManager;
 
 void StartSeedShelfFadeIn(SeedShelf* self) {
@@ -90,10 +104,14 @@ ModelPreview* ConstructSeedLabel(ModelPreview* label) {
 
 extern "C" {
 void StartToolShelfFadeIn(ToolShelf* self) {
+#ifdef AWL_HOST
+    gScreenEffects->fade.Start(opaqueBlack, transparentBlack, 0.25f, false, false);
+#else
     PackedColor from, to;
     to = lbl_2_rodata_13B4;
     from = lbl_2_rodata_13B0;
     StartScreenFadeBetweenColors(gScreenEffectsAlias, from, to, 0.25f, false, false);
+#endif
     self->state = FadingIn;
 }
 
@@ -106,10 +124,14 @@ bool PollToolShelfFadeIn(ToolShelf* self) {
 }
 
 void StartToolShelfFadeOut(ToolShelf* self) {
+#ifdef AWL_HOST
+    gScreenEffects->fade.Start(transparentBlack, opaqueBlack, 0.25f, true, false);
+#else
     PackedColor from, to;
     to = lbl_2_rodata_13C0;
     from = lbl_2_rodata_13BC;
     StartScreenFadeBetweenColors(gScreenEffectsAlias, from, to, 0.25f, true, false);
+#endif
     self->state = FadingOut;
 }
 
@@ -125,10 +147,18 @@ bool PollToolShelfFadeOut(ToolShelf* self) {
 void SelectTool(ToolShelf* self, ShelfEntry*) {
     s32 slot = self->current->id - 1;
     if (IsToolRackSlotActive(self->rack, slot)) {
+#ifdef AWL_HOST
+        const PlayerStatus& player = gSaveGame->player;
+#else
         const ShelfPlayer& player = Field<ShelfPlayer>(gSaveGame, 0x11CC4);
-        if (player.heldItem == 0 && player.carried == 0) {
+#endif
+        if (player.item == 0 && player.carried == 0) {
             self->Queue(ToolShelfMenu::TakeInHand, 0, 0);
+#ifdef AWL_HOST
+        } else if (gSaveGame->rucksack.HasSpace()) {
+#else
         } else if (HasRucksackSpace(&Field<Rucksack>(gSaveGame, 0x50))) {
+#endif
             self->Queue(ToolShelfMenu::TakeInBag, 0, 0);
         } else {
             self->Queue(ToolShelfMenu::NoRoom, 0, 0);
@@ -141,6 +171,30 @@ void SelectTool(ToolShelf* self, ShelfEntry*) {
     PlaySoundEffect(gSoundManager, 3, 0);
 }
 
+#ifdef AWL_HOST
+void StartStallMenuFadeIn(BarnMenu* self) {
+    gScreenEffects->fade.Start(opaqueBlack, transparentBlack, 0.25f, false, false);
+    self->mode = FadingIn;
+}
+
+bool PollStallMenuFadeIn(BarnMenu* self) {
+    if (gScreenEffects->fade.IsFading()) return false;
+    self->mode = BeginInput;
+    return true;
+}
+
+void StartStallMenuFadeOut(BarnMenu* self) {
+    gScreenEffects->fade.Start(transparentBlack, opaqueBlack, 0.25f, true, false);
+    self->mode = FadingOut;
+}
+
+bool PollStallMenuFadeOut(BarnMenu* self) {
+    if (gScreenEffects->fade.IsFading()) return false;
+    self->finished = true;
+    self->mode = Closed;
+    return true;
+}
+#else
 void StartStallMenuFadeIn(StallMenu* self) {
     PackedColor from, to;
     to = lbl_2_rodata_1414;
@@ -174,6 +228,8 @@ bool PollStallMenuFadeOut(StallMenu* self) {
     return false;
 }
 
+#endif
+
 void StartAlarmMenuFadeIn(AlarmMenu* self) {
     PackedColor from, to;
     to = lbl_2_rodata_149C;
@@ -204,33 +260,52 @@ void StartAlarmMenuFadeOut(AlarmMenu* self) {
 }
 
 void StartCalendarFadeIn(CalendarMenu* self) {
+#ifdef AWL_HOST
+    gScreenEffects->fade.Start(opaqueBlack, transparentBlack, 0.25f, false, false);
+    self->phase = FadingIn;
+#else
     PackedColor from, to;
     to = lbl_2_rodata_1574;
     from = lbl_2_rodata_1570;
     StartScreenFadeBetweenColors(gScreenEffectsAlias, from, to, 0.25f, false, false);
     Field<MenuState>(self, 0x2EAC) = FadingIn;
+#endif
 }
 
 bool PollCalendarFadeIn(CalendarMenu* self) {
     if (!IsScreenFading(gScreenEffectsAlias)) {
+#ifdef AWL_HOST
+        self->phase = BeginInput;
+#else
         Field<MenuState>(self, 0x2EAC) = BeginInput;
+#endif
         return true;
     }
     return false;
 }
 
 void StartCalendarFadeOut(CalendarMenu* self) {
+#ifdef AWL_HOST
+    gScreenEffects->fade.Start(transparentBlack, opaqueBlack, 0.25f, true, false);
+    self->phase = FadingOut;
+#else
     PackedColor from, to;
     to = lbl_2_rodata_1580;
     from = lbl_2_rodata_157C;
     StartScreenFadeBetweenColors(gScreenEffectsAlias, from, to, 0.25f, true, false);
     Field<MenuState>(self, 0x2EAC) = FadingOut;
+#endif
 }
 
 bool PollCalendarFadeOut(CalendarMenu* self) {
     if (!IsScreenFading(gScreenEffectsAlias)) {
+#ifdef AWL_HOST
+        self->closed = true;
+        self->phase = Closed;
+#else
         Field<bool>(self, 0x2EB4) = true;
         Field<MenuState>(self, 0x2EAC) = Closed;
+#endif
         return true;
     }
     return false;

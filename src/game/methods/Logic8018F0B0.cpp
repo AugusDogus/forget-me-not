@@ -1,5 +1,36 @@
 #include "dolphin/types.h"
 
+#ifdef AWL_HOST
+#include "game/RouteSearch.h"
+
+extern "C" {
+RouteQueue* RemoveLastPathEntries(RouteQueue*, u32);
+
+const PathRecord* GetPathEntry(RouteQueue* path, u32 index) { return &path->At(index); }
+PathRecord* GetMutablePathEntry(RouteQueue* path, u32 index) { return &path->At(index); }
+const u32* GetPathNodeOffset(PathBlocks<u32>* path, u32 index) { return &path->At(index); }
+u32* GetMutablePathNodeOffset(PathBlocks<u32>* path, u32 index) { return &path->At(index); }
+
+PathRecord* CopyPathEntry(PathRecord* dest, const PathRecord* src) {
+    *dest = *src;
+    return dest;
+}
+}
+
+PathRecord PopPathEntry(RouteQueue* path) {
+    PathRecord last = path->At(path->count - 1);
+    RemoveLastPathEntries(path, 1);
+    return last;
+}
+
+extern "C" u32 FindPathEntryIndex(RouteQueue* path, const PathRecord& entry, u8 reverse) {
+    for (u32 i = 0; i < path->count; ++i) {
+        u32 index = reverse ? path->count - 1 - i : i;
+        if (path->At(index).point == entry.point) return index;
+    }
+    return path->count + 1;
+}
+#else
 extern "C" {
 void __construct_array(void*, void (*)(void*, s32), void (*)(void*, s32), s32, s32);
 void ConstructRouteLink(void*, s32);
@@ -94,6 +125,7 @@ u32 FindPathEntryIndex(const PathArray<PathEntry>* path, const PathEntry* entry,
     return path->count + 1;
 }
 }
+#endif
 
 struct PathScore {
     f32 distance;

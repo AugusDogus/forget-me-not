@@ -5,6 +5,11 @@
 #include "game/ScreenProjection.h"
 #include "game/TextureBlocks.h"
 
+#ifdef AWL_HOST
+#include "game/Agc.inl"
+#include "game/SlotDisplay.h"
+typedef SlotDisplay::Screen CommandSlots;
+#else
 struct AgcFrameData {
     u32 quadCount, quads;
     s16 x, y;
@@ -61,15 +66,21 @@ struct ConsoleItem : ConsoleElement {
     bool active, restore, repeat;
     u8 draw[0x1C];
 };
+#endif
 
 extern "C" {
 void ConfigureConsoleItem(ConsoleItem*, Agc*, u16, u16, u8, AgcFrame*);
 void SetConsoleItemScale(ConsoleItem*, const Vec*);
+#ifdef AWL_HOST
+ConsoleItem* ConfigureConsoleItemFade(ConsoleItem*, bool, s32, f32, f32, bool);
+#else
 void ConfigureConsoleItemFade(ConsoleItem*, bool, s32, f32, f32, bool);
+#endif
 void ConfigureConsoleItemScaling(ConsoleItem*, bool, s32, f32, f32, bool);
 void UpdateConsoleItemAnimation(ConsoleItem*);
 }
 
+#ifndef AWL_HOST
 struct ClockLabel : ConsoleElement {
     void SetPosition(const Point*);
     void GetPosition(Point*);
@@ -95,6 +106,7 @@ struct CommandSlots {
     bool showSelection;
     Agc* resource;
 };
+#endif
 
 extern "C" {
 void QueueMenuBlending(TaskManager*);

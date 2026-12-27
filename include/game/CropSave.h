@@ -13,7 +13,13 @@ struct CropSaveFlags : BitMask<2> {
         Copy(source);
     }
 
+#ifdef AWL_HOST
+    PriorityBit operator[](u32 index) {
+        return PriorityBit(PackedArray::operator[](index));
+    }
+#else
     PriorityBit operator[](u32 index);
+#endif
 };
 
 struct CropSlotData {
@@ -54,6 +60,10 @@ struct CropSave : SaveRecord {
         flags[index].Assign(enabled);
         return flags[index].value != 0;
     }
+
+#ifdef AWL_HOST
+    s32 FruitValue() const { return flags.Get(2) ? 2 : 0; }
+#endif
 
     s16 Seed() const {
         return seed;

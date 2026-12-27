@@ -1,0 +1,39 @@
+# Image, caller's symbol, provider. These apply to game objects only.
+* _ZdlPv AwlGameDelete
+* _ZdaPv AwlGameDeleteArray
+* __dl__FPv AwlGameDelete
+* __dla__FPv AwlGameDeleteArray
+* __nw__FUlPCcl AllocateHighArenaBlock
+* AllocateLowArenaBlock _Z8AllocatejPKci
+* _Z7ReleasePv FreeLowArenaBlock
+* ResetMemoryArena _ZN11MemoryArena5ResetEv
+* AllocateMemoryArenaBlock _ZN11MemoryArena8AllocateEjPKci
+* ReleaseMemoryArenaBlock _ZN11MemoryArena7ReleaseEPv
+* IsAddressInArenaBlock _ZN11MemoryArena8ContainsEPvPh
+* IsMemoryArenaFragmented _ZN11MemoryArena10FragmentedEv
+* lbl_802FC8C4 lowBlocks
+* lbl_802FD4FC highBlocks
+* lowMemoryArena lowArena
+
+# Direct calls recorded in the original split files outside the manifests.
+* GetCameraPosition _ZN6Camera8PositionEv
+* GetCameraView _ZNK6Camera4ViewEv
+* SetCameraView _ZN6Camera7SetViewEPA4_f
+* SetProjection__6ScreenFv _ZN6Screen13SetProjectionEv
+* GetProjection__6ScreenFv _ZN6Screen13GetProjectionEv
+* UpdateViewport__6ScreenFff _ZN6Screen14UpdateViewportEff
+* IsBusy__7DvdFileFv _ZN7DvdFile6IsBusyEv
+* ClearScreenQueue ClearScreenRequestQueue
+* DetachTaskQueueItem _ZN8ListNodeI9QueueItemE6DetachEv
+game DetachWeatherParticleNode _ZN8ListNodeI8ParticleE6DetachEv
+game InsertWeatherParticleNodeAfter _ZN8ListNodeI8ParticleE11InsertAfterEPS1_
+* SetGameFrameCallback _Z16SetFrameCallbackPFvvE
+game lbl_8024A604 awl_local_game_methods_Logic8002D128_cpp_characterPaths
+
+# Same calls as the retail save and daily shipment tables.
+game _ZN13CalendarState8TransferEPv TransferAlarmSettings
+game _ZN8Shipment5ClearEv _ZN14DailyStatement5ClearEv
+
+# Embedded draw nodes share ActorModelDraw's table and owning model pointer.
+game _ZTV12ResidentDraw _ZTV14ActorModelDraw
+game _ZTV17CharacterDrawTask _ZTV14ActorModelDraw

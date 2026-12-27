@@ -3,6 +3,12 @@
 #include "game/RoomActors.h"
 #include "game/Directions.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentRoomChange.h"
+extern "C" void RestartResidentRouteFromRoomEntry(ResidentRoomEntry* self) {
+    self->Restart();
+}
+#else
 struct RoomAction {
     u8 flags;
     s32 id;
@@ -99,3 +105,4 @@ extern "C" void RestartResidentRouteFromRoomEntry(void* self) {
     u8* resident = Field<u8*>(self, 8);
     ReplaceResidentAction(2, resident + 0x1B8, resident, &args);
 }
+#endif

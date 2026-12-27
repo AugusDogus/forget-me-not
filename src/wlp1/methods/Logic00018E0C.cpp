@@ -1,3 +1,21 @@
+#ifdef AWL_HOST
+#include "wlp1/ShopTabs.h"
+
+extern "C" void ShowOverallRegisterTab(ShopMenu* self) {
+    self->Find(32)->widget = NULL;
+    self->Find(33)->widget = NULL;
+    Register::RefreshTab(self, Register::Overall);
+}
+
+extern "C" void FormatRegisterSeasonLabels(ShopMenu* self) {
+    MenuFormatter formatter;
+    TemporaryMenuText format(GetMessageText(gMessageBank, 0x41, 0x2C));
+    for (s32 i = 0; i < 4; ++i) {
+        formatter.text[0] = GetMessageText(gMessageBank, 0x41, i);
+        formatter.Format(self->names[i], format);
+    }
+}
+#else
 #include "game/Field.h"
 #include "dolphin/types.h"
 
@@ -100,3 +118,4 @@ extern "C" void FormatRegisterSeasonLabels(InventoryLabels* self) {
     DestroyTemporaryTextBuffer(&format, -1);
     DestroyFormatter(&formatter);
 }
+#endif

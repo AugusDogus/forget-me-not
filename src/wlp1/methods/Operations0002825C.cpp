@@ -1,4 +1,9 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "wlp1/Calendar.h"
+#include "wlp1/StallMenu.h"
+#include "wlp1/ToolShelf.h"
+#endif
 
 extern "C" {
 s32 StartSeedShelfFadeIn(void*);
@@ -17,6 +22,14 @@ s32 StartToolShelfFadeOut(void*);
 u8 PollToolShelfFadeOut(void*);
 void UpdateToolShelfArrows(void*);
 void DrawToolShelfWidgets(void*);
+#ifdef AWL_HOST
+void StartStallMenuFadeIn(BarnMenu*);
+bool PollStallMenuFadeIn(BarnMenu*);
+void BeginStallMenuInput(BarnMenu*);
+void StartStallMenuFadeOut(BarnMenu*);
+bool PollStallMenuFadeOut(BarnMenu*);
+void UpdateStallMenuCursor(BarnMenu*);
+#else
 s32 StartStallMenuFadeIn(void*);
 s32 PollStallMenuFadeIn(void*);
 s32 BeginStallMenuInput(void*);
@@ -25,6 +38,7 @@ s32 StartStallMenuFadeOut(void*);
 u8 PollStallMenuFadeOut(void*);
 void UpdateStallMenuCursor(void*);
 void QueueStallMenuDraw(void*);
+#endif
 void QueueAlarmMenuDraw(void*);
 s32 StartAlarmMenuFadeIn(void*);
 s32 PollAlarmMenuFadeIn(void*);
@@ -32,6 +46,14 @@ s32 BeginAlarmMenuInput(void*);
 s32 HandleAlarmMenuInput(void*);
 s32 StartAlarmMenuFadeOut(void*);
 u8 PollAlarmMenuFadeOut(void*);
+#ifdef AWL_HOST
+void StartCalendarFadeIn(CalendarScreen*);
+bool PollCalendarFadeIn(CalendarScreen*);
+s32 UpdateCalendarInput(CalendarScreen*);
+void StartCalendarFadeOut(CalendarScreen*);
+bool PollCalendarFadeOut(CalendarScreen*);
+void QueueCalendarDraw(CalendarScreen*);
+#else
 s32 StartCalendarFadeIn(void*);
 s32 PollCalendarFadeIn(void*);
 s32 BeginCalendarInput(void*);
@@ -39,6 +61,7 @@ s32 UpdateCalendarInput(void*);
 s32 StartCalendarFadeOut(void*);
 u8 PollCalendarFadeOut(void*);
 void QueueCalendarDraw(void*);
+#endif
 
 s32 UpdateSeedShelf(void* self) {
     u32 value;
@@ -86,7 +109,11 @@ s32 UpdateToolShelf(void* self) {
 
     value2 = 1;
     UpdateToolShelfArrows(self);
+#ifdef AWL_HOST
+    value = static_cast<ToolShelf*>(self)->state;
+#else
     value = Field<u32>(self, 0x190C);
+#endif
     switch (value) {
     case 0:
         StartToolShelfFadeIn(self);
@@ -120,13 +147,24 @@ s32 UpdateToolShelf(void* self) {
     return 0;
 }
 
+#ifdef AWL_HOST
+}
+
+s32 BarnMenu::BeginUpdate(u32) {
+    BarnMenu* self = this;
+#else
 s32 UpdateStallMenu(void* self) {
+#endif
     u32 value;
     u8 value2;
 
     value2 = 1;
     UpdateStallMenuCursor(self);
+#ifdef AWL_HOST
+    value = self->mode;
+#else
     value = Field<u32>(self, 0x1B80);
+#endif
     switch (value) {
     case 0:
         StartStallMenuFadeIn(self);
@@ -160,6 +198,9 @@ s32 UpdateStallMenu(void* self) {
     return 0;
 }
 
+#ifdef AWL_HOST
+extern "C" {
+#endif
 s32 UpdateAlarmMenu(void* self) {
     u32 value;
     u8 value2;
@@ -199,12 +240,23 @@ s32 UpdateAlarmMenu(void* self) {
     return 0;
 }
 
+#ifdef AWL_HOST
+}
+
+s32 CalendarScreen::BeginUpdate(u32) {
+    CalendarScreen* self = this;
+#else
 s32 UpdateCalendarScreen(void* self) {
+#endif
     u32 value;
     u8 value2;
 
     value2 = 1;
+#ifdef AWL_HOST
+    value = self->phase;
+#else
     value = Field<u32>(self, 0x2EAC);
+#endif
     switch (value) {
     case 0:
         StartCalendarFadeIn(self);
@@ -214,7 +266,11 @@ s32 UpdateCalendarScreen(void* self) {
         PollCalendarFadeIn(self);
         break;
     case 2:
+#ifdef AWL_HOST
+        self->phase = 3;
+#else
         BeginCalendarInput(self);
+#endif
         /* fallthrough */
     case 3:
         UpdateCalendarInput(self);
@@ -237,4 +293,6 @@ s32 UpdateCalendarScreen(void* self) {
     }
     return 0;
 }
+#ifndef AWL_HOST
 }
+#endif

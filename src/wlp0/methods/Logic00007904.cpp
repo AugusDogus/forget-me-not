@@ -82,6 +82,7 @@ BoardStack::~BoardStack() {}
 
 BoardTile::~BoardTile() {}
 
+#ifndef AWL_HOST
 struct BoardMove : ListNode<BoardMove> {
     ~BoardMove();
     u8 data[0xC];
@@ -131,6 +132,7 @@ struct BoardTask : Task, Singleton<BoardTask, &gBoardSearch> {
 };
 
 BoardTask::~BoardTask() {}
+#endif
 
 struct DrinkSceneBase : VirtualPrefix<0x14> {
     DrinkSceneBase(s32 scene);
@@ -138,10 +140,12 @@ struct DrinkSceneBase : VirtualPrefix<0x14> {
     virtual ~DrinkSceneBase() {}
 };
 
+#ifndef AWL_HOST
 struct RoomPieces {
     RoomPieces();
     u8 data[0x2C];
 };
+#endif
 
 struct DrinkRoom : Task {
     DrinkRoom();

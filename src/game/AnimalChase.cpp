@@ -2,10 +2,16 @@
 #include "game/AnimalMovement.h"
 #include "game/Point2.h"
 #include "game/Random.h"
+#ifdef AWL_HOST
+#include "game/BirdRecord.h"
+#include "game/SaveGame.h"
+#endif
 
 namespace AnimalMotion {
 extern "C" {
+#ifndef AWL_HOST
 extern Save* gSaveGame;
+#endif
 
 static inline void Copy(Vec& to, const Vec& from) {
     to.x = from.x;
@@ -18,13 +24,32 @@ static inline s32 Roll(const s32& minimum, const s32& maximum) {
     return low + NextRandom() % (maximum - low + 1);
 }
 
+#ifdef AWL_HOST
+CompanionData* GetSheepOrGoatRecordByIndex(AnimalData*, s32, u32);
+#else
 Companion* GetSheepOrGoatRecordByIndex(void*, s32, u32);
+#endif
 
 static inline int TurnDegrees(s32 angle) {
     return angle / 10;
 }
 
 void ChooseAnimalChaseTarget(AnimalMovement* self, s32 id, s32 room, const Vec* position, s32 threshold) {
+#ifdef AWL_HOST
+    s32 priority = threshold;
+    SaveGame* save = gSaveGame;
+    Vec target = save->positions[id];
+    CompanionData* best = NULL;
+    for (u32 i = 0; i < 8; ++i) {
+        CompanionData* candidate = GetSheepOrGoatRecordByIndex(&save->animals, 24, i);
+        if (!candidate) break;
+        if (priority < candidate->stat128.value &&
+            PSVECSquareDistance(position, &save->positions[candidate->id]) <= 6.25f) {
+            priority = candidate->stat128.value;
+            best = candidate;
+        }
+    }
+#else
     Companion* candidate;
     s32 priority = threshold;
     Save* save = gSaveGame;
@@ -41,6 +66,7 @@ void ChooseAnimalChaseTarget(AnimalMovement* self, s32 id, s32 room, const Vec* 
             best = candidate;
         }
     }
+#endif
 
     Mtx rotation;
     Vec direction, otherDirection, otherPosition;

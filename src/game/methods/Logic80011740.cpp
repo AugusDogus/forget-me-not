@@ -1,20 +1,4 @@
-#include "game/ActorTarget.h"
-#include "game/FieldActor.h"
-
-struct ItemGroups;
-extern ItemGroups* gItemGroups;
-
-struct GroupRoot {
-    GroupList<ItemGroup> all;
-
-    virtual ~GroupRoot() {}
-};
-
-struct ItemGroups : Singleton<ItemGroups, &gItemGroups> {
-    GroupRoot root;
-    GroupTable<ItemGroup14, 14> byType;
-    GroupTable<ItemGroup59, 59> byArea;
-};
+#include "game/ItemGroups.h"
 
 extern "C" {
 s32 GetActorArea(s32, const Vec*);

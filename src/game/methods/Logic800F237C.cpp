@@ -1,4 +1,18 @@
 #include "game/Rucksack.h"
+#ifdef AWL_HOST
+#include "game/RucksackWindow.h"
+#include "game/RuntimeState.h"
+
+typedef TemporaryMenuText HoverText;
+typedef MenuIcon ItemIcon;
+extern "C" {
+void SetClippedLabelItem(ClippedLabel*, s32);
+s32 ShowClippedLabel(ClippedLabel*);
+void HideClippedLabel(ClippedLabel*);
+MenuTextBuffer* GetMenuSlotName(MenuTextBuffer*, s32);
+void SetMenuCaptionName(NamedLabel*, const MenuTextBuffer*);
+void ApplyMenuCaptionName(NamedLabel*);
+#else
 #include "game/RucksackMenu.h"
 #include "game/Task.h"
 
@@ -107,11 +121,22 @@ HoverText* GetMenuSlotName(HoverText*, s32);
 void SetMenuCaptionName(RucksackCaption*, const HoverText*);
 void ApplyMenuCaptionName(RucksackCaption*);
 HoverText* AssignTemporaryTextMessage(HoverText*, const u8*);
+#endif
 const u8* GetMessageText(void*, u32, u32);
 }
 
 void RucksackMenu::Select(s32 index) {
     RucksackButton* previous = selected;
+#ifdef AWL_HOST
+    if (index == RucksackButton::CurrentTab) index = 25 + group;
+    if (index >= 0 && index < RucksackButton::Count) {
+        Point point;
+        selected = &slots[index];
+        static_cast<ConsoleElement*>(selected->icon)->GetPosition(&point);
+        if (index < 25) point.y += 8.0f;
+        cursor.SetPosition(&point);
+    }
+#else
     if (index < RucksackButton::Count) {
         MenuPoint point;
         selected = &slots[index];
@@ -126,6 +151,7 @@ void RucksackMenu::Select(s32 index) {
         static_cast<SlotWidget*>(selected->icon)->GetPosition(point);
         cursor.SetPosition(point);
     }
+#endif
     if (selected != previous) {
         if (previous) {
             previous->focus(this, previous->icon, false);
@@ -147,16 +173,28 @@ void RucksackMenu::UpdateSelection() {
             ItemIcon* widget = static_cast<ItemIcon*>(entry->icon);
             SetClippedLabelItem(&cursor, widget->item);
             if (widget->item != 0) {
+#ifdef AWL_HOST
+                cursor.enabled = true;
+#else
                 cursor.visible = true;
+#endif
                 ShowClippedLabel(&cursor);
             } else if (widget->actor != -1) {
                 GetMenuSlotName(&text, widget->actor);
                 SetMenuCaptionName(&cursor, &text);
                 ApplyMenuCaptionName(&cursor);
+#ifdef AWL_HOST
+                cursor.enabled = true;
+#else
                 cursor.visible = true;
+#endif
                 ShowClippedLabel(&cursor);
             } else {
+#ifdef AWL_HOST
+                cursor.enabled = false;
+#else
                 cursor.visible = false;
+#endif
                 HideClippedLabel(&cursor);
             }
         }
@@ -164,10 +202,18 @@ void RucksackMenu::UpdateSelection() {
         AssignTemporaryTextMessage(&text, GetMessageText(messages, 0x41, entry->label));
         SetMenuCaptionName(&cursor, &text);
         ApplyMenuCaptionName(&cursor);
+#ifdef AWL_HOST
+        cursor.enabled = true;
+#else
         cursor.visible = true;
+#endif
         ShowClippedLabel(&cursor);
     } else {
+#ifdef AWL_HOST
+        cursor.enabled = false;
+#else
         cursor.visible = false;
+#endif
         HideClippedLabel(&cursor);
     }
 }
@@ -176,16 +222,28 @@ static inline void ShowGroupChange(RucksackMenu* self, s32 held, const ItemInfo&
     if (self->group != 0) {
         s32 page = Rucksack::PageForGroup(self->group);
         if (!(item.group & static_cast<u8>(1 << page))) {
+#ifdef AWL_HOST
+            self->Queue(0x1000000, held, 0);
+#else
             self->Open(0x1000000, held, 0);
+#endif
         }
     }
 }
 
 static inline void ShowFull(RucksackMenu* self, s32 held) {
     if (self->bag->HasItem(held)) {
+#ifdef AWL_HOST
+        self->Queue(0x1000001, held, 0);
+#else
         self->Open(0x1000001, held, 0);
+#endif
     } else {
+#ifdef AWL_HOST
+        self->Queue(0x1000002, held, 0);
+#else
         self->Open(0x1000002, held, 0);
+#endif
     }
 }
 
@@ -203,9 +261,17 @@ void RucksackMenu::Exchange() {
     s32 held;
     const ItemInfo* info;
     s32 item, quantity;
+#ifdef AWL_HOST
+    u8 locked = gRuntimeState->field3F2;
+#else
     u8 locked = gRuntimeState->locked;
+#endif
     if (locked && (source == 1 || selected->id == RucksackButton::Hand)) {
+#ifdef AWL_HOST
+        Queue(0x1000003, 0, 0);
+#else
         Open(0x1000003, 0, 0);
+#endif
         return;
     }
     s32 originSlot = source;
@@ -237,7 +303,11 @@ void RucksackMenu::Exchange() {
         bool swap = true;
         if (handSlot->icon && from == to) {
             if (locked) {
+#ifdef AWL_HOST
+                Queue(0x1000003, 0, 0);
+#else
                 Open(0x1000003, 0, 0);
+#endif
                 return;
             }
             bag->Read(&item, &quantity, group, from);
@@ -287,6 +357,7 @@ void RucksackMenu::NextPage() {
     }
 }
 
+#ifndef AWL_HOST
 inline TabSet::TabSet(RucksackTab* tabs, s32 count) : tabs(tabs), count(count), current(0) {
     SelectMenuTab(this, current);
 }
@@ -324,3 +395,4 @@ RucksackWindow::RucksackWindow() : left(0, 0, 0, 0, 0), right(0, 0, 0, 0, 0), se
 }
 
 RucksackWindow::~RucksackWindow() {}
+#endif

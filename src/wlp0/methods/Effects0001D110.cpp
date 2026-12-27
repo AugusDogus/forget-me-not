@@ -1,6 +1,14 @@
 #include "game/Field.h"
 #include "wlp0/BoardSearch.h"
 
+#ifdef AWL_HOST
+#include "game/List.inl"
+
+BoardMove::BoardMove() : ListNode<BoardMove>(this) {}
+BoardMove::~BoardMove() {}
+BoardPair::BoardPair() : ListNode<BoardPair>(this) {}
+BoardPair::~BoardPair() {}
+#else
 template <class T> static inline void InitBoardSearchNode(T* entry) {
     ListNode<T>* node = entry;
     node->prev = NULL;
@@ -29,3 +37,4 @@ BoardPair* ConstructBoardPair(BoardPair* pair) {
     return pair;
 }
 }
+#endif

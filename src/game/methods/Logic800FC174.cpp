@@ -3,15 +3,23 @@
 #include "game/Message.h"
 #include "dolphin/types.h"
 
+#ifdef AWL_HOST
+#include "game/MessagePlayer.h"
+#include "game/SaveGame.h"
+typedef MessageFormatter FormatContext;
+#else
 struct FormatContext {
     u8 data[0x24];
     s32 numbers[8];
     u32 arguments[8];
     u32 actor;
 };
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 u32 MeasureMessageNumberBytes(s32);
 u8* WriteMessageNumber(u8*, s32);
 }
@@ -175,8 +183,13 @@ extern "C" u32 CountMessageLines(const u8* message) {
 extern "C" u32 ResolveActorMessageIndex(const FormatContext* self, u32 index) {
     s32 chapter = gClock->Chapter();
     u32 actor;
+#ifdef AWL_HOST
+    s32 spouse = gSaveGame->spouse;
+    actor = self->field64;
+#else
     s32 spouse = Field<s32>(gSaveGame, 0x27E54);
     actor = self->actor;
+#endif
     u32 row;
     switch (actor) {
     case 1:

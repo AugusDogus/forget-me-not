@@ -65,7 +65,7 @@ void UpdateConsoleItemFade(ConsoleItem* self) {
     self->active = false;
 }
 
-void ConfigureAgcSprite(AgcSprite* self, Agc* data, GXTexObj* texture, u32 root, u32 group, u8 frame) {
+void ConfigureAgcSprite(AgcSprite* self, Agc* data, AgcSprite::Textures* texture, u32 root, u32 group, u8 frame) {
     self->texture = texture;
     self->resource = data;
     self->group.resource = data;

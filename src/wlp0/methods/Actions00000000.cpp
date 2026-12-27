@@ -68,6 +68,9 @@ struct BoardScene {
     BoardPlayer* second;
 };
 
+#ifdef AWL_HOST
+#include "wlp0/BoardSearch.h"
+#else
 struct BoardEdge;
 
 struct BoardNode {
@@ -117,6 +120,7 @@ struct Board {
     s32 outerCursor;
     BoardHistory history;
 };
+#endif
 
 extern "C" {
 void OSResetStopwatch(void*);
@@ -125,16 +129,20 @@ void __destroy_arr(void*, void (*)(void*, s32), s32, s32);
 void __dl__FPv(void*);
 void ResetBoardDisplay(BoardConsole*);
 void EnterBoardDisplayState(BoardConsole*, s32);
+#ifndef AWL_HOST
 void ResetBoardGame(Board*);
+#endif
 void EnterBoardControlState(BoardControl*, s32);
 void DetachMinigameUpdateNode(UpdateTask*);
 void DetachMinigameDrawNode(DrawTask*);
 void DetachMinigameScheduledNode(ScheduledTask*);
+#ifndef AWL_HOST
 void DetachBoardEdgeLink(BoardNode*);
 void ClearBoardEdgeList(BoardList*);
 void DestroyBoardBorderList(void*, s32);
 void DestroyBoardBorderLink(void*, s32);
 void DestroyBoardEdgeLink(void*, s32);
+#endif
 void FreeBoardHistoryStack(BoardHistory*);
 s32 EnterMinigameTimerState(TimerTask*, s32);
 void EnterTombPlayerState(TombActor*, s32);
@@ -158,7 +166,9 @@ extern s32 boardEdgeListNodeVtable;
 extern s32 lbl_1_data_A5C;
 extern s32 lbl_1_data_A68;
 extern BoardConsole* gBoardConsole;
+#ifndef AWL_HOST
 extern Board* gBoardGame;
+#endif
 extern DialogueArguments* gDialogTask;
 extern SoundSystem* gSoundManager;
 extern Camera* gCameraAlias;
@@ -260,6 +270,13 @@ void UnlinkMinigameScheduledTask(ScheduledTask* self) {
     DetachMinigameScheduledNode(self);
 }
 
+#ifdef AWL_HOST
+}
+
+Board::~Board() {
+    FreeBoardHistoryStack(&history);
+}
+#else
 // The list, its base and both sentinel nodes each run a destructor.
 static inline void DestroyEdgeList(BoardList* list) {
     if (list != NULL) {
@@ -311,3 +328,4 @@ Board* DestroyBoardGame(Board* self, s16 deleting) {
     return self;
 }
 }
+#endif

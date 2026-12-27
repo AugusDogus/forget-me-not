@@ -10,22 +10,36 @@
 #include "game/Storage.h"
 #include "game/ToolRack.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#else
 extern void* gSaveGame;
+#endif
 
 Vec mapDirections[4] = {axisNorth, axisSouth, axisWest, axisEast};
 
+#ifndef AWL_HOST
 static inline bool Flag(void* save, u32 offset, u32 index) {
     bool value = (u8)(Field<PackedArray>(save, offset).Get(index) != 0);
     return value;
 }
+#endif
 
 // Only nonempty slots count toward the 10 and 30 slot thresholds.
 // Item categories 19 and 29 instead use the sums of their quantities.
+#ifdef AWL_HOST
+static inline u32 InventoryState(const SaveGame* save) {
+#else
 static inline u32 InventoryState(u8* save) {
+#endif
     u32 occupied;
     u32 category19;
     u32 category29;
+#ifdef AWL_HOST
+    const FoodStockBox& inventory = save->foodStock;
+#else
     const ObjectBoxStorage& inventory = *reinterpret_cast<ObjectBoxStorage*>(save + 0x14A8);
+#endif
     u32 i;
     occupied = category19 = category29 = 0;
     i = 0;
@@ -78,16 +92,62 @@ static inline s32 ResidentsInRoom18(const RoomActors& actors) {
     return count;
 }
 
+#ifdef AWL_HOST
+#define MAP_TOOL_RACK(save) ((save)->toolRack)
+#else
+#define MAP_TOOL_RACK(save) Field<ToolRack>(save, 0x1550)
+#endif
+
 // Conditions used by map objects, collision surfaces and room variants.
 // Missing IDs take the default true path, including IDs above 0x122.
 bool MapCondition(u32 id) {
+#ifdef AWL_HOST
+    SaveGame* save = gSaveGame;
+    const EventFlags& flags = save->eventFlags;
+    if (id >= 0x11 && id <= 0x20)
+        return save->childStats.flags.Get(id - 0x11) != 0;
+    if (id >= 0x2E && id <= 0x3D) {
+        const Barn::Stall& stall = save->barn.stalls[(id - 0x2E) / 2];
+        return stall.mode == 0 && stall.feed[1 - (id & 1)] != 0;
+    }
+    if (id >= 0x3E && id <= 0x45) {
+        const Barn::Stall& stall = save->barn.stalls[id - 0x3E];
+        return stall.mode == 1 && stall.feed[0] != 0;
+    }
+    if (id >= 0x46 && id <= 0x55)
+        return save->barn.stalls[(id - 0x46) % 8].mode == (id >= 0x4E ? 1 : 0);
+    if (id >= 0x56 && id <= 0x6D) {
+        const u32 index = (id - 0x56) / 3;
+        // Only the first part of a stall can also belong to the previous stall in its row.
+        return save->barn.stalls[index].enabled ||
+               (index >= 2 && (id - 0x56) % 3 == 0 && save->barn.stalls[index - 2].enabled);
+    }
+    if (id >= 0x82 && id <= 0x85) {
+        FeedStock stock;
+        stock.amount = save->coopFeed.feed.value;
+        return (stock.Level() + 1) % 4 == (s32)(id - 0x82);
+    }
+    if (id >= 0xE5 && id <= 0xEC) {
+        const bool early = gClock->Chapter() == 0 || flags.completed.Test(0x170);
+        return id == 0xE5 || id == 0xE7 ? !early : early;
+    }
+#else
     u8* save = static_cast<u8*>(gSaveGame);
+#endif
     switch (id) {
     case 0x01:
+#ifdef AWL_HOST
+        return save->flag299AB;
+#else
         return Field<bool>(save, 0x299AB);
+#endif
     case 0x02: {
         u8 result = true;
+#ifdef AWL_HOST
+        if (gClock->Chapter() != 0 && (s32)SavedResident(save, 1)->taskType == 1) {
+#else
         if (gClock->Chapter() != 0 && (s32)SavedResident(save, 1)->field00[6] == 1) {
+#endif
             result = false;
         }
         return (u8)(result != 0);
@@ -95,12 +155,20 @@ bool MapCondition(u32 id) {
     case 0x03: {
         u8 result = false;
         if (gClock->Chapter() != 0) {
+#ifdef AWL_HOST
+            if ((s32)SavedResident(save, save->spouse)->taskType != 1) {
+#else
             if ((s32)SavedResident(save, Field<s32>(save, 0x27E54))->field00[6] != 1) {
+#endif
                 result = true;
             }
         }
         return (u8)(result != 0);
     }
+#ifdef AWL_HOST
+    case 0x04:
+        return flags.completed.Test(0x160) && !flags.active.Test(0x138);
+#else
     case 0x04: {
         bool result = false;
         u8 set = Field<PackedArray>(save + 0x12000, 0xA4).Get(0x160) != 0;
@@ -109,6 +177,7 @@ bool MapCondition(u32 id) {
         }
         return result;
     }
+#endif
     case 0x05:
         return true;
     case 0x06:
@@ -124,7 +193,12 @@ bool MapCondition(u32 id) {
     case 0x0D:
         return true;
     case 0x10:
+#ifdef AWL_HOST
+        return (s8)SavedResident(save, 1)->taskType != 1;
+#else
         return (s8)SavedResident(save, 1)->field00[6] != 1;
+#endif
+#ifndef AWL_HOST
     case 0x11:
         return Flag(save, 0x14AD4, 0x0);
     case 0x12:
@@ -157,6 +231,7 @@ bool MapCondition(u32 id) {
         return Flag(save, 0x14AD4, 0xE);
     case 0x20:
         return Flag(save, 0x14AD4, 0xF);
+#endif
     case 0x21:
         return true;
     case 0x22:
@@ -166,14 +241,28 @@ bool MapCondition(u32 id) {
     case 0x24:
         return true;
     case 0x27:
+#ifdef AWL_HOST
+        return save->flag299AB;
+#else
         return Field<bool>(save, 0x299AB);
+#endif
     case 0x28: {
         u8 result = true;
+#ifdef AWL_HOST
+        if (gClock->Chapter() != 0 && (s32)SavedResident(save, save->spouse)->taskType == 1) {
+#else
         if (gClock->Chapter() != 0 && (s32)SavedResident(save, Field<s32>(save, 0x27E54))->field00[6] == 1) {
+#endif
             result = false;
         }
         return (u8)(result != 0);
     }
+#ifdef AWL_HOST
+    case 0x29:
+        return flags.completed.Test(0x161);
+    case 0x2A:
+        return flags.completed.Test(0x160) && flags.active.Test(0x138);
+#else
     case 0x29:
         return Flag(save, 0x120A4, 0x161);
     case 0x2A: {
@@ -184,8 +273,13 @@ bool MapCondition(u32 id) {
         }
         return result;
     }
+#endif
     case 0x2B:
         return true;
+#ifdef AWL_HOST
+    case 0x6E:
+        return save->barn.stalls[6].enabled;
+#else
     case 0x2E: {
         bool result = false;
         if (MapCondition(0x46) && Field<Barn>(save, 0x123D0).Feed(0, 1) != 0) {
@@ -487,14 +581,20 @@ bool MapCondition(u32 id) {
         const Barn& slots = Field<Barn>(save, 0x123D0);
         return slots.Enabled(6) || slots.Enabled(6);
     }
+#endif
     case 0x6F:
         return false;
     case 0x70:
         return false;
+#ifdef AWL_HOST
+    case 0x71:
+        return save->barn.stalls[7].enabled;
+#else
     case 0x71: {
         const Barn& slots = Field<Barn>(save, 0x123D0);
         return slots.Enabled(7) || slots.Enabled(7);
     }
+#endif
     case 0x72:
         return true;
     case 0x73:
@@ -510,15 +610,35 @@ bool MapCondition(u32 id) {
     case 0x7A:
         return false;
     case 0x7B:
+#ifdef AWL_HOST
+        return save->storage.head != save->storage.tail;
+#else
         return Field<s8>(save, 0x11A08) != Field<s8>(save, 0x11A09);
+#endif
     case 0x7C:
         return true;
     case 0x7D:
         return false;
     case 0x7E:
+#ifdef AWL_HOST
+        return save->storage.head == save->storage.tail;
+#else
         return Field<s8>(save, 0x11A08) == Field<s8>(save, 0x11A09);
+#endif
     case 0x81:
         return false;
+#ifdef AWL_HOST
+    case 0x88:
+    case 0x8A:
+        return flags.completed.Test(0x135);
+    case 0x8B:
+        return !save->statement.stock.HasProducts();
+    case 0x8C:
+        return flags.completed.Test(0x135) && !save->statement.stock.HasCrops();
+    case 0x8D:
+        return save->supplies.counts[0] > 0 || save->supplies.counts[1] > 0 ||
+               save->supplies.counts[2] > 0;
+#else
     case 0x82:
         return Field<FeedStock>(save, 0x124A4).Level() == 3;
     case 0x83:
@@ -545,6 +665,7 @@ bool MapCondition(u32 id) {
     }
     case 0x8D:
         return !Field<AnimalSupplies>(save, 0x118B4).Empty();
+#endif
     case 0x8E:
         return true;
     case 0x8F:
@@ -570,75 +691,83 @@ bool MapCondition(u32 id) {
     case 0x9B:
         return true;
     case 0x9E:
+#ifdef AWL_HOST
+        return save->facility3;
+#else
         return Field<bool>(save, 0x299A7);
+#endif
     case 0x9F:
         return true;
     case 0xA0:
         return true;
     case 0xA1:
+#ifdef AWL_HOST
+        return !save->calfAreaActive;
+#else
         return !Field<bool>(save, 0x299AF);
+#endif
     case 0xA2:
-        return Field<ToolRack>(save, 0x1550).HasItem(1270);
+        return MAP_TOOL_RACK(save).HasItem(1270);
     case 0xA3:
-        return Field<ToolRack>(save, 0x1550).HasItem(1271);
+        return MAP_TOOL_RACK(save).HasItem(1271);
     case 0xA4:
-        return Field<ToolRack>(save, 0x1550).HasItem(1272);
+        return MAP_TOOL_RACK(save).HasItem(1272);
     case 0xA5:
-        return Field<ToolRack>(save, 0x1550).HasItem(1273);
+        return MAP_TOOL_RACK(save).HasItem(1273);
     case 0xA6:
-        return Field<ToolRack>(save, 0x1550).HasItem(1246);
+        return MAP_TOOL_RACK(save).HasItem(1246);
     case 0xA7:
-        return Field<ToolRack>(save, 0x1550).HasItem(1247);
+        return MAP_TOOL_RACK(save).HasItem(1247);
     case 0xA8:
-        return Field<ToolRack>(save, 0x1550).HasItem(1251);
+        return MAP_TOOL_RACK(save).HasItem(1251);
     case 0xA9:
-        return Field<ToolRack>(save, 0x1550).HasItem(1248);
+        return MAP_TOOL_RACK(save).HasItem(1248);
     case 0xAA:
-        return Field<ToolRack>(save, 0x1550).HasItem(1252);
+        return MAP_TOOL_RACK(save).HasItem(1252);
     case 0xAB:
-        return Field<ToolRack>(save, 0x1550).HasItem(1249);
+        return MAP_TOOL_RACK(save).HasItem(1249);
     case 0xAC:
-        return Field<ToolRack>(save, 0x1550).HasItem(1250);
+        return MAP_TOOL_RACK(save).HasItem(1250);
     case 0xAD:
-        return Field<ToolRack>(save, 0x1550).HasItem(1253);
+        return MAP_TOOL_RACK(save).HasItem(1253);
     case 0xAE:
-        return Field<ToolRack>(save, 0x1550).HasItem(1254);
+        return MAP_TOOL_RACK(save).HasItem(1254);
     case 0xAF:
-        return Field<ToolRack>(save, 0x1550).HasItem(1258);
+        return MAP_TOOL_RACK(save).HasItem(1258);
     case 0xB0:
-        return Field<ToolRack>(save, 0x1550).HasItem(1255);
+        return MAP_TOOL_RACK(save).HasItem(1255);
     case 0xB1:
-        return Field<ToolRack>(save, 0x1550).HasItem(1259);
+        return MAP_TOOL_RACK(save).HasItem(1259);
     case 0xB2:
-        return Field<ToolRack>(save, 0x1550).HasItem(1256);
+        return MAP_TOOL_RACK(save).HasItem(1256);
     case 0xB3:
-        return Field<ToolRack>(save, 0x1550).HasItem(1257);
+        return MAP_TOOL_RACK(save).HasItem(1257);
     case 0xB4:
-        return Field<ToolRack>(save, 0x1550).HasItem(1260);
+        return MAP_TOOL_RACK(save).HasItem(1260);
     case 0xB5:
-        return Field<ToolRack>(save, 0x1550).HasItem(1261);
+        return MAP_TOOL_RACK(save).HasItem(1261);
     case 0xB6:
-        return Field<ToolRack>(save, 0x1550).HasItem(1264);
+        return MAP_TOOL_RACK(save).HasItem(1264);
     case 0xB7:
-        return Field<ToolRack>(save, 0x1550).HasItem(1262);
+        return MAP_TOOL_RACK(save).HasItem(1262);
     case 0xB8:
-        return Field<ToolRack>(save, 0x1550).HasItem(1265);
+        return MAP_TOOL_RACK(save).HasItem(1265);
     case 0xB9:
-        return Field<ToolRack>(save, 0x1550).HasItem(1263);
+        return MAP_TOOL_RACK(save).HasItem(1263);
     case 0xBA:
-        return Field<ToolRack>(save, 0x1550).HasItem(1278);
+        return MAP_TOOL_RACK(save).HasItem(1278);
     case 0xBB:
-        return Field<ToolRack>(save, 0x1550).HasItem(1274);
+        return MAP_TOOL_RACK(save).HasItem(1274);
     case 0xBC:
-        return Field<ToolRack>(save, 0x1550).HasItem(1275);
+        return MAP_TOOL_RACK(save).HasItem(1275);
     case 0xBD:
-        return Field<ToolRack>(save, 0x1550).HasItem(1276);
+        return MAP_TOOL_RACK(save).HasItem(1276);
     case 0xBE:
-        return Field<ToolRack>(save, 0x1550).HasItem(1277);
+        return MAP_TOOL_RACK(save).HasItem(1277);
     case 0xBF:
-        return Field<ToolRack>(save, 0x1550).HasItem(1266);
+        return MAP_TOOL_RACK(save).HasItem(1266);
     case 0xC0:
-        return Field<ToolRack>(save, 0x1550).HasItem(1267);
+        return MAP_TOOL_RACK(save).HasItem(1267);
     case 0xC5:
         return true;
     case 0xCE:
@@ -663,6 +792,7 @@ bool MapCondition(u32 id) {
         return true;
     case 0xE2:
         return true;
+#ifndef AWL_HOST
     case 0xE5: {
         bool result = false;
         if (gClock->Chapter() != 0 && !Flag(save, 0x120A4, 0x170)) {
@@ -719,6 +849,7 @@ bool MapCondition(u32 id) {
         }
         return result;
     }
+#endif
     case 0xED:
         return true;
     case 0xF0:

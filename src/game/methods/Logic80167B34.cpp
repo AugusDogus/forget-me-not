@@ -2,14 +2,20 @@
 #include "game/Location.h"
 #include "game/MapWorld.h"
 
+#ifdef AWL_HOST
+#include "game/MotionActor.h"
+#include "game/SaveGame.h"
+typedef MotionPose MotionPath;
+typedef MotionActor WalkingActor;
+#else
 struct MotionPath {
-    s32 map;
+    s32 room;
     Vec position;
     Vec direction;
     u8 pad1C[0x28];
-    s32 angle;
+    s32 heading;
     u8 pad48[8];
-    s32 actor;
+    s32 trackedId;
 
     Vec Position() const {
         return position;
@@ -24,13 +30,13 @@ struct WalkingActor {
     u8 pad00[0xBC];
     s32 id;
     u8 padC0[0x3C];
-    MotionPath path;
+    MotionPath pose;
     u8 pad150[12];
     u8 level;
     u8 pad15D[0x14];
-    u8 flag171;
+    u8 flag;
     u8 pad172[10];
-    u8 flag17C;
+    u8 variant;
 };
 
 struct MotionData {
@@ -43,14 +49,20 @@ struct MotionData {
     }
 };
 
+#endif
+
 struct Ranges {
     f32 values[3];
 };
 
 extern "C" {
 void* __memcpy(void*, const void*, u32);
+#ifdef AWL_HOST
+static const Ranges lbl_80256558 = {{4.0f, 5.0f, 6.0f}};
+#else
 extern MotionData* gSaveGame;
 extern const Ranges lbl_80256558;
+#endif
 extern const f32 lbl_8034B890;
 extern const f32 lbl_8034B894;
 s32 FindNearestActorByGroup(MotionPath*, u8*, f32*, s32);
@@ -62,13 +74,16 @@ void SelectDogAnimalReaction(WalkingActor*, u8);
 
 static inline void Face(MotionPath* path, Vec direction) {
     CopyVector(&path->direction, &direction);
-    path->angle = CalculateActorPathHeading(path, direction);
+    path->heading = CalculateActorPathHeading(path, direction);
 }
 
+#ifdef AWL_HOST
+bool CanDogReachTarget(WalkingActor*);
+#else
 static inline bool CanReach(WalkingActor* self) {
-    s32 here = self->path.map;
-    Vec source = self->path.Position();
-    s32 id = self->path.actor;
+    s32 here = self->pose.room;
+    Vec source = self->pose.Position();
+    s32 id = self->pose.trackedId;
     MotionData* actors = gSaveGame;
     s32 there = actors->maps[id];
     const Vec* target = actors->Position(id);
@@ -87,6 +102,8 @@ static inline bool CanReach(WalkingActor* self) {
     }
     return true;
 }
+
+#endif
 
 static inline f32 ReachLimit(u8 level) {
     u8 tier = level < 70 ? 0 : (level < 90 ? 1 : 2);
@@ -107,30 +124,38 @@ u8 CheckDogActorReactions(WalkingActor* self) {
     f32 ranges[2];
     __memcpy(&ranges[0], &lbl_8034B890, sizeof(f32));
     __memcpy(&ranges[1], &lbl_8034B894, sizeof(f32));
-    if (self->flag17C == 1)
+    if (self->variant == 1)
         return 1;
-    if (self->flag171 == 1)
+    if (self->flag == 1)
         return 1;
     f32 distance = 25.0f;
     u8 flags = 0x1B;
-    s32 target = FindNearestActorByGroup(&self->path, &flags, &distance, self->id);
+    s32 target = FindNearestActorByGroup(&self->pose, &flags, &distance, self->id);
     if (target == -1)
         return 1;
-    self->path.actor = target;
+    self->pose.trackedId = target;
     distance = SquareRoot(distance);
     u8 range = self->id != 39;
-    Vec current = self->path.Position();
+    Vec current = self->pose.Position();
+#ifdef AWL_HOST
+    const Vec* point = &gSaveGame->positions[target];
+#else
     const Vec* point = gSaveGame->Position(target);
+#endif
     Vec destination = *point;
     Vec delta;
     PSVECSubtract(&destination, &current, &delta);
     Vec old;
-    Vec previous = self->path.Direction();
+    Vec previous = self->pose.Direction();
     CopyVector(&old, &previous);
-    Face(&self->path, delta);
+    Face(&self->pose, delta);
     if (target == 0) {
+#ifdef AWL_HOST
+        if (self->level < 50 || !CanDogReachTarget(self)) {
+#else
         if (self->level < 50 || !CanReach(self)) {
-            Face(&self->path, old);
+#endif
+            Face(&self->pose, old);
             return 1;
         }
         switch (DistanceClass(self->level, distance)) {
@@ -138,11 +163,11 @@ u8 CheckDogActorReactions(WalkingActor* self) {
             break;
         case 0:
             SelectDogClosePlayerReaction(self);
-            self->flag171 = 1;
+            self->flag = 1;
             return 0;
         case 1:
             BeginDogMotion(self, 26);
-            self->flag171 = 1;
+            self->flag = 1;
             return 0;
         }
     }
@@ -153,10 +178,10 @@ u8 CheckDogActorReactions(WalkingActor* self) {
         } else {
             SelectDogAnimalReaction(self, flags);
         }
-        self->flag171 = 1;
+        self->flag = 1;
         return 0;
     }
-    Face(&self->path, old);
+    Face(&self->pose, old);
     return 1;
 }
 }

@@ -2,15 +2,25 @@
 #include "game/Motion.h"
 
 extern "C" {
+#ifdef AWL_HOST
+s32 GetChapterMotionBank(s32 actor);
+s32 FindResidentMotionBankSlot(s32 actor, s32 state);
+#else
 extern const u8 residentMotionDataPool[];
+#endif
 extern const u8 childCondition8Variants[3];
 extern const u8 childCondition9Variants[3];
 extern const u8 resident13Condition13Variants[4];
 extern const u8 childCondition15Variants[3][2];
+#ifdef AWL_HOST
+extern const u8 resident13Condition18Variants[4];
+#else
 extern const u8 resident13Condition18Variants[3];
+#endif
 extern const u8 resident13Condition19Variants[4];
 }
 
+#ifndef AWL_HOST
 static inline const ResidentMotionSlots* ResidentSlots(const u8* page) {
     return reinterpret_cast<const ResidentMotionSlots*>(page - 0x543C);
 }
@@ -45,11 +55,24 @@ static inline u8 Variant(const u8* page, s32 slot, s32 column) {
     return *table;
 }
 
+#endif
+
 extern "C" bool CheckResidentActivityCondition(s32 condition, s32 actor, s32 variant, s32 value) {
+#ifdef AWL_HOST
+    if (actor < 1 || actor > 36 || gClock->Chapter() >= 6) {
+        return false;
+    }
+    s32 state = GetChapterMotionBank(actor);
+    s32 slot = FindResidentMotionBankSlot(actor, state);
+    if (slot < 0) {
+        return false;
+    }
+#else
     // These tables share a base in the resident data pool.
     const u8* page = residentMotionDataPool + 0x10000;
     s32 state = ChapterState(page, actor);
     s32 slot = StateSlot(page, actor, state);
+#endif
     switch (condition) {
     case 1:
     case 2:
@@ -61,15 +84,23 @@ extern "C" bool CheckResidentActivityCondition(s32 condition, s32 actor, s32 var
         if (actor == 1 && slot < 3) {
             s32 column = -1;
             for (s32 i = 0; i < 7; ++i) {
+#ifdef AWL_HOST
+                const ConditionColumn* columns = residentMotionSlots.conditions;
+#else
                 const ConditionColumn* columns =
                     reinterpret_cast<const ConditionColumn*>(page - 0x535C);
+#endif
                 columns += i;
                 if (condition == columns->condition) {
                     column = columns->column;
                     break;
                 }
             }
+#ifdef AWL_HOST
+            return column != -1 && variant != -1 && variant == residentMotionSlots.variants[slot][column];
+#else
             return variant != -1 && variant == Variant(page, slot, column);
+#endif
         }
         break;
     case 8:

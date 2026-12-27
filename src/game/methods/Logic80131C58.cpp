@@ -1,3 +1,40 @@
+#ifdef AWL_HOST
+#include "game/LivestockRecord.h"
+#include "game/SaveGame.h"
+
+extern "C" {
+AnimalRecord* FindCowRecordById(AnimalData*, s32);
+s32 IsCowPregnant(Livestock*);
+bool IsCattleOrderKind(s32);
+u8 IsOrderAnimalFemale(s32);
+
+s32 CheckAnimalSaleOrder(const OrderList* self) {
+    const OrderList::Data& order = self->data;
+    s32 id = order.sale.slot;
+    if (id == -1) return 1;
+    AnimalData* animals = &gSaveGame->animals;
+    const AnimalRecord* animal = FindAnimalRecord(animals, id);
+    if (!animal) return 1;
+    if (animal->Sick()) return 2;
+    const OrderList::Data& pending = gSaveGame->statement.orders.data;
+    if (pending.sale.slot == id) return 8;
+    if (IsCattleOrderKind(order.sale.kind)) {
+        Livestock* cow = static_cast<Livestock*>(FindCowRecordById(animals, id));
+        if (!cow) return 1;
+        if (IsOrderAnimalFemale(order.sale.kind)) {
+            if (cow->orderedPregnancy) return cow->notified ? 4 : 7;
+            if (IsCowPregnant(cow)) return 3;
+            if (order.service.slot == id) return 5;
+            if (pending.service.slot == id) return 6;
+        } else {
+            if (order.service.partner == id) return 5;
+            if (pending.service.partner == id) return 6;
+        }
+    }
+    return 0;
+}
+}
+#else
 #include "game/Field.h"
 #include "game/Virtual.h"
 
@@ -56,3 +93,4 @@ s32 CheckAnimalSaleOrder(const void* self) {
     return 0;
 }
 }
+#endif

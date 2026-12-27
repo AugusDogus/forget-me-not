@@ -2,6 +2,9 @@
 #include "game/Directions.h"
 
 Camera::Camera() : Singleton<Camera, &gCamera>(this), active(false) {
+#ifdef AWL_HOST
+    matrix = NULL;
+#endif
     position.x = origin.x;
     position.y = origin.y;
     position.z = origin.z;

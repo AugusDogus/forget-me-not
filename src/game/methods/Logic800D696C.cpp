@@ -3,6 +3,10 @@
 #include "game/Field.h"
 #include "game/Task.h"
 #include "game/Virtual.h"
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#endif
 
 // The report direction vectors and virtual tables share a single data pool.
 #ifdef __MWERKS__
@@ -15,7 +19,7 @@ static Vec reportEast = axisEast;
 struct ReportEvent {
     s32 sender;
     s32 type;
-    s32 parameter;
+    saddr parameter;
     s32 state;
     s32 recipient;
     s32 target;
@@ -32,8 +36,10 @@ struct ReportEvent {
 };
 
 extern "C" {
+#ifndef AWL_HOST
 extern u8* gSaveGame;
 extern void* gRuntimeState;
+#endif
 s32 SendActorMessage(ReportEvent*);
 void ResetReportRecord(ReportRecord*);
 ReportRecord* ClearDigItemResult(ReportRecord*);
@@ -76,7 +82,11 @@ extern "C" void ClearReportCounts(ReportRecord* self) {
 }
 
 extern "C" void BeginReportSession(ReportRecord* self) {
+#ifdef AWL_HOST
+    gRuntimeState->field4C = gSaveGame->player.item;
+#else
     Field<s32>(gRuntimeState, 0x4C) = Field<s32>(gSaveGame, 0x11CC4);
+#endif
     self->active = 1;
     self->locked = 0;
     self->value = 0;
@@ -91,17 +101,31 @@ extern "C" void BeginReportSession(ReportRecord* self) {
     self->findCount = 0;
     self->lastFind = 0;
     self->result = 5;
+#ifdef AWL_HOST
+    gSaveGame->digFindBox.Clear();
+#else
     Field<Method0<4, 0xC, void> >(gSaveGame, 0x1188C).Invoke();
+#endif
     ReportEvent event;
     SendActorMessage(&event);
 }
 
+#ifdef AWL_HOST
+static inline EventBits<16>& ReportFlags(SaveGame* save) {
+    return save->eventFlags.story;
+}
+#else
 static inline PriorityMask& ReportFlags(u8* save) {
     return Field<PriorityMask>(save + 0x10000, 0x207C);
 }
+#endif
 
 extern "C" void SetReportResult(ReportRecord* self, s32 result) {
+#ifdef AWL_HOST
+    SaveGame* save = gSaveGame;
+#else
     u8* save = gSaveGame;
+#endif
     if (result == 3) {
         ReportFlags(save)[62].Set();
         self->locked = 1;

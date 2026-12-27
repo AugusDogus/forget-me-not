@@ -1,12 +1,25 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "game/GameTime.h"
+#endif
 
 extern "C" {
+#ifdef AWL_HOST
+u32 GetGameTimeDay(const GameTime*);
+u32 GetGameTimeHour(const GameTime*);
+extern const GameTime* gClockAlias;
+#else
 s32 GetGameTimeDay(s32);
 s32 GetGameTimeHour(s32);
 extern s32 gClockAlias;
+#endif
 
 s32 GetCurrentBroadcastSlot() {
+#ifdef AWL_HOST
+    const GameTime* value;
+#else
     s32 value;
+#endif
     s32 value2;
     s32 value3;
     s32 value4;

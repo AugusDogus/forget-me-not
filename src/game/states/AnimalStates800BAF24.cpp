@@ -1,4 +1,10 @@
+#ifdef AWL_HOST
+#include "game/BirdRecord.h"
+#include "game/FieldEvent.h"
+#include "game/ResidentSlots.h"
+#else
 #include "game/AnimalAction.h"
+#endif
 #include "game/AnimalMovement.h"
 #include "game/ActorSpeed.h"
 #include "game/Barn.h"
@@ -69,15 +75,26 @@ CommandStateEntry<AnimalStates800BAF24, s32 (AnimalStates800BAF24::*)(StateEvent
     {&Owner::StartCompanionExitCrossing, &Owner::UpdateCompanionExitCrossing, &Owner::FinishCompanionRoomChange, &Owner::fn_800BA5DC, &Owner::IgnoreCompanionActionEvents},
 };
 
+#ifdef AWL_HOST
+typedef FieldEvent AnimalEvent;
+
+struct LivestockGuideRequest {
+    Vec position;
+    Vec direction;
+    s32 mode;
+};
+
+namespace {
+#else
 #include "game/AnimalEvent.h"
 
 namespace {
-struct AnimalData : AnimalType {
+struct CompanionData : AnimalType {
     AnimalMovement movement;
     u8 field6C[0x30];
     s32 feed;
     u8 fieldA0[0x20];
-    u8 fieldC0;
+    u8 handFed;
     u8 fieldC1[0x67];
     s32 targetId;
     u8 field12C[0x38];
@@ -92,7 +109,7 @@ struct AnimalData : AnimalType {
     }
 };
 
-struct AnimalController {
+struct CompanionController {
     u8 field00[0x14];
     AnimalOwner* owner;
     u8 field18[0x18];
@@ -101,23 +118,24 @@ struct AnimalController {
     Vec direction;
     s32 room;
     u8 field68[0x68];
-    AnimalData* animal;
-    s32 mode;
-    u8* model;
+    CompanionData* animal;
+    s32 state;
+    u8* display;
     LinkedMapObject collision;
-    s32 previousMode;
+    s32 previous;
     s32 target;
     s32 feedTarget;
     s32 item;
     AnimalAction action;
-    s32 field134;
+    s32 dialogueStep;
     u8 field138[4];
     LivestockGuide guide;
     s32 changePoint;
-    Vec destination;
+    Vec exitDirection;
     u32 timer;
     u8 notified;
 };
+#endif
 
 struct MovementTarget {
     s32 id;
@@ -133,6 +151,15 @@ struct AnimalProduct {
 struct ItemGroups;
 
 extern "C" {
+#ifdef AWL_HOST
+bool IsDialogueWindowActive();
+Barn* GetEventBarn(void*);
+s32 SendActorMessage(AnimalEvent*);
+void AdvanceLivestockGuide(LivestockGuide*, MapObjectBase*, Vec*, Vec*, const Vec*, const Vec*);
+u8 FindLivestockGuideExit(LivestockGuide*, u8, s32*, Vec*, Vec*, const Vec*, const Vec*, const s32*);
+void ResetLivestockGuideCounters(LivestockGuide*);
+void TurnLivestockGuide(LivestockGuide*, Vec*, const Vec*);
+#endif
 extern ItemGroups* gItemGroups;
 extern const MovementTarget lbl_80250438;
 extern s32 lbl_80347378;
@@ -150,70 +177,103 @@ void FindNearbyMapPlacement(MapWorld*, Vec*, s32, Vec, s32, s32, s32, s32, Vec, 
 void QueueLivestockPalette(s32, s32, u8, s32, u8);
 void LoadPendingLivestockPalettes();
 void LoadLivestockModelSlot(void*, s32, s32, s32);
-void SpawnAnimalMedicineEffect(AnimalController*, s32, const Vec*, const Vec*);
+void SpawnAnimalMedicineEffect(CompanionController*, s32, const Vec*, const Vec*);
 u8 TryTakeBarnFeed(void*, s32*, s32*, s32, s32);
 void SetCompanionState(void*, s32);
 void ApplyCompanionMotionCommand(void*, s32);
 void AdvanceCompanionState(void*);
 void MarkGoatMilked(void*);
 s32 SelectGoatMilkItem(const void*);
-void ApplyCompanionMedicine(AnimalData*, AnimalAction*);
-void SetCompanionAnnoyanceReaction(AnimalData*, AnimalAction*, s32);
+void ApplyCompanionMedicine(CompanionData*, AnimalAction*);
+void SetCompanionAnnoyanceReaction(CompanionData*, AnimalAction*, s32);
 bool TryStartGoatFollow(void*, s32, const Vec*);
 bool TryStartSheepFollowOrChase(void*, bool*, s32, const Vec*);
 void ResetSheepAfterShearing(void*);
 s32 GetSheepWoolItem(const void*);
 s32 ChooseCompanionFeedingMotion(void*, const Vec*, const Vec*, s32, u8, u8, s32);
 s32 ChooseCompanionRoamingMotion(void*);
-void CopyCompanionActionPreset(AnimalData*, AnimalAction*, s32);
+void CopyCompanionActionPreset(CompanionData*, AnimalAction*, s32);
 u8 IsSheepWoolReady(const void*);
-s32 HandleGoatMilkingRequest(AnimalController*, const AnimalEvent*);
+s32 HandleGoatMilkingRequest(CompanionController*, const AnimalEvent*);
 u8 IsCurrentMotionFinished(void*);
 
-static inline s32 SendTo(AnimalController* self, s32 code, s32 id) {
+#ifdef AWL_HOST
+static inline bool MotionFinished(CompanionController* self) {
+    return IsCurrentMotionFinished(&self->display->playback);
+}
+static inline s32 EventCode(const AnimalEvent* event) { return event->kind; }
+static inline const void* EventData(const AnimalEvent* event) {
+    return reinterpret_cast<const void*>(event->data);
+}
+#else
+#define MotionFinished(self) IsCurrentMotionFinished((self)->display + 0x54)
+#define EventCode(event) (event)->code
+#define EventData(event) (event)->data
+#endif
+
+static inline s32 SendTo(CompanionController* self, s32 code, s32 id) {
+#ifdef AWL_HOST
+    AnimalEvent event(id, code, self->id);
+#else
     AnimalEvent event(self->owner->id, code, NULL, id, 0, origin, 0.0f);
+#endif
     return SendActorMessage(&event);
 }
 
-void NotifyCompanionFeedTarget(AnimalController* self) {
+void NotifyCompanionFeedTarget(CompanionController* self) {
     if (self->timer % 10 == 0) {
         SendTo(self, 28, self->feedTarget);
     }
     ++self->timer;
 }
 
-void FinishCompanionAutoFeeding(AnimalController* self) {
-    if (IsCurrentMotionFinished(self->model + 0x54)) {
+void FinishCompanionAutoFeeding(CompanionController* self) {
+    if (MotionFinished(self)) {
         SendTo(self, 27, self->feedTarget);
         SetCompanionState(self, 5);
     }
 }
 
-void BroadcastCompanionChaseTarget(AnimalController* self) {
+void BroadcastCompanionChaseTarget(CompanionController* self) {
     if (!self->notified) {
         MovementTarget target = lbl_80250438;
-        AnimalData* animal = self->animal;
+        CompanionData* animal = self->animal;
+#ifdef AWL_HOST
+        target.id = animal->stat128.value;
+#else
         target.id = animal->targetId;
+#endif
         target.point = animal->movement.target;
         {
+#ifdef AWL_HOST
+            AnimalEvent event(-1, 43, self->id, &target);
+            event.room = self->room;
+            event.position = self->position;
+            event.radius = 5.0f;
+#else
             AnimalEvent event(self->owner->id, 43, &target, -1, self->room, self->position, 5.0f);
+#endif
             SendActorMessage(&event);
         }
         self->notified = 1;
     }
 }
 
-void UpdateCompanionWalkGoals(AnimalController* self, u32 flags) {
+void UpdateCompanionWalkGoals(CompanionController* self, u32 flags) {
     if (!self->animal->movement.arrived) {
         s32 motion = ChooseCompanionFeedingMotion(self->animal, &self->position, &self->direction, self->room, 1, 0,
+#ifdef AWL_HOST
+                                 self->id);
+#else
                                  self->owner->id);
+#endif
         if (motion != 10) {
             ApplyCompanionMotionCommand(self, motion);
             return;
         }
     }
 
-    AnimalData* animal = self->animal;
+    CompanionData* animal = self->animal;
     u8* save = gSaveGame;
     if (!animal->movement.arrived) {
         s32 mode = animal->movement.mode;
@@ -247,9 +307,17 @@ void UpdateCompanionWalkGoals(AnimalController* self, u32 flags) {
         stall = s8(animal->movement.stall);
         goto feed;
     case 13:
+#ifdef AWL_HOST
+        stall = GetEventBarn(save)->Find(animal->id);
+#else
         stall = Field<Barn>(save, 0x123D0).Find(animal->id);
+#endif
     feed:
+#ifdef AWL_HOST
+        if (TryTakeBarnFeed(self, &self->feedTarget, &self->item, self->id, stall)) {
+#else
         if (TryTakeBarnFeed(self, &self->feedTarget, &self->item, self->owner->id, stall)) {
+#endif
             SetCompanionState(self, 6);
         } else {
             SetCompanionState(self, 7);
@@ -259,7 +327,11 @@ void UpdateCompanionWalkGoals(AnimalController* self, u32 flags) {
         s32 id;
         s32 group = 4;
         s32 status = 3;
+#ifdef AWL_HOST
+        if (FindNearestActorTarget(gItemGroups, &id, &group, NULL, NULL, NULL, NULL, self->group, 0,
+#else
         if (FindNearestActorTarget(gItemGroups, &id, &group, NULL, NULL, NULL, NULL, self->owner->area, 0,
+#endif
                         &self->position, &self->direction, 0.7853982f, 0.0f, 3.0f)) {
             status = SendTo(self, 21, id);
         }
@@ -290,14 +362,22 @@ void UpdateCompanionWalkGoals(AnimalController* self, u32 flags) {
     }
 }
 
-static inline void NotifyTarget(AnimalController* self, s32 code, s32 target, void* data = NULL) {
+static inline void NotifyTarget(CompanionController* self, s32 code, s32 target, void* data = NULL) {
+#ifdef AWL_HOST
+    AnimalEvent event(target, code, self->id, data);
+#else
     AnimalEvent event(self->owner->id, code, data, target, 0, origin, 0.0f);
+#endif
     SendActorMessage(&event);
 }
 
-void AdvanceCompanionDialogue(AnimalController* self) {
+void AdvanceCompanionDialogue(CompanionController* self) {
+#ifdef AWL_HOST
+    if (!IsDialogueWindowActive()) {
+#else
     if (Field<s32>(gDialogTask, 0x48) == 0) {
-        if (self->field134 >= 0) {
+#endif
+        if (self->dialogueStep >= 0) {
             SetCompanionState(self, 14);
         } else {
             NotifyTarget(self, 28, self->target);
@@ -306,8 +386,8 @@ void AdvanceCompanionDialogue(AnimalController* self) {
     }
 }
 
-void FinishGoatMilking(AnimalController* self) {
-    if (IsCurrentMotionFinished(self->model + 0x54)) {
+void FinishGoatMilking(CompanionController* self) {
+    if (MotionFinished(self)) {
         AnimalProduct product;
         product.kind = SelectGoatMilkItem(self->animal);
         product.count = 1;
@@ -317,92 +397,114 @@ void FinishGoatMilking(AnimalController* self) {
     }
 }
 
-void NotifyCompanionTargetAndAdvance(AnimalController* self) {
+void NotifyCompanionTargetAndAdvance(CompanionController* self) {
     NotifyTarget(self, 28, self->target);
     AdvanceCompanionState(self);
 }
 
-static inline void FinishAction(AnimalController* self) {
-    if (IsCurrentMotionFinished(self->model + 0x54)) {
+static inline void FinishAction(CompanionController* self) {
+    if (MotionFinished(self)) {
         NotifyTarget(self, 28, self->target);
-        SetCompanionState(self, self->previousMode);
+        SetCompanionState(self, self->previous);
     }
 }
 
-void FinishCompanionShownItemReaction(AnimalController* self) {
+void FinishCompanionShownItemReaction(CompanionController* self) {
     FinishAction(self);
 }
 
-void FinishCompanionHandFeeding(AnimalController* self) {
-    if (IsCurrentMotionFinished(self->model + 0x54)) {
+void FinishCompanionHandFeeding(CompanionController* self) {
+    if (MotionFinished(self)) {
         NotifyTarget(self, 28, self->target);
         NotifyTarget(self, 30, self->target);
-        SetCompanionState(self, self->previousMode);
+        SetCompanionState(self, self->previous);
     }
 }
 
-void ShearSheep(AnimalController* self) {
+void ShearSheep(CompanionController* self) {
     if (IsSheepWoolReady(self->animal)) {
         void* items = gMapItemObjects;
         SpawnMapItem(items, GetSheepWoolItem(self->animal), self->room, &self->position, &unitZ);
         ResetSheepAfterShearing(self->animal);
         self->animal->form = 0;
 
-        AnimalData* animal = self->animal;
+        CompanionData* animal = self->animal;
         s32 kind = animal->kind;
         s32 id = animal->id;
         u8 state = animal->State();
         QueueLivestockPalette(id - 0x31, kind, state, 0, 0);
         LoadPendingLivestockPalettes();
-        reinterpret_cast<Method0<0, 8, void>*>(self->model)->Invoke();
-        LoadLivestockModelSlot(self->model, self->animal->id, self->animal->Kind(), 0);
+#ifdef AWL_HOST
+        self->display->Release();
+#else
+        reinterpret_cast<Method0<0, 8, void>*>(self->display)->Invoke();
+#endif
+        LoadLivestockModelSlot(self->display, self->animal->id, self->animal->Kind(), 0);
     }
 }
 
-void FinishCompanionRefusalReaction(AnimalController* self) {
+void FinishCompanionRefusalReaction(CompanionController* self) {
     FinishAction(self);
 }
 
-void UpdateCompanionGuide(AnimalController* self) {
+void UpdateCompanionGuide(CompanionController* self) {
     Vec position;
     Vec direction;
     AdvanceLivestockGuide(&self->guide, &self->collision, &position, &direction,
                           &self->position, &self->direction);
+#ifdef AWL_HOST
+    SetActorPosition(self->LocationLink(), &position);
+#else
     SetActorPosition(self->placement, &position);
+#endif
     self->direction = direction;
 }
 
-void FindCompanionGuideExit(AnimalController* self) {
+void FindCompanionGuideExit(CompanionController* self) {
     Vec position;
     Vec direction;
     Vec* current = &self->position;
     if (FindLivestockGuideExit(&self->guide, 0, &self->changePoint, &position, &direction,
+#ifdef AWL_HOST
+                               current, &self->direction, &self->group)) {
+#else
                                current, &self->direction, &self->owner->area)) {
+#endif
         SetAnimalPointTarget(&self->animal->movement, &position, self->room, current);
-        self->destination = direction;
+        self->exitDirection = direction;
         SetCompanionState(self, 46);
     }
 }
 
-void TurnGuidedCompanion(AnimalController* self) {
+void TurnGuidedCompanion(CompanionController* self) {
     Vec direction;
     TurnLivestockGuide(&self->guide, &direction, &self->direction);
     self->direction = direction;
 }
 
-void StartCompanionExitApproach(AnimalController* self) {
+void StartCompanionExitApproach(CompanionController* self) {
+#ifdef AWL_HOST
+    SendTo(self, 46, MapChangePoint(self->changePoint).ObjectId());
+#else
     s32 sender = self->owner->id;
     AnimalEvent event(sender, 46, NULL, MapChangePoint(self->changePoint).ObjectId(), 0, origin,
                       0.0f);
     SendActorMessage(&event);
+#endif
 }
 
-void FinishCompanionRoomChange(AnimalController* self) {
+void FinishCompanionRoomChange(CompanionController* self) {
     if (self->animal->movement.arrived) {
         MapChangePoint point(self->changePoint);
         Vec position = point.record->position;
         s32 room = point.Room();
         position.y = gMapWorld->RoomHeight(room, &position);
+#ifdef AWL_HOST
+        self->SetLocation(room, &position);
+        self->direction = point.record->direction;
+        SendTo(self, 47, point.ObjectId());
+        SendTo(self, 27, point.ObjectId());
+#else
         SetActorLocation(self->placement, room, &position);
         self->direction = point.record->direction;
         {
@@ -415,53 +517,64 @@ void FinishCompanionRoomChange(AnimalController* self) {
             AnimalEvent event(sender, 27, NULL, point.ObjectId(), 0, origin, 0.0f);
             SendActorMessage(&event);
         }
+#endif
         Vec result;
         FindNearbyMapPlacement(gMapWorld, &result, self->room, position, 45, 2, 4, 0, unitZ, 2.0f, 10.0f,
                     1.5f);
         result.y = gMapWorld->RoomHeight(room, &result);
+#ifdef AWL_HOST
+        SetActorPosition(self->LocationLink(), &result);
+#else
         SetActorPosition(self->placement, &result);
+#endif
         ResetAnimalMovement(&self->animal->movement);
         SetCompanionState(self, 5);
     }
 }
 
-static inline void SetRequest(AnimalController* self, LivestockGuideRequest request) {
+static inline void SetRequest(CompanionController* self, LivestockGuideRequest request) {
+#ifdef AWL_HOST
+    self->guide.position = request.position;
+    self->guide.direction = request.direction;
+    self->guide.mode = request.mode;
+#else
     SetLivestockGuideRequest(&self->guide.request, &request);
+#endif
 }
 
-static inline bool IsSick(AnimalData* animal) {
+static inline bool IsSick(CompanionData* animal) {
     return animal->Sick();
 }
 
-s32 HandleCompanionInteraction(AnimalController* self, const AnimalEvent* event) {
+s32 HandleCompanionInteraction(CompanionController* self, const AnimalEvent* event) {
     s32 previous = self->target;
     self->target = event->sender;
-    switch (event->code) {
+    switch (EventCode(event)) {
     case 6:
-        if (self->mode == 2 || self->mode == 3) {
+        if (self->state == 2 || self->state == 3) {
             SetCompanionState(self, 16);
         } else {
             SetCompanionState(self, 13);
         }
         return 0;
     case 19:
-        if (self->mode == 2 || self->mode == 3) {
+        if (self->state == 2 || self->state == 3) {
             SetCompanionState(self, 35);
         } else {
             SetCompanionState(self, 19);
         }
         return 0;
     case 17:
-        if (self->mode == 2) {
+        if (self->state == 2) {
             SetCompanionState(self, 35);
         } else if (IsSick(self->animal)) {
             SetCompanionAnnoyanceReaction(self->animal, &self->action, 2);
             SetCompanionState(self, 41);
         } else {
-            switch (self->mode) {
+            switch (self->state) {
             case 3:
                 SetCompanionState(self, 35);
-                self->previousMode = 4;
+                self->previous = 4;
                 break;
             case 4:
             case 5:
@@ -470,7 +583,7 @@ s32 HandleCompanionInteraction(AnimalController* self, const AnimalEvent* event)
                 break;
             case 0:
                 SetCompanionState(self, 21);
-                self->previousMode = 5;
+                self->previous = 5;
                 break;
             default:
                 return 2;
@@ -479,14 +592,14 @@ s32 HandleCompanionInteraction(AnimalController* self, const AnimalEvent* event)
         return 0;
     case 1:
         if (s32(itemTable[event->item].category) == 6) {
-            if (self->mode == 2) {
+            if (self->state == 2) {
                 SetCompanionState(self, 35);
             } else if (IsSick(self->animal)) {
                 SetCompanionAnnoyanceReaction(self->animal, &self->action, 2);
                 SetCompanionState(self, 39);
-                self->previousMode = 4;
+                self->previous = 4;
             } else {
-                switch (self->mode) {
+                switch (self->state) {
                 case 3:
                 case 4:
                 case 5:
@@ -495,7 +608,7 @@ s32 HandleCompanionInteraction(AnimalController* self, const AnimalEvent* event)
                     break;
                 case 0:
                     SetCompanionState(self, 37);
-                    self->previousMode = 5;
+                    self->previous = 5;
                     break;
                 default:
                     return 2;
@@ -509,16 +622,16 @@ s32 HandleCompanionInteraction(AnimalController* self, const AnimalEvent* event)
                 SetCompanionState(self, 11);
                 break;
             case 1278:
-                if (self->mode == 2) {
+                if (self->state == 2) {
                     SetCompanionState(self, 35);
                 } else if (IsSick(self->animal)) {
                     SetCompanionState(self, 23);
-                    self->previousMode = 4;
+                    self->previous = 4;
                 } else {
-                    switch (self->mode) {
+                    switch (self->state) {
                     case 3:
                         SetCompanionState(self, 35);
-                        self->previousMode = 4;
+                        self->previous = 4;
                         break;
                     case 4:
                     case 5:
@@ -527,7 +640,7 @@ s32 HandleCompanionInteraction(AnimalController* self, const AnimalEvent* event)
                         break;
                     case 0:
                         SetCompanionState(self, 23);
-                        self->previousMode = 5;
+                        self->previous = 5;
                         break;
                     default:
                         return 2;
@@ -541,7 +654,7 @@ s32 HandleCompanionInteraction(AnimalController* self, const AnimalEvent* event)
         }
         return 0;
     case 4: {
-        if (self->mode == 2 || self->mode == 3 || self->mode == 6) {
+        if (self->state == 2 || self->state == 3 || self->state == 6) {
             return 2;
         }
         self->item = event->item;
@@ -556,7 +669,7 @@ s32 HandleCompanionInteraction(AnimalController* self, const AnimalEvent* event)
             return 0;
         }
         if (self->item == 3) {
-            if (!self->animal->fieldC0) {
+            if (!self->animal->handFed) {
                 SetCompanionState(self, 33);
             } else {
                 SetCompanionAnnoyanceReaction(self->animal, &self->action, 1);
@@ -581,7 +694,11 @@ s32 HandleCompanionInteraction(AnimalController* self, const AnimalEvent* event)
             break;
         case 0:
         default: {
+#ifdef AWL_HOST
+            s32 hungry = self->animal->feed.value < lbl_80347378 ? 1 : 0;
+#else
             s32 hungry = self->animal->feed < lbl_80347378 ? 1 : 0;
+#endif
             if (hungry) {
                 SetCompanionState(self, 33);
             } else {
@@ -596,7 +713,7 @@ s32 HandleCompanionInteraction(AnimalController* self, const AnimalEvent* event)
     case 22:
         return HandleGoatMilkingRequest(self, event);
     case 23: {
-        const LivestockGuideRequest& request = *static_cast<const LivestockGuideRequest*>(event->data);
+        const LivestockGuideRequest& request = *static_cast<const LivestockGuideRequest*>(EventData(event));
         LivestockGuideRequest change = request;
         SetRequest(self, request);
         if (change.mode == 0) {
@@ -614,10 +731,14 @@ s32 HandleCompanionInteraction(AnimalController* self, const AnimalEvent* event)
     }
 }
 
-s32 HandleCompanionGroupMovementEvent(AnimalController* self, const AnimalEvent* event) {
-    if (event->code == 43) {
-        const MovementTarget* target = static_cast<MovementTarget*>(event->data);
+s32 HandleCompanionGroupMovementEvent(CompanionController* self, const AnimalEvent* event) {
+    if (EventCode(event) == 43) {
+        const MovementTarget* target = static_cast<const MovementTarget*>(EventData(event));
+#ifdef AWL_HOST
+        if (target->id >= self->animal->stat128.value) {
+#else
         if (target->id >= self->animal->TargetId()) {
+#endif
             SetAnimalGroupTarget(&self->animal->movement, &target->point.position, self->room,
                         &self->position);
             self->animal->movement.speed =
@@ -629,18 +750,18 @@ s32 HandleCompanionGroupMovementEvent(AnimalController* self, const AnimalEvent*
     return HandleCompanionInteraction(self, event);
 }
 
-s32 HandleCompanionGuideEvent(AnimalController* self, const AnimalEvent* event) {
-    if (event->code == 44) {
-        SetRequest(self, *static_cast<const LivestockGuideRequest*>(event->data));
+s32 HandleCompanionGuideEvent(CompanionController* self, const AnimalEvent* event) {
+    if (EventCode(event) == 44) {
+        SetRequest(self, *static_cast<const LivestockGuideRequest*>(EventData(event)));
         return 0;
     }
-    SetCompanionState(self, self->previousMode);
+    SetCompanionState(self, self->previous);
     return 3;
 }
 
-s32 HandleCompanionGuideTurnEvent(AnimalController* self, const AnimalEvent* event) {
-    if (event->code == 44) {
-        SetRequest(self, *static_cast<const LivestockGuideRequest*>(event->data));
+s32 HandleCompanionGuideTurnEvent(CompanionController* self, const AnimalEvent* event) {
+    if (EventCode(event) == 44) {
+        SetRequest(self, *static_cast<const LivestockGuideRequest*>(EventData(event)));
         ResetLivestockGuideCounters(&self->guide);
         return 0;
     }

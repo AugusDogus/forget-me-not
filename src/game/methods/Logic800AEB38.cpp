@@ -1,3 +1,20 @@
+#ifdef AWL_HOST
+#include "game/BirdRecord.h"
+#include "game/Horse.h"
+#include "game/SaveGame.h"
+
+extern "C" {
+void ReduceHorseCleanlinessInBarn(Horse* self) {
+    u32 amount = (u32(self->cleanliness.value) - gSaveGame->barn.feed.value) / 4 + 5;
+    self->cleanliness.Subtract(amount);
+}
+
+void ReduceCompanionCleanlinessInBarn(CompanionData* self) {
+    u32 amount = (u32(gSaveGame->barn.feed.value) - self->cleanliness.value) / 4 + 5;
+    self->cleanliness.Set(self->cleanliness.value - s32(amount));
+}
+}
+#else
 #include "game/Field.h"
 
 namespace {
@@ -35,3 +52,4 @@ void ReduceCompanionCleanlinessInBarn(void* self) {
     stat.Subtract(amount);
 }
 }
+#endif

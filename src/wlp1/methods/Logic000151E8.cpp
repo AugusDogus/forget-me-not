@@ -1,10 +1,15 @@
 #include "game/Field.h"
 #include "wlp1/NameEntry.h"
 
+#ifdef AWL_HOST
+#include "game/MessagePlayer.h"
+typedef ConversationWindow DialogWindow;
+#else
 struct DialogWindow {
     u8 data[0x1C0];
     s32 choice;
 };
+#endif
 
 extern "C" {
 extern u8 padCopyStatus[];
@@ -20,10 +25,20 @@ void QueueMenuBlending(TaskManager*);
 void QueueMenuAgcPass(TaskManager*);
 void RotateModelPreviewY(ModelPreview*, f32);
 void SelectMenuTab(NameTabGroup*, s32);
+#ifdef AWL_HOST
+bool IsDialogueWindowActive();
+#else
 bool IsDialogueWindowActive(const NameDialog&);
 void SetSavedName(Names*, s32, const u8*);
 const u8* GetTextBufferData(const NameText*);
+#endif
 s32 DrawOutlinedText(NameFont*, const u8*, u32, u32, u32);
+
+#ifdef AWL_HOST
+void DrawEnteredName(NameEntry* self) {
+    DrawOutlinedText(&self->nameFont, self->input.text, 0, 0, 0);
+}
+#endif
 
 s32 UpdateNameEntryInput(NameEntry* self) {
     u32 repeat = Field<u32>(padCopyStatus, 0xC);
@@ -134,7 +149,11 @@ void QueueNameEntryDraw(NameEntry* self) {
     QueueMenuBlending(scheduler);
     QueueMenuAgcPass(scheduler);
     self->background.Register(scheduler);
+#ifdef AWL_HOST
+    if (!IsDialogueWindowActive() && self->state <= NameEntry::ReadingInput) {
+#else
     if (!IsDialogueWindowActive(*self) && self->state <= NameEntry::ReadingInput) {
+#endif
         self->cursor.Register(scheduler);
     }
     for (int i = 0; i < self->limit; ++i) {
@@ -235,6 +254,11 @@ void RefreshNameEntryLetterSlots(NameEntry* self) {
 }
 
 void StartNameEntryPrompt(NameEntry* self, const MenuRequest& request) {
+#ifdef AWL_HOST
+    if (request.type == 1 || request.type == 2) {
+        self->Open(request.type == 1 ? 0xB0 : 0xB1, 0, 1, 0x70);
+    }
+#else
     switch (request.type) {
     case 1:
         self->Show(0xB0, 0, 1, 0x70);
@@ -243,13 +267,18 @@ void StartNameEntryPrompt(NameEntry* self, const MenuRequest& request) {
         self->Show(0xB1, 0, 1, 0x70);
         break;
     }
+#endif
 }
 
 void FinishNameEntryPrompt(NameEntry* self, const s32& event) {
     DialogWindow* dialog = gDialogTask;
     switch (event) {
     case 1:
+#ifdef AWL_HOST
+        switch (dialog->dialog.playback.menu.result) {
+#else
         switch (dialog->choice) {
+#endif
         case 0:
             SetSavedName(self->names, self->subject, self->input.text);
             self->result.action = 23;

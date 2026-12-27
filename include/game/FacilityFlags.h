@@ -13,6 +13,10 @@ struct FacilityConfig {
 // GetRoomPieceFlag returns a proxy whose base destructor writes the bit back.
 // Some callers import its vtable under the name FacilityBit.
 struct FacilityFlag : PackedValue {
+#ifdef AWL_HOST
+    // FacilityFlagStorage::Commit imports the vtable even in optimized builds.
+    __attribute__((used))
+#endif
     FacilityFlag(const PackedValue& other) : PackedValue(other) {}
 
     // Only the units that materialize this proxy define its inline destructor.
@@ -53,6 +57,10 @@ struct MiniObjectFacility;
 struct RoomPieces;
 
 // The room object used by a facility and its associated displays.
+#ifdef AWL_HOST
+#include "game/RoomPiece.h"
+typedef RoomPiece FacilityActor;
+#else
 struct FacilityActor {
     enum Flag {
         Visible = 0,
@@ -71,6 +79,7 @@ struct FacilityActor {
     Vec position, rotation, velocity, spin;
     PackedArray flags;
 };
+#endif
 
 extern "C" {
 extern const FacilityConfig facilityInteractionConfigs[];

@@ -1,5 +1,6 @@
 #include "game/Field.h"
 
+#ifndef AWL_HOST
 extern "C" {
 u8 HasWaypointData(void*);
 
@@ -14,3 +15,4 @@ s32 IsPathCursorAtLastWaypoint(void* self) {
     return value;
 }
 }
+#endif

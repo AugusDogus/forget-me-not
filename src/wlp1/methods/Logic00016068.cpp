@@ -1,5 +1,8 @@
 #include "game/Field.h"
 #include "wlp1/NameEntry.h"
+#ifdef AWL_HOST
+#include "game/SoundPlayback.h"
+#endif
 
 extern "C" {
 void SelectMenuTab(NameTabGroup*, s32);
@@ -87,6 +90,12 @@ void HandleNameEntryScroll(NameEntry* self, s32 action) {
 
 void DeleteNameEntryCharacter(NameEntry* self) {
     if (self->input.length > 0) {
+#ifdef AWL_HOST
+        const s32 index = --self->input.length;
+        const s8 width = self->input.widths[index];
+        self->input.widths[index] = 0;
+        for (s8 i = 0; i < width; ++i) *--self->input.end = 0;
+#else
         if (self->input.length < self->limit) {
             Field<u16>(self->input.end, 0) = 0;
         }
@@ -101,6 +110,7 @@ void DeleteNameEntryCharacter(NameEntry* self) {
             Field<u16>(self->input.end, 0) = 0;
             self->input.widths[self->input.length] = 0;
         }
+#endif
     }
     RefreshLetters(self);
     PlaySoundEffect(self->audio, 2, 0);

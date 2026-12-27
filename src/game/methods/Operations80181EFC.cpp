@@ -5,25 +5,13 @@
 #include "game/IdMapController.h"
 #include "game/PathBlocks.h"
 #include "game/Virtual.h"
+#ifdef AWL_HOST
+#include "game/Memory.h"
+#include "sdk/boot.h"
+#include <new>
+#endif
 
-struct WindowTimer {
-    u32 current, end, start, duration;
-};
-
-enum WindowState { Opening, Closing, Open, Closed };
-
-struct AgcWindow {
-    virtual ~AgcWindow();
-    virtual void Draw(Agc* atlas);
-
-    f32 left, top, width, height, depth;
-    u32 color;
-    u32 root;
-    WindowState state;
-    u8 alignment;
-    bool visible;
-    WindowTimer timer;
-};
+#include "game/AgcWindow.h"
 
 struct WindowAtlas;
 extern "C" WindowAtlas* gWindowAtlas;
@@ -32,9 +20,13 @@ struct WindowAtlas : Singleton<WindowAtlas, &gWindowAtlas>, Agc {
     AgcHeader* data;
     TexturePalette* palette;
 
+#ifdef AWL_HOST
+    WindowAtlas() : Singleton<WindowAtlas, &gWindowAtlas>(this) {}
+#endif
     virtual ~WindowAtlas();
 };
 
+#ifndef AWL_HOST
 struct ScriptInstruction;
 
 struct ScriptState {
@@ -55,22 +47,9 @@ struct ScriptState {
     s32 base;
 };
 
-struct RouteSearch {
-    virtual ~RouteSearch();
+#endif
 
-    const IdMapController* map;
-    Method1<0, 0xC, f32, u32>* evaluator;
-    u32 start, goal;
-    s32 result, phase;
-    u32 current, last;
-    PathBlocks<u32> path;
-    PathBlocks<PathRecord> queues[3];
-    PathBlocks<u32> visited;
-
-    bool ContainsNode(const u32& offset) const {
-        return map->resource->nodeCount > offset / sizeof(PathNode);
-    }
-};
+#include "game/RouteSearch.h"
 
 typedef void (*ArrayCallback)(void*, s32);
 extern "C" void __construct_array(void*, ArrayCallback, ArrayCallback, s32, s32);
@@ -115,7 +94,12 @@ s32 RestoreDrawPassProjection() {
 AgcWindow* ConstructAgcWindow(AgcWindow* window, u32 color, u32 root, WindowState state,
                               u32 duration, u8 alignment, f32 left, f32 top, f32 width,
                               f32 height, f32 depth) {
+#ifdef AWL_HOST
+    // Standalone menu captions use this constructor directly and draw through its vtable.
+    new (window) AgcWindow;
+#else
     Field<void*>(window, 0) = lbl_802CA0E4;
+#endif
     window->left = left;
     window->top = top;
     window->width = width;
@@ -135,18 +119,26 @@ AgcWindow* ConstructAgcWindow(AgcWindow* window, u32 color, u32 root, WindowStat
     return window;
 }
 
+#ifdef AWL_HOST
+void AwlCreateWindowAtlas(const char* source, int line) {
+    WindowAtlas* atlas = new (source, line) WindowAtlas;
+#else
 WindowAtlas* ConstructWindowAtlas(WindowAtlas* atlas) {
     gWindowAtlas = atlas;
     ConstructAgcResource(atlas);
     Field<void*>(atlas, 0) = lbl_802CA0D8;
+#endif
     atlas->data = NULL;
     atlas->palette = NULL;
     atlas->data = static_cast<AgcHeader*>(LoadManagedFile(gFilesAlias, lbl_803489B8));
     LoadDisplayTexturePalette(&atlas->palette, lbl_803489BC);
     SetAgcResources(atlas, atlas->data, atlas->palette);
+#ifndef AWL_HOST
     return atlas;
+#endif
 }
 
+#ifndef AWL_HOST
 ScriptState* ConstructScriptState(ScriptState* script) {
     Field<void*>(script, 0) = lbl_802CA3A8;
     script->running = 0;
@@ -163,8 +155,12 @@ static inline void InitPathOffsets(PathBlocks<u32>* offsets) {
     offsets->blocks = 0;
     offsets->first = NULL;
 }
+#endif
 
 RouteSearch* ConstructRouteSearch(RouteSearch* search, const IdMapController* map) {
+#ifdef AWL_HOST
+    return new (search) RouteSearch(map);
+#else
     Field<void*>(search, 0) = lbl_802A96EC;
     search->map = map;
     search->evaluator = NULL;
@@ -178,6 +174,7 @@ RouteSearch* ConstructRouteSearch(RouteSearch* search, const IdMapController* ma
     ConstructArray(search->queues, &InitPathRecordBlocks, &DestroyPathRecordBlocks);
     InitPathOffsets(&search->visited);
     return search;
+#endif
 }
 
 bool SetRouteSearchStart(RouteSearch* search, u32 offset) {
@@ -191,9 +188,13 @@ bool SetRouteSearchGoal(RouteSearch* search, u32 offset) {
 }
 
 PathRecord* ConstructPathRecord(PathRecord* record) {
+#ifdef AWL_HOST
+    return new (record) PathRecord;
+#else
     record->node = 0;
     record->cost = 0.0f;
     ConstructArray(record->links, &ConstructRouteLink, NULL);
     return record;
+#endif
 }
 }

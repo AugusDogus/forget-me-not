@@ -1,4 +1,8 @@
 #include "dolphin/types.h"
+#ifdef AWL_HOST
+#include "game/Memory.h"
+#include "game/RingBuffer.h"
+#endif
 
 extern "C" {
 void __register_global_object(void*, void (*)(void*, s32), void*);
@@ -27,6 +31,10 @@ u8 sndAddListenerEx(void*, AudioVector*, AudioVector*, AudioVector*, AudioVector
                     f32, u32, u8, void*);
 u8 sndRemoveListener(void*);
 
+#ifdef AWL_HOST
+static u8 effectRegistration[12], sequenceRegistration[12], groupRegistration[12], streamRegistration[12];
+static RingBuffer effectPool[1], sequencePool[1], groupPool[1], streamPool[1];
+#else
 static u8 effectRegistration[12];
 static u8 effectPool[36];
 static u8 sequenceRegistration[12];
@@ -35,6 +43,7 @@ static u8 groupRegistration[12];
 static u8 groupPool[36];
 static u8 streamRegistration[12];
 static u8 streamPool[36];
+#endif
 
 void InitSoundControlPools() {
     __register_global_object(ConstructRingBuffer(effectPool), &DestroyObjectPool, effectRegistration);
@@ -113,11 +122,39 @@ struct SoundControlManager {
     ~SoundControlManager();
 };
 
+#ifdef AWL_HOST
+extern "C" {
+extern const u32 AwlEffectVoiceSize;
+extern const u32 AwlSequenceVoiceSize;
+extern const u32 AwlAudioGroupSize;
+extern const u32 AwlMonoStreamSize;
+}
+
+extern "C" SoundControlManager* AwlCreateSoundControl(const char* source, int line) {
+    return new (source, line) SoundControlManager;
+}
+
+extern "C" void AwlDestroySoundControl(SoundControlManager* self) {
+    delete self;
+}
+
+extern "C" ControlListener* GetSoundListener(SoundControlManager* self) {
+    return &self->listener;
+}
+#endif
+
 SoundControlManager::SoundControlManager() {
+#ifdef AWL_HOST
+    InitializeRingBuffer(effectPool, NULL, 16, AwlEffectVoiceSize, 0);
+    InitializeRingBuffer(sequencePool, NULL, 16, AwlSequenceVoiceSize, 0);
+    InitializeRingBuffer(groupPool, NULL, 4, AwlAudioGroupSize, 0);
+    InitializeRingBuffer(streamPool, NULL, 8, AwlMonoStreamSize, 0);
+#else
     InitializeRingBuffer(effectPool, NULL, 16, 0x20, 0);
     InitializeRingBuffer(sequencePool, NULL, 16, 0x44, 0);
     InitializeRingBuffer(groupPool, NULL, 4, 0x48, 0);
     InitializeRingBuffer(streamPool, NULL, 8, 0xBC, 0);
+#endif
 }
 
 SoundControlManager::~SoundControlManager() {

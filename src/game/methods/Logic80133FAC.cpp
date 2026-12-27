@@ -4,26 +4,60 @@
 #include "game/FrameEvents.h"
 #include "game/Storage.h"
 
-struct OrderManager;
-extern OrderManager* gOrderManager;
-
-struct OrderManager : Task, Singleton<OrderManager, &gOrderManager> {
-    OrderManager();
-    virtual ~OrderManager();
-    virtual s32 BeginUpdate(u32);
-
-    u8 orders[0x324];
-    s32 current;
-    s32 ids[3];
-    bool flags[5];
-};
+#include "game/OrderManager.h"
 
 extern "C" void DestroyDailyStatement(void*, s16);
 
 OrderManager::~OrderManager() {
+#ifndef AWL_HOST
     DestroyDailyStatement(orders, -1);
+#endif
 }
 
+#ifdef AWL_HOST
+#include "game/OrderList.inl"
+#include "game/SaveGame.h"
+
+extern "C" {
+void ResetOrderDeliveryState(OrderManager*);
+void TransferBoxItemsToStock(BoxOwner*, ReportStock*);
+bool ReviewFarmOrders(OrderManager*, OrderList*);
+bool StartFacilityUpgrade(UpgradeOrder*, s32);
+
+bool ResetPendingFarmOrders(OrderManager* self) {
+    ResetOrderDeliveryState(self);
+    gSaveGame->activeStatement.Clear();
+    ResetPendingAnimalOrder(&gSaveGame->pendingOrder);
+    return true;
+}
+}
+
+void OrderManager::CollectShipment(DailyStatement& statement) {
+    SaveGame* save = gSaveGame;
+    statement.Clear();
+    TransferBoxItemsToStock(&save->productStorage, &statement.stock);
+    TransferBoxItemsToStock(&save->cropStorage, &statement.stock);
+    if (!save->productStorage.box->Empty() || !save->cropStorage.box->Empty()) {
+        save->animalOrders.data.flags |= 0x20;
+    }
+    ReviewFarmOrders(this, &save->orderSelection);
+    statement.orders.Copy(save->orderSelection);
+}
+
+extern "C" bool PrepareFarmShipment(OrderManager* self) {
+    SaveGame* save = gSaveGame;
+    self->CollectShipment(save->statement);
+    save->activeStatement = save->statement;
+    for (s32 i = 0; i < 4; ++i) {
+        if (save->orderSelection.data.flags & (1 << i)) {
+            StartFacilityUpgrade(&save->upgradeOrder, i);
+        }
+    }
+    save->statement.ticks = gClock->ticks;
+    save->orderSelection.Clear();
+    return true;
+}
+#else
 struct PendingOrders {
     u8 prefix[0x370];
     s32 current;
@@ -72,7 +106,6 @@ bool ResetPendingFarmOrders(PendingOrders* self) {
     return true;
 }
 }
-
 struct OrderDetails {
     u8 prefix[0x38];
     u16 upgrades;
@@ -135,3 +168,4 @@ bool PrepareFarmShipment(void* self) {
     return true;
 }
 }
+#endif

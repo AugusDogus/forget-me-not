@@ -67,6 +67,10 @@ bool ResourceArchive::Load(const char* path) {
 
 void ResourceArchive::Close() {
     ResourceDirectory::Open(0);
+#ifdef AWL_HOST
+    // Empty static slots can outlive the file manager.
+    if (!owned) return;
+#endif
     gFiles->Release(owned);
     owned = 0;
 }

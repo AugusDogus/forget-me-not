@@ -6,6 +6,12 @@
 #include "game/FrameEvents.h"
 #include "game/Task.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentRoomChange.h"
+extern "C" bool ProcessResidentRoomEntryEvents(ResidentRoomEntry* self, u32 flags) {
+    return self->ProcessDoorEvents(flags);
+}
+#else
 struct ChangeEvent {
     s32 sender;
     s32 type;
@@ -72,7 +78,7 @@ extern "C" s32 ProcessResidentRoomEntryEvents(void* self, u32 flags) {
     }
     return 0;
 }
-
+#endif
 struct Class_802A00C8 {
     virtual ~Class_802A00C8() {}
 

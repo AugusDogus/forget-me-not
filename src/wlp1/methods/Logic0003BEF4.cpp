@@ -2,8 +2,17 @@
 #include "dolphin/types.h"
 #include "game/Agc.h"
 #include "game/Directions.h"
+#ifdef AWL_HOST
+#include "game/MessagePlayer.h"
+#include "wlp1/CardConsole.h"
+#include "wlp1/SystemScreens.h"
+#endif
 
 namespace CardReplies {
+#ifdef AWL_HOST
+typedef CardConsole::Menu Menu;
+typedef CardConsole::Reply Message;
+#else
 struct Request {
     s32 kind;
     s32 channel;
@@ -63,11 +72,19 @@ struct Menu : VirtualSlots<0x10, 0x7C> {
     }
 };
 
+#endif
+
 extern "C" {
+#ifdef AWL_HOST
+extern ConversationWindow* gDialogTask;
+#else
 extern Message* gDialogTask;
+#endif
 void RequestResetToMenu();
 s32 GetMemoryCardTransferredBytes(void*, s32);
+#ifndef AWL_HOST
 void UnmountMemoryCard(void*, s32);
+#endif
 void InitializeEmptySaveFile(void*);
 }
 
@@ -91,9 +108,15 @@ inline void HandleSpace(Menu* menu, const Message* message, s32 kind) {
     }
 }
 
+#ifdef AWL_HOST
+extern "C" void HandleCardMenuReply(Menu* menu, const s32& kind) {
+    const Message answer = {gDialogTask->dialog.playback.menu.result};
+    const Message* message = &answer;
+#else
 extern "C" void HandleCardMenuReply(Menu* menu, const Request* request) {
     Message* message = gDialogTask;
     s32 kind = request->kind;
+#endif
     switch (kind) {
     case 1:
     case 2:
@@ -277,6 +300,9 @@ extern "C" void HandleCardMenuReply(Menu* menu, const Request* request) {
 } // namespace CardReplies
 
 namespace TitleInput {
+#ifdef AWL_HOST
+typedef TitleScreen::Screen Menu;
+#else
 struct Point {
     f32 x, y;
 };
@@ -303,17 +329,27 @@ struct Menu {
     s32 field5C4;
     s32 selection;
 };
+#endif
 
 extern "C" {
 s32 WrapTitleMenuOption(Menu*, s32, s32);
+#ifndef AWL_HOST
 void PlaySoundEffect(void*, s32, s32);
+#endif
 }
 
 inline void Move(Menu* menu, s32 step) {
     menu->option = WrapTitleMenuOption(menu, menu->option, step);
+#ifdef AWL_HOST
+    MenuPoint option;
+    menu->options[menu->option].GetPosition(option);
+    Point point = {option.x, option.y};
+    menu->cursor.SetPosition(&point);
+#else
     Point point;
     menu->options[menu->option].GetPosition(point);
     menu->cursor.SetPosition(point);
+#endif
     PlaySoundEffect(menu->sound, 1, 0);
 }
 
@@ -323,8 +359,13 @@ extern "C" void HandleTitleMenuInput(Menu* menu, u32 pressed, u32 held) {
     } else if (pressed & 0x20000) {
         Move(menu, 1);
     } else if ((held & 0x100) || (held & 0x1000)) {
+#ifdef AWL_HOST
+        menu->next.mode = 0x20;
+        menu->next.arg0 = menu->option;
+#else
         menu->action = 0x20;
         menu->selection = menu->option;
+#endif
         menu->state = 4;
         PlaySoundEffect(menu->sound, 3, 0);
     }
@@ -336,5 +377,7 @@ Vec north = axisNorth;
 Vec south = axisSouth;
 Vec west = axisWest;
 Vec east = axisEast;
+#ifndef AWL_HOST
 Agc graphics;
+#endif
 } // namespace TitleResources

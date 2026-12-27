@@ -3,6 +3,9 @@
 #include "game/MapWorld.h"
 #include "game/Scene.h"
 
+#ifdef AWL_HOST
+#include "game/FishingManager.h"
+#else
 extern FishingManager* gFishingManager;
 
 struct FishingManager : Task, Singleton<FishingManager, &gFishingManager> {
@@ -18,6 +21,7 @@ struct FishingManager : Task, Singleton<FishingManager, &gFishingManager> {
     s32 timer;
     bool enabled;
 };
+#endif
 
 extern "C" {
 void QueueScenePairEvent();

@@ -1,5 +1,11 @@
 #include "game/Field.h"
 #include "wlp1/ToolShelf.h"
+#ifdef AWL_HOST
+#include "game/MessagePlayer.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#include "wlp1/StallMenu.h"
+#endif
 
 enum { FirstToolId = 1 };
 
@@ -66,6 +72,11 @@ void SetToolShelfScrollTarget(ToolShelf* self, u32 id) {
     }
 }
 
+#ifdef AWL_HOST
+extern ConversationWindow* gDialogTask;
+s32 GetEventMessageAnswer(const ConversationWindow*);
+void SetDialogueArgument(ConversationWindow*, s32, u32);
+#else
 extern u8* gDialogTask;
 extern u8* gSaveGame;
 void SetDialogueArgument(void*, s32, s32);
@@ -73,9 +84,14 @@ void SetDialogueArgument(void*, s32, s32);
 static inline u8* GetMessages() {
     return gDialogTask;
 }
+#endif
 
 void ShowToolShelfMessage(ToolShelf* self, const u32* state) {
+#ifdef AWL_HOST
+    ConversationWindow* messages = gDialogTask;
+#else
     u8* messages = GetMessages();
+#endif
     SetDialogueArgument(messages, 0, self->rack->Item(self->current->id - FirstToolId));
     switch (*state) {
     case ToolShelfMenu::TakeInHand:
@@ -109,19 +125,32 @@ void ShowToolShelfMessage(ToolShelf* self, const u32* state) {
 
 #include "game/Rucksack.h"
 
+static inline s32 GetToolShelfAnswer() {
+#ifdef AWL_HOST
+    return GetEventMessageAnswer(gDialogTask);
+#else
+    return Field<s32>(gDialogTask, 0x1C0);
+#endif
+}
+
 extern "C" {
 void HandleToolShelfChoice(ToolShelf* self, const s32* state) {
+#ifdef AWL_HOST
+    PlayerStatus& player = gSaveGame->player;
+    Rucksack& bag = gSaveGame->rucksack;
+#else
     ShelfPlayer& player = Field<ShelfPlayer>(gSaveGame, 0x11CC4);
     Rucksack& bag = Field<Rucksack>(gSaveGame, 0x50);
+#endif
     s32 slot = self->current->id - FirstToolId;
     s32 item = self->rack->Item(slot);
     switch (*state) {
     case ToolShelfMenu::TakeInHand:
-        switch (Field<s32>(gDialogTask, 0x1C0)) {
+        switch (GetToolShelfAnswer()) {
         case 0:
-            self->tools[slot].active = 0;
+            self->tools[slot].selected = 0;
             self->rack->Deactivate(slot);
-            player.heldItem = item;
+            player.item = item;
             self->Queue(ToolShelfMenu::TakenInHand, 0, 0);
             break;
         case 1:
@@ -129,9 +158,9 @@ void HandleToolShelfChoice(ToolShelf* self, const s32* state) {
         }
         break;
     case ToolShelfMenu::TakeInBag:
-        switch (Field<s32>(gDialogTask, 0x1C0)) {
+        switch (GetToolShelfAnswer()) {
         case 0:
-            self->tools[slot].active = 0;
+            self->tools[slot].selected = 0;
             self->rack->Deactivate(slot);
             bag.Change(item, 1);
             self->Queue(ToolShelfMenu::TakenInBag, 0, 0);
@@ -141,14 +170,14 @@ void HandleToolShelfChoice(ToolShelf* self, const s32* state) {
         }
         break;
     case ToolShelfMenu::ReturnTool:
-        switch (Field<s32>(gDialogTask, 0x1C0)) {
+        switch (GetToolShelfAnswer()) {
         case 0:
-            if (item == player.heldItem) {
-                self->tools[slot].active = 1;
-                player.heldItem = 0;
+            if (item == player.item) {
+                self->tools[slot].selected = 1;
+                player.item = 0;
                 self->rack->Activate(slot);
             } else if (bag.FindSlot(item) >= 0) {
-                self->tools[slot].active = 1;
+                self->tools[slot].selected = 1;
                 bag.Change(item, -1);
                 self->rack->Activate(slot);
             } else {
@@ -163,6 +192,20 @@ void HandleToolShelfChoice(ToolShelf* self, const s32* state) {
 }
 }
 
+#ifdef AWL_HOST
+extern "C" void ResetMenuAudio();
+
+BarnMenu::BarnMenu()
+    : entries(buttons), entryCount(StallCount), selected(NULL), barn(&gSaveGame->barn),
+      audio(gSoundManager), background(NULL), cursor(NULL), overlay(NULL), mode(0),
+      animal(gRuntimeState->field24), assigned(false), action(32), next(32), field1B94(0),
+      timer(0), field1B9C(0), field1BA0(0), finished(false) {
+    ResetMenuAudio();
+    InitializeStallMenuLayout(this);
+}
+
+BarnMenu::~BarnMenu() {}
+#else
 struct Agc;
 struct CabinetMenu;
 
@@ -243,3 +286,4 @@ CabinetMenu::CabinetMenu()
 }
 
 CabinetMenu::~CabinetMenu() {}
+#endif

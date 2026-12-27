@@ -1,32 +1,58 @@
 #include "game/Field.h"
 #include "game/GameTime.h"
-#include "game/ObjectBoxStorage.h"
+#include "game/AnimalStream.h"
 #include "dolphin/mtx.h"
 #include "game/ActorSpeed.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/BirdRecord.h"
+#else
 namespace {
-struct AnimalStream : BoxStream {
-    virtual void TransferTime(GameTime* time) = 0;
-
-    void TransferStat(s32& value) {
-        Transfer(&value, sizeof(value));
-    }
-
-    void TransferFlag(u8& flag) {
-        Transfer(&flag, sizeof(flag));
-    }
-};
-
 struct MovementRecord {
     virtual ~MovementRecord();
     virtual void Serialize(AnimalStream*) = 0;
 };
 } // namespace
+#endif
 
 extern "C" {
 void SerializeAnimalRecord(void*, AnimalStream*);
 
+#ifdef AWL_HOST
+void SerializeCompanionRecord(CompanionData* self, AnimalStream* stream) {
+    SerializeAnimalRecord(self, stream);
+    self->movement.Serialize(stream);
+    stream->TransferStat(self->affection.value);
+    stream->TransferStat(self->health.value);
+    stream->TransferStat(self->stress.value);
+    stream->TransferStat(self->cleanliness.value);
+    stream->TransferStat(self->feed.value);
+    stream->TransferStat(self->statA8.value);
+    stream->TransferStat(self->statB4.value);
+    stream->TransferFlag(self->handFed);
+    stream->TransferFlag(self->becomingIll);
+    stream->TransferFlag(self->treated);
+    stream->TransferFlag(self->milked);
+    stream->TransferStat(self->illnessCountdown.value);
+    stream->TransferStat(self->statD0.value);
+    stream->TransferStat(self->statDC.value);
+    stream->TransferTime(&self->timeE8);
+    stream->TransferTime(&self->restDeadline);
+    stream->TransferTime(&self->deadline);
+    stream->TransferTime(&self->lastInteraction);
+    stream->TransferTime(&self->lastAction);
+    stream->TransferStat(self->illness.value);
+    stream->TransferStat(self->treatments.value);
+    stream->TransferStat(self->stat128.value);
+    stream->TransferStat(self->chaseDrive.value);
+    stream->TransferStat(self->woolScore.value);
+    stream->TransferStat(self->woolGrade.value);
+    stream->TransferTime(&self->lastShearing);
+    stream->TransferFlag(self->woolReady);
+    stream->TransferFlag(self->talked);
+    stream->TransferFlag(self->petted);
+#else
 void SerializeCompanionRecord(void* self, AnimalStream* stream) {
     SerializeAnimalRecord(self, stream);
     Field<MovementRecord>(self, 0x24).Serialize(stream);
@@ -59,6 +85,7 @@ void SerializeCompanionRecord(void* self, AnimalStream* stream) {
     stream->TransferFlag(Field<u8>(self, 0x160));
     stream->TransferFlag(Field<u8>(self, 0x161));
     stream->TransferFlag(Field<u8>(self, 0x162));
+#endif
 
     u8 reserved[40];
     stream->Transfer(reserved, sizeof(reserved));
@@ -70,9 +97,59 @@ void PlaySheepActionMotionAtSpeed(void*, s32, s32, s32, f32);
 void SetLivestockModelTextureFrame(void*, s32, s32);
 void SetCompanionState(void*, s32);
 void IncreaseSheepGoatChaseDrive(void*);
+#ifndef AWL_HOST
 u8 AdvanceAnimalMovement(void*, s32);
 void ChooseAnimalWanderTarget(void*, s32, const Vec*, const Vec*);
+#endif
 
+#ifdef AWL_HOST
+static inline void PlayMotion(CompanionController* self, s32 motion) {
+    CompanionData* animal = self->animal;
+    SetLivestockModelTextureFrame(self->display, animal->kind, 0);
+    f32 rate = 30.0f * animal->movement.speed / (1.5f * GetLivestockModelScale(animal->kind));
+    PlaySheepActionMotionAtSpeed(self->display, animal->kind, motion, animal->Sick(), rate);
+}
+
+void BeginCompanionWalk(CompanionController* self) {
+    PlayMotion(self, 2);
+    if (self->animal->movement.arrived) {
+        ChooseAnimalWanderTarget(&self->animal->movement, self->room, &self->position, &self->direction);
+    }
+}
+
+void BeginCompanionChase(CompanionController* self) {
+    PlayMotion(self, 4);
+    self->notified = 0;
+    IncreaseSheepGoatChaseDrive(self->animal);
+}
+
+static inline void SyncPosition(CompanionController* self) {
+    Vec position = self->animal->movement.position;
+    SetActorPosition(self->LocationLink(), &position);
+    self->direction = self->animal->movement.direction;
+}
+
+void AdvanceCompanionWalk(CompanionController* self) {
+    if (!AdvanceAnimalMovement(&self->animal->movement, true)) {
+        self->direction = self->animal->movement.direction;
+        SetCompanionState(self, 5);
+        return;
+    }
+    SyncPosition(self);
+}
+
+void AdvanceCompanionChase(CompanionController* self) {
+    AdvanceAnimalMovement(&self->animal->movement, true);
+    SyncPosition(self);
+}
+
+void FinishCompanionChase(CompanionController* self) {
+    if (self->animal->movement.arrived) {
+        self->animal->movement.speed = ActorSpeed(self->animal->kind, ActorSpeed::Group).Get() / 30.0f;
+        SetCompanionState(self, 5);
+    }
+}
+#else
 static inline void PlayMotion(void* self, s32 motion) {
     SetLivestockModelTextureFrame(Field<void*>(self, 0xD8), *Field<s32*>(self, 0xD0), 0);
     u8* animal = Field<u8*>(self, 0xD0);
@@ -134,4 +211,5 @@ void FinishCompanionChase(void* self) {
         SetCompanionState(self, 5);
     }
 }
+#endif
 }

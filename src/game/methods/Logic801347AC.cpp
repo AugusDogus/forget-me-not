@@ -1,3 +1,62 @@
+#ifdef AWL_HOST
+#include "game/OrderManager.h"
+#include "game/SaveGame.h"
+
+extern "C" s32 AdvanceAnimalDeliveryEvents(PendingOrder*);
+
+void OrderManager::DeliverItems(const OrderList& order, bool endOfChapter) {
+    SaveGame* save = gSaveGame;
+    for (s32 i = 0; i < 3; ++i) {
+        s32 quantity = order.data.supplies[i];
+        if (quantity <= 0) continue;
+        s32 item = AnimalSupplyId(i);
+        s32 slot = save->shelf.FindSlot(item);
+        if (slot >= 0) {
+            s32 total = save->shelf.Quantity(item) + quantity;
+            s32 limit = save->shelf.Limit();
+            // At a chapter boundary even an exact fill goes to reserve stock.
+            if (total > limit || (endOfChapter && total == limit)) {
+                save->supplies.Add(i, quantity);
+                if (!endOfChapter) flags[4] = true;
+                continue;
+            }
+        }
+        save->shelf.Change(item, quantity, -1);
+        if (!endOfChapter) flags[0] = true;
+    }
+    s32 delivered = 0;
+    for (s32 i = 0; i < 8; ++i) {
+        if (order.data.tools & (1 << i)) {
+            s32 item = FarmToolId(i);
+            save->toolRack.Register(item);
+            save->toolRack.ActivateItem(item);
+            if (!endOfChapter && delivered < 3) ids[delivered++] = item;
+        }
+    }
+}
+
+extern "C" bool SettleFarmShipment(OrderManager* self) {
+    SaveGame* save = gSaveGame;
+    DailyStatement& order = save->statement;
+    self->DeliverItems(order.orders, false);
+    order.Update();
+    if (order.income > 0) {
+        LimitedValue<s32>& payment = save->field11A4C.amount;
+        payment.Set(payment.value + order.income);
+        save->animalOrders.data.flags |= 0x40;
+    }
+    GameTime time;
+    time.ticks = order.ticks;
+    save->ledger.SetDate(time.Year(), time.Season(), time.Day());
+    save->ledger.RecordDay(&order.stock, &order.orders);
+    self->flags[1] = order.stock.HasProducts();
+    self->flags[2] = order.stock.HasCrops();
+    self->flags[3] = order.orders.data.sale.slot != -1;
+    AdvanceAnimalDeliveryEvents(&save->pendingOrder);
+    order.Clear();
+    return true;
+}
+#else
 #include "game/Field.h"
 #include "game/GameTime.h"
 #include "game/ObjectBoxStorage.h"
@@ -141,3 +200,4 @@ bool SettleFarmShipment(PendingOrders* self) {
     return true;
 }
 }
+#endif

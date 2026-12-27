@@ -1,5 +1,8 @@
 #include "game/states/MapItemStates.h"
 #include "game/Directions.h"
+#ifdef AWL_HOST
+#include "game/MapItemEntity.h"
+#endif
 
 typedef MapItemStates Owner;
 
@@ -44,8 +47,12 @@ s32 MapItemStates::HandleMapItemInteraction(StateEvent* __restrict event) {
     switch (event->kind) {
     case 3:
         {
+#ifdef AWL_HOST
+            ItemMessage reply(event->field00, 29, static_cast<MapItemEntity*>(this)->data->id, id);
+#else
             s32 item = data->id;
             ItemMessage reply(event->field00, 29, item, handle->id);
+#endif
             SendActorMessage(&reply);
         }
         state = 3;
@@ -63,8 +70,12 @@ s32 MapItemStates::HandleMapDropInteraction(StateEvent* __restrict event) {
     switch (event->kind) {
     case 3:
         {
+#ifdef AWL_HOST
+            ItemMessage reply(event->field00, 29, static_cast<StoredItem*>(this)->data->id, id);
+#else
             s32 item = data->id;
             ItemMessage reply(event->field00, 29, item, handle->id);
+#endif
             SendActorMessage(&reply);
         }
         state = 1;

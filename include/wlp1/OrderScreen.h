@@ -4,6 +4,27 @@
 #include "game/OrderList.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/ConsoleMenu.h"
+#include "game/ListMenu.h"
+#include "game/Money.h"
+#include "game/NumberPicker.h"
+#include "wlp1/OrderPrices.h"
+
+struct AnimalRecord;
+typedef MenuTextBuffer OrderText;
+
+namespace OrderChoices {
+struct OrderMenu;
+typedef Point OrderPoint;
+typedef ConsoleElement OrderWidget;
+typedef NamedLabel OrderCursor;
+typedef ::OrderSelection OrderSelection;
+typedef AnimalRecord OrderAnimal;
+typedef Money OrderBalance;
+typedef ListMenu OrderChoiceList;
+typedef NumberPicker OrderQuantity;
+#else
 struct OrderText {
     OrderText();
     explicit OrderText(const u8* text);
@@ -33,6 +54,8 @@ struct OrderCursor : OrderWidget {
     u8 field256[0x284 - 0x256];
 };
 
+#endif
+
 struct OrderButton {
     typedef void (*Action)(OrderMenu*, OrderButton*);
 
@@ -48,6 +71,7 @@ struct OrderButton {
     u16 help;
 };
 
+#ifndef AWL_HOST
 struct OrderPrompt : VirtualSlots<0, 0xC> {
     virtual void Show(s32 id, s32 first, s32 second) = 0;
     virtual void Clear() = 0;
@@ -95,6 +119,8 @@ struct OrderQuantity {
     bool centered, showIcon;
     u8 field537[0x570 - 0x537];
 };
+
+#endif
 
 enum OrderKind {
     AnimalCategories = 0,
@@ -157,6 +183,23 @@ struct OrderTransition {
     s32 timer, field10, field14;
 };
 
+#ifdef AWL_HOST
+struct OrderMenu : Task, virtual MenuDialog {
+    OrderMenu();
+    virtual ~OrderMenu();
+    virtual s32 BeginUpdate(u32);
+    virtual s32 Draw(u32) { return 0; }
+    virtual void OnStart(const MenuRequest&);
+    virtual void OnFinish(const s32&);
+
+    OrderButton* Find(u8 id) {
+        for (u32 i = 0; i < entryCount; ++i) {
+            if (entries[i].id == id) return &entries[i];
+        }
+        return NULL;
+    }
+
+#else
 extern "C" {
 void CloseListMenu(OrderChoiceList*);
 void OpenListMenu(OrderChoiceList*);
@@ -167,6 +210,7 @@ void SetListMenuOffset(OrderChoiceList*, f32, f32);
 struct OrderMenu {
     u8 prefix[0x4C];
     OrderPrompt* prompt;
+#endif
     OrderButton buttons[8];
     OrderButton* entries;
     u32 entryCount;
@@ -175,9 +219,20 @@ struct OrderMenu {
     OrderSelection pending;
     OrderBalance balance;
     OrderBalance initialBalance;
+#ifdef AWL_HOST
+    ConsoleItem background, first, second;
+    ItemPriceSlot itemSlot;
+    NamedPriceSlot named;
+    ModelPriceSlot models[3];
+    ProductPriceSlot product;
+    AlternatePriceSlot alternate;
+    NamedLabel cursor;
+    MoneyCounter moneyCounter;
+#else
     u8 field324[0x3924 - 0x324];
     OrderCursor cursor;
     u8 moneyCounter[0x3CF8 - 0x3BA8];
+#endif
     OrderChoiceList choices;
     OrderQuantity quantity;
     s32 mode;
@@ -203,7 +258,11 @@ struct OrderMenu {
     s32 CurrentItem() const { return item; }
 
     void ShowList(s32 count, ::OrderText* values) {
+#ifdef AWL_HOST
+        if (choices.active) {
+#else
         if (choices.open == 1) {
+#endif
             CloseListMenu(&choices);
         }
         SetListMenuEntries(&choices, labels, values, count);
@@ -213,15 +272,38 @@ struct OrderMenu {
 };
 
 extern "C" {
+#ifdef AWL_HOST
+extern OrderButton orderButtons[8];
+extern void* gMessageBank;
+const u8* GetMessageText(void*, u32, u32);
+MenuTextBuffer* GetOrderAnimalDisplayName(MenuTextBuffer*, s32);
+void InitializeOrderMenuWidgets(OrderMenu*);
+void RegisterOrderMenuWidgets(OrderMenu*);
+void InitializeOrderMenuBalance(OrderMenu*);
+void RefreshOrderMenuSlots(OrderMenu*);
+void RefreshOrderMenuBalance(OrderMenu*);
+void RefreshOrderSlotsAndBalance(OrderMenu*);
+void RefreshOrderMenuCaption(OrderMenu*);
+void SelectOrderMenuButton(OrderMenu*, u32);
+void HandleOrderMenuNavigation(OrderMenu*, u32, u32);
+s32 CalculateOrderBalanceDelta(OrderMenu*);
+void HandleOrderMenuChoice(OrderMenu*, s32);
+#else
 extern u8* gSaveGame;
 extern void* gMessageBank;
 const u8* GetMessageText(void*, u8, u32);
 const u8* GetSavedName(void*, s32);
-s32 ResolveSavedNameIndex(s32);
 void GetOrderAnimalDisplayName(::OrderText*, s32);
+#endif
+s32 ResolveSavedNameIndex(s32);
 s32 GetAnimalPurchasePrice(s32);
+#ifdef AWL_HOST
+s32 ShowClippedLabel(ClippedLabel*);
+void HideClippedLabel(ClippedLabel*);
+#else
 s32 ShowClippedLabel(OrderCursor*);
 void HideClippedLabel(OrderCursor*);
+#endif
 void ApplyMenuCaptionName(OrderCursor*);
 
 extern OrderDefinition orderPages[24];

@@ -4,9 +4,18 @@
 #include "dolphin/mtx.h"
 #include "game/Memory.h"
 #include "game/Task.h"
+#ifdef AWL_HOST
+#include "game/FieldActor.h"
+#include "game/SaveGame.h"
+#endif
 
 struct GplInstance;
 struct GplResource;
+#ifdef AWL_HOST
+typedef SavedFlag WildPlantData;
+typedef SavedFlag WildPlantState;
+typedef SaveGame FieldPlacementSave;
+#else
 struct PlantMessage;
 
 struct WildPlantData {
@@ -70,17 +79,25 @@ struct PositionedActor : ActorLink<0>, ActorLink<1>, WildPlantPose {
     PositionedActor(s32 id, s32 type, s32 group);
     virtual ~PositionedActor();
 };
+#endif
 
 struct WildPlant : PositionedActor, Task, ListNode<WildPlant> {
     WildPlant(s32 plantType, s32 actor, WildPlantData* data);
+#ifndef AWL_HOST
     WildPlant(s32 plantType, s32 actor, WildPlantState* data);
+#endif
     virtual ~WildPlant();
     virtual s32 BeginUpdate(u32 events);
     virtual s32 EndUpdate(u32 events);
     virtual s32 LateUpdate(u32 events);
     virtual s32 Draw(u32 events);
+#ifdef AWL_HOST
+    virtual void GetTarget(TargetId*);
+    virtual s32 Receive(ItemMessage*);
+#else
     virtual void Describe(void*);
     virtual s32 Handle(const PlantMessage&);
+#endif
 
     static void* operator new(size_t, const char* file, s32 line);
     static void operator delete(void* ptr);

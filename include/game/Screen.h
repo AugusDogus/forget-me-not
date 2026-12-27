@@ -2,6 +2,10 @@
 #define GAME_SCREEN_H
 
 #include "dolphin/gx.h"
+#ifdef AWL_HOST
+#include "game/List.h"
+struct SkySample;
+#endif
 
 class Screen;
 extern Screen* gScreen;
@@ -36,7 +40,11 @@ public:
 
     // Work queued for processing after GX reaches the sync token.
     struct Queue {
+#ifdef AWL_HOST
+        IntrusiveList<SkySample> requests;
+#else
         u8 storage[0x30];
+#endif
     } queue;
 };
 

@@ -1,5 +1,21 @@
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/FrameEvents.h"
+#include "game/ResidentTask.h"
+#include "game/SaveGame.h"
+
+extern "C" {
+u8 IsResidentInView(Resident*);
+bool IsHouseholdActor(s32);
+
+bool CanResidentWakeUp(ResidentTask* self) {
+    Resident* actor = self->resident;
+    if (!IsHouseholdActor(actor->id) && IsResidentInView(actor)) return false;
+    return actor->id != 1 || gClock->Chapter() != 1 || !roomActors->Blocked(gSaveGame->spouse);
+}
+}
+#else
 extern "C" {
 s32 GetGameTimeChapter(s32);
 u8 IsResidentInView(void*);
@@ -23,3 +39,4 @@ s32 CanResidentWakeUp(void* self) {
     return 1;
 }
 }
+#endif
