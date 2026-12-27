@@ -179,6 +179,18 @@ later. The capture checks for movement after returning from scene 28.
 | 13976 | 27036 | Movement resumes, clock 398360 |
 | 14243 | 27570 | At rest near (-1, 0, -6.28), clock 403700 |
 
+The dream loops a 29-frame movie at 29.97 fps. Its texture advances on video
+retraces while the scene animation advances on game frames. In the original
+run Dolphin accumulated 17 more retraces than native between entering the
+dream and drawing frame 13,800. The displayed movie counters were 48 and 41.
+The difference grew to 21 retraces by frame 13,804. Both games returned to
+the house on the same frame.
+
+The three selected dream pictures pass the same limits as the rest of the
+suite. A separate sweep of frames 13,717 through 13,916 found 11 pictures
+over the tile limit after the timing diverged. The worst tile measured 9.30
+at frame 13,818. This is a known difference in the moving texture.
+
 ## Barn and milking
 
 ```sh
