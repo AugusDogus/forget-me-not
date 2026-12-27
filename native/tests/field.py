@@ -4,36 +4,59 @@ import sys
 from pathlib import Path
 
 from new_game import check_frames
-from pad import A, B, C_RIGHT, DOWN, IDLE, LEFT, RIGHT, UP, X, Y, runs
+from pad import A, B, C_RIGHT, DOWN, IDLE, LEFT, RIGHT, UP, UP_LEFT, UP_RIGHT, X, Y, runs
 
+SLEEP_SIX_HOURS = (
+    (2, A), (5, IDLE), (2, A), (5, IDLE), (3, DOWN), (6, IDLE), (2, A), (370, IDLE),
+)
 LEAVE = (
     (11, DOWN), (10, IDLE), (6, LEFT), (10, IDLE), (25, DOWN), (12, IDLE), (2, A), (165, IDLE),
 )
+ENTER_INN = (
+    (164, DOWN), (10, IDLE), (69, LEFT), (8, IDLE), (76, UP), (8, IDLE),
+    (73, UP_RIGHT), (8, IDLE), (52, UP_LEFT), (10, IDLE), (2, A), (160, IDLE),
+)
+GATHER_HERB = (
+    # Pick the mugwort by the farmhouse and stow it.
+    (28, RIGHT), (10, IDLE), (65, UP), (10, IDLE), (2, A), (85, IDLE), (2, B), (55, IDLE),
+    # Reenter the house to resume the walk from the front door.
+    (53, DOWN), (10, IDLE), (27, LEFT), (10, IDLE), (12, UP), (10, IDLE), (2, A), (170, IDLE),
+    (5, DOWN), (12, IDLE), (2, A), (165, IDLE),
+)
 TAKE_TOOL = ((2, A), (40, IDLE)) * 3 + ((2, B), (120, IDLE))
-ROUTE = (
-    # Enter the shed, open the shelf and read the seed description.
-    (51, DOWN), (10, IDLE), (12, RIGHT), (12, IDLE), (2, A), (160, IDLE),
+SELECT_SEEDS = (
+    # Open the shelf, read the seed description and choose the rucksack.
     (21, UP), (10, IDLE), (8, RIGHT), (10, IDLE), (2, A), (125, IDLE),
     *((2, DOWN), (10, IDLE)) * 2, (2, Y), (80, IDLE), (2, B), (60, IDLE),
-    # Choose the rucksack and reduce the transfer quantity from two to one.
-    (2, A), (30, IDLE), (2, A), (30, IDLE), (2, DOWN), (10, IDLE),
+    (2, A), (30, IDLE), (2, A), (30, IDLE),
+)
+TAKE_SEEDS_AND_TOOLS = (
     (2, A), (60, IDLE), (2, B), (120, IDLE),
     # Take the hoe, put it away and return to the rack for the starter can.
     (15, LEFT), (10, IDLE), (13, DOWN), (10, IDLE), (3, LEFT), (10, IDLE), (2, A), (125, IDLE),
     *((2, RIGHT), (8, IDLE)) * 6, (2, RIGHT), (12, IDLE), *TAKE_TOOL,
     (2, B), (65, IDLE), (2, A), (125, IDLE), (2, RIGHT), (12, IDLE), *TAKE_TOOL,
-    # Leave the shed, refill and water the field by the farmhouse.
+    # Leave the shed and refill the can.
     (8, RIGHT), (10, IDLE), (9, DOWN), (10, IDLE), (2, A), (175, IDLE),
     (29, LEFT), (8, IDLE), (126, UP), (10, IDLE), (2, A), (90, IDLE),
-    (57, DOWN), (8, IDLE), (33, LEFT), (8, IDLE), (16, UP), (10, IDLE), (2, A), (95, IDLE),
+)
+TO_PLOT = ((57, DOWN), (8, IDLE), (33, LEFT), (8, IDLE), (16, UP), (10, IDLE))
+ROUTE = (
+    # Enter the shed and reduce the seed transfer quantity from two to one.
+    (51, DOWN), (10, IDLE), (12, RIGHT), (12, IDLE), (2, A), (160, IDLE),
+    *SELECT_SEEDS, (2, DOWN), (10, IDLE), *TAKE_SEEDS_AND_TOOLS,
+    *TO_PLOT, (2, A), (95, IDLE),
     # Select the hoe by slot, then the seed by category on the shortcut menu.
     (2, B), (65, IDLE), (2, X), (44, IDLE), *((2, RIGHT), (14, IDLE)) * 2,
     (2, A), (80, IDLE), (2, A), (125, IDLE),
     (2, B), (65, IDLE), (2, X), (44, IDLE), (2, C_RIGHT), (14, IDLE), (2, C_RIGHT), (18, IDLE),
     (2, A), (80, IDLE), (2, A), (145, IDLE),
 )
-RETURN_TO_DIARY = (
+RETURN_HOME = (
     (26, DOWN), (10, IDLE), (32, LEFT), (10, IDLE), (12, UP), (10, IDLE), (2, A), (175, IDLE),
+)
+RETURN_TO_DIARY = (
+    *RETURN_HOME,
     (30, UP), (10, IDLE), (5, RIGHT), (10, IDLE), (7, UP), (10, IDLE),
 )
 

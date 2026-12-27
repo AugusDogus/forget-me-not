@@ -6,11 +6,7 @@ from new_game import check_frames
 from pad import A, B, DOWN, IDLE, LEFT, RIGHT, START, UP, UP_LEFT
 
 GATHER = (
-    # Pick the herb by the farmhouse and stow it.
-    (28, RIGHT), (10, IDLE), (65, UP), (10, IDLE), (2, A), (85, IDLE), (2, B), (55, IDLE),
-    # Reenter the house to start the barn trip from the front door.
-    (53, DOWN), (10, IDLE), (27, LEFT), (10, IDLE), (12, UP), (10, IDLE), (2, A), (170, IDLE),
-    (5, DOWN), (12, IDLE), (2, A), (165, IDLE), *barn.MILK, *barn.COLLECT,
+    *field.GATHER_HERB, *barn.MILK, *barn.COLLECT,
     # Leave the barn and walk to the stove.
     (77, UP), (10, IDLE), (14, RIGHT), (10, IDLE), (12, UP), (10, IDLE), (2, A), (176, IDLE),
     (40, LEFT), (48, UP_LEFT), (12, IDLE), (2, A), (170, IDLE),

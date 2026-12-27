@@ -108,8 +108,9 @@ awl_test(thp DISC WLP1)
 add_test(NAME new_game COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/new_game.py"
                            "$<TARGET_FILE:hmawl>" "${AWL_TEST_ISO}")
 set_tests_properties(new_game PROPERTIES ENVIRONMENT "LD_BIND_NOW=1" TIMEOUT 120)
-foreach(route opening barn morning attract hoe)
+foreach(route opening barn morning attract hoe harvest chapter)
     add_test(NAME ${route} COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/${route}.py"
                                     "$<TARGET_FILE:hmawl>" "${AWL_TEST_ISO}")
     set_tests_properties(${route} PROPERTIES ENVIRONMENT "LD_BIND_NOW=1" TIMEOUT 900 LABELS integration)
 endforeach()
+set_tests_properties(morning chapter PROPERTIES TIMEOUT 2400)

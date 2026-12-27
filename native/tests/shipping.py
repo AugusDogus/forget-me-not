@@ -5,12 +5,15 @@ import field
 from new_game import check_frames
 from pad import A, B, C_LEFT, C_RIGHT, DOWN, IDLE, LEFT, RIGHT, UP, Z
 
+BARN_TO_LEDGER = (
+    (12, LEFT), (10, IDLE), (27, DOWN), (10, IDLE), (2, A), (175, IDLE),
+    (8, LEFT), (10, IDLE), (8, UP), (10, IDLE), (2, A), (157, IDLE),
+)
 LEDGER = (
     *field.LEAVE, *barn.MILK, *barn.COLLECT,
     # Leave the barn, enter the stockroom and open the ledger.
     (77, UP), (10, IDLE), (14, RIGHT), (10, IDLE), (12, UP), (10, IDLE), (2, A), (176, IDLE),
-    (12, LEFT), (10, IDLE), (27, DOWN), (10, IDLE), (2, A), (175, IDLE),
-    (8, LEFT), (10, IDLE), (8, UP), (10, IDLE), (2, A), (157, IDLE),
+    *BARN_TO_LEDGER,
 )
 SHIP = (
     # Cycle the register tabs, return to the shipping page and confirm both bottles.
@@ -18,17 +21,25 @@ SHIP = (
     (2, DOWN), (20, IDLE), (2, LEFT), (30, IDLE), (2, A), (156, IDLE),
     (2, A), (49, IDLE), (2, A), (50, IDLE), (2, A), (70, IDLE), (2, B), (150, IDLE),
 )
-SLEEP = (
-    # Walk home and approach the diary.
+RETURN_HOME = (
     (7, DOWN), (10, IDLE), (8, RIGHT), (10, IDLE), (7, DOWN), (10, IDLE), (2, A), (95, IDLE),
     (69, RIGHT), (2, IDLE), (20, UP), (2, IDLE), (2, A), (107, IDLE),
+)
+WALK_HOME = (
+    *RETURN_HOME,
     (30, UP), (2, IDLE), (5, RIGHT), (2, IDLE), (7, UP), (2, IDLE),
-    # Sleep through pickup and settlement. Leaving in the evening avoids the midday event.
-    *((2, A), (5, IDLE), (2, A), (5, IDLE), (3, DOWN), (6, IDLE), (2, A), (244, IDLE)) * 6,
+)
+SLEEP_SIX_HOURS = (
+    (2, A), (5, IDLE), (2, A), (5, IDLE), (3, DOWN), (6, IDLE), (2, A), (244, IDLE),
+)
+# Sleep through pickup and settlement. Leaving in the evening avoids the midday event.
+SLEEP = WALK_HOME + SLEEP_SIX_HOURS * 6
+HOUSE_EXIT = (
+    (12, DOWN), (2, IDLE), (5, LEFT), (2, IDLE), (26, DOWN), (2, IDLE), (2, A), (94, IDLE),
 )
 COLLECT_PAYMENT = (
     # Return to the stockroom and acknowledge the payment notice.
-    (12, DOWN), (2, IDLE), (5, LEFT), (2, IDLE), (26, DOWN), (2, IDLE), (2, A), (94, IDLE),
+    *HOUSE_EXIT,
     (67, DOWN), (2, IDLE), (18, LEFT), (2, IDLE), (2, A), (105, IDLE),
     (8, LEFT), (2, IDLE), (8, UP), (2, IDLE), (2, A), (60, IDLE),
     (2, A), (36, IDLE), (2, A), (37, IDLE), (2, B), (84, IDLE),

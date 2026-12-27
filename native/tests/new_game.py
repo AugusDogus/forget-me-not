@@ -61,10 +61,12 @@ def check_frames(trace: str, checks: dict[int, dict[str, int | float]]) -> None:
         if not line.startswith("frame="):
             continue
         index += 1
+        if not line.startswith(f"frame={index} "):
+            sys.exit(f"Expected frame {index}, got {line.split(maxsplit=1)[0]}")
+        if index not in checks:
+            continue
         fields = dict(pair.split("=") for pair in line.split())
-        if fields["frame"] != str(index):
-            sys.exit(f"Expected frame {index}, got {fields['frame']}")
-        for name, value in checks.get(index, {}).items():
+        for name, value in checks[index].items():
             if fields.get(name) != str(value):
                 sys.exit(f"Frame {index} expected {name}={value}, got {fields.get(name)}")
     if index != expected_frames:

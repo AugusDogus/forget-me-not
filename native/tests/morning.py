@@ -4,25 +4,28 @@ import sys
 import tempfile
 from pathlib import Path
 
+import board
+import diary
+import drink
+import excavation
 import field
+import fishing
+import home
+import horse
 import kitchen
 import opening
+import poultry
 import shipping
+import shop
 from new_game import check_frames, replay_card
-from pad import A, DOWN, IDLE, LEFT, RIGHT, UP, UP_LEFT, UP_RIGHT, runs
+from pad import A, DOWN, IDLE, LEFT, RIGHT, UP, runs
 
-SAVE = (
-    # Open the diary and choose the first slot.
-    (2, A), (70, IDLE), (3, DOWN), (10, IDLE), (2, A), (190, IDLE),
-    (3, A), (122, IDLE), (3, A), (82, IDLE), (3, UP), (12, IDLE), (3, A), (100, IDLE),
-    (3, A), (121, IDLE), (3, A), (122, IDLE),
-)
+SAVE = diary.SAVE
 # Creating a new card file takes one additional confirmation.
 ROUTE = ((6, UP), (10, IDLE), *SAVE, (3, A), (125, IDLE))
 VILLAGE = (
     # Walk to the entrance and try the locked door inside.
-    (164, DOWN), (10, IDLE), (69, LEFT), (8, IDLE), (76, UP), (8, IDLE),
-    (73, UP_RIGHT), (8, IDLE), (52, UP_LEFT), (10, IDLE), (2, A), (160, IDLE),
+    *field.ENTER_INN,
     (12, LEFT), (8, IDLE), (42, UP), (12, IDLE), (2, A), (160, IDLE),
     # Dismiss the message and walk back outside.
     (2, A), (72, IDLE), (35, DOWN), (10, IDLE), (12, RIGHT), (10, IDLE), (8, DOWN),
@@ -77,6 +80,13 @@ def verify(executable: str, disc: str) -> None:
         if image.read_bytes() != saved:
             sys.exit("Visiting the village or cooking changed the card without saving")
         for action, route, check in (
+            ("Playing territory with Patrick", board.ROUTE, board.verify),
+            ("Drinking milk with Rock", drink.ROUTE, drink.verify),
+            ("Checking the TV, calendar and Status Book", home.ROUTE, home.verify),
+            ("Buying seeds", SLEEP_SIX_HOURS + shop.ROUTE, shop.verify),
+            ("Trading with Van and catching a fish", fishing.ROUTE, fishing.verify),
+            ("Digging with Carter", excavation.ROUTE, excavation.verify),
+            ("Hatching a chick", poultry.ROUTE, poultry.verify),
             ("Selling milk", shipping.ROUTE, shipping.verify),
             ("Canceling Animal Medicine", shipping.REFUND_ROUTE, shipping.verify_refund),
             ("Delivering Animal Medicine", shipping.DELIVERY_ROUTE, shipping.verify_delivery),
@@ -87,7 +97,7 @@ def verify(executable: str, disc: str) -> None:
             check(replay_card(executable, disc, path, card))
             if image.read_bytes() != saved:
                 sys.exit(f"{action} changed the card without saving")
-        path.write_text(load + runs(SUMMER))
+        path.write_text(load + runs(SUMMER + horse.ROUTE))
         check_frames(replay_card(executable, disc, path, card), {
             6146: dict(**bedroom, next=39, ticks=1727980),
             6147: dict(scene=39, ticks=1728000),
@@ -101,9 +111,11 @@ def verify(executable: str, disc: str) -> None:
             31138: dict(event=31, scene=4, room=1),
             32594: dict(event=31, room=3, pc=2173, status=0, ticks=9250200),
             33020: dict(scene=6, room=3, ticks=9256960),
+            **horse.CHECKS,
         })
         if image.read_bytes() != saved:
             sys.exit("Loading changed the saved card image")
+        diary.verify(executable, disc, path, card)
         path.write_text(field.tape() + runs(field.RETURN_TO_DIARY + SAVE))
         field.verify(replay_card(executable, disc, path, card))
         planted = image.read_bytes()
