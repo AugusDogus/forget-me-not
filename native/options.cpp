@@ -38,6 +38,7 @@ void Options::adjustDisplay(int direction) {
     case Resolution: next.resolution = (settings.resolution + 5 + direction) % 5; break;
     case Motion: next.interpolate = !settings.interpolate; break;
     case Filtering: next.filtering = !settings.filtering; break;
+    case Lighting: next.pixelLighting = !settings.pixelLighting; break;
     }
     applyDisplay(next);
 }
@@ -55,6 +56,7 @@ void Options::applyDisplay(const Settings& next) {
     apply(settings.resolution, next.resolution, gx::setResolution);
     apply(settings.interpolate, next.interpolate, gx::setInterpolation);
     apply(settings.filtering, next.filtering, gx::setFiltering);
+    apply(settings.pixelLighting, next.pixelLighting, gx::setPixelLighting);
 }
 
 void Options::reset() {

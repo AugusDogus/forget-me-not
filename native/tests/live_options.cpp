@@ -41,7 +41,7 @@ void update() {
     constexpr auto up = SDL_SCANCODE_UP, left = SDL_SCANCODE_LEFT, right = SDL_SCANCODE_RIGHT;
     struct Shot {
         const char* name;
-        std::array<SDL_Scancode, 6> keys;
+        std::array<SDL_Scancode, 8> keys;
     };
     constexpr std::array shots{
         Shot{"title", {}},
@@ -50,8 +50,9 @@ void update() {
         Shot{"resolution", {down, right, right}},
         Shot{"motion", {down, right}},
         Shot{"filtering", {down, right}},
-        // Restore the three changes before comparing the original paused scene.
-        Shot{"", {right, up, right, up, left, left}},
+        Shot{"lighting", {down, right}},
+        // Restore the display settings before comparing the original paused scene.
+        Shot{"", {right, up, right, up, right, up, left, left}},
         Shot{"sound", {back, down, ok}},
         // The equals key needs a readable name in the disc font.
         Shot{"keyboard", {back, down, ok, ok, SDL_SCANCODE_EQUALS}},
@@ -67,9 +68,9 @@ void update() {
     const auto ratio = step / shots.size();
     const auto frame = step++ % shots.size();
     if (ratio >= ratios.size()) {
-        // Save all three enhancements in one event pump, including both Back presses.
+        // Save all four enhancements in one event pump, including both Back presses.
         if (frame == 0) {
-            for (auto key : {back, ok, down, down, right, right, down, ok, down, ok, back, back}) tap(key);
+            for (auto key : {back, ok, down, down, right, right, down, ok, down, ok, down, ok, back, back}) tap(key);
         } else {
             send(SDL_EVENT_QUIT);
         }
@@ -77,7 +78,7 @@ void update() {
     }
     const auto& shot = shots[frame];
     if (frame == 2) paused = GetFrameCount();
-    if (frame >= 2 && frame <= 10 && GetFrameCount() != paused) {
+    if (frame >= 2 && frame <= 11 && GetFrameCount() != paused) {
         std::fprintf(stderr, "Game time advanced inside options at %s/%s.\n", ratios[ratio], shot.name);
         std::_Exit(2);
     }

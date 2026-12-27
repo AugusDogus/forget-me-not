@@ -121,6 +121,7 @@ bool assign(Settings& settings, std::string_view key, std::string_view value) {
     }
     if (key == "interpolate") return onOff(value, settings.interpolate);
     if (key == "filtering") return onOff(value, settings.filtering);
+    if (key == "pixel_lighting") return onOff(value, settings.pixelLighting);
     if (key == "master") return percentage(value, settings.master);
     if (key == "music") return percentage(value, settings.music);
     if (key == "effects") return percentage(value, settings.effects);
@@ -151,7 +152,7 @@ std::vector<Field> encode(const Settings& settings) {
     std::vector<Field> fields{
         {"fullscreen", settings.fullscreen ? "on" : "off"}, {"aspect", std::string(shape)},
         {"resolution", std::string(resolution)}, {"interpolate", settings.interpolate ? "on" : "off"},
-        {"filtering", settings.filtering ? "on" : "off"},
+        {"filtering", settings.filtering ? "on" : "off"}, {"pixel_lighting", settings.pixelLighting ? "on" : "off"},
         {"master", std::to_string(settings.master)}, {"music", std::to_string(settings.music)},
         {"effects", std::to_string(settings.effects)}, {"rumble", std::to_string(controls.rumble)}
     };

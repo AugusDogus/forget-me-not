@@ -275,7 +275,7 @@ void Options::draw() const {
         } else if (i == count - 2) {
             label = "Defaults";
         } else if (page == Page::Display) {
-            constexpr std::array names{"Fullscreen", "Aspect ratio", "Resolution", "Motion", "Filtering"};
+            constexpr std::array names{"Fullscreen", "Aspect ratio", "Resolution", "Motion", "Filtering", "Lighting"};
             static_assert(names.size() == DisplayCount);
             label = names[i];
             switch (i) {
@@ -284,6 +284,7 @@ void Options::draw() const {
             case Resolution: value = settings.resolution ? std::to_string(settings.resolution) + "x" : "Auto"; break;
             case Motion: value = settings.interpolate ? "Smooth 60 fps" : "Original"; break;
             case Filtering: value = settings.filtering ? "Anisotropic" : "Original"; break;
+            case Lighting: value = settings.pixelLighting ? "Per-pixel" : "Original"; break;
             }
         } else if (page == Page::Sound) {
             constexpr std::array names{"Master", "Music", "Effects", "Rumble"};

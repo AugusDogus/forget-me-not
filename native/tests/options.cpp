@@ -34,6 +34,8 @@ void draw(Options& menu) {
 
 void displayAndSound() {
     Settings settings;
+    settings.master = 80;
+    const auto initial = settings;
     Options menu(settings, {});
     key(menu, SDL_SCANCODE_ESCAPE, true);
     check(!menu.active(), "Key repeat reopened options");
@@ -66,16 +68,22 @@ void displayAndSound() {
     check(settings.interpolate && !settings.filtering, "Motion changed the wrong display setting");
     button(menu, SDL_GAMEPAD_BUTTON_DPAD_DOWN);
     button(menu, SDL_GAMEPAD_BUTTON_SOUTH);
-    check(settings.interpolate && settings.filtering, "Gamepad confirm did not change filtering");
+    check(settings.interpolate && settings.filtering && !settings.pixelLighting,
+          "Gamepad confirm changed the wrong display setting");
+    key(menu, SDL_SCANCODE_DOWN);
+    key(menu, SDL_SCANCODE_LEFT);
+    check(settings.pixelLighting, "Lighting did not switch to per-pixel");
     draw(menu);
     key(menu, SDL_SCANCODE_DOWN);
     key(menu, SDL_SCANCODE_RETURN);
     key(menu, SDL_SCANCODE_ESCAPE);
     check(settings.fullscreen && settings.aspect == gx::Aspect::Wide && settings.resolution == 1 &&
-              settings.interpolate && settings.filtering, "Canceling Defaults changed the display settings");
+              settings.interpolate && settings.filtering && settings.pixelLighting,
+          "Canceling Defaults changed the display settings");
     key(menu, SDL_SCANCODE_RETURN);
     key(menu, SDL_SCANCODE_RETURN);
-    check(settings == Settings{} && gx::display().width == 640, "Display defaults did not take effect");
+    check(settings == initial && gx::display().width == 640,
+          "Display reset failed to restore defaults or changed another page");
 
     key(menu, SDL_SCANCODE_ESCAPE);
     key(menu, SDL_SCANCODE_DOWN);

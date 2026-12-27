@@ -56,6 +56,7 @@ struct Settings {
     unsigned resolution{}; // Zero fits the window. Fixed render scales run from 1 to 4.
     bool interpolate{};
     bool filtering{};
+    bool pixelLighting{};
     int master{100}, music{100}, effects{100};
     Controls controls{};
     bool operator==(const Settings&) const = default;

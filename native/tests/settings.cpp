@@ -70,12 +70,13 @@ void roundTrip(const fs::path& file) {
     Settings settings;
     check(loadSettings(file) == settings && !fs::exists(file.parent_path()),
           "Reading absent settings should use defaults without creating a directory");
-    check(settings.resolution == 0 && !settings.interpolate && !settings.filtering,
-          "Default display settings must use automatic resolution and original motion and filtering");
+    check(settings.resolution == 0 && !settings.interpolate && !settings.filtering && !settings.pixelLighting,
+          "Default display settings must use automatic resolution and original motion, filtering and lighting");
     settings.fullscreen = true;
     settings.resolution = 4;
     settings.interpolate = true;
     settings.filtering = true;
+    settings.pixelLighting = true;
     settings.master = 0;
     settings.music = 18;
     settings.effects = 93;
@@ -98,7 +99,8 @@ void roundTrip(const fs::path& file) {
     }
     const auto saved = contents(file);
     check(saved.find("resolution = 4\n") != saved.npos && saved.find("interpolate = on\n") != saved.npos &&
-          saved.find("filtering = on\n") != saved.npos, "Missing saved display settings");
+          saved.find("filtering = on\n") != saved.npos && saved.find("pixel_lighting = on\n") != saved.npos,
+          "Missing saved display settings");
     auto invalid = settings;
     invalid.resolution = 5;
     check(!saveSettings(file, invalid) && contents(file) == saved, "An invalid resolution overwrote settings");
@@ -111,18 +113,20 @@ void roundTrip(const fs::path& file) {
     check(saveSettings(file, {}) && loadSettings(file) == Settings{}, "Reset did not restore every default");
     const auto reset = contents(file);
     check(reset.find("resolution = auto\n") != reset.npos && reset.find("interpolate = off\n") != reset.npos &&
-          reset.find("filtering = off\n") != reset.npos, "Missing display defaults after reset");
+          reset.find("filtering = off\n") != reset.npos && reset.find("pixel_lighting = off\n") != reset.npos,
+          "Missing display defaults after reset");
 }
 
 void editedFile(const fs::path& file) {
     std::ofstream(file, std::ios::binary) <<
         "\xef\xbb\xbf# personal setup\r\nfullscreen = on\r\n aspect=21:9 # display\r\n"
         "resolution = 2\ninterpolate=on\nfiltering=off\nresolution=0\ninterpolate=1\nfiltering=yes\n"
+        "pixel_lighting=on\npixel_lighting=no\n"
         "master = 101\nmusic=45\neffects=16x\nrumble=-1\nkey_a=Escape\n"
         "key_b = Backspace\nbutton_start=guide\nbutton_x = south\nfuture_option = saved\n";
     auto settings = loadSettings(file);
     check(settings.fullscreen && settings.aspect == gx::Aspect::UltraWide &&
-          settings.resolution == 2 && settings.interpolate && !settings.filtering &&
+          settings.resolution == 2 && settings.interpolate && !settings.filtering && settings.pixelLighting &&
           settings.master == 100 && settings.music == 45 && settings.effects == 100 &&
           settings.controls.rumble == 100 && settings.controls.keys[ControlA] == SDL_SCANCODE_SPACE &&
           settings.controls.keys[ControlB] == SDL_SCANCODE_BACKSPACE &&

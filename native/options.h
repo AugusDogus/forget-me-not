@@ -24,7 +24,7 @@ private:
     enum class Page { Closed, Home, Display, Sound, Keyboard, Gamepad, Quit, SaveError, QuitError };
     enum class Command { Up, Down, Left, Right, Accept, Back };
     enum class Mode { Browse, Capture, Reset };
-    enum DisplayRow { Fullscreen, AspectRatio, Resolution, Motion, Filtering, DisplayCount };
+    enum DisplayRow { Fullscreen, AspectRatio, Resolution, Motion, Filtering, Lighting, DisplayCount };
 
     struct Destination {
         Page page;

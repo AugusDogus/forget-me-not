@@ -46,13 +46,15 @@ def virtual_display(root: Path, xvfb: Path, command: list[str | Path], *, picker
 
 
 def verify(root: Path) -> None:
+    enhancements = ("resolution", "motion", "filtering", "lighting")
+
     # Aurora fits the render target to the existing window on each aspect
     # change. Map the result back to the game's coordinates for region checks.
     def load(name: str, width: int):
         with Image.open(root / f"{ratio}-{name}.png") as source:
             if abs(source.height - source.width * 448 / width) > 1:
                 sys.exit(f"{ratio} {name} has the wrong proportions at {source.size}")
-            if name in ("resolution", "motion", "filtering") and source.size != (2 * width, 896):
+            if name in enhancements and source.size != (2 * width, 896):
                 sys.exit(f"{ratio} {name} lost the selected 2x resolution at {source.size}")
             return source.convert("RGB").resize((width, 448), Image.Resampling.NEAREST)
 
@@ -71,8 +73,7 @@ def verify(root: Path) -> None:
     for index, (ratio, width) in enumerate(ratios):
         target = ratios[(index + 1) % len(ratios)][1]
         margin = (width - 640) // 2
-        captures = ("title", "home", "display", "resolution", "motion", "filtering",
-                    "sound", "keyboard", "gamepad", "resumed")
+        captures = ("title", "home", "display", *enhancements, "sound", "keyboard", "gamepad", "resumed")
         full = {page: load(page, width) for page in captures}
         pages = {page: image.crop((margin, 0, margin + 640, 448)) for page, image in full.items()}
         for page in ("title", "resumed"):
@@ -81,8 +82,8 @@ def verify(root: Path) -> None:
         text("home", "heading", (204, 80, 438, 116), 200)
         text("home", "hand cursor", (188, 122, 228, 160), 60)
         text("home", "navigation guide", (63, 333, 578, 364), 300)
-        for page, y in (("display", 142), ("resolution", 174), ("motion", 206),
-                        ("filtering", 238), ("sound", 125)):
+        for page, y in (("display", 126), ("resolution", 158), ("motion", 190),
+                        ("filtering", 222), ("lighting", 254), ("sound", 125)):
             text(page, "selected row", (100, y, 325, y + 32), 240, selected=True)
             text(page, "current value", (421, y, 579, y + 32), 60, selected=True)
         for page in ("keyboard", "gamepad"):
@@ -125,7 +126,8 @@ def main() -> None:
             for image in root.glob("*.png"):
                 shutil.copyfile(image, args.screenshots / image.name)
         settings = (root / "card/settings.ini").read_text().splitlines()
-        for entry in ("key_a = =", "aspect = 4:3", "resolution = 2", "interpolate = on", "filtering = on"):
+        for entry in ("key_a = =", "aspect = 4:3", "resolution = 2", "interpolate = on",
+                      "filtering = on", "pixel_lighting = on"):
             if entry not in settings:
                 sys.exit(f"Options did not save {entry!r}.")
         verify(root)
