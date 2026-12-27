@@ -1,4 +1,5 @@
 #include "disc.h"
+#include "game/ActorModel.h"
 #include "game/AnimalRecord.h"
 #include "game/Camera.h"
 #include "game/DayTimer.h"
@@ -13,6 +14,7 @@
 #include "game/MapResources.h"
 #include "game/MapWorld.h"
 #include "game/Preload.h"
+#include "game/RareEffect.h"
 #include "game/ResourceArchive.h"
 #include "game/Room.h"
 #include "game/RuntimeState.h"
@@ -95,9 +97,37 @@ void checkFarmInteractions() {
           "Livestock bell did not start its transfer request");
 }
 
+void checkSpinningCrop() {
+    const Vec plot{171.5f, 3.0f, 132.0f};
+    const Vec saved = gSaveGame->positions[0];
+    gSaveGame->positions[0] = plot;
+    ModelNode root{};
+    ActorModel model{};
+    model.count = 1;
+    model.nodes = &root;
+    RareEffect plant(nullptr, plot, 0);
+    plant.Configure(0x36, 0, 4, 2);
+    auto tick = [&] {
+        plant.BeginUpdate(0);
+        gTasks->DrawQueue::Clear();
+        plant.Apply(&model);
+        check(root.correction, "The spinning crop did not rotate its model");
+        return root.correction[0][2];
+    };
+    // The plant takes 30 updates to stop. Distance ignores player height.
+    for (int i = 0; i < 32; ++i) tick();
+    const auto stopped = tick();
+    gSaveGame->positions[0] = {plot.x + 1.5f, 0, plot.z};
+    check(std::abs(tick() - stopped) < 0.00001f, "A nearby player did not stop the spinning crop");
+    gSaveGame->positions[0].x += 0.01f;
+    check(std::abs(tick() - stopped) > 0.001f, "The crop did not resume spinning after the player left");
+    gSaveGame->positions[0] = saved;
+}
+
 void checkMovement() {
     auto& world = *gMapWorld;
     world.LoadField();
+    checkSpinningCrop();
     checkFarmInteractions();
     Vec point{72.37f, 0, 43.375f};
     check(world.GroundForRoom(1) == 10 && world.GroundForRoom(7) == 11 &&

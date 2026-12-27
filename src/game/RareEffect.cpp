@@ -22,6 +22,7 @@ void* operator new(size_t, void*);
 #endif
 
 #ifdef AWL_HOST
+#include "game/SaveGame.h"
 #include "game/SoundPlayback.h"
 // ConstructMapSound and fn_8014D1E8 operate on the full native sound node.
 struct CropParticle : MapSound {};
@@ -59,7 +60,9 @@ struct EffectTextures {
 
 extern ParticleManager* gParticles;
 extern EffectTextures* gEffectTextures;
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 
 struct CropEffect {
     virtual ~CropEffect() {}
@@ -438,7 +441,11 @@ static inline bool Nearby(const Vec& point) {
     area.center = point;
     area.radius = 1.5f;
     AreaResult result;
+#ifdef AWL_HOST
+    gMapWorld->Measure(&result, &area, 0, 0, &gSaveGame->positions[0], 0.0f);
+#else
     gMapWorld->Measure(&result, &area, 0, 0, &Field<Vec>(gSaveGame, 0x29C78), 0.0f);
+#endif
     return result.zone == AreaResult::Inside;
 }
 
