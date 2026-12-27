@@ -1,3 +1,4 @@
+#include "gamepad_layout.h"
 #include "input.h"
 #include "dolphin/pad.h"
 #include "hsd/Controller.h"
@@ -199,6 +200,93 @@ void vibration(Input& input, const Motor& motor) {
     vi::configure({});
 }
 
+#if SDL_VERSION_ATLEAST(3, 4, 0)
+void cubeAdapter(Input& input, SDL_VirtualJoystickDesc desc) {
+    const auto standard = SDL_AttachVirtualJoystick(&desc);
+    pump(input);
+    auto* other = SDL_GetJoystickFromID(standard);
+    check(other && !GamepadLayout(SDL_GetGamepadFromID(standard)).cubeAdapter(),
+          "Cannot open the standard gamepad alongside the GameCube adapter");
+    desc.name = "AWL GameCube adapter";
+    desc.nbuttons = 12;
+    const auto id = SDL_AttachVirtualJoystick(&desc);
+    // Match SDL's GameCube adapter mapping, including the independent L/R clicks.
+    check(id && SDL_SetGamepadMapping(id, "*,*,type:gamecube,a:b0,b:b2,x:b1,y:b3,dpleft:b4,dpright:b5,"
+                                          "dpdown:b6,dpup:b7,start:b8,rightshoulder:b9,misc4:b10,misc3:b11,"
+                                          "leftx:a0,lefty:a1~,rightx:a2,righty:a3~,lefttrigger:a4,righttrigger:a5,"),
+          "Cannot attach a virtual GameCube adapter");
+    pump(input);
+    auto* pad = SDL_GetGamepadFromID(id);
+    const GamepadLayout layout(pad);
+    check(layout.cubeAdapter(), "GameCube adapter was not recognized");
+    for (int i = 0; i < SDL_GAMEPAD_BUTTON_COUNT; ++i) {
+        const auto button = static_cast<SDL_GamepadButton>(i);
+        check(layout.logical(layout.physical(button)) == button &&
+              layout.physical(layout.logical(button)) == button,
+              "GameCube adapter bindings must round trip");
+    }
+    auto* device = SDL_GetGamepadJoystick(pad);
+    auto press = [&](int button, bool down) {
+        check(SDL_SetJoystickVirtualButton(device, button, down), "Cannot change GameCube button");
+        pump(input);
+    };
+    auto tap = [&](int button, PadButton expected) {
+        press(button, true);
+        press(button, false);
+        check(input.poll().buttons == expected && input.poll().buttons == 0,
+              "A GameCube tap did not reach the correct action exactly once");
+    };
+    tap(11, PadL);
+    check(input.activeGamepad() == pad, "The L click did not select the GameCube controller");
+    tap(10, PadR);
+    tap(9, PadZ);
+    tap(1, PadB);
+    tap(2, PadX);
+    check(SDL_SetJoystickVirtualAxis(device, 4, SDL_JOYSTICK_AXIS_MAX) &&
+          SDL_SetJoystickVirtualAxis(device, 5, SDL_JOYSTICK_AXIS_MIN),
+          "Cannot set GameCube trigger travel");
+    press(10, true);
+    input.poll();
+    const auto held = input.poll();
+    check(held.buttons == PadR && held.triggerL == 1 && held.triggerR == 0,
+          "Digital GameCube clicks and analog pressure interfered");
+    input.suspend(true);
+    input.resumeFromMenu(true);
+    const auto resumed = input.poll();
+    check(!resumed.buttons && resumed.triggerL == 0 && resumed.triggerR == 0,
+          "A held GameCube click or trigger leaked out of the menu");
+    press(10, false);
+    tap(10, PadR);
+    Controls controls;
+    check(controls.bindButton(ControlA, layout.logical(SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER)) &&
+          controls.buttons[ControlA] == SDL_GAMEPAD_BUTTON_BACK, "Z was not saved as portable Back");
+    input.configure(controls);
+    tap(9, PadA);
+    tap(0, PadZ);
+    check(SDL_SetJoystickVirtualButton(other, SDL_GAMEPAD_BUTTON_BACK, true),
+          "Cannot press Back on the standard controller");
+    pump(input);
+    check(input.activeGamepad() == SDL_GetGamepadFromID(standard) && input.poll().buttons == PadA,
+          "The GameCube binding did not carry over to the standard controller");
+    tap(11, PadL);
+    input.configure({});
+
+    // The Switch 2 GameCube pad has an extra left shoulder. Keep it bindable.
+    check(SDL_SetGamepadMapping(id, "*,*,type:gamecube,rightshoulder:b9,misc4:b10,misc3:b11,leftshoulder:b8,") &&
+          GamepadLayout(pad).logical(SDL_GAMEPAD_BUTTON_LEFT_SHOULDER) == SDL_GAMEPAD_BUTTON_MISC3,
+          "The extra GameCube shoulder collided with the left trigger click");
+    check(SDL_SetGamepadMapping(id, "*,*,type:gamecube,rightshoulder:b9,misc4:b10,misc3:b11,back:b8,") &&
+          !GamepadLayout(pad).cubeAdapter(), "A GameCube pad with Back used the adapter layout");
+    check(SDL_SetGamepadMapping(id, "*,*,type:gamecube,rightshoulder:b9,leftshoulder:b8,") &&
+          !GamepadLayout(pad).cubeAdapter(), "A GameCube pad without clicks used the adapter layout");
+    check(SDL_SetGamepadMapping(id, "*,*,type:standard,rightshoulder:b9,misc4:b10,misc3:b11,") &&
+          !GamepadLayout(pad).cubeAdapter(), "A standard pad with extra buttons used the adapter layout");
+    check(SDL_DetachVirtualJoystick(id) && SDL_DetachVirtualJoystick(standard),
+          "Cannot disconnect GameCube adapter or standard controller");
+    pump(input);
+}
+#endif
+
 void gamepads() {
     Motor motor, otherMotor;
     SDL_VirtualJoystickDesc desc;
@@ -367,6 +455,9 @@ void gamepads() {
     }
     keyboard(input);
     remappedKeyboard(input);
+#if SDL_VERSION_ATLEAST(3, 4, 0)
+    cubeAdapter(input, desc);
+#endif
 }
 } // namespace
 

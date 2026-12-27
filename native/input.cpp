@@ -1,5 +1,7 @@
 #include "input.h"
 
+#include "gamepad_layout.h"
+
 #include <SDL3/SDL_log.h>
 #include <SDL3/SDL_properties.h>
 
@@ -143,7 +145,9 @@ void Input::event(const SDL_Event& event) {
         const auto button = event.gbutton.button;
         if (button >= SDL_GAMEPAD_BUTTON_COUNT) break;
         if (event.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) {
-            if (!suspended && std::ranges::find(controls.buttons, button) == controls.buttons.end()) break;
+            const GamepadLayout layout(SDL_GetGamepadFromID(event.gbutton.which));
+            const auto logical = layout.logical(static_cast<SDL_GamepadButton>(button));
+            if (!suspended && std::ranges::find(controls.buttons, logical) == controls.buttons.end()) break;
             activate(event.gbutton.which);
         }
         if (!gamepads.empty() && gamepads.front().id == event.gbutton.which) {
@@ -204,8 +208,9 @@ PadInput Input::poll() {
     };
     PadInput input;
     auto* pad = controller();
+    const GamepadLayout layout(pad);
     for (std::size_t i = 0; i < controls.buttons.size(); ++i) {
-        const auto button = controls.buttons[i];
+        const auto button = layout.physical(controls.buttons[i]);
         bool active = key(static_cast<Control>(i));
         if (pad && button >= 0 && button < SDL_GAMEPAD_BUTTON_COUNT) {
             const bool down = SDL_GetGamepadButton(pad, button);
