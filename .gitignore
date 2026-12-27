@@ -45,5 +45,6 @@ compile_commands.json
 *.wia
 *.iso.part
 *.awlcard
+*.gci
 GYWEE9.sound
 .venv/

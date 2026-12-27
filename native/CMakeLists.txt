@@ -124,6 +124,8 @@ elseif(AWL_LINUX_SYSROOT AND AWL_AURORA)
     include(linux/app.cmake)
 endif()
 if(BUILD_TESTING)
+    add_test(NAME diary COMMAND "${Python3_EXECUTABLE}" -B -m unittest discover -s native/diary -t .
+             WORKING_DIRECTORY "${root}")
     if(AWL_STATIC_MODULES)
         include(tests/static.cmake)
     elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")

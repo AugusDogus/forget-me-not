@@ -24,6 +24,7 @@ jobs:
         run: |
           uv run --locked python native/tools/units.py > /dev/null
           uv run --locked python native/tools/layout.py --check
+          uv run --locked python -B -m unittest discover -s native/diary -t .
       - name: Check README code maps
         if: matrix.compiler == 'g++'
         run: |
