@@ -10,8 +10,12 @@ set(SDL_STATIC ON)
 set(SDL_LIBC ON)
 set(SDL_TEST_LIBRARY OFF)
 set(AURORA_SDL3_LINKAGE static)
+# Without an explicit revision SDL reads this checkout's Git HEAD and
+# regenerates the build on every game commit.
+set(sdl_version 3.4.20)
+set(SDL_REVISION "SDL-${sdl_version}")
 FetchContent_Declare(SDL
-    URL https://github.com/libsdl-org/SDL/archive/refs/tags/release-3.4.20.tar.gz
+    URL https://github.com/libsdl-org/SDL/archive/refs/tags/release-${sdl_version}.tar.gz
     URL_HASH SHA256=5cb56d4223a41283f3c2baf6f1263fba171692409ae405a50417a7c8e7e28deb
     DOWNLOAD_EXTRACT_TIMESTAMP FALSE SYSTEM EXCLUDE_FROM_ALL)
 FetchContent_MakeAvailable(SDL)
