@@ -1,13 +1,18 @@
 #include "sdk/os.h"
+#include "sdk/atomic_file.h"
 #include "sdk/vi.h"
 
+#include <fcntl.h>
+
 #include <algorithm>
+#include <cerrno>
 #include <cstdarg>
 #include <cstdio>
 #include <cstdlib>
 #include <deque>
 #include <list>
 #include <memory>
+#include <string_view>
 #include <unordered_map>
 #include <utility>
 #include <vector>
@@ -195,11 +200,47 @@ BOOL setInterrupts(bool enabled) {
     return previous;
 }
 
-bool stereo = true;
+// GameCube sound mode lives in console SRAM, shared by both diary entries.
+constexpr std::string_view monoMode = "mono\n", stereoMode = "stereo\n";
+struct SoundMode {
+    bool stereo = true;
+    std::filesystem::path path;
+    std::optional<struct stat> previous;
+};
+SoundMode sound;
 
 } // namespace
 
 namespace awl::os {
+
+void loadSoundMode(const std::filesystem::path& directory) {
+    sound = {};
+    if (directory.empty()) return;
+    const auto path = std::filesystem::absolute(directory) / soundModeFilename;
+    const int fd = open(path.c_str(), O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
+    if (fd < 0 && errno == ENOENT) {
+        sound.path = path;
+        return;
+    }
+    if (fd >= 0) {
+        struct stat info{};
+        char buffer[stereoMode.size()];
+        const bool valid = fstat(fd, &info) == 0 && S_ISREG(info.st_mode) &&
+                           (info.st_size == std::ssize(monoMode) || info.st_size == std::ssize(stereoMode)) &&
+                           read(fd, buffer, sizeof(buffer)) == info.st_size;
+        close(fd);
+        if (valid) {
+            const std::string_view mode(buffer, info.st_size);
+            if (mode == monoMode || mode == stereoMode) {
+                sound = {mode == stereoMode, path, info};
+                return;
+            }
+        }
+    }
+    std::fprintf(stderr, "Cannot read sound mode from %s. The file was preserved. "
+                         "Using stereo for this session. Check the file or choose another --card directory.\n",
+                 path.c_str());
+}
 
 OSTime now() { return scheduler().now; }
 
@@ -347,8 +388,18 @@ void OSResetSystem(int reset, u32 code, BOOL menu) {
     std::_Exit(0);
 }
 
-s32 OSGetSoundMode() { return stereo; }
-void OSSetSoundMode(s32 mode) { stereo = mode != 0; }
+s32 OSGetSoundMode() { return sound.stereo; }
+void OSSetSoundMode(s32 mode) {
+    if (sound.stereo == (mode != 0)) return;
+    sound.stereo = mode != 0;
+    if (sound.path.empty()) return;
+    const auto text = sound.stereo ? stereoMode : monoMode;
+    if (!awl::commitGameFile(sound.path, std::as_bytes(std::span(text)), sound.previous)) {
+        std::fprintf(stderr, "Could not save sound mode to %s. The change only applies to this session. "
+                             "Check directory permissions or close other running copies of the game.\n",
+                     sound.path.c_str());
+    }
+}
 
 // The native linker resolves module names. There is no PPC stack chain
 // for the optional _unresolved diagnostic to walk.

@@ -11,6 +11,7 @@
 #include "sdk/dvd.h"
 #include "sdk/gx.h"
 #include "sdk/musyx.h"
+#include "sdk/os.h"
 #include "sdk/vi.h"
 #include "tape.h"
 
@@ -88,6 +89,8 @@ Options parse(int argc, char** argv) {
             throw std::runtime_error("Output would overwrite an input file. Choose a different path for " + output.string());
         if (!opts.card.empty() && sameFile(output, opts.card / awl::card::imageFilename))
             throw std::runtime_error("Output would overwrite slot A. Choose a different path for " + output.string());
+        if (!opts.card.empty() && sameFile(output, opts.card / awl::os::soundModeFilename))
+            throw std::runtime_error("Output would overwrite the sound mode. Choose a different path for " + output.string());
     }
     if (sameFile(opts.record, opts.screenshot))
         throw std::runtime_error("Choose different files for the recording and screenshot.");
@@ -171,7 +174,10 @@ int main(int argc, char** argv) try {
     const awl::Disc disc(opts.disc);
     disc.verify();
     awl::dvd::mount(disc);
-    if (!opts.card.empty()) awl::card::mount(opts.card);
+    if (!opts.card.empty()) {
+        awl::card::mount(opts.card);
+        awl::os::loadSoundMode(opts.card);
+    }
 
     std::optional<awl::Input> input;
     if (!opts.headless) {

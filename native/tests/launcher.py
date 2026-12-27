@@ -23,9 +23,11 @@ with tempfile.TemporaryDirectory() as directory:
     symlink, hardlink = card / "symlink", card / "hardlink"
     symlink.symlink_to(image)
     hardlink.hardlink_to(image)
+    sound = card / "GYWEE9.sound"
     for option in ("--record", "--screenshot"):
         for target in (image, symlink, hardlink):
             reject("--card", card, option, target, reason="slot A")
+        reject("--card", card, option, sound, reason="sound mode")
     if image.read_bytes() != b"original save":
         sys.exit("Rejected output modified the card")
     reject("--iso", image, "--record", symlink, reason="input file")

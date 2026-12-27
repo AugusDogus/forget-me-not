@@ -3,7 +3,12 @@
 #include "dolphin/os.h"
 #include "dolphin/thread.h"
 
+#include <filesystem>
+
 namespace awl::os {
+
+inline constexpr char soundModeFilename[] = "GYWEE9.sound";
+void loadSoundMode(const std::filesystem::path& directory);
 
 // 162 MHz bus, divided by four. NTSC runs at 60000/1001 fields per second.
 inline constexpr OSTime ticksPerRetrace = 675675;
@@ -20,6 +25,8 @@ void AWLHostPoll();
 OSTime OSGetTime();
 BOOL OSEnableInterrupts();
 BOOL OSGetResetButtonState();
+s32 OSGetSoundMode();
+void OSSetSoundMode(s32 mode);
 void OSCancelThread(OSThread* thread);
 BOOL OSIsThreadTerminated(OSThread* thread);
 void OSInitMessageQueue(void* queue, void* messages, s32 count);

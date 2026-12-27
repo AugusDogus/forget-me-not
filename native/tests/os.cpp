@@ -4,6 +4,7 @@
 
 #include <cstdio>
 #include <cstdlib>
+#include <fstream>
 
 namespace {
 
@@ -99,6 +100,32 @@ void disconnectedLink() {
     check(status == 0xff && packet[0] == 1 && packet[3] == 4, "Failed link modified output");
 }
 
+void soundMode() {
+    char directory[] = "/tmp/awl-sound-XXXXXX";
+    check(mkdtemp(directory), "Could not create a private sound mode directory");
+    const auto path = std::filesystem::path(directory) / awl::os::soundModeFilename;
+    awl::os::loadSoundMode(directory);
+    check(OSGetSoundMode() == 1, "Fresh settings did not default to stereo");
+    OSSetSoundMode(1);
+    check(!std::filesystem::exists(path), "Startup wrote an unchanged sound mode");
+    OSSetSoundMode(0);
+    awl::os::loadSoundMode({});
+    check(OSGetSoundMode() == 1, "Sound mode leaked into a session without a card");
+    awl::os::loadSoundMode(directory);
+    check(OSGetSoundMode() == 0, "Mono setting was lost");
+    OSSetSoundMode(1);
+    awl::os::loadSoundMode(directory);
+    check(OSGetSoundMode() == 1, "Could not switch back to stereo");
+    std::ofstream(path) << "unrelated";
+    awl::os::loadSoundMode(directory);
+    OSSetSoundMode(0);
+    std::string stored;
+    std::ifstream(path) >> stored;
+    check(OSGetSoundMode() == 0 && stored == "unrelated",
+          "Invalid preferences blocked the session change or were overwritten");
+    std::filesystem::remove_all(directory);
+}
+
 } // namespace
 
 int main() {
@@ -106,4 +133,5 @@ int main() {
     alarm();
     stopwatch();
     disconnectedLink();
+    soundMode();
 }
