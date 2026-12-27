@@ -147,7 +147,11 @@ void DiaryPage::Render() {
     GXGetProjectionv(savedProjection);
     GXGetViewportv(viewport);
     GXSetProjection(projection, GX_PERSPECTIVE);
+#ifdef AWL_HOST
+    gScreen->UpdateViewport(0.0f, 0.703125f);
+#else
     GXSetViewport(viewport[0], viewport[1], viewport[2], viewport[3], 0.0f, 0.703125f);
+#endif
     model->Draw(view, 0);
     GXSetProjectionv(savedProjection);
     GXSetViewport(viewport[0], viewport[1], viewport[2], viewport[3], viewport[4], viewport[5]);

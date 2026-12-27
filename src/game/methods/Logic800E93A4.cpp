@@ -196,8 +196,13 @@ static inline void SetViewport(View* self, Projection projection, f32* saved, f3
     GXGetViewportv(viewport);
     GXSetProjection(projection, GX_PERSPECTIVE);
     f32 depth = 0.0009765625f * self->depth;
+#ifdef AWL_HOST
+    // Model previews can draw before the centered menu pass begins.
+    gScreen->UpdateViewport(0.0f, depth > 1.0f ? 1.0f : depth);
+#else
     GXSetViewport(viewport[0], viewport[1], viewport[2], viewport[3], 0.0f,
                   depth > 1.0f ? 1.0f : depth);
+#endif
 }
 
 static inline void Restore(f32* saved, f32* viewport) {
