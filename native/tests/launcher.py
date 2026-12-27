@@ -103,6 +103,10 @@ with tempfile.TemporaryDirectory() as directory:
     reject("--aspect", "16:8", reason="--aspect requires")
     for aspect in ("4:3", "16:9", "16:10", "21:9"):
         reject("--aspect", aspect, "--frames", "1", reason="Cannot open ISO")
+    for scale in ("auto", "1", "2", "3", "4"):
+        reject("--resolution", scale, "--interpolate", "--filtering", "--frames", "1", reason="Cannot open ISO")
+    for bad in ("0", "5", "-1", "2x", "4.0"):
+        reject("--resolution", bad, reason="--resolution requires")
     reject("--take-over", reason="requires --replay")
     reject("--fullscreen", reason="either --headless or --fullscreen")
     reject("--choose-disc", reason="--choose-disc requires")

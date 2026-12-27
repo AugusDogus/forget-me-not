@@ -39,13 +39,21 @@ namespace {
 namespace fs = std::filesystem;
 using Clock = std::chrono::steady_clock;
 
+// The console and audio callbacks count fields at the NTSC retrace rate.
+constexpr Clock::duration fieldTime(unsigned count) {
+    using Fields = std::chrono::duration<std::int64_t, std::ratio<1001, 60000>>;
+    return std::chrono::duration_cast<Clock::duration>(Fields(count));
+}
+
 struct Options {
     fs::path disc;
     fs::path replay, record, screenshot, card, screenshots, captureList;
     std::vector<u32> captures;
     std::optional<awl::gx::Aspect> aspect;
+    std::optional<unsigned> resolution;
     u32 frames{};
     bool headless{}, fullscreen{}, trace{}, takeOver{}, chooseDisc{};
+    bool interpolate{}, filtering{};
 };
 
 bool fullscreenShortcut(const SDL_KeyboardEvent& key) {
@@ -93,8 +101,11 @@ Options parse(const std::vector<std::string>& args) {
                       "             [--replay TAPE [--take-over]] [--record TAPE] [--screenshot PNG]\n"
                       "             [--screenshots NEW_DIRECTORY --capture-frames LIST]\n"
                       "             [--card DIRECTORY | --no-card] [--aspect 4:3|16:9|16:10|21:9]\n"
+                      "             [--resolution auto|1|2|3|4] [--interpolate] [--filtering]\n"
                       "Place a disc image beside the launcher, or choose it in the system file picker.\n"
                       "Use --screenshot for the final frame or list increasing frame numbers, one per line.\n"
+                      "Resolution fits the window by default. Numbers select a multiple of the game resolution.\n"
+                      "Use --interpolate for smoother motion and --filtering for anisotropic texture filtering.\n"
                       "Live play uses the system data directory unless you specify --card DIRECTORY.\n"
                       "Headless runs and replays use an empty card slot unless you specify --card.\n"
                       "Use --take-over to switch to live controls after a windowed replay.\n"
@@ -114,10 +125,15 @@ Options parse(const std::vector<std::string>& args) {
         else if (arg == "--trace") opts.trace = true;
         else if (arg == "--headless") opts.headless = true;
         else if (arg == "--fullscreen") opts.fullscreen = true;
+        else if (arg == "--interpolate") opts.interpolate = true;
+        else if (arg == "--filtering") opts.filtering = true;
         else if (arg == "--take-over") opts.takeOver = true;
         else if (arg == "--aspect") {
             opts.aspect = awl::parseAspect(value());
             if (!opts.aspect) throw std::runtime_error("--aspect requires 4:3, 16:9, 16:10 or 21:9.");
+        } else if (arg == "--resolution") {
+            opts.resolution = awl::parseResolution(value());
+            if (!opts.resolution) throw std::runtime_error("--resolution requires auto, 1, 2, 3 or 4.");
         } else if (arg == "--frames") {
             const auto text = value();
             const auto end = text.data() + text.size();
@@ -185,15 +201,22 @@ bool batch;
 
 extern "C" void AwlObserveFrame(unsigned events) {
     frameEvents = events;
-    if (captureFrames.empty() || captureFrames.front() != GetFrameCount() + 1) return;
-    if (batch) {
-        char name[16];
-        std::snprintf(name, sizeof(name), "%06u.png", captureFrames.front());
-        awl::gx::capture(awl::utf8(capturePath / name).c_str());
-    } else {
-        awl::gx::capture(awl::utf8(capturePath).c_str());
+    if (captureFrames.empty()) return;
+    const auto frame = GetFrameCount() + 1;
+    auto batchPath = [](const char* suffix) {
+        char name[24];
+        std::snprintf(name, sizeof(name), "%06u%s", captureFrames.front(), suffix);
+        return awl::utf8(capturePath / name);
+    };
+    if (captureFrames.front() == frame) {
+        const auto path = batch ? batchPath(".png") : awl::utf8(capturePath);
+        awl::gx::capture(path.c_str());
+        captureFrames = captureFrames.subspan(1);
     }
-    captureFrames = captureFrames.subspan(1);
+    // Screen::ReadDrawSync presents the preceding draw. The midpoint drawn
+    // in this iteration belongs immediately before the next real picture.
+    if (batch && !captureFrames.empty() && captureFrames.front() == frame + 1)
+        awl::gx::captureMidpoint(batchPath(".mid.png").c_str());
 }
 
 #ifdef _WIN32
@@ -240,6 +263,9 @@ int main(int argc, char** argv) try {
     const auto preferences = profile.empty() ? fs::path{} : profile / awl::settingsFilename;
     auto settings = awl::loadSettings(preferences);
     if (opts.fullscreen) settings.fullscreen = true;
+    if (opts.interpolate) settings.interpolate = true;
+    if (opts.filtering) settings.filtering = true;
+    if (opts.resolution) settings.resolution = *opts.resolution;
     if (opts.aspect) settings.aspect = *opts.aspect;
     awl::Options menu(settings, preferences);
     std::optional<awl::Input> input;
@@ -270,6 +296,7 @@ int main(int argc, char** argv) try {
     fs::create_directories(pipelineDirectory);
     cache = awl::utf8(pipelineDirectory);
 #endif
+    auto deadline = Clock::now();
     bool hidden{}, minimized{};
     const auto paused = [&] { return !tape && (hidden || minimized); };
     awl::gx::configure({
@@ -309,9 +336,16 @@ int main(int argc, char** argv) try {
             if (previous != settings.fullscreen && !menu.active()) awl::saveSettings(preferences, settings);
             if (!shortcut) menu.event(event);
         },
-        .paused = paused});
+        .paused = paused,
+        .midpoint = [&] {
+            if (opts.headless) return true;
+            std::this_thread::sleep_until(deadline + fieldTime(1));
+            return Clock::now() < deadline + fieldTime(2);
+        }});
+    awl::gx::setResolution(settings.resolution);
+    awl::gx::setFiltering(settings.filtering);
+    awl::gx::setInterpolation(settings.interpolate);
     awl::PadInput sample;
-    auto deadline = Clock::now();
     awl::vi::configure({
         .input = [&](u32 index) {
             if (opts.takeOver && tape && index == tape->frames()) {
@@ -342,9 +376,7 @@ int main(int argc, char** argv) try {
             if (!opts.headless) {
                 const auto now = Clock::now();
                 if (frame.number == 1 || deadline + std::chrono::milliseconds(100) < now) deadline = now;
-                // Match the NTSC retrace clock used by the disc and audio callbacks.
-                using Fields = std::chrono::duration<std::int64_t, std::ratio<1001, 60000>>;
-                deadline += std::chrono::duration_cast<Clock::duration>(Fields(gSceneController->interval));
+                deadline += fieldTime(gSceneController->interval);
                 std::this_thread::sleep_until(deadline);
             }
         }});
