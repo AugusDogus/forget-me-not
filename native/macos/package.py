@@ -67,7 +67,7 @@ def package(builds: list[Path]) -> Path:
         frameworks.mkdir(parents=True)
         (contents / "MacOS").mkdir()
         shutil.copyfile(plist, contents / "Info.plist")
-        subprocess.run(["cmake", "--install", primary, "--component", "MacNotices",
+        subprocess.run(["cmake", "--install", primary, "--component", "MacResources",
                         "--prefix", contents / "Resources"], check=True)
         for name in [executable, *sorted(dylibs)]:
             dest = (contents / "MacOS" if name == executable else frameworks) / name

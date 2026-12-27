@@ -8,6 +8,8 @@
     <string>org.forget-me-not.hmawl</string>
     <key>CFBundleExecutable</key>
     <string>hmawl</string>
+    <key>CFBundleIconFile</key>
+    <string>Forget-Me-Not.icns</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>

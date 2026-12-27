@@ -15,7 +15,7 @@ if(CMAKE_CROSSCOMPILING)
     endif()
     file(DOWNLOAD "${llvm}/LICENSE.TXT" "${runtime}/LICENSE.TXT"
         EXPECTED_HASH SHA256=1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d)
-    install(FILES "${runtime}/LICENSE.TXT" DESTINATION licenses/compiler-rt COMPONENT MacNotices EXCLUDE_FROM_ALL)
+    install(FILES "${runtime}/LICENSE.TXT" DESTINATION licenses/compiler-rt COMPONENT MacResources EXCLUDE_FROM_ALL)
 endif()
 
 if(NOT AWL_AURORA)
@@ -26,16 +26,17 @@ foreach(target aurora_core aurora_gx)
     target_compile_options(${target} PRIVATE "$<$<COMPILE_LANGUAGE:CXX,OBJCXX>:-fexperimental-library>")
 endforeach()
 
-awl_dependency_notices(MacNotices)
+install(FILES "${root}/assets/Forget-Me-Not.icns" DESTINATION . COMPONENT MacResources EXCLUDE_FROM_ALL)
+awl_dependency_notices(MacResources)
 if(AWL_NOD)
     install(FILES "${CMAKE_CURRENT_LIST_DIR}/../nod-LICENSE" DESTINATION licenses/nod RENAME LICENSE-MIT
-        COMPONENT MacNotices EXCLUDE_FROM_ALL)
+        COMPONENT MacResources EXCLUDE_FROM_ALL)
 endif()
 # The prebuilt Dawn archive only includes the headers and library.
 file(DOWNLOAD "https://raw.githubusercontent.com/encounter/dawn/${AURORA_DAWN_REF}/LICENSE"
     "${CMAKE_CURRENT_BINARY_DIR}/Dawn/LICENSE"
     EXPECTED_HASH SHA256=0493f897193af1796d5054659f45ec7d4c5af648fa67a99f01d30e55cc805abc)
-install(FILES "${CMAKE_CURRENT_BINARY_DIR}/Dawn/LICENSE" DESTINATION licenses/Dawn COMPONENT MacNotices EXCLUDE_FROM_ALL)
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/Dawn/LICENSE" DESTINATION licenses/Dawn COMPONENT MacResources EXCLUDE_FROM_ALL)
 
 configure_file("${CMAKE_CURRENT_LIST_DIR}/Info.plist.in" "${CMAKE_BINARY_DIR}/Info.plist" @ONLY)
 add_custom_target(app
