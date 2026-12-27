@@ -1,4 +1,7 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "wlp2/HybridDialogue.h"
+#endif
 #include "game/FrameEvents.h"
 #include "game/Random.h"
 #include "wlp2/states/RoomStates803F907C.h"
@@ -6,6 +9,7 @@
 namespace RoomDialogue {
 typedef RoomStates803F907C Controller;
 
+#ifndef AWL_HOST
 struct Gauge {
     s32 value;
     s32 maximum;
@@ -46,9 +50,12 @@ struct Choice {
     bool ended;
 };
 
+#endif
 extern "C" {
+#ifndef AWL_HOST
 extern void* gDialogTask;
 extern u8* gSaveGame;
+#endif
 extern s32 lbl_3_data_4280;
 extern s32 lbl_3_data_4284;
 extern s32 lbl_3_data_4288;
@@ -59,19 +66,36 @@ extern s32 lbl_3_data_4298;
 extern s32 lbl_3_data_429C;
 extern s32 lbl_3_data_42A0;
 extern s32 lbl_3_data_42A4;
+#ifdef AWL_HOST
+s32 EnterHybridDialogueClosing(Controller*);
+#else
 s32 EnterHybridDialogueClosing(Controller*, Choice*);
+#endif
 s32 RollHybridGreetingEntry(Controller*);
 s32 RollHybridReplyEntry(Controller*);
 s32 ShowHybridDialogueMessage(Controller*, Choice*);
 bool AdvanceHybridDialogue(Controller*, Choice*);
+#ifdef AWL_HOST
+s32 AddHybridDialogueScore(Controller*, Choice*, s32);
+s32 ResolveHybridDialogueChoice(Controller*, Choice*, s32);
+s32 SetHybridDialogueMessage(Controller*, Choice*, s32);
+s32 SetHybridDialogueEntry(Controller*, Choice*, s32);
+s32 BeginHybridCrossing(Controller*, Choice*);
+s32 BeginHybridCropInspection(Controller*, Choice*);
+#else
 bool AddHybridDialogueScore(Controller*, Choice*, s32);
 bool ResolveHybridDialogueChoice(Controller*, Choice*, s32);
 bool SetHybridDialogueMessage(Controller*, Choice*, s32);
 bool SetHybridDialogueEntry(Controller*, Choice*, s32);
 bool BeginHybridCrossing(Controller*, Choice*);
 bool BeginHybridCropInspection(Controller*, Choice*);
+#endif
 s32 ChooseRoomDialogueVariantIndex(s32);
+#ifdef AWL_HOST
+s16 GetRoomDialogueResponseAction(s32);
+#else
 s32 GetRoomDialogueResponseAction(s32);
+#endif
 s16 GetRoomDialogueResponseValue(s32);
 bool IsRoomDialogueEnd(s32);
 }
@@ -86,14 +110,26 @@ static inline void Enter(Controller* self, s32 state) {
 }
 
 static inline void Select(Controller* self, Choice* choice) {
+#ifdef AWL_HOST
+    s32 points = CurrentStats().third.value / 10000;
+#else
     s32 points = Field<Stats>(gSaveGame, 0x14BC4).second.value / 10000;
+#endif
     choice->phase = 4;
     for (s32 i = 0; i < 5; ++i) {
         if (!choice->seen && points >= Roll(lbl_3_data_4280, lbl_3_data_4284)) {
+#ifdef AWL_HOST
+            Stats& stats = CurrentStats();
+#else
             Stats& stats = Field<Stats>(gSaveGame, 0x14BC4);
+#endif
             choice->phase = 5;
             choice->entry = 20;
+#ifdef AWL_HOST
+            if (stats.active) {
+#else
             if (stats.flag) {
+#endif
                 choice->message = 0x24;
             } else {
                 choice->message = 0x25;
@@ -126,13 +162,25 @@ static inline void Select(Controller* self, Choice* choice) {
 }
 
 extern "C" void StartHybridDialogueRound(Controller* self, Choice* choice) {
+#ifdef AWL_HOST
+    Stats& stats = CurrentStats();
+#else
     Stats& stats = Field<Stats>(gSaveGame, 0x14BC4);
+#endif
     bool empty = true;
+#ifdef AWL_HOST
+    if (gSaveGame->player.item != 0 || gSaveGame->player.carried != 0) {
+#else
     if (Field<s32>(gSaveGame, 0x11CC4) != 0 || Field<s32>(gSaveGame, 0x11CC8) != 0) {
+#endif
         empty = false;
     }
 
+#ifdef AWL_HOST
+    if (stats.first.value < 30) {
+#else
     if (stats.progress.value < 30) {
+#endif
         choice->phase = 1;
         choice->entry = RollHybridGreetingEntry(self);
         choice->message = ChooseRoomDialogueVariantIndex(choice->entry);
@@ -140,7 +188,11 @@ extern "C" void StartHybridDialogueRound(Controller* self, Choice* choice) {
         Enter(self, 7);
     } else {
         s32 low = lbl_3_data_42A0;
+#ifdef AWL_HOST
+        if (stats.fourth.value <= Roll(low, lbl_3_data_42A4)) {
+#else
         if (stats.third.value <= Roll(low, lbl_3_data_42A4)) {
+#endif
             choice->phase = 2;
             choice->entry = 43;
             choice->message = 0x4D;
@@ -156,7 +208,11 @@ extern "C" void ContinueHybridDialogueRound(Controller* self, Choice* choice) {
     if (AdvanceHybridDialogue(self, choice)) {
         if (entry == 6) {
             choice->ended = true;
+#ifdef AWL_HOST
+            EnterHybridDialogueClosing(self);
+#else
             EnterHybridDialogueClosing(self, choice);
+#endif
             return;
         }
         Select(self, choice);
@@ -165,10 +221,18 @@ extern "C" void ContinueHybridDialogueRound(Controller* self, Choice* choice) {
 }
 
 extern "C" void PrepareHybridClosingMessage(Controller*, Choice* choice) {
+#ifdef AWL_HOST
+    Stats& stats = CurrentStats();
+#else
     Stats& stats = Field<Stats>(gSaveGame, 0x14BC4);
+#endif
     if (choice->ended) {
         s32 amount = -20000;
+#ifdef AWL_HOST
+        stats.third.Add(amount);
+#else
         stats.second.Add(amount);
+#endif
         choice->entry = 4;
         choice->message = ChooseRoomDialogueVariantIndex(choice->entry);
     } else {
@@ -179,8 +243,16 @@ extern "C" void PrepareHybridClosingMessage(Controller*, Choice* choice) {
 }
 
 extern "C" s32 SelectHybridOpeningEntry() {
+#ifdef AWL_HOST
+    Stats& stats = CurrentStats();
+#else
     Stats& stats = Field<Stats>(gSaveGame, 0x14BC4);
+#endif
+#ifdef AWL_HOST
+    if (stats.timer > 0) {
+#else
     if (stats.cooldown > 0) {
+#endif
         return 7;
     }
 
@@ -195,7 +267,11 @@ extern "C" s32 SelectHybridOpeningEntry() {
     }
 
     s32 entry;
+#ifdef AWL_HOST
+    if (stats.third.value >= 800000) {
+#else
     if (stats.second.value >= 800000) {
+#endif
         switch (period) {
         case 0:
         default:
@@ -208,7 +284,11 @@ extern "C" s32 SelectHybridOpeningEntry() {
             entry = 8;
             break;
         }
+#ifdef AWL_HOST
+    } else if (stats.third.value >= 300000) {
+#else
     } else if (stats.second.value >= 300000) {
+#endif
         switch (period) {
         case 0:
         default:
@@ -235,12 +315,20 @@ extern "C" s32 SelectHybridOpeningEntry() {
             break;
         }
     }
+#ifdef AWL_HOST
+    stats.timer = 60;
+#else
     stats.cooldown = 60;
+#endif
     return entry;
 }
 
 extern "C" bool AdvanceHybridDialogue(Controller* self, Choice* choice) {
+#ifdef AWL_HOST
+    s32 index = DialogueAnswer();
+#else
     s32 index = Field<s32>(gDialogTask, 0x1C0);
+#endif
     if (IsRoomDialogueEnd(choice->message)) {
         return true;
     }

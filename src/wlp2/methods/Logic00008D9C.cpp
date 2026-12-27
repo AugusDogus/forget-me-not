@@ -1,4 +1,7 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "wlp2/HybridDialogue.h"
+#endif
 #include "game/Random.h"
 #include "wlp2/states/RoomStates803F907C.h"
 
@@ -7,6 +10,7 @@ typedef RoomStates803F907C Controller;
 
 enum EntryId { ReplyA = 12, ReplyB = 15, GreetingA = 38, GreetingB = 39 };
 
+#ifndef AWL_HOST
 struct Gauge {
     s32 value;
     s32 maximum;
@@ -47,9 +51,12 @@ struct Choice {
     bool ended;
 };
 
+#endif
 extern "C" {
+#ifndef AWL_HOST
 extern void* gDialogTask;
 extern u8* gSaveGame;
+#endif
 extern s32 lbl_3_data_4280;
 extern s32 lbl_3_data_4284;
 extern s32 lbl_3_data_4288;
@@ -64,7 +71,11 @@ extern s32 lbl_3_data_42B0;
 extern s32 lbl_3_data_42B4;
 extern s32 lbl_3_data_42B8;
 extern s32 lbl_3_data_42BC;
+#ifdef AWL_HOST
+u8 IsHybridMessageWindowIdle();
+#else
 bool IsHybridMessageWindowIdle();
+#endif
 bool AdvanceHybridDialogue(Controller*, Choice*);
 s32 ChooseRoomDialogueVariantIndex(s32);
 }
@@ -87,14 +98,26 @@ static inline void Enter(Controller* self, s32 state) {
 }
 
 static inline void Select(Controller* self, Choice* choice) {
+#ifdef AWL_HOST
+    s32 points = CurrentStats().third.value / 10000;
+#else
     s32 points = Field<Stats>(gSaveGame, 0x14BC4).second.value / 10000;
+#endif
     choice->phase = 4;
     for (s32 i = 0; i < 5; ++i) {
         if (!choice->seen && points >= Roll(lbl_3_data_4280, lbl_3_data_4284)) {
+#ifdef AWL_HOST
+            Stats& stats = CurrentStats();
+#else
             Stats& stats = Field<Stats>(gSaveGame, 0x14BC4);
+#endif
             choice->phase = 5;
             choice->entry = 20;
+#ifdef AWL_HOST
+            if (stats.active) {
+#else
             if (stats.flag) {
+#endif
                 choice->message = 0x24;
             } else {
                 choice->message = 0x25;
@@ -135,7 +158,9 @@ struct Message {
 extern "C" {
 void StartHybridDialogueRound(Controller*, Choice*);
 void ContinueHybridDialogueRound(Controller*, Choice*);
+#ifndef AWL_HOST
 void AddCropLedgerScore(void*, s32);
+#endif
 #ifdef AWL_HOST
 #include "game/DialoguePrompt.h"
 #else
@@ -184,8 +209,13 @@ extern "C" bool UpdateHybridDialogue(Controller* self, Choice* choice) {
             break;
         case 1: {
             bool done = AdvanceHybridDialogue(self, choice);
+#ifdef AWL_HOST
+            AwardScore(2);
+            AwardScore(choice->score * 2);
+#else
             AddCropLedgerScore(gSaveGame + 0x14B50, 2);
             AddCropLedgerScore(gSaveGame + 0x14B50, choice->score * 2);
+#endif
             choice->score = 0;
             if (done) {
                 Enter(self, 9);
@@ -211,15 +241,27 @@ extern "C" bool UpdateHybridDialogue(Controller* self, Choice* choice) {
         case 8: {
             ++choice->count;
             bool done = AdvanceHybridDialogue(self, choice);
+#ifdef AWL_HOST
+            CurrentStats().third.Add(choice->score * 20000);
+#else
             u8* save = gSaveGame;
             Field<Stats>(save, 0x14BC4).second.Add(choice->score * 20000);
+#endif
             choice->total += choice->score;
             choice->score = 0;
+#ifdef AWL_HOST
+            AwardScore(2);
+#else
             AddCropLedgerScore(gSaveGame + 0x14B50, 2);
+#endif
             if (done) {
                 bool stop = false;
+#ifdef AWL_HOST
+                if (choice->count * 10 >= CurrentStats().third.value / 10000) {
+#else
                 if (choice->count * 10 >=
                     Field<Stats>(gSaveGame, 0x14BC4).second.value / 10000) {
+#endif
                     stop = true;
                 }
                 if (choice->total <= -5) {

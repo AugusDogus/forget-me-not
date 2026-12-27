@@ -1,5 +1,8 @@
 #include "game/CropItem.h"
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "wlp2/HybridPlant.h"
+#endif
 
 struct RoomMessageBuffer {
     RoomMessageBuffer();
@@ -31,6 +34,9 @@ struct RoomMessageFormat {
     s32 field64;
 };
 
+#ifdef AWL_HOST
+typedef Hybrid::Result RoomCropResult;
+#else
 struct RoomCropResult : RoomMessageBuffer {
     s32 first;
     s32 second;
@@ -40,6 +46,7 @@ struct RoomCropResult : RoomMessageBuffer {
     u8 field20[3];
     bool discovered;
 };
+#endif
 
 extern "C" {
 extern void* gMessageBank;
@@ -47,7 +54,11 @@ const u8* GetMessageText(void*, u8, u32);
 const u8* GetItemName(s32);
 const void* ChooseRoomDialogueVariant(s32);
 bool HasLowCropAppraisalRating(s32);
+#ifdef AWL_HOST
+s16 GetCropSeedId(const CropItem*);
+#else
 s32 GetCropSeedId(const CropItem*);
+#endif
 }
 
 static inline s32 MessageId(s32 index) {
@@ -59,6 +70,14 @@ static inline void FormatMessage(RoomMessageFormat& args, RoomMessageBuffer& out
     out.Reserve(args.Size(format.Data()));
     args.Write(out.Data(), format.Data());
 }
+
+#ifdef AWL_HOST
+static inline void FormatMessage(RoomMessageFormat& args, Hybrid::Result& result,
+                                 const RoomMessageBuffer& format) {
+    result.text.Reserve(args.Size(format.Data()));
+    args.Write(result.text.data, format.Data());
+}
+#endif
 
 extern "C" bool FormatHybridGrowingSeasons(void*, RoomMessageBuffer& out, s32 item);
 

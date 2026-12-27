@@ -3,7 +3,12 @@
 
 #include "game/State.h"
 
+#ifdef AWL_HOST
+#include "wlp2/HybridPlant.h"
+struct RoomStates803F907C : Hybrid::Plant {
+#else
 struct RoomStates803F907C : StateObject<0xDC> {
+#endif
     s32 InitializeHybridPlantPose();
     s32 ResumeHybridPlantAfterFade(StateEvent*);
     s32 fn_3_BE84(StateEvent*);

@@ -1,5 +1,38 @@
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/FrameEvents.h"
+#include "wlp2/HybridPlant.h"
+
+extern "C" {
+s32 ShowHybridCropMessage(Hybrid::Plant*, Hybrid::Result*);
+void FormatHybridCrossingResult(Hybrid::Plant*, Hybrid::Result&);
+void PrepareHybridCrossingFailureMessage(Hybrid::Plant*, Hybrid::Result*, s32);
+void PrepareHybridInspectionRejection(Hybrid::Plant*, Hybrid::Message*);
+
+void ShowHybridCrossingResult(Hybrid::Plant* self) {
+    gClock->running = false;
+    FormatHybridCrossingResult(self, self->result);
+    ShowHybridCropMessage(self, &self->result);
+    self->Play(1, 0);
+}
+
+void ShowHybridCrossingFailure(Hybrid::Plant* self) {
+    gClock->running = false;
+    self->step = 0;
+    PrepareHybridCrossingFailureMessage(self, &self->result, self->step);
+    ShowHybridCropMessage(self, &self->result);
+    self->Play(1, 0);
+}
+
+void ShowHybridInspectionRejection(Hybrid::Plant* self) {
+    gClock->running = false;
+    PrepareHybridInspectionRejection(self, &self->result.text);
+    ShowHybridCropMessage(self, &self->result);
+    self->Play(1, 0);
+}
+}
+#else
 extern "C" {
 void ShowHybridCropMessage(void*, void*);
 void FormatHybridCrossingResult(void*, void*);
@@ -31,3 +64,4 @@ void ShowHybridInspectionRejection(u8* self) {
     PlayActorMotionSequence(Field<s32>(self, 0xBC), SelectHiActorMotion(self + 0xC0, 1, 0));
 }
 }
+#endif

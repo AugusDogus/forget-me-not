@@ -6,6 +6,7 @@
 #ifdef AWL_HOST
 #include "game/SaveGame.h"
 #include "wlp2/DigTile.h"
+#include "wlp2/HybridPlant.h"
 #endif
 
 void ScheduledTask::Unlink() {
@@ -34,10 +35,12 @@ struct DigGroundManager : Task {
 };
 #endif
 
+#ifndef AWL_HOST
 namespace Hybrid {
 struct Plant;
 struct Character;
 }
+#endif
 
 extern "C" {
 void __destroy_new_array(void*, void (*)(void*, s32));
@@ -104,7 +107,11 @@ s32 DrawRoomParticles(RoomObject*, u32) {
 }
 
 s32 DrawHybridPlant(Hybrid::Plant* plant, u32) {
+#ifdef AWL_HOST
+    DrawActorDisplay(plant->character);
+#else
     DrawActorDisplay(Field<Hybrid::Character*>(plant, 0xBC));
+#endif
     return 0;
 }
 }

@@ -1,8 +1,15 @@
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "wlp2/HybridPlant.h"
+#endif
 
 extern "C" {
 
+#ifdef AWL_HOST
+u8 IsHybridPlantTurnComplete(const Hybrid::Plant* self) { return self->turn.done; }
+#else
 u8 IsHybridPlantTurnComplete(const void* self) { return Field<u8>(self, 0x120); }
+#endif
 
 void ClearHybridDialogueSelection(void* self) {
     Field<u32>(self, 4) = 0x31;

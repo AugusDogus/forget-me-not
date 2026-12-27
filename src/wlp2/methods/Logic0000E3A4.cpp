@@ -20,7 +20,11 @@ struct HybridTraits {
 
 extern "C" {
 s32 ResolveHybridSeed(void*, s32, s32, s32, const HybridTraits&);
+#ifdef AWL_HOST
+s16 GetCropSpecies(const CropItem*);
+#else
 s32 GetCropSpecies(const CropItem*);
+#endif
 u32 CountFieldCropAncestors(u16);
 u32 CountTreeCropAncestors(u16);
 

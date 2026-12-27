@@ -4,6 +4,7 @@
 struct GameTime;
 struct ScreenEffectTask;
 #ifdef AWL_HOST
+#include "game/ScreenEffect.h"
 #include "wlp2/states/RoomStates8040E9F8.h"
 typedef RoomStates8040E9F8 RoomCharacter;
 #include "wlp2/RoomTelevision.h"
@@ -24,12 +25,16 @@ extern "C" {
 void SelectRoomTelevisionChannel(ChannelSelection*, s32);
 void ChooseRoomCharacterIdleState(RoomCharacter*);
 u8 IsGameTimeAtOrBefore(const GameTime*, const GameTime*);
+#ifdef AWL_HOST
+extern const GXColor televisionFadeOutStart, televisionFadeOutEnd;
+#else
 void StartScreenFadeBetweenColors(ScreenEffectTask*, const u32*, const u32*, bool, bool, f32);
+extern u32 lbl_3_rodata_19E0;
+extern u32 lbl_3_rodata_19E4;
+#endif
 bool IsScreenFading(const ScreenEffectTask*);
 extern ScreenEffectTask* gScreenEffectsAlias;
 extern GameTime* gClockAlias;
-extern u32 lbl_3_rodata_19E0;
-extern u32 lbl_3_rodata_19E4;
 
 s32 UpdateRoomTelevisionFadeIn(ChannelSelection* self) {
     if (!IsScreenFading(gScreenEffectsAlias)) {
@@ -44,13 +49,14 @@ s32 UpdateRoomTelevisionFadeIn(ChannelSelection* self) {
 }
 
 void StartRoomTelevisionFadeOut(ChannelSelection* self) {
+#ifdef AWL_HOST
+    gScreenEffects->fade.Start(televisionFadeOutStart, televisionFadeOutEnd, 0.25f, true, false);
+    self->state = 5;
+#else
     u32 start, target;
     target = lbl_3_rodata_19E4;
     start = lbl_3_rodata_19E0;
     StartScreenFadeBetweenColors(gScreenEffectsAlias, &start, &target, true, false, 0.25f);
-#ifdef AWL_HOST
-    self->state = 5;
-#else
     Field<s32>(self, 0x26C) = 5;
 #endif
 }

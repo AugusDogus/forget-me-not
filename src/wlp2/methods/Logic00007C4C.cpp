@@ -4,13 +4,12 @@
 #include "game/Task.h"
 #include "game/VectorMath.h"
 #ifdef AWL_HOST
-#include "game/FieldActor.h"
+#include "game/EventInterpreter.h"
+#include "wlp2/HybridPlant.h"
 #endif
 
 namespace Hybrid {
-#ifdef AWL_HOST
-typedef PositionedActor MapObject;
-#else
+#ifndef AWL_HOST
 struct Interaction {
     virtual ~Interaction() {}
 
@@ -49,8 +48,6 @@ struct MapObject : Link<0>, Link<1>, Link<2> {
     MapObject(s32 first, s32 second, s32 third);
     virtual ~MapObject();
 };
-#endif
-
 struct Character {
     u8 data[0x10];
     s32 renderState;
@@ -61,15 +58,19 @@ struct Character {
     u8 data28[0xFC];
     u8 face[1];
 };
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 extern u8* gEventManager;
+#endif
 double atan2(double y, double x);
 void ApplyCharacterFaceTextures(void*, ActorModel*, TexturePalette*, TexturePalette*, TexturePalette*);
 bool IsActorControlledByEvent(void* flags, s32 id);
 void RegisterActorShadowDraw(void* state);
 }
 
+#ifndef AWL_HOST
 struct Motion {
     Vec offset;
     Vec step;
@@ -169,13 +170,8 @@ struct Plant : MapObject, Task {
     s32 Tick(u32 events);
     s32 LateUpdate(u32 events);
     s32 Draw(u32 events);
-#ifdef AWL_HOST
-    s32 Receive(ItemMessage*);
-    void GetTarget(TargetId*);
-#else
     s32 Interact(u32 events);
     void GetIds(s32* out);
-#endif
 
     Character* character;
     s32 fieldC0;
@@ -189,9 +185,14 @@ struct Plant : MapObject, Task {
     Choice choice;
     Result result;
 };
+#endif
 
 s32 Plant::LateUpdate(u32) {
+#ifdef AWL_HOST
+    if (IsActorControlledByEvent(&gEventManager->script, 38)) {
+#else
     if (IsActorControlledByEvent(gEventManager + 0x60, 38)) {
+#endif
         return 0;
     }
 
@@ -212,6 +213,15 @@ s32 Plant::LateUpdate(u32) {
     PSMTXRotRad(rotation, 'x', angles.x);
     PSMTXConcat(correction, rotation, correction);
 
+#ifdef AWL_HOST
+    ResidentResources& resources = character->resources;
+    resources.model->SetCorrection(correction, 2);
+    resources.model->Pose()->SetEuler(0.0f, 0.0f, 0.0f);
+    resources.model->Pose()->SetTranslation(location.x, location.y, location.z);
+    resources.model->Update();
+    ApplyCharacterFaceTextures(&character->face, resources.model, resources.eyes, resources.mouth, NULL);
+    RegisterActorShadowDraw(&resources);
+#else
     character->model->SetCorrection(correction, 2);
     character->model->Pose()->SetEuler(0.0f, 0.0f, 0.0f);
     character->model->Pose()->SetTranslation(location.x, location.y, location.z);
@@ -219,6 +229,7 @@ s32 Plant::LateUpdate(u32) {
     Character* actor = character;
     ApplyCharacterFaceTextures(actor->face, actor->model, actor->palette, actor->overlay, NULL);
     RegisterActorShadowDraw(&character->renderState);
+#endif
     gTasks->DrawQueue::Register(this, 0x2001);
     return 0;
 }

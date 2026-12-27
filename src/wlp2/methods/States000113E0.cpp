@@ -8,6 +8,7 @@
 #include "game/QuantityMenu.h"
 #include "game/RecordPlayer.h"
 #include "game/SaveGame.h"
+#include "game/ScreenEffect.h"
 struct SceneController;
 struct ScreenFade;
 #else
@@ -44,10 +45,14 @@ s32 StartEggIncubation(u8*);
 s32 GetQuantityMenuValue(const QuantityMenu*);
 bool IsQuantityMenuIdle(const QuantityMenu*);
 void RequestSceneChange(SceneController*, int, bool);
+#ifdef AWL_HOST
+extern const GXColor facilityFadeTo;
+#else
 void StartScreenFadeToColor(ScreenFade*, const u32*, f32, bool, bool);
+extern u32 lbl_3_rodata_1904;
+#endif
 bool IsScreenFading(const ScreenFade*);
 extern const FacilityConfig lbl_3_rodata_175C[];
-extern u32 lbl_3_rodata_1904;
 extern ScreenFade* gScreenEffectsAlias;
 extern void* gDialogTask;
 #ifndef AWL_HOST
@@ -125,6 +130,7 @@ s32 ReleaseRoomTelevisionTasks(RoomObjectFacility* self) {
     if (!IsScreenFading(gScreenEffectsAlias)) {
 #ifdef AWL_HOST
         AwlReleaseTelevisionTasks(self);
+        gScreenEffects->fade.Start(facilityFadeTo, 0.25f, false, false);
 #else
         Polymorphic<0x10>*& television = Field<Polymorphic<0x10>*>(self, 0xD8);
         delete television;
@@ -132,9 +138,9 @@ s32 ReleaseRoomTelevisionTasks(RoomObjectFacility* self) {
         Polymorphic<0x10>*& view = Field<Polymorphic<0x10>*>(self, 0xDC);
         delete view;
         view = NULL;
-#endif
         u32 to = lbl_3_rodata_1904;
         StartScreenFadeToColor(gScreenEffectsAlias, &to, 0.25f, false, false);
+#endif
         ++self->state;
         (self->*roomObjectFacilityTable[self->state].enter)();
     }

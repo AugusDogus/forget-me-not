@@ -13,7 +13,9 @@ s32 DigTile::Receive(ItemMessage* message) {
 }
 #endif
 
+#ifndef AWL_HOST
 struct HybridPlant : LinkedActor, Task {};
+#endif
 
 extern "C" {
 bool ResolveDigAttempt(DigTile*);
@@ -72,7 +74,11 @@ s32 TickHybridPlant(RoomStates803F907C* self, StateEvent* event) {
 
 s32 BeginHybridPlantUpdate(RoomStates803F907C* self, StateEvent* event) {
     s32 result = (self->*roomStates803F907CTable[self->state].handlers[1])(event);
+#ifdef AWL_HOST
+    RegisterUpdateTask(*gTasksAlias, self, 0x1010);
+#else
     RegisterUpdateTask(*gTasksAlias, reinterpret_cast<HybridPlant*>(self), 0x1010);
+#endif
     return result;
 }
 

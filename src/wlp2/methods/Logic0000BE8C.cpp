@@ -5,6 +5,94 @@
 #include "game/FrameEvents.h"
 #include "dolphin/mtx.h"
 
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#include "wlp2/HybridPlant.h"
+
+namespace Hybrid {
+void SetReturnPosition() {
+    const Vec position = {-2.4f, 0.0f, -4.5f};
+    const Vec direction = {0.0f, 0.0f, -1.0f};
+    gSaveGame->rooms[0] = 13;
+    gSaveGame->positions[0] = position;
+    gSaveGame->directions[0] = direction;
+}
+
+extern "C" {
+s32 EnterHybridPlantState(Plant*, s32);
+bool IsDialogueWindowActive();
+extern SceneController* gSceneController;
+
+s32 ResumeHybridPlantAfterFade(Plant* self) {
+    if (gScreenEffects->fade.IsFading()) {
+        return 0;
+    }
+    switch (gSceneController->lastScene) {
+    case 0x23:
+        if (gRuntimeState->field0C != 0) {
+            EnterHybridPlantState(self, 9);
+        } else {
+            self->result.first = gRuntimeState->field3C;
+            if (gRuntimeState->field48) {
+                EnterHybridPlantState(self, 0x16);
+            } else {
+                self->result.second = gRuntimeState->field40;
+                EnterHybridPlantState(self, 0xB);
+            }
+        }
+        break;
+    case 0x28:
+        if (gRuntimeState->field20 == 0) {
+            EnterHybridPlantState(self, gRuntimeState->field0C == 0 ? 0x14 : 9);
+        } else {
+            EnterHybridPlantState(self, 1);
+        }
+        break;
+    default:
+        EnterHybridPlantState(self, 1);
+        break;
+    }
+    return 0;
+}
+
+static s32 ResumeClock(Plant* self) {
+    if (!IsDialogueWindowActive() && FieldEvent(1, 0x1C, 0x27).Send() == 1) {
+        EnterHybridPlantState(self, 1);
+        gClock->running = true;
+        gRuntimeState->field49 = false;
+    }
+    return 0;
+}
+
+s32 ResumeAfterHybridHeldItemDialogue(Plant* self) {
+    return ResumeClock(self);
+}
+
+s32 ResumeAfterHybridClosingMessage(Plant* self) {
+    return ResumeClock(self);
+}
+
+static s32 RequestSelection(bool inspect) {
+    if (!gScreenEffects->fade.IsFading()) {
+        SetReturnPosition();
+        gRuntimeState->field48 = inspect;
+        gSceneController->Request(0x23, false);
+    }
+    return 0;
+}
+
+s32 RequestHybridParentSelection() {
+    return RequestSelection(false);
+}
+
+s32 RequestHybridInspectionSelection() {
+    return RequestSelection(true);
+}
+}
+} // namespace Hybrid
+#else
 extern "C" {
 s32 EnterHybridPlantState(void*, s32);
 extern void* gRuntimeState;
@@ -143,3 +231,4 @@ extern "C" s32 RequestHybridInspectionSelection() {
     gSceneController->Request(0x23, false);
     return 0;
 }
+#endif

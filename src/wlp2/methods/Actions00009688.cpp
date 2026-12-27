@@ -8,6 +8,9 @@ struct DialogWindow;
 struct EventManager;
 
 namespace Hybrid {
+#ifdef AWL_HOST
+typedef RoomStates803F907C PlantEvents;
+#else
 struct Message;
 
 struct Choice {
@@ -30,6 +33,7 @@ struct PlantEvents : RoomStates803F907C {
     u8 result[0x20];
     s16 parentCount;
 };
+#endif
 
 extern "C" {
 void PrepareHybridClosingMessage(PlantEvents*, Choice*);
@@ -44,9 +48,14 @@ extern DialogWindow* gDialogTask;
 extern Text* gMessageBank;
 extern GameClock* gClockAlias;
 
+#ifdef AWL_HOST
+bool IsDialogueWindowActive();
+u8 IsHybridMessageWindowIdle() { return !IsDialogueWindowActive(); }
+#else
 u8 IsHybridMessageWindowIdle() {
     return Field<s32>(gDialogTask, 0x48) == 0;
 }
+#endif
 
 void PrepareHybridInspectionRejection(PlantEvents*, Message* text) {
     Text* messages = gMessageBank;
@@ -62,7 +71,11 @@ void ShowHybridClosingMessage(PlantEvents* plant) {
 
 bool StartFirstHybridParentEvent(PlantEvents* plant) {
     gClockAlias->running = false;
+#ifdef AWL_HOST
+    ++plant->result.parentCount;
+#else
     ++plant->parentCount;
+#endif
     return TryStartEventById(gEventManager, 0x18D, 0, 0);
 }
 

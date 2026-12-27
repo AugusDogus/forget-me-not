@@ -4,8 +4,43 @@
 #include "game/ScreenEffect.h"
 #include "game/Item.h"
 #include "dolphin/types.h"
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#include "wlp2/HybridPlant.h"
+#endif
 
 extern "C" {
+#ifdef AWL_HOST
+s32 EnterHybridPlantState(Hybrid::Plant*, s32);
+u8 IsHybridMessageWindowIdle();
+extern const GXColor lbl_3_rodata_16D4;
+extern const GXColor lbl_3_rodata_16D8;
+
+s32 CollectHybridCrossingResult(Hybrid::Plant* self) {
+    if (IsHybridMessageWindowIdle()) {
+        Rucksack& bag = gSaveGame->rucksack;
+        if (bag.CanChange(self->result.item, 1)) {
+            bag.Change(self->result.item, 1);
+        }
+        EnterHybridPlantState(self, self->result.type == 0 ? 0x10 : 0x14);
+    }
+    return 0;
+}
+
+void PrepareHybridCropInspection(Hybrid::Plant* self) {
+    gClock->running = false;
+    self->result.Reset();
+    s32 item = gSaveGame->player.item;
+    if (item != NoItem) {
+        self->result.first = item;
+        gRuntimeState->field3C = item;
+        EnterHybridPlantState(self, 0x16);
+        return;
+    }
+    gScreenEffects->fade.Start(lbl_3_rodata_16D4, lbl_3_rodata_16D8, 1.0f, true, false);
+}
+#else
 s32 EnterHybridPlantState(void*, s32);
 u8 IsHybridMessageWindowIdle(void*);
 extern void* gSaveGame;
@@ -50,6 +85,7 @@ void PrepareHybridCropInspection(u8* self) {
     }
     gScreenEffects->fade.Start(lbl_3_rodata_16D4, lbl_3_rodata_16D8, 1.0f, true, false);
 }
+#endif
 
 bool IsHybridCropItem(s32 item) {
     s32 category = itemTable[item].category;

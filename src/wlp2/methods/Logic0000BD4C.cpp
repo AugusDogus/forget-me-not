@@ -5,6 +5,141 @@
 #include "game/Rucksack.h"
 #include "game/ScreenEffect.h"
 
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#include "game/State.h"
+#include "wlp2/HybridPlant.h"
+
+namespace Hybrid {
+extern "C" {
+s32 EnterHybridPlantState(Plant*, s32);
+bool IsHybridPlantMotionComplete(const Plant*);
+u8 IsHybridPlantTurnComplete(const Plant*);
+bool StartHybridPlantTurn(Plant*, Turn*, const Vec*);
+u8 IsHybridMessageWindowIdle();
+bool HasReachedHybridInspectionThreshold();
+void ApplyHybridCropInspectionStats(Plant*, const Result*);
+void MarkHybridInspectionBelowThreshold(Plant*, Result*);
+bool IsHybridCrossingItem(s32);
+bool IsHybridCropItem(s32);
+bool TryStartEventById(EventManager*, s32, s32, s32);
+
+s32 HandleHybridPlantInteraction(Plant* self, const StateEvent* event) {
+    if (event->kind != 6) {
+        return 3;
+    }
+    self->motion.Reset();
+    EnterHybridPlantState(self, 4);
+    return 0;
+}
+
+s32 FinishHybridPlantSway(Plant* self) {
+    if (IsHybridPlantMotionComplete(self)) {
+        EnterHybridPlantState(self, 1);
+    }
+    return 0;
+}
+
+s32 FinishHybridPlantTurn(Plant* self) {
+    if (IsHybridPlantTurnComplete(self)) {
+        EnterHybridPlantState(self, 6);
+    }
+    return 0;
+}
+
+s32 FinishHybridInspectionResult(Plant* self) {
+    if (IsHybridMessageWindowIdle()) {
+        ApplyHybridCropInspectionStats(self, &self->result);
+        EnterHybridPlantState(self, HasReachedHybridInspectionThreshold() ? 0x1A : 0x1B);
+    }
+    return 0;
+}
+
+void PrepareHybridPlantDialogue(Plant* self) {
+    self->choice = Choice();
+    StartHybridPlantTurn(self, &self->turn, &gSaveGame->positions[0]);
+    gClock->running = false;
+    gRuntimeState->field49 = true;
+}
+
+void PrepareHybridCrossingSelection(Plant* self) {
+    gClock->running = false;
+    self->result.Reset();
+    if (gSaveGame->rucksack.HasSpace()) {
+        GXColor from = {0, 0, 0, 0};
+        GXColor to = {0, 0, 0, 255};
+        gScreenEffects->fade.Start(from, to, 1.0f, true, false);
+    } else {
+        EnterHybridPlantState(self, 0x13);
+    }
+}
+
+s32 CheckFirstHybridParent(Plant* self) {
+    if (gEventManager->script.Idle()) {
+        EnterHybridPlantState(self, IsHybridCrossingItem(gRuntimeState->field3C) ? 0xD : 0x11);
+    }
+    return 0;
+}
+
+s32 CheckSecondHybridParent(Plant* self) {
+    if (gEventManager->script.Idle()) {
+        bool valid = IsHybridCrossingItem(gRuntimeState->field40) && self->result.type != 7;
+        EnterHybridPlantState(self, valid ? 0xE : 0x11);
+    }
+    return 0;
+}
+
+s32 FinishHybridCrossingResultEvent(Plant* self) {
+    if (gEventManager->script.Idle()) {
+        EnterHybridPlantState(self, 0xF);
+    }
+    return 0;
+}
+
+s32 AdvanceHybridParentReturn(Plant* self) {
+    if (gEventManager->script.Idle()) {
+        if (++self->step >= self->result.parentCount) {
+            gSaveGame->rucksack.Change(self->result.first, 1);
+            gSaveGame->rucksack.Change(self->result.second, 1);
+            EnterHybridPlantState(self, 0x14);
+        } else {
+            TryStartEventById(gEventManager, 0x190, self->step, 0);
+        }
+    }
+    return 0;
+}
+
+s32 CheckHybridInspectionItem(Plant* self) {
+    if (gEventManager->script.Idle()) {
+        MarkHybridInspectionBelowThreshold(self, &self->result);
+        EnterHybridPlantState(self, IsHybridCropItem(gRuntimeState->field3C) ? 0x17 : 0x19);
+    }
+    return 0;
+}
+
+s32 FinishHybridCropAppraisalEvent(Plant* self) {
+    if (gEventManager->script.Idle()) {
+        EnterHybridPlantState(self, 0x18);
+    }
+    return 0;
+}
+
+s32 FinishHybridInspectionItemReturn(Plant* self) {
+    if (gEventManager->script.Idle() && self->step == 0) {
+        if (gSaveGame->player.item == NoItem) {
+            gSaveGame->rucksack.Change(self->result.first, 1);
+            EnterHybridPlantState(self, 0x1B);
+        } else {
+            EnterHybridPlantState(self, 9);
+        }
+    }
+    return 0;
+}
+}
+} // namespace Hybrid
+#else
 extern "C" {
 s32 EnterHybridPlantState(void*, s32);
 extern const Vec lbl_3_rodata_1680;
@@ -199,3 +334,4 @@ s32 FinishHybridInspectionItemReturn(void* self) {
     return 0;
 }
 }
+#endif

@@ -5,6 +5,7 @@
 #include "game/ItemGroups.h"
 #include "game/List.inl"
 #include "game/Memory.h"
+#include "game/ResidentSlots.h"
 #include "game/Room.h"
 #include "game/RoomActors.h"
 #include "game/RoomPiece.h"
@@ -13,6 +14,7 @@
 #include "game/ScreenEffect.h"
 #include "game/SoundPlayback.h"
 #include "sdk/modules.h"
+#include "wlp2/HybridPlant.h"
 
 #include <cassert>
 #include <dlfcn.h>
@@ -109,6 +111,37 @@ static void checkRoomPieces(TaskManager& tasks) {
     assert(tasks.DrawQueue::head.next == &tasks.DrawQueue::tail);
 }
 
+static void checkHybridPlant() {
+    SceneModule room("wlp2.rel");
+    assert(OSLink(&room, nullptr));
+    auto create = reinterpret_cast<decltype(&AwlCreateRoomActor39)>(
+        dlsym(room.handle, "AwlCreateRoomActor39"));
+    assert(create);
+    ItemGroups groups;
+    SceneController scene;
+    ScreenEffectTask effects;
+    ResidentSlots slots;
+    auto& actor = slots.residents[38];
+    actor.face.character = 38;
+    // The room borrows an already playing character from the resident manager.
+    actor.playback.SetSequence(hiActorMotionSequences[0]);
+    gClock->running = true;
+    Task* plant = create();
+    assert(plant && !gClock->running && groups.root.all.head.next->value->id == 39);
+    auto* hybrid = static_cast<Hybrid::Plant*>(plant);
+    assert(hybrid->character == &actor && hybrid->state == 0);
+    plant->Tick(0);
+    assert(hybrid->state == 1 && hybrid->step == 0);
+    plant->BeginUpdate(0);
+    assert(plant->UpdateTask::priority == 0x1010);
+    plant->Tick(0);
+    assert(hybrid->step == 1 && actor.playback.first == hiActorMotionSequences[0]);
+    gTasks->UpdateQueue::Clear();
+    delete plant;
+    assert(groups.root.all.head.next == &groups.root.all.tail);
+    assert(OSUnlink(&room));
+}
+
 static void checkDigSite(SaveGame& save) {
     SceneModule room("wlp2.rel");
     assert(OSLink(&room, nullptr));
@@ -177,6 +210,7 @@ int main() {
     SaveGame save;
     clock.Set(0, 0, 0, 0, 5, 0, 0);
     checkHomeExit(save);
+    checkHybridPlant();
     checkDigSite(save);
     checkBroadcasts(clock, save.broadcast);
     clock.Set(0, 0, 0, 0, 5, 0, 0);

@@ -23,7 +23,11 @@ struct RoomMaskList {
 };
 
 extern "C" {
+#ifdef AWL_HOST
+s16 GetCropSpecies(const CropItem*);
+#else
 s32 GetCropSpecies(const CropItem*);
+#endif
 u32 CountFieldCropAncestors(u16);
 u32 CountTreeCropAncestors(u16);
 u16 GetDominantFieldCropBit(u16);

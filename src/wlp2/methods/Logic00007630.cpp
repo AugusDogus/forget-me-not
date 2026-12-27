@@ -2,16 +2,15 @@
 #include "game/Task.h"
 #include "game/VectorMath.h"
 #ifdef AWL_HOST
-#include "game/FieldActor.h"
 #include "game/Memory.h"
+#include "game/ResidentSlots.h"
 #include "sdk/modules.h"
+#include "wlp2/HybridPlant.h"
 extern "C" s32 SetActorLocation(ItemGroup59&, s32, Vec*);
 #endif
 
 namespace Hybrid {
-#ifdef AWL_HOST
-typedef PositionedActor MapObject;
-#else
+#ifndef AWL_HOST
 struct Interaction {
     virtual ~Interaction() {}
 
@@ -50,8 +49,6 @@ struct MapObject : Link<0>, Link<1>, Link<2> {
     MapObject(s32 first, s32 second, s32 third);
     virtual ~MapObject();
 };
-#endif
-
 struct Character {
     u8 data[0x10];
     s32 renderState;
@@ -62,16 +59,23 @@ struct Character {
     u8 data28[0xFC];
     u8 face[1];
 };
+#endif
 
 extern Vec start, forward;
 
 extern "C" {
+void SetActorDisplayExpression(Character* character, s32 animation);
+#ifdef AWL_HOST
+s32 EnterHybridPlantState(Plant*, s32);
+Character* FindSelectedResidentModel(ResidentSlots*, s32, bool);
+#else
 extern void* gResidentManager;
 void EnterHybridPlantState(void* actor, s32 state);
-void SetActorDisplayExpression(Character* character, s32 animation);
 Character* FindSelectedResidentModel(void* manager, s32 id, s32 flags);
+#endif
 }
 
+#ifndef AWL_HOST
 struct Motion {
     Vec offset;
     Vec step;
@@ -171,13 +175,8 @@ struct Plant : MapObject, Task {
     s32 EndUpdate(u32 events);
     s32 LateUpdate(u32 events);
     s32 Draw(u32 events);
-#ifdef AWL_HOST
-    s32 Receive(ItemMessage*);
-    void GetTarget(TargetId*);
-#else
     s32 Interact(u32 events);
     void GetIds(s32* out);
-#endif
 
     Character* character;
     s32 fieldC0;
@@ -191,10 +190,16 @@ struct Plant : MapObject, Task {
     Choice choice;
     Result result;
 };
+#endif
 
 Plant::Plant()
+#ifdef AWL_HOST
+    : MapObject(39, 1, 0), character(FindSelectedResidentModel(gResidentManager, 38, false)),
+      motionState(0), location(start), direction(forward), state(0), step(0), fieldE4(0) {
+#else
     : MapObject(39, 1, 0), character(FindSelectedResidentModel(gResidentManager, 38, 0)), location(start),
       direction(forward), fieldE0(0), fieldE4(0) {
+#endif
 #ifdef AWL_HOST
     SetActorLocation(*this, 13, &location);
     CopyVector(&this->ItemGroup59::direction, &direction);

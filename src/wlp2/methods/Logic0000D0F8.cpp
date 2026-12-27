@@ -5,14 +5,25 @@
 #include "game/ScreenEffect.h"
 #include "game/Item.h"
 #include "game/FrameEvents.h"
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#include "wlp2/HybridPlant.h"
+#endif
 
 extern "C" {
+#ifdef AWL_HOST
+s16 GetCropSpecies(const CropItem*);
+#else
 s32 GetCropSpecies(const CropItem*);
 extern void* gRuntimeState;
 extern void* gSaveGame;
+#endif
 extern SceneController* gSceneController;
 }
 
+#ifndef AWL_HOST
 static inline void CopyVector(Vec& dst, const Vec& src) {
     dst.x = src.x;
     dst.y = src.y;
@@ -31,11 +42,20 @@ static inline void SetRoomHeading(const Vec& heading) {
     Field<f32>(data, 0x29F88) = heading.y;
     Field<f32>(data, 0x29F8C) = heading.z;
 }
+#endif
 
+#ifdef AWL_HOST
+extern "C" s32 RequestHybridCropNaming(const Hybrid::Plant* self) {
+#else
 extern "C" s32 RequestHybridCropNaming(const void* self) {
+#endif
     if (gScreenEffects->fade.IsFading()) {
         return 0;
     }
+#ifdef AWL_HOST
+    Hybrid::SetReturnPosition();
+    CropItem crop(self->result.item);
+#else
     Vec position = {-2.4f, 0.0f, -4.5f};
     SetRoomPosition(position);
     Vec heading = {0.0f, 0.0f, -1.0f};
@@ -44,6 +64,7 @@ extern "C" s32 RequestHybridCropNaming(const void* self) {
     // State 16 is entered only for a newly discovered generation-2 crop.
     // These species cover every generation-2 entry in cropTable.
     CropItem crop(Field<s32>(self, 0x14C));
+#endif
     s32 nameSlot;
     switch (GetCropSpecies(&crop)) {
     case 19:
@@ -146,13 +167,26 @@ extern "C" s32 RequestHybridCropNaming(const void* self) {
         nameSlot = 36;
         break;
     }
+#ifdef AWL_HOST
+    gRuntimeState->field20 = 0;
+    gRuntimeState->field1C = nameSlot;
+#else
     Field<s32>(gRuntimeState, 0x20) = 0;
     Field<s32>(gRuntimeState, 0x1C) = nameSlot;
+#endif
     gSceneController->Request(0x28, false);
     return 0;
 }
 
 extern "C" {
+#ifdef AWL_HOST
+bool TryStartEventById(EventManager*, s32, s32, s32);
+
+void StartHybridInspectionItemReturn(Hybrid::Plant* self) {
+    gClock->running = false;
+    self->step = 0;
+    s32 item = gSaveGame->player.item;
+#else
 s32 TryStartEventById(void*, s32, s32, s32);
 extern void* gEventManager;
 
@@ -161,6 +195,7 @@ void StartHybridInspectionItemReturn(void* self) {
     Field<s32>(self, 0xE0) = 0;
     void* data = gSaveGame;
     s32 item = Field<s32>(data, 0x11CC4);
+#endif
     TryStartEventById(gEventManager, 0x190, item != NoItem ? 2 : 0, 0);
 }
 }

@@ -1,5 +1,9 @@
 #include "dolphin/types.h"
 
+#ifdef AWL_HOST
+#include "wlp2/HybridPlant.h"
+typedef Hybrid::Choice RoomChoice;
+#else
 struct RoomChoice {
     s32 field00;
     s32 entry;
@@ -7,13 +11,18 @@ struct RoomChoice {
     s16 field0C;
     s16 score;
 };
+#endif
 
 extern "C" {
 s32 SetHybridDialogueMessage(void*, RoomChoice*, s32);
 s32 SetHybridDialogueEntry(void*, RoomChoice*, s32);
 s32 BeginHybridCrossing(void*, RoomChoice*);
 s32 BeginHybridCropInspection(void*, RoomChoice*);
+#ifdef AWL_HOST
+s16 GetRoomDialogueOptionAction(s32, s32);
+#else
 s32 GetRoomDialogueOptionAction(s32, s32);
+#endif
 s16 GetRoomDialogueOptionValue(s32, s32);
 
 inline s32 AddHybridDialogueScore(void*, RoomChoice* choice, s32 amount) {

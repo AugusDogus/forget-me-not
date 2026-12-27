@@ -5,6 +5,11 @@
 #include "game/Motion.h"
 #include "game/RoomDialogue.h"
 #include "game/State.h"
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#include "wlp2/HybridPlant.h"
+#endif
 
 struct DialogWindow;
 struct EventManager;
@@ -18,6 +23,7 @@ struct RoomMaskList {
 };
 
 namespace Hybrid {
+#ifndef AWL_HOST
 struct Character;
 
 struct Motion {
@@ -74,6 +80,7 @@ struct Plant {
     Choice choice;
     Result result;
 };
+#endif
 
 extern "C" {
 s32 EnterHybridPlantState(Plant*, s32);
@@ -91,16 +98,24 @@ const u8* GetMessageText(Text*, u8 group, u32 number);
 u8* GetTextBufferData(const Message*);
 Message* AssignTextBufferMessage(Message*, const u8*);
 bool TryOpenDialogueWindow(DialogWindow*, s32, s32, u32, s32, s32, u8, void (*)(u32));
+#ifdef AWL_HOST
+void SetDialogueString(DialogWindow*, s32, const u8*);
+#else
 void* SetDialogueString(DialogWindow*, s32, const u8*);
+#endif
 bool TryStartEventById(EventManager*, s32, s32, s32);
 const RoomDialogue::Variant* GetRoomDialogueVariant(s32);
 const RoomDialogue::Variant* ChooseRoomDialogueVariant(s32);
 s32 FindRoomDialogueEntry(s32);
 s32 ChooseRoomDialogueVariantIndex(s32);
+#ifndef AWL_HOST
 extern void* gRuntimeState;
+#endif
 extern EventManager* gEventManager;
 extern DialogWindow* gDialogTask;
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 extern Text* gMessageBank;
 extern GameClock* gClockAlias;
 
@@ -176,11 +191,15 @@ void PrepareHybridCrossingFailureMessage(Plant*, Result* result, s32 step) {
 }
 
 void MarkHybridInspectionBelowThreshold(Plant*, Result* result) {
+#ifdef AWL_HOST
+    result->belowThreshold = gSaveGame->cropLedger.fourth.value < 10;
+#else
     if (Field<s32>(gSaveGame, 0x14BE8) < 10) {
         result->belowThreshold = true;
         return;
     }
     result->belowThreshold = false;
+#endif
 }
 
 s32 HandleHybridPlantTurnRequest(Plant* plant, const StateEvent* event) {
@@ -220,7 +239,11 @@ s32 TurnHybridPlantTowardPlayer(Plant* plant) {
 
 void ShowHybridHeldItemPrompt(Plant* plant) {
     gClockAlias->running = false;
+#ifdef AWL_HOST
+    if (gSaveGame->player.item != NoItem) {
+#else
     if (Field<s32>(gSaveGame, 0x11CC4) != NoItem) {
+#endif
         TryOpenDialogueWindow(gDialogTask, 0, 0x24, 0x6A, -1, 0x70, 0, NULL);
         plant->step = 1;
     } else {
@@ -239,11 +262,18 @@ void ShowHybridHeldItemClosing(Plant* plant) {
 
 void ResolveHybridCrossing(Plant* plant) {
     gClockAlias->running = false;
+#ifdef AWL_HOST
+    CropLedger* ledger = &gSaveGame->cropLedger;
+    plant->result.crossingResult =
+        CrossHybridItems(&plant->result.item, plant->result.first, plant->result.second, ledger->second.value);
+    gRuntimeState->field44 = plant->result.item;
+#else
     CropLedger* ledger = &Field<CropLedger>(gSaveGame, 0x14B50);
     plant->result.crossingResult =
         CrossHybridItems(&plant->result.item, plant->result.first, plant->result.second,
                          Field<s32>(gSaveGame, 0x14BD0));
     Field<s32>(gRuntimeState, 0x44) = plant->result.item;
+#endif
     ClassifyHybridCropResult(plant, &plant->result);
     RecordCropSpecies(ledger, plant->result.item);
 }
