@@ -232,6 +232,15 @@ The return frame varies with the input save.
 | Native first-morning save | 182120 | 184400 | 2938 |
 | Native save with a watered tomato | 224620 | 226900 | 2938 |
 | Native save with a hen, a rooster and a chick | 8125700 | 8127920 | 2935 |
+| Chapter 2, after marriage | 34744360 | 34746280 | 2916 |
+| Chapter 6, final day | 344796900 | 344799080 | 2932 |
+| Chapter 6, re-exported through the port | 344799080 | 344801260 | 2932 |
+
+On the last day the GameCube wrote a live pet collision pointer into the
+diary. The [converter](../diary/ledger.py) clears that address and updates
+the two affected checksums. These were the only 12 bytes that changed on
+re-export. Importing the result produced the same native save. The last
+row verifies that the original game can load and save it again.
 
 ## Barn and milking
 

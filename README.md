@@ -46,6 +46,8 @@ A [controller replay](native/tests/chapter.py) has played all six chapters, watc
 
 This is a work in progress. Some events and combinations of choices remain untested. The [GBA link](native/sdk/gba.cpp) reports a disconnected device. Movie timing can differ from the disc during loading. The GameCube matching badge applies to the original four binaries.
 
+The [desktop replay](native/tests/portability.py) compares a new farm, planting and a reload across systems. All 22,156 updates matched on Linux x86-64, [Linux ARM64 under QEMU](native/linux/README.md), Windows under Wine and an Intel Mac. The Apple Silicon build still needs a hardware test. The [Android ARM64 check](native/android/README.md) compiles the game and all three scene modules. There is no Android app yet.
+
 ## How it works
 
 - [Native guide](native/README.md) covers controls, saves, input recordings, tests and platform differences.
