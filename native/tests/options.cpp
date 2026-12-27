@@ -2,6 +2,10 @@
 #include "options.h"
 #include "sdk/gx_display.h"
 
+#include <SDL3/SDL_hints.h>
+#include <SDL3/SDL_init.h>
+#include <SDL3/SDL_version.h>
+
 namespace {
 using namespace menu_test;
 using namespace awl;
@@ -193,11 +197,59 @@ void remap() {
     check(!menu.active(), "Rebinding East made it impossible to exit options");
 }
 
+#if SDL_VERSION_ATLEAST(3, 4, 0)
+void gameCubeAdapter() {
+    check(SDL_SetHintWithPriority(SDL_HINT_GAMECONTROLLER_IGNORE_DEVICES_EXCEPT, "0xface/0xcafe",
+                                  SDL_HINT_OVERRIDE) && SDL_Init(SDL_INIT_GAMEPAD), "Cannot isolate the test gamepad");
+    SDL_VirtualJoystickDesc desc;
+    SDL_INIT_INTERFACE(&desc);
+    desc.type = SDL_JOYSTICK_TYPE_GAMEPAD;
+    desc.name = "AWL options";
+    desc.vendor_id = 0xface;
+    desc.product_id = 0xcafe;
+    desc.nbuttons = 12;
+    auto id = SDL_AttachVirtualJoystick(&desc);
+    check(id && SDL_IsJoystickVirtual(id) &&
+              SDL_SetGamepadMapping(id, "*,AWL options,type:gamecube,a:b0,b:b2,x:b1,y:b3,"
+                                        "start:b8,rightshoulder:b9,misc3:b11,misc4:b10,"),
+          "Cannot set up the virtual GameCube adapter");
+    auto* pad = SDL_OpenGamepad(id);
+    check(pad && SDL_GetGamepadType(pad) == SDL_GAMEPAD_TYPE_GAMECUBE, "Cannot open the virtual adapter");
+    Settings settings;
+    Options menu(settings, {});
+    auto tap = [&](SDL_GamepadButton key) {
+        button(menu, key, id);
+        button(menu, key, id, false);
+    };
+    button(menu, SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER, id);
+    tap(SDL_GAMEPAD_BUTTON_START);
+    button(menu, SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER, id, false);
+    check(menu.active(), "GameCube Z and Start did not open options");
+    for (int i = 0; i < 3; ++i) tap(SDL_GAMEPAD_BUTTON_DPAD_DOWN);
+    tap(SDL_GAMEPAD_BUTTON_SOUTH);
+    draw(menu);
+    tap(SDL_GAMEPAD_BUTTON_SOUTH);
+    tap(SDL_GAMEPAD_BUTTON_WEST); // The physical B button.
+    check(settings.controls.buttons[ControlA] == SDL_GAMEPAD_BUTTON_EAST &&
+              settings.controls.buttons[ControlB] == SDL_GAMEPAD_BUTTON_SOUTH,
+          "GameCube binding did not swap the corresponding portable gamepad positions");
+    tap(SDL_GAMEPAD_BUTTON_WEST);
+    tap(SDL_GAMEPAD_BUTTON_WEST);
+    check(!menu.active(), "GameCube B no longer closes options after binding it to A");
+    SDL_CloseGamepad(pad);
+    check(SDL_DetachVirtualJoystick(id), "Cannot detach the virtual GameCube adapter");
+    SDL_QuitSubSystem(SDL_INIT_GAMEPAD);
+}
+#endif
+
 void options(SceneController&, SaveGame&) {
     displayAndSound();
     comparison();
     saveFailure();
     remap();
+#if SDL_VERSION_ATLEAST(3, 4, 0)
+    gameCubeAdapter();
+#endif
 }
 } // namespace
 

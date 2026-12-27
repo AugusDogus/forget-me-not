@@ -2,6 +2,7 @@
 
 #include "button_pictures.h"
 #include "game/SlotDisplay.h"
+#include "gamepad_layout.h"
 
 #include <SDL3/SDL_keyboard.h>
 #include <SDL3/SDL_version.h>
@@ -37,9 +38,17 @@ Family style(SDL_GamepadType type) {
     }
 }
 
-std::string_view padLabel(SDL_Gamepad* pad, SDL_GamepadType type, SDL_GamepadButton button) {
+std::string_view padLabel(SDL_Gamepad* pad, SDL_GamepadType type, const GamepadLayout& layout,
+                          SDL_GamepadButton logical) {
+    const auto button = layout.physical(logical);
+    if (layout.cubeAdapter()) {
+        if (button == SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER) return "Z";
+        if (button == SDL_GAMEPAD_BUTTON_LEFT_SHOULDER) return "ZL";
+        if (button == SDL_GAMEPAD_BUTTON_MISC3) return "L";
+        if (button == SDL_GAMEPAD_BUTTON_MISC4) return "R";
+    }
     // SDL's mapping strings name positions. Query the actual printed face.
-    switch (SDL_GetGamepadButtonLabel(pad, button)) {
+    switch (pad ? SDL_GetGamepadButtonLabel(pad, button) : SDL_GAMEPAD_BUTTON_LABEL_UNKNOWN) {
     case SDL_GAMEPAD_BUTTON_LABEL_A: return "A";
     case SDL_GAMEPAD_BUTTON_LABEL_B: return "B";
     case SDL_GAMEPAD_BUTTON_LABEL_X: return "X";
@@ -67,10 +76,14 @@ std::string_view padLabel(SDL_Gamepad* pad, SDL_GamepadType type, SDL_GamepadBut
         if (type == SDL_GAMEPAD_TYPE_PS5) return "Create";
         if (type == SDL_GAMEPAD_TYPE_PS4) return "Share";
         return nintendo ? "-" : sony ? "Select" : "Back";
-    case SDL_GAMEPAD_BUTTON_LEFT_SHOULDER: return sony ? "L1" : nintendo || cube ? "L" : "LB";
-    case SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER: return sony ? "R1" : nintendo || cube ? "R" : "RB";
-    case SDL_GAMEPAD_BUTTON_LEFT_STICK: return "L3";
-    case SDL_GAMEPAD_BUTTON_RIGHT_STICK: return "R3";
+    case SDL_GAMEPAD_BUTTON_LEFT_SHOULDER:
+        if (!pad) return "Left shoulder";
+        return sony ? "L1" : nintendo || cube ? "L" : "LB";
+    case SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER:
+        if (!pad) return "Right shoulder";
+        return sony ? "R1" : nintendo || cube ? "R" : "RB";
+    case SDL_GAMEPAD_BUTTON_LEFT_STICK: return pad ? "L3" : "Left stick";
+    case SDL_GAMEPAD_BUTTON_RIGHT_STICK: return pad ? "R3" : "Right stick";
     case SDL_GAMEPAD_BUTTON_DPAD_UP: return "D-pad up";
     case SDL_GAMEPAD_BUTTON_DPAD_DOWN: return "D-pad down";
     case SDL_GAMEPAD_BUTTON_DPAD_LEFT: return "D-pad left";
@@ -114,13 +127,18 @@ std::string_view keyName(SDL_Scancode code) {
     return SDL_GetScancodeName(code);
 }
 
+std::string_view buttonName(SDL_Gamepad* pad, SDL_GamepadButton button) {
+    return padLabel(pad, pad ? SDL_GetGamepadType(pad) : SDL_GAMEPAD_TYPE_UNKNOWN, GamepadLayout(pad), button);
+}
+
 void update(const Controls& controls, SDL_Gamepad* pad) {
     const auto type = pad ? SDL_GetGamepadType(pad) : SDL_GAMEPAD_TYPE_UNKNOWN;
     const auto family = pad ? style(type) : Family::Keyboard;
+    const GamepadLayout layout(pad);
     for (std::size_t i = 0; i < labels.size(); ++i) {
         std::string_view name;
         if (!pad) name = keyName(controls.keys[i]);
-        else if (i < controls.buttons.size()) name = padLabel(pad, type, controls.buttons[i]);
+        else if (i < controls.buttons.size()) name = padLabel(pad, type, layout, controls.buttons[i]);
         if (family == current && labels[i] == name) continue;
         labels[i] = name;
         if (i < buttons.size()) buttons[i] = picture(family, name);

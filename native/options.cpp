@@ -1,5 +1,7 @@
 #include "options.h"
 
+#include "gamepad_layout.h"
+
 #include <algorithm>
 #include <cstdlib>
 
@@ -200,14 +202,17 @@ void Options::key(const SDL_KeyboardEvent& press) {
 }
 
 void Options::button(const SDL_GamepadButtonEvent& press) {
+    if (press.button >= SDL_GAMEPAD_BUTTON_COUNT) return;
+    auto* pad = SDL_GetGamepadFromID(press.which);
+    const auto button = GamepadLayout(pad).logical(static_cast<SDL_GamepadButton>(press.button));
     const bool down = press.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN;
-    if (press.button == SDL_GAMEPAD_BUTTON_BACK) back = down ? press.which : 0;
-    if (press.button == SDL_GAMEPAD_BUTTON_START) start = down ? press.which : 0;
-    if (!down || press.button >= SDL_GAMEPAD_BUTTON_COUNT) return;
+    if (button == SDL_GAMEPAD_BUTTON_BACK) back = down ? press.which : 0;
+    if (button == SDL_GAMEPAD_BUTTON_START) start = down ? press.which : 0;
+    if (!down) return;
+    lastPad = press.which;
     usingPad = true;
-    const auto button = static_cast<SDL_GamepadButton>(press.button);
     if (page == Page::Disconnected) {
-        if (button == SDL_GAMEPAD_BUTTON_START && SDL_GetGamepadFromID(press.which)) close();
+        if (button == SDL_GAMEPAD_BUTTON_START && pad) close();
     } else if (button == SDL_GAMEPAD_BUTTON_GUIDE ||
         ((button == SDL_GAMEPAD_BUTTON_START || button == SDL_GAMEPAD_BUTTON_BACK) && back && back == start)) {
         command(Command::Back);
@@ -235,6 +240,7 @@ void Options::axis(const SDL_GamepadAxisEvent& motion) {
     if (std::abs(motion.value) < 9000) held = 0;
     if (std::abs(motion.value) < 18000 || held == (motion.value > 0 ? 1 : -1)) return;
     held = motion.value > 0 ? 1 : -1;
+    lastPad = motion.which;
     usingPad = true;
     if (x) command(held > 0 ? Command::Right : Command::Left);
     else command(held > 0 ? Command::Down : Command::Up);
@@ -247,6 +253,10 @@ void Options::event(const SDL_Event& event) {
         mode = Mode::Browse;
         [[fallthrough]];
     case SDL_EVENT_GAMEPAD_REMOVED:
+        if (event.type == SDL_EVENT_GAMEPAD_REMOVED && lastPad == event.gdevice.which) {
+            lastPad = 0;
+            usingPad = false;
+        }
         if (page == Page::Gamepad) mode = Mode::Browse;
         back = start = 0;
         horizontal = vertical = 0;

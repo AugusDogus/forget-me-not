@@ -26,7 +26,7 @@ extern "C" SDL_Keycode __wrap_SDL_GetKeyFromScancode(SDL_Scancode code, SDL_Keym
 
 namespace {
 void checkPad(SDL_GamepadType type, std::array<std::string_view, 4> faces,
-              std::string_view shoulder, std::string_view trigger, std::string_view start) {
+              std::string_view shoulder, std::string_view trigger, std::string_view start, bool adapter = false) {
     SDL_VirtualJoystickDesc desc;
     SDL_INIT_INTERFACE(&desc);
     desc.type = SDL_JOYSTICK_TYPE_GAMEPAD;
@@ -37,7 +37,8 @@ void checkPad(SDL_GamepadType type, std::array<std::string_view, 4> faces,
     const auto id = SDL_AttachVirtualJoystick(&desc);
     assert(id && SDL_IsJoystickVirtual(id));
     const auto mapping = std::string("*,AWL labels,a:b0,b:b1,x:b2,y:b3,type:") +
-                         SDL_GetGamepadStringForType(type) + ",";
+                         SDL_GetGamepadStringForType(type) + "," +
+                         (adapter ? "rightshoulder:b4,misc3:b5,misc4:b6,start:b7," : "");
     assert(SDL_SetGamepadMapping(id, mapping.c_str()));
     auto* pad = SDL_OpenGamepad(id);
     assert(pad && SDL_GetGamepadType(pad) == type);
@@ -46,7 +47,12 @@ void checkPad(SDL_GamepadType type, std::array<std::string_view, 4> faces,
     assert(!hints::usingKeyboard() && hints::label(ControlStickUp).empty());
     assert(hints::rightTriggerLabel() == trigger);
     for (std::size_t i = 0; i < faces.size(); ++i) assert(hints::label(static_cast<Control>(i)) == faces[i]);
+    assert(hints::buttonName(pad, SDL_GAMEPAD_BUTTON_EAST) == faces[1]);
     assert(hints::label(ControlR) == shoulder && hints::label(ControlStart) == start);
+    if (adapter) {
+        assert(hints::label(ControlZ) == "Z" && hints::label(ControlL) == "L");
+        assert(hints::buttonName(pad, SDL_GAMEPAD_BUTTON_BACK) == "Z");
+    }
     assert(controls.bindButton(ControlA, SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER));
     assert(controls.bindButton(ControlY, SDL_GAMEPAD_BUTTON_DPAD_LEFT));
     hints::update(controls, pad);
@@ -60,6 +66,7 @@ void checkPad(SDL_GamepadType type, std::array<std::string_view, 4> faces,
 
 int main() {
     assert(hints::label(ControlA).empty());
+    assert(hints::buttonName(nullptr, SDL_GAMEPAD_BUTTON_SOUTH) == "South");
     assert(SDL_SetHintWithPriority(SDL_HINT_GAMECONTROLLER_IGNORE_DEVICES_EXCEPT, "0xface/0xcafe", SDL_HINT_OVERRIDE));
     assert(SDL_Init(SDL_INIT_GAMEPAD));
     checkPad(SDL_GAMEPAD_TYPE_XBOXONE, {"A", "B", "X", "Y"}, "RB", "RT", "Menu");
@@ -67,6 +74,7 @@ int main() {
     checkPad(SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_PRO, {"B", "A", "Y", "X"}, "R", "ZR", "+");
 #if SDL_VERSION_ATLEAST(3, 4, 0)
     checkPad(SDL_GAMEPAD_TYPE_GAMECUBE, {"A", "X", "B", "Y"}, "R", "R", "Start");
+    checkPad(SDL_GAMEPAD_TYPE_GAMECUBE, {"A", "B", "X", "Y"}, "R", "R", "Start", true);
 #endif
     Controls controls;
     hints::update(controls, nullptr);

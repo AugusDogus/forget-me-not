@@ -57,7 +57,7 @@ private:
     Mode mode = Mode::Browse;
     int row{};
     int horizontal{}, vertical{};
-    SDL_JoystickID back{}, start{};
+    SDL_JoystickID back{}, start{}, lastPad{};
     bool focused = true;
     bool usingPad{};
     bool comparing{};

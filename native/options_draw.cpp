@@ -153,24 +153,11 @@ std::string keyLabel(SDL_Scancode code) {
     return name;
 }
 
-std::string_view padLabel(SDL_GamepadButton button) {
-    switch (button) {
-    case SDL_GAMEPAD_BUTTON_SOUTH: return "South";
-    case SDL_GAMEPAD_BUTTON_EAST: return "East";
-    case SDL_GAMEPAD_BUTTON_WEST: return "West";
-    case SDL_GAMEPAD_BUTTON_NORTH: return "North";
-    case SDL_GAMEPAD_BUTTON_BACK: return "Back";
-    case SDL_GAMEPAD_BUTTON_START: return "Start";
-    case SDL_GAMEPAD_BUTTON_LEFT_STICK: return "Left stick";
-    case SDL_GAMEPAD_BUTTON_RIGHT_STICK: return "Right stick";
-    case SDL_GAMEPAD_BUTTON_LEFT_SHOULDER: return "Left shoulder";
-    case SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER: return "Right shoulder";
-    case SDL_GAMEPAD_BUTTON_DPAD_UP: return "D-pad up";
-    case SDL_GAMEPAD_BUTTON_DPAD_DOWN: return "D-pad down";
-    case SDL_GAMEPAD_BUTTON_DPAD_LEFT: return "D-pad left";
-    case SDL_GAMEPAD_BUTTON_DPAD_RIGHT: return "D-pad right";
-    default: return SDL_GetGamepadStringForButton(button);
-    }
+std::string shortcut(SDL_Gamepad* pad) {
+    const auto back = hints::buttonName(pad, SDL_GAMEPAD_BUTTON_BACK);
+    if (back == "-") return "Options  (Esc or Minus + Plus)";
+    return "Options  (Esc or " + std::string(back) + " + " +
+           std::string(hints::buttonName(pad, SDL_GAMEPAD_BUTTON_START)) + ")";
 }
 
 void project() {
@@ -272,6 +259,7 @@ void Options::draw() const {
     case Page::Closed: return;
     }
     const int count = rows();
+    auto* pad = lastPad ? SDL_GetGamepadFromID(lastPad) : nullptr;
     const int visible = std::min(count, 8);
     const bool binding = page == Page::Keyboard || page == Page::Gamepad;
     const int first = std::clamp(row - visible / 2, 0, count - visible);
@@ -315,7 +303,7 @@ void Options::draw() const {
         } else {
             label = controlName(i);
             value = page == Page::Keyboard ? keyLabel(settings.controls.keys[i])
-                                           : padLabel(settings.controls.buttons[i]);
+                                           : hints::buttonName(pad, settings.controls.buttons[i]);
         }
         const float x = value.empty() ? 320.f - 12.f * label.size() : 108.f;
         const bool small = !value.empty() && binding;
@@ -327,11 +315,21 @@ void Options::draw() const {
         }
         if (i == row) cursor(x - 7, y - 7);
     }
-    std::string_view guide = usingPad ? "D-pad Move  South OK  East Back" : "Arrows Move  Enter OK  Esc Back";
-    if (mode == Mode::Capture) guide = page == Page::Keyboard ? "Used keys swap   Esc Cancel" : "Buttons swap   Guide/Esc Cancel";
-    else if (mode == Mode::Reset) guide = usingPad ? "Reset page?  South Yes  East No" : "Reset page?  Enter Yes  Esc No";
-    else if (page == Page::Quit) guide = "Unsaved progress will be lost.";
+    std::string guide;
+    if (mode == Mode::Capture) {
+        if (page == Page::Keyboard) guide = "Used keys swap   Esc Cancel";
+        else if (pad && !SDL_GamepadHasButton(pad, SDL_GAMEPAD_BUTTON_GUIDE)) guide = "Buttons swap   Esc Cancel";
+        else guide = "Buttons swap   Guide/Esc Cancel";
+    } else if (page == Page::Quit) guide = "Unsaved progress will be lost.";
     else if (page == Page::SaveError || page == Page::QuitError) guide = "Check settings.ini permissions";
+    else if (usingPad) {
+        const std::string accept(hints::buttonName(pad, SDL_GAMEPAD_BUTTON_SOUTH));
+        const std::string cancel(hints::buttonName(pad, SDL_GAMEPAD_BUTTON_EAST));
+        guide = mode == Mode::Reset ? "Reset?  " + accept + " Yes  " + cancel + " No"
+                                    : "D-pad  " + accept + " OK  " + cancel + " Back";
+    } else {
+        guide = mode == Mode::Reset ? "Reset page?  Enter Yes  Esc No" : "Arrows Move  Enter OK  Esc Back";
+    }
     center(guide, bottom - 30, mint);
 }
 
@@ -365,7 +363,7 @@ void Options::run(Input& input) {
     }
     if ((title || bookshelf) && !gx::shouldQuit()) {
         project();
-        center("Options  (Esc or Back + Start)", title ? 398 : 296, yellow);
+        center(shortcut(input.activeGamepad()), title ? 398 : 296, yellow);
     }
     GXSetProjectionv(projection);
 }
