@@ -1,4 +1,7 @@
 #include "dolphin/gx/GXStruct.h"
+#ifdef AWL_HOST
+#include "dolphin/gx/GXPixel.h"
+#endif
 #include "dolphin/gx/GXTev.h"
 #include "dolphin/mtx.h"
 #include "game/Message.h"
@@ -6,10 +9,12 @@
 class Screen;
 
 extern "C" {
+#ifndef AWL_HOST
 void GXSetBlendMode(GXBlendMode, GXBlendFactor, GXBlendFactor, GXLogicOp);
 // CodeWarrior passes the caller's GXColor copy by address.
 void GXSetFog(GXFogType, f32, f32, f32, f32, const GXColor&);
 void GXSetZMode(GXBool, GXCompare, GXBool);
+#endif
 void RestoreTevStageSwaps();
 void DisableDisplayLighting();
 extern Screen* gScreenAlias;

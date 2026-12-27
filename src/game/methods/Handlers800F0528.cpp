@@ -2,6 +2,7 @@
 #ifdef AWL_HOST
 #include "game/MapMenu.h"
 #include "game/RucksackWindow.h"
+#include "game/ScreenEffect.h"
 #include "game/SoundPlayback.h"
 typedef RucksackMenu RucksackMenuView;
 typedef RucksackMenu RucksackTaskView;
@@ -45,10 +46,17 @@ void PlaySleepyPreviewEffect(RucksackPreview*);
 #ifndef AWL_HOST
 s32 PlaySoundEffect(SoundManager*, s32, s32);
 #endif
-// The two packed colors are passed by address.
+#ifndef AWL_HOST
 void StartScreenFadeBetweenColors(ScreenFade*, const u32*, const u32*, f32, bool, bool);
+#endif
 bool IsScreenFading(const ScreenFade*);
 extern ScreenFade* gScreenEffectsAlias;
+#ifdef AWL_HOST
+extern const GXColor rucksackOpenBlack, rucksackFadeEnd;
+extern const GXColor rucksackFadeStart, rucksackCloseBlack;
+extern const GXColor mapMenuOpenBlack, mapMenuFadeEnd;
+extern const GXColor mapMenuFadeStart, mapMenuCloseBlack;
+#else
 extern u32 lbl_8034ADD0;
 extern u32 lbl_8034ADD8;
 extern u32 lbl_8034AE50;
@@ -57,6 +65,7 @@ extern u32 lbl_8034CE78;
 extern u32 lbl_8034CE7C;
 extern u32 lbl_8034CE98;
 extern u32 lbl_8034CE9C;
+#endif
 
 void RenderMenuLabel(Label* self) {
     self->Draw();
@@ -174,10 +183,14 @@ u8 TryPlayRucksackFatigueWarning(RucksackMenuView* self) {
 }
 
 void StartRucksackFadeIn(RucksackMenuView* self) {
+#ifdef AWL_HOST
+    gScreenEffects->fade.Start(rucksackOpenBlack, rucksackFadeEnd, 0.25f, false, false);
+#else
     u32 from;
     u32 to = lbl_8034CE78;
     from = lbl_8034ADD0;
     StartScreenFadeBetweenColors(gScreenEffectsAlias, &from, &to, 0.25f, false, false);
+#endif
     Phase(self) = FadingIn;
 }
 
@@ -190,10 +203,14 @@ s32 WaitForRucksackFadeIn(RucksackMenuView* self) {
 }
 
 void StartRucksackFadeOut(RucksackMenuView* self) {
+#ifdef AWL_HOST
+    gScreenEffects->fade.Start(rucksackFadeStart, rucksackCloseBlack, 0.25f, true, false);
+#else
     u32 from;
     u32 to = lbl_8034ADD8;
     from = lbl_8034CE7C;
     StartScreenFadeBetweenColors(gScreenEffectsAlias, &from, &to, 0.25f, true, false);
+#endif
     Phase(self) = FadingOut;
 }
 
@@ -247,10 +264,14 @@ void SelectRucksackWindowHeldItem(RucksackWindow* self) {
 }
 
 void StartMapMenuFadeIn(MapMenu* self) {
+#ifdef AWL_HOST
+    gScreenEffects->fade.Start(mapMenuOpenBlack, mapMenuFadeEnd, 0.25f, false, false);
+#else
     u32 from;
     u32 to = lbl_8034CE98;
     from = lbl_8034AE50;
     StartScreenFadeBetweenColors(gScreenEffectsAlias, &from, &to, 0.25f, false, false);
+#endif
     self->state = FadingIn;
 }
 
@@ -263,10 +284,14 @@ s32 PollMapMenuFadeIn(MapMenu* self) {
 }
 
 void StartMapMenuFadeOut(MapMenu* self) {
+#ifdef AWL_HOST
+    gScreenEffects->fade.Start(mapMenuFadeStart, mapMenuCloseBlack, 0.25f, true, false);
+#else
     u32 from;
     u32 to = lbl_8034AE58;
     from = lbl_8034CE9C;
     StartScreenFadeBetweenColors(gScreenEffectsAlias, &from, &to, 0.25f, true, false);
+#endif
     self->state = FadingOut;
 }
 

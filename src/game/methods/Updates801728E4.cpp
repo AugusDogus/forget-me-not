@@ -3,6 +3,7 @@
 #ifdef AWL_HOST
 #include "game/FishingManager.h"
 #include "game/SaveGame.h"
+#include "game/ScreenEffect.h"
 #endif
 #include "game/FrameEvents.h"
 #include "dolphin/mtx.h"
@@ -25,7 +26,9 @@ extern "C" {
 s32 HSD_PadRumbleAdd(u8, s32, s32, u8, void*);
 bool CanFishAtMapPoint(MapWorld*, const Vec*);
 void SetFishingReelView(FishingManager*);
+#ifndef AWL_HOST
 void StartScreenFadeBetweenColors(ScreenFade*, const u32*, const u32*, f32, bool, bool);
+#endif
 static s32 rumbleId = 1;
 extern ScreenFade* gScreenEffectsAlias;
 #ifndef AWL_HOST
@@ -33,10 +36,15 @@ extern void* gSaveGame;
 #endif
 extern MapWorld* gMapWorldAlias;
 extern GameClock* gClockAlias;
+#ifdef AWL_HOST
+extern const GXColor enterFishingFadeStart, enterFishingBlack;
+extern const GXColor exitFishingFadeStart, exitFishingBlack;
+#else
 extern u32 lbl_8034B9D0;
 extern u32 lbl_8034B9E0;
 extern u32 lbl_8034CF68;
 extern u32 lbl_8034CF70;
+#endif
 
 bool CanFishAtCastPoint(FishingManager* self, const Vec* start, const Vec* direction) {
     Vec point;
@@ -55,18 +63,26 @@ void BeginReelingFish(FishingManager* self) {
 }
 
 void StartFishingEntryFade() {
+#ifdef AWL_HOST
+    gScreenEffects->fade.Start(enterFishingFadeStart, enterFishingBlack, 1.0f, true, false);
+#else
     u32 from;
     u32 to = lbl_8034B9D0;
     from = lbl_8034CF68;
     StartScreenFadeBetweenColors(gScreenEffectsAlias, &from, &to, 1.0f, true, false);
+#endif
     gClockAlias->running = false;
 }
 
 void StartFishingExitFade() {
+#ifdef AWL_HOST
+    gScreenEffects->fade.Start(exitFishingFadeStart, exitFishingBlack, 1.0f, true, false);
+#else
     u32 from;
     u32 to = lbl_8034B9E0;
     from = lbl_8034CF70;
     StartScreenFadeBetweenColors(gScreenEffectsAlias, &from, &to, 1.0f, true, false);
+#endif
     gClockAlias->running = false;
 }
 

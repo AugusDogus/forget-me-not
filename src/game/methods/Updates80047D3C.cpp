@@ -1,3 +1,16 @@
+#ifdef AWL_HOST
+#include "game/FrameEvents.h"
+#include "game/ScreenEffect.h"
+
+extern "C" {
+extern const GXColor actionPointFadeStart, actionPointFadeBlack;
+
+void BeginDigsiteMenuFade() {
+    gScreenEffects->fade.Start(actionPointFadeStart, actionPointFadeBlack, 1.0f, true, false);
+    gClock->running = false;
+}
+}
+#else
 #include "game/Field.h"
 
 struct GameClock;
@@ -19,3 +32,4 @@ void BeginDigsiteMenuFade() {
     Field<bool>(gClockAlias, 8) = false; // Pause the game clock.
 }
 }
+#endif

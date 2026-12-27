@@ -95,6 +95,13 @@ static inline bool ProjectSkyPoint(const Vec& world, Vec& screen) {
     GXGetViewportv(viewport);
     GXProject(world.x, world.y, world.z, gCamera->View(), projection, viewport, &screen.x,
               &screen.y, &screen.z);
+#ifdef AWL_HOST
+    // During a camera cut the sky point can lie on the projection plane.
+    // Both the flare and the depth sample need integer pixel coordinates.
+    if (!__builtin_isfinite(screen.z) || !(screen.x >= -2147483648.0f && screen.x < 2147483648.0f &&
+                                           screen.y >= -2147483648.0f && screen.y < 2147483648.0f))
+        return false;
+#endif
     if (screen.z > 1.0)
         return false;
     return true;

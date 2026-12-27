@@ -20,6 +20,7 @@ enum {
 
 #ifdef AWL_HOST
 #include "game/SaveGame.h"
+#include "game/ScreenEffect.h"
 struct FishingManager;
 struct SceneController;
 struct ScreenFade;
@@ -95,8 +96,9 @@ AnimationPlayer* SetAnimationEventTrack(AnimationPlayer*, EventTrack*);
 void DisableFishingManager(FishingManager*);
 s32 PlayRumblePattern(s32);
 void RequestSceneChange(SceneController*, s32, bool);
-// The two packed colors are passed by address.
+#ifndef AWL_HOST
 void StartScreenFadeBetweenColors(ScreenFade*, const u32*, const u32*, f32, bool, bool);
+#endif
 bool IsScreenFading(const ScreenFade*);
 extern FishingManager* gFishingManager;
 extern ScreenFade* gScreenEffectsAlias;
@@ -105,6 +107,12 @@ extern u8* gSaveGame;
 #endif
 extern GameClock* gClockAlias;
 extern SceneController* gSceneController;
+#ifdef AWL_HOST
+extern const GXColor quickFadeStart, quickFadeToBlack;
+extern const GXColor placementFadeStart, placementFadeToBlack;
+extern const GXColor eventFadeStart, eventFadeBlack;
+extern const GXColor longFadeStart, longFadeBlack;
+#else
 extern u32 lbl_8034A2DC;
 extern u32 lbl_8034A324;
 extern u32 lbl_8034A334;
@@ -113,6 +121,7 @@ extern u32 lbl_8034CC88;
 extern u32 lbl_8034CC94;
 extern u32 lbl_8034CC9C;
 extern u32 lbl_8034CCA8;
+#endif
 
 void BeginPlayerJumpWindup(ObjectSyosakuState* self) {
     PlayerAction& player = PLAYER_ACTION(self);
@@ -216,10 +225,14 @@ void AdvanceFishingCatchToFade(ObjectSyosakuState* self) {
 }
 
 void BeginFishingCatchFade() {
+#ifdef AWL_HOST
+    gScreenEffects->fade.Start(quickFadeStart, quickFadeToBlack, 0.2f, true, false);
+#else
     u32 from;
     u32 to = lbl_8034A324;
     from = lbl_8034CC94;
     StartScreenFadeBetweenColors(gScreenEffectsAlias, &from, &to, 0.2f, true, false);
+#endif
 }
 
 #ifdef AWL_HOST
@@ -252,28 +265,37 @@ void StartFishingReturnFadeOut(ObjectSyosakuState* self) {
 #ifdef AWL_HOST
     PlayActorMotionSequence(player.display,
                             SelectPlayerActionMotion(&player.animation, 0, 0x35, player.status->item, 0, 4, 0));
+    gScreenEffects->fade.Start(placementFadeStart, placementFadeToBlack, 1.0f, true, false);
 #else
     PlayActorMotionSequence(player.display,
                             SelectPlayerActionMotion(&player.motion, 0, 0x35, player.status->item, 0, 4, 0));
-#endif
     u32 from;
     u32 to = lbl_8034A334;
     from = lbl_8034CC9C;
     StartScreenFadeBetweenColors(gScreenEffectsAlias, &from, &to, 1.0f, true, false);
+#endif
 }
 
 void StartPlayerRoomExitFade() {
+#ifdef AWL_HOST
+    gScreenEffects->fade.Start(eventFadeStart, eventFadeBlack, 1.0f, true, false);
+#else
     u32 from;
     u32 to = lbl_8034A358;
     from = lbl_8034CCA8;
     StartScreenFadeBetweenColors(gScreenEffectsAlias, &from, &to, 1.0f, true, false);
+#endif
 }
 
 void BeginWelcomushFade() {
+#ifdef AWL_HOST
+    gScreenEffects->fade.Start(longFadeStart, longFadeBlack, 2.0f, true, false);
+#else
     u32 from;
     u32 to = lbl_8034A2DC;
     from = lbl_8034CC88;
     StartScreenFadeBetweenColors(gScreenEffectsAlias, &from, &to, 2.0f, true, false);
+#endif
 }
 
 void ApplyPlayerSleep(PlayerStatus* self) {

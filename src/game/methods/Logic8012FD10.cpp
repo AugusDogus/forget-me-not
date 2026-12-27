@@ -172,6 +172,12 @@ f32 CalculateStarVisibility(DayTimer*) {
 
 f32 CalculateSunFlareFalloff(DayTimer*, const Vec* world, const Vec* screen) {
     GXRenderModeObj* mode = gScreen->mode;
+#ifdef AWL_HOST
+    // Reject points outside the flare radius before squaring pixel distances.
+    const f32 dx = screen->x - mode->fbWidth / 2;
+    const f32 dy = screen->y - mode->efbHeight / 2;
+    if (!(dx > -240.0f && dx < 240.0f && dy > -240.0f && dy < 240.0f)) return 0.0f;
+#endif
     s32 x = screen->x - mode->fbWidth / 2;
     s32 y = screen->y - mode->efbHeight / 2;
     f32 distance = SquareRoot(x * x + y * y);
