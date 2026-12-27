@@ -329,6 +329,13 @@ void SaveDataManager::TransferBits(PackedArray* bits) {
     switch (mode) {
     case Write:
         memcpy(cursor, bits->Data(), length);
+#ifdef AWL_HOST
+        // The 529 ten-bit stock entries end two bits into the last byte.
+        // Exclude unused high bits from the diary and its checksum.
+        if (u32 tail = (bits->count * bits->width) % 8) {
+            cursor[length - 1] &= (1u << tail) - 1;
+        }
+#endif
         cursor += length;
         return;
     case Read:

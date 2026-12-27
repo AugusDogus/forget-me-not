@@ -238,7 +238,34 @@ s32 HandleAnimalLifecycleEvent(AnimalActor* actor, AnimalMessage* event, s32 id)
 void FeedBarn::Transfer(void* out) {
     SaveStream* stream = static_cast<SaveStream*>(out);
     stream->Transfer(&feed.value, sizeof(feed.value));
+#ifdef AWL_HOST
+    // Keep the original 24-byte records, including zeroed alignment gaps.
+    Barn::Stall records[8];
+    if (stream->mode == SaveStream::Write) {
+        for (u32 i = 0; i < 8; ++i) {
+            records[i] = stalls[i];
+            for (u32 j = 0; j < 3; ++j) {
+                records[i].field05[j] = records[i].field0D[j] = 0;
+            }
+        }
+    }
+    stream->Transfer(records, sizeof(records));
+    if (stream->mode == SaveStream::Read) {
+        for (u32 i = 0; i < 8; ++i) {
+            Barn::Stall& stall = records[i];
+            if (stall.count <= 2) continue;
+            // Earlier saves could leave count unset in stalls without a trough.
+            if (stall.animal != -1 && stall.mode != 3) {
+                stream->Reject();
+                return;
+            }
+            stall.count = 0;
+        }
+        for (u32 i = 0; i < 8; ++i) stalls[i] = records[i];
+    }
+#else
     stream->Transfer(stalls, sizeof(stalls));
+#endif
 }
 
 void CoopFeed::Transfer(void* out) {

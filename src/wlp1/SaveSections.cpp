@@ -26,6 +26,9 @@ void TransferGameSaveSections(SaveDataManager* manager, SaveStream::Mode mode) {
     save->Transfer(Stream(manager));
     save->player.Transfer(Stream(manager));
     save->barn.Transfer(Stream(manager));
+#ifdef AWL_HOST
+    if (manager->mode == SaveStream::Rejected) return;
+#endif
     save->coopFeed.Transfer(Stream(manager));
     save->incubator.Transfer(Stream(manager));
     for (u32 i = 0; i < 572; ++i) {
