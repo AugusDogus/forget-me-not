@@ -117,7 +117,7 @@ std::string_view label(Control control) {
 // a column above its keycap, leaving room for the pulsing words on A and B.
 extern "C" void AwlPositionGuideActions(SlotDisplay::Screen* guide) {
     if (labels[ControlA].empty()) return;
-    constexpr Point positions[] = {{173, -177}, {113, -177}, {265, -178}, {224, -177}};
+    constexpr Point positions[] = {{167, -177}, {107, -177}, {271, -178}, {231, -177}};
     for (unsigned i = 0; i < buttons.size(); ++i) {
         auto& button = guide->buttons[i];
         const auto* frame = guide->resource->FrameAt(0, i, 0);
@@ -131,9 +131,11 @@ extern "C" void AwlPositionGuideActions(SlotDisplay::Screen* guide) {
     }
     guide->border.scale.x = 1.66f;
     guide->border.group.position.x = -15;
-    guide->clock.periodLabel.position.x = 138;
-    guide->clock.hourLabel.position.x = 178;
-    guide->clock.minuteLabel.position.x = 218;
+    // The separator is part of the border texture. At this scale its new
+    // centre lies 13 pixels left of the original, so move all three labels.
+    guide->clock.periodLabel.position.x = 153;
+    guide->clock.hourLabel.position.x = 193;
+    guide->clock.minuteLabel.position.x = 233;
     if (guide->showSelection) {
         guide->selectionButton.group.position.x = -78;
         guide->selectionBorder.group.position.x = -78;

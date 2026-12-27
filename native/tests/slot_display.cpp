@@ -101,6 +101,15 @@ void checkOverlay() {
           "Changing to an action with the same icon restarted the fade");
     for (int i = 1; i < 15; ++i) drawFrame(overlay, 17, 42, 71);
     drawFrame(overlay, 17, 43, 67);
+    // The clock separator is painted three pixels right of the border's origin.
+    const float separator = atlas->FrameAt(4, 0, 0)->x + overlay.border.group.position.x +
+                            3 * overlay.border.scale.x;
+    check(clock.periodLabel.position.x + 40 == clock.hourLabel.position.x &&
+              clock.hourLabel.position.x + 40 == clock.minuteLabel.position.x &&
+              separator > clock.hourLabel.position.x + 31 && separator < clock.minuteLabel.position.x - 5,
+          "The desktop clock covers the separator in the guide artwork");
+    check(overlay.icons[3].group.position.x - overlay.icons[0].group.position.x >= 64,
+          "The pulsing Look action can overlap the Eat action");
     for (int i = 0; i < 4; ++i) {
         auto* frame = atlas->FrameAt(0, i, 0);
         const auto& button = overlay.buttons[i].group.position;
