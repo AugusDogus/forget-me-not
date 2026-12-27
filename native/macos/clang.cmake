@@ -1,6 +1,9 @@
 # Cross-compile one macOS architecture from Linux using LLVM and a local
 # MacOSX.sdk. A native Mac build does not need this file.
 set(CMAKE_SYSTEM_NAME Darwin)
+# Do not scan the build host's libstdc++ modules for a libc++ target.
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
+set(CMAKE_CXX_MODULE_STD OFF)
 set(CMAKE_OSX_DEPLOYMENT_TARGET 13.0 CACHE STRING "Oldest macOS version")
 set(CMAKE_OSX_ARCHITECTURES arm64 CACHE STRING "Target Mac architecture")
 if(NOT CMAKE_OSX_ARCHITECTURES MATCHES "^(arm64|x86_64)$")
