@@ -7,6 +7,7 @@
 
 #include <bitset>
 #include <memory>
+#include <vector>
 
 namespace awl {
 
@@ -23,11 +24,19 @@ public:
 
 private:
     enum class Motor { Unavailable, Stopped, Running };
-    void connect();
+    struct Gamepad {
+        SDL_JoystickID id;
+        std::unique_ptr<SDL_Gamepad, decltype(&SDL_CloseGamepad)> handle;
+    };
+    SDL_Gamepad* controller() const;
+    void connect(SDL_JoystickID id);
+    void activate(SDL_JoystickID id);
+    void resetController();
     void rumble(bool enabled);
     void release();
 
-    std::unique_ptr<SDL_Gamepad, decltype(&SDL_CloseGamepad)> gamepad{nullptr, SDL_CloseGamepad};
+    // The active pad is first. Keep the others open to receive button events.
+    std::vector<Gamepad> gamepads;
     Controls controls{};
     std::bitset<SDL_SCANCODE_COUNT> keys, pressedKeys;
     std::bitset<SDL_GAMEPAD_BUTTON_COUNT> pressedButtons, blockedButtons;

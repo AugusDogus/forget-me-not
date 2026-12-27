@@ -85,9 +85,9 @@ void keyboard(Input& input) {
 
 void remappedKeyboard(Input& input) {
     Controls controls;
-    std::swap(controls.keys[ControlL], controls.keys[ControlStickUp]);
-    std::swap(controls.keys[ControlA], controls.keys[ControlB]);
-    controls.keys[ControlCUp] = SDL_SCANCODE_RSHIFT;
+    check(controls.bindKey(ControlL, SDL_SCANCODE_W) &&
+          controls.bindKey(ControlA, SDL_SCANCODE_LSHIFT) &&
+          controls.bindKey(ControlCUp, SDL_SCANCODE_RSHIFT), "Cannot rebind keyboard controls");
     input.configure(controls);
     key(input, SDL_SCANCODE_R);
     key(input, SDL_SCANCODE_SPACE);
@@ -140,7 +140,7 @@ void vibration(Input& input, const Motor& motor) {
     PadSample queue[4]{};
     RumbleEntry entries[2]{};
     HSD_PadInit(4, queue, 2, entries);
-    vi::configure({.input = [&](u32) { return input.poll(); }});
+    vi::configure({.input = [&](u32) { return input.poll(); }, .frame = {}});
     struct Command { u16 op : 3; u16 frames : 13; };
     Command pulse[] = {{1, 2}, {2, 1}, {1, 1}, {0, 0}};
     check(HSD_PadRumbleAdd(1, 1, -2, 0, pulse), "Could not queue port two rumble");
@@ -200,7 +200,7 @@ void vibration(Input& input, const Motor& motor) {
 }
 
 void gamepads() {
-    Motor motor;
+    Motor motor, otherMotor;
     SDL_VirtualJoystickDesc desc;
     SDL_INIT_INTERFACE(&desc);
     desc.type = SDL_JOYSTICK_TYPE_GAMEPAD;
@@ -245,7 +245,7 @@ void gamepads() {
           "Keyboard and controller state interfered");
     key(input, SDL_SCANCODE_W, false);
     Controls controls;
-    std::swap(controls.buttons[ControlA], controls.buttons[ControlY]);
+    check(controls.bindButton(ControlA, SDL_GAMEPAD_BUTTON_NORTH), "Cannot rebind A");
     input.configure(controls);
     check(input.poll().buttons == PadY, "Controller did not apply the swapped buttons");
     input.suspend(true);
@@ -282,6 +282,39 @@ void gamepads() {
     check(input.poll().buttons == PadUp, "Hot-plugged D-pad state missing");
     check(SDL_IsJoystickVirtual(second), "Refusing to test rumble on a physical device");
     vibration(input, motor);
+    // A handheld has a built-in controller that stays connected when docked.
+    PADControlMotor(0, PAD_MOTOR_RUMBLE);
+    input.poll();
+    check(motor.low && motor.high, "The original controller did not start vibrating");
+    desc.userdata = &otherMotor;
+    const auto external = SDL_AttachVirtualJoystick(&desc);
+    pump(input);
+    auto* dock = SDL_GetJoystickFromID(external);
+    check(dock && SDL_SetJoystickVirtualButton(dock, SDL_GAMEPAD_BUTTON_SOUTH, true),
+          "External controller was ignored while the built-in controller was connected");
+    pump(input);
+    check(input.poll().buttons == PadA, "Pressing the external controller did not take over");
+    check(!motor.low && !motor.high && otherMotor.low && otherMotor.high,
+          "Rumble did not follow the active controller");
+    check(SDL_SetJoystickVirtualAxis(pad, SDL_GAMEPAD_AXIS_LEFTX, 500), "Cannot simulate idle drift");
+    pump(input);
+    check(input.poll().buttons == PadA, "Idle drift on the built-in controller took over gameplay");
+    check(SDL_SetJoystickVirtualAxis(pad, SDL_GAMEPAD_AXIS_LEFTX, SDL_JOYSTICK_AXIS_MAX),
+          "Cannot move the built-in controller's stick");
+    pump(input);
+    state = input.poll();
+    check(state.buttons == PadUp && state.stickX == 1 && !otherMotor.low && motor.low,
+          "Deliberate stick movement did not restore the built-in controller");
+    check(SDL_SetJoystickVirtualButton(dock, SDL_GAMEPAD_BUTTON_SOUTH, false) &&
+          SDL_SetJoystickVirtualButton(dock, SDL_GAMEPAD_BUTTON_EAST, true),
+          "Cannot switch back to the external controller");
+    pump(input);
+    PADControlMotor(0, PAD_MOTOR_STOP_HARD);
+    check(input.poll().buttons == PadB && !otherMotor.low && !motor.low,
+          "Controller state was mixed across devices");
+    check(SDL_DetachVirtualJoystick(external), "Cannot detach the external controller");
+    pump(input);
+    check(input.poll().buttons == PadUp, "Disconnecting the active controller lost the fallback");
     check(SDL_DetachVirtualJoystick(second), "Cannot detach second controller");
     pump(input);
     keyboard(input);

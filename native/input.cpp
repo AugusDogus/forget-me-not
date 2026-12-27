@@ -18,14 +18,21 @@ constexpr int center = 8000;
 } // namespace
 
 Input::Input() {
-    connect();
+    int count = 0;
+    auto* ids = SDL_GetGamepads(&count);
+    if (!ids) {
+        SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "Cannot list gamepads. %s", SDL_GetError());
+        return;
+    }
+    for (int i = 0; i < count; ++i) connect(ids[i]);
+    SDL_free(ids);
 }
 
 Input::~Input() { rumble(false); }
 
 void Input::configure(const Controls& next) {
     controls = next;
-    if (motor == Motor::Running) rumble(controls.rumble > 0);
+    if (motor == Motor::Running) rumble(true);
 }
 
 void Input::release() {
@@ -39,34 +46,50 @@ void Input::suspend(bool paused) {
     if (suspended == paused) return;
     suspended = paused;
     release();
-    if (suspended || !gamepad) return;
+    auto* pad = controller();
+    if (suspended || !pad) return;
 
     // Until released, a button or stick used to close the menu belongs to it.
     for (int i = 0; i < SDL_GAMEPAD_BUTTON_COUNT; ++i) {
-        blockedButtons[i] = SDL_GetGamepadButton(gamepad.get(), static_cast<SDL_GamepadButton>(i));
+        blockedButtons[i] = SDL_GetGamepadButton(pad, static_cast<SDL_GamepadButton>(i));
     }
     for (int i = 0; i < SDL_GAMEPAD_AXIS_COUNT; ++i) {
-        blockedAxes[i] = std::abs(SDL_GetGamepadAxis(gamepad.get(), static_cast<SDL_GamepadAxis>(i))) > center;
+        blockedAxes[i] = std::abs(SDL_GetGamepadAxis(pad, static_cast<SDL_GamepadAxis>(i))) > center;
     }
 }
 
-void Input::connect() {
-    int count = 0;
-    auto* ids = SDL_GetGamepads(&count);
-    if (!ids) {
-        SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "Cannot list gamepads. %s", SDL_GetError());
+SDL_Gamepad* Input::controller() const {
+    return gamepads.empty() ? nullptr : gamepads.front().handle.get();
+}
+
+void Input::connect(SDL_JoystickID id) {
+    if (std::ranges::find(gamepads, id, &Gamepad::id) != gamepads.end()) return;
+    auto* pad = SDL_OpenGamepad(id);
+    if (!pad) {
+        SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "Cannot open gamepad %u. %s", id, SDL_GetError());
         return;
     }
-    for (int i = 0; i < count && !gamepad; ++i) {
-        gamepad.reset(SDL_OpenGamepad(ids[i]));
-        if (!gamepad) {
-            SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "Cannot open gamepad %u. %s", ids[i], SDL_GetError());
-        }
-    }
-    SDL_free(ids);
-    if (gamepad && SDL_GetBooleanProperty(SDL_GetGamepadProperties(gamepad.get()),
-                                           SDL_PROP_GAMEPAD_CAP_RUMBLE_BOOLEAN, false)) {
-        motor = Motor::Stopped;
+    gamepads.push_back({id, {pad, SDL_CloseGamepad}});
+    if (gamepads.size() == 1) resetController();
+}
+
+void Input::activate(SDL_JoystickID id) {
+    if (!focused || gamepads.size() < 2 || gamepads.front().id == id) return;
+    const auto found = std::ranges::find(gamepads, id, &Gamepad::id);
+    if (found == gamepads.end()) return;
+    rumble(false);
+    std::iter_swap(gamepads.begin(), found);
+    resetController();
+}
+
+void Input::resetController() {
+    pressedButtons.reset();
+    blockedButtons.reset();
+    blockedAxes.reset();
+    motor = Motor::Unavailable;
+    if (auto* pad = controller()) {
+        const auto props = SDL_GetGamepadProperties(pad);
+        if (SDL_GetBooleanProperty(props, SDL_PROP_GAMEPAD_CAP_RUMBLE_BOOLEAN, false)) motor = Motor::Stopped;
     }
 }
 
@@ -75,7 +98,7 @@ void Input::rumble(bool enabled) {
     if (motor == Motor::Unavailable || (!enabled && motor == Motor::Stopped)) return;
     // Renew the single GameCube motor while active. A stalled game cannot leave it running.
     const Uint16 strength = enabled ? SDL_MAX_UINT16 * std::min(controls.rumble, 100) / 100 : 0;
-    if (!SDL_RumbleGamepad(gamepad.get(), strength, strength, enabled ? 150 : 0)) {
+    if (!SDL_RumbleGamepad(controller(), strength, strength, enabled ? 150 : 0)) {
         SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "Gamepad rumble failed. %s", SDL_GetError());
         motor = Motor::Unavailable;
         return;
@@ -98,10 +121,22 @@ void Input::event(const SDL_Event& event) {
     case SDL_EVENT_GAMEPAD_BUTTON_DOWN:
     case SDL_EVENT_GAMEPAD_BUTTON_UP: {
         const auto button = event.gbutton.button;
-        if (gamepad && event.gbutton.which == SDL_GetGamepadID(gamepad.get()) &&
-            button < SDL_GAMEPAD_BUTTON_COUNT) {
+        if (button >= SDL_GAMEPAD_BUTTON_COUNT) break;
+        if (event.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) activate(event.gbutton.which);
+        if (!gamepads.empty() && gamepads.front().id == event.gbutton.which) {
             if (event.type == SDL_EVENT_GAMEPAD_BUTTON_UP) blockedButtons.reset(button);
             else if (focused && !suspended && !blockedButtons[button]) pressedButtons.set(button);
+        }
+        break;
+    }
+    case SDL_EVENT_GAMEPAD_AXIS_MOTION: {
+        // A deliberate movement can switch from a handheld to an external
+        // controller. Small changes from a resting stick must not steal play.
+        if (event.gaxis.axis >= SDL_GAMEPAD_AXIS_COUNT) break;
+        const int magnitude = std::abs(event.gaxis.value);
+        if (magnitude > SDL_JOYSTICK_AXIS_MAX / 2) activate(event.gaxis.which);
+        if (magnitude <= center && !gamepads.empty() && gamepads.front().id == event.gaxis.which) {
+            blockedAxes.reset(event.gaxis.axis);
         }
         break;
     }
@@ -113,18 +148,16 @@ void Input::event(const SDL_Event& event) {
         focused = true;
         break;
     case SDL_EVENT_GAMEPAD_ADDED:
-        if (!gamepad) connect();
+        connect(event.gdevice.which);
         break;
-    case SDL_EVENT_GAMEPAD_REMOVED:
-        if (gamepad && event.gdevice.which == SDL_GetGamepadID(gamepad.get())) {
-            motor = Motor::Unavailable;
-            gamepad.reset();
-            pressedButtons.reset();
-            blockedButtons.reset();
-            blockedAxes.reset();
-            connect();
-        }
+    case SDL_EVENT_GAMEPAD_REMOVED: {
+        const auto found = std::ranges::find(gamepads, event.gdevice.which, &Gamepad::id);
+        if (found == gamepads.end()) break;
+        const bool active = found == gamepads.begin();
+        gamepads.erase(found);
+        if (active) resetController();
         break;
+    }
     }
 }
 
@@ -140,12 +173,12 @@ PadInput Input::poll() {
         return code > SDL_SCANCODE_UNKNOWN && code < SDL_SCANCODE_COUNT && held[code];
     };
     PadInput input;
-    auto* controller = gamepad.get();
+    auto* pad = controller();
     for (std::size_t i = 0; i < controls.buttons.size(); ++i) {
         const auto button = controls.buttons[i];
         bool active = key(static_cast<Control>(i));
-        if (controller && button >= 0 && button < SDL_GAMEPAD_BUTTON_COUNT) {
-            const bool down = SDL_GetGamepadButton(controller, button);
+        if (pad && button >= 0 && button < SDL_GAMEPAD_BUTTON_COUNT) {
+            const bool down = SDL_GetGamepadButton(pad, button);
             if (!down) blockedButtons.reset(button);
             active |= tapped[button] || (down && !blockedButtons[button]);
         }
@@ -155,9 +188,9 @@ PadInput Input::poll() {
         std::ranges::find(controls.keys, SDL_SCANCODE_RSHIFT) == controls.keys.end()) {
         input.buttons |= PadB;
     }
-    if (controller) {
+    if (pad) {
         auto axis = [&](SDL_GamepadAxis id) {
-            const auto value = SDL_GetGamepadAxis(controller, id);
+            const auto value = SDL_GetGamepadAxis(pad, id);
             if (blockedAxes[id]) {
                 if (std::abs(value) > center) return 0.0f;
                 blockedAxes.reset(id);
