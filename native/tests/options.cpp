@@ -78,6 +78,28 @@ void displayAndSound() {
     check(!menu.active(), "Back did not resume play");
 }
 
+void saveFailure() {
+    Settings settings;
+    // Saving to an existing directory must fail without writing any files.
+    Options menu(settings, std::filesystem::temp_directory_path());
+    key(menu, SDL_SCANCODE_ESCAPE);
+    key(menu, SDL_SCANCODE_RETURN);
+    key(menu, SDL_SCANCODE_RIGHT);
+    key(menu, SDL_SCANCODE_ESCAPE);
+    key(menu, SDL_SCANCODE_ESCAPE);
+    check(menu.active(), "Resume silently discarded a settings save failure");
+    draw(menu);
+    key(menu, SDL_SCANCODE_RETURN);
+    check(menu.active(), "A failed retry closed options");
+    key(menu, SDL_SCANCODE_DOWN);
+    key(menu, SDL_SCANCODE_RETURN);
+    check(!menu.active() && settings.fullscreen, "Session-only settings did not survive resume");
+    // A quick reopen can arrive before the next run() in the same event batch.
+    key(menu, SDL_SCANCODE_ESCAPE);
+    key(menu, SDL_SCANCODE_ESCAPE);
+    check(!menu.active(), "Reopening options retried a session-only setting without any edits");
+}
+
 void remap() {
     Settings settings;
     Options menu(settings, {});
@@ -130,6 +152,7 @@ void remap() {
 
 void options(SceneController&, SaveGame&) {
     displayAndSound();
+    saveFailure();
     remap();
 }
 } // namespace

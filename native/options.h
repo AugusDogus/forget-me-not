@@ -21,7 +21,7 @@ public:
     void draw() const;
 
 private:
-    enum class Page { Closed, Home, Display, Sound, Keyboard, Gamepad, Quit, SaveError };
+    enum class Page { Closed, Home, Display, Sound, Keyboard, Gamepad, Quit, SaveError, QuitError };
     enum class Command { Up, Down, Left, Right, Accept, Back };
     enum class Mode { Browse, Capture, Reset };
 
@@ -38,7 +38,7 @@ private:
     int rows() const;
     void command(Command action);
     void reset();
-    void close();
+    void close(bool save = true);
     void applyDisplay(bool fullscreen, gx::Aspect aspect);
     void button(const SDL_GamepadButtonEvent& press);
     void key(const SDL_KeyboardEvent& press);

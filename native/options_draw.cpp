@@ -104,6 +104,39 @@ void window(float x, float y, float width, float height) {
     DrawAgcWindowIfVisible(&panel);
 }
 
+// The disc fonts omit several punctuation marks found in SDL key names.
+// Keep the longest labels within the 15-character binding column.
+std::string keyLabel(SDL_Scancode code) {
+    switch (code) {
+    case SDL_SCANCODE_EQUALS: return "Equals";
+    case SDL_SCANCODE_LEFTBRACKET: return "Left bracket";
+    case SDL_SCANCODE_RIGHTBRACKET: return "Right bracket";
+    case SDL_SCANCODE_BACKSLASH: return "Backslash";
+    case SDL_SCANCODE_NONUSHASH: return "Non-US hash";
+    case SDL_SCANCODE_SEMICOLON: return "Semicolon";
+    case SDL_SCANCODE_GRAVE: return "Grave";
+    case SDL_SCANCODE_KP_MULTIPLY: return "KP multiply";
+    case SDL_SCANCODE_KP_EQUALS: return "KP equals";
+    case SDL_SCANCODE_KP_EQUALSAS400: return "KP equals AS400";
+    case SDL_SCANCODE_RETURN2: return "Return 2";
+    case SDL_SCANCODE_THOUSANDSSEPARATOR: return "Thousands sep.";
+    case SDL_SCANCODE_DECIMALSEPARATOR: return "Decimal sep.";
+    case SDL_SCANCODE_KP_LEFTBRACE: return "KP left brace";
+    case SDL_SCANCODE_KP_RIGHTBRACE: return "KP right brace";
+    case SDL_SCANCODE_KP_POWER: return "KP power";
+    case SDL_SCANCODE_KP_VERTICALBAR: return "KP bar";
+    case SDL_SCANCODE_KP_DBLVERTICALBAR: return "KP double bar";
+    case SDL_SCANCODE_KP_HASH: return "KP hash";
+    case SDL_SCANCODE_KP_AT: return "KP at";
+    case SDL_SCANCODE_MEDIA_FAST_FORWARD: return "Fast forward";
+    case SDL_SCANCODE_MEDIA_PREVIOUS_TRACK: return "Previous track";
+    default: break;
+    }
+    std::string name = SDL_GetScancodeName(code);
+    if (name.starts_with("Keypad ")) name.replace(0, 7, "KP ");
+    return name;
+}
+
 std::string_view padLabel(SDL_GamepadButton button) {
     switch (button) {
     case SDL_GAMEPAD_BUTTON_SOUTH: return "South";
@@ -165,7 +198,6 @@ void backdrop(GXTexObj& image, u32 tint) {
     // Keep the paused scene at its original scale while changing aspect ratio.
     const float width = std::min(float(view.width), frozenWidth);
     const float crop = (1.f - width / frozenWidth) * 0.5f;
-    GXSetViewport((view.width - width) / 2, 0, width, view.height, 0, 1);
     BeginAgcDrawPass();
     GXSetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
     GXSetBlendMode(GX_BM_NONE, GX_BL_ONE, GX_BL_ZERO, GX_LO_CLEAR);
@@ -174,12 +206,20 @@ void backdrop(GXTexObj& image, u32 tint) {
     PSMTXIdentity(identity);
     GXLoadPosMtxImm(identity, GX_PNMTX0);
     GXLoadTexObj(&image, GX_TEXMAP0);
-    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-    for (const auto [s, t] : {std::pair{0, 0}, {1, 0}, {1, 1}, {0, 1}}) {
-        GXPosition2s16(s * 640, t * 448);
-        GXColor1u32(tint);
-        GXTexCoord2f32(s ? 1.f - crop : crop, t);
+    auto quad = [&](u32 color) {
+        GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+        for (const auto [s, t] : {std::pair{0, 0}, {1, 0}, {1, 1}, {0, 1}}) {
+            GXPosition2s16(s * 640, t * 448);
+            GXColor1u32(color);
+            GXTexCoord2f32(s ? 1.f - crop : crop, t);
+        }
+    };
+    if (view.width > frozenWidth) {
+        gx::FullFrame full;
+        quad(0x000000ff);
     }
+    GXSetViewport((view.width - width) / 2, 0, width, view.height, 0, 1);
+    quad(tint);
     EndAgcDrawPass();
 }
 
@@ -213,6 +253,7 @@ void Options::draw() const {
     case Page::Keyboard: title = "Keyboard"; break;
     case Page::Gamepad: title = "Gamepad"; break;
     case Page::Quit: title = "Quit Game?"; break;
+    case Page::QuitError:
     case Page::SaveError: title = "Could not save"; break;
     case Page::Closed: return;
     }
@@ -227,8 +268,8 @@ void Options::draw() const {
             label = destinations[i].label;
         } else if (page == Page::Quit) {
             label = i == 0 ? "No" : "Yes";
-        } else if (page == Page::SaveError) {
-            label = i == 0 ? "Retry" : "This session only";
+        } else if (page == Page::SaveError || page == Page::QuitError) {
+            label = i == 0 ? "Retry" : page == Page::QuitError ? "Quit without saving" : "This session only";
         } else if (i == count - 1) {
             label = "Back";
         } else if (i == count - 2) {
@@ -243,7 +284,7 @@ void Options::draw() const {
             value = std::to_string(levels[i]) + "%";
         } else {
             label = controlName(i);
-            value = page == Page::Keyboard ? SDL_GetScancodeName(settings.controls.keys[i])
+            value = page == Page::Keyboard ? keyLabel(settings.controls.keys[i])
                                            : padLabel(settings.controls.buttons[i]);
         }
         const float x = value.empty() ? 320.f - 12.f * label.size() : 108.f;
@@ -254,13 +295,13 @@ void Options::draw() const {
             if (!binding && i == row) value = "< " + value + " >";
             text(value, 570.f - 16.f * value.size(), y + 4, color);
         }
-        if (i == row) cursor(x - 7, y);
+        if (i == row) cursor(x - 7, y - 7);
     }
     std::string_view guide = usingPad ? "D-pad Move  South OK  East Back" : "Arrows Move  Enter OK  Esc Back";
     if (mode == Mode::Capture) guide = page == Page::Keyboard ? "Used keys swap   Esc Cancel" : "Buttons swap   Guide/Esc Cancel";
     else if (mode == Mode::Reset) guide = usingPad ? "Reset page?  South Yes  East No" : "Reset page?  Enter Yes  Esc No";
     else if (page == Page::Quit) guide = "Unsaved progress will be lost.";
-    else if (page == Page::SaveError) guide = "Check settings.ini permissions";
+    else if (page == Page::SaveError || page == Page::QuitError) guide = "Check settings.ini permissions";
     center(guide, bottom - 30, mint);
 }
 

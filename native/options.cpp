@@ -19,7 +19,8 @@ int Options::rows() const {
     case Page::Keyboard: return settings.controls.keys.size() + 2;
     case Page::Gamepad: return settings.controls.buttons.size() + 2;
     case Page::Quit:
-    case Page::SaveError: return 2;
+    case Page::SaveError:
+    case Page::QuitError: return 2;
     }
 }
 
@@ -54,20 +55,21 @@ void Options::reset() {
     }
 }
 
-void Options::close() {
-    if (saved && settings != *saved && !saveSettings(file, settings)) {
-        page = Page::SaveError;
+void Options::close(bool save) {
+    const bool quit = page == Page::Quit || page == Page::QuitError;
+    if (save && saved && settings != *saved && !saveSettings(file, settings)) {
+        page = quit ? Page::QuitError : Page::SaveError;
         row = 0;
         return;
     }
-    if (page == Page::Quit) gx::requestQuit();
+    if (quit) gx::requestQuit();
     page = Page::Closed;
 }
 
 void Options::command(Command action) {
     if (!active()) {
         if (action == Command::Back) {
-            if (!saved) saved = settings;
+            saved = settings;
             horizontal = vertical = 0;
             page = Page::Home;
             row = 0;
@@ -86,9 +88,12 @@ void Options::command(Command action) {
         return;
     }
     const bool accept = action == Command::Accept;
-    if (page == Page::SaveError) {
-        if (accept && row == 0) close();
-        else if (accept || action == Command::Back) page = Page::Closed;
+    if (page == Page::SaveError || page == Page::QuitError) {
+        if (accept) close(row == 0);
+        else if (action == Command::Back) {
+            page = Page::Home;
+            row = 0;
+        }
         return;
     }
     if (page == Page::Home) {
