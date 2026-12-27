@@ -47,7 +47,7 @@ function(awl_test name)
     endif()
 endfunction()
 
-foreach(name aram card gx input math mtx musyx os tape vi)
+foreach(name aram card gx input math mtx musyx os settings tape vi)
     awl_test(${name})
 endforeach()
 foreach(name animal_actors arena crop_save gba inventory residents room_variants script_vm)

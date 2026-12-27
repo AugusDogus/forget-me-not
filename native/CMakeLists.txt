@@ -80,7 +80,8 @@ set_source_files_properties(sdk/mtx.cpp PROPERTIES INCLUDE_DIRECTORIES "${CMAKE_
 set_source_files_properties(sdk/math.cpp PROPERTIES
     INCLUDE_DIRECTORIES "${root}/libs/fzero/include;${CMAKE_CURRENT_SOURCE_DIR}/sdk/math")
 file(GLOB platform CONFIGURE_DEPENDS sdk/*.cpp data/*.cpp)
-add_library(awl-platform OBJECT ${platform} disc.cpp input.cpp tape.cpp "${sdk}/src/support/List.c" "${root}/src/sdk/Arc.cpp" ${kernels})
+add_library(awl-platform OBJECT ${platform} disc.cpp input.cpp settings.cpp tape.cpp
+            "${sdk}/src/support/List.c" "${root}/src/sdk/Arc.cpp" ${kernels})
 awl_enable_aurora(awl-platform)
 target_link_libraries(awl-platform PUBLIC PkgConfig::THP SDL3::SDL3 ${CMAKE_DL_LIBS})
 include(sdk/musyx.cmake)
@@ -99,7 +100,11 @@ endif()
 if(APPLE)
     include(macos/app.cmake)
 endif()
-# The component tests use ld.lld to link individual functions out of ELF files.
-if(BUILD_TESTING AND CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT AWL_STATIC_MODULES)
-    include(tests/tests.cmake)
+if(BUILD_TESTING)
+    if(AWL_STATIC_MODULES)
+        include(tests/static.cmake)
+    elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+        # The component tests link individual functions out of ELF files.
+        include(tests/tests.cmake)
+    endif()
 endif()
