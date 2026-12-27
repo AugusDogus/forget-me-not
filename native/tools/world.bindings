@@ -64,3 +64,6 @@ game _ZN10AnimalDateD2Ev _ZN14Class_80297E90D2Ev
 # Non-deleting destructor and record reset identified by the vtables.
 game _ZN4SwayD1Ev _ZN14Class_802C54D0D1Ev
 game ClearPathRecordBlocks _ZN10PathBlocksI10PathRecordE5ClearEv
+
+# On LLP64 the fourth event argument occupies a pointer-sized integer.
+game _ZN11EventActionC1Eiiiyj _ZN11TargetEventC1Eiiixi

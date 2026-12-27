@@ -255,6 +255,7 @@ def main():
     parser.add_argument("--cw", required=True)
     parser.add_argument("--cxxfilt", default="llvm-cxxfilt")
     parser.add_argument("--compiler", help="Lower relocatable LLVM IR for statically linked scenes")
+    parser.add_argument("--coff-nm", help="Read required game symbols from the native COFF objects")
     args = parser.parse_args()
     read_symbols = object_symbols
     if args.compiler:
@@ -279,10 +280,10 @@ def main():
                         if extra.setdefault(source, target) != target:
                             raise ValueError(f"Conflicting {image.name} binding for {source} in {path}")
         image.bind(host, cw, images[0], extra)
-        if args.compiler:
-            static_images.write(image, args.folder, args.compiler)
-        else:
+        if not args.compiler:
             image.write(args.folder)
+    if args.compiler:
+        static_images.write(images, args.folder, args.compiler, args.coff_nm)
 
 
 if __name__ == "__main__":

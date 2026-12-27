@@ -11,6 +11,12 @@ extern s32 awl_wlp2_choiceFirstMin, awl_wlp2_choiceFirstMax;
 int awl_wlp2_atexit(ModuleCallback);
 }
 
+// The COFF linker also resolves the game's frame observer even though
+// loading a module must never enter the main loop.
+extern "C" void AwlObserveFrame(unsigned) {
+    assert(false && "A scene advanced the game before its prolog");
+}
+
 namespace {
 int destroyed;
 void first() { destroyed = 10 * destroyed + 1; }

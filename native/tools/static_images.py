@@ -149,22 +149,12 @@ def reset(ir, name):
     return "".join(constants) + function(name, copies)
 
 
-def write(image, folder, compiler):
+def prepare(image, folder, triple):
     output = folder / "bound" / image.name
     output.mkdir(parents=True, exist_ok=True)
     private = private_names(image)
-    triple = TRIPLE.search(next(iter(image.files.values())).read_text())[1]
 
     strong = {name for name, owners in image.defs.items() if "D" in owners.values()} if "windows" in triple else set()
-
-    def compile_unit(path, ir):
-        source = path.with_suffix(".ll")
-        if not source.exists() or source.read_text() != ir:
-            source.write_text(ir)
-        if not path.exists() or path.stat().st_mtime_ns < source.stat().st_mtime_ns:
-            subprocess.run([compiler, "--target=" + triple, "-x", "ir", "-O2", "-ffunction-sections",
-                            "-fdata-sections", "-Wno-override-module", "-c", source, "-o", path], check=True)
-        return path
 
     def transform(src):
         ir = bind_unit(read_ir(image.files[src]), image.renames[src], image.globalize[src], private, strong)
@@ -184,13 +174,11 @@ def write(image, folder, compiler):
             if callbacks:
                 init_name = prefix + "_init"
                 ir += function(init_name, (f"call void @{cb}()" for cb in callbacks))
-        return compile_unit(output / (stem + ".o"), ir), reset_name, init_name
+        return output / (stem + ".o"), ir, reset_name, init_name
 
-    jobs = min(4, int(os.environ.get("CMAKE_BUILD_PARALLEL_LEVEL") or "4"))
-    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
-        units = list(pool.map(transform, image.link_order()))
-    files = [path for path, _, _ in units]
-    callbacks = [entry[i] for i in (1, 2) for entry in units if entry[i]]
+    units = [transform(src) for src in image.link_order()]
+    files = {path: ir for path, ir, _, _ in units}
+    callbacks = [entry[i] for i in (2, 3) for entry in units if entry[i]]
     name = "awl_" + image.name + "_init"
     sidecar = "".join(f"declare void @{cb}()\n" for cb in callbacks)
     sidecar += function(name, (f"call void @{cb}()" for cb in callbacks))
@@ -203,7 +191,37 @@ def write(image, folder, compiler):
                for fn, (body, delta, slot) in image.thunks.items()}
     dtors = {private.get(fn, fn): private.get(body, body) for fn, body in image.destructors.items()}
     sidecar += thunks.definitions(entries, dtors, return_this=triple.startswith("arm64-apple-"))
-    files.append(compile_unit(output / "adjustments.o", sidecar))
-    (folder / (image.name + ".rsp")).write_text("".join(f'"{p.as_posix()}"\n' for p in files))
+    files[output / "adjustments.o"] = sidecar
     print(image.name, len(image.files), "units,", len(entries), "thunks,",
           sum(map(len, image.renames.values())), "name bindings", flush=True)
+    return files
+
+
+def write(images, folder, compiler, coff_nm):
+    folder = folder.resolve()
+    first = next(iter(images[0].files.values()))
+    target = TRIPLE.search(first.read_text())
+    if not target:
+        raise ValueError(f"Missing Clang target triple in {first}. Rebuild game-objects with -S -emit-llvm.")
+    units = {image.name: prepare(image, folder, target[1]) for image in images}
+    if coff_nm:
+        import coff
+        live = coff.reachable((ir for files in units.values() for ir in files.values()),
+                              coff_nm, folder / "host.objects")
+
+    def compile_unit(item):
+        path, ir = item
+        if coff_nm:
+            ir = coff.internalize(ir, live)
+        source = path.with_suffix(".ll")
+        if not source.exists() or source.read_text() != ir:
+            source.write_text(ir)
+        if not path.exists() or path.stat().st_mtime_ns < source.stat().st_mtime_ns:
+            subprocess.run([compiler, "--target=" + target[1], "-x", "ir", "-O2", "-ffunction-sections",
+                            "-fdata-sections", "-Wno-override-module", "-c", source, "-o", path], check=True)
+
+    jobs = min(4, int(os.environ.get("CMAKE_BUILD_PARALLEL_LEVEL") or "4"))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+        for name, files in units.items():
+            list(pool.map(compile_unit, files.items()))
+            (folder / (name + ".rsp")).write_text("".join(f'"{p.as_posix()}"\n' for p in files))

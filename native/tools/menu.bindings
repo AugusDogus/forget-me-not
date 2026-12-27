@@ -43,3 +43,7 @@ game lbl_80251518 _ZN16PreviewRendering7cornersE
 game lbl_80251554 _ZN16PreviewRendering6itemUpE
 game lbl_80251560 _ZN16PreviewRendering11panelOffsetE
 game lbl_8025156C _ZN16PreviewRendering17targetPanelOffsetE
+
+# On LLP64 size_t is unsigned long long and the menu's block allocator
+# uses the same entry as the route storage.
+game _ZN10ArrayBlocknwEyPKci AllocateArrayBlock

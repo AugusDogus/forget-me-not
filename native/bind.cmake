@@ -25,6 +25,21 @@ if(AWL_STATIC_MODULES)
     endif()
     target_compile_definitions(awl-platform PRIVATE AWL_STATIC_MODULES=1)
     set(bind_flags --compiler "${CMAKE_CXX_COMPILER}")
+    set(launcher main.cpp trace.cpp)
+    if(WIN32)
+        # The COFF linker requires even unused symbols to resolve. Gather
+        # the host's references before compiling the reachable game code.
+        find_program(tool_llvm-nm llvm-nm HINTS "${compiler_bin}" REQUIRED)
+        add_library(awl-launcher OBJECT ${launcher})
+        target_link_libraries(awl-launcher PRIVATE awl-platform)
+        awl_enable_aurora(awl-launcher)
+        set(launcher "$<TARGET_OBJECTS:awl-launcher>")
+        set(host_objects "$<TARGET_OBJECTS:awl-platform>" "${launcher}")
+        set(host "${CMAKE_CURRENT_BINARY_DIR}/host.objects")
+        file(GENERATE OUTPUT "${host}" CONTENT "\"$<JOIN:${host_objects},\"\n\">\"\n")
+        list(APPEND bind_flags --coff-nm "${tool_llvm-nm}")
+        set(bind_inputs tools/coff.py "${host}" ${host_objects})
+    endif()
     set(image_ext rsp)
 else()
     foreach(tool clang ld.lld llvm-nm llvm-objcopy)
@@ -50,7 +65,8 @@ endforeach()
 add_custom_command(OUTPUT ${images}
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/bind.py" "${out}" --cw "${cw}"
             --cxxfilt "${tool_llvm-cxxfilt}" ${bind_flags}
-    DEPENDS "${cw}" tools/units.py tools/bind.py tools/static_images.py tools/thunks.py tools/bindings.txt sdk/wlp2.exports ${bindings}
+    DEPENDS "${cw}" tools/units.py tools/bind.py tools/static_images.py tools/thunks.py tools/bindings.txt sdk/wlp2.exports
+            ${bindings} ${bind_inputs}
             ${manifests} ${splits} ${out}/game.objects ${out}/wlp0.objects ${out}/wlp1.objects ${out}/wlp2.objects
             $<TARGET_OBJECTS:game-objects> $<TARGET_OBJECTS:wlp0-objects>
             $<TARGET_OBJECTS:wlp1-objects> $<TARGET_OBJECTS:wlp2-objects>
@@ -69,7 +85,7 @@ if(AWL_STATIC_MODULES)
         set_property(TARGET ${target} APPEND PROPERTY LINK_DEPENDS ${images})
     endfunction()
 
-    add_executable(hmawl main.cpp trace.cpp)
+    add_executable(hmawl ${launcher})
     awl_link_static_images(hmawl)
     return()
 endif()
