@@ -352,6 +352,19 @@ The [Dolphin capture guide](reference/README.md) explains how to compare
 each frame against the original game. Native loading can take fewer video
 retraces. Compare game state at the same completed frame.
 
+To compare two desktop builds, run the [farm replay](tests/portability.py)
+on each and compare the six lines of output. Use Python 3.10 or later.
+
+```sh
+python3 -B native/tests/portability.py build/linux/hmawl orig/GYWEE9/game.iso
+```
+
+The replay creates a temporary card, starts a farm, plants a tomato,
+saves and reloads. It checks key events and prints SHA-256 hashes for all
+22,156 game updates and three card snapshots. Only line endings and the
+card's four-byte file timestamp may differ across systems. Reloading must
+leave the card byte for byte unchanged.
+
 For AddressSanitizer and UndefinedBehaviorSanitizer use another build directory
 and add `-DAWL_SANITIZE=ON`. A nonzero sanitizer report stops the run.
 
