@@ -60,6 +60,10 @@ auto streamSlot(u32 id) {
     return std::find_if(streams.begin(), streams.end(), [id](const Stream& stream) { return stream.id == id; });
 }
 
+// Stereo IDSP pairs use 0 and 128. MusyX's stereo allocator stops at
+// 127 because the hardware panner treats 128 as a surround send.
+u8 streamPan(u8 pan) { return std::min<u8>(pan, 127); }
+
 Cue* findCue(u32 id) {
     for (auto& cue : cues) {
         if (cue.stop && *cue.stop <= awl::os::now()) cue = {};
@@ -436,8 +440,8 @@ u32 sndStreamAllocEx(u8 priority, void* buffer, u32 samples, u32 rate, u8 volume
     const auto slot = static_cast<u32>(it - streams.begin());
     pc::SND_ADPCMSTREAM_INFO info{};
     if (coefficients) std::memcpy(&info, coefficients, sizeof(info));
-    const auto id = pc::sndPCStreamAllocEx(priority, buffer, samples, rate, volume, pan, span, auxA, auxB,
-                                           studio, flags, played, slot, &info);
+    const auto id = pc::sndPCStreamAllocEx(priority, buffer, samples, rate, volume, streamPan(pan),
+                                           span, auxA, auxB, studio, flags, played, slot, &info);
     if (id != invalidId) *it = {id, static_cast<u8*>(buffer), samples, 0, refill, user};
     return id;
 }
@@ -468,7 +472,7 @@ bool sndStreamActivate(u32 id) {
 }
 void sndStreamMixParameterEx(u32 id, u8 volume, u8 pan, u8 span, u8 auxA, u8 auxB) {
     ++state.calls;
-    if (active()) pc::sndPCStreamMixParameterEx(id, volume, pan, span, auxA, auxB);
+    if (active()) pc::sndPCStreamMixParameterEx(id, volume, streamPan(pan), span, auxA, auxB);
 }
 void sndStreamFrq(u32 id, u32 rate) {
     ++state.calls;

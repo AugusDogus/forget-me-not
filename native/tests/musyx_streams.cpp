@@ -82,6 +82,12 @@ void streamBuffer() {
     awl::audio::setLevels(100, 100, 0);
     for (int i = 0; i < 5; ++i) assert(awl::musyx::render(block));
     assert(std::all_of(block.begin(), block.end(), [](s16 sample) { return sample > 0; }));
+    // AWL's stereo IDSP headers use 0 for left and 128 for right.
+    sndStreamMixParameterEx(id, 110, 128, 0, 0, 0);
+    for (int i = 0; i < 2; ++i) assert(awl::musyx::render(block));
+    for (std::size_t i = 0; i < block.size(); i += 2) {
+        assert(block[i] == 0 && block[i + 1] > 0);
+    }
     awl::audio::setLevels(100, 0, 100);
     assert(awl::musyx::render(block));
     assert(std::all_of(block.begin(), block.end(), [](s16 sample) { return sample == 0; }));
