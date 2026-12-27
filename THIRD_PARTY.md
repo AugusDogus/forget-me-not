@@ -50,20 +50,20 @@ The character pipeline in doshin-decomp informed the ACT skeleton layout. Its BÃ
 
 ## Native platform
 
-The [Jibolba port](https://github.com/AugusDogus/jibolba) informed frame
+Jibolba, the native port of [Tak 2](https://github.com/AugusDogus/tak2), informed frame
 pacing, the F9 comparison and the approach to interpolating GX commands.
 The [lighting patch](native/patches/aurora-lighting.patch) comes from
-[Jibolba's Aurora patch 0003](https://github.com/AugusDogus/jibolba/blob/ac90f80b87ef46388a303c868e4e49e6d43efcd2/docs/aurora/0003-Add-optional-per-pixel-lighting.patch)
+Jibolba's Aurora patch 0003 at revision `ac90f80b87ef`
 ([GPL-3.0](LICENSE)). The build applies it and the local
 [filtering patch](native/patches/aurora-filtering.patch) to a private copy
 of Aurora so a shared dependency checkout stays unchanged.
 
 The [controller and keyboard pictures](native/button_pictures.cpp) adapt
-[Jibolba's button artwork generator](https://github.com/AugusDogus/jibolba/blob/f82d7d34678258dcf86b76d0fd1c7e8b7a61876a/src/options/button_pictures.cpp).
-The keyboard layout and GameCube trigger handling follow
-[Jibolba's SDL input code](https://github.com/AugusDogus/jibolba/blob/f82d7d34678258dcf86b76d0fd1c7e8b7a61876a/src/shell/input.cpp).
+Jibolba's `src/options/button_pictures.cpp` at revision `f82d7d346782`.
+The [keyboard labels](native/hints.cpp) and [GameCube trigger handling](native/gamepad_layout.h)
+follow `src/shell/input.cpp` from the same revision.
 The [startup pipeline generator](native/tools/pipelines.py) adapts
-[Jibolba's pipeline tool](https://github.com/AugusDogus/jibolba/blob/66df166aa5522a7f8c35ac600e22b1089ba638c2/extern/pipelines.py).
+Jibolba's `extern/pipelines.py` at revision `66df166aa552`.
 These use the [GPL-3.0 license](LICENSE). The [draw settings](native/tools/pipelines.txt)
 come from this game's boot sequence and title screen.
 
@@ -73,9 +73,9 @@ The [Android scheduler](native/android/context.h) uses
 pins the same revision used by Jibolba.
 
 The [render worker patch](native/patches/aurora-idle.patch) follows
-[Jibolba's work on idle waits](https://github.com/AugusDogus/jibolba/commit/33727155ec005c03d86e016dd14212e9f1f93825).
+Jibolba's work on idle waits in commit `33727155ec00`.
 The [AppImage packager](native/linux/appimage.py) uses the runtime and
-SquashFS approach from [Jibolba's Linux builds](https://github.com/AugusDogus/jibolba/commit/37ab296188ae6ae901e4be3a2c9e8976abbbff4a).
+SquashFS approach from Jibolba's Linux builds at revision `37ab296188ae`.
 The package includes [uruntime 0.8.5](https://github.com/VHSgunzo/uruntime/releases/tag/v0.8.5)
 and its [MIT license](native/linux/appimage-uruntime.LICENSE).
 
@@ -83,7 +83,7 @@ The native port follows the approach used for [Tak 2](https://github.com/AugusDo
 
 The port uses [SDL3](https://www.libsdl.org/) for controllers, file selection and audio, [FFmpeg](https://ffmpeg.org/) for disc verification and THP and DVD decoding, and [libpng](http://www.libpng.org/pub/png/libpng.html) for captures. Linux development builds use system packages. The Windows, macOS and portable Linux packages compile SDL 3.4.20 statically and bundle replaceable FFmpeg 9.0.3 libraries with the THP, ADPCM THP and ADPCM DTK decoders (LGPL-2.1 or later). The [reference tools](native/reference) use [Dolphin](https://dolphin-emu.org/) to compare gameplay with the GameCube build.
 
-The portable Linux [package list](native/linux/packages.txt), [toolchain](native/linux/toolchain.cmake) and [Dawn compatibility code](native/linux/dawn_glibc.c) adapt Jibolba's Linux build tools (GPL-3.0). They use an AlmaLinux 8.9 runtime baseline and additional desktop headers from AlmaLinux 9.5. The archive links zlib-ng, libpng, FreeType, SQLite, zstd, libstdc++ and libgcc. It includes GCC's runtime library exception. The optional [desktop shortcut](native/linux/desktop/AppRun) adapts [Jibolba's AppRun](https://github.com/AugusDogus/jibolba/blob/d7d6943c100b7cbcd259584ab3c6b4220c693559/assets/linux/AppRun) under the same GPL-3.0 license.
+The portable Linux [package list](native/linux/packages.txt), [toolchain](native/linux/toolchain.cmake) and [Dawn compatibility code](native/linux/dawn_glibc.c) adapt Jibolba's Linux build tools (GPL-3.0). They use an AlmaLinux 8.9 runtime baseline and additional desktop headers from AlmaLinux 9.5. The archive links zlib-ng, libpng, FreeType, SQLite, zstd, libstdc++ and libgcc. It includes GCC's runtime library exception. The optional [desktop shortcut](native/linux/desktop/AppRun) adapts Jibolba's `assets/linux/AppRun` at revision `d7d6943c100b` under the same GPL-3.0 license.
 
 [The packed image reader](native/disc_image.cpp) uses [nod v2.0.0-alpha.12](https://github.com/encounter/nod/tree/v2.0.0-alpha.12) ([MIT](native/nod-LICENSE)). The choice of library, its release checksums, the SDL disc picker and the packaging approach follow the Tak 2 port, Jibolba ([GPL-3.0](LICENSE)). The [MinGW patch](native/windows/dawn-mingw.patch) and [debugger header](native/windows/include/DXProgrammableCapture.h) adapt Jibolba's Dawn support. Windows builds [Dawn](https://github.com/encounter/dawn/tree/1155e0ed531126f33a1279afa029349651ca1c93) for LLVM-MinGW. The Mac app uses Dawn's Metal backend. Cross-built Mac apps include [LLVM compiler-rt](https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt) support for Darwin platform and processor checks. Packages include the corresponding notices.
 

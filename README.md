@@ -2,6 +2,7 @@
 
 # Forget-Me-Not
 
+[![Check](https://github.com/AugusDogus/forget-me-not/actions/workflows/check.yml/badge.svg)](https://github.com/AugusDogus/forget-me-not/actions/workflows/check.yml)
 [![Linux](https://img.shields.io/badge/Linux-x86__64-35745e)](native/linux/README.md)
 [![Windows](https://img.shields.io/badge/Windows-x64-2264ae)](native/windows/README.md)
 [![macOS](https://img.shields.io/badge/macOS-Intel%20%2B%20Apple%20Silicon-555a62)](native/macos/README.md)
@@ -15,9 +16,14 @@ A native desktop port of *Harvest Moon: A Wonderful Life* for GameCube. It runs 
 > [!IMPORTANT]
 > Bring your own US revision 0 disc image (`GYWEE9`). A complete ISO or lossless RVZ works. The launcher verifies the disc and reads the game data in place. The disc, movies and audio are not included.
 
-## Play
+## Build and play
 
-Open the game and choose the image when prompted. You can also put `game.iso` or `game.rvz` beside the executable or Mac app. Leave the rest of the package together.
+Clone the source and follow the build guide for your system.
+
+```sh
+git clone https://github.com/AugusDogus/forget-me-not.git
+cd forget-me-not
+```
 
 | System | Launch | Build guide |
 | --- | --- | --- |
@@ -25,12 +31,14 @@ Open the game and choose the image when prompted. You can also put `game.iso` or
 | Windows x64 | Extract the ZIP and open `hmawl.exe`. Keep the DLLs beside it. | [Cross-build on Linux](native/windows/README.md) |
 | macOS 13+ | Open `Forget-Me-Not.app`. Use the Universal build for both Intel and Apple Silicon. | [Mac and Universal builds](native/macos/README.md) |
 
-Building locally on Linux with the [development packages](native/README.md#build-on-linux) installed takes two commands.
+On Linux with the [development packages](native/README.md#build-on-linux) installed, build and launch the game with these commands.
 
 ```sh
 ./build-linux.sh
 build/linux/hmawl
 ```
+
+Choose the disc image when prompted. You can also put `game.iso` or `game.rvz` beside the executable or Mac app. Leave the rest of the package together.
 
 **Start a farm.** Use W and S or the left stick to select New Game. Space confirms, Shift cancels and WASD moves. Press Enter for the rucksack, X for shortcuts and Q or E to change categories. The button guide follows your keyboard and controller bindings. Press Esc or Back + Start for display, sound and [control settings](native/README.md#controls).
 
