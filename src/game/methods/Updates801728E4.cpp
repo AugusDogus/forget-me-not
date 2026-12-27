@@ -4,6 +4,7 @@
 #include "sdk/gx_display.h"
 #include "game/FishingManager.h"
 #include "game/SaveGame.h"
+#include "game/Scene.h"
 #include "game/ScreenEffect.h"
 #endif
 #include "game/FrameEvents.h"
@@ -108,6 +109,25 @@ s32 PlayRumblePattern(s32 pattern) {
 extern "C" {
 #ifdef AWL_HOST
 typedef OrbitView ProjectionView;
+
+// Each room's camera limits were authored for the original field of view.
+// Inset them by the extra width at the focus distance so the camera stops
+// before revealing the open ends of the side walls.
+static f32 RoomCameraX(const OrbitView* view, f32 x) {
+    if (!view->limited || !awl::gx::display().margin || !gSceneController ||
+        gSceneController->currentScene != 6)
+        return x;
+    const CameraPreset& settings = view->settings;
+    const f32 halfAngle = 0.017453292f * (settings.fieldOfView / 2.0f);
+    const f32 halfWidth = settings.distance * settings.aspect * tan(halfAngle);
+    const f32 extra = halfWidth * (awl::gx::display().scale() - 1.0f);
+    const f32 left = view->minimum.x + extra;
+    const f32 right = view->maximum.x - extra;
+    if (left > right) return (view->minimum.x + view->maximum.x) * 0.5f;
+    if (x < left) return left;
+    if (x > right) return right;
+    return x;
+}
 #else
 typedef OrbitCamera ProjectionView;
 Vec* ComputeOrbitCameraPosition(const OrbitCamera*, Vec*);
@@ -139,7 +159,11 @@ void UpdateOrbitCameraView(ProjectionView* self) {
     ClampOrbitCameraPosition(self, &eye);
     ComputeOrbitCameraTarget(self, &target);
     ComputeOrbitCameraUp(self, &up);
-    BuildLookAtMatrix(self->view, &eye, &up, &target);
+    // Preserve the eye used by scripts and move only the rendered view.
+    Vec renderEye = eye;
+    renderEye.x = RoomCameraX(self, eye.x);
+    target.x += renderEye.x - eye.x;
+    BuildLookAtMatrix(self->view, &renderEye, &up, &target);
 #else
     ComputeOrbitCameraPosition(self, &self->position);
     ClampOrbitCameraPosition(self, &self->position);
