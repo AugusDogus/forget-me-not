@@ -4,6 +4,7 @@
 #include "game/SlotDisplay.h"
 
 #include <SDL3/SDL_keyboard.h>
+#include <SDL3/SDL_version.h>
 
 extern "C" {
 Agc* GetOperationGuideGraphics();
@@ -13,7 +14,7 @@ extern AgcHeader* rucksackHeader;
 namespace awl::hints {
 namespace {
 Family current = Family::Keyboard;
-std::array<std::string_view, ControlStickLeft> labels;
+std::array<std::string_view, ControlCLeft> labels;
 std::array<const void*, 4> buttons;
 
 Family style(SDL_GamepadType type) {
@@ -25,6 +26,9 @@ Family style(SDL_GamepadType type) {
     case SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_LEFT:
     case SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_RIGHT:
     case SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR: return Family::Nintendo;
+#if SDL_VERSION_ATLEAST(3, 4, 0)
+    case SDL_GAMEPAD_TYPE_GAMECUBE: return Family::GameCube;
+#endif
     case SDL_GAMEPAD_TYPE_XBOX360:
     case SDL_GAMEPAD_TYPE_XBOXONE: return Family::Xbox;
     default: return Family::Generic;
@@ -46,6 +50,7 @@ std::string_view padLabel(SDL_Gamepad* pad, SDL_GamepadType type, SDL_GamepadBut
     }
     const bool sony = style(type) == Family::PlayStation;
     const bool nintendo = style(type) == Family::Nintendo;
+    const bool cube = style(type) == Family::GameCube;
     switch (button) {
     case SDL_GAMEPAD_BUTTON_SOUTH: return "South";
     case SDL_GAMEPAD_BUTTON_EAST: return "East";
@@ -60,8 +65,8 @@ std::string_view padLabel(SDL_Gamepad* pad, SDL_GamepadType type, SDL_GamepadBut
         if (type == SDL_GAMEPAD_TYPE_PS5) return "Create";
         if (type == SDL_GAMEPAD_TYPE_PS4) return "Share";
         return nintendo ? "-" : sony ? "Select" : "Back";
-    case SDL_GAMEPAD_BUTTON_LEFT_SHOULDER: return sony ? "L1" : nintendo ? "L" : "LB";
-    case SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER: return sony ? "R1" : nintendo ? "R" : "RB";
+    case SDL_GAMEPAD_BUTTON_LEFT_SHOULDER: return sony ? "L1" : nintendo || cube ? "L" : "LB";
+    case SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER: return sony ? "R1" : nintendo || cube ? "R" : "RB";
     case SDL_GAMEPAD_BUTTON_LEFT_STICK: return "L3";
     case SDL_GAMEPAD_BUTTON_RIGHT_STICK: return "R3";
     case SDL_GAMEPAD_BUTTON_DPAD_UP: return "D-pad up";
@@ -100,8 +105,9 @@ void update(const Controls& controls, SDL_Gamepad* pad) {
     const auto type = pad ? SDL_GetGamepadType(pad) : SDL_GAMEPAD_TYPE_UNKNOWN;
     const auto family = pad ? style(type) : Family::Keyboard;
     for (std::size_t i = 0; i < labels.size(); ++i) {
-        const std::string_view name = pad ? padLabel(pad, type, controls.buttons[i])
-                                          : SDL_GetScancodeName(controls.keys[i]);
+        std::string_view name;
+        if (!pad) name = SDL_GetScancodeName(controls.keys[i]);
+        else if (i < controls.buttons.size()) name = padLabel(pad, type, controls.buttons[i]);
         if (family == current && labels[i] == name) continue;
         labels[i] = name;
         if (i < buttons.size()) buttons[i] = picture(family, name);
@@ -109,8 +115,22 @@ void update(const Controls& controls, SDL_Gamepad* pad) {
     current = family;
 }
 
+bool usingKeyboard() { return current == Family::Keyboard; }
+
 std::string_view label(Control control) {
     return control < labels.size() ? labels[control] : std::string_view{};
+}
+
+// The alarm reads analog pressure. Only the keyboard sends both the
+// remappable shoulder button and the trigger axis from a single binding.
+std::string_view rightTriggerLabel() {
+    switch (current) {
+    case Family::Keyboard: return label(ControlR);
+    case Family::PlayStation: return "R2";
+    case Family::Nintendo: return "ZR";
+    case Family::GameCube: return "R";
+    default: return "RT";
+    }
 }
 
 // The original actions cover the letters on the controller. Give each one
