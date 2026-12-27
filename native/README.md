@@ -1,14 +1,13 @@
-# Harvest Moon on Linux
+# Forget-Me-Not on Linux
 
-This experimental x86-64 port runs the US GameCube game's original
+The native x86-64 build runs the US GameCube game's original
 [entry point](../src/game/Main.cpp), game loop and three scene modules.
-The Linux build supplies the hardware services. You can play the introduction,
-talk to Takakura, milk and feed the starter cow, sell milk, order supplies,
-plant a tomato, use the stove, visit the village and save at the bedside table.
+It runs the game's own farming, dialogue, weather and family systems.
+Testing is ongoing. Some routes can still crash, so keep backups.
 
-Use a spare save directory. Later chapters, menus, minigames and room transitions
-are still being tested. Some paths can crash. Sound effects use the game's
-MusyX banks. Music, streams and movie audio are silent. Reverb is disabled.
+Sound comes from your disc at runtime. The port uses MusyX for effects,
+sequences, reverb and buffered streams. FFmpeg decodes THP movies, their
+audio tracks and DVD audio. Headless replays have no audio output.
 
 ## Build and play
 
@@ -20,14 +19,14 @@ the ISO.
 Install Clang and LLVM (including LLD, llvm-nm, llvm-cxxfilt and llvm-objcopy),
 CMake 3.25 or later, Ninja, Cargo, Python 3.10 or later, pkg-config and the
 development packages for SDL3, OpenSSL, libpng, libavcodec and libavutil.
+FFmpeg needs the THP, ADPCM THP and ADPCM DTK decoders.
 The first build downloads [Aurora](https://github.com/encounter/aurora), its
 graphics dependencies and the Rust demangler. Use a Vulkan-capable driver.
 
 ```sh
-CC=clang CXX=clang++ cmake -S native -B build/port/render -G Ninja \
-    -DCMAKE_BUILD_TYPE=RelWithDebInfo -DAWL_AURORA=ON
-cmake --build build/port/render --target hmawl -j 6
-build/port/render/hmawl --card "${XDG_DATA_HOME:-$HOME/.local/share}/hmawl"
+CC=clang CXX=clang++ cmake -S . -B build/linux -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
+cmake --build build/linux --target hmawl -j 6
+build/linux/hmawl --card "${XDG_DATA_HOME:-$HOME/.local/share}/forget-me-not"
 ```
 
 Keep the three `libwlp*.so` files beside `hmawl`. The game loads them as it
@@ -35,7 +34,9 @@ changes scenes. A custom `--card` directory holds the native slot A image
 `GYWEE9.awlcard`. Omitting `--card` simulates an empty card slot. This image
 has a port-specific container. Keep it separate from Dolphin memory cards.
 Choosing Yes to create a file at New Game leaves both slots empty. Use Save
-in the diary to write your progress.
+in the diary to write your progress. The button guide and rumble settings
+belong to each diary entry. Changing the sound setting writes a separate
+`GYWEE9.sound` file shared by both entries in that directory.
 
 ### Start on the first morning
 
@@ -45,10 +46,10 @@ to the first slot. **Use a fresh directory** so the recording never selects
 an existing save.
 
 ```sh
-card=$(mktemp -d build/port/slot-XXXXXX)
+card=$(mktemp -d build/linux/slot-XXXXXX)
 echo "$card"
-python3 native/tests/morning.py > build/port/morning.tape
-build/port/render/hmawl --headless --card "$card" --replay build/port/morning.tape
+python3 native/tests/morning.py > build/linux/morning.tape
+build/linux/hmawl --headless --card "$card" --replay build/linux/morning.tape
 ```
 
 Keep the directory printed above. The following command chooses Continue,
@@ -56,7 +57,7 @@ loads the first slot and hands control to you at about 5:05 AM in the farmhouse.
 Run it again with the same directory to load your latest save in that slot.
 
 ```sh
-build/port/render/hmawl --card "$card" --replay native/tests/continue.tape --take-over
+build/linux/hmawl --card "$card" --replay native/tests/continue.tape --take-over
 ```
 
 The [headless build](#test-without-a-window) can generate the save faster.
@@ -68,10 +69,10 @@ plants the seed on a watered plot. It hands control back around 6:06 AM.
 The route expects the original first-morning inventory and position.
 
 ```sh
-field=$(mktemp -d build/port/field-XXXXXX)
+field=$(mktemp -d build/linux/field-XXXXXX)
 cp "$card/GYWEE9.awlcard" "$field/"
-python3 native/tests/field.py > build/port/field.tape
-build/port/render/hmawl --card "$field" --replay build/port/field.tape --take-over
+python3 native/tests/field.py > build/linux/field.tape
+build/linux/hmawl --card "$field" --replay build/linux/field.tape --take-over
 ```
 
 ### Controls
@@ -119,9 +120,9 @@ the initial save, advances dialogue, fills the four names with `AAAAAAA`
 and walks across the farmhouse. Live input takes over when the tape ends.
 
 ```sh
-python3 native/tests/opening.py > build/port/opening.tape
-build/port/render/hmawl --card "$(mktemp -d build/port/slot-XXXXXX)" \
-    --replay build/port/opening.tape --take-over
+python3 native/tests/opening.py > build/linux/opening.tape
+build/linux/hmawl --card "$(mktemp -d build/linux/slot-XXXXXX)" \
+    --replay build/linux/opening.tape --take-over
 ```
 
 Use `--record PATH` to save your own controller input. A plain `--replay PATH`
@@ -182,5 +183,5 @@ and add `-DAWL_SANITIZE=ON`. A nonzero sanitizer report stops the run.
   renders the game's GX stream. SDL3 handles input and sound output.
   See [third-party sources](../THIRD_PARTY.md) for library provenance.
 - `AWL_HOST` selects the host ABI where pointer sizes, virtual bases or calling
-  conventions differ. The [GameCube build](../README.md#building) continues
+  conventions differ. The [GameCube build](../README.md#gamecube-build) continues
   to target the original four file hashes.

@@ -32,6 +32,7 @@ compile_commands.json
 
 # Miscellaneous
 /*.txt
+!/CMakeLists.txt
 *.exe
 
 # Local disc images, extracted files, and analysis
@@ -44,4 +45,5 @@ compile_commands.json
 *.wia
 *.iso.part
 *.awlcard
+GYWEE9.sound
 .venv/

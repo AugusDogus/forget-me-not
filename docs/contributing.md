@@ -11,7 +11,7 @@ Use an x86-64 Linux host to build the GameCube binaries. Use a full GameCube ISO
 | Size | 1,459,978,240 bytes |
 | SHA-1 | `8d0f26063d0ebf2ea3e7a18e86de01b8cc1e5191` |
 
-The [quick start](../README.md#building) accepts a path to the ISO. For automatic discovery by both the build and the tests, put the disc at `orig/GYWEE9/game.iso` or link it there from the repository root.
+The [GameCube build](../README.md#gamecube-build) accepts a path to the ISO. For automatic discovery by both builds and the tests, put the disc at `orig/GYWEE9/game.iso` or link it there from the repository root.
 
 ```sh
 ln -s "/absolute/path/to/your/game.iso" orig/GYWEE9/game.iso
