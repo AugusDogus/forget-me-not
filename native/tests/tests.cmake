@@ -108,9 +108,19 @@ awl_test(thp DISC WLP1)
 add_test(NAME new_game COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/new_game.py"
                            "$<TARGET_FILE:hmawl>" "${AWL_TEST_ISO}")
 set_tests_properties(new_game PROPERTIES ENVIRONMENT "LD_BIND_NOW=1" TIMEOUT 120)
-foreach(route opening barn morning attract hoe harvest chapter)
+set(launcher_routes opening barn morning attract hoe harvest chapter)
+foreach(route IN LISTS launcher_routes)
     add_test(NAME ${route} COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/${route}.py"
                                     "$<TARGET_FILE:hmawl>" "${AWL_TEST_ISO}")
     set_tests_properties(${route} PROPERTIES ENVIRONMENT "LD_BIND_NOW=1" TIMEOUT 900 LABELS integration)
 endforeach()
 set_tests_properties(morning chapter PROPERTIES TIMEOUT 2400)
+if(AWL_AURORA)
+    # Aurora writes its pipeline cache throughout a session. Keep parallel
+    # launcher tests independent of each other and of the player's cache.
+    foreach(route new_game ${launcher_routes})
+        set_property(TEST ${route} APPEND PROPERTY ENVIRONMENT "XDG_CACHE_HOME=${out}/test-cache/${route}")
+    endforeach()
+    # The new-game check starts four separate renderer sessions.
+    set_tests_properties(new_game PROPERTIES TIMEOUT 900)
+endif()
