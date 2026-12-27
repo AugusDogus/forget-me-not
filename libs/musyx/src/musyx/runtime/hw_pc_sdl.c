@@ -6,8 +6,18 @@
 static SDL_Mutex *mutex;
 static SDL_AudioStream *stream;
 static SDL_Thread *thread;
+static SDL_Semaphore *refill;
 static SDL_AtomicInt running;
 static SDL_AtomicInt paused;
+
+static void SDLCALL audioRequested(void *userdata, SDL_AudioStream *source, int additional, int total) {
+  (void)source;
+  (void)additional;
+  (void)total;
+  /* SDL holds the stream lock before consuming data. Even a request fully
+   * covered by the queue frees space. Leave all mixing to the worker. */
+  SDL_SignalSemaphore(userdata);
+}
 
 static int audioThread(void *unused) {
   (void)unused;
@@ -22,7 +32,7 @@ static int audioThread(void *unused) {
     if (queued < 0)
       break;
     if (SDL_GetAtomicInt(&paused) || queued >= bytes * 8) {
-      SDL_Delay(1);
+      SDL_WaitSemaphore(refill);
       continue;
     }
     hwIRQEnterCritical();
@@ -89,6 +99,11 @@ bool sndPCStartAudio(void) {
     sndPCStopAudio();
     return false;
   }
+  refill = SDL_CreateSemaphore(0);
+  if (!refill || !SDL_SetAudioStreamGetCallback(stream, audioRequested, refill)) {
+    sndPCStopAudio();
+    return false;
+  }
   SDL_SetAtomicInt(&paused, 0);
   SDL_SetAtomicInt(&running, 1);
   thread = SDL_CreateThread(audioThread, "MusyX Audio", NULL);
@@ -102,6 +117,7 @@ bool sndPCStartAudio(void) {
 void sndPCStopAudio(void) {
   SDL_SetAtomicInt(&running, 0);
   if (thread) {
+    SDL_SignalSemaphore(refill);
     SDL_WaitThread(thread, NULL);
     thread = NULL;
   }
@@ -109,6 +125,10 @@ void sndPCStopAudio(void) {
     SDL_DestroyAudioStream(stream);
     stream = NULL;
     SDL_QuitSubSystem(SDL_INIT_AUDIO);
+  }
+  if (refill) {
+    SDL_DestroySemaphore(refill);
+    refill = NULL;
   }
 }
 
@@ -120,8 +140,11 @@ void sndPCPauseAudio(bool value) {
   if (stream) {
     if (value)
       SDL_PauseAudioStreamDevice(stream);
-    else
+    else {
       SDL_ResumeAudioStreamDevice(stream);
+      if (refill)
+        SDL_SignalSemaphore(refill);
+    }
   }
 }
 

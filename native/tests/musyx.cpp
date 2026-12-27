@@ -2,6 +2,9 @@
 #include "sdk/audio.h"
 #include "sdk/musyx.h"
 
+#include <SDL3/SDL_hints.h>
+#include <SDL3/SDL_timer.h>
+
 #include <algorithm>
 #include <array>
 #include <cstdio>
@@ -18,6 +21,46 @@ void check(bool ok, const char* message) {
 }
 
 void unexpectedDma() { check(false, "The silent device requested audio samples"); }
+
+void checkDeviceWorker() {
+    check(SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER, "dummy", SDL_HINT_OVERRIDE),
+          "Cannot isolate the dummy audio device");
+    awl::musyx::configure(awl::musyx::Output::Device);
+    check(!sndInit(64, 48, 16, 1, 0, 0xa00000) &&
+              awl::musyx::stats().output == awl::musyx::Output::Device,
+          "Cannot start the dummy audio device");
+    awl::musyx::pause(true);
+    alignas(32) u8 silence[4096]{};
+    constexpr u32 samples = sizeof(silence) * 14 / 8;
+    u32 played{};
+    const auto refill = [](void*, u32 first, void*, u32 second, uaddr user) {
+        *reinterpret_cast<u32*>(user) += first + second;
+        return first + second;
+    };
+    const auto id = sndStreamAllocEx(255, silence, samples, 32000, 127, 64, 0, 0, 0, 0,
+                                     0x30001, refill, reinterpret_cast<uaddr>(&played), nullptr);
+    check(id != awl::musyx::invalidId, "Cannot allocate the silent test stream");
+    sndStreamARAMUpdate(id, 0, samples, 0, 0);
+    check(sndStreamActivate(id), "Cannot start the silent test stream");
+    for (int i = 0; i < 2; ++i) {
+        awl::musyx::pump();
+        const auto before = played;
+        SDL_Delay(60);
+        awl::musyx::pump();
+        check(played == before, "The paused worker advanced the test stream");
+        awl::musyx::pause(false);
+        // Require more than the initial 40 ms queue to exercise device refills.
+        const auto deadline = SDL_GetTicks() + 2000;
+        while (played - before < 3200 && SDL_GetTicks() < deadline) {
+            SDL_Delay(5);
+            awl::musyx::pump();
+        }
+        check(played - before >= 3200, "The resumed worker stopped feeding the audio device");
+        awl::musyx::pause(true);
+    }
+    sndQuit();
+    check(!awl::musyx::stats().initialized, "The paused device did not shut down");
+}
 
 void checkStreamLevels() {
     constexpr std::array<s16, 4> input{12000, -8000, -16000, 20000};
@@ -246,4 +289,5 @@ int main() {
     checkStreamLevels();
     checkDeviceDrift();
     sndQuit();
+    checkDeviceWorker();
 }
