@@ -1,3 +1,4 @@
+#include "data/desktop_messages.h"
 #include "disc.h"
 #include "game/Frame.h"
 #include "game/Scene.h"
@@ -241,6 +242,7 @@ int main(int argc, char** argv) try {
     if (!opts.frames && (opts.headless || !opts.screenshot.empty()))
         throw std::runtime_error("Use --frames N or --replay TAPE to set the last frame.");
     const bool live = !opts.headless && !tape;
+    awl::setDesktopMessages(live);
     const auto profile = live ? opts.card : fs::path{};
     std::vector<fs::path> candidates;
     if (!opts.disc.empty()) candidates.push_back(opts.disc);
@@ -350,6 +352,7 @@ int main(int argc, char** argv) try {
         .input = [&](u32 index) {
             if (opts.takeOver && tape && index == tape->frames()) {
                 tape.reset();
+                awl::setDesktopMessages(true);
                 input->suspend(paused());
                 if (paused()) awl::audio::pause(true);
                 settings.fullscreen = awl::gx::fullscreen();
