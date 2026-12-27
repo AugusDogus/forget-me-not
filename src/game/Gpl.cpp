@@ -127,8 +127,8 @@ void GplResource::SetSkin(Skin* data) {
 }
 
 template <class T> static inline void Relocate(T*& field, void* base) {
-    field = reinterpret_cast<T*>(reinterpret_cast<unsigned long>(field) +
-                                 reinterpret_cast<unsigned long>(base));
+    field = reinterpret_cast<T*>(reinterpret_cast<uaddr>(field) +
+                                 reinterpret_cast<uaddr>(base));
 }
 
 template <class T> static inline void RelocateOptional(T*& field, void* base) {
@@ -138,7 +138,7 @@ template <class T> static inline void RelocateOptional(T*& field, void* base) {
 }
 
 template <class T> static inline T* Offset(void* base, T* field) {
-    return reinterpret_cast<T*>(reinterpret_cast<u8*>(base) + reinterpret_cast<unsigned long>(field));
+    return reinterpret_cast<T*>(reinterpret_cast<u8*>(base) + reinterpret_cast<uaddr>(field));
 }
 
 GeoPalette* LoadGeoPalette(GeoPalette* palette) {

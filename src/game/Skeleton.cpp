@@ -30,14 +30,14 @@ u16* Skeleton::Attachments() {
 template <class T>
 static inline void FixOffset(Skeleton* base, T*& field) {
     if (field) {
-        field = reinterpret_cast<T*>(reinterpret_cast<unsigned long>(field) +
-                                     reinterpret_cast<unsigned long>(base));
+        field = reinterpret_cast<T*>(reinterpret_cast<uaddr>(field) +
+                                     reinterpret_cast<uaddr>(base));
     }
 }
 
 static inline void FixLink(Skeleton* base, SkeletonBone*& field) {
     if (field) {
-        field = reinterpret_cast<SkeletonBone*>(reinterpret_cast<u8*>(base) + reinterpret_cast<unsigned long>(field));
+        field = reinterpret_cast<SkeletonBone*>(reinterpret_cast<u8*>(base) + reinterpret_cast<uaddr>(field));
     }
 }
 
@@ -64,7 +64,7 @@ Skeleton* UnpackSkeleton(void* data) {
         bone = &table[i];
         if (bone->bind) {
             bone->bind = reinterpret_cast<MtxPtr>(reinterpret_cast<u8*>(header) +
-                                                  reinterpret_cast<unsigned long>(bone->bind));
+                                                  reinterpret_cast<uaddr>(bone->bind));
             // The destination overlaps the input pose. Copy all 52 bytes first.
             AnimationPose pose = *reinterpret_cast<AnimationPose*>(bone->bind);
             PoseMatrix(&pose, bone->bind);

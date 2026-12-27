@@ -241,7 +241,7 @@ DvdCallback* DvdFile::OnComplete(s32 result, DvdCommand command) {
 
 static void AlignTransfer(void** dest, s32* count, s32* position) {
     if (dest) {
-        void* aligned = reinterpret_cast<void*>((reinterpret_cast<unsigned long>(*dest) + 31) & ~31UL);
+        void* aligned = reinterpret_cast<void*>((reinterpret_cast<uaddr>(*dest) + 31) & ~uaddr(31));
         if (*dest != aligned) {
             *dest = aligned;
             *count -= 32;

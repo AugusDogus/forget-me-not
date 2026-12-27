@@ -15,21 +15,21 @@ void ObjectTreeData::Relocate() {
 // OQT child offsets are relative to the beginning of the file. Sparse
 // branches are valid, so each child must be checked individually.
 void ObjectNode::Relocate(u8* base) {
-    const unsigned long address = reinterpret_cast<unsigned long>(base);
+    const uaddr address = reinterpret_cast<uaddr>(base);
     if (children[0]) {
-        children[0] = reinterpret_cast<ObjectNode*>(reinterpret_cast<unsigned long>(children[0]) + address);
+        children[0] = reinterpret_cast<ObjectNode*>(reinterpret_cast<uaddr>(children[0]) + address);
         children[0]->Relocate(base);
     }
     if (children[1]) {
-        children[1] = reinterpret_cast<ObjectNode*>(reinterpret_cast<unsigned long>(children[1]) + address);
+        children[1] = reinterpret_cast<ObjectNode*>(reinterpret_cast<uaddr>(children[1]) + address);
         children[1]->Relocate(base);
     }
     if (children[2]) {
-        children[2] = reinterpret_cast<ObjectNode*>(reinterpret_cast<unsigned long>(children[2]) + address);
+        children[2] = reinterpret_cast<ObjectNode*>(reinterpret_cast<uaddr>(children[2]) + address);
         children[2]->Relocate(base);
     }
     if (children[3]) {
-        children[3] = reinterpret_cast<ObjectNode*>(reinterpret_cast<unsigned long>(children[3]) + address);
+        children[3] = reinterpret_cast<ObjectNode*>(reinterpret_cast<uaddr>(children[3]) + address);
         children[3]->Relocate(base);
     }
 }

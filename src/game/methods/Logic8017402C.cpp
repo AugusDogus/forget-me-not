@@ -1,3 +1,4 @@
+#include "game/Memory.h"
 #include "game/Directions.h"
 #include "game/Field.h"
 #include "game/FishingSession.h"
@@ -34,7 +35,7 @@ struct FishingEvent {
     virtual ~FishingEvent() {}
 };
 
-void* operator new(unsigned long size, void* storage);
+void* operator new(size_t size, void* storage);
 
 extern "C" {
 extern void* gRuntimeState;

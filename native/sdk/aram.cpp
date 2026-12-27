@@ -5,6 +5,7 @@
 #include <cstring>
 #include <deque>
 #include <stdexcept>
+#include <string>
 
 namespace {
 // AramCache reserves the top of the 16 MiB device, after the 16 KiB
@@ -48,8 +49,8 @@ u32 ARGetDMAStatus() {
     return 1;
 }
 
-void ARQPostRequest(ARQRequest* request, u32 owner, u32 type, u32 priority, unsigned long source,
-                    unsigned long destination, u32 length, ARQCallback callback) {
+void ARQPostRequest(ARQRequest* request, u32 owner, u32 type, u32 priority, uaddr source,
+                    uaddr destination, u32 length, ARQCallback callback) {
     const auto offset = type == ARQ_TO_ARAM ? destination : source;
     const auto buffer = type == ARQ_TO_ARAM ? source : destination;
     if (!request || type > ARQ_FROM_ARAM || priority > 1 || (length && !buffer) ||

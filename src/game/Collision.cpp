@@ -338,17 +338,17 @@ CollisionRecord* CollisionRecord::Fallback() {
 // relative to this node, including the offsets in an internal node.
 template <class T>
 void CollisionNode<T>::FixPointers(void* base) {
-    const unsigned long file = reinterpret_cast<unsigned long>(base);
-    const unsigned long local = reinterpret_cast<unsigned long>(this);
+    const uaddr file = reinterpret_cast<uaddr>(base);
+    const uaddr local = reinterpret_cast<uaddr>(this);
     if (children[0]) {
-        children[0] = reinterpret_cast<CollisionNode*>(reinterpret_cast<unsigned long>(children[0]) + file);
-        children[1] = reinterpret_cast<CollisionNode*>(reinterpret_cast<unsigned long>(children[1]) + file);
-        children[2] = reinterpret_cast<CollisionNode*>(reinterpret_cast<unsigned long>(children[2]) + file);
-        children[3] = reinterpret_cast<CollisionNode*>(reinterpret_cast<unsigned long>(children[3]) + file);
+        children[0] = reinterpret_cast<CollisionNode*>(reinterpret_cast<uaddr>(children[0]) + file);
+        children[1] = reinterpret_cast<CollisionNode*>(reinterpret_cast<uaddr>(children[1]) + file);
+        children[2] = reinterpret_cast<CollisionNode*>(reinterpret_cast<uaddr>(children[2]) + file);
+        children[3] = reinterpret_cast<CollisionNode*>(reinterpret_cast<uaddr>(children[3]) + file);
     }
-    faces = reinterpret_cast<u16*>(reinterpret_cast<unsigned long>(faces) + local);
-    vertices = reinterpret_cast<T*>(reinterpret_cast<unsigned long>(vertices) + local);
-    extraData = reinterpret_cast<void*>(reinterpret_cast<unsigned long>(extraData) + local);
+    faces = reinterpret_cast<u16*>(reinterpret_cast<uaddr>(faces) + local);
+    vertices = reinterpret_cast<T*>(reinterpret_cast<uaddr>(vertices) + local);
+    extraData = reinterpret_cast<void*>(reinterpret_cast<uaddr>(extraData) + local);
 }
 
 template <class T>

@@ -3,6 +3,7 @@
 
 // Section placement is handled by the host linker. Module startup still
 // walks the constructor list in the game's order.
+#undef __declspec
 #define __declspec(section)
 #define __fabs __builtin_fabs
 

@@ -34,8 +34,8 @@ AnimationBank* AnimationBank::Unpack() {
     clip->version = 0xFFFFFFFF;
     for (u32 i = 0; i < clip->count; ++i) {
         clip->sections[i].data = reinterpret_cast<u8*>(
-            reinterpret_cast<unsigned long>(clip->sections[i].data) +
-            reinterpret_cast<unsigned long>(this));
+            reinterpret_cast<uaddr>(clip->sections[i].data) +
+            reinterpret_cast<uaddr>(this));
     }
     return this;
 }

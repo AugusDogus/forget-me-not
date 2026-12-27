@@ -108,8 +108,8 @@ s32 HandleMiniFacilityTreeChoice(MiniObjectFacility* self, StateEvent*) {
         s32 i = static_cast<s32>(index) - 1;
         u32 previous = 0;
         // Only form a pointer after the reverse scan has checked the index.
-        unsigned long cursor =
-            reinterpret_cast<unsigned long>(facilityMenuTree) + i * sizeof(FacilityResource);
+        uaddr cursor =
+            reinterpret_cast<uaddr>(facilityMenuTree) + i * sizeof(FacilityResource);
         for (; i >= 0; --i, cursor -= sizeof(FacilityResource)) {
             const FacilityResource* entry = reinterpret_cast<const FacilityResource*>(cursor);
             if (entry->group == group) {

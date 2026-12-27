@@ -1,3 +1,4 @@
+#include "game/Memory.h"
 #include "game/Field.h"
 #include "game/RoomActors.h"
 
@@ -71,7 +72,7 @@ Class_802A92F8::Class_802A92F8(Resident* actor, const ActionArgs& args)
     : ResidentAction(30, actor), alternateAction(args.active != 0), alternateDialog(args.alternate != 0),
       index(0), state(0), next(*gClock) {}
 
-void* operator new(unsigned long, void*);
+void* operator new(size_t, void*);
 
 extern "C" ResidentAction* ConstructResidentSequenceAction(s32 type, void* storage, Resident* actor,
                                                            const ActionArgs& args) {

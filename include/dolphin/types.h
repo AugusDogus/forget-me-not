@@ -7,7 +7,7 @@ typedef signed long long s64;
 typedef unsigned char u8;
 typedef unsigned short u16;
 // CodeWarrior uses long for these types, which affects C++ name mangling.
-#if defined(__LP64__) || defined(_LP64)
+#if defined(AWL_HOST) || defined(__LP64__) || defined(_LP64)
 typedef signed int s32;
 typedef unsigned int u32;
 #else
@@ -17,9 +17,15 @@ typedef unsigned long u32;
 typedef unsigned long long u64;
 
 // Some command operands carry either an integer or an address. CodeWarrior
-// uses a 32-bit long. On the LP64 host these must hold the entire pointer.
+// uses a 32-bit long. Host pointers can be wider than long on Windows.
+#ifdef AWL_HOST
+typedef __INTPTR_TYPE__ saddr;
+typedef __UINTPTR_TYPE__ uaddr;
+#else
 typedef signed long saddr;
 typedef unsigned long uaddr;
+#endif
+
 #ifdef AWL_HOST
 #ifdef __cplusplus
 extern "C" {

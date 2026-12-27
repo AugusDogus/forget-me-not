@@ -1,7 +1,8 @@
+#include "game/Memory.h"
 #include "game/Random.h"
 #include "dolphin/mtx.h"
 
-void* operator new(unsigned long, void*);
+void* operator new(size_t, void*);
 
 extern "C" {
 extern u32 lbl_803484C8;

@@ -2,7 +2,7 @@
 #include "game/Debug.h"
 
 template <class T> static inline T* Relocate(TexturePalette* base, T* offset) {
-    return reinterpret_cast<T*>(reinterpret_cast<u8*>(base) + reinterpret_cast<unsigned long>(offset));
+    return reinterpret_cast<T*>(reinterpret_cast<u8*>(base) + reinterpret_cast<uaddr>(offset));
 }
 
 TexturePalette* TexturePalette::Unpack() {
@@ -15,7 +15,7 @@ TexturePalette* TexturePalette::Unpack() {
 
     version = 0xFFFFFFFF;
     entries = reinterpret_cast<TextureEntry*>(reinterpret_cast<u8*>(entries) +
-                                              reinterpret_cast<unsigned long>(this));
+                                              reinterpret_cast<uaddr>(this));
     for (u16 i = 0; i < count; ++i) {
         // Multiple entries can share an image or a color lookup table.
         if (entries[i].image) {

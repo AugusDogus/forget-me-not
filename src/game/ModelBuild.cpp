@@ -88,7 +88,7 @@ u32 ModelBytes(Skeleton* skeleton, GplResource* geometry) {
 
 void* CreateSkinnedModel(ActorModel** out, Skeleton* skeleton, GplResource* geometry, void* storage) {
     void* end = CreateModel(out, skeleton, geometry, storage);
-    storage = reinterpret_cast<void*>((reinterpret_cast<unsigned long>(end) + 31) & ~31UL);
+    storage = reinterpret_cast<void*>((reinterpret_cast<uaddr>(end) + 31) & ~uaddr(31));
     storage = (*out)->CopyVertices(storage);
     return storage;
 }

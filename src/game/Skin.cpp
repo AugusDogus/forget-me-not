@@ -2,8 +2,8 @@
 
 template <class T>
 static inline void Relocate(T*& field, void* base) {
-    field = reinterpret_cast<T*>(reinterpret_cast<unsigned long>(field) +
-                                 reinterpret_cast<unsigned long>(base));
+    field = reinterpret_cast<T*>(reinterpret_cast<uaddr>(field) +
+                                 reinterpret_cast<uaddr>(base));
 }
 
 SKNFile* LoadSkin(SKNFile* skin) {

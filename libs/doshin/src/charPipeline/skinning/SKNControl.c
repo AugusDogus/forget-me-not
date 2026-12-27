@@ -21,8 +21,8 @@ static inline void SKNLCAccTouchData(u8 buffer, s16 *source, u16 *indices, u8 *w
 
 static inline void SKNLC2Vecs16Norms16(ROMtx m0, ROMtx m1, u8 buffer, Ptr destination, u32 count, u8 offset, u32 size)
 {
-	SKN2Vecs16Norms16NoTouch(m0, m1, (u8 *)SKBuffers[buffer + 1], (s16 *)(offset + (unsigned long)SKBuffers[buffer]),
-	                        (s16 *)(offset + (unsigned long)SKBuffers[buffer]), count);
+	SKN2Vecs16Norms16NoTouch(m0, m1, (u8 *)SKBuffers[buffer + 1], (s16 *)(offset + (uaddr)SKBuffers[buffer]),
+	                        (s16 *)(offset + (uaddr)SKBuffers[buffer]), count);
 	LCStoreBlocks(destination, SKBuffers[buffer], size);
 }
 
@@ -35,7 +35,7 @@ static inline u32 SKNLC2TouchData(u8 buffer, void *data, u32 size)
 
 static inline void SKNLC1Vecs16Norms16(ROMtx m, Ptr destination, u32 count, u8 buffer, u8 offset, u32 size)
 {
-	SKN1Vecs16Norms16(m, (s16 *)(offset + (unsigned long)SKBuffers[buffer]), (s16 *)(offset + (unsigned long)SKBuffers[buffer]), count);
+	SKN1Vecs16Norms16(m, (s16 *)(offset + (uaddr)SKBuffers[buffer]), (s16 *)(offset + (uaddr)SKBuffers[buffer]), count);
 	LCStoreData(destination, SKBuffers[buffer], size);
 }
 
@@ -68,7 +68,7 @@ extern "C" void SKNFlushByIndex(const u16 *indices, u32 count, void *base);
 #endif
 
 // SKN files keep output offsets separate from the cached vertex data.
-#define SKN_OUTPUT(offset, base) ((Ptr)((unsigned long)(offset) + (unsigned long)(base)))
+#define SKN_OUTPUT(offset, base) ((Ptr)((uaddr)(offset) + (uaddr)(base)))
 
 void SKNIt(Mtx *matrices, SKNFile *file, Ptr vertices)
 {

@@ -6,15 +6,15 @@ MapEntryList* MapEntryList::Relocate(void* data) {
     if (list->marker == 0xFFFFFFFF) {
         return list;
     }
-    const unsigned long base = reinterpret_cast<unsigned long>(data);
+    const uaddr base = reinterpret_cast<uaddr>(data);
     MapEntry* entry;
     u32 i, j;
     list->marker = 0xFFFFFFFF;
     for (i = 0; i < list->count; ++i) {
-        list->entries[i] = reinterpret_cast<MapEntry*>(reinterpret_cast<unsigned long>(list->entries[i]) + base);
+        list->entries[i] = reinterpret_cast<MapEntry*>(reinterpret_cast<uaddr>(list->entries[i]) + base);
         entry = list->entries[i];
         for (j = 0; j < entry->count; ++j) {
-            entry->records[j] = reinterpret_cast<MapTrigger*>(reinterpret_cast<unsigned long>(entry->records[j]) + base);
+            entry->records[j] = reinterpret_cast<MapTrigger*>(reinterpret_cast<uaddr>(entry->records[j]) + base);
         }
     }
     return list;

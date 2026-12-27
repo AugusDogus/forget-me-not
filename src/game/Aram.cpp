@@ -124,7 +124,7 @@ inline void AramFile::StartRead(void* dest, u32 size, s32 pos) {
     busy = true;
     transfer.file = this;
     ARQPostRequest(&transfer.request, 0, ARQ_FROM_ARAM, 0, entry->start + pos,
-                   reinterpret_cast<unsigned long>(buffer), length, Complete);
+                   reinterpret_cast<uaddr>(buffer), length, Complete);
 }
 
 s32 AramFile::Read(void* dest, u32 size, s32 pos) {
@@ -153,7 +153,7 @@ bool AramFile::WriteAsync(void* src, u32 size, s32 pos) {
     offset = pos;
     busy = true;
     transfer.file = this;
-    ARQPostRequest(&transfer.request, 0, ARQ_TO_ARAM, 0, reinterpret_cast<unsigned long>(buffer),
+    ARQPostRequest(&transfer.request, 0, ARQ_TO_ARAM, 0, reinterpret_cast<uaddr>(buffer),
                    entry->start + pos, length, Complete);
     return true;
 }

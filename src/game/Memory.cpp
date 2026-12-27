@@ -6,10 +6,10 @@ void Memory::Initialize() {
     unsigned char* start = static_cast<unsigned char*>(OSGetArenaLo());
     unsigned char* end = static_cast<unsigned char*>(OSGetArenaHi());
 
-    const unsigned long mask = 31;
+    const uaddr mask = 31;
     unsigned char* lo = reinterpret_cast<unsigned char*>(
-        (reinterpret_cast<unsigned long>(start) + mask) & ~mask);
-    unsigned long size = (end - lo) & ~mask;
+        (reinterpret_cast<uaddr>(start) + mask) & ~mask);
+    uaddr size = (end - lo) & ~mask;
     unsigned char* hi = lo + size;
     OSSetArenaLo(hi);
     InitializeWithArena(lo, size, hi, size);

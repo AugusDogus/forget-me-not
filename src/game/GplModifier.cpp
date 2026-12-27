@@ -44,7 +44,7 @@ void CreateModifierSequence(ModifierSequence** out, GeoPalette* palette) {
     }
 
     // GPU command lists start on cache line boundaries after the CPU tables.
-    arena.cursor = reinterpret_cast<u8*>((reinterpret_cast<unsigned long>(arena.cursor) + 31) & ~31UL);
+    arena.cursor = reinterpret_cast<u8*>((reinterpret_cast<uaddr>(arena.cursor) + 31) & ~uaddr(31));
     for (u32 i = 0; i < (*out)->count; ++i) {
         GplSection* section = palette->entries[i].section;
         SectionModifiers* mods = &(*out)->sections[i];

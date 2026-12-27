@@ -1,3 +1,4 @@
+#include "game/Memory.h"
 #include "game/Directions.h"
 #include "game/Field.h"
 #include "game/FrameEvents.h"
@@ -10,7 +11,7 @@
 #include "game/SaveGame.h"
 #endif
 
-void* operator new(unsigned long, void*);
+void* operator new(size_t, void*);
 
 struct ActionPair {
     u8 first;

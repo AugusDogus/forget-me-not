@@ -11,8 +11,8 @@ struct ARQRequest {
     u32 owner;
     u32 type;
     u32 priority;
-    unsigned long source;
-    unsigned long destination;
+    uaddr source;
+    uaddr destination;
     u32 length;
     ARQCallback callback;
 };
@@ -20,7 +20,7 @@ struct ARQRequest {
 enum { ARQ_TO_ARAM = 0, ARQ_FROM_ARAM = 1 };
 
 extern "C" void ARQPostRequest(ARQRequest* request, u32 owner, u32 type, u32 priority,
-                               unsigned long source, unsigned long destination, u32 length,
+                               uaddr source, uaddr destination, u32 length,
                                ARQCallback callback);
 
 #endif

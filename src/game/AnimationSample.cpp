@@ -103,7 +103,7 @@ void AnimationSample::Scale(KeyStream* keys) {
     case 3: {
         u8* start = keys->firstControl + keys->vectorBytes;
         ReadValues(keys->type, keys->scale, start, out, 3);
-        u8* ease = reinterpret_cast<u8*>(reinterpret_cast<unsigned long>(start) + keys->vectorBytes + 2);
+        u8* ease = reinterpret_cast<u8*>(reinterpret_cast<uaddr>(start) + keys->vectorBytes + 2);
         ReadValues(easeType, easeScale, ease, &from, 1);
         ReadValues(keys->type, keys->scale, keys->secondControl, in, 3);
         ReadValues(easeType, easeScale, keys->secondControl + 2 * keys->vectorBytes, &to, 1);

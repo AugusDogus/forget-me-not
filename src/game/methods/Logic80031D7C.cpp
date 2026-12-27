@@ -36,7 +36,7 @@ static inline s32 SetPlayerFlag(u8 value) {
 #else
     Field<u8>(context, 0x3F0) = value;
 #endif
-    return static_cast<s32>(reinterpret_cast<long>(context));
+    return static_cast<s32>(reinterpret_cast<saddr>(context));
 }
 
 #ifdef AWL_HOST
