@@ -47,6 +47,27 @@ void checkStreamLevels() {
     awl::audio::stopDisc();
 }
 
+void checkDeviceDrift() {
+    // Feed 10 ms packets to a slow and a fast device. A queue reset would
+    // skip many steps of the ramp in one tick.
+    std::array<s16, 2 * 320> input;
+    std::array<s16, 2 * 324> output;
+    for (int pairs : {310, 324}) {
+        int previous = 0;
+        for (int tick = 1; tick <= 1500; ++tick) {
+            input.fill(tick * 8);
+            awl::audio::disc(input, 32000);
+            if (tick <= 3) continue; // Start with 30 ms in reserve.
+            check(awl::audio::readDisc(std::span(output).first(2 * pairs)) == pairs,
+                  "Clock drift exhausted the audio queue");
+            check(std::abs(output[0] - previous) < 24, "Clock drift skipped part of the audio");
+            previous = output[0];
+        }
+        check(previous > (1500 - 15) * 8, "Clock drift left the output more than 150 ms behind");
+        awl::audio::stopDisc();
+    }
+}
+
 void* unexpectedUpload(u32, u32) {
     check(false, "An empty sequence group requested samples");
     return nullptr;
@@ -223,5 +244,6 @@ int main() {
     checkSequences();
     checkReverb();
     checkStreamLevels();
+    checkDeviceDrift();
     sndQuit();
 }

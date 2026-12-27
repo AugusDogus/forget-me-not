@@ -16,15 +16,20 @@ float musicGain = 1.f;
 // SDL mixes these logical devices with MusyX and converts their rates. Submit
 // on the game thread without retaining pointers into the decoder queues.
 struct Output {
+    static constexpr float reserve = 0.025f;
     const char* name;
     SDL_AudioStream* stream{};
     u32 rate{};
+    float delay{reserve};
+    bool primed{};
     bool failed{};
 
     void stop() {
         if (stream) SDL_DestroyAudioStream(stream);
         stream = nullptr;
         rate = 0;
+        delay = reserve;
+        primed = false;
         failed = false;
     }
 
@@ -39,8 +44,9 @@ struct Output {
     }
 
     void updatePause() {
-        if (!stream || musyx::stats().output != musyx::Output::Device) return;
-        if (!(musyx::stats().paused ? SDL_PauseAudioStreamDevice(stream) : SDL_ResumeAudioStreamDevice(stream)))
+        const auto mixer = musyx::stats();
+        if (!primed || mixer.output != musyx::Output::Device) return;
+        if (!(mixer.paused ? SDL_PauseAudioStreamDevice(stream) : SDL_ResumeAudioStreamDevice(stream)))
             error();
     }
 
@@ -74,17 +80,32 @@ struct Output {
             if (!stream) return error();
             rate = frequency;
             updateGain();
-            updatePause();
             if (!stream) return;
         }
         const int queued = SDL_GetAudioStreamQueued(stream);
         if (queued < 0) return error();
-        // A delayed display can advance several frames in a burst. Drop
-        // stale sound before it falls more than a tenth of a second behind.
-        if (static_cast<u32>(queued) > rate * 2 * sizeof(s16) / 10 && !SDL_ClearAudioStream(stream))
-            return error();
+        // A delayed display can advance several frames in a burst. Only
+        // discard stale sound if more than 150 ms has accumulated.
+        const float waiting = queued / (rate * 2.f * sizeof(s16));
+        if (waiting > 0.15f) {
+            if (!SDL_ClearAudioStream(stream)) return error();
+            delay = reserve;
+        } else if (primed) {
+            // The device and VI run on separate clocks. Average over 250 ms
+            // to ignore individual hardware callbacks, then recover small
+            // differences gradually instead of skipping a chunk of audio.
+            const float duration = samples.size() / (rate * 2.f);
+            delay += (waiting - delay) * std::min(1.f, duration / 0.25f);
+            const float ratio = std::clamp(1.f + (delay - reserve) * 1.5f, 0.98f, 1.04f);
+            if (!SDL_SetAudioStreamFrequencyRatio(stream, ratio)) return error();
+        }
         if (!SDL_PutAudioStreamData(stream, samples.data(), static_cast<int>(samples.size_bytes())))
-            error();
+            return error();
+        // Start with one movie frame or two DVD fields in reserve.
+        if (!primed && waiting >= reserve) {
+            primed = true;
+            updatePause();
+        }
     }
 };
 
