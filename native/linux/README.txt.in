@@ -6,7 +6,9 @@ disc image of Harvest Moon: A Wonderful Life (GYWEE9). You can also put
 in a terminal. Use ./hmawl --choose-disc to switch images.
 
 Move with WASD or the left stick. Space confirms, Shift cancels and
-Enter presses Start. Use Esc or Back + Start for options. F11 toggles
+Enter presses Start. Use Esc or Back + Start for options. Under Display,
+choose widescreen, resolution, smooth motion, filtering and lighting.
+F9 compares original and enhanced graphics. F11 or Alt+Enter toggles
 fullscreen. Keep the three libwlp files and the lib directory in place.
 
 Save at the diary beside the bed. Both diary entries share GYWEE9.awlcard

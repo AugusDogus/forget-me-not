@@ -15,7 +15,7 @@ See the [native guide](../README.md) for controls and saves. Back up
 On Linux x86-64, install Clang and LLVM (including LLD, llvm-nm,
 llvm-cxxfilt, llvm-objcopy and llvm-strip), CMake 3.25 or newer, Ninja,
 GNU Make, Cargo, Python 3.10 or newer, pkg-config, wayland-scanner,
-awk, GNU tar, readelf and patchelf. From the repository root, run
+awk, patch, GNU tar, readelf and patchelf. From the repository root, run
 
 ```sh
 tools/package-linux --check "/path/to/Harvest Moon.iso"

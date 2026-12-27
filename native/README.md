@@ -42,7 +42,7 @@ Start at the repository root. The [portable Linux guide](linux/README.md)
 covers packaging. For a local development build, use the following steps.
 
 Install Clang and LLVM (including LLD, llvm-nm, llvm-cxxfilt and llvm-objcopy),
-CMake 3.25 or later, Ninja, Cargo, Python 3.10 or later, pkg-config and the
+CMake 3.25 or later, Ninja, Cargo, Python 3.10 or later, patch, pkg-config and the
 development packages for SDL3, libpng, libavcodec and libavutil.
 FFmpeg needs the THP, ADPCM THP and ADPCM DTK decoders.
 The first build downloads [Aurora](https://github.com/encounter/aurora), its
@@ -105,7 +105,8 @@ folder. The [diary converter](diary) moves both entries together. It reads
 the original and creates a new file. It never merges or replaces saves.
 
 The standalone converter needs Python 3.9 or newer and no extra packages.
-Run it from the folder containing `Forget-Me-Not-Diary.pyz`. To build the
+For the commands below, put `Forget-Me-Not-Diary.pyz` beside the launcher
+or Mac app and open a terminal in that folder. To build the
 converter from source, run `python3 -m native.diary.archive` in the checkout.
 It writes the file under `build/`. From the checkout you can also substitute
 `python3 -m native.diary` for `python3 Forget-Me-Not-Diary.pyz`.
@@ -189,7 +190,9 @@ keys operate both the D-pad and C stick.
 
 Press X to open the shortcut menu. Use A and D to move between items,
 Q and E to change categories, Space to take the item and Shift to put it away.
-F11 toggles fullscreen. Pass `--fullscreen` to start in fullscreen mode.
+F11 or Alt+Enter toggles fullscreen. Pass `--fullscreen` to start in
+fullscreen mode. Hiding or minimizing the window pauses live play and
+audio until you restore the window. A replay keeps running.
 
 ### Desktop options
 
@@ -199,9 +202,8 @@ navigate, Space or Enter to select and Esc to go back. On a controller use
 the D-pad or left stick, the south button to select and the east button to
 go back.
 
-- **Display** switches fullscreen and the aspect ratio. Choose 4:3, 16:9,
-  16:10 or 21:9. The camera widens while menus stay centered. For a replay,
-  pass `--aspect 16:9` or another supported ratio.
+- **Display** changes the picture and fullscreen mode. The camera widens
+  for other aspect ratios while menus stay centered.
 - **Sound** adjusts master volume, music, effects and rumble strength.
 - **Keyboard** and **Gamepad** reassign controls. Choosing an input that
   already has a binding swaps the two actions. The reset command restores
@@ -209,6 +211,25 @@ go back.
 
 Return to play to save changes. If the profile is read-only, the menu
 offers a retry or the option to keep changes for this session.
+
+| Display setting | Choices | Command line |
+| --- | --- | --- |
+| Aspect ratio | 4:3 (default), 16:9, 16:10 or 21:9 | `--aspect 16:9` |
+| Resolution | Auto fits the window. 1x through 4x fix the internal scale. | `--resolution auto` or `--resolution 2` |
+| Motion | Original or Smooth 60 fps | `--interpolate` |
+| Filtering | Original or anisotropic, up to 16x on suitable textures | `--filtering` |
+| Lighting | Original or per-pixel on lit 3D surfaces | `--pixel-lighting` |
+
+The last three settings start at Original. Smooth motion draws an extra
+picture between compatible 30 fps frames. It moves the camera, poses and
+water without advancing the clock or sampling input twice. It skips cuts,
+unchanged poses and late frames. Movies, menus and some effects retain
+their original timing. Lower the resolution if motion is uneven.
+
+During live play, press F9 to compare your picture with 1x and the original
+filtering and lighting. If you already use 1x or Auto with both effects off,
+F9 previews Auto with both effects on. Press it again or open options to
+restore your settings. An existing control bound to F9 takes precedence.
 
 ### Sell milk and order supplies
 
@@ -253,7 +274,9 @@ need the same initial card contents.
 To capture several frames in one replay, pass `--screenshots NEW_DIRECTORY`
 and `--capture-frames LIST`. List one positive frame number per line, in
 increasing order. Frame 1 produces `000001.png`. The launcher requires a
-new directory to protect earlier captures.
+new directory to protect earlier captures. With `--interpolate`, an extra
+picture drawn immediately before frame 1612 is named `001612.mid.png`.
+The numbered pictures and `--screenshot` always capture original game frames.
 
 Substitute `native/tests/barn.py` for `native/tests/opening.py` to start
 in the barn holding the first bottle of milk. Use `native/tests/hoe.py`
@@ -307,6 +330,9 @@ To test the playable build, add `-DBUILD_TESTING=ON` when configuring the
 repository root and run the same build and CTest commands with `build/linux`.
 The launcher replays render offscreen in this configuration. The smaller
 component tests still inspect the synchronous GX command stream.
+The `between` test compares original pictures and halfway poses. The
+`picture` test checks the logo and beach in four lighting and filtering
+combinations at twice the 16:9 resolution. Both check the gameplay trace.
 
 With `xvfb-run` present at configure time, the Linux renderer also registers
 `live_input`, `live_options` and `live_picker`. They use private X servers and

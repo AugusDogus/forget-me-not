@@ -29,7 +29,10 @@ Use your own US revision 0 disc image of Harvest Moon: A Wonderful Life
 Run hmawl.exe --choose-disc to select a different image.
 
 Double-click hmawl.exe. Use a gamepad or WASD to move, Space to confirm,
-Shift to cancel, Enter for Start, Esc for options and F11 for fullscreen.
+Shift to cancel and Enter for Start. Use Esc or Back + Start for options.
+Under Display, choose widescreen, resolution, smooth motion, filtering
+and lighting. F9 compares original and enhanced graphics. F11 or Alt+Enter
+toggles fullscreen.
 
 Save at the diary by the bed. Back up the file before updating the game.
 Both diary entries are in %APPDATA%\forget-me-not\GYWEE9.awlcard.

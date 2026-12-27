@@ -6,7 +6,7 @@ disc image (`GYWEE9`). The app contains no game data.
 ## Build on a Mac
 
 Use Xcode 16 or newer with its command line tools, CMake 3.25+, Ninja,
-LLVM (`llvm-cxxfilt`), Cargo and Python 3.10+. With Homebrew, run
+LLVM (`llvm-cxxfilt`), patch, Cargo and Python 3.10+. With Homebrew, run
 `brew install cmake ninja llvm rust python`. The first build downloads
 the graphics and audio dependencies. Run these commands from the repository
 root.
@@ -66,7 +66,7 @@ Metal, temporary cards and a private cache. The check requires
 ## Cross-compile from Linux
 
 Install Clang and LLVM (including LLD, `llvm-lipo`, `llvm-otool`,
-`llvm-strip` and `llvm-install-name-tool`), Make, CMake, Ninja, Cargo, Python and
+`llvm-strip` and `llvm-install-name-tool`), Make, CMake, Ninja, patch, Cargo, Python and
 [`rcodesign`](https://github.com/indygreg/apple-platform-rs/tree/main/apple-codesign).
 Point `SDKROOT` at your local macOS SDK.
 

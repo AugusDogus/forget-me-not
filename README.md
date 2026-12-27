@@ -32,7 +32,9 @@ Building locally on Linux with the [development packages](native/README.md#build
 build/linux/hmawl
 ```
 
-**Start a farm.** Use W and S or the left stick to select New Game. Space confirms, Shift cancels and WASD moves. Press X for the shortcut menu and Q or E to change categories. Press Esc or Back + Start for display, sound and [control settings](native/README.md#controls). F11 toggles fullscreen.
+**Start a farm.** Use W and S or the left stick to select New Game. Space confirms, Shift cancels and WASD moves. Press X for the shortcut menu and Q or E to change categories. Press Esc or Back + Start for display, sound and [control settings](native/README.md#controls).
+
+**Adjust the picture.** In [Display](native/README.md#desktop-options), choose widescreen, higher resolution, smoother motion up to 60 fps, texture filtering or per-pixel lighting. Press F9 to compare original and enhanced graphics. F11 or Alt+Enter toggles fullscreen. Minimizing the window pauses live play.
 
 **Save at the diary by the bed.** Creating a file when you start prepares the memory card. The first diary entry saves your progress. Choose Continue next time. Both entries share one [card file](native/README.md#saves-and-settings). Back it up before updating. You can [transfer a farm to or from Dolphin](native/README.md#transfer-a-farm-with-dolphin) with a GCI file.
 

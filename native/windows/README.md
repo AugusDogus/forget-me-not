@@ -12,7 +12,8 @@ image. The player checks the complete disc before starting.
 The ZIP contains no disc image or saves.
 
 Use a gamepad or the [keyboard controls](../README.md#controls).
-Press Esc for options and F11 for fullscreen. Save at the diary beside
+Press Esc for options, F9 to compare original and enhanced graphics and
+F11 or Alt+Enter for fullscreen. Save at the diary beside
 the bed. Both entries live in `%APPDATA%\forget-me-not\GYWEE9.awlcard`.
 Back up that file before changing versions.
 
