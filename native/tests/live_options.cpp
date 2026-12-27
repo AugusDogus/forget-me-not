@@ -38,14 +38,20 @@ void update() {
     if (GetFrameCount() < 1117) return; // Steady title screen, after the opening fade.
     constexpr std::array ratios{"4x3", "16x9", "16x10", "21x9"};
     constexpr auto back = SDL_SCANCODE_ESCAPE, ok = SDL_SCANCODE_RETURN, down = SDL_SCANCODE_DOWN;
+    constexpr auto up = SDL_SCANCODE_UP, left = SDL_SCANCODE_LEFT, right = SDL_SCANCODE_RIGHT;
     struct Shot {
         const char* name;
-        std::array<SDL_Scancode, 5> keys;
+        std::array<SDL_Scancode, 6> keys;
     };
     constexpr std::array shots{
         Shot{"title", {}},
         Shot{"home", {back}},
         Shot{"display", {ok, down}},
+        Shot{"resolution", {down, right, right}},
+        Shot{"motion", {down, right}},
+        Shot{"filtering", {down, right}},
+        // Restore the three changes before comparing the original paused scene.
+        Shot{"", {right, up, right, up, left, left}},
         Shot{"sound", {back, down, ok}},
         // The equals key needs a readable name in the disc font.
         Shot{"keyboard", {back, down, ok, ok, SDL_SCANCODE_EQUALS}},
@@ -54,19 +60,24 @@ void update() {
         // Reopen the menu before changing aspect so the scene freezes
         // at its original width. Resume to draw the next title at full width.
         Shot{"", {back, ok, down}},
-        Shot{"resize", {SDL_SCANCODE_RIGHT}},
+        Shot{"resize", {right}},
         Shot{"", {back, back}},
     };
     static unsigned step, paused;
     const auto ratio = step / shots.size();
     const auto frame = step++ % shots.size();
     if (ratio >= ratios.size()) {
-        send(SDL_EVENT_QUIT);
+        // Save all three enhancements in one event pump, including both Back presses.
+        if (frame == 0) {
+            for (auto key : {back, ok, down, down, right, right, down, ok, down, ok, back, back}) tap(key);
+        } else {
+            send(SDL_EVENT_QUIT);
+        }
         return;
     }
     const auto& shot = shots[frame];
     if (frame == 2) paused = GetFrameCount();
-    if (frame >= 2 && frame <= 6 && GetFrameCount() != paused) {
+    if (frame >= 2 && frame <= 10 && GetFrameCount() != paused) {
         std::fprintf(stderr, "Game time advanced inside options at %s/%s.\n", ratios[ratio], shot.name);
         std::_Exit(2);
     }

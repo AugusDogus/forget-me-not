@@ -24,6 +24,7 @@ private:
     enum class Page { Closed, Home, Display, Sound, Keyboard, Gamepad, Quit, SaveError, QuitError };
     enum class Command { Up, Down, Left, Right, Accept, Back };
     enum class Mode { Browse, Capture, Reset };
+    enum DisplayRow { Fullscreen, AspectRatio, Resolution, Motion, Filtering, DisplayCount };
 
     struct Destination {
         Page page;
@@ -39,7 +40,8 @@ private:
     void command(Command action);
     void reset();
     void close(bool save = true);
-    void applyDisplay(bool fullscreen, gx::Aspect aspect);
+    void adjustDisplay(int direction);
+    void applyDisplay(const Settings& next);
     void button(const SDL_GamepadButtonEvent& press);
     void key(const SDL_KeyboardEvent& press);
     void axis(const SDL_GamepadAxisEvent& motion);

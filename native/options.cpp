@@ -14,7 +14,7 @@ int Options::rows() const {
     switch (page) {
     case Page::Closed: return 0;
     case Page::Home: return destinations.size();
-    case Page::Display: return 4;
+    case Page::Display: return DisplayCount + 2;
     case Page::Sound: return 6;
     case Page::Keyboard: return settings.controls.keys.size() + 2;
     case Page::Gamepad: return settings.controls.buttons.size() + 2;
@@ -24,20 +24,44 @@ int Options::rows() const {
     }
 }
 
-void Options::applyDisplay(bool fullscreen, gx::Aspect aspect) {
+void Options::adjustDisplay(int direction) {
+    auto next = settings;
+    switch (row) {
+    case Fullscreen: next.fullscreen = !settings.fullscreen; break;
+    case AspectRatio: {
+        constexpr std::array shapes{gx::Aspect::Original, gx::Aspect::Wide,
+                                    gx::Aspect::Wide16x10, gx::Aspect::UltraWide};
+        const int index = std::find(shapes.begin(), shapes.end(), settings.aspect) - shapes.begin();
+        next.aspect = shapes[(index + direction + shapes.size()) % shapes.size()];
+        break;
+    }
+    case Resolution: next.resolution = (settings.resolution + 5 + direction) % 5; break;
+    case Motion: next.interpolate = !settings.interpolate; break;
+    case Filtering: next.filtering = !settings.filtering; break;
+    }
+    applyDisplay(next);
+}
+
+void Options::applyDisplay(const Settings& next) {
     // SDL pumps these events before starting the next GX frame. Apply each
     // change here, including a change and Back in the same batch of events.
-    if (settings.fullscreen != fullscreen) gx::setFullscreen(fullscreen);
-    if (settings.aspect != aspect) gx::setAspect(aspect);
-    settings.fullscreen = fullscreen;
-    settings.aspect = aspect;
+    auto apply = [](auto& current, auto value, auto set) {
+        if (current == value) return;
+        set(value);
+        current = value;
+    };
+    apply(settings.fullscreen, next.fullscreen, gx::setFullscreen);
+    apply(settings.aspect, next.aspect, gx::setAspect);
+    apply(settings.resolution, next.resolution, gx::setResolution);
+    apply(settings.interpolate, next.interpolate, gx::setInterpolation);
+    apply(settings.filtering, next.filtering, gx::setFiltering);
 }
 
 void Options::reset() {
     const Settings defaults;
     switch (page) {
     case Page::Display:
-        applyDisplay(defaults.fullscreen, defaults.aspect);
+        applyDisplay(defaults);
         break;
     case Page::Sound:
         settings.master = defaults.master;
@@ -115,14 +139,7 @@ void Options::command(Command action) {
     } else if (row < rows() - 2) {
         const int direction = action == Command::Left ? -1 : 1;
         if (page == Page::Display) {
-            if (!row) {
-                applyDisplay(!settings.fullscreen, settings.aspect);
-            } else {
-                constexpr std::array shapes{gx::Aspect::Original, gx::Aspect::Wide,
-                                            gx::Aspect::Wide16x10, gx::Aspect::UltraWide};
-                const int index = std::find(shapes.begin(), shapes.end(), settings.aspect) - shapes.begin();
-                applyDisplay(settings.fullscreen, shapes[(index + direction + shapes.size()) % shapes.size()]);
-            }
+            adjustDisplay(direction);
         } else if (page == Page::Sound) {
             int* levels[]{&settings.master, &settings.music, &settings.effects, &settings.controls.rumble};
             int& level = *levels[row];

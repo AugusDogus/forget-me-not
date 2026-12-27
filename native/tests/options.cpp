@@ -55,9 +55,24 @@ void displayAndSound() {
     draw(menu);
     key(menu, SDL_SCANCODE_DOWN);
     key(menu, SDL_SCANCODE_DOWN);
+    key(menu, SDL_SCANCODE_LEFT);
+    check(settings.resolution == 4, "Resolution did not wrap from Auto to 4x");
+    button(menu, SDL_GAMEPAD_BUTTON_DPAD_RIGHT);
+    check(settings.resolution == 0, "Resolution did not wrap from 4x to Auto");
+    key(menu, SDL_SCANCODE_RETURN);
+    check(settings.resolution == 1, "Confirm did not select the next render scale");
+    key(menu, SDL_SCANCODE_DOWN);
+    key(menu, SDL_SCANCODE_RIGHT);
+    check(settings.interpolate && !settings.filtering, "Motion changed the wrong display setting");
+    button(menu, SDL_GAMEPAD_BUTTON_DPAD_DOWN);
+    button(menu, SDL_GAMEPAD_BUTTON_SOUTH);
+    check(settings.interpolate && settings.filtering, "Gamepad confirm did not change filtering");
+    draw(menu);
+    key(menu, SDL_SCANCODE_DOWN);
     key(menu, SDL_SCANCODE_RETURN);
     key(menu, SDL_SCANCODE_ESCAPE);
-    check(settings.fullscreen, "Canceling Defaults changed the display settings");
+    check(settings.fullscreen && settings.aspect == gx::Aspect::Wide && settings.resolution == 1 &&
+              settings.interpolate && settings.filtering, "Canceling Defaults changed the display settings");
     key(menu, SDL_SCANCODE_RETURN);
     key(menu, SDL_SCANCODE_RETURN);
     check(settings == Settings{} && gx::display().width == 640, "Display defaults did not take effect");

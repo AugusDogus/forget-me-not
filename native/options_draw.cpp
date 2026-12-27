@@ -275,8 +275,16 @@ void Options::draw() const {
         } else if (i == count - 2) {
             label = "Defaults";
         } else if (page == Page::Display) {
-            label = i == 0 ? "Fullscreen" : "Aspect ratio";
-            value = i == 0 ? (settings.fullscreen ? "On" : "Off") : formatAspect(settings.aspect);
+            constexpr std::array names{"Fullscreen", "Aspect ratio", "Resolution", "Motion", "Filtering"};
+            static_assert(names.size() == DisplayCount);
+            label = names[i];
+            switch (i) {
+            case Fullscreen: value = settings.fullscreen ? "On" : "Off"; break;
+            case AspectRatio: value = formatAspect(settings.aspect); break;
+            case Resolution: value = settings.resolution ? std::to_string(settings.resolution) + "x" : "Auto"; break;
+            case Motion: value = settings.interpolate ? "Smooth 60 fps" : "Original"; break;
+            case Filtering: value = settings.filtering ? "Anisotropic" : "Original"; break;
+            }
         } else if (page == Page::Sound) {
             constexpr std::array names{"Master", "Music", "Effects", "Rumble"};
             const int levels[]{settings.master, settings.music, settings.effects, settings.controls.rumble};

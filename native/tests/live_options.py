@@ -31,7 +31,7 @@ def virtual_display(root: Path, xvfb: Path, command: list[str | Path], *, picker
         if not shutil.which(tool, path=path):
             skip(f"Install {tool} to run this check.")
     env = {key: os.environ[key] for key in ("LD_LIBRARY_PATH", "VK_DRIVER_FILES", "VK_ICD_FILENAMES",
-                                           "ASAN_OPTIONS", "UBSAN_OPTIONS") if key in os.environ}
+                                           "ASAN_OPTIONS", "UBSAN_OPTIONS", "LP_NUM_THREADS") if key in os.environ}
     for name in ("HOME", "XDG_RUNTIME_DIR", "XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_CONFIG_HOME", "TMPDIR"):
         directory = root / name
         directory.mkdir(mode=0o700)
@@ -52,6 +52,8 @@ def verify(root: Path) -> None:
         with Image.open(root / f"{ratio}-{name}.png") as source:
             if abs(source.height - source.width * 448 / width) > 1:
                 sys.exit(f"{ratio} {name} has the wrong proportions at {source.size}")
+            if name in ("resolution", "motion", "filtering") and source.size != (2 * width, 896):
+                sys.exit(f"{ratio} {name} lost the selected 2x resolution at {source.size}")
             return source.convert("RGB").resize((width, 448), Image.Resampling.NEAREST)
 
     def text(page: str, label: str, box: tuple[int, int, int, int], minimum: int, *, selected: bool = False) -> None:
@@ -69,7 +71,9 @@ def verify(root: Path) -> None:
     for index, (ratio, width) in enumerate(ratios):
         target = ratios[(index + 1) % len(ratios)][1]
         margin = (width - 640) // 2
-        full = {page: load(page, width) for page in ("title", "home", "display", "sound", "keyboard", "gamepad", "resumed")}
+        captures = ("title", "home", "display", "resolution", "motion", "filtering",
+                    "sound", "keyboard", "gamepad", "resumed")
+        full = {page: load(page, width) for page in captures}
         pages = {page: image.crop((margin, 0, margin + 640, 448)) for page, image in full.items()}
         for page in ("title", "resumed"):
             text(page, "title logo", (130, 50, 510, 211), 10000)
@@ -77,8 +81,9 @@ def verify(root: Path) -> None:
         text("home", "heading", (204, 80, 438, 116), 200)
         text("home", "hand cursor", (188, 122, 228, 160), 60)
         text("home", "navigation guide", (63, 333, 578, 364), 300)
-        for page, y in (("display", 190), ("sound", 125)):
-            text(page, "selected row", (100, y, 410, y + 32), 240, selected=True)
+        for page, y in (("display", 142), ("resolution", 174), ("motion", 206),
+                        ("filtering", 238), ("sound", 125)):
+            text(page, "selected row", (100, y, 325, y + 32), 240, selected=True)
             text(page, "current value", (421, y, 579, y + 32), 60, selected=True)
         for page in ("keyboard", "gamepad"):
             text(page, "heading", (220, 47, 424, 83), 240)
@@ -120,8 +125,9 @@ def main() -> None:
             for image in root.glob("*.png"):
                 shutil.copyfile(image, args.screenshots / image.name)
         settings = (root / "card/settings.ini").read_text().splitlines()
-        if "key_a = =" not in settings or "aspect = 4:3" not in settings:
-            sys.exit("Options did not save the keyboard binding and return to 4:3.")
+        for entry in ("key_a = =", "aspect = 4:3", "resolution = 2", "interpolate = on", "filtering = on"):
+            if entry not in settings:
+                sys.exit(f"Options did not save {entry!r}.")
         verify(root)
 
 
