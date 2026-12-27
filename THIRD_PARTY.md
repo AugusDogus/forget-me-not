@@ -30,7 +30,7 @@ The [startup routine](libs/pikmin2/src/Dolphin/os/__start.c) comes from Pikmin 2
 
 AxioDL's [MusyX](libs/musyx) supplies 367 matched PowerPC functions. The twelve C sources and two headers in [the DSP directory](libs/musyx/src/musyx/dsp) are unchanged from the revision above. The build compiles them in MusyX 2.0.0 link order and [embeds the result](src/sdk/musyx/DspSlave.s) in the main executable.
 
-The Linux port uses the same CC0 revision's [PC renderer](libs/musyx/include/musyx/pc.h) and [SDL3 output](libs/musyx/src/musyx/runtime/hw_pc_sdl.c) for sound effects, sequences, high-quality reverb and buffered streams. Local PC changes discard disabled debug arguments and use a promoted count for the variadic effect API. The [host build](native/sdk/musyx.cmake) renames overlapping entry points. The [SDK adapter](native/sdk/musyx.cpp) validates the game's archive sections, stores native listener records and passes refill requests to the game thread. All sound data comes from the user's disc at runtime.
+The native port uses the same CC0 revision's [PC renderer](libs/musyx/include/musyx/pc.h) and [SDL3 output](libs/musyx/src/musyx/runtime/hw_pc_sdl.c) for sound effects, sequences, high-quality reverb and buffered streams. Local PC changes discard disabled debug arguments and use a promoted count for the variadic effect API. The [host build](native/sdk/musyx.cmake) renames overlapping entry points. The [SDK adapter](native/sdk/musyx.cpp) validates the game's archive sections, stores native listener records and passes refill requests to the game thread. All sound data comes from the user's disc at runtime.
 
 The [memory card status layout](include/game/MemoryCards.h) follows the [Pikmin 2 SDK header](libs/pikmin2/include/Dolphin/card.h). Its [CARDGetStatus implementation](libs/pikmin2/src/Dolphin/card/CARDStat.c) explains the distinction between the stored comment address and the calculated banner offset at 0x3C.
 
@@ -50,9 +50,31 @@ The character pipeline in doshin-decomp informed the ACT skeleton layout. Its BÃ
 
 ## Native platform
 
-The Linux port follows the approach used for [Tak 2](https://github.com/AugusDogus/tak2). It compiles the recovered game and scene code with native pointers and replaces the console services underneath them. The [renderer configuration](native/aurora.cmake) pins [Aurora](https://github.com/encounter/aurora/tree/f77492f74b0a81895511220bafa6bdc7e8bb9734) (MIT) for GX rendering and window management. The [linker helper](native/tools/cw) uses [cwdemangle 1.0.0](https://github.com/encounter/cwdemangle) (MIT or Apache 2.0) to read CodeWarrior names.
+The native port follows the approach used for [Tak 2](https://github.com/AugusDogus/tak2). It compiles the recovered game and scene code with native pointers and replaces the console services underneath them. The [renderer configuration](native/aurora.cmake) pins [Aurora](https://github.com/encounter/aurora/tree/f77492f74b0a81895511220bafa6bdc7e8bb9734) (MIT) for GX rendering and window management. The [linker helper](native/tools/cw) uses [cwdemangle 1.0.0](https://github.com/encounter/cwdemangle) (MIT or Apache 2.0) to read CodeWarrior names.
 
-The port links the system copies of [SDL3](https://www.libsdl.org/) for controllers and sound output, [FFmpeg](https://ffmpeg.org/) for disc verification, THP video, movie audio and DVD audio (ADPCM DTK), and [libpng](http://www.libpng.org/pub/png/libpng.html) for frame captures. The [reference tools](native/reference) use [Dolphin](https://dolphin-emu.org/) to compare gameplay with the GameCube build.
+The port uses [SDL3](https://www.libsdl.org/) for controllers, file selection and audio, [FFmpeg](https://ffmpeg.org/) for disc verification and THP and DVD decoding, and [libpng](http://www.libpng.org/pub/png/libpng.html) for captures. Linux development builds use system packages. The Windows and macOS builds compile SDL 3.4.20 statically and bundle replaceable FFmpeg 9.0.3 libraries with the THP, ADPCM THP and ADPCM DTK decoders (LGPL-2.1 or later). The Linux archive uses the same small decoder build. The [reference tools](native/reference) use [Dolphin](https://dolphin-emu.org/) to compare gameplay with the GameCube build.
+
+[The packed image reader](native/disc_image.cpp) uses [nod v2.0.0-alpha.12](https://github.com/encounter/nod/tree/v2.0.0-alpha.12) ([MIT](native/nod-LICENSE)). The choice of library, its release checksums, the SDL disc picker and the packaging approach follow the Tak 2 port, Jibolba ([GPL-3.0](LICENSE)). The [MinGW patch](native/windows/dawn-mingw.patch) and [debugger header](native/windows/include/DXProgrammableCapture.h) adapt Jibolba's Dawn support. Windows builds [Dawn](https://github.com/encounter/dawn/tree/1155e0ed531126f33a1279afa029349651ca1c93) for LLVM-MinGW. The Mac app uses Dawn's Metal backend. Cross-built Mac apps include [LLVM compiler-rt](https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt) support for Darwin platform and processor checks. Packages include the corresponding notices.
+
+### fdlibm notices
+
+The [SunPro implementation](libs/fzero/src/e_pow.c) carries this notice.
+
+    Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+
+    Developed at SunPro, a Sun Microsystems, Inc. business.
+    Permission to use, copy, modify, and distribute this
+    software is freely granted, provided that this notice
+    is preserved.
+
+The [SunSoft implementation](libs/bfbb/src/s_atan.c) carries this notice.
+
+    Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+
+    Developed at SunSoft, a Sun Microsystems, Inc. business.
+    Permission to use, copy, modify, and distribute this
+    software is freely granted, provided that this notice
+    is preserved.
 
 ## Build and analysis
 
