@@ -9,6 +9,10 @@ static const volatile u32* const busClock = &__OSBusClock;
 static const volatile u32* const busClock = reinterpret_cast<const volatile u32*>(0x800000F8);
 #endif
 
+#ifdef AWL_HOST
+#include "wlp0/MiniScene.h"
+#include "wlp0/BoardDisplay.h"
+#else
 struct DisplayBox {
     virtual ~DisplayBox();
     u8 data[0x34];
@@ -42,7 +46,7 @@ struct TimerTask : Task {
     TimerDisplay* display;
     u8 tail[4];
 };
-
+#endif
 TimerTask::~TimerTask() {
     delete display;
 }
@@ -122,7 +126,9 @@ void PauseMinigameTimer(TimerTask* self) {
     UpdateColor(self);
 }
 
+#ifndef AWL_HOST
 extern StateEntry<TimerTask, 2> miniCommonTable0[];
+#endif
 
 s32 UpdateMinigameTimer(TimerTask* self, StateEvent*) {
     ReadTimer(self);
@@ -139,6 +145,46 @@ s32 UpdateMinigameTimer(TimerTask* self, StateEvent*) {
 }
 }
 
+#ifdef AWL_HOST
+extern "C" {
+void DrawAgcWindowIfVisible(AgcWindow*);
+s32 DrawOutlinedText(MessageLayout*, const u8*, u32, u32, u32);
+extern const f32 lbl_1_rodata_20[], lbl_1_rodata_28[];
+extern const u32 labelTransparent, labelBlack;
+s32 BeginMinigameTimerUpdate(MiniCommon*, StateEvent*);
+
+void ResetMinigameTimer(TimerTask* self) {
+    OSStopStopwatch(self->stopwatch);
+    OSResetStopwatch(self->stopwatch);
+    self->millis = 0.0f;
+    self->seconds = self->tenths = 0;
+    self->display->color = labelBlack;
+}
+
+void StartMinigameTimer(TimerTask* self) {
+    OSResetStopwatch(self->stopwatch);
+    OSStartStopwatch(self->stopwatch);
+}
+
+void FinishMinigameTimer(TimerTask* self) { self->display->color = labelBlack; }
+}
+
+s32 TimerTask::BeginUpdate(u32) { return BeginMinigameTimerUpdate(this, NULL); }
+
+s32 TimerTask::Draw(u32) {
+    DrawAgcWindowIfVisible(&display->frame);
+    MessageLayout text(3, display->color, labelTransparent, lbl_1_rodata_20[mode],
+                       lbl_1_rodata_28[mode], 1.0f, 0.0f);
+    // The message renderer consumes the original two-byte glyph codes in disc order.
+    u8 digits[14];
+    for (u32 i = 0; i < 7; ++i) {
+        digits[2 * i] = display->digits[i] >> 8;
+        digits[2 * i + 1] = display->digits[i] & 0xFF;
+    }
+    DrawOutlinedText(&text, digits, 0, 0, 0);
+    return 0;
+}
+#else
 struct TextBase {
     virtual ~TextBase() {}
 };
@@ -168,3 +214,4 @@ s32 DrawMinigameTimer(void* self) {
     return 0;
 }
 }
+#endif

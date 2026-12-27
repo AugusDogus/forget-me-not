@@ -9,6 +9,7 @@
 
 inline FacilityFlag::~FacilityFlag() {}
 
+#ifndef AWL_HOST
 struct BoardEntry;
 
 struct ConsoleBoard {
@@ -81,7 +82,7 @@ BoardDisplay::~BoardDisplay() {}
 BoardStack::~BoardStack() {}
 
 BoardTile::~BoardTile() {}
-
+#endif
 #ifndef AWL_HOST
 struct BoardMove : ListNode<BoardMove> {
     ~BoardMove();
@@ -134,6 +135,58 @@ struct BoardTask : Task, Singleton<BoardTask, &gBoardSearch> {
 BoardTask::~BoardTask() {}
 #endif
 
+#ifdef AWL_HOST
+#include "game/RoomObjects.h"
+#include "game/RuntimeState.h"
+#include "game/SoundPlayback.h"
+#include "sdk/boot.h"
+#include "wlp0/MiniCostume.h"
+#include "wlp0/MiniScene.h"
+#include "wlp0/states/SceneDrink.h"
+
+extern "C" {
+extern const Vec drinkPlayerPosition, drinkPartnerPosition;
+extern CameraPreset drinkCamera;
+s32 SetActorPosition(ItemGroup59*, const Vec*);
+s32 PushSoundArchiveGroup(void*, u16, void*);
+s32 EnterDrinkSceneState(SceneDrink*, s32);
+}
+
+SceneDrink::SceneDrink()
+    : Scene(9), state(8), step(0), opponent(gRuntimeState->field540), scores(),
+      variant(opponent == 14 ? 0 : opponent == 26 ? 1 : 2), mode(0),
+      musicReady(false), musicStarted(false) {
+    pieces = new ("SceneDrink.cpp", 225) RoomPieces;
+    room = new ("SceneDrink.cpp", 226) RoomObject;
+    room->Load(22);
+    FindRoomObjectById(pieces, 0xE1)->flags[RoomPiece::Visible].Clear();
+    gTasks->Register(room, 0xA000);
+
+    actors[0] = new ("SceneDrink.cpp", 242) DrinkPlayer(0);
+    actors[1] = new ("SceneDrink.cpp", 252) DrinkPlayer(variant + 1);
+    SetActorPosition(actors[0], &drinkPlayerPosition);
+    SetActorPosition(actors[1], &drinkPartnerPosition);
+    const Vec facing = {-1.0f, 0.0f, 0.0f};
+    for (u32 i = 0; i < 2; ++i) {
+        gTasks->Register(actors[i], 0x3801 + i);
+        actors[i]->direction = facing;
+    }
+
+    host = new ("SceneDrink.cpp", 276) DrinkGuide;
+    gTasks->Register(host, 0x3803);
+    camera = new ("SceneDrink.cpp", 286) MinigameView(drinkCamera);
+    gTasks->Register(camera, 0x3002);
+    timer = new ("SceneDrink.cpp", 297) TimerTask(60, 1);
+    gTasks->Register(timer, 0xD002);
+    wait = new ("SceneDrink.cpp", 301) WaitTask;
+    gTasks->Register(wait, 0xD003);
+    effects = AwlCreateWorldEffects();
+    overlay = new ("SceneDrink.cpp", 308) MiniTask;
+    gTasks->Register(overlay, 0xD004);
+    PushSoundArchiveGroup(AwlGetSoundArchives(gSoundManager), 0x13, NULL);
+    EnterDrinkSceneState(this, state);
+}
+#else
 struct DrinkSceneBase : VirtualPrefix<0x14> {
     DrinkSceneBase(s32 scene);
 
@@ -320,3 +373,4 @@ DrinkScene::DrinkScene() : DrinkSceneBase(9) {
     musicStarted = false;
     EnterDrinkSceneState(this, state);
 }
+#endif

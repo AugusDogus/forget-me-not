@@ -2,6 +2,26 @@
 #include "game/State.h"
 #include "wlp0/states/SceneBoard.h"
 
+#ifdef AWL_HOST
+#include "wlp0/BoardDisplay.h"
+
+static s32 UpdateBoardResults(SceneBoard* self, s32 overlay) {
+    if (self->step == 0) {
+        if (self->timer < 20) {
+            ++self->timer;
+        } else {
+            EnterBoardDisplayState(self->display, overlay);
+            ++self->step;
+        }
+    } else if (self->display->state == 0) {
+        self->Enter(13);
+    }
+    return 0;
+}
+
+extern "C" s32 UpdateBoardTimeout(SceneBoard* self) { return UpdateBoardResults(self, 4); }
+extern "C" s32 UpdateFullBoardResults(SceneBoard* self) { return UpdateBoardResults(self, 5); }
+#else
 extern "C" {
 void EnterBoardDisplayState(void*, s32);
 extern void* gBoardConsole;
@@ -58,3 +78,4 @@ s32 UpdateFullBoardResults(SceneBoard* self) {
     return 0;
 }
 }
+#endif

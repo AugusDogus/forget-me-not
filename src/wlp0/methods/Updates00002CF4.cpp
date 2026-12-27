@@ -1,5 +1,35 @@
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/SoundPlayback.h"
+#include "wlp0/MiniScene.h"
+#include "wlp0/states/ObjectSyoMini.h"
+#include "wlp0/states/SceneTomb.h"
+
+extern "C" {
+s32 EnterTombPlayerState(ObjectSyoMini*, s32);
+void sndSeqContinue(u32);
+void sndSeqPause(u32);
+
+void PauseTombGame(SceneTomb* self) {
+    self->overlay->active = true;
+    EnterMinigameTimerState(self->timer, 1);
+    EnterTombPlayerState(self->actor, 1);
+    PlaySoundEffect(gSoundManager, 0xFC, NULL);
+    SoundVoice* song = FindNextSongSequence(gSoundManager->voices, 0x12, NULL);
+    if (song) sndSeqPause(song->handle);
+    self->partner->enabled = true;
+}
+
+void ResumeTombGame(SceneTomb* self) {
+    self->overlay->active = false;
+    EnterMinigameTimerState(self->timer, 2);
+    SoundVoice* song = FindNextSongSequence(gSoundManager->voices, 0x12, NULL);
+    if (song) sndSeqContinue(song->handle);
+    self->partner->enabled = false;
+}
+}
+#else
 extern "C" {
 void EnterMinigameTimerState(s32, s32);
 void EnterTombPlayerState(s32, s32);
@@ -31,3 +61,4 @@ void ResumeTombGame(void* self) {
     Field<s8>((void*)value, 0x208) = 0;
 }
 }
+#endif

@@ -3,7 +3,13 @@
 
 #include "game/State.h"
 
+#ifdef AWL_HOST
+#include "game/Task.h"
+struct MiniCommon : Task {
+    s32 state;
+#else
 struct MiniCommon : StateObject<0x4C> {
+#endif
     s32 ResetMinigameTimer();
     s32 IgnoreIdleMinigameTimerEvent(StateEvent*);
     s32 PauseMinigameTimer();

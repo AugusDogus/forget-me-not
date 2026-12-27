@@ -3,6 +3,38 @@
 #include "game/Virtual.h"
 #include "wlp0/states/SceneDrink.h"
 
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/RoomObjects.h"
+#include "game/RoomPiece.h"
+#include "game/SoundPlayback.h"
+#include "sdk/boot.h"
+#include "wlp0/MiniCostume.h"
+#include "wlp0/MiniScene.h"
+
+extern "C" {
+u16 PopSoundArchiveGroup(void*);
+bool TryStartEventById(EventManager*, s32, s32, s32);
+s32 UpdateDrinkScene(SceneDrink*, StateEvent*);
+}
+
+SceneDrink::~SceneDrink() {
+    PopSoundArchiveGroup(AwlGetSoundArchives(gSoundManager));
+    AwlDestroyWorldEffects(effects);
+    delete pieces;
+    delete room;
+    delete actors[0];
+    delete actors[1];
+    delete host;
+    delete camera;
+    delete timer;
+    delete wait;
+    delete overlay;
+    TryStartEventById(gEventManager, 0x18A, 0, 0);
+}
+
+s32 SceneDrink::Leave() { return UpdateDrinkScene(this, NULL); }
+#else
 struct DrinkSceneBase : VirtualPrefix<0x14> {
     virtual ~DrinkSceneBase() {}
     virtual s32 Update(StateEvent* event);
@@ -61,6 +93,7 @@ DrinkScene::~DrinkScene() {
     delete overlay;
     TryStartEventById(gEventManager, 0x18A, 0, 0);
 }
+#endif
 
 extern "C" {
 void PollDrinkMusicReady(SceneDrink*);

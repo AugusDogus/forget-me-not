@@ -1,5 +1,17 @@
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "wlp0/BoardDisplay.h"
+extern "C" s32 BlinkBoardPauseOverlay(BoardPlay* self) {
+    if (self->timer < 20) {
+        ++self->timer;
+    } else {
+        self->timer = 0;
+        self->overlay.enabled = !self->overlay.enabled;
+    }
+    return 0;
+}
+#else
 extern "C" {
 s32 BlinkBoardPauseOverlay(void* self) {
     u32 value;
@@ -14,3 +26,4 @@ s32 BlinkBoardPauseOverlay(void* self) {
     return 0;
 }
 }
+#endif

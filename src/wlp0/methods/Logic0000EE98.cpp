@@ -1,6 +1,19 @@
 #include "game/ActorModel.h"
 #include "wlp0/states/ObjectSyoDrink.h"
 
+#ifdef AWL_HOST
+#include "wlp0/MiniCostume.h"
+typedef DrinkPlayer DrinkAction;
+
+extern "C" {
+u8 IsCurrentMotionFinished(const MotionSequence*);
+void SetMotionSequenceWithObject(MotionSequence*, const MotionStep*, GplInstance*);
+void UpdateMotionSequence(MotionSequence*);
+void AdvanceCharacterFaceAnimation(MiniFace*);
+}
+
+void DrinkPlayer::Enter(s32 next) {
+#else
 extern "C" {
 extern const void* drinkMotionSequences[4];
 bool IsCurrentMotionFinished(void*);
@@ -23,15 +36,23 @@ struct DrinkAction : ObjectSyoDrink {
     u32 ticks, pause;
 
     void Enter(s32 next) {
+#endif
         previous = state;
         state = next;
         (this->*objectSyoDrinkTable0[state].enter)();
     }
 
+#ifdef AWL_HOST
+void DrinkPlayer::UpdateAngle(bool raise) {
+        if (IsCurrentMotionFinished(&motion)) {
+            SetMotionSequenceWithObject(&motion, drinkMotionSequences[1], item);
+        }
+#else
     void UpdateAngle(bool raise) {
         if (IsCurrentMotionFinished(motion)) {
             SetMotionSequenceWithObject(motion, drinkMotionSequences[1], item);
         }
+#endif
         if (ticks < 6) {
             if (raise) {
                 angle += step;
@@ -42,7 +63,12 @@ struct DrinkAction : ObjectSyoDrink {
         }
     }
 
+#ifdef AWL_HOST
+void DrinkPlayer::Correct(u32 joint, f32 x) {
+        ActorModel* model = costume.model;
+#else
     void Correct(u32 joint, f32 x) {
+#endif
         AnimationPose pose;
         Mtx matrix;
         pose.flags = 0;
@@ -51,15 +77,25 @@ struct DrinkAction : ObjectSyoDrink {
         model->SetCorrection(matrix, joint);
     }
 
+#ifdef AWL_HOST
+void DrinkPlayer::Apply(f32 lower, f32 upper) {
+        UpdateMotionSequence(&motion);
+        AdvanceCharacterFaceAnimation(&face);
+#else
     void Apply(f32 lower, f32 upper) {
         UpdateMotionSequence(motion);
         AdvanceCharacterFaceAnimation(face);
+#endif
         Correct(18, -upper);
         Correct(22, lower);
         Correct(33, lower);
     }
 
+#ifdef AWL_HOST
+void DrinkPlayer::ReturnTo(s32 next) {
+#else
     void ReturnTo(s32 next) {
+#endif
         UpdateAngle(false);
         if (stage || frame) {
             if (!frame) {
@@ -80,7 +116,9 @@ struct DrinkAction : ObjectSyoDrink {
             Enter(next);
         }
     }
+#ifndef AWL_HOST
 };
+#endif
 
 extern "C" {
 s32 UpdateDrinkPlayerTilt(DrinkAction* self, StateEvent*) {

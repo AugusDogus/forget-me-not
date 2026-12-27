@@ -3,6 +3,10 @@
 #include "wlp0/BoardSearch.h"
 #include "wlp0/states/MiniStates8037A77C.h"
 
+#ifdef AWL_HOST
+#include "game/SoundPlayback.h"
+#include "wlp0/BoardDisplay.h"
+#else
 struct BoardControl : Task {
     BoardControl(bool variant);
     ~BoardControl();
@@ -10,7 +14,7 @@ struct BoardControl : Task {
     s32 Draw(u32) { return 0; }
     u8 data[0x18];
 };
-
+#endif
 struct TutorialMove {
     bool first;
     s32 board;
@@ -23,8 +27,10 @@ struct BoardLocation {
 };
 
 extern "C" {
+#ifndef AWL_HOST
 extern u8* gBoardConsole;
 extern void* gSoundManager;
+#endif
 extern const TutorialMove lbl_1_rodata_618[16] = {
     {true, 0, 3},  {false, 1, 4}, {true, 1, 5},  {false, 0, 7},
     {true, 2, 4},  {false, 2, 4}, {false, 0, 8}, {true, 0, 4},
@@ -35,6 +41,103 @@ extern const BoardLocation lbl_1_rodata_6E4[5] = {
     {8, 2}, {0, 1}, {1, 1}, {7, 1}, {9, 1},
 };
 
+#ifdef AWL_HOST
+bool IsMinigameDialoguePaused();
+bool IsMinigameDialogueIdle();
+void ResumePausedMinigameDialogue();
+u8 StopAllSoundEffects(SoundControl*);
+
+void UpdateBoardTutorialDialogue(BoardTutorial* self) {
+    if (IsMinigameDialoguePaused()) {
+        ResumePausedMinigameDialogue();
+        gBoardConsole->SetTurn(3);
+    }
+    if (IsMinigameDialogueIdle()) {
+        ++self->dialogue;
+        self->Enter(BoardTutorial::Dialogue);
+    }
+}
+
+static void AdvanceMove(BoardTutorial* self) {
+    if (self->move < 3 || (self->move >= 6 && self->move < 14)) {
+        ++self->move;
+        self->Enter(BoardTutorial::ShowCursor);
+    } else {
+        UpdateBoardTutorialDialogue(self);
+    }
+}
+
+void ShowBoardTutorialPlayerCursor(BoardTutorial* self) {
+    self->frames = 0;
+    const bool first = lbl_1_rodata_618[self->move].first;
+    gBoardConsole->SetTurn(first ? 1 : 2);
+    gBoardConsole->cursor.enabled = true;
+    SetBoardCursorPlayer(&gBoardConsole->cursor, first);
+}
+
+void MoveBoardTutorialCursorToEdge(BoardTutorial* self) {
+    const TutorialMove& move = lbl_1_rodata_618[self->move];
+    // Tutorial indices count playable edges, excluding the holes in each row.
+    s32 index = 0;
+    for (s32 i = 0; i < 37; ++i) {
+        BoardEdge* edge = GetBoardEdge(gBoardGame, move.board, i);
+        if (edge && index++ == move.index) {
+            gBoardConsole->target = edge;
+            EnterBoardDisplayState(gBoardConsole, 7);
+            return;
+        }
+    }
+}
+
+s32 FinishBoardTutorialCursorMove(BoardTutorial* self, StateEvent*) {
+    if (gBoardConsole->state == 0) {
+        if (self->move == 4) UpdateBoardTutorialDialogue(self);
+        else self->Enter(BoardTutorial::PlayMove);
+    }
+    return 0;
+}
+
+void PlayBoardTutorialMove(BoardTutorial* self) {
+    const s32 result = PlayBoardMove(gBoardGame, gBoardConsole->selected,
+                                     gBoardConsole->cursor.player == 0);
+    self->moveAccepted = result != -1;
+    if (self->moveAccepted) {
+        PlaySoundEffect(gSoundManager, 3, NULL);
+        gBoardConsole->SetTurn(0);
+        if (result == 1) {
+            EnterBoardDisplayState(gBoardConsole, 6);
+            PlaySoundEffect(gSoundManager, 0xFB, NULL);
+        }
+    } else {
+        self->frames = 0;
+        StopAllSoundEffects(gSoundManager->voices);
+        PlaySoundEffect(gSoundManager, 0x12A, NULL);
+    }
+}
+
+s32 AdvanceBoardTutorialMove(BoardTutorial* self, StateEvent*) {
+    if (self->moveAccepted) {
+        if (gBoardConsole->state == 0) AdvanceMove(self);
+    } else {
+        if (self->frames > 30) {
+            AdvanceMove(self);
+        } else if (self->frames == 30 || self->frames == 15) {
+            StopAllSoundEffects(gSoundManager->voices);
+            if (self->frames == 15) PlaySoundEffect(gSoundManager, 0x12A, NULL);
+        }
+        ++self->frames;
+    }
+    return 0;
+}
+
+void StartBoardTutorialCellFlash(BoardTutorial* self) {
+    const BoardLocation& cell = lbl_1_rodata_6E4[self->cell];
+    gBoardConsole->index = cell.x;
+    gBoardConsole->count = cell.y;
+    EnterBoardDisplayState(gBoardConsole, 8);
+}
+}
+#else
 s32 EnterBoardControlState(BoardControl*, s32);
 void ResumePausedMinigameDialogue();
 bool IsMinigameDialoguePaused();
@@ -215,3 +318,4 @@ void StartBoardTutorialCellFlash(MiniStates8037A77C* self) {
     EnterBoardDisplayState(display, 8);
 }
 }
+#endif

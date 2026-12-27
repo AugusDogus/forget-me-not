@@ -1,5 +1,33 @@
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "wlp0/BoardDisplay.h"
+extern "C" {
+extern u8* boardAgcBuffer;
+extern TexturePalette* boardTexturePalette;
+void CloseDisplayTexturePalette(TexturePalette**);
+void InitializeBoardCellLayout(BoardCell*);
+
+void FreeBoardGraphics() {
+    CloseDisplayTexturePalette(&boardTexturePalette);
+    delete[] boardAgcBuffer;
+    boardTexturePalette = NULL;
+    boardAgcBuffer = NULL;
+}
+
+void ResetBoardGrid(BoardGrid* self) {
+    InitializeBoardCellLayout(self->tiles);
+    self->visible = true;
+}
+
+void ShowBoardPauseOverlay(BoardPlay* self) {
+    self->SetTurn(0);
+    self->panel.enabled = false;
+    self->grid.visible = false;
+    self->ShowOverlay(0);
+}
+}
+#else
 extern "C" {
 void __dla__FPv(s32);
 void InitializeBoardCellLayout(void*);
@@ -39,3 +67,4 @@ void ShowBoardPauseOverlay(u8* self) {
     Field<s32>(self, 0x58) = 0;
 }
 }
+#endif

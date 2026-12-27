@@ -2,6 +2,25 @@
 #include "wlp0/states/MiniStates8037A77C.h"
 #include "wlp0/BoardSearch.h"
 
+#ifdef AWL_HOST
+#include "wlp0/BoardDisplay.h"
+
+extern "C" {
+void UpdateBoardTutorialDialogue(BoardTutorial*);
+
+s32 AdvanceBoardTutorialCellFlashes(BoardTutorial* self, StateEvent*) {
+    if (gBoardConsole->state == 0) {
+        if (self->cell == 0 || self->cell == 4) {
+            UpdateBoardTutorialDialogue(self);
+        } else {
+            ++self->cell;
+            self->Enter(BoardTutorial::FlashCell);
+        }
+    }
+    return 0;
+}
+}
+#else
 extern "C" {
 void ResumePausedMinigameDialogue();
 bool IsMinigameDialoguePaused();
@@ -46,7 +65,7 @@ s32 AdvanceBoardTutorialCellFlashes(MiniStates8037A77C* self, StateEvent*) {
     return 0;
 }
 }
-
+#endif
 extern "C" {
 u8 lbl_1_data_2128[18] = {1, 1, 2, 2, 4, 4, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4};
 void* memset(void*, int, u32);

@@ -69,6 +69,10 @@ BoardSearch::BoardSearch()
 // Allocate and destroy the full native pools in the TU that defines them.
 BoardSearch::~BoardSearch() {}
 
+BoardEdge* CompletedBoardSearch() {
+    return gBoardSearch->state == 0 ? gBoardSearch->selected : NULL;
+}
+
 Task* CreateBoardSearchTask() {
     return new ("SceneBoard.cpp", 267) BoardSearch;
 }

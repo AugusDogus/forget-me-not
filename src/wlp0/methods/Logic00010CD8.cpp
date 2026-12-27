@@ -4,6 +4,11 @@ struct ScorePosition {
     f32 x, y;
 };
 
+#ifdef AWL_HOST
+#include "wlp0/BoardDisplay.h"
+typedef MessageLayout ScoreText;
+typedef BoardScore ScorePanel;
+#else
 struct ScoreText {
     virtual ~ScoreText();
     Vec origin, position;
@@ -34,7 +39,7 @@ struct ScorePanel {
     u8 points[2];
     u8 seconds[2];
 };
-
+#endif
 extern "C" {
 extern const ScorePosition boardScorePositions[2] = {{-300.0f, -208.0f}, {120.0f, -208.0f}};
 extern const u32 labelBlack;

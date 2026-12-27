@@ -3,6 +3,19 @@
 #include "wlp0/states/MiniStates8037A77C.h"
 #include "wlp0/BoardSearch.h"
 
+#ifdef AWL_HOST
+#include "wlp0/BoardDisplay.h"
+
+BoardTutorial::BoardTutorial(bool first)
+    : move(0), dialogue(0), cell(0), frames(0), moveAccepted(true), playerFirst(first) {
+    ResetBoardGame(gBoardGame);
+    Enter(Idle);
+}
+
+s32 BoardTutorial::BeginUpdate(u32) {
+    return (this->*miniStates8037A77CTable[state].handlers[0])(NULL);
+}
+#else
 struct BoardTutorial : MiniStates8037A77C {
     enum State { Idle, Start, Dialogue, ShowCursor, MoveCursor, PlayMove, FlashCell };
     enum { FinalDialogue = 8 };
@@ -18,11 +31,14 @@ struct BoardTutorial : MiniStates8037A77C {
         return (this->*miniStates8037A77CTable[state].enter)();
     }
 };
+#endif
 
 extern "C" {
 bool IsMinigameDialogueIdle();
 bool IsMinigameDialoguePaused();
+#ifndef AWL_HOST
 extern void* gBoardConsole;
+#endif
 
 s32 EnterBoardControlState(MiniStates8037A77C* self, s32 state) {
     self->state = state;
@@ -58,7 +74,11 @@ static inline void AdvanceTutorialStep(BoardTutorial* self) {
         break;
     case 1:
         self->move = 4;
+#ifdef AWL_HOST
+        gBoardConsole->fast = true;
+#else
         Field<bool>(gBoardConsole, 0x72) = true;
+#endif
         self->Enter(BoardTutorial::ShowCursor);
         break;
     case 2:
@@ -80,7 +100,11 @@ static inline void AdvanceTutorialStep(BoardTutorial* self) {
         FlashTutorialCell(self, 1);
         break;
     case BoardTutorial::FinalDialogue:
+#ifdef AWL_HOST
+        gBoardConsole->fast = false;
+#else
         Field<bool>(gBoardConsole, 0x72) = false;
+#endif
         self->Enter(BoardTutorial::Idle);
         break;
     }

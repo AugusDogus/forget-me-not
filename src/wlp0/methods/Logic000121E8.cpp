@@ -2,6 +2,47 @@
 #include "dolphin/types.h"
 #include "game/Agc.h"
 
+#ifdef AWL_HOST
+#include "wlp0/BoardDisplay.h"
+
+extern "C" {
+extern const u32 labelRed;
+BoardKey boardOverlayKeys[4] = {
+    {0, 28, false}, {0, 29, false}, {0, 30, false}, {0, 31, false},
+};
+
+void SetBoardCursorPosition(BoardPlay* self, const BoardCursorPosition* point) {
+    self->cursor.group.position.x = self->cursor.animation.position.x = point->x;
+    self->cursor.group.position.y = self->cursor.animation.position.y = point->y;
+}
+
+void SetBoardPlayerTime(BoardPlay* self, bool first, u8 value) {
+    const s32 player = first ? 0 : 1;
+    self->score.seconds[player] = value;
+    if (value < 10) self->score.color[player] = labelRed;
+}
+
+u8 GetBoardPlayerTime(const BoardPlay* self, bool first) {
+    return self->score.seconds[first ? 0 : 1];
+}
+
+u8 GetBoardPlayerScore(const BoardPlay* self, bool first) {
+    return self->score.points[first ? 0 : 1];
+}
+
+void ShowBoardStartOverlay(BoardPlay* self) { self->ShowOverlay(1); }
+void ShowBoardTimeoutOverlay(BoardPlay* self) { self->ShowOverlay(2); }
+void ShowBoardCompletionOverlay(BoardPlay* self) { self->ShowOverlay(3); }
+}
+
+void BoardPlay::ShowOverlay(u32 index) {
+    overlay.key = &boardOverlayKeys[index];
+    overlay.group.Select(overlay.key->root, overlay.key->group);
+    overlay.animation.Select(overlay.key->root);
+    overlay.enabled = true;
+    timer = 0;
+}
+#else
 static inline void SetPosition(f32* out, f32 x, f32 y) {
     out[0] = x;
     out[1] = y;
@@ -71,3 +112,4 @@ void ShowBoardCompletionOverlay(void* self) {
     SelectAnimation(self, &boardOverlayKeys[3]);
 }
 }
+#endif

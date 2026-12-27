@@ -9,9 +9,7 @@
 #include "game/Virtual.h"
 
 // Dolphin stores the bus clock frequency in low memory.
-#ifdef AWL_HOST
-static const volatile u32* const busClock = &__OSBusClock;
-#else
+#ifndef AWL_HOST
 static const volatile u32* const busClock = reinterpret_cast<const volatile u32*>(0x800000F8);
 #endif
 
@@ -24,6 +22,10 @@ extern void* gSoundManager;
 extern void* gMapSoundListener;
 extern SceneController* gSceneController;
 
+#ifdef AWL_HOST
+bool IsEventMasterVolumeFading(const void*);
+static inline bool Fading() { return IsEventMasterVolumeFading(gSoundManager); }
+#else
 static inline bool Fading() {
     bool fading = true;
     void* audio = Field<void*>(gSoundManager, 0x4C);
@@ -35,7 +37,7 @@ static inline bool Fading() {
     }
     return fading;
 }
-
+#endif
 s32 WaitForTombFadeIn(SceneTomb* self, StateEvent*) {
     if (!gScreenEffects->fade.IsFading() && !Fading()) {
         self->state = 0;
@@ -46,9 +48,13 @@ s32 WaitForTombFadeIn(SceneTomb* self, StateEvent*) {
 
 s32 UpdateBoardFadeIn(SceneBoard* self, StateEvent*) {
     if (!gScreenEffects->fade.IsFading() && !Fading()) {
+#ifdef AWL_HOST
+        self->Enter(0);
+#else
         self->state = 0;
         (self->*sceneBoardTable[self->state].enter)();
         Field<s32>(self, 0x1C) = self->state;
+#endif
     }
     return 0;
 }
@@ -79,6 +85,17 @@ struct BoardOverlay : Task {
 
 BoardOverlay::~BoardOverlay() {}
 
+#ifdef AWL_HOST
+#include "wlp0/MiniScene.h"
+#include "game/RuntimeState.h"
+#include "sdk/boot.h"
+#include "wlp0/BoardDisplay.h"
+#include "wlp0/BoardSearch.h"
+#include "wlp0/states/MiniStates8036F410.h"
+#include "wlp0/states/MiniStates8037A77C.h"
+
+Task* CreateBoardSearchTask();
+#else
 struct BoardSceneBase : VirtualPrefix<0x14> {
     BoardSceneBase(s32 scene);
 
@@ -102,16 +119,11 @@ struct BoardPlayer : PlayerBase, Task {
     u8 reserved[0x17];
 };
 
-#ifdef AWL_HOST
-#include "wlp0/BoardSearch.h"
-typedef Board BoardGame;
-#else
 struct BoardGame {
     BoardGame();
     ~BoardGame();
     u8 data[0x2A60];
 };
-#endif
 
 struct BoardDisplay : Task {
     BoardDisplay(bool variant);
@@ -129,17 +141,12 @@ struct BoardControl : Task {
     u8 data[0x18];
 };
 
-#ifdef AWL_HOST
-typedef Task BoardTask;
-Task* CreateBoardSearchTask();
-#else
 struct BoardTask : Task {
     BoardTask();
     ~BoardTask();
     s32 BeginUpdate(u32);
     u8 data[0xD7D6C];
 };
-#endif
 
 struct BoardCameraBase : VirtualPrefix<0xB4>, Task {
     BoardCameraBase();
@@ -175,8 +182,17 @@ struct BoardScene : BoardSceneBase {
     bool musicReady;
     bool musicStarted;
 };
-
+#endif
 extern "C" {
+#ifdef AWL_HOST
+s32 SetActorPosition(ItemGroup59*, const Vec*);
+void LoadBoardGraphics();
+void InitializeBoardGraph();
+void FreeBoardGraphics();
+s32 PushSoundArchiveGroup(void*, u16, void*);
+u16 PopSoundArchiveGroup(void*);
+void ResetBoardDisplay(BoardPlay*);
+#else
 void SetActorPosition(void*, const Vec*);
 void LoadBoardGraphics();
 void InitializeBoardGraph();
@@ -187,6 +203,7 @@ s32 EnterBoardSceneState(BoardScene*, s32);
 void FreeBoardGraphics();
 void PopSoundArchiveGroup(void*);
 extern void* gRuntimeState;
+#endif
 extern const Vec lbl_1_rodata_E8 = {-2.1f, -1.5f, 0.0f};
 extern const Vec lbl_1_rodata_F4 = {2.1f, -1.5f, 0.0f};
 extern const Vec lbl_1_rodata_100 = {2.1f, 0.0f, 12.0f};
@@ -194,6 +211,56 @@ extern const Vec lbl_1_rodata_10C = {-2.1f, 0.0f, 12.0f};
 extern const CameraPreset lbl_1_data_680;
 }
 
+#ifdef AWL_HOST
+SceneBoard::SceneBoard()
+    : Scene(8), state(3), previous(3), resume(0), opponent(gRuntimeState->field540),
+      step(0), timer(0), playerFirst(opponent == 0x17), musicReady(false), musicStarted(false) {
+    overlay = new ("SceneBoard.cpp", 201) BoardOverlay;
+    gTasks->Register(overlay, 0xA000);
+    for (u32 i = 0; i < 3; ++i) {
+        players[i] = new ("SceneBoard.cpp", 210) MiniOpponent(i);
+        gTasks->Register(players[i], 0x3800 + i);
+    }
+    first = players[playerFirst ? 0 : 1];
+    second = players[playerFirst ? 2 : 0];
+    SetActorPosition(first, &lbl_1_rodata_E8);
+    first->direction = lbl_1_rodata_100;
+    first->enabled = true;
+    SetActorPosition(second, &lbl_1_rodata_F4);
+    second->direction = lbl_1_rodata_10C;
+    second->enabled = true;
+
+    LoadBoardGraphics();
+    InitializeBoardGraph();
+    game = new ("SceneBoard.cpp", 251) Board;
+    display = new ("SceneBoard.cpp", 253) BoardPlay(playerFirst);
+    gTasks->Register(display, 0xE001);
+    display->SetTurn(0);
+    camera = new ("SceneBoard.cpp", 258) MinigameView(lbl_1_data_680);
+    gTasks->Register(camera, 0x3002);
+    tutorial = new ("SceneBoard.cpp", 263) BoardTutorial(playerFirst);
+    gTasks->Register(tutorial, 0xD003);
+    search = CreateBoardSearchTask();
+    gTasks->Register(search, 0xD004);
+    PushSoundArchiveGroup(AwlGetSoundArchives(gSoundManager), 0x13, NULL);
+    Enter(state);
+}
+
+SceneBoard::~SceneBoard() {
+    delete search;
+    delete tutorial;
+    delete camera;
+    delete display;
+    delete game;
+    for (u32 i = 0; i < 3; ++i) delete players[i];
+    delete overlay;
+    FreeBoardGraphics();
+    PopSoundArchiveGroup(AwlGetSoundArchives(gSoundManager));
+}
+
+extern "C" s32 UpdateBoardScene(SceneBoard*, StateEvent*);
+s32 SceneBoard::Leave() { return UpdateBoardScene(this, NULL); }
+#else
 BoardScene::BoardScene() : BoardSceneBase(8) {
     state = 3;
     step = 0;
@@ -239,11 +306,7 @@ BoardScene::BoardScene() : BoardSceneBase(8) {
     ApplyMinigameCameraPreset(camera, &lbl_1_data_680);
     control = new ("SceneBoard.cpp", 263) BoardControl(variant);
     tasks->Register(control, 0xD003);
-#ifdef AWL_HOST
-    board = CreateBoardSearchTask();
-#else
     board = new ("SceneBoard.cpp", 267) BoardTask;
-#endif
     tasks->Register(board, 0xD004);
     PushSoundArchiveGroup(Field<void*>(gSoundManager, 0x50), 0x13, 0);
     musicReady = false;
@@ -264,7 +327,7 @@ BoardScene::~BoardScene() {
     FreeBoardGraphics();
     PopSoundArchiveGroup(Field<void*>(gSoundManager, 0x50));
 }
-
+#endif
 extern "C" {
 void PollBoardMusicReady(SceneBoard*);
 void AfterBoardSceneEvent(SceneBoard*);
@@ -282,14 +345,30 @@ s32 DispatchBoardSceneEvent(SceneBoard* self, StateEvent* event) {
 }
 
 void TryOpenMinigameDialogue(s32, s32);
+#ifdef AWL_HOST
+static inline void ResetBoard() {
+    ResetBoardGame(gBoardGame);
+    ResetBoardDisplay(gBoardConsole);
+    gBoardConsole->SetTurn(0);
+}
+
+void OfferBoardTutorial(SceneBoard* self) {
+    ResetBoard();
+    TryOpenMinigameDialogue(0x16, self->opponent);
+    self->step = 0;
+}
+
+void BeginBoardMatchIntro(SceneBoard* self) {
+    ResetBoard();
+    TryOpenMinigameDialogue(self->playerFirst ? 0x2A : 0x17, self->opponent);
+    self->step = 0;
+}
+}
+#else
 void ResetBoardDisplay(void*);
-#ifndef AWL_HOST
 void ResetBoardGame(void*);
-#endif
 extern u8* gBoardConsole;
-#ifndef AWL_HOST
 extern void* gBoardGame;
-#endif
 
 static inline void ResetBoard(s32 state) {
     ResetBoardGame(gBoardGame);
@@ -321,3 +400,4 @@ void BeginBoardMatchIntro(SceneBoard* self) {
     Field<s32>(self, 0x28) = 0;
 }
 }
+#endif

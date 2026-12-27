@@ -1,6 +1,73 @@
 #include "game/Field.h"
 #include "wlp0/states/SceneBoard.h"
 
+#ifdef AWL_HOST
+#include "game/SoundPlayback.h"
+#include "wlp0/BoardDisplay.h"
+#include "wlp0/BoardSearch.h"
+
+BoardEdge* CompletedBoardSearch();
+extern "C" {
+void UpdateBoardPlayerTurn(SceneBoard*, bool);
+u8 GetBoardPlayerTime(const BoardPlay*, bool);
+void SetBoardPlayerTime(BoardPlay*, bool, u8);
+void SetBoardPlayerExpression(MiniStates8036F410*, s32);
+}
+
+template <bool first> s32 UpdateBoardTurn(SceneBoard* self, StateEvent*) {
+    BoardPlay* display = self->display;
+    const s32 next = first ? 10 : 9;
+    if (self->playerFirst == first) {
+        if (self->step == 0) {
+            UpdateBoardPlayerTurn(self, first);
+        } else if (self->step == 1) {
+            EnterBoardDisplayState(display, 6);
+            ++self->step;
+        } else if (display->state == 0) {
+            self->Enter(next);
+        }
+        return 0;
+    }
+
+    switch (self->step) {
+    case 0:
+        if (BoardEdge* edge = CompletedBoardSearch()) {
+            display->target = edge;
+            EnterBoardDisplayState(display, 7);
+            ++self->step;
+        }
+        break;
+    case 1:
+        if (display->state == 0 && display->selected) {
+            const s32 move = PlayBoardMove(self->game, display->selected, first);
+            if (move == -1) {
+                PlaySoundEffect(gSoundManager, 0x12A, NULL);
+                break;
+            }
+            display->SetTurn(0);
+            if (GetBoardPlayerTime(display, first) < 10) SetBoardPlayerTime(display, first, 10);
+            if (move == 0) {
+                PlaySoundEffect(gSoundManager, 3, NULL);
+                self->Enter(next);
+            } else {
+                PlaySoundEffect(gSoundManager, 0xFB, NULL);
+                ++self->step;
+                SetBoardPlayerExpression(first ? self->first : self->second, 3);
+                SetBoardPlayerExpression(first ? self->second : self->first, 4);
+            }
+        }
+        break;
+    case 2:
+        EnterBoardDisplayState(display, 6);
+        ++self->step;
+        break;
+    case 3:
+        if (display->state == 0) self->Enter(next);
+        break;
+    }
+    return 0;
+}
+#else
 extern "C" {
 extern u8* gBoardConsole;
 extern void* gBoardSearch;
@@ -95,6 +162,6 @@ template <bool first> s32 UpdateBoardTurn(SceneBoard* self, StateEvent*) {
     }
     return 0;
 }
-
+#endif
 template s32 UpdateBoardTurn<true>(SceneBoard*, StateEvent*);
 template s32 UpdateBoardTurn<false>(SceneBoard*, StateEvent*);

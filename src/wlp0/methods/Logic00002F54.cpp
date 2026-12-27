@@ -3,6 +3,71 @@
 #include "wlp0/states/MiniCommon.h"
 #include "wlp0/states/SceneTomb.h"
 
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#include "game/SoundPlayback.h"
+#include "wlp0/MiniScene.h"
+#include "wlp0/states/ObjectSyoMini.h"
+
+extern "C" {
+s32 EnterTombSceneState(SceneTomb*, s32);
+s32 EnterTombPlayerState(ObjectSyoMini*, s32);
+u8 StopAllSoundEffects(SoundControl*);
+u8 StopAllSongSequences(SoundControl*);
+void sndSeqSpeed(s32, s32);
+void CreateWorldEffect(EffectManager*, s32, Vec*, Vec*, Vec*, Vec*, f32);
+extern u32 padCopyStatus[];
+
+static void SetTombTempo(s32 speed) {
+    SoundVoice* voice = FindNextSongSequence(gSoundManager->voices, 0x12, NULL);
+    if (voice) sndSeqSpeed(voice->handle, speed);
+}
+
+s32 UpdateTombGameplay(SceneTomb* self, StateEvent*) {
+    const u32 buttons = padCopyStatus[2];
+    if (self->musicReady && !self->musicStarted) {
+        PlaySoundSequence(gSoundManager, 0x12, 0x7F, NULL);
+        SetTombTempo(0x100);
+        self->musicStarted = true;
+    }
+    TimerTask* timer = self->timer;
+    SyoMini* actor = self->actor;
+    if (timer->state != 3) {
+        if (timer->limit - timer->seconds == 10) SetTombTempo(0x140);
+        if (actor->state == 3) StopAllSoundEffects(gSoundManager->voices);
+        if (self->score < actor->steps) {
+            if (actor->state != 5) {
+                if (self->strokes >= 30) {
+                    self->strokes = 0;
+                    EnterTombPlayerState(actor, 5);
+                } else if (buttons & 0x100) {
+                    if (actor->state == 3) {
+                        EnterTombPlayerState(actor, 4);
+                        PlaySoundEffect(gSoundManager, 0xC3, NULL);
+                        ++self->score;
+                    }
+                    if (++self->strokes >= 20) {
+                        Vec up = {0.0f, 1.0f, 0.0f};
+                        CreateWorldEffect(self->effects, 5, &actor->position, &actor->direction,
+                                          &up, NULL, 0.0f);
+                    }
+                }
+            }
+            if (buttons & 0x1000) EnterTombSceneState(self, 1);
+            return 0;
+        }
+    }
+    const bool success = timer->state != 3;
+    EnterTombPlayerState(actor, 3);
+    if (success) EnterMinigameTimerState(timer, 0);
+    gRuntimeState->field544 = success;
+    StopAllSongSequences(gSoundManager->voices);
+    self->musicStarted = false;
+    EnterTombSceneState(self, success ? 8 : 7);
+    return 0;
+}
+}
+#else
 struct TombActor {
     u8 pad[0x4C];
     Vec pos, dir;
@@ -99,3 +164,4 @@ s32 UpdateTombGameplay(SceneTomb* self, StateEvent*) {
     return 0;
 }
 }
+#endif

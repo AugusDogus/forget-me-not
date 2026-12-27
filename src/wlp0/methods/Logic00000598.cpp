@@ -12,6 +12,19 @@ extern const TimerBounds lbl_1_rodata_0[];
 extern const u32 labelBlack;
 }
 
+#ifdef AWL_HOST
+#include "wlp0/MiniScene.h"
+
+extern "C" AgcWindow* ConstructAgcWindow(AgcWindow*, u32, u32, WindowState, u32, u8,
+                                         f32, f32, f32, f32, f32);
+
+TimerDisplay::TimerDisplay(s32 format, const f32& x, const f32& y, f32 depth)
+    : mode(format), minutes(0), seconds(0), tenths(0), color(labelBlack) {
+    const TimerBounds& bounds = lbl_1_rodata_0[format];
+    ConstructAgcWindow(&frame, 0xFFFF00FF, 0, Closed, 0, 0, x, y, bounds.width, bounds.height, depth);
+    memset(digits, 0, sizeof(digits));
+}
+#else
 struct DisplayBox {
     DisplayBox(f32 x, f32 y, f32 width, f32 height, f32 scale, u32 color, u32 background, s32 style,
                s32 texture, bool flag);
@@ -55,7 +68,7 @@ struct TimerTask : Task {
     TimerDisplay* display;
     u8 tail[4];
 };
-
+#endif
 TimerTask::TimerTask(u32 duration, s32 format) {
     state = 0;
     seconds = 0;
@@ -63,7 +76,11 @@ TimerTask::TimerTask(u32 duration, s32 format) {
     limit = duration;
     limitTenths = limit * 10;
     millis = 0.0f;
+#ifdef AWL_HOST
+    visible = false;
+#else
     flag = false;
+#endif
     countUp = true;
     mode = format;
     OSInitStopwatch(stopwatch, "tokei");

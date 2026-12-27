@@ -10,6 +10,12 @@ static const volatile u32* const busClock = reinterpret_cast<const volatile u32*
 
 extern "C" void OSInitStopwatch(void*, const char*);
 
+#ifdef AWL_HOST
+#include "wlp0/MiniScene.h"
+
+extern "C" s32 DispatchMinigameWaitEvent(MiniCommon*, StateEvent*);
+s32 WaitTask::BeginUpdate(u32) { return DispatchMinigameWaitEvent(this, NULL); }
+#else
 struct WaitTask : Task {
     WaitTask();
     ~WaitTask();
@@ -19,7 +25,7 @@ struct WaitTask : Task {
     f32 remaining;
     u8 stopwatch[0x30];
 };
-
+#endif
 WaitTask::WaitTask() {
     state = 0;
     duration = 0;
@@ -29,13 +35,21 @@ WaitTask::WaitTask() {
 
 WaitTask::~WaitTask() {}
 
+#ifdef AWL_HOST
+s32 MiniTask::BeginUpdate(u32) {
+    if (active) gTasks->DrawQueue::Register(this, 0xC011);
+    return 0;
+}
+
+s32 MiniTask::Draw(u32) { return 0; }
+#else
 struct MiniTask : Task {
     ~MiniTask();
     s32 BeginUpdate(u32 events);
     s32 Draw(u32 events);
     bool active;
 };
-
+#endif
 MiniTask::~MiniTask() {}
 
 extern "C" {
@@ -43,7 +57,11 @@ void OSResetStopwatch(void*);
 void OSStartStopwatch(void*);
 void OSStopStopwatch(void*);
 s64 OSCheckStopwatch(void*);
+#ifdef AWL_HOST
+void ResetMinigameWaitTimer(WaitTask* self) { OSResetStopwatch(self->stopwatch); }
+#else
 extern StateEntry<WaitTask, 2> miniCommonTable1[];
+#endif
 
 void StartMinigameWait(WaitTask* self) {
     OSResetStopwatch(self->stopwatch);
@@ -69,6 +87,7 @@ s32 UpdateMinigameWait(WaitTask* self, StateEvent*) {
 }
 }
 
+#ifndef AWL_HOST
 struct CameraData {
     u8 data[0xB4];
 };
@@ -92,3 +111,4 @@ struct MiniCameraTask : CameraController {
 };
 
 MiniCameraTask::~MiniCameraTask() {}
+#endif

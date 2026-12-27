@@ -3,7 +3,36 @@
 
 #include "game/State.h"
 
+#ifdef AWL_HOST
+#include "game/Scene.h"
+struct Board;
+struct BoardPlay;
+struct MinigameView;
+struct BoardOverlay;
+struct MiniStates8036F410;
+struct MiniStates8037A77C;
+
+struct SceneBoard : Scene {
+    SceneBoard();
+    virtual ~SceneBoard();
+    virtual s32 Leave();
+    s32 Enter(s32 next);
+
+    s32 state, previous, resume;
+    s32 opponent, step, timer;
+    BoardPlay* display;
+    Board* game;
+    MiniStates8037A77C* tutorial;
+    Task* search;
+    MiniStates8036F410* players[3];
+    MiniStates8036F410* first;
+    MiniStates8036F410* second;
+    BoardOverlay* overlay;
+    MinigameView* camera;
+    bool playerFirst, musicReady, musicStarted;
+#else
 struct SceneBoard : StateObject<0x18> {
+#endif
     s32 OfferBoardTutorial();
     s32 HandleBoardTutorialChoice(StateEvent*);
     s32 PauseBoardGame();
@@ -35,5 +64,14 @@ struct SceneBoard : StateObject<0x18> {
 };
 
 extern StateEntry<SceneBoard, 2> sceneBoardTable[];
+
+#ifdef AWL_HOST
+inline s32 SceneBoard::Enter(s32 next) {
+    state = next;
+    s32 result = (this->*sceneBoardTable[state].enter)();
+    previous = state;
+    return result;
+}
+#endif
 
 #endif

@@ -29,6 +29,7 @@ struct MiniCamera : OrbitView, Task {
     CameraPreset camera;
 };
 
+#ifndef AWL_HOST
 struct TimerDisplay {
     u8 data[0x58];
     u32 color;
@@ -67,6 +68,7 @@ struct BoardScene {
     BoardPlayer* first;
     BoardPlayer* second;
 };
+#endif
 
 #ifdef AWL_HOST
 #include "wlp0/BoardSearch.h"
@@ -144,8 +146,10 @@ void DestroyBoardBorderLink(void*, s32);
 void DestroyBoardEdgeLink(void*, s32);
 #endif
 void FreeBoardHistoryStack(BoardHistory*);
+#ifndef AWL_HOST
 s32 EnterMinigameTimerState(TimerTask*, s32);
 void EnterTombPlayerState(TombActor*, s32);
+#endif
 void EnterBoardPlayerState(BoardPlayer*, s32);
 void RefreshFieldCameraPlane(MiniCamera*);
 const u8* GetDialogueSpeakerName(s32);
@@ -206,6 +210,7 @@ void ApplyMinigameCameraPreset(MiniCamera* self, const CameraPreset* preset) {
     ApplyOrbitCameraSettings(self, preset);
 }
 
+#ifndef AWL_HOST
 void StartMinigameTimer(TimerTask* self) {
     OSResetStopwatch(self->stopwatch);
     OSStartStopwatch(self->stopwatch);
@@ -228,6 +233,8 @@ void BeginTombGameplay(TombScene* self) {
     EnterTombPlayerState(self->actor, Ready);
 }
 
+#endif
+
 s32 QueueBoardOverlay(Task* self) {
     RegisterDrawTask(*gTasksAlias, self, 0x2002);
     return 0;
@@ -239,6 +246,7 @@ s32 DrawBoardOverlay() {
     return 0;
 }
 
+#ifndef AWL_HOST
 void PauseBoardGame(BoardScene* self) {
     self->resume = self->previous;
     PlaySoundEffect(gSoundManager, 0xFC, 0);
@@ -257,6 +265,8 @@ void StartBoardTutorial(BoardScene* self) {
     ResetBoardDisplay(gBoardConsole);
     EnterBoardControlState(self->control, 1);
 }
+
+#endif
 
 void UnlinkMinigameUpdateTask(UpdateTask* self) {
     DetachMinigameUpdateNode(self);

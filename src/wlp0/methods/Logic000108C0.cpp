@@ -11,6 +11,18 @@ extern Agc boardSpriteAtlas;
 extern const Vec unitScaleVector;
 }
 
+#ifdef AWL_HOST
+#include "game/Agc.inl"
+#include "wlp0/BoardDisplay.h"
+typedef BoardKey BoardEntry;
+
+BoardSprite::BoardSprite(const BoardKey* key, f32 depth)
+    : group(&boardSpriteAtlas), animation(&boardSpriteAtlas), key(key), depth(depth), enabled(true) {
+    group.Select(key->root, key->group);
+    animation.Select(key->root);
+    group.position.z = animation.position.z = depth;
+}
+#else
 struct BoardNode {
     virtual ~BoardNode() {}
 
@@ -81,7 +93,7 @@ ConsoleBoard::ConsoleBoard(const BoardEntry* key, f32 z)
     frame.z = z;
     CopyVector(&animation.position, &frame);
 }
-
+#endif
 extern "C" {
 u8* boardAgcBuffer;
 TexturePalette* boardTexturePalette;
@@ -89,17 +101,24 @@ TexturePalette* boardTexturePalette;
 void LoadBoardGraphics() {
     DvdFile file("board.agc", 2);
     boardAgcBuffer = new ("ConsoleBoard.cpp", 45) u8[file.Size()];
+#ifdef AWL_HOST
+    file.ReadArchive(boardAgcBuffer, "board.agc");
+#else
     file.Read(boardAgcBuffer, file.Size(), 0);
+#endif
     file.Close();
     LoadTexturePalette(&boardTexturePalette, "board.tpl");
     boardSpriteAtlas.Set(reinterpret_cast<AgcHeader*>(boardAgcBuffer), boardTexturePalette);
 }
 
+#ifndef AWL_HOST
 void ConstructBoardSprite(void*, const BoardEntry*, f32);
 void ConstructMessageLayout(void*, s32, u32, u32);
+#endif
 BoardEntry lbl_1_data_1764 = {0, 33, false};
 BoardEntry lbl_1_data_176C = {0, 32, false};
 BoardEntry lbl_1_data_1774 = {0, 24, false};
+#ifndef AWL_HOST
 extern const u32 labelWhite;
 extern const u32 labelBlack;
 extern const u32 labelTransparent;
@@ -114,4 +133,5 @@ u8* ConstructBoardScoreboard(u8* self) {
     Field<s32>(self, 0xE8) = 23;
     return self;
 }
+#endif
 }

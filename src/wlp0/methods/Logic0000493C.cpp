@@ -3,6 +3,13 @@
 #include "wlp0/BoardSearch.h"
 #include "wlp0/states/MiniStates8036F410.h"
 
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#include "game/SoundPlayback.h"
+
+extern "C" {
+void StartBlueBoardMoveSearch(BoardSearch*);
+#else
 struct SoundManager;
 struct SoundControl;
 
@@ -14,6 +21,7 @@ struct BoardResult {
 extern "C" {
 extern void* gRuntimeState;
 extern SoundManager* gSoundManager;
+#endif
 u8 GetBoardPlayerTime(const BoardPlay*, bool);
 u8 GetBoardPlayerScore(const BoardPlay*, bool);
 void SetBoardPlayerTime(BoardPlay*, bool, u8);
@@ -21,18 +29,27 @@ void SetBoardPlayerExpression(MiniStates8036F410*, s32);
 void SetBoardSpriteEnabled(BoardSprite*, u8);
 bool IsBoardFull(Board*);
 void StartRedBoardMoveSearch(BoardSearch*);
+#ifndef AWL_HOST
 s32 PlaySoundEffect(SoundManager*, s32, s32);
+#endif
 u8 StopAllSoundEffects(SoundControl*);
 f32 GetBoardCursorTop();
 f32 GetBoardCursorBottom();
 f32 GetBoardHalfHeightAtX(f32 x);
 
 static inline void SetResult(bool won, s32 margin, bool timeout) {
+#ifdef AWL_HOST
+    gRuntimeState->field544 = won;
+    gRuntimeState->field545 = timeout;
+    gRuntimeState->field546 = margin == 0;
+    gRuntimeState->field548 = margin;
+#else
     BoardResult& result = Field<BoardResult>(gRuntimeState, 0x544);
     result.won = won;
     result.margin = margin;
     result.timeout = timeout;
     result.tied = result.margin == 0;
+#endif
 }
 
 static inline void SetBoardMode(BoardPlay* display, s32 mode) {
@@ -173,6 +190,35 @@ void UpdateBoardPlayerTurn(BoardSceneState* self, bool first) {
     }
 }
 
+#ifdef AWL_HOST
+void BeginBoardTurn(SceneBoard* self, bool first) {
+    BoardPlay* display = self->display;
+    self->step = 0;
+    StopAllSoundEffects(gSoundManager->voices);
+    PlaySoundEffect(gSoundManager, 0xC8, NULL);
+    SetBoardPlayerExpression(first ? self->second : self->first, 0);
+    SetBoardPlayerExpression(first ? self->first : self->second,
+                             GetBoardPlayerTime(display, first) <= 10 ? 2 : 1);
+    display->SetTurn(first ? 1 : 2);
+    display->cursor.enabled = true;
+    SetBoardCursorPlayer(&display->cursor, first);
+    if (IsBoardFull(self->game)) {
+        const s32 red = GetBoardPlayerScore(display, true);
+        const s32 blue = GetBoardPlayerScore(display, false);
+        SetBoardPlayerExpression(self->first, red == blue ? 6 : red > blue ? 3 : 5);
+        SetBoardPlayerExpression(self->second, red == blue ? 6 : blue > red ? 3 : 5);
+        const bool won = self->playerFirst ? red >= blue : blue >= red;
+        SetResult(won, red > blue ? red - blue : blue - red, false);
+        self->Enter(12);
+    } else if (self->playerFirst != first) {
+        if (first) StartRedBoardMoveSearch(gBoardSearch);
+        else StartBlueBoardMoveSearch(gBoardSearch);
+    }
+}
+
+void BeginRedBoardTurn(SceneBoard* self) { BeginBoardTurn(self, true); }
+}
+#else
 static inline u32 SecondPlayerScore() {
     return GetBoardPlayerScore(gBoardConsole, false);
 }
@@ -221,3 +267,4 @@ void BeginRedBoardTurn(BoardSceneState* self) {
     }
 }
 }
+#endif

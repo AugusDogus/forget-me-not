@@ -14,6 +14,10 @@ f32 GetBoardCursorBottom() {
 
 void ResetBoardGame(Board* board) {
     ClearBoardPlayData();
+#ifdef AWL_HOST
+    board->red = false;
+    board->scores[0] = board->scores[1] = 0;
+#endif
     board->turns = 0;
     board->testing = false;
 }

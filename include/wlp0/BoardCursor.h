@@ -25,6 +25,9 @@ struct BoardPad {
     s8 stickX, stickY;
 };
 
+#ifdef AWL_HOST
+typedef SceneBoard BoardSceneState;
+#else
 struct BoardSceneState : SceneBoard {
     s32 previous, resume;
     s32 opponent, step;
@@ -47,6 +50,7 @@ struct BoardSceneState : SceneBoard {
         return result;
     }
 };
+#endif
 
 extern "C" {
 extern BoardPad padCopyStatus;

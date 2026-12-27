@@ -1,5 +1,23 @@
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "wlp0/MiniScene.h"
+#include "wlp0/states/SceneDrink.h"
+
+extern "C" {
+u32 NextRandomWord();
+extern u8 drinkChoiceFirst, drinkChoiceLast;
+void InitializeDrinkRound(SceneDrink* self) {
+    self->mode = drinkChoiceFirst + NextRandomWord() % (drinkChoiceLast - drinkChoiceFirst + 1);
+    self->scores[0] = SceneDrink::Score();
+    self->scores[1] = SceneDrink::Score();
+    self->step = 0;
+    self->timer->countUp = false;
+    EnterMinigameTimerState(self->timer, 0);
+    SetMinigameTimeLimit(self->timer, 60);
+}
+}
+#else
 extern "C" {
 void EnterMinigameTimerState(void*, u32);
 void SetMinigameTimeLimit(void*, u32);
@@ -20,3 +38,4 @@ void InitializeDrinkRound(u8* self) {
     SetMinigameTimeLimit(Field<u8*>(self, 0x38), 0x3C);
 }
 }
+#endif

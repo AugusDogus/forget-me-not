@@ -3,7 +3,37 @@
 
 #include "game/State.h"
 
+#ifdef AWL_HOST
+#include "game/Scene.h"
+
+struct EffectManager;
+struct MiniGuide;
+struct MiniGhost;
+struct MiniTask;
+struct MinigameView;
+struct SyoMini;
+struct TimerTask;
+struct WaitTask;
+
+struct SceneTomb : Scene {
+    SceneTomb();
+    virtual ~SceneTomb();
+    virtual s32 Leave();
+
+    s32 state;
+    u32 score, strokes;
+    SyoMini* actor;
+    MiniGuide* partner;
+    MiniGhost* ghost;
+    MinigameView* camera;
+    TimerTask* timer;
+    WaitTask* wait;
+    MiniTask* overlay;
+    EffectManager* effects;
+    bool musicReady, musicStarted;
+#else
 struct SceneTomb : StateObject<0x18> {
+#endif
     s32 BeginTombIntro();
     s32 WaitForTombIntro(StateEvent*);
     s32 PauseTombGame();

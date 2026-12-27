@@ -2,6 +2,11 @@
 #include "game/Memory.h"
 #include "game/Scene.h"
 #include "wlp0/BoardSearch.h"
+#ifdef AWL_HOST
+#include "wlp0/states/SceneBoard.h"
+#include "wlp0/states/SceneTomb.h"
+#include "wlp0/states/SceneDrink.h"
+#endif
 
 extern "C" {
 static inline void ChangeBoardState(BoardSearchState* self, s32 state) {
@@ -112,6 +117,10 @@ bool SearchBoardMovePairs(BoardSearchState* self, BoardEdge* edge, bool first) {
 }
 }
 
+#ifdef AWL_HOST
+typedef SceneTomb TombMinigame;
+typedef SceneBoard BoardMinigame;
+#else
 struct TombMinigame : Scene {
     TombMinigame();
     u8 fields[0x2C];
@@ -121,11 +130,11 @@ struct BoardMinigame : Scene {
     BoardMinigame();
     u8 fields[0x48];
 };
-
 struct DrinkMinigame : Scene {
     DrinkMinigame(s32, s32, s32);
     u8 fields[0xA0];
 };
+#endif
 
 extern "C" {
 extern SceneController* gSceneController;
@@ -138,7 +147,11 @@ void CreateMinigameScene() {
         controller->current = new ("RelocationMinigame.cpp", 0x5B) TombMinigame;
         break;
     case 9:
+#ifdef AWL_HOST
+        controller->current = new ("RelocationMinigame.cpp", 0x5C) SceneDrink;
+#else
         controller->current = new ("RelocationMinigame.cpp", 0x5C) DrinkMinigame(0, 0, 0);
+#endif
         break;
     case 8:
         controller->current = new ("RelocationMinigame.cpp", 0x5D) BoardMinigame;

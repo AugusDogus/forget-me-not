@@ -2,10 +2,15 @@
 #include "wlp0/BoardSearch.h"
 #include "wlp0/states/ObjectSyoDrink.h"
 
+#ifdef AWL_HOST
+#include "wlp0/MiniCostume.h"
+typedef DrinkGuide DrinkGuideMove;
+#else
 struct DrinkGuideMove : ObjectSyoDrink {
     u8 costume[0x44];
     u8 motion[0x20C - 0x104];
 };
+#endif
 
 extern "C" {
 void __construct_array(void*, void (*)(void*, s32), void (*)(void*, s32), s32, s32);
@@ -31,15 +36,25 @@ void ChangeMotionSequence(void*, const void*);
 void UpdateMotionSequence(void*);
 extern s32 boardVertexIndices[64];
 extern BoardVertex boardVertices[37];
+#ifndef AWL_HOST
 extern const void* drinkMotionSequences[4];
+#endif
 void* memset(void*, int, u32);
 
 void StartDrinkGuideStandingMotion(DrinkGuideMove* self) {
+#ifdef AWL_HOST
+    ChangeMotionSequence(&self->motion, drinkMotionSequences[2]);
+#else
     ChangeMotionSequence(self->motion, drinkMotionSequences[2]);
+#endif
 }
 
 s32 UpdateDrinkGuideStandingMotion(DrinkGuideMove* self, StateEvent*) {
+#ifdef AWL_HOST
+    UpdateMotionSequence(&self->motion);
+#else
     UpdateMotionSequence(self->motion);
+#endif
     return 0;
 }
 

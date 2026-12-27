@@ -1,6 +1,32 @@
 #include "game/Field.h"
 #include "wlp0/states/SceneBoard.h"
 
+#ifdef AWL_HOST
+#include "game/SoundPlayback.h"
+#include "wlp0/BoardDisplay.h"
+
+extern "C" {
+void BeginBoardTurn(SceneBoard*, bool);
+u8 StopAllSoundEffects(SoundControl*);
+u8 StopAllSongSequences(SoundControl*);
+
+void BeginBlueBoardTurn(SceneBoard* self) { BeginBoardTurn(self, false); }
+
+static void EndBoard(SceneBoard* self, bool timeout) {
+    StopAllSoundEffects(gSoundManager->voices);
+    StopAllSongSequences(gSoundManager->voices);
+    if (timeout) PlaySoundEffect(gSoundManager, 0x109, NULL);
+    self->musicStarted = false;
+    self->display->SetTurn(0);
+    SetSelectedBoardEdge(self->display, NULL);
+    self->timer = 0;
+    self->step = 0;
+}
+
+void BeginBoardTimeout(SceneBoard* self) { EndBoard(self, true); }
+void BeginFullBoardResults(SceneBoard* self) { EndBoard(self, false); }
+}
+#else
 extern "C" {
 extern u8* gBoardConsole;
 extern void* gBoardSearch;
@@ -115,3 +141,4 @@ void BeginFullBoardResults(SceneBoard* self) {
     EndBoard(self, false);
 }
 }
+#endif

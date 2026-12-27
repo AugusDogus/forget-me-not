@@ -2,6 +2,22 @@
 #include "game/VectorMath.h"
 #include "wlp0/states/ObjectSyoDrink.h"
 
+#ifdef AWL_HOST
+#include "wlp0/MiniCostume.h"
+extern "C" {
+void ChangeMotionSequence(MiniMotion*, const MotionStep*);
+void UpdateMotionSequence(MiniMotion*);
+s32 SetActorPosition(ItemGroup59*, const Vec*);
+}
+
+typedef DrinkGuide DrinkGuideMove;
+void DrinkGuide::Stand() {
+    state = 0;
+    (this->*objectSyoDrinkTable1[state].enter)();
+}
+
+void DrinkGuide::SetPosition(const Vec& point) { SetActorPosition(this, &point); }
+#else
 extern "C" {
 extern const void* drinkMotionSequences[4];
 void ChangeMotionSequence(void*, const void*);
@@ -24,11 +40,17 @@ struct DrinkGuideMove : ObjectSyoDrink {
         SetActorPosition(data + 0x30, &point);
     }
 };
+#endif
 
 extern "C" {
 void StartDrinkGuideWalk(DrinkGuideMove* self) {
+#ifdef AWL_HOST
+    Vec point = self->position;
+    ChangeMotionSequence(&self->motion, drinkMotionSequences[3]);
+#else
     Vec point = Field<Vec>(self, 0x4C);
     ChangeMotionSequence(self->motion, drinkMotionSequences[3]);
+#endif
     Vec delta;
     delta.x = self->target.x - point.x;
     delta.y = self->target.y - point.y;
@@ -43,14 +65,24 @@ void StartDrinkGuideWalk(DrinkGuideMove* self) {
         delta.x /= self->remaining;
         delta.y /= self->remaining;
         delta.z /= self->remaining;
+#ifdef AWL_HOST
+        self->direction = delta;
+#else
         CopyVector(&Field<Vec>(self, 0x58), &delta);
+#endif
     }
 }
 
 s32 UpdateDrinkGuideWalk(DrinkGuideMove* self, StateEvent*) {
+#ifdef AWL_HOST
+    UpdateMotionSequence(&self->motion);
+    Vec point = self->position;
+    Vec direction = self->direction;
+#else
     UpdateMotionSequence(self->motion);
     Vec point = Field<Vec>(self, 0x4C);
     Vec direction = Field<Vec>(self, 0x58);
+#endif
     if (self->remaining > 0.05f) {
         point.x += 0.05f * direction.x;
         point.y += 0.05f * direction.y;

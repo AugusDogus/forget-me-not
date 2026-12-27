@@ -1,6 +1,38 @@
 #include "game/CameraPreset.h"
 #include "game/VectorMath.h"
 
+#ifdef AWL_HOST
+#include "wlp0/MiniScene.h"
+#include "game/Camera.h"
+extern "C" {
+void RefreshFieldCameraPlane(FieldView*);
+void ApplyOrbitCameraProjection(OrbitView*);
+double atan2(double, double);
+}
+
+MinigameView::MinigameView(const CameraPreset& settings) : camera(settings) {
+    ApplyOrbitCameraSettings(this, &camera);
+}
+
+s32 MinigameView::BeginUpdate(u32) {
+    ApplyOrbitCameraSettings(this, &camera);
+    RefreshFieldCameraPlane(this);
+    gTasks->UpdateQueue::Register(this, 1);
+    gTasks->DrawQueue::Register(this, 1);
+    return 0;
+}
+
+s32 MinigameView::LateUpdate(u32) {
+    gCamera->SetView(view);
+    ApplyOrbitCameraProjection(this);
+    return 0;
+}
+
+s32 MinigameView::Draw(u32 events) { return LateUpdate(events); }
+
+MinigameView::MinigameView(Vec eye, Vec target, Vec up) {
+    MinigameView* self = this;
+#else
 extern "C" {
 double atan2(double, double);
 void ApplyOrbitCameraSettings(void*, const CameraPreset*);
@@ -11,6 +43,7 @@ struct MiniCamera {
 };
 
 void SetMinigameCameraLookAt(MiniCamera* self, Vec eye, Vec target, Vec up) {
+#endif
     self->camera.position = target;
     Vec zero = {0.0f, 0.0f, 0.0f};
     self->camera.target = zero;
@@ -30,4 +63,6 @@ void SetMinigameCameraLookAt(MiniCamera* self, Vec eye, Vec target, Vec up) {
     self->camera.farPlane = 1024.0f;
     ApplyOrbitCameraSettings(self, &self->camera);
 }
+#ifndef AWL_HOST
 }
+#endif

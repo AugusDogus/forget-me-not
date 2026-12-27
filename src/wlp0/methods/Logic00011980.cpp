@@ -4,6 +4,46 @@
 #include "dolphin/os.h"
 #include "wlp0/BoardSearch.h"
 
+#ifdef AWL_HOST
+#include "wlp0/BoardDisplay.h"
+
+extern "C" {
+extern BoardKey lbl_1_data_1764, lbl_1_data_176C, lbl_1_data_1774;
+extern BoardKey boardOverlayKeys[], boardTileSpriteKeys[], boardEdgeSpriteKeys[];
+extern const u32 labelWhite, labelTransparent, labelBlack;
+void OSInitStopwatch(void*, const char*);
+void OSStartStopwatch(void*);
+s32 UpdateBoardDisplay(BoardPlay*, StateEvent*);
+s32 DrawBoardDisplay(BoardPlay*);
+}
+
+BoardPiece::BoardPiece(bool face)
+    : BoardSprite(face ? boardTileSpriteKeys : boardEdgeSpriteKeys, face ? 511.0f : 510.0f),
+      index(0), previous(0), flags(NULL) {}
+
+BoardScore::BoardScore()
+    : BoardSprite(&lbl_1_data_1774, 512.0f), text(0, labelWhite, labelTransparent) {
+    seconds[0] = seconds[1] = 60;
+    points[0] = points[1] = 0;
+    color[0] = color[1] = labelBlack;
+}
+
+BoardPlay::BoardPlay(bool first)
+    : Singleton(this), phase(0), cell(0), timer(0), selected(NULL), target(NULL),
+      destination(), turn(0), left(false), up(false), fast(false), elapsed(0.0f),
+      index(0), count(0), flags(0), background(&lbl_1_data_1764, 1023.0f),
+      panel(&lbl_1_data_176C, 512.0f), overlay(boardOverlayKeys, 480.0f) {
+    ResetBoardGrid(&grid);
+    EnterBoardDisplayState(this, 0);
+    OSInitStopwatch(stopwatch, "time");
+    OSStartStopwatch(stopwatch);
+    score.label[0] = first ? 0 : 22;
+    score.label[1] = first ? 23 : 0;
+}
+
+s32 BoardPlay::BeginUpdate(u32) { return UpdateBoardDisplay(this, NULL); }
+s32 BoardPlay::Draw(u32) { return DrawBoardDisplay(this); }
+#else
 struct BoardConsole;
 extern "C" {
 extern BoardConsole* gBoardConsole;
@@ -103,7 +143,7 @@ struct BoardConsoleState : StateObject<0x4C> {
     s32 BeginBoardTileBlink();
     s32 UpdateBoardTileBlink(StateEvent*);
 };
-
+#endif
 Agc boardSpriteAtlas;
 
 StateEntry<BoardConsoleState, 2> boardDisplayStates[] = {

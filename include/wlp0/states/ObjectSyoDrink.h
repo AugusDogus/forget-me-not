@@ -3,7 +3,15 @@
 
 #include "game/State.h"
 
+#ifdef AWL_HOST
+#include "game/FieldActor.h"
+
+struct ObjectSyoDrink : PositionedActor, Task {
+    explicit ObjectSyoDrink(s32 id) : PositionedActor(id, 1, 0), state(0) {}
+    s32 state;
+#else
 struct ObjectSyoDrink : StateObject<0xBC> {
+#endif
     s32 StartDrinkPlayerIdle();
     s32 UpdateDrinkPlayerIdle(StateEvent*);
     s32 PauseDrinkPlayer();

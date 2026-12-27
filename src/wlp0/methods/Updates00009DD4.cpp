@@ -1,5 +1,42 @@
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/RoomObjects.h"
+#include "game/RuntimeState.h"
+#include "game/SoundPlayback.h"
+#include "wlp0/MiniScene.h"
+#include "wlp0/states/SceneDrink.h"
+
+extern "C" {
+s32 EnterDrinkPlayerState(DrinkPlayer*, s32);
+u8 StopAllSoundEffects(SoundControl*);
+void sndSeqContinue(u32);
+void sndSeqPause(u32);
+
+void PauseDrinkRound(SceneDrink* self) {
+    self->overlay->active = true;
+    EnterMinigameTimerState(self->timer, 1);
+    EnterDrinkPlayerState(self->actors[0], 1);
+    EnterDrinkPlayerState(self->actors[1], 1);
+    StopAllSoundEffects(gSoundManager->voices);
+    PlaySoundEffect(gSoundManager, 0xFC, NULL);
+    SoundVoice* song = FindNextSongSequence(gSoundManager->voices, 0x13, NULL);
+    if (song) sndSeqPause(song->handle);
+    self->room->enabled = false;
+}
+
+void ResumeDrinkRound(SceneDrink* self) {
+    self->overlay->active = false;
+    EnterMinigameTimerState(self->timer, 2);
+    SoundVoice* song = FindNextSongSequence(gSoundManager->voices, 0x13, NULL);
+    if (song) sndSeqContinue(song->handle);
+    self->room->enabled = true;
+}
+
+void RecordDrinkWin() { gRuntimeState->field544 = true; }
+void RecordDrinkLoss() { gRuntimeState->field544 = false; }
+}
+#else
 extern "C" {
 void EnterMinigameTimerState(s32, s32);
 void EnterDrinkPlayerState(s32, s32);
@@ -43,3 +80,4 @@ void RecordDrinkLoss() {
     Field<s8>((void*)gRuntimeState, 0x544) = 0;
 }
 }
+#endif

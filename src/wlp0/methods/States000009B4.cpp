@@ -8,9 +8,14 @@
 #include "wlp0/states/ObjectSyoMini.h"
 #include "wlp0/states/SceneTomb.h"
 
+#ifdef AWL_HOST
+#include "game/SoundPlayback.h"
+#include "wlp0/BoardSearch.h"
+#include "wlp0/MiniScene.h"
+#else
 struct SoundControl;
 struct SequenceVoice;
-
+#endif
 extern "C" {
 s32 TryOpenMinigameDialogue(s32, s32);
 u8 IsMinigameDialogueIdle();
@@ -19,8 +24,14 @@ s32 EnterTombActionState(MiniAction*, s32);
 s32 EnterBoardPlayerState(MiniStates8036F410*, s32);
 s32 GetMinigameDialogueChoice();
 void RegisterDrawTask(DrawQueue*, DrawTask*, u32);
+#ifdef AWL_HOST
+void sndSeqPause(u32);
+void ResetBoardDisplay(BoardPlay*);
+s32 EnterBoardControlState(MiniStates8037A77C*, s32);
+#else
 SequenceVoice* FindNextSongSequence(SoundControl*, u16, SequenceVoice*);
 extern void* gSoundManager;
+#endif
 extern TaskManager* gTasksAlias;
 void sndSeqContinue(u32);
 
@@ -31,10 +42,16 @@ s32 EnterMinigameTimerState(MiniCommon* self, s32 state) {
 
 s32 BeginMinigameTimerUpdate(MiniCommon* self, StateEvent* event) {
     s32 result = (self->*miniCommonTable0[self->state].handlers[0])(event);
+#ifdef AWL_HOST
+    if (static_cast<TimerTask*>(self)->visible) {
+        gTasks->DrawQueue::Register(self, 0xC00E);
+    }
+#else
     if (Field<bool>(self, 0x50)) {
         Task* timer = &Field<Task>(self, 0);
         RegisterDrawTask(&Field<DrawQueue>(gTasksAlias, 0x48), timer, 0xC00E);
     }
+#endif
     return result;
 }
 
@@ -70,7 +87,11 @@ s32 WaitForTombIntro(SceneTomb* self) {
 
 s32 HandleTombPauseInput(SceneTomb* self) {
     if (padCopyStatus.pressed & 0x1000) {
+#ifdef AWL_HOST
+        EnterTombPlayerState(self->actor, 2);
+#else
         EnterTombPlayerState(Field<ObjectSyoMini*>(self, 0x24), 2);
+#endif
         EnterTombState(self, 2);
     }
     return 0;
@@ -79,7 +100,11 @@ s32 HandleTombPauseInput(SceneTomb* self) {
 s32 UpdateTombResume(SceneTomb* self) {
     if (padCopyStatus.pressed & 0x1000) {
         EnterTombState(self, 1);
+#ifdef AWL_HOST
+    } else if (self->actor->state == 3) {
+#else
     } else if (Field<ObjectSyoMini*>(self, 0x24)->state == 3) {
+#endif
         EnterTombState(self, 3);
     }
     return 0;
@@ -93,7 +118,11 @@ s32 WaitForTombScoreDialogue(SceneTomb* self) {
 }
 
 s32 UpdateTombSuccessAction(SceneTomb* self) {
+#ifdef AWL_HOST
+    MiniGhost* ghost = self->ghost;
+#else
     MiniAction*& ghost = Field<MiniAction*>(self, 0x2C);
+#endif
     if (ghost->state == 0) {
         EnterTombState(self, 4);
     }
@@ -122,7 +151,11 @@ s32 WaitForTombSuccessDialogue(SceneTomb* self) {
 }
 
 s32 WaitForTombSuccessEffects(SceneTomb* self) {
+#ifdef AWL_HOST
+    if (self->wait->IsIdle()) {
+#else
     if (Field<MiniCommon*>(self, 0x38)->state == 0) {
+#endif
         EnterTombState(self, 5);
     }
     return 0;
@@ -139,10 +172,35 @@ s32 UpdateBoardPause(BoardSceneState* self) {
     return 0;
 }
 
+#ifdef AWL_HOST
+void PauseBoardGame(SceneBoard* self) {
+    self->resume = self->previous;
+    PlaySoundEffect(gSoundManager, 0xFC, NULL);
+    SoundVoice* song = FindNextSongSequence(gSoundManager->voices, 0x13, NULL);
+    if (song) sndSeqPause(song->handle);
+    SoundVoice* effect = FindNextSoundEffectVoice(gSoundManager->voices, 0xC8, NULL);
+    if (effect) ReleaseSoundEffectVoice(effect);
+    EnterBoardDisplayState(self->display, 1);
+    EnterBoardPlayerState(self->first, 1);
+    EnterBoardPlayerState(self->second, 1);
+}
+
+void StartBoardTutorial(SceneBoard* self) {
+    ResetBoardGame(self->game);
+    ResetBoardDisplay(self->display);
+    EnterBoardControlState(self->tutorial, 1);
+}
+#endif
+
 void ResumeBoardGame(BoardSceneState* self) {
     BoardCursorPosition cursor;
+#ifdef AWL_HOST
+    SoundVoice* sequence = FindNextSongSequence(gSoundManager->voices, 0x13, NULL);
+    if (sequence) sndSeqContinue(sequence->handle);
+#else
     SequenceVoice* sequence = FindNextSongSequence(Field<SoundControl*>(gSoundManager, 0x54), 0x13, NULL);
     sndSeqContinue(Field<u32>(sequence, 0x18));
+#endif
     EnterBoardDisplayState(gBoardConsole, 2);
     GetBoardCursorPosition(gBoardConsole, &cursor);
     switch (self->resume) {

@@ -150,7 +150,12 @@ struct MiniFace {
     bool speaking;
 };
 
+#ifdef AWL_HOST
+#include "game/FieldActor.h"
+struct MiniGuide : PositionedActor, Task {
+#else
 struct MiniGuide : MiniActor, Task {
+#endif
     MiniGuide();
     virtual ~MiniGuide();
     s32 BeginUpdate(u32 events);
@@ -162,13 +167,42 @@ struct MiniGuide : MiniActor, Task {
     bool enabled;
 };
 
+#ifdef AWL_HOST
+#include "wlp0/states/ObjectSyoDrink.h"
+
+struct DrinkGuide : ObjectSyoDrink {
+    DrinkGuide();
+    virtual ~DrinkGuide();
+    virtual s32 BeginUpdate(u32);
+    virtual s32 Draw(u32);
+
+    MiniCostume costume;
+    MiniMotion motion;
+    MiniFace face;
+    Vec target;
+    f32 remaining;
+
+    void Stand();
+    void SetPosition(const Vec&);
+};
+
+struct DrinkPlayer : ObjectSyoDrink {
+    void Enter(s32 next);
+    void UpdateAngle(bool raise);
+    void Correct(u32 joint, f32 x);
+    void Apply(f32 lower, f32 upper);
+    void ReturnTo(s32 next);
+#else
 struct DrinkPlayer : MiniActor, Task {
+#endif
     DrinkPlayer(s32 slot);
     virtual ~DrinkPlayer();
     s32 BeginUpdate(u32 events);
     s32 Draw(u32 events);
 
+#ifndef AWL_HOST
     s32 state;
+#endif
     s32 savedAction, previous;
     s32 expression;
     s32 index;

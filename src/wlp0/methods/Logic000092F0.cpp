@@ -3,6 +3,14 @@
 #include "wlp0/states/MiniCommon.h"
 #include "wlp0/states/SceneDrink.h"
 
+#ifdef AWL_HOST
+#include "game/SoundPlayback.h"
+#include "wlp0/MiniCostume.h"
+#include "wlp0/MiniScene.h"
+
+typedef SceneDrink::Score DrinkScore;
+typedef SceneDrink DrinkRound;
+#else
 struct DrinkCharacter {
     u8 data[0x4C];
     Vec position, direction;
@@ -43,11 +51,26 @@ struct DrinkRound : SceneDrink {
     u8 variant, mode;
     bool musicReady, musicStarted;
 };
+#endif
 
 extern "C" {
 extern const u32 lbl_1_rodata_180[];
 u32 lbl_1_bss_0;
 extern u32 padCopyStatus[];
+#ifdef AWL_HOST
+u32 GetDrinkPlayerAction(const DrinkPlayer*);
+DrinkPlayer* ResetDrinkPlayerAngleStep(DrinkPlayer*, u32);
+void SetDrinkPlayerExpression(DrinkPlayer*, s32);
+s32 EnterDrinkPlayerState(DrinkPlayer*, s32);
+f32 GetCharacterModelHeight(s32);
+void CreateWorldEffect(EffectManager*, s32, Vec*, Vec*, Vec*, Vec*, f32);
+u8 StopAllSongSequences(SoundControl*);
+void sndSeqSpeed(u32, u16);
+
+static inline u32 Elapsed(const TimerTask* timer) {
+    return static_cast<u32>(timer->millis) + 100 * timer->tenths;
+}
+#else
 extern void* gSoundManager;
 extern void* gEffectManager;
 u32 GetDrinkPlayerAction(DrinkCharacter*);
@@ -65,6 +88,7 @@ void sndSeqSpeed(s32, s32);
 static inline u32 Elapsed(MiniCommon* timer) {
     return (u32)Field<f32>(timer, 0x68) + 100 * Field<u32>(timer, 0x64);
 }
+#endif
 
 static inline void Drink(DrinkRound* self, s32 index) {
     if (GetDrinkPlayerAction(self->actors[index]) != 6 && GetDrinkPlayerAction(self->actors[index]) != 7) {
@@ -78,8 +102,13 @@ static inline void Drink(DrinkRound* self, s32 index) {
             s32 character = index ? self->opponent : 0;
             Vec offset = {0.0f, 0.0f, 0.0f};
             offset.y = 0.8f * GetCharacterModelHeight(character);
+#ifdef AWL_HOST
+            CreateWorldEffect(self->effects, 5, &self->actors[index]->position,
+                              &self->actors[index]->direction, &offset, NULL, 0.0f);
+#else
             CreateWorldEffect(gEffectManager, 5, self->actors[index]->Position(),
                         self->actors[index]->Direction(), &offset, 0, 0.0f);
+#endif
         }
         SetDrinkPlayerExpression(self->actors[index], 1);
         if (score.progress >= lbl_1_rodata_180[score.stage]) {
@@ -213,12 +242,19 @@ void UpdateDrinkOpponent(DrinkRound* self, u8 variant, u8 mode) {
     }
 }
 
+#ifdef AWL_HOST
+static inline void SetTempo(SoundManager* audio, u16 speed) {
+    SoundVoice* sequence = FindNextSongSequence(audio->voices, 0x13, NULL);
+    if (sequence) sndSeqSpeed(sequence->handle, speed);
+}
+#else
 static inline void SetTempo(void* audio, s32 speed) {
     void* sequence = FindNextSongSequence(Field<void*>(audio, 0x54), 0x13, 0);
     if (sequence) {
         sndSeqSpeed(Field<s32>(sequence, 0x18), speed);
     }
 }
+#endif
 
 static inline void EnterDrinkState(SceneDrink* self, s32 state) {
     self->state = state;
@@ -227,7 +263,11 @@ static inline void EnterDrinkState(SceneDrink* self, s32 state) {
 
 s32 UpdateDrinkRound(DrinkRound* self, StateEvent*) {
     u32 buttons = padCopyStatus[2];
+#ifdef AWL_HOST
+    SoundManager* audio = gSoundManager;
+#else
     void* audio = gSoundManager;
+#endif
     if (self->musicReady && !self->musicStarted) {
         PlaySoundSequence(audio, 0x13, 0x7F, 0);
         SetTempo(audio, 0x100);
@@ -237,7 +277,11 @@ s32 UpdateDrinkRound(DrinkRound* self, StateEvent*) {
         s32 now = Elapsed(self->timer);
         ++self->scores[0].effectDelay;
         ++self->scores[1].effectDelay;
+#ifdef AWL_HOST
+        if (self->timer->limit - self->timer->seconds == 10) {
+#else
         if (Field<u32>(self->timer, 0x58) - Field<u32>(self->timer, 0x60) == 10) {
+#endif
             SetTempo(audio, 0x140);
         }
         if (now - lbl_1_bss_0 >= 500) {
@@ -257,7 +301,11 @@ s32 UpdateDrinkRound(DrinkRound* self, StateEvent*) {
             }
         }
     } else {
+#ifdef AWL_HOST
+        StopAllSongSequences(audio->voices);
+#else
         StopAllSongSequences(Field<void*>(audio, 0x54));
+#endif
         self->musicStarted = false;
         EnterDrinkState(self, 5);
     }
