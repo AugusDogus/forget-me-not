@@ -1,5 +1,7 @@
 """GYWEE9 card directory entries and the three levels of WLP1 checksums."""
 
+from __future__ import annotations
+
 import struct
 from binascii import crc32
 

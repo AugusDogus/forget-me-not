@@ -21,7 +21,7 @@ def _create(destination: Path, data: bytes) -> None:
         if os.name == "nt":
             temporary.rename(destination)  # Windows refuses an existing target.
         else:
-            destination.hardlink_to(temporary)
+            os.link(temporary, destination)
     except FileExistsError as error:
         raise ValueError(f"{destination} already exists. Choose a new destination.") from error
     finally:

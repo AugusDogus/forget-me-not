@@ -104,19 +104,26 @@ Close the game and back up your card first. In Dolphin, export the US
 folder. The [diary converter](diary) moves both entries together. It reads
 the original and creates a new file. It never merges or replaces saves.
 
-With Python 3.10 or newer, run these commands from the repository root
-to import a GCI and play from a separate profile.
+The standalone converter needs Python 3.9 or newer and no extra packages.
+Run it from the folder containing `Forget-Me-Not-Diary.pyz`. To build the
+converter from source, run `python3 -m native.diary.archive` in the checkout.
+It writes the file under `build/`. From the checkout you can also substitute
+`python3 -m native.diary` for `python3 Forget-Me-Not-Diary.pyz`.
+
+To import a GCI and play from a separate profile on Linux, run
 
 ```sh
-python3 -m native.diary import "/path/to/farm.gci" "my-farm"
-build/linux/hmawl --card "my-farm"
+python3 Forget-Me-Not-Diary.pyz import "/path/to/farm.gci" "my-farm"
+./hmawl --card "my-farm"
 ```
 
-Select Continue and check your farm. To export a card, use its full
-`GYWEE9.awlcard` path and a new GCI filename.
+For Windows, use `py -3` and `hmawl.exe`. On macOS use
+`Forget-Me-Not.app/Contents/MacOS/hmawl` to launch with `--card`.
+Select Continue and check your farm. To export a card after quitting,
+use its `GYWEE9.awlcard` path and a new GCI filename.
 
 ```sh
-python3 -m native.diary export "my-farm/GYWEE9.awlcard" "farm-copy.gci"
+python3 Forget-Me-Not-Diary.pyz export "my-farm/GYWEE9.awlcard" "farm-copy.gci"
 ```
 
 Import the result into a spare card in Dolphin's Memory Card Manager.
