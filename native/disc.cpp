@@ -1,4 +1,5 @@
 #include "disc.h"
+#include "paths.h"
 
 #include "dolphin/arc.h"
 
@@ -6,8 +7,14 @@ extern "C" {
 #include <libavutil/mem.h>
 #include <libavutil/sha.h>
 }
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#include <windows.h>
+#else
 #include <sys/mman.h>
 #include <sys/stat.h>
+#endif
 
 #include <array>
 #include <cerrno>
@@ -32,24 +39,50 @@ constexpr std::array<unsigned char, 20> discSha1 = {
 };
 
 struct Unmap {
-    void operator()(std::uint8_t* data) const { munmap(data, discSize); }
+    void operator()(std::uint8_t* data) const {
+#ifdef _WIN32
+        UnmapViewOfFile(data);
+#else
+        munmap(data, discSize);
+#endif
+    }
 };
 using Mapping = std::unique_ptr<std::uint8_t, Unmap>;
 
+void checkSize(std::uint64_t size) {
+    if (size != discSize) {
+        throw std::runtime_error("Expected a full " + std::to_string(discSize) +
+                                 "-byte GameCube ISO, got " + std::to_string(size) + " bytes.");
+    }
+}
+
 Mapping mapDisc(const std::filesystem::path& path) {
+#ifdef _WIN32
+    using Handle = std::unique_ptr<void, decltype(&CloseHandle)>;
+    HANDLE raw = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0, nullptr);
+    if (raw == INVALID_HANDLE_VALUE)
+        throw std::system_error(GetLastError(), std::system_category(), "Cannot open ISO " + utf8(path));
+    Handle file(raw, CloseHandle);
+    LARGE_INTEGER size{};
+    if (!GetFileSizeEx(file.get(), &size))
+        throw std::system_error(GetLastError(), std::system_category(), "Cannot size ISO " + utf8(path));
+    checkSize(size.QuadPart);
+    Handle mapping(CreateFileMappingW(file.get(), nullptr, PAGE_READONLY, 0, 0, nullptr), CloseHandle);
+    void* data = mapping ? MapViewOfFile(mapping.get(), FILE_MAP_READ, 0, 0, discSize) : nullptr;
+    if (!data)
+        throw std::system_error(GetLastError(), std::system_category(), "Cannot map ISO " + utf8(path));
+#else
     std::unique_ptr<FILE, int (*)(FILE*)> file(std::fopen(path.c_str(), "rb"), std::fclose);
     struct stat info {};
     if (!file || fstat(fileno(file.get()), &info) != 0) {
         throw std::runtime_error("Cannot open ISO " + path.string() + ". " + std::strerror(errno));
     }
-    if (info.st_size != discSize) {
-        throw std::runtime_error("Expected a full " + std::to_string(discSize) +
-                                 "-byte GameCube ISO, got " + std::to_string(info.st_size) + " bytes.");
-    }
+    checkSize(info.st_size);
     void* data = mmap(nullptr, discSize, PROT_READ, MAP_PRIVATE, fileno(file.get()), 0);
     if (data == MAP_FAILED) {
         throw std::runtime_error("Cannot map ISO " + path.string() + ". " + std::strerror(errno));
     }
+#endif
     return Mapping(static_cast<std::uint8_t*>(data));
 }
 

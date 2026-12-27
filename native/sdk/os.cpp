@@ -20,9 +20,16 @@
 #include <unordered_map>
 #include <utility>
 #include <vector>
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#include <windows.h>
+#else
 #include <ucontext.h>
+#endif
 
-#if __has_feature(address_sanitizer)
+#if __has_feature(address_sanitizer) && !defined(_WIN32)
+#define AWL_ASAN_CONTEXT 1
 #include <sanitizer/common_interface_defs.h>
 #endif
 
@@ -40,10 +47,18 @@ struct Thread {
     bool interrupts{true};
     Wait wait{};
     void* queue{};
+#ifdef _WIN32
+    void* fiber{};
+    ~Thread() {
+        // The primary fiber belongs to the main thread.
+        if (entry && fiber) DeleteFiber(fiber);
+    }
+#else
     ucontext_t context{};
     std::unique_ptr<std::byte[]> stack;
-#if __has_feature(address_sanitizer)
+#ifdef AWL_ASAN_CONTEXT
     void* fakeStack{};
+#endif
 #endif
 };
 
@@ -60,11 +75,21 @@ struct Scheduler {
     std::vector<OSAlarm*> alarms;
     OSTime now{}, nextRetrace{awl::os::ticksPerRetrace};
     bool inCallback{};
-#if __has_feature(address_sanitizer)
+#ifdef AWL_ASAN_CONTEXT
     Thread* previous{};
 #endif
 
-    Scheduler() { current->handle = &main; }
+    Scheduler() {
+        current->handle = &main;
+#ifdef _WIN32
+        current->fiber = IsThreadAFiber() ? GetCurrentFiber() : ConvertThreadToFiberEx(nullptr, FIBER_FLAG_FLOAT_SWITCH);
+        if (!current->fiber) {
+            std::fprintf(stderr, "Cannot initialize the game scheduler. ConvertThreadToFiberEx error %lu.\n",
+                         GetLastError());
+            std::abort();
+        }
+#endif
+    }
 };
 
 Scheduler& scheduler() {
@@ -104,7 +129,7 @@ void wake(Wait wait, void* queue = nullptr) {
 
 void arrive() {
     auto& s = scheduler();
-#if __has_feature(address_sanitizer)
+#ifdef AWL_ASAN_CONTEXT
     const void* low{};
     std::size_t size{};
     __sanitizer_finish_switch_fiber(s.current->fakeStack, &low, &size);
@@ -124,12 +149,16 @@ void switchTo(Thread* next) {
     // releases that stack before swapcontext reads the destination.
     auto* from = s.current;
     s.current = next;
-#if __has_feature(address_sanitizer)
+#ifdef AWL_ASAN_CONTEXT
     s.previous = from;
     __sanitizer_start_switch_fiber(from->wait == Wait::Ended ? nullptr : &from->fakeStack,
                                   next->context.uc_stack.ss_sp, next->context.uc_stack.ss_size);
 #endif
+#ifdef _WIN32
+    SwitchToFiber(next->fiber);
+#else
     if (swapcontext(&from->context, &next->context) < 0) fail("swapcontext failed", next->handle);
+#endif
     arrive();
 }
 
@@ -306,12 +335,20 @@ BOOL OSCreateThread(OSThread* handle, OSThreadEntry entry, void* arg, void*, u32
     thread.suspended = 1;
     // The game's 4 KiB PPC stacks cannot hold native library calls.
     constexpr std::size_t stackSize = 256 * 1024;
+#ifdef _WIN32
+    thread.fiber = CreateFiberEx(0, stackSize, FIBER_FLAG_FLOAT_SWITCH, [](void*) { beginThread(); }, nullptr);
+    if (!thread.fiber) {
+        scheduler().threads.pop_back();
+        return FALSE;
+    }
+#else
     thread.stack = std::make_unique_for_overwrite<std::byte[]>(stackSize);
     if (getcontext(&thread.context) < 0) fail("getcontext failed", handle);
     thread.context.uc_stack.ss_sp = thread.stack.get();
     thread.context.uc_stack.ss_size = stackSize;
     thread.context.uc_link = nullptr;
     makecontext(&thread.context, beginThread, 0);
+#endif
     return TRUE;
 }
 
