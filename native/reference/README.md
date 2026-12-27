@@ -58,11 +58,11 @@ picture writes `diff-NNNNNN.png` with Dolphin, native scanout and six times
 the absolute difference from left to right. Missing pictures, incomplete
 traces and failed comparisons return a nonzero exit status.
 
-The tests for conversion, thresholds and incomplete inputs need only Python,
-NumPy and Pillow.
+The tests for conversion, thresholds, diary records and incomplete inputs need
+only Python, NumPy and Pillow.
 
 ```sh
-python3 -B -m unittest native.reference.test_xfb native.reference.test_visual
+python3 -B -m unittest native.reference.test_xfb native.reference.test_visual native.reference.test_diary
 ```
 
 ## Reading a capture
@@ -190,6 +190,40 @@ The three selected dream pictures pass the same limits as the rest of the
 suite. A separate sweep of frames 13,717 through 13,916 found 11 pictures
 over the tile limit after the timing diverged. The worst tile measured 9.30
 at frame 13,818. This is a known difference in the moving texture.
+
+## First-morning diary transfer
+
+The following route writes a real first-slot diary on the original disc's
+save screen. It starts with a blank card, follows the opening and selects
+Save at the bedside table. Use a new private output directory on each run.
+
+```sh
+python3 -B -m native.reference.diary build/visual/first-morning
+python3 -B -m native.reference.diary build/visual/continue \
+    --gci build/visual/first-morning/GYWEE9.gci
+```
+
+Use `--gci` with an exported native diary to check the reverse transfer.
+Dolphin gets a temporary copy in its own slot A. The original input stays
+outside that profile. This route expects slot one to start in the farmhouse
+bedroom at the diary. It selects Continue, checks the farmer and farm names,
+position and clock against the GCI, walks away and back, then saves again.
+
+Each run records scene entries, movement, game time and card writes in
+`events.tsv`. The resulting `GYWEE9.gci` must contain the next save sequence.
+All 47 blocks must match the bytes the game submitted to the card. The names,
+clock and player position must match the live game when play resumes.
+Keep both GCI files and all pictures in ignored `build/` directories.
+
+These runs used the original game and private test cards on Dolphin 2609.
+The return frame varies with the input save.
+
+| Starting card | Start tick | Saved tick | Return frame |
+| --- | ---: | ---: | ---: |
+| Blank, new game | 180020 | 182120 | 15042 |
+| Native first-morning save | 182120 | 184400 | 2938 |
+| Native save with a watered tomato | 224620 | 226900 | 2938 |
+| Native save with a hen, a rooster and a chick | 8125700 | 8127920 | 2935 |
 
 ## Barn and milking
 

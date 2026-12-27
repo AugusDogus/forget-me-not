@@ -39,6 +39,8 @@ class Route(Enum):
     OPENING = 13700
     FARM = 15200
     SLEEP = 14243
+    DIARY = 15500
+    CONTINUE = 3650
     BARN = 14583
     SHIPPING = 16800
     ORDERS = 17300
@@ -77,7 +79,7 @@ OPENING_STOPS = {
 
 
 def movie(route: Route = Route.BEACH) -> bytes:
-    """Dolphin 2609 Core/Movie.h, one connected GC pad, fixed RTC, empty slot A."""
+    """Dolphin 2609 Core/Movie.h, one connected GC pad, fixed RTC and slot A."""
     polls = {Route.BEACH: 20000, Route.FIELD: 68000, Route.SHIPPING: 66000,
              Route.ORDERS: 68000, Route.STALL: 68000}.get(route, 60000)
     header = bytearray(256)
@@ -88,7 +90,7 @@ def movie(route: Route = Route.BEACH) -> bytes:
     header[141] = 1  # DSP HLE
     header[143] = 1  # JIT64
     header[146] = 1  # EFB copies to texture, XFB copies to RAM
-    header[151:153] = bytes((1, 1))  # Memory card A, clear save
+    header[151:153] = bytes((1, route is not Route.CONTINUE))  # Card A, clear save
     header[159:161] = bytes((1, 1))  # Follow branches, FMA
     struct.pack_into("<Q", header, 237, 2**63 - 1)  # Stop by poll count, not ticks.
     # DTM indices count SI polls. The replay tape below uses actual PADRead
@@ -105,6 +107,31 @@ def movie(route: Route = Route.BEACH) -> bytes:
     def hold(poll: int, sample: bytes, count: int = 8) -> None:
         inputs[poll * pad.size:(poll + count) * pad.size] = sample * count
 
+    def save_at_bedside(poll: int) -> None:
+        # Open the diary, choose Save, then select card A and the first entry.
+        hold(poll, confirm)
+        hold(poll + 288, down, 12)
+        hold(poll + 340, confirm)
+        hold(poll + 1136, confirm)
+        hold(poll + 1636, confirm)
+        # Confirm creation or overwrite. Creating a new file also writes all
+        # 47 blocks before the game allows the first entry to be selected.
+        confirms = ((1936, 2296, 2596, 2896, 3196) if route is Route.DIARY else
+                    (1936, 2236, 2536, 2836))
+        for offset in confirms:
+            hold(poll + offset, up)
+            hold(poll + offset + 40, confirm)
+
+    if route is Route.CONTINUE:
+        # Title, Continue, card A, first entry. Walk away and back to the diary.
+        hold(3080, down, 16)
+        for poll in (3200, 3550, 3900):
+            hold(poll, confirm)
+        hold(5200, down, 40)
+        hold(5280, up, 60)
+        save_at_bedside(5400)
+        return bytes(header + inputs)
+
     # New Game, advance message, decline file creation, choose Yes, confirm.
     for poll, sample in ((3200, confirm), (3550, confirm), (3710, confirm),
                          (3830, up), (3870, confirm)):
@@ -113,7 +140,10 @@ def movie(route: Route = Route.BEACH) -> bytes:
         # Advance dialog, accept the default choices and fill each name.
         for poll in range(6000, 51800, 40):
             hold(poll, confirm)
-    if route is Route.SLEEP:
+    if route is Route.DIARY:
+        hold(52400, up, 24)
+        save_at_bedside(52464)
+    elif route is Route.SLEEP:
         # Walk to the bedside table, choose Sleep and continue without saving.
         hold(52400, up, 24)
         hold(52464, confirm)

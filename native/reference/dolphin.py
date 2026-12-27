@@ -10,8 +10,9 @@ from pathlib import Path
 
 
 class Debugger:
-    def __init__(self, connection: socket.socket):
+    def __init__(self, connection: socket.socket, slot_a: Path):
         self.connection = connection
+        self.slot_a = slot_a
 
     def _packet(self, command: str) -> str:
         data = command.encode("ascii")
@@ -82,6 +83,7 @@ def command(game: Path, home: Path) -> list[str]:
     for option in (
         "Dolphin.Interface.DebugModeEnabled=True", "Dolphin.General.GDBSocket=/tmp/job/debug",
         "Dolphin.Core.CPUThread=False", "Dolphin.Core.EmulationSpeed=0", "Dolphin.Core.FallbackRegion=1",
+        "Dolphin.Core.GCIFolderAPathOverride=/tmp/job/slot-a/",
         "Dolphin.DSP.Backend=No Audio Output", "Dolphin.DSP.Muted=True",
         "Dolphin.DSP.DumpAudio=False", "Dolphin.DSP.Volume=0",
         "Graphics.Hacks.XFBToTextureEnable=False", "Graphics.Hacks.DeferEFBCopies=False",
@@ -91,7 +93,7 @@ def command(game: Path, home: Path) -> list[str]:
 
 
 @contextmanager
-def run(game: Path, movie: bytes, output: Path):
+def run(game: Path, movie: bytes, output: Path, *, gci: bytes | None = None):
     env = dict(HOME="/tmp/job", XDG_RUNTIME_DIR="/tmp/job", XDG_CONFIG_HOME="/tmp/job/conf",
                XDG_DATA_HOME="/tmp/job/data", XDG_CACHE_HOME="/tmp/job/cache",
                PATH="/usr/bin:/bin", LANG="C.UTF-8", SDL_AUDIO_DRIVER="dummy",
@@ -100,6 +102,12 @@ def run(game: Path, movie: bytes, output: Path):
     with tempfile.TemporaryDirectory(dir=output) as directory, log.open("wb") as stream:
         home = Path(directory)
         (home / "conf").mkdir()
+        # Only this temporary copy is writable by Dolphin. Never mount the
+        # supplied save or its parent directory into the private desktop.
+        slot_a = home / "slot-a"
+        slot_a.mkdir()
+        if gci is not None:
+            (slot_a / "GYWEE9.gci").write_bytes(gci)
         config = home / "user/Config"
         config.mkdir(parents=True)
         (config / "Dolphin.ini").write_text("[Analytics]\nPermissionAsked = True\nEnabled = False\n")
@@ -117,7 +125,7 @@ def run(game: Path, movie: bytes, output: Path):
                     except (FileNotFoundError, ConnectionRefusedError):
                         time.sleep(0.05)
                 sock.settimeout(30)
-                yield Debugger(sock)
+                yield Debugger(sock, slot_a)
             finally:
                 process.terminate()
                 process.wait(timeout=10)
