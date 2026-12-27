@@ -7,8 +7,9 @@ from pathlib import Path
 import diary
 import field
 import shipping
+import shop
 from new_game import check_frames, replay_card
-from pad import A, B, DOWN, IDLE, LEFT, RIGHT, UP, UP_RIGHT, runs
+from pad import A, B, C_LEFT, C_RIGHT, DOWN, IDLE, LEFT, RIGHT, UP, UP_RIGHT, X, runs
 
 TALK = ((2, A), (22, IDLE))
 UP_A = "0x100 0 1 0 0"
@@ -39,16 +40,41 @@ INSPECT = (
     # Decline a second inspection after he returns the seed.
     (48, IDLE), (2, DOWN), (14, IDLE), *TALK * 2, (2, B), (10, IDLE), (2, A), (10, IDLE),
 )
+DECLINE = ((34, IDLE), (2, DOWN), (14, IDLE), *TALK * 2, (60, IDLE), (2, A), (90, IDLE))
 CROSS = (
     # Up and A choose the last answer, skipping further inspections while chatting.
     *((1, UP_A), (17, IDLE)) * 450,
     # Choose crossing, reserve both tomato seeds and accept the result.
     *TALK * 30, (2, RIGHT), (16, IDLE), *TALK * 42,
-    (34, IDLE), (2, DOWN), (14, IDLE), *TALK * 2, (60, IDLE), (2, A), (90, IDLE),
+    *DECLINE,
     # Leave Takakura's house, walk home and save the returned seed.
     (23, DOWN), (10, IDLE), (2, A), (170, IDLE),
     (102, RIGHT), (12, IDLE), (67, UP), (10, IDLE), (2, A), (175, IDLE),
     *TO_DIARY, *diary.SAVE,
+)
+DISTINCT = (
+    # Sleep until the next afternoon and walk around the family on the way out.
+    *field.SLEEP_SIX_HOURS * 3,
+    (28, DOWN), (10, IDLE), (7, LEFT), (10, IDLE), (24, DOWN), (10, IDLE),
+    (5, LEFT), (10, IDLE), (4, DOWN), (12, IDLE), (2, A), (165, IDLE),
+    # Face Vesta and buy two watermelon seeds for 120G.
+    *shop.TO_STORE, (5, LEFT), (12, IDLE), (2, A), (140, IDLE), *((2, A), (60, IDLE)) * 8,
+    (2, DOWN), (16, IDLE), *shop.BUY_TWO, (5, RIGHT), (10, IDLE), *shop.LEAVE_STORE,
+    # Rest before crossing the bridge. Steer the camera back to Takakura's house.
+    (1250, IDLE),
+    (1, C_LEFT), (3, IDLE), (90, UP), (9, IDLE),
+    (10, C_LEFT), (3, IDLE), (164, UP), (9, IDLE),
+    (3, C_RIGHT), (3, IDLE), (80, UP), (9, IDLE),
+    (2, C_RIGHT), (3, IDLE), (60, UP), (9, IDLE),
+    (17, C_LEFT), (3, IDLE), (118, UP), (9, IDLE),
+    (15, C_RIGHT), (3, IDLE), (29, UP), (9, IDLE),
+    (10, LEFT), (10, IDLE), (2, A), (195, IDLE), (20, UP), (12, IDLE),
+    # Skip inspection, then cross the remaining tomato seed with a watermelon seed.
+    *((1, UP_A), (17, IDLE)) * 22, *TALK * 4,
+    (2, RIGHT), (16, IDLE), *TALK, *((2, RIGHT), (16, IDLE)) * 2, (2, RIGHT), (20, IDLE),
+    *TALK * 41, (50, IDLE), *TALK * 2, (60, IDLE), (2, A), (56, IDLE), *DECLINE,
+    # Equip the Gretoma Seed from the shortcut menu.
+    (2, X), (44, IDLE), (2, RIGHT), (14, IDLE), (2, A), (80, IDLE),
 )
 
 
@@ -109,7 +135,19 @@ def verify(executable: str, disc: str, path: Path, card: Path) -> None:
             17366: dict(scene=31, ticks=36099900, **crossed),
             18123: dict(scene=6, ticks=36101260, **crossed),
         })
-        check_frames(play(()), {
+        check_frames(play(DISTINCT), {
             1385: dict(scene=6, ticks=36099900, **crossed),
             1466: dict(scene=6, ticks=36100900, **crossed),
+            3966: dict(room=42, event=403, first=29, money=2800),
+            5094: dict(money=2680, seeds=1),
+            7618: dict(room=13, scene=6, tartan=1),
+            8156: dict(scene=35, seeds=1),
+            8210: dict(scene=35, seeds=0),
+            8373: dict(scene=6, event=397, first=0, parent1=283, parent2=295, result=379),
+            8594: dict(event=397, first=1),
+            8816: dict(event=399, first=1, status=1),
+            9233: dict(event=399, first=1, status=0, item=0),
+            9653: dict(hybrid_active=0, item=0),
+            9804: dict(item=379),
+            9884: dict(room=13, scene=6, status=0, hybrid_active=0, seeds=0, item=379),
         })

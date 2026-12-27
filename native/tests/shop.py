@@ -4,23 +4,31 @@ import field
 from new_game import check_frames
 from pad import A, B, DOWN, DOWN_LEFT, IDLE, LEFT, RIGHT, UP, UP_LEFT, UP_RIGHT
 
-# Start after sleeping six hours so Marlin is behind the counter.
-ROUTE = (
-    *field.LEAVE,
+TO_STORE = (
     # Leave the farm, cross the bridge and enter the seed shop.
     (164, DOWN), (10, IDLE), (69, LEFT), (50, UP_LEFT), (8, IDLE),
     (60, LEFT), (8, IDLE), (82, UP_LEFT), (8, IDLE), (165, UP), (8, IDLE),
     (122, UP_LEFT), (10, IDLE), (14, DOWN_LEFT), (10, IDLE), (2, A), (204, IDLE),
-    # Finish Marlin's introduction, then talk to him again to open the catalog.
-    (2, A), (140, IDLE), *((2, A), (60, IDLE)) * 10,
-    # Choose Tomato Seed, raise the quantity to two and confirm.
+)
+BUY_TWO = (
+    # Select the current seed, raise the quantity to two and confirm.
     *((2, A), (60, IDLE)) * 3, (2, UP), (10, IDLE),
     *((2, A), (60, IDLE)) * 2, (2, A), (260, IDLE), (2, A), (58, IDLE),
+)
+LEAVE_STORE = (
+    (8, DOWN), (10, IDLE), (2, A), (166, IDLE),
+    (12, DOWN), (8, IDLE), (48, LEFT), (20, IDLE),
+)
+
+# Start after sleeping six hours so Marlin is behind the counter.
+ROUTE = (
+    *field.LEAVE, *TO_STORE,
+    # Finish Marlin's introduction, reopen the catalog and buy two tomato seeds.
+    (2, A), (140, IDLE), *((2, A), (60, IDLE)) * 10, *BUY_TWO,
     # Browse both ways, cancel the second purchase and leave.
     (2, A), (96, IDLE), *((2, A), (64, IDLE)) * 4,
     (2, RIGHT), (16, IDLE), (2, LEFT), (16, IDLE), (2, B), (94, IDLE),
-    (2, A), (90, IDLE), (8, DOWN), (10, IDLE), (2, A), (166, IDLE),
-    (12, DOWN), (8, IDLE), (48, LEFT), (20, IDLE),
+    (2, A), (90, IDLE), *LEAVE_STORE,
 )
 
 VAN_ROUTE = (
