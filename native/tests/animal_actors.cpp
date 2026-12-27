@@ -1,15 +1,29 @@
 #include "game/AnimalActors.h"
 #include "game/BirdRecord.h"
+#include "game/FieldActor.inl"
+#include "game/FieldEvent.h"
 #include "game/FrameEvents.h"
 #include "game/Horse.h"
+#include "game/ItemGroups.h"
+#include "game/List.inl"
 #include "game/LivestockRecord.h"
 #include "game/MapItemData.h"
+#include "game/MapWorld.h"
 #include "game/Memory.h"
+#include "game/SavedPositions.h"
 
 #include <cassert>
+#include <cstring>
+
+struct ItemMessage : FieldEvent {
+    using FieldEvent::FieldEvent;
+};
 
 extern "C" {
 extern u32 lowArenaAllocationCount, highArenaAllocationCount;
+void RestoreRoomAnimalPlacements(s32 room);
+u8 IsPlacementBlockedByBarnStall(MapWorld*, s32 room, const Vec*);
+s32 ResolveEventActorId(s32);
 u8 IsGameTimeUnset(const GameTime*);
 s32 AllocateAnimalActorId(AnimalActors*, s32 animal);
 void ReleaseAnimalActorId(AnimalActors*, s32 actor);
@@ -39,6 +53,56 @@ s32 ChooseCompanionStandingMotion(CompanionData*);
 }
 
 namespace {
+struct PlacementActor : PositionedActor {
+    explicit PlacementActor(s32 id) : PositionedActor(id, 9, 0) {}
+    ActorRoomChange placement{};
+
+    s32 Receive(ItemMessage* event) override {
+        assert(event->kind == ActorRoomChange::Kind && event->target == id && event->data);
+        std::memcpy(&placement, reinterpret_cast<const void*>(event->data), sizeof(placement));
+        return 0;
+    }
+};
+
+void checkRoomPlacements(SaveGame& save, GameClock& clock) {
+    ItemGroups groups;
+    AnimalActors actors;
+    auto* cow = CreateCowRecord(&save.animals, 1, -1, 6);
+    auto* hen = CreateBirdRecord(&save.animals, 1, 1, -1, 1, -1, 6);
+    assert(cow && hen);
+    PlacementActor cowActor(AllocateAnimalActorId(&actors, cow->id));
+    PlacementActor bird(AllocateAnimalActorId(&actors, hen->id));
+    save.dogId = 40;
+    save.catId = 44;
+    PlacementActor dog(ResolveEventActorId(save.dogId));
+    PlacementActor cat(ResolveEventActorId(save.catId));
+    save.barn.Assign(5, cow->id);
+    save.rooms[cow->id] = save.rooms[39] = 1;
+    save.rooms[hen->id] = save.rooms[43] = 7;
+    RestoreRoomAnimalPlacements(1);
+    assert(cowActor.placement.room == 7 && cowActor.placement.position.x == 2.6f &&
+           cowActor.placement.position.z == -13.0f && cowActor.placement.heading.x == axisWest.x);
+    assert(dog.placement.room == 1 && dog.placement.position.x == 169.995697f);
+    assert(!bird.placement.room && !cat.placement.room);
+
+    hen->incubationTimer = clock;
+    RestoreRoomAnimalPlacements(7);
+    assert(cat.placement.room == 1 && cat.placement.position.x == 167.845795f);
+    assert(!bird.placement.room);
+    UnsetGameTime(&hen->incubationTimer);
+    RestoreRoomAnimalPlacements(7);
+    assert(bird.placement.room == 9 && bird.placement.position.z == -7.7f);
+}
+
+void checkStallBounds(Barn& barn) {
+    const Vec point{-2.6f, 0.0f, -5.0f};
+    barn.SetEnabled(0, 0);
+    assert(!IsPlacementBlockedByBarnStall(nullptr, 7, &point));
+    barn.SetEnabled(0, 1);
+    assert(IsPlacementBlockedByBarnStall(nullptr, 7, &point));
+    assert(!IsPlacementBlockedByBarnStall(nullptr, 1, &point));
+}
+
 void checkStarterCow() {
     GameClock clock;
     clock.Set(0, 0, 0, 0, 5, 0, 0);
@@ -157,7 +221,7 @@ void checkDailyCare() {
 } // namespace
 
 int main() {
-    alignas(32) u8 arena[32 * 1024]{};
+    alignas(32) static u8 arena[1024 * 1024]{};
     Memory::InitializeWithArena(arena, sizeof(arena), arena + sizeof(arena), sizeof(arena));
     checkStarterCow();
     checkMilkCapacity();
@@ -178,4 +242,10 @@ int main() {
         assert(!gAnimalActors);
         assert(highArenaAllocationCount == 0 && lowArenaAllocationCount == 0);
     }
+    GameClock clock;
+    TaskManager tasks;
+    SaveGame save;
+    clock.Set(0, 0, 0, 0, 5, 0, 0);
+    checkRoomPlacements(save, clock);
+    checkStallBounds(save.barn);
 }

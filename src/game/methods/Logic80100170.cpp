@@ -27,6 +27,7 @@ WaterPreset waterPresets[8] = {
 };
 
 #ifdef AWL_HOST
+#include "game/SaveGame.h"
 #include "sdk/water.h"
 typedef DrawModifier WaterShader;
 typedef FadeEffect FoamLayer;
@@ -341,7 +342,9 @@ struct WaterTint : WaterShader {
 };
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 MtxPtr GetCameraView(Camera*);
 u32 GetEnvironmentShadeColor(DayTimer*);
 
@@ -381,7 +384,11 @@ void DrawMapWaterObject(const ObjectPoint* point, GplInstance* object, bool foam
         break;
     }
     case 4:
+#ifdef AWL_HOST
+        if (gSaveGame->facility0) {
+#else
         if (Field<bool>(gSaveGame, 0x299A4)) {
+#endif
             mapWaterDefaultWaves->Begin();
             object->Draw(GetCameraView(gCamera), 0);
             mapWaterDefaultWaves->End();

@@ -2,15 +2,34 @@
 #include "game/RingBuffer.h"
 #include "game/MapWorld.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#include "game/StoredMapItem.h"
+#else
 struct MapItemRecord {
     s32 id;
     s32 room;
     Vec position;
 };
+#endif
 
 extern "C" {
 extern RingBuffer mapItemRecordPool;
 extern RingBuffer mapDropRecordPool;
+#ifdef AWL_HOST
+StoredMapItem* GetMapItemRecord(MapItemDataManager*, u32);
+StoredDrop* GetMapDropRecord(MapItemDataManager*, u32);
+void ReleaseMapItemRecord(MapItemDataManager*, StoredMapItem*);
+void ReleaseMapDropRecord(MapItemDataManager*, StoredDrop*);
+
+void RemoveMapItemsInRestrictedAreas(MapItemDataManager* self) {
+    s32 i;
+    u32 flags = 0x80;
+    if (gSaveGame->facility0) flags |= 4;
+    if (gSaveGame->facility1) flags |= 1;
+    if (gSaveGame->facility2) flags |= 2;
+    if (gSaveGame->calfAreaActive) flags |= 0x40;
+#else
 extern void* gSaveGame;
 MapItemRecord* GetMapItemRecord(void*, u32);
 MapItemRecord* GetMapDropRecord(void*, u32);
@@ -33,15 +52,24 @@ void RemoveMapItemsInRestrictedAreas(void* self) {
     if (Field<bool>(gSaveGame, 0x299AF)) {
         flags |= 0x40;
     }
+#endif
     for (i = 0; i < mapItemRecordPool.capacity; ++i) {
+#ifdef AWL_HOST
+        StoredMapItem* item = GetMapItemRecord(self, i);
+#else
         item = GetMapItemRecord(self, i);
+#endif
         if (item && gMapWorld->InArea(item->room, &item->position, flags)) {
             ReleaseMapItemRecord(self, item);
             --i;
         }
     }
     for (i = 0; i < mapDropRecordPool.capacity; ++i) {
+#ifdef AWL_HOST
+        StoredDrop* item = GetMapDropRecord(self, i);
+#else
         item = GetMapDropRecord(self, i);
+#endif
         if (item && gMapWorld->InArea(item->room, &item->position, flags)) {
             ReleaseMapDropRecord(self, item);
             --i;

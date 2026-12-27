@@ -2,6 +2,53 @@
 #include "game/Directions.h"
 #include "dolphin/types.h"
 
+#ifdef AWL_HOST
+#include "game/AnimalActors.h"
+#include "game/BirdRecord.h"
+#include "game/FieldEvent.h"
+#include "game/SavedPositions.h"
+
+extern "C" {
+extern const ActorRoomChange lbl_802BFEA4, lbl_802BFEC4;
+void MoveAnimalToBarnStall(Barn*, s32);
+BirdData* FindBirdRecordById(AnimalData*, s32, s32);
+u8 IsGameTimeUnset(const GameTime*);
+s32 ResolveEventActorId(s32);
+void PlaceBirdAtCoopSpawn(AnimalActors*, s32);
+s32 SendActorMessage(FieldEvent*);
+void RequestRestrictedMapItemDespawn();
+void RemoveMapItemsInRestrictedAreas(MapItemDataManager*);
+
+void RestoreRoomAnimalPlacements(s32 location) {
+    SaveGame* save = gSaveGame;
+    for (s32 id = 49; id <= 56; ++id) {
+        if (save->rooms[id] == location) {
+            MoveAnimalToBarnStall(&save->barn, id);
+        }
+    }
+    for (s32 id = 57; id <= 64; ++id) {
+        if (save->rooms[id] != location) {
+            continue;
+        }
+        const BirdData* bird = FindBirdRecordById(&save->animals, 1, id);
+        if (bird && bird->variant == 1 && !IsGameTimeUnset(&bird->incubationTimer)) {
+            continue;
+        }
+        PlaceBirdAtCoopSpawn(gAnimalActors, ResolveEventActorId(id));
+    }
+    if (save->rooms[39] == location) {
+        FieldEvent placement(ResolveEventActorId(save->dogId), ActorRoomChange::Kind, 0, &lbl_802BFEA4);
+        SendActorMessage(&placement);
+    }
+    if (save->rooms[43] == location) {
+        FieldEvent placement(ResolveEventActorId(save->catId), ActorRoomChange::Kind, 0, &lbl_802BFEC4);
+        SendActorMessage(&placement);
+    }
+    RequestRestrictedMapItemDespawn();
+    RemoveMapItemsInRestrictedAreas(&save->mapItems);
+}
+}
+#else
 struct AnimalPlacement {
     s32 field00;
     s32 type;
@@ -87,3 +134,4 @@ void RestoreRoomAnimalPlacements(s32 location) {
     RemoveMapItemsInRestrictedAreas(&save->field00[0x27E58]);
 }
 }
+#endif

@@ -2,9 +2,14 @@
 #include "game/Field.h"
 #include "game/MapWorld.h"
 #include "game/VectorMath.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 s32 GetAsciiKeyFlag(u8);
 }
 
@@ -15,7 +20,11 @@ extern "C" u8 IsPlacementBlockedByBarnStall(MapWorld*, s32 room, const Vec* poin
         return 0;
     }
     for (u32 i = 0; i < 8; ++i) {
+#ifdef AWL_HOST
+        if (!gSaveGame->barn.Enabled(i)) {
+#else
         if (!Field<Barn>(gSaveGame, 0x123D0).Enabled(i)) {
+#endif
             continue;
         }
         f32 x = 8.1 * (i % 2);

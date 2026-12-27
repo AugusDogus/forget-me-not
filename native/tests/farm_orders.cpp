@@ -1,14 +1,19 @@
 #include "disc.h"
 #include "game/EventCommands.h"
+#include "game/FieldActor.h"
 #include "game/FrameEvents.h"
 #include "game/LivestockRecord.h"
+#include "game/Location.h"
+#include "game/MapCondition.h"
 #include "game/OrderManager.h"
 #include "game/RoomActors.h"
 #include "game/RuntimeState.h"
 #include "game/SaveGame.h"
+#include "game/StoredMapItem.h"
 #include "sdk/aram.h"
 #include "sdk/boot.h"
 #include "sdk/dvd.h"
+#include "sdk/grass.h"
 
 #include <cassert>
 
@@ -22,7 +27,17 @@ s32 CheckFacilityPurchaseOrder(s32, const Money*, s32*, u8);
 s32 GetEventProperty(s32, s32);
 s32 GetSavedOrderNoticeAnimalId(void*, s32);
 s32 GetFacilityPurchasePrice(s32);
+u8 IsFacilityOwnedOrUnderConstruction(s32);
+s32 CheckFacilityOrderAvailability(s32*);
+bool StartFacilityUpgrade(UpgradeOrder*, s32);
+bool TickFacilityUpgrade(UpgradeOrder*);
 void FinishFacilityUpgrade(UpgradeOrder*);
+StoredMapItem* CreateMapItemRecord(void*, s32, s32, const Vec&, const Vec&);
+StoredDrop* CreateMapDropRecord(void*, s32, s32, const Vec&, s32);
+StoredMapItem* GetMapItemRecord(MapItemDataManager*, u32);
+StoredDrop* GetMapDropRecord(MapItemDataManager*, u32);
+void RemoveMapItemsInRestrictedAreas(MapItemDataManager*);
+s32 TickInteractionTask(InteractionTask*);
 void CollectOrderBalance(s32);
 void StageDeferredFarmOrders(OrderManager*);
 void SettleChapterFarmOrders(OrderManager*);
@@ -185,6 +200,47 @@ void checkFacilities(SaveGame& save, OrderManager& manager) {
     FinishFacilityUpgrade(&save.upgradeOrder);
     assert(save.facility3 && save.upgradeOrder.state == 5 && !save.upgradeOrder.active);
 }
+
+void checkFacilityMap(SaveGame& save) {
+    FieldManager field;
+    Vec point{193.83f, 12.9f, 134.69f};
+    const Vec facing{0.02f, 0.0f, -0.99f};
+    InteractionTask pond(212, 422, &point, &facing, 3.29f, 3.14f);
+    auto* items = &save.mapItems;
+    assert(CreateMapItemRecord(items, 1075, 1, point, origin));
+    assert(CreateMapDropRecord(items, 1076, 1, point, 0));
+    assert(!IsFacilityOwnedOrUnderConstruction(2));
+    assert(StartFacilityUpgrade(&save.upgradeOrder, 2));
+    assert(IsFacilityOwnedOrUnderConstruction(2));
+    assert(TickFacilityUpgrade(&save.upgradeOrder) && save.eventFlags.story.Test(3));
+    assert(!LocationAvailable(132) && !TickInteractionTask(&pond) && pond.room == 0);
+    RemoveMapItemsInRestrictedAreas(items);
+    assert(GetMapItemRecord(items, 0) && GetMapDropRecord(items, 0));
+
+    FinishFacilityUpgrade(&save.upgradeOrder);
+    assert(IsFacilityOwnedOrUnderConstruction(2));
+    assert(LocationAvailable(132) && !TickInteractionTask(&pond) && pond.room == 1);
+    RemoveMapItemsInRestrictedAreas(items);
+    assert(!GetMapItemRecord(items, 0) && !GetMapDropRecord(items, 0));
+
+    for (s32 id : {0, 1}) {
+        assert(StartFacilityUpgrade(&save.upgradeOrder, id));
+        for (s32 day = 1; day < 5; ++day) assert(!TickFacilityUpgrade(&save.upgradeOrder));
+        assert(TickFacilityUpgrade(&save.upgradeOrder));
+        FinishFacilityUpgrade(&save.upgradeOrder);
+        assert(EvaluateMapObjectCondition(id) && LocationAvailable(id == 0 ? 58 : 56));
+    }
+    assert(CheckFacilityOrderAvailability(nullptr) == 1);
+    save.calfAreaActive = true;
+    assert(LocationAvailable(77));
+    for (const Vec& area : {Vec{162, 13, 136}, Vec{178, 13, 130}, Vec{179, 13, 148}, point}) {
+        assert(CreateMapItemRecord(items, 1075, 1, area, origin));
+    }
+    assert(CreateMapItemRecord(items, 1075, 9, point, origin));
+    RemoveMapItemsInRestrictedAreas(items);
+    const auto* remaining = GetMapItemRecord(items, 0);
+    assert(remaining && remaining->room == 9 && !GetMapItemRecord(items, 1));
+}
 } // namespace
 
 int main(int argc, char** argv) {
@@ -205,4 +261,5 @@ int main(int argc, char** argv) {
     checkShipment(save, manager);
     checkBreeding(save, manager);
     checkFacilities(save, manager);
+    checkFacilityMap(save);
 }

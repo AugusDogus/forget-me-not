@@ -7,6 +7,8 @@
 #include "game/GameTime.h"
 
 #ifdef AWL_HOST
+#include "game/FrameEvents.h"
+#include "game/SaveGame.h"
 #include "sdk/farm_work.h"
 #else
 struct FarmWorkEntry {
@@ -181,23 +183,29 @@ struct InteractionComplete {
     virtual ~InteractionComplete() {}
 };
 
+#ifndef AWL_HOST
 extern GameTime* gClock;
+#endif
 
 extern "C" {
 #ifdef AWL_HOST
 bool IsDialogueWindowActive();
 #else
 s32 SetActorLocation(ActorLink<2>&, s32, Vec*);
+extern void* gSaveGame;
 #endif
 s32 SendActorMessage(InteractionComplete*);
 extern void* gDialogTask;
-extern void* gSaveGame;
 
 s32 TickInteractionTask(InteractionTask* self) {
     bool enabled;
     switch (self->item) {
     case 0x1A6:
+#ifdef AWL_HOST
+        enabled = gSaveGame->facility0;
+#else
         enabled = Field<bool>(gSaveGame, 0x299A4);
+#endif
         break;
     case 0x1B0:
         enabled = gClock->Chapter() != 0;
