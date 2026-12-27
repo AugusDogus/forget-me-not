@@ -23,6 +23,12 @@ u32 dialoguePrices[3];
 static ItemMenu dialogueMenu;
 static DialogueMenuDraw dialogueDraw;
 
+#ifdef AWL_HOST
+extern "C" DrawTask* AwlDialogueMenuDraw() {
+    return &dialogueDraw;
+}
+#endif
+
 extern "C" bool OpenEventResourceDirectory(ResourceDirectory* directory, void* data);
 
 struct DirectoryHandle {

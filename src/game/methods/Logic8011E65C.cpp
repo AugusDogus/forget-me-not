@@ -5,27 +5,38 @@
 #include "game/Random.h"
 #include "game/RoomActors.h"
 #include "game/RoomGroup.h"
+#ifdef AWL_HOST
+#include "game/DialogueTables.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#endif
 
 inline DialogueProfile::~DialogueProfile() {}
 
+#ifdef AWL_HOST
+typedef RuntimeState ChildConversation;
+#else
 struct ChildConversation {
     u8 unknown00[0x3F1];
-    u8 flag3F1;
+    u8 field3F1;
     u8 unknown3F2[0x564 - 0x3F2];
-    s32 actor;
+    s32 field564;
     u8 unknown568[12];
-    u8 flag574;
+    u8 field574;
     u8 unknown575[2];
-    u8 flag577;
-    s32 other;
-    s32 value57C;
-    s32 value580;
-    s32 count584;
-    s32 count588;
+    u8 field577;
+    s32 field578;
+    s32 field57C;
+    s32 field580;
+    s32 field584;
+    s32 field588;
 };
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 extern ChildConversation* conversation;
 
 bool HasPreferredResident(u32 threshold);
@@ -37,11 +48,13 @@ bool IsActorAtFarm(s32 actor);
 u32 GetChildScholarshipAbilityPercent();
 s32 PickStrongChildAbility();
 s32 PickStrongChildInterest();
+#ifndef AWL_HOST
 s32 SelectChildOtherResidentLineA(s32 actor, s32* message, s32* reply);
 s32 SelectChildOtherResidentLineB(s32 actor, s32* message, s32* reply);
 s32 SelectChildOtherResidentLineC(s32 actor, s32* message, s32* reply);
 s32 SelectChildPreferredResidentLineA(s32 actor, s32* message, s32* reply);
 s32 SelectChildPreferredResidentLineB(s32 actor, s32* message, s32* reply);
+#endif
 }
 
 static inline u32 RandomThreshold(const u32& low, const u32& high) {
@@ -58,28 +71,32 @@ static inline u32 RandomThreshold(const u32& low, const u32& high) {
     } while (0)
 
 static inline s32 CurrentActor() {
-    s32 actor = conversation->actor;
+    s32 actor = conversation->field564;
     return actor;
 }
 
 static inline s32 OtherActor() {
-    return conversation->other;
+    return conversation->field578;
 }
 
 static inline u8 HasOtherActor() {
-    return conversation->other != -1;
+    return conversation->field578 != -1;
 }
 
 static inline u8 HasFirstTopic() {
-    return conversation->value57C >= 0;
+    return conversation->field57C >= 0;
 }
 
 static inline u8 HasSecondTopic() {
-    return conversation->value580 >= 0;
+    return conversation->field580 >= 0;
 }
 
 static inline s32 ResidentRoom(s32 actor) {
+#ifdef AWL_HOST
+    return gSaveGame->rooms[actor];
+#else
     return Field<s32[]>(gSaveGame, 0x2A290)[actor];
+#endif
 }
 
 static inline void* SaveData() {
@@ -94,15 +111,20 @@ extern "C" s32 SelectChildConversationTopic(s32* message, s32* reply) {
 
     ResidentId child = Child;
 
+#ifdef AWL_HOST
+    spouse = gSaveGame->spouse;
+    affinity = SavedResident(gSaveGame, Child)->mood;
+#else
     spouse = Field<s32>(gSaveGame, 0x27E54);
     affinity = Field<u8>(SavedResident(gSaveGame, Child), 7);
+#endif
     u32 trait = (DialogueProfile(Child).Chance() - DialogueProfile(Child).OtherChance() + 100) / 2;
     s32 result;
 
     if (childDialogueBlocked) {
         return -1;
     }
-    if (conversation->flag3F1) {
+    if (conversation->field3F1) {
         if (trait >= RandomThreshold(45, 55)) {
             if (affinity >= RandomThreshold(20, 30)) {
                 result = SelectChildMessage(276, message, reply);
@@ -119,10 +141,16 @@ extern "C" s32 SelectChildConversationTopic(s32* message, s32* reply) {
 
     if (SelectChildEventDialogue(message, reply) == -1) {
         if (HasOtherActor() & 0xFF) {
-            if (spouse == conversation->other) {
+            if (spouse == conversation->field578) {
+#ifdef AWL_HOST
+                const ResidentRecord* parent = SavedResident(gSaveGame, spouse);
+                if (parent->mood >= RandomThreshold(0, 50)) {
+                    if (parent->energy < RandomThreshold(70000, 100000)) {
+#else
                 if (Field<u8>(SavedResident(gSaveGame, spouse), 7) >= RandomThreshold(0, 50)) {
                     if (Field<u32>(SavedResident(gSaveGame, spouse), 8) <
                         RandomThreshold(70000, 100000)) {
+#endif
                         TRAIT_MESSAGE(280, 281);
                     } else {
                         TRAIT_MESSAGE(282, 283);
@@ -130,40 +158,40 @@ extern "C" s32 SelectChildConversationTopic(s32* message, s32* reply) {
                     goto done;
                 } else if (affinity >= RandomThreshold(80, 100)) {
                     if (trait >= RandomThreshold(60, 70)) {
-                        result = SelectChildOtherResidentLineA(conversation->other, message, reply);
+                        result = SelectChildOtherResidentLineA(conversation->field578, message, reply);
                     } else {
-                        result = SelectChildOtherResidentLineB(conversation->other, message, reply);
+                        result = SelectChildOtherResidentLineB(conversation->field578, message, reply);
                     }
                     goto done;
                 } else if (ResidentProfileValue(SavedResident(gSaveGame, Child), OtherActor()) >=
                            RandomThreshold(65, 100)) {
-                    result = SelectChildOtherResidentLineC(conversation->other, message, reply);
+                    result = SelectChildOtherResidentLineC(conversation->field578, message, reply);
                     goto done;
                 }
             } else if (affinity >= RandomThreshold(80, 100)) {
                 if (trait >= RandomThreshold(60, 70)) {
-                    result = SelectChildOtherResidentLineA(conversation->other, message, reply);
+                    result = SelectChildOtherResidentLineA(conversation->field578, message, reply);
                 } else {
-                    result = SelectChildOtherResidentLineB(conversation->other, message, reply);
+                    result = SelectChildOtherResidentLineB(conversation->field578, message, reply);
                 }
                 goto done;
             } else if (ResidentProfileValue(SavedResident(gSaveGame, Child), OtherActor()) >=
                        RandomThreshold(65, 100)) {
-                result = SelectChildOtherResidentLineC(conversation->other, message, reply);
+                result = SelectChildOtherResidentLineC(conversation->field578, message, reply);
                 goto done;
             }
-        } else if (conversation->flag577) {
+        } else if (conversation->field577) {
             TRAIT_MESSAGE(299, 300);
             goto done;
         } else if (HasFirstTopic() & 0xFF) {
-            if ((u32)conversation->value57C >= 45 && affinity < RandomThreshold(20, 100)) {
+            if ((u32)conversation->field57C >= 45 && affinity < RandomThreshold(20, 100)) {
                 result = SelectChildMessage(284, message, reply);
             } else if (trait >= RandomThreshold(30, 100)) {
                 const u32& low = 0;
                 const u32& high = 3;
                 u32 minimum = low;
                 u32 offset = NextRandom() % (high - minimum + 1);
-                if (conversation->count588 >= static_cast<s32>(minimum + offset)) {
+                if (conversation->field588 >= static_cast<s32>(minimum + offset)) {
                     TRAIT_MESSAGE(286, 287);
                 } else {
                     result = SelectChildMessage(285, message, reply);
@@ -173,7 +201,7 @@ extern "C" s32 SelectChildConversationTopic(s32* message, s32* reply) {
                 const u32& high = 3;
                 u32 minimum = low;
                 u32 offset = NextRandom() % (high - minimum + 1);
-                if (conversation->count584 >= static_cast<s32>(minimum + offset)) {
+                if (conversation->field584 >= static_cast<s32>(minimum + offset)) {
                     TRAIT_MESSAGE(286, 287);
                 } else {
                     result = SelectChildMessage(288, message, reply);
@@ -181,13 +209,13 @@ extern "C" s32 SelectChildConversationTopic(s32* message, s32* reply) {
             }
             goto done;
         } else if (HasSecondTopic() & 0xFF) {
-            if ((u32)conversation->value580 >= 45 && affinity < RandomThreshold(25, 100)) {
+            if ((u32)conversation->field580 >= 45 && affinity < RandomThreshold(25, 100)) {
                 result = SelectChildMessage(289, message, reply);
             } else if (affinity >= RandomThreshold(10, 30)) {
-                s32 actor = conversation->actor;
+                s32 actor = conversation->field564;
                 if (actor == 36) {
                     result = SelectChildMessage(292, message, reply);
-                } else if (conversation->flag574) {
+                } else if (conversation->field574) {
                     result = SelectChildMessage(293, message, reply);
                 } else if (CurrentActor() == 2 || CurrentActor() == 3 || CurrentActor() == 1) {
                     result = SelectChildMessage(294, message, reply);

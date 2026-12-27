@@ -3,6 +3,10 @@
 #include "game/FrameEvents.h"
 #include "game/RoomActors.h"
 
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+#include "game/ResidentSequence.h"
+#else
 struct DialogAction {
     s32 type;
     void* vtable;
@@ -44,19 +48,30 @@ struct DialogEvent {
 
     virtual ~DialogEvent() {}
 };
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 s32 SendActorMessage(const DialogEvent&);
+#endif
 s32 StartResidentPartnerDialogue(Resident*, bool, s32);
 s32 FindResidentRoomPartner(Resident*, bool, s32);
 
+#ifdef AWL_HOST
+bool AdvanceResidentPartnerDialogue(ResidentPartnerDialogue* self, u32) {
+#else
 s32 AdvanceResidentPartnerDialogue(DialogAction* self) {
+#endif
     GameTime now = *gClock;
     switch (self->state) {
     case 0:
         if (self->next <= now) {
             if (FindResidentRoomPartner(self->resident, self->alternateDialog, 0) == 0) {
+#ifdef AWL_HOST
+                s32 result = FieldEvent(1, self->index < 2 ? 25 : 26, self->resident->ActorId::id).Send();
+#else
                 s32 result = SendActorMessage(DialogEvent(self->Sender(), self->Kind()));
+#endif
                 if (result == 0 && static_cast<u8>(StartResidentPartnerDialogue(
                                        self->resident, self->alternateDialog, self->index))) {
                     ++self->index;
@@ -73,7 +88,11 @@ s32 AdvanceResidentPartnerDialogue(DialogAction* self) {
     case 1:
         break;
     case 2:
+#ifdef AWL_HOST
+        FieldEvent(1, 28, self->resident->ActorId::id).Send();
+#else
         SendActorMessage(DialogEvent(self->Sender(), 28));
+#endif
         if (self->index == 3) {
             self->state = 3;
         } else {

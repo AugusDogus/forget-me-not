@@ -1,6 +1,12 @@
 #include "game/Field.h"
 #include "game/ResidentAction.h"
 #include "game/RoomActors.h"
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/FieldEvent.h"
+#include "game/ResidentChild.h"
+#include "game/RuntimeState.h"
+#endif
 
 struct ActionArgs {
     s32 type;
@@ -11,6 +17,29 @@ struct ActionArgs {
 
 extern "C" {
 void* ReplaceResidentAction(s32, void*, void*, void*);
+#ifdef AWL_HOST
+void ApplyResidentMotionMode(Resident*, const ResidentPlaybackMode&, s32);
+ChildInteractionLine ChooseChildInteractionDialogue(ChildInteractionDialogue*);
+bool TryStartEventById(EventManager*, s32, s32, s32);
+
+s32 TryFinishChildInteractionDialogue(ChildInteractionDialogue* self) {
+    if (self->state != 1) return 0;
+    Resident* child = self->resident;
+    ApplyResidentMotionMode(child, self->previous, 0);
+    ActionArgs args;
+    ReplaceResidentAction(0, child->secondaryStorage, child, &args);
+    return 1;
+}
+
+s32 HandleChildInteractionDialogueEvent(ChildInteractionDialogue* self, const FieldStateEvent& event) {
+    if (self->state || event.kind != 28 || event.field00 != 1) return 3;
+    const ChildInteractionLine line = ChooseChildInteractionDialogue(self);
+    if (!TryStartEventById(gEventManager, 404, line.type, line.message)) return 3;
+    self->state = 1;
+    return 0;
+}
+}
+#else
 void ApplyResidentMotionMode(void*, void*, s32);
 
 s32 TryFinishChildInteractionDialogue(u8* self) {
@@ -54,8 +83,9 @@ s32 HandleChildInteractionDialogueEvent(void* self, const Event* event) {
 }
 }
 
+extern "C" void* gRuntimeState;
+#endif
 extern "C" {
-extern void* gRuntimeState;
 s32 SetChildCarryTicks(Resident*, s32);
 }
 
@@ -67,6 +97,10 @@ struct Class_802A93A0 : ResidentAction {
 };
 
 Class_802A93A0::~Class_802A93A0() {
+#ifdef AWL_HOST
+    gRuntimeState->field580 = -1;
+#else
     Field<s32>(gRuntimeState, 0x580) = -1;
+#endif
     SetChildCarryTicks(resident, 0);
 }

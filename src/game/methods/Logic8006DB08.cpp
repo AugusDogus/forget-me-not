@@ -2,6 +2,10 @@
 #include "game/ResidentAction.h"
 #include "game/RoomActors.h"
 #include "game/Random.h"
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+#include "game/ResidentChild.h"
+#endif
 
 struct Class_802A8E0C {
     explicit Class_802A8E0C(s32 id);
@@ -20,6 +24,25 @@ ResidentSave* GetResidentSave(Resident*);
 s32 ResidentProfileValue(ResidentSave*, s32);
 s32 ReadFirstResidentTraitScore(const Class_802A8E0C*);
 
+#ifdef AWL_HOST
+s32 TryEndChildWaitForPlayer(ChildWaitAction* self) {
+    if (self->elapsed > 300 || !IsPlayerNearResident(self)) {
+        EndResidentWaitForPlayer(self);
+        return 1;
+    }
+    if (self->elapsed > 120) {
+        Class_802A8E0C profile(self->resident->id);
+        ResidentSave* save = GetResidentSave(self->resident);
+        s32 chance = (ReadFirstResidentTraitScore(&profile) + ResidentProfileValue(save, 0) + save->mood) / 3;
+        u32 low = lbl_80346E08;
+        if (chance <= static_cast<s32>(low + NextRandom() % (lbl_80346E0C - low + 1))) {
+            EndResidentWaitForPlayer(self);
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 s32 TryEndChildWaitForPlayer(void* self) {
     s32 chance;
     if (Field<u16>(self, 0x20) > 300 || !IsPlayerNearResident(self)) {
@@ -42,6 +65,7 @@ s32 TryEndChildWaitForPlayer(void* self) {
     }
     return 0;
 }
+#endif
 }
 
 struct ActionData {
@@ -90,6 +114,35 @@ struct ActionArgs {
     }
 };
 
+#ifdef AWL_HOST
+extern "C" void* ReplaceResidentAction(s32, void*, void*, void*);
+
+extern "C" s32 HandleInteractiveChildHoldEvent(ResidentAction* self, const FieldStateEvent& event) {
+    s32 option;
+    switch (event.kind) {
+    case 6:
+        if (event.field00 != 1 || static_cast<s32>(event.data) != -2)
+            return HandleCarriedChildEvent(self, event, true);
+        option = 4;
+        break;
+    case 9:
+        option = 2;
+        break;
+    case 19:
+        option = 1;
+        break;
+    case 15:
+        option = 3;
+        break;
+    default:
+        return HandleCarriedChildEvent(self, event, true);
+    }
+    ActionArgs args(option);
+    Resident* child = self->resident;
+    ReplaceResidentAction(23, child->secondaryStorage, child, &args);
+    return 0;
+}
+#else
 struct ActionDetails {
     u32 values[8];
 };
@@ -199,6 +252,7 @@ extern "C" s32 HandleInteractiveChildHoldEvent(void* self, const ActionEvent& ev
     }
     return 3;
 }
+#endif
 
 extern "C" void PlayResidentIndexedMotion(Resident*, s32, s32);
 

@@ -1,6 +1,10 @@
 #include "game/Field.h"
 #include "game/Item.h"
 #include "game/RoomActors.h"
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/SaveGame.h"
+#endif
 
 struct GiftItem {
     explicit GiftItem(s32 id) : data(itemTable) {
@@ -12,10 +16,21 @@ struct GiftItem {
     const ItemInfo* data;
 };
 
+#ifdef AWL_HOST
+typedef Cast::Actor ActorAction;
+static inline ChildStats* ChildData() { return &gSaveGame->childStats; }
+static inline s32 HeldItem() { return gSaveGame->player.item; }
+#else
 struct ActorAction;
+#define ChildData() (gSaveGame + 0x14A68)
+#define HeldItem() Field<s32>(gSaveGame, 0x11CC4)
+#endif
 extern "C" {
+#ifdef AWL_HOST
+u32 ChangeResidentValue(ResidentSave*, s32 index, s32 amount);
+void SetEventActorMotionCycles(ActorAction*, u32);
+#else
 extern u8* gSaveGame;
-void AdjustResidentAffinity(s32 actor, s32 amount);
 s32 ChangeResidentValue(ResidentSave*, s32 index, s32 amount);
 s16 SetResidentReceivedItem(ResidentSave*, s32 item);
 u32 GetChildSkillInterest(const void* stats, s32 index);
@@ -24,9 +39,11 @@ u32 GetChildInterestPoints(const void* stats, s32 index);
 void SetChildSkillInterest(void* stats, s32 index, u32 value);
 void* SetChildAbilityPoints(void* stats, s32 index, u32 value);
 void* SetChildInterestPoints(void* stats, s32 index, u32 value);
+void SetEventActorMotionCycles(ActorAction* action, s32 state);
+#endif
+void AdjustResidentAffinity(s32 actor, s32 amount);
 s32 PlayEventActorAction(ActorAction* action, s32 type);
 void PlayEventActorAnimation(ActorAction* action, s32 type);
-void SetEventActorMotionCycles(ActorAction* action, s32 state);
 }
 
 static inline void AdjustFriendship(s32 amount) {
@@ -38,13 +55,13 @@ static inline void AdjustAffinity(s32 amount) {
 }
 
 static inline void AddAbility(s32 index, u32 amount) {
-    u32 value = GetChildAbilityPoints(gSaveGame + 0x14A68, index);
-    SetChildAbilityPoints(gSaveGame + 0x14A68, index, value + amount);
+    u32 value = GetChildAbilityPoints(ChildData(), index);
+    SetChildAbilityPoints(ChildData(), index, value + amount);
 }
 
 static inline void AddInterest(s32 index, u32 amount) {
-    u32 value = GetChildInterestPoints(gSaveGame + 0x14A68, index);
-    SetChildInterestPoints(gSaveGame + 0x14A68, index, value + amount);
+    u32 value = GetChildInterestPoints(ChildData(), index);
+    SetChildInterestPoints(ChildData(), index, value + amount);
 }
 
 static inline void AcceptGift(ActorAction* player, ActorAction* recipient) {
@@ -52,11 +69,11 @@ static inline void AcceptGift(ActorAction* player, ActorAction* recipient) {
     SetEventActorMotionCycles(player, 1);
     PlayEventActorAction(recipient, 0);
     SetEventActorMotionCycles(recipient, 1);
-    switch (GiftItem(Field<s32>(gSaveGame, 0x11CC4)).Group()) {
+    switch (GiftItem(HeldItem()).Group()) {
     case 1:
     case 3:
     case 4:
-        SetResidentReceivedItem(SavedResident(gSaveGame, 1), Field<s32>(gSaveGame, 0x11CC4));
+        SetResidentReceivedItem(SavedResident(gSaveGame, 1), HeldItem());
         break;
     }
 }
@@ -270,7 +287,7 @@ extern "C" s32 ApplyChildDialogueAction(u32 action, ActorAction* player, ActorAc
         AdjustFriendship(2);
         break;
     case 111:
-        SetChildSkillInterest(gSaveGame + 0x14A68, 0, GetChildSkillInterest(gSaveGame + 0x14A68, 0) + 50);
+        SetChildSkillInterest(ChildData(), 0, GetChildSkillInterest(ChildData(), 0) + 50);
         result = 0;
         break;
     case 40:

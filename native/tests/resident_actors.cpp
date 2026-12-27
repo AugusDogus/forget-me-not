@@ -5,6 +5,7 @@
 #include "game/FrameEvents.h"
 #include "game/LoadQueue.h"
 #include "game/ResidentBehavior.h"
+#include "game/ResidentChild.h"
 #include "game/ResidentLocations.h"
 #include "game/ResidentSchedules.h"
 #include "game/ResidentSlots.h"
@@ -35,6 +36,9 @@ void AwlDestroyRoomActors();
 void InitializeChapterResidents(RoomActors*, u32);
 void CreateResidentActors(RoomActors*, s32);
 void DestroyResidentActors(RoomActors*);
+void ChangeResidentActivity(Resident*, s32);
+void SetResident4Bedtime(RoomActors*);
+void UpdateChildStatsFromActivity(Resident*);
 void LoadChapterMotionSlots();
 void LoadCharacterDesignData();
 void LoadCommonFaceAnimations();
@@ -56,8 +60,8 @@ ResidentAction* ReplaceResidentAction(s32, void*, Resident*, const TargetArgs&);
 extern u32 lowArenaAllocationCount, highArenaAllocationCount;
 }
 
-static void finishTurn(ResidentAction* turn) {
-    assert(turn->type == 7);
+static void finishTurn(ResidentAction* turn, int type = 7) {
+    assert(turn->type == type);
     for (int frame = 0; frame < 100; ++frame) {
         assert(!turn->Handle(0));
         if (turn->Change(0)) return;
@@ -108,6 +112,72 @@ static void checkFallback(Resident* actor, int type) {
     assert(response->type == 8 && !response->Advance(false));
     assert(GetResidentSecondaryAction(actor)->type == 0);
     assert(GetResidentMainAction(actor)->type == type);
+}
+
+static void checkChildInteraction(Resident* child, SaveGame& save, RuntimeState& state, EventManager& events) {
+    // Watching the player adds interest in proportion to the child's mood.
+    auto* record = SavedResident(&save, 1);
+    record->mood = record->savedValue = 100;
+    save.rooms[0] = save.rooms[1];
+    save.positions[0] = save.positions[1];
+    auto& art = save.childStats.entries[ChildStats::Art];
+    art.ability = 0;
+    art.interestPoints = 0;
+    roomActors->childInterestFlags = 1;
+    UpdateChildStatsFromActivity(child);
+    assert(!roomActors->childInterestFlags);
+    assert(art.interestPoints == 8596);
+
+    // A child interaction in Chapter 3 selects a line, then restores the old motion.
+    TargetArgs args{};
+    const auto ticks = gClock->ticks;
+    gClock->Set(2, 0, 0, 0, 6, 0, 0);
+    const auto previous = static_cast<const ResidentPlaybackMode&>(*child);
+    auto* dialogue = ReplaceResidentAction(25, child->secondaryStorage, child, args);
+    FieldStateEvent ready(FieldEvent(child->ActorId::id, 28, ResolveEventActorId(0)));
+    assert(dialogue->Event(&ready) == 0);
+    assert(events.eventId == 404 && events.first == 48 && (events.second == 72 || events.second == 73));
+    assert(dialogue->Change(0) && GetResidentSecondaryAction(child)->type == 0);
+    assert(child->mode == previous.mode && child->variant == previous.variant);
+    events.script.Reset();
+    gClock->ticks = ticks;
+
+    // Talking during a wait pauses the conversation until the child faces the player.
+    save.positions[0].x += 1.0f;
+    ChildWaitEntry{0, 0, previous}.Start(child, 19);
+    auto* wait = GetResidentSecondaryAction(child);
+    assert(state.field577 && !wait->Handle(0) && !wait->Change(0));
+    FieldStateEvent talk(FieldEvent(child->ActorId::id, 6, ResolveEventActorId(0)));
+    assert(wait->Event(&talk) == 0 && wait->Event(&ready) == 1);
+    assert(!state.field577 && events.eventId == 403 && events.script.status == ScriptTask::Paused);
+    finishTurn(GetResidentSecondaryAction(child), 18);
+    wait = GetResidentSecondaryAction(child);
+    assert(wait->type == 19 && state.field577 && child->direction.x > 0.99f);
+    assert(events.script.status == ScriptTask::Running);
+    events.script.Reset();
+    save.positions[0].x += 2.0f;
+    const auto mood = record->mood;
+    assert(wait->Change(0) && !state.field577);
+    assert(GetResidentSecondaryAction(child)->type == 20 && record->mood == mood - 1);
+    ReplaceResidentAction(0, child->secondaryStorage, child, args);
+
+    // While the child is held, each response consumes the player's ready signal once.
+    const auto interactions = save.childStats.dailyChildInteractionCount;
+    auto* hold = ReplaceResidentAction(22, child->mainStorage, child, args);
+    assert(!hold->Handle(0) && state.field57C == 1 && roomActors->childHoldTicks == 1);
+    for (int kind : {9, 19, 15}) {
+        FieldStateEvent command(FieldEvent(child->ActorId::id, kind, ResolveEventActorId(0)));
+        assert(hold->Event(&command) == 0);
+        auto* response = GetResidentSecondaryAction(child);
+        assert(response->type == 23);
+        assert(response->Event(&ready) == 0 && response->Event(&ready) == 3);
+    }
+    assert(roomActors->xButtonCount == 1 && roomActors->yButtonCount == 1 && roomActors->stickUpCount == 1);
+    assert(state.field584 == 1 && state.field588 == 1);
+    ReplaceResidentAction(0, child->secondaryStorage, child, args);
+    ReplaceResidentAction(24, child->mainStorage, child, args);
+    assert(state.field57C == -1 && !roomActors->childHoldTicks && !state.field584 && !state.field588);
+    assert(save.childStats.dailyChildInteractionCount == interactions + 1);
 }
 
 static void checkAnimalInteraction(Resident* walker, SaveGame& save) {
@@ -313,7 +383,20 @@ int main(int argc, char** argv) {
     checkAnimalInteraction(walker, save);
     checkFallback(walker, 1);
     checkFallback(walker, 30);
+    // With no player in the room the pending dialogue yields to the departure action.
+    auto* dialogue = GetResidentMainAction(walker);
+    assert(!dialogue->Handle(0) && dialogue->Change(0));
+    assert(GetResidentMainAction(walker)->type == 14);
 
+    checkChildInteraction(roomActors->residents[1], save, state, events);
+    // Nami's event sends her home for 23:00 and restores her map collision.
+    auto* nami = roomActors->residents[4];
+    ChangeResidentActivity(nami, 3);
+    nami->object.enabled = false;
+    SetResident4Bedtime(roomActors);
+    const auto& namiBedtime = SavedResident(&save, 4)->sleepTransition;
+    assert(namiBedtime.Hour() == 23 && namiBedtime.Minute() == 0);
+    assert(nami->object.enabled && GetResidentTask(nami)->type == 3);
     gTasks->UpdateQueue::Clear();
     gTasks->DrawQueue::Clear();
     DestroyResidentActors(roomActors);

@@ -3,11 +3,15 @@
 #include "game/ResidentAction.h"
 #include "game/State.h"
 #ifdef AWL_HOST
+#include "game/ResidentChild.h"
 #include "game/ResidentRoute.h"
 #include "game/SaveGame.h"
 #endif
 
 struct ResidentSleep;
+#ifdef AWL_HOST
+typedef ChildTurnMotion TurnController;
+#else
 struct TurnController {
     u32 field00;
     Vec target;
@@ -18,6 +22,7 @@ struct TurnController {
 struct ChildCarryAction : ResidentAction {
     bool signaled;
 };
+#endif
 
 extern "C" {
 void SetResidentHeading(Resident*, const Vec*);
@@ -71,10 +76,17 @@ void ApplyResidentStoppedMotion(ResidentAction* self) {
     PlayResidentStateMotion(self->resident, 0, 0);
 }
 
+#ifdef AWL_HOST
+bool UpdateChildTurnToPlayer(ChildTurnAction* self, u32) {
+    SetResidentHeading(self->resident, UpdateTurnDirection(&self->turn));
+    return false;
+}
+#else
 bool UpdateChildTurnToPlayer(ResidentAction* self, u32) {
     SetResidentHeading(self->resident, UpdateTurnDirection(&Field<TurnController>(self, 0x20)));
     return false;
 }
+#endif
 
 s32 HandleInteractiveChildPutDownEvent(ChildCarryAction* self, void* event) {
     if (Field<StateEvent>(event, 0).kind == 28) {

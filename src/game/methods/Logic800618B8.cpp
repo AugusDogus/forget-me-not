@@ -45,7 +45,11 @@ s32 GetSepiliaTalkPenalty(ResidentSleep*);
 s32 GetMuumuuTalkBonus(ResidentSleep*);
 s32 GetMuumuuTalkPenaltyForGuratGroup(ResidentSleep*);
 s32 GetMuumuuTalkPenaltyForSepiliaGroup(ResidentSleep*);
+#ifdef AWL_HOST
+u8 GetResidentConversationCount(const ResidentSave*);
+#else
 u32 GetResidentConversationCount(const ResidentSave*);
+#endif
 u32 ResidentProfileValue(const ResidentSave*, s32);
 #ifdef AWL_HOST
 f32 GetMaxBirdAffectionPercent(AnimalData*, f32);

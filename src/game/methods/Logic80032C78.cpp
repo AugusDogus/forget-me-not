@@ -1,14 +1,21 @@
 #include "game/Directions.h"
 #include "game/RoomActors.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+typedef SaveGame ActorPositions;
+#else
 struct ActorPositions {
     u8 unknown[0x29C78];
     Vec positions[34];
 };
+#endif
 
 extern "C" {
 f32 GetCharacterEyeHeight(s32);
+#ifndef AWL_HOST
 extern ActorPositions* gSaveGame;
+#endif
 
 void GetResidentLookAtPoint(void*, Vec* point, s32 actor) {
     ActorPositions* save = gSaveGame;

@@ -2,6 +2,10 @@
 #include "game/Item.h"
 #include "game/RoomActors.h"
 #include "game/ScreenEffect.h"
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/SaveGame.h"
+#endif
 
 struct GiftItem {
     explicit GiftItem(s32 id) : data(itemTable) {
@@ -13,24 +17,34 @@ struct GiftItem {
     const ItemInfo* data;
 };
 
+#ifdef AWL_HOST
+typedef Cast::Actor ActorAction;
+struct SoundSystem;
+struct PagedMenu;
+#else
 struct ActorAction;
+#endif
 
 extern "C" {
+#ifdef AWL_HOST
+extern SoundSystem* gSoundManager;
+extern PagedMenu lbl_802FBBFC;
+extern const u32 residentGiftMenuItems[6];
+u32 ChangeResidentValue(ResidentSave*, s32, s32);
+void BeginReportSession(ReportRecord*);
+void SetReportResult(ReportRecord*, s32);
+bool TryOpenPagedItemMenu(PagedMenu*, s32, const u32*, s32, u8, s32, f32, f32);
+void ResetEventScene(EventInterpreter*);
+bool TryStartEventById(EventManager*, s32, s32, s32);
+void SetEventMasterVolume(SoundSystem*, s32, s32);
+#else
 extern u8* gSaveGame;
 extern u8* gEventManager;
 extern void* gSoundManager;
 extern u8 lbl_802FBBFC[];
 extern const s32 residentGiftMenuItems[6];
-extern u8 showDialogueMoneyPanel;
-extern s32 returnGift;
-
-s32 SpouseIndex(s32 actor);
 s32 ChangeResidentValue(ResidentSave* resident, s32 index, s32 amount);
 s16 SetReceivedItem(ResidentSave* resident, s32 item);
-s32 PlayEventActorAction(ActorAction* action, s32 type);
-void PlayEventActorAnimation(ActorAction* action, s32 type);
-void SetEventActorMotionCycles(ActorAction* action, s32 state);
-void SetEventActorHeldItem(ActorAction* action, s32 item);
 void BeginReportSession(void* state);
 void SetReportResult(void* state, s32 index);
 s32 TryOpenPagedItemMenu(void* menu, s32 count, const s32* options, s32 first, bool enable, bool wrap, f32 x,
@@ -40,6 +54,14 @@ s32 TryStartEventById(void* state, s32 event, s32 first, s32 second);
 void SetGiftFlag(void* flags, s32 flag);
 void ChangeSpouseValue(void* state, s32 amount);
 void SetMusicAndEffectsVolume(s32 handle, s32 level, s32 duration);
+#endif
+extern u8 showDialogueMoneyPanel;
+extern s32 returnGift;
+s32 SpouseIndex(s32 actor);
+s32 PlayEventActorAction(ActorAction* action, s32 type);
+void PlayEventActorAnimation(ActorAction* action, s32 type);
+void SetEventActorMotionCycles(ActorAction* action, u32 state);
+void SetEventActorHeldItem(ActorAction* action, s32 item);
 }
 
 static inline void AdjustFriendship(s32 actor, s32 amount) {
@@ -48,7 +70,13 @@ static inline void AdjustFriendship(s32 actor, s32 amount) {
 
 static inline void AdjustAffection(s32 actor, s32 amount) {
     s32 index = SpouseIndex(actor);
+#ifdef AWL_HOST
+    if (index != -1) {
+        AdjustPartnerAffection(&gSaveGame->partnerAffection[index], amount);
+    }
+#else
     ChangeSpouseValue(gSaveGame + 0x14AF0 + index * 0x20, amount);
+#endif
 }
 
 static inline void GiveItem(ActorAction* player) {
@@ -60,40 +88,55 @@ static inline void AcceptGift(s32 actor, ActorAction* player, ActorAction* recip
     GiveItem(player);
     PlayEventActorAction(recipient, 0);
     SetEventActorMotionCycles(recipient, 1);
+#ifdef AWL_HOST
+    const s32 item = gSaveGame->player.item;
+    switch (GiftItem(item).Group()) {
+#else
     switch (GiftItem(Field<s32>(gSaveGame, 0x11CC4)).Group()) {
+#endif
     case 1:
     case 3:
     case 4:
+#ifdef AWL_HOST
+        SetResidentReceivedItem(SavedResident(gSaveGame, actor), item);
+#else
         SetReceivedItem(SavedResident(gSaveGame, actor), Field<s32>(gSaveGame, 0x11CC4));
+#endif
         break;
     }
 }
+
+#ifdef AWL_HOST
+static inline void MarkGift(u32 bit) { gSaveGame->eventFlags.active.Set(bit); }
+#else
+#define MarkGift(bit) SetGiftFlag(gSaveGame + 0x12078, bit)
+#endif
 
 static inline void GiveReturnGift(s32 actor, ActorAction* recipient) {
     switch (actor) {
     case 17:
         returnGift = 0x4F3;
-        SetGiftFlag(gSaveGame + 0x12078, 0x13F);
+        MarkGift(0x13F);
         break;
     case 20:
         returnGift = 0x46A;
-        SetGiftFlag(gSaveGame + 0x12078, 0x140);
+        MarkGift(0x140);
         break;
     case 11:
         returnGift = 0x46B;
-        SetGiftFlag(gSaveGame + 0x12078, 0x13E);
+        MarkGift(0x13E);
         break;
     case 28:
         returnGift = 0x46C;
-        SetGiftFlag(gSaveGame + 0x12078, 0x142);
+        MarkGift(0x142);
         break;
     case 9:
         returnGift = 0x46D;
-        SetGiftFlag(gSaveGame + 0x12078, 0x13D);
+        MarkGift(0x13D);
         break;
     case 23:
         returnGift = 0x46E;
-        SetGiftFlag(gSaveGame + 0x12078, 0x141);
+        MarkGift(0x141);
         break;
     }
     SetEventActorHeldItem(recipient, returnGift);
@@ -101,14 +144,25 @@ static inline void GiveReturnGift(s32 actor, ActorAction* recipient) {
     SetEventActorMotionCycles(recipient, 1);
 }
 
+#undef MarkGift
+
 static inline void FadeOut(const GXColor& color) {
     gScreenEffects->fade.Start(color, 1.0f, true, false);
+#ifdef AWL_HOST
+    SetEventMasterVolume(gSoundManager, 0, 1000);
+#else
     SetMusicAndEffectsVolume(Field<s32>(gSoundManager, 0x4C), 0, 1000);
+#endif
 }
 
 static inline void StartEvent() {
+#ifdef AWL_HOST
+    ReportRecord* state = &gSaveGame->report;
+    if (!state->active) {
+#else
     u8* state = gSaveGame + 0x14C04;
     if (!Field<u8>(state, 0x131)) {
+#endif
         BeginReportSession(state);
     }
 }
@@ -242,6 +296,12 @@ extern "C" s32 ApplyResidentDialogueAction(s32 actor, s32 action, ActorAction* p
     case 35:
         GiveItem(player);
         AdjustFriendship(actor, 3);
+#ifdef AWL_HOST
+        {
+            s32& counter = gSaveGame->eventFlags.counters[0];
+            counter = counter < 3 ? 0 : counter < 15 ? counter - 3 : 14;
+        }
+#else
         if (Field<s32>(gSaveGame, 0x12194) < 15) {
             if (Field<s32>(gSaveGame, 0x12194) < 3) {
                 Field<s32>(gSaveGame, 0x12194) = 0;
@@ -251,6 +311,7 @@ extern "C" s32 ApplyResidentDialogueAction(s32 actor, s32 action, ActorAction* p
         } else {
             Field<s32>(gSaveGame, 0x12194) = 14;
         }
+#endif
         break;
     case 41:
         GiveReturnGift(actor, recipient);
@@ -292,7 +353,11 @@ extern "C" s32 ApplyResidentDialogueAction(s32 actor, s32 action, ActorAction* p
         break;
     }
     case 50:
+#ifdef AWL_HOST
+        ResetEventScene(&gEventManager->script);
+#else
         ResetEventScene(gEventManager + 0x60);
+#endif
         TryStartEventById(gEventManager, 388, 0, 0);
         result = 0;
         break;
@@ -382,15 +447,25 @@ extern "C" s32 ApplyResidentDialogueAction(s32 actor, s32 action, ActorAction* p
         result = 0;
         break;
     case 69:
+#ifdef AWL_HOST
+        if (gSaveGame->player.item == NoItem && gSaveGame->player.carried == 0) {
+            showDialogueMoneyPanel = 1;
+            TryOpenPagedItemMenu(&lbl_802FBBFC, 6, residentGiftMenuItems, 0, true, 0, -230.0f, -40.0f);
+#else
         if (Field<s32>(gSaveGame, 0x11CC4) == 0 && Field<s32>(gSaveGame, 0x11CC8) == 0) {
             showDialogueMoneyPanel = 1;
             TryOpenPagedItemMenu(lbl_802FBBFC, 6, residentGiftMenuItems, 0, true, false, -230.0f, -40.0f);
+#endif
         } else {
             result = 0;
         }
         break;
     case 70:
+#ifdef AWL_HOST
+        SetReportResult(&gSaveGame->report, 0);
+#else
         SetReportResult(gSaveGame + 0x14C04, 0);
+#endif
         result = 0;
         break;
     case 36:

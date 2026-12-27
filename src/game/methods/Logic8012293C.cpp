@@ -2,16 +2,25 @@
 #include "game/Field.h"
 #include "game/PackedArray.h"
 #include "game/RoomActors.h"
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gSaveGame;
-s32 SelectChildMessage(s32 topic, s32* bank, s32* message);
 void IncrementResidentTalkCount(ResidentSave* resident);
+#endif
+s32 SelectChildMessage(s32 topic, s32* bank, s32* message);
 void OnChildDialogueTopicSelected(s32 topic);
 }
 
 static inline u8 EventFlag(u32 flag) {
+#ifdef AWL_HOST
+    return gSaveGame->eventFlags.active.Test(flag);
+#else
     return Field<PackedArray>(gSaveGame, 0x1213C).Get(flag) ? 1 : 0;
+#endif
 }
 
 #ifdef __MWERKS__

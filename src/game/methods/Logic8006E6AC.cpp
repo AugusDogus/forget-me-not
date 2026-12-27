@@ -5,6 +5,10 @@
 #include "game/Directions.h"
 #include "game/Task.h"
 #include "game/Random.h"
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+#include "game/ResidentChild.h"
+#endif
 
 struct ActionOption {
     s32 fields[8];
@@ -14,6 +18,21 @@ extern "C" {
 extern const ActionOption lbl_8024F35C[3];
 extern void* gDialogTask;
 bool IsResidentMotionFinishedOrHeld(Resident*);
+#ifdef AWL_HOST
+bool IsDialogueWindowActive();
+void ShowChildActionReaction(HeldChildReaction*, s32, const ActionOption*);
+
+s32 UpdateHeldChildReaction(HeldChildReaction* self) {
+    if (self->state == 1 && IsResidentMotionFinishedOrHeld(self->resident)) {
+        s32 index = self->option == 2 ? 0 : self->option == 1 ? 1 : 2;
+        ShowChildActionReaction(self, roomActors->xButtonCount, &lbl_8024F35C[index]);
+    } else if (self->state == 2 && !IsDialogueWindowActive()) {
+        gClock->running = true;
+        self->state = 3;
+    }
+    return 0;
+}
+#else
 s32 GetHeldChildXButtonCount(Resident*);
 void ShowChildActionReaction(void*, s32, const ActionOption*);
 
@@ -31,6 +50,7 @@ s32 UpdateHeldChildReaction(void* self) {
     }
     return 0;
 }
+#endif
 }
 
 struct Class_802A8E0C {
@@ -73,7 +93,11 @@ ResidentSave* GetResidentSave(Resident*);
 Vec GetResidentModelPosition(Resident*);
 void CreateCurrentRoomObjectIcon(void*, s32, const Vec*, s32, f32, f32);
 
+#ifdef AWL_HOST
+void ShowChildActionReaction(HeldChildReaction* self, s32 actionCount, const ActionOption* options) {
+#else
 void ShowChildActionReaction(void* self, s32 actionCount, const ActionOption* options) {
+#endif
     u32 count = actionCount;
     s32 variation;
     Vec* position;
@@ -94,10 +118,11 @@ void ShowChildActionReaction(void* self, s32 actionCount, const ActionOption* op
         variation = 2;
     }
 
-    ActionResident* actor = Field<ActionResident*>(self, 8);
 #ifdef AWL_HOST
+    ActionResident* actor = self->resident;
     position = actor->waypoints;
 #else
+    ActionResident* actor = Field<ActionResident*>(self, 8);
     position = &actor->points[0];
 #endif
     *position = GetResidentModelPosition(actor);
@@ -106,7 +131,11 @@ void ShowChildActionReaction(void* self, s32 actionCount, const ActionOption* op
     if (count >= 5) {
         triggerMin = lbl_80346E20;
         if (static_cast<s32>(Roll(triggerMin, lbl_80346E24)) <= 70) {
+#ifdef AWL_HOST
+            affinity = GetResidentSave(actor)->mood;
+#else
             affinity = Field<u8>(GetResidentSave(Field<ActionResident*>(self, 8)), 7);
+#endif
             chance = static_cast<s32>(Class_802A8E0C(1).Value()) * 90 / 100 + 10;
             const u32 groupMin = lbl_80346E30;
             group = chance < static_cast<s32>(Roll(groupMin, lbl_80346E34)) ? 1 : 0;
@@ -115,14 +144,31 @@ void ShowChildActionReaction(void* self, s32 actionCount, const ActionOption* op
             void* manager = gDialogTask;
             gClock->running = false;
             TryOpenDialogueWindow(manager, 0, 48, options->fields[index], -1, 112, 0, 0);
+#ifdef AWL_HOST
+            self->state = 2;
+#else
             Field<s32>(self, 0x10) = 2;
+#endif
             return;
         }
     }
+#ifdef AWL_HOST
+    self->state = 3;
+#else
     Field<s32>(self, 0x10) = 3;
+#endif
 }
 }
 
+#ifdef AWL_HOST
+extern "C" s32 SignalHeldChildReactionComplete(HeldChildReaction* self) {
+    if (self->state == 3) {
+        NotifyFieldChange(self->resident);
+        self->state = 4;
+    }
+    return 0;
+}
+#else
 struct ChangeEvent {
     s32 sender;
     s32 type;
@@ -154,6 +200,7 @@ s32 SignalHeldChildReactionComplete(void* self) {
     return 0;
 }
 }
+#endif
 
 struct Class_802A9410 : ResidentAction {
     virtual ~Class_802A9410();
@@ -165,7 +212,11 @@ struct Class_802A9410 : ResidentAction {
 };
 
 Class_802A9410::~Class_802A9410() {
+#ifdef AWL_HOST
+    resident->flags[1].value = 0;
+#else
     Field<PriorityMask>(resident, 0x15C)[1].value = 0;
+#endif
 }
 
 struct ActionData {
@@ -207,8 +258,13 @@ extern "C" s32 CheckChildInteractionDialoguePriority(void* self, u32 flags) {
     value.entry.data = defaultResidentActionData;
     args.Set(value);
     if (flags & 0x800) {
+#ifdef AWL_HOST
+        Resident* child = static_cast<ResidentAction*>(self)->resident;
+        ReplaceResidentAction(16, child->priorityStorage, child, &args);
+#else
         u8* resident = Field<u8*>(self, 8);
         ReplaceResidentAction(16, resident + 0x2B8, resident, &args);
+#endif
         return 1;
     }
     return 0;

@@ -1,6 +1,45 @@
 #include "game/Field.h"
 #include "game/RoomActors.h"
 
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/FieldEvent.h"
+#include "game/ResidentChild.h"
+extern "C" {
+void* ReplaceResidentAction(s32, void*, void*, void*);
+void ChangeResidentActivity(Resident*, s32);
+bool TryStartMatchingEvent(EventManager*, s32, s32, s32);
+bool TryStartEventById(EventManager*, s32, s32, s32);
+void PauseScriptTask(ScriptTask*);
+
+s32 HandleChildWaitForPlayerEvent(ChildWaitAction* self, const FieldStateEvent& event) {
+    Resident* child = self->resident;
+    switch (event.kind) {
+    case 6:
+        if (event.field00 == 1 && !TryStartMatchingEvent(gEventManager, 2, child->id, 0)) {
+            self->state = 1;
+            return 0;
+        }
+        break;
+    case 14:
+        ChangeResidentActivity(child, 7);
+        return 0;
+    case 28:
+        if (self->state == 1 && TryStartEventById(gEventManager, 403, child->id, 0)) {
+            self->state = 0;
+            PauseScriptTask(&gEventManager->script);
+            ChildWaitArgs empty = {};
+            ReplaceResidentAction(0, child->priorityStorage, child, &empty);
+            ChildWaitEntry entry = {1, self->elapsed, self->entry.previous};
+            entry.Start(child, 18);
+            return 1;
+        }
+        break;
+    }
+    return 3;
+}
+}
+#else
 struct ActionData {
     s32 kind;
     s32 values[3];
@@ -87,3 +126,4 @@ s32 HandleChildWaitForPlayerEvent(void* self, const ActionEvent& event) {
     return 3;
 }
 }
+#endif

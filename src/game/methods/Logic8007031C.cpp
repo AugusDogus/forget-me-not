@@ -1,5 +1,8 @@
 #include "game/Field.h"
 #include "game/RoomActors.h"
+#ifdef AWL_HOST
+#include "game/ResidentSequence.h"
+#endif
 
 struct ActionArgs {
     s32 type;
@@ -10,6 +13,19 @@ struct ActionArgs {
 
 extern "C" {
 void* ReplaceResidentAction(s32, void*, void*, void*);
+#ifdef AWL_HOST
+s32 FindResidentRoomPartner(Resident*, bool, s32);
+
+bool TryFinishResidentPartnerDialogue(ResidentPartnerDialogue* self, u32) {
+    if (self->state == 3 && FindResidentRoomPartner(self->resident, self->alternateDialog, 0) == -1) {
+        ActionArgs args;
+        Resident* actor = self->resident;
+        ReplaceResidentAction(self->alternateAction ? 15 : 14, actor->mainStorage, actor, &args);
+        return true;
+    }
+    return false;
+}
+#else
 s32 FindResidentRoomPartner(Resident*, s32, s32);
 
 s32 TryFinishResidentPartnerDialogue(void* self) {
@@ -28,4 +44,5 @@ s32 TryFinishResidentPartnerDialogue(void* self) {
     }
     return 0;
 }
+#endif
 }

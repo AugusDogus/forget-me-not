@@ -96,9 +96,23 @@ struct Class_802A9330 : ResidentAction {
     s32 target;
 };
 
+struct Class_802A92F8 : ResidentAction {
+    Class_802A92F8(Resident*, const ActionArgs&);
+    virtual ~Class_802A92F8();
+    bool Handle(u32 flags);
+    bool Change(u32 flags);
+    bool Interrupt(u32 flags);
+    s32 Event(void* event);
+    void Query(void* result);
+    bool alternateAction, alternateDialog;
+    s32 index, state;
+    GameTime next;
+};
+
 typedef Class_802A981C ResidentSequenceSelect;
 typedef Class_802A97C0 ResidentSequenceTurn;
 typedef Class_802A9788 ResidentSequenceMotion;
 typedef Class_802A96F8 ResidentSequenceExit;
 typedef Class_802A9330 ResidentPartnerSearch;
+typedef Class_802A92F8 ResidentPartnerDialogue;
 #endif

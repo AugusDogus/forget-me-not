@@ -56,7 +56,11 @@ u32 GetAverageResidentAffinity(RoomActors*) {
     u32 count = 0;
     for (s32 slot = 1; slot < 34; ++slot) {
         ResidentSave* resident = SavedResident(data, RoomActors::ActorId(slot));
+#ifdef AWL_HOST
+        if (resident->taskType != 0) {
+#else
         if (Field<s8>(resident, 6) != 0) {
+#endif
             total += ResidentProfileValue(resident, 0);
             ++count;
         }

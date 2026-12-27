@@ -1,16 +1,27 @@
 #include "game/Field.h"
 #include "game/ToolRack.h"
 
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/SaveGame.h"
+typedef Cast::Actor ActorAction;
+#else
 struct ActorAction;
+#endif
 extern "C" {
+#ifdef AWL_HOST
+void SetEventActorMotionCycles(ActorAction*, u32);
+s32 IsEventActorActionFinished(ActorAction*);
+#else
 extern void* gSaveGame;
+void SetEventActorMotionCycles(ActorAction* action, s32 state);
+bool IsEventActorActionFinished(ActorAction* action);
+#endif
 extern u16 lbl_8034934C;
 extern s32 lbl_80349360;
 
 s32 PlayEventActorAction(ActorAction* action, s32 type);
 void PlayEventActorAnimation(ActorAction* action, s32 type);
-void SetEventActorMotionCycles(ActorAction* action, s32 state);
-bool IsEventActorActionFinished(ActorAction* action);
 void SetEventActorHeldItem(ActorAction* action, s32 item);
 }
 
@@ -67,11 +78,20 @@ extern "C" s32 UpdateEventItemHandoff(s32 action, ActorAction* player, ActorActi
             if (!IsEventActorActionFinished(player)) {
                 return 1;
             }
+#ifdef AWL_HOST
+            lbl_80349360 = gSaveGame->player.item;
+#else
             lbl_80349360 = Field<s32>(gSaveGame, 0x11CC4);
+#endif
             SetEventActorHeldItem(recipient, lbl_80349360);
             SetEventActorHeldItem(player, 0);
+#ifdef AWL_HOST
+            gSaveGame->player.item = NoItem;
+            gSaveGame->toolRack.ClearUpgrades();
+#else
             Field<s32>(gSaveGame, 0x11CC4) = 0;
             Field<ToolRack>(gSaveGame, 0x1550).ClearUpgrades();
+#endif
             PlayEventActorAction(recipient, 3);
             SetEventActorMotionCycles(recipient, 1);
             ++lbl_8034934C;

@@ -51,6 +51,13 @@ extern const ChildDialogueRow childOtherLinesC[6];
 extern const ChildDialogueRow childPreferredLinesA[6];
 extern const ChildDialogueRow childPreferredLinesB[6];
 extern const s32 childActorOrder[kChildDialogueActors];
+#ifdef AWL_HOST
+u16 SelectChildOtherResidentLineA(s32 actor, s32* message, s32* reply);
+u16 SelectChildOtherResidentLineB(s32 actor, s32* message, s32* reply);
+u16 SelectChildOtherResidentLineC(s32 actor, s32* message, s32* reply);
+u16 SelectChildPreferredResidentLineA(s32 actor, s32* message, s32* reply);
+u16 SelectChildPreferredResidentLineB(s32 actor, s32* message, s32* reply);
+#endif
 extern s32 dialogueActorOrder[37];
 }
 

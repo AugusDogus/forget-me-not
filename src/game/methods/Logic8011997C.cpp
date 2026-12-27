@@ -3,16 +3,22 @@
 #include "game/FrameEvents.h"
 #include "game/Random.h"
 #include "game/RoomActors.h"
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#endif
 
 inline DialogueProfile::~DialogueProfile() {}
 inline GiftPreferences::~GiftPreferences() {}
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gSaveGame;
 extern void* gRuntimeState;
+u32 GetChildSkillAbility(const void* stats, s32 index);
+#endif
 u32 GetChildArtInterestPercent();
 u32 GetChildScholarshipInterestPercent();
-u32 GetChildSkillAbility(const void* stats, s32 index);
 void MarkGreeted(ResidentSave* resident);
 }
 
@@ -21,6 +27,12 @@ static inline u32 RandomThreshold(const u32& low, const u32& high) {
     return start + NextRandom() % (high - start + 1);
 }
 
+#ifdef AWL_HOST
+static inline s32 ChildMode() { return SavedResident(gSaveGame, kChildActor)->taskType; }
+static inline u8 ChildMood() { return SavedResident(gSaveGame, kChildActor)->mood; }
+static inline u8 HasRoomEvent() { return gRuntimeState->field576; }
+static inline u32 MusicAbility() { return GetChildSkillAbility(&gSaveGame->childStats, ChildStats::Music); }
+#else
 static inline s32 ChildMode() {
     return (s32)Field<u8>(SavedResident(gSaveGame, kChildActor), 6);
 }
@@ -28,6 +40,9 @@ static inline s32 ChildMode() {
 static inline u8 HasRoomEvent() {
     return Field<u8>(gRuntimeState, 0x576);
 }
+#define ChildMood() Field<u8>(SavedResident(gSaveGame, kChildActor), 7)
+#define MusicAbility() GetChildSkillAbility(&Field<u8>(gSaveGame, 0x14A68), 3)
+#endif
 
 #define TRAIT_MESSAGE(yes, no)                                                                     \
     do {                                                                                           \
@@ -44,7 +59,7 @@ extern "C" s32 SelectChildGreeting(s32* message, s32* reply) {
     u32 trait;
 
     result = -1;
-    affinity = Field<u8>(SavedResident(gSaveGame, kChildActor), 7);
+    affinity = ChildMood();
     trait = (DialogueProfile(kChildActor).Chance() -
              DialogueProfile(kChildActor).OtherChance() + 100) / 2;
 
@@ -104,10 +119,9 @@ extern "C" s32 SelectChildGreeting(s32* message, s32* reply) {
             }
             goto done;
         case 6:
-            if (GetChildSkillAbility(&Field<u8>(gSaveGame, 0x14A68), 3) >= RandomThreshold(750, 850)) {
+            if (MusicAbility() >= RandomThreshold(750, 850)) {
                 result = SelectChildMessage(341, message, reply);
-            } else if (GetChildSkillAbility(&Field<u8>(gSaveGame, 0x14A68), 3) >=
-                       RandomThreshold(250, 350)) {
+            } else if (MusicAbility() >= RandomThreshold(250, 350)) {
                 result = SelectChildMessage(342, message, reply);
             } else {
                 result = SelectChildMessage(343, message, reply);
@@ -134,7 +148,11 @@ extern "C" s32 SelectChildGreeting(s32* message, s32* reply) {
     }
 
     // Special room responses skip this greeting. The default room can still select one.
+#ifdef AWL_HOST
+    if (!SavedResident(gSaveGame, kChildActor)->greeted) {
+#else
     if (!Field<u8>(SavedResident(gSaveGame, kChildActor), 13)) {
+#endif
         if (gClock->Hour() >= 4 && gClock->Hour() < 12) {
             if (GreetingChance(DialogueProfile(kChildActor)) >= RandomThreshold(30, 50)) {
                 if (!gClock->Season() && !gClock->Day()) {
@@ -169,14 +187,22 @@ extern "C" s32 SelectChildShopOrGiftDialogue(s32* message, s32* reply) {
     s32 result;
     u32 trait;
     result = -1;
+#ifdef AWL_HOST
+    item = gSaveGame->player.item;
+#else
     item = Field<s32>(gSaveGame, 0x11CC4);
-    affinity = Field<u8>(SavedResident(gSaveGame, kChildActor), 7);
+#endif
+    affinity = ChildMood();
     trait = (DialogueProfile(kChildActor).Chance() -
              DialogueProfile(kChildActor).OtherChance() + 100) / 2;
     childDialogueBlocked = 0;
 
     // Repeated checks take independent random draws, including the higher threshold after a miss.
+#ifdef AWL_HOST
+    if (gRuntimeState->field3F1) {
+#else
     if (Field<u8>(gRuntimeState, 0x3F1)) {
+#endif
         if (trait >= RandomThreshold(80, 90)) {
             if (affinity >= RandomThreshold(75, 85)) {
                 result = SelectChildMessage(3, message, reply);
@@ -240,7 +266,7 @@ extern "C" s32 SelectChildShopOrGiftDialogue(s32* message, s32* reply) {
 }
 
 extern "C" s32 SelectChildAffinityDialogue(s32* message, s32* reply) {
-    const u32 affinity = Field<u8>(SavedResident(gSaveGame, kChildActor), 7);
+    const u32 affinity = ChildMood();
     const u32 trait = (DialogueProfile(kChildActor).Chance() -
                        DialogueProfile(kChildActor).OtherChance() + 100) / 2;
     if (childDialogueBlocked) {

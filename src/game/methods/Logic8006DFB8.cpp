@@ -1,5 +1,22 @@
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentChild.h"
+extern "C" {
+bool IsResidentMotionFinishedOrHeld(Resident*);
+void ApplyResidentMotionMode(Resident*, const ResidentPlaybackMode&, s32);
+void* ReplaceResidentAction(s32, void*, void*, void*);
+
+s32 TryRestoreChildMotionAfterWait(ChildWaitExit* self) {
+    Resident* child = self->resident;
+    if (!IsResidentMotionFinishedOrHeld(child)) return 0;
+    ApplyResidentMotionMode(child, self->entry.previous, 0);
+    ChildWaitArgs empty = {};
+    ReplaceResidentAction(0, child->secondaryStorage, child, &empty);
+    return 1;
+}
+}
+#else
 struct ActionData {
     s32 kind;
     s32 values[3];
@@ -29,3 +46,4 @@ s32 TryRestoreChildMotionAfterWait(void* self) {
     return 0;
 }
 }
+#endif

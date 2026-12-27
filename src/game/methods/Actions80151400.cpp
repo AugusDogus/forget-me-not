@@ -2,6 +2,7 @@
 #include "game/Field.h"
 #include "game/Task.h"
 #ifdef AWL_HOST
+#include "game/Affection.h"
 #include "game/PetSave.h"
 #endif
 
@@ -42,9 +43,15 @@ WindSway* AdvanceWindSwayFrame(WindSway* self) {
     return self;
 }
 
+#ifdef AWL_HOST
+bool HasHighPartnerAffection(const Affection* self) {
+    return self->points >= 80;
+}
+#else
 bool HasHighPartnerAffection(void* self) {
     return Field<u8>(self, 0x1D) >= 0x50U;
 }
+#endif
 
 void BeginExtraFileUpdate() {
     BeginMapTextureUpdate();

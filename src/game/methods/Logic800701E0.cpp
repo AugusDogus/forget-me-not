@@ -5,6 +5,9 @@
 #include "game/Task.h"
 #include "game/FrameEvents.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentSequence.h"
+#else
 struct Class_802A92F8 : ResidentAction {
     virtual ~Class_802A92F8();
     bool Handle(u32 flags);
@@ -15,10 +18,29 @@ struct Class_802A92F8 : ResidentAction {
     u8 data0C[0xC];
     GameTime time;
 };
+#endif
 
 Class_802A92F8::~Class_802A92F8() {}
 
 extern "C" {
+#ifdef AWL_HOST
+void UpdateResidentActionEffects(Resident*, u32, s32);
+bool IsDialogueWindowActive();
+s32 FindResidentRoomPartner(Resident*, bool, s32);
+
+bool UpdateResidentPartnerDialogue(ResidentPartnerDialogue* self, u32 flags) {
+    UpdateResidentActionEffects(self->resident, flags, -1);
+    if (self->state == 1 && !IsDialogueWindowActive()) {
+        self->resident->flags[1].value = 0;
+        gClock->running = true;
+        self->state = 2;
+    } else if (self->state == 0 &&
+               FindResidentRoomPartner(self->resident, self->alternateDialog, 0) == -1) {
+        self->state = 3;
+    }
+    return false;
+}
+#else
 extern void* gDialogTask;
 void UpdateResidentActionEffects(Resident*, u32, s32);
 s32 FindResidentRoomPartner(Resident*, s32, s32);
@@ -37,4 +59,5 @@ s32 UpdateResidentPartnerDialogue(void* self, u32 flags) {
     }
     return 0;
 }
+#endif
 }

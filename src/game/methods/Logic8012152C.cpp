@@ -7,6 +7,13 @@
 #include "game/Scene.h"
 #include "game/ScreenEffect.h"
 #include "game/ToolRack.h"
+#ifdef AWL_HOST
+#include "game/EventCharacter.h"
+#include "game/EventInterpreter.h"
+#include "game/ItemMenu.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#endif
 
 struct GiftItem {
     explicit GiftItem(s32 id) : data(itemTable) {
@@ -25,7 +32,7 @@ static inline u32 GiftPrice(const GiftItem& item) {
 struct GiftEvent {
     s32 sender;
     s32 type;
-    u32 parameter;
+    uaddr parameter;
     s32 item;
     s32 quantity;
     s32 target;
@@ -41,6 +48,9 @@ struct GiftEvent {
     virtual ~GiftEvent() {}
 };
 
+#ifdef AWL_HOST
+typedef Cast::Actor ActorAction;
+#else
 struct DialogueBalance {
     s32 value;
     s32 maximum;
@@ -62,8 +72,23 @@ struct DialogueBalance {
 };
 
 struct ActorAction;
+#endif
 
 extern "C" {
+#ifdef AWL_HOST
+extern u32 dialoguePrices[3];
+extern PagedMenu lbl_802FBBFC;
+extern const u32 residentGiftMenuItems[6];
+DrawTask* AwlDialogueMenuDraw();
+bool IsDialogueWindowActive();
+void ApplyPurchasedItemMoodGain(PlayerStatus*, s32);
+void SetEventActorMotionCycles(ActorAction*, u32);
+s32 ActionFinished(ActorAction*);
+void UpdatePagedItemMenu(PagedMenu*);
+u32 MenuChoice(const PagedMenu*);
+bool IsPagedItemMenuIdle(PagedMenu*);
+void ResetEventScene(EventInterpreter*);
+#else
 // These objects share a BSS pool. The menu and draw task each have a destructor registration.
 static u8 dialogueState[0x14];
 static DialogueTopic dialogueTopics[kDialogueTopicCount];
@@ -74,11 +99,24 @@ static u32 itemDrawRegistration[3];
 static u32 itemDraw[sizeof(DrawTask) / sizeof(u32)];
 
 extern const s32 residentGiftMenuItems[6];
+extern u8* gSaveGame;
+void ApplyPurchasedItemMoodGain(void* data, s32 item);
+s16 SetReceivedItem(ResidentSave* resident, s32 item);
+void SetEventActorMotionCycles(ActorAction* action, s32 state);
+bool ActionFinished(ActorAction* action);
+void UpdatePagedItemMenu(void* menu);
+s32 MenuChoice(void* menu);
+bool IsPagedItemMenuIdle(void* menu);
+void ResetEventScene(void* script);
+#endif
 extern void* gMapSoundListener;
+#ifdef AWL_HOST
+bool IsEventMasterVolumeFading(const void*);
+#else
 extern void* gRuntimeState;
 extern u8* gEventManager;
+#endif
 extern void* gDialogTask;
-extern u8* gSaveGame;
 extern void* gSoundManager;
 extern void* gMessageBank;
 extern SceneController* gSceneController;
@@ -92,22 +130,14 @@ extern s32 returnGift;
 
 s64 OSGetTime();
 s32 SendActorMessage(const GiftEvent& event);
-void ApplyPurchasedItemMoodGain(void* data, s32 item);
-s16 SetReceivedItem(ResidentSave* resident, s32 item);
 s32 PlayEventActorAction(ActorAction* action, s32 type);
 void PlayEventActorAnimation(ActorAction* action, s32 type);
 void StartEventActorClip(ActorAction* action, s32 type);
-void SetEventActorMotionCycles(ActorAction* action, s32 state);
-bool ActionFinished(ActorAction* action);
 void SetEventActorHeldItem(ActorAction* action, s32 item);
 const u8* GetMessageText(void* data, u32 bank, u32 index);
 s32 TryOpenDialogueWindow(void* message, s32 mode, s32 bank, s32 id, s32 actor, s32 flags, s32 value,
                 void (*callback)(u32));
 void* SetDialogueString(void* message, s32 slot, const u8* text);
-void UpdatePagedItemMenu(void* menu);
-s32 MenuChoice(void* menu);
-bool IsPagedItemMenuIdle(void* menu);
-void ResetEventScene(void* script);
 void StorePurchaseMessageResult(u32 value);
 s32 PlaySoundEffect(void* sound, s32 effect, s32 option);
 void FadeMapSoundVolume(void* audio, f32 volume, f32 seconds);
@@ -152,10 +182,17 @@ static inline bool AudioFading(const void* sound) {
 }
 
 static inline bool FinishTransition(s32 actor, s32 scene) {
+#ifdef AWL_HOST
+    if (!gScreenEffects->fade.IsFading() && !IsEventMasterVolumeFading(gSoundManager)) {
+        gRuntimeState->field540 = actor;
+        gSceneController->Request(scene, false);
+        ResetEventScene(&gEventManager->script);
+#else
     if (!gScreenEffects->fade.IsFading() && !AudioFading(gSoundManager)) {
         Field<s32>(gRuntimeState, 0x540) = actor;
         gSceneController->Request(scene, false);
         ResetEventScene(gEventManager + 0x60);
+#endif
         FadeMapSoundVolume(gMapSoundListener, 0.0f, 0.0f);
         return false;
     }
@@ -167,6 +204,16 @@ static inline void Animate(ActorAction* actor, s32 motion) {
     SetEventActorMotionCycles(actor, 1);
 }
 
+#ifdef AWL_HOST
+static PagedMenu* const itemMenu = &lbl_802FBBFC;
+static inline s32& CurrentItem() { return gSaveGame->player.item; }
+static inline Rucksack& Bag() { return gSaveGame->rucksack; }
+static inline ToolRack& Rack() { return gSaveGame->toolRack; }
+static inline void ChangeBalance(s32 delta) {
+    LimitedValue<s32>& amount = gSaveGame->money.amount;
+    amount.Set(amount.value + delta);
+}
+#else
 static inline s32& CurrentItem() {
     return Field<s32>(gSaveGame, 0x11CC4);
 }
@@ -174,6 +221,10 @@ static inline s32& CurrentItem() {
 static inline DialogueBalance& Balance() {
     return Field<DialogueBalance>(gSaveGame, 0x11A18);
 }
+#define Bag() Field<Rucksack>(gSaveGame, 0x50)
+#define Rack() Field<ToolRack>(gSaveGame, 0x1550)
+#define ChangeBalance(delta) Balance().Add(delta)
+#endif
 
 static inline void ShowPurchaseMessage(void* message, s32 id, s32 actor) {
     TryOpenDialogueWindow(message, 0, 9, id, actor, 0x70, 0, StorePurchaseMessageResult);
@@ -298,7 +349,7 @@ extern "C" bool UpdateResidentDialogueAction(s32 actor, s32 action, ActorAction*
             if (!ActionFinished(player)) {
                 return true;
             }
-            Field<Rucksack>(gSaveGame, 0x50).Change(heldItem, 1);
+            Bag().Change(heldItem, 1);
             CurrentItem() = NoItem;
             ++actionStep;
             return true;
@@ -324,7 +375,7 @@ extern "C" bool UpdateResidentDialogueAction(s32 actor, s32 action, ActorAction*
             SetEventActorHeldItem(player, NoItem);
             SetEventActorMotionCycles(player, 1);
             CurrentItem() = NoItem;
-            Field<ToolRack>(gSaveGame, 0x1550).ClearUpgrades();
+            Rack().ClearUpgrades();
             ++actionStep;
             return true;
         case 5:
@@ -335,7 +386,11 @@ extern "C" bool UpdateResidentDialogueAction(s32 actor, s32 action, ActorAction*
             case 1:
             case 3:
             case 4:
+#ifdef AWL_HOST
+                SetResidentReceivedItem(SavedResident(gSaveGame, actor), offerItem);
+#else
                 SetReceivedItem(SavedResident(gSaveGame, actor), offerItem);
+#endif
                 break;
             }
             SetEventActorHeldItem(recipient, NoItem);
@@ -344,12 +399,17 @@ extern "C" bool UpdateResidentDialogueAction(s32 actor, s32 action, ActorAction*
             return true;
         case 6:
             if (heldItem != offerItem) {
-                Field<Rucksack>(gSaveGame, 0x50).Change(offerItem, -1);
+                Bag().Change(offerItem, -1);
             }
             heldItem = NoItem;
             offerItem = NoItem;
-            Balance().Add(offerPrices[priceIndex - 1]);
+#ifdef AWL_HOST
+            ChangeBalance(dialoguePrices[priceIndex - 1]);
+            if (dialoguePrices[priceIndex - 1] != 0) {
+#else
+            ChangeBalance(offerPrices[priceIndex - 1]);
             if ((u32)offerPrices[priceIndex - 1] != 0) {
+#endif
                 PlaySoundEffect(gSoundManager, 205, 0);
             }
             ++actionStep;
@@ -383,7 +443,7 @@ extern "C" bool UpdateResidentDialogueAction(s32 actor, s32 action, ActorAction*
             SetEventActorHeldItem(recipient, CurrentItem());
             SetEventActorHeldItem(player, NoItem);
             CurrentItem() = NoItem;
-            Field<ToolRack>(gSaveGame, 0x1550).ClearUpgrades();
+            Rack().ClearUpgrades();
             PlayEventActorAction(recipient, 3);
             SetEventActorMotionCycles(recipient, 1);
             ++actionStep;
@@ -437,7 +497,11 @@ extern "C" bool UpdateResidentDialogueAction(s32 actor, s32 action, ActorAction*
         case 0:
             if (!IsPagedItemMenuIdle(itemMenu)) {
                 UpdatePagedItemMenu(itemMenu);
+#ifdef AWL_HOST
+                gTasks->DrawQueue::Register(AwlDialogueMenuDraw(), 0xC002);
+#else
                 gTasks->DrawQueue::Register(reinterpret_cast<DrawTask*>(itemDraw), 0xC002);
+#endif
             } else {
                 ++actionStep;
             }
@@ -450,7 +514,11 @@ extern "C" bool UpdateResidentDialogueAction(s32 actor, s32 action, ActorAction*
                 ++actionStep;
             } else {
                 SetDialogueString(message, 0, GetMessageText(strings, 68, item));
+#ifdef AWL_HOST
+                if ((u32)gSaveGame->money.amount.value >= GiftPrice(choice)) {
+#else
                 if ((u32)Balance().value >= GiftPrice(choice)) {
+#endif
                     ShowPurchaseMessage(message, 219, actor);
                     actionStep += 2;
                 } else {
@@ -461,13 +529,21 @@ extern "C" bool UpdateResidentDialogueAction(s32 actor, s32 action, ActorAction*
             return true;
         }
         case 2:
+#ifdef AWL_HOST
+            if (IsDialogueWindowActive()) {
+#else
             if (Field<s32>(message, 0x48) != 0) {
+#endif
                 return true;
             }
             showDialogueMoneyPanel = 1;
             return false;
         case 3: {
+#ifdef AWL_HOST
+            if (IsDialogueWindowActive()) {
+#else
             if (Field<s32>(message, 0x48) != 0) {
+#endif
                 return true;
             }
             // The original menu sequence reads the selection again before looking up the item.
@@ -489,10 +565,15 @@ extern "C" bool UpdateResidentDialogueAction(s32 actor, s32 action, ActorAction*
             }
             StartEventActorClip(player, 143);
             SetEventActorMotionCycles(player, 1);
+#ifdef AWL_HOST
+            player->flagF0 = true;
+            PlayerStatus* inventory = &gSaveGame->player;
+#else
             Field<u8>(player, 0xF0) = 1;
             void* inventory = gSaveGame + 0x11B80;
+#endif
             ApplyPurchasedItemMoodGain(inventory, residentGiftMenuItems[MenuChoice(itemMenu)]);
-            Balance().Add(-GiftPrice(choice));
+            ChangeBalance(-GiftPrice(choice));
             if (GiftPrice(choice) != 0) {
                 PlaySoundEffect(gSoundManager, 205, 0);
             }

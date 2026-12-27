@@ -6,6 +6,8 @@
 #include "game/RoomActors.h"
 #ifdef AWL_HOST
 #include "game/EventInterpreter.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
 #endif
 
 void* operator new(unsigned long, void*);
@@ -154,11 +156,11 @@ extern "C" {
 extern u32 lbl_80346DD0, lbl_80346DD4;
 extern u32 lbl_80346E10, lbl_80346E14;
 extern const s8 lbl_8034A500[4];
-extern void* gRuntimeState;
 #ifndef AWL_HOST
+extern void* gRuntimeState;
 extern void* gEventManager;
-#endif
 extern void* gSaveGame;
+#endif
 void PlayResidentStateMotion(Resident*, s32, s32);
 void PlayResidentIndexedMotion(Resident*, s32, s32);
 void ApplyResidentMotionMode(Resident*, const ResidentMode&, s32);
@@ -185,7 +187,12 @@ static inline u32 RandomRange(const u32& first, const u32& last) {
 }
 
 struct Class_802A00C8 {
+#ifdef AWL_HOST
+    // BeginTurnTowardPoint expects a word before the two vectors on both targets.
+    u32 field00;
+#else
     virtual ~Class_802A00C8() {}
+#endif
 
     Vec start;
     Vec end;
@@ -460,6 +467,9 @@ struct Class_802A9598 : ResidentAction {
         if (!entry.entry.flag) {
             PlayResidentIndexedMotion(resident, 47, 0);
         }
+#ifdef AWL_HOST
+        BeginTurnTowardPoint(&path, &gSaveGame->positions[0], &resident->position, &resident->direction);
+#else
         const u32* words = Field<PositionWords>(gSaveGame, 0x29C78);
         const u32 x = *words++;
         const u32 y = *words++;
@@ -471,6 +481,7 @@ struct Class_802A9598 : ResidentAction {
         saved.bits[1] = y;
         saved.bits[2] = z;
         BeginTurnTowardPoint(&path, &saved.point, &Field<Vec>(resident, 0x4C), &direction);
+#endif
     }
 };
 
@@ -484,7 +495,11 @@ struct Class_802A9560 : ResidentAction {
         : ResidentAction(19, actor), entry(args.entry), id(entry.entry.flag ? entry.entry.id : 0),
           state(0) {
         PlayResidentIndexedMotion(resident, 48, 0);
+#ifdef AWL_HOST
+        gRuntimeState->field577 = true;
+#else
         Field<u8>(gRuntimeState, 0x577) = 1;
+#endif
         if (entry.entry.flag) {
 #ifdef AWL_HOST
             ActivateEventScript(&gEventManager->script);
@@ -511,13 +526,22 @@ struct Class_802A94F0 : ResidentAction {
     explicit Class_802A94F0(Resident* actor) : ResidentAction(21, actor), done(false), level(0) {
         u32 count;
         ResidentSave* save = GetResidentSave(resident);
+#ifdef AWL_HOST
+        count = gSaveGame->childStats.dailyChildInteractionCount;
+        s32 value = save->mood + RandomRange(lbl_80346E10, lbl_80346E14);
+#else
         count = Field<u8>(gSaveGame, 0x14ACF);
         s32 value = Field<u8>(save, 7) + RandomRange(lbl_80346E10, lbl_80346E14);
+#endif
         level = value >= 25 ? (value >= 75 ? 2 : 1) : 0;
         u32 score = ChangeResidentValue(save, 0, level);
         u32 bonus = count >= 5 ? 1 : 5 - count * 4 / 5;
         u32 gain = score < 10 ? 1 : score * 4 / 90 + 5;
+#ifdef AWL_HOST
+        SetResidentMood(save, bonus + gain + save->mood);
+#else
         SetResidentMood(save, bonus + gain + Field<u8>(save, 7));
+#endif
         AttachResidentForCarrying(resident);
         PlayResidentIndexedMotion(resident, 37, 0);
     }
@@ -528,7 +552,11 @@ struct Class_802A94B8 : ResidentAction {
 
     explicit Class_802A94B8(Resident* actor) : ResidentAction(22, actor) {
         PlayResidentIndexedMotion(resident, 38, 0);
+#ifdef AWL_HOST
+        gRuntimeState->field57C = 0;
+#else
         Field<s32>(gRuntimeState, 0x57C) = 0;
+#endif
         SetInteractiveChildHoldTicks(resident, 0);
         SetHeldChildStickUpCount(resident, 0);
         SetHeldChildYButtonCount(resident, 0);
@@ -597,7 +625,11 @@ struct Class_802A93A0 : ResidentAction {
     virtual ~Class_802A93A0();
 
     explicit Class_802A93A0(Resident* actor) : ResidentAction(27, actor) {
+#ifdef AWL_HOST
+        gRuntimeState->field580 = 0;
+#else
         Field<s32>(gRuntimeState, 0x580) = 0;
+#endif
         SetChildCarryTicks(resident, 0);
     }
 };
@@ -621,8 +653,6 @@ struct Class_802A9330 : ResidentAction {
         : ResidentAction(29, actor), flags(args.triple.flags), state(-1) {}
 };
 
-#endif
-
 struct Class_802A92F8 : ResidentAction {
     virtual ~Class_802A92F8();
     PairData flags;
@@ -633,6 +663,7 @@ struct Class_802A92F8 : ResidentAction {
     Class_802A92F8(Resident* actor, const ActionArgs& args)
         : ResidentAction(30, actor), flags(args.triple.flags), index(0), state(0), next(*gClock) {}
 };
+#endif
 
 extern "C" ResidentAction* ReplaceResidentAction(s32 type, ResidentAction* storage, Resident* actor,
                                        const ActionArgs& args) {
@@ -673,6 +704,7 @@ extern "C" ResidentAction* ReplaceResidentAction(s32 type, ResidentAction* stora
     case 12:
     case 13:
     case 29:
+    case 30:
         return ConstructResidentSequenceAction(type, storage, actor, args);
 #else
     case 10:
@@ -717,9 +749,9 @@ extern "C" ResidentAction* ReplaceResidentAction(s32 type, ResidentAction* stora
 #ifndef AWL_HOST
     case 29:
         return new (storage) Class_802A9330(actor, args);
-#endif
     case 30:
         return new (storage) Class_802A92F8(actor, args);
+#endif
     default:
         return new (storage) EmptyAction(actor);
     }

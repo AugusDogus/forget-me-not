@@ -1,5 +1,11 @@
 #include "game/RoomActors.h"
 #include "game/Field.h"
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+#include "game/ResidentChild.h"
+#include "game/SavedPositions.h"
+#include "game/TargetEvent.h"
+#endif
 
 struct ActionData {
     s32 kind;
@@ -29,6 +35,7 @@ struct ActionArgs {
     }
 };
 
+#ifndef AWL_HOST
 struct ActionDetails {
     u32 values[8];
 };
@@ -42,6 +49,7 @@ struct ActionEvent {
         const ActionDetails* details;
     };
 };
+#endif
 
 extern "C" {
 void* ReplaceResidentAction(s32, void*, void*, void*);
@@ -50,9 +58,11 @@ extern const ActionTargetData emptyResidentActionTarget;
 extern const u8 residentTargetRestoreMotionFlag;
 extern const u8 residentTargetActivationFlag;
 extern void* gEventManager;
+#ifndef AWL_HOST
 extern void* gSaveGame;
-bool TryStartMatchingEvent(void*, s32, s32, s32);
 void RestoreResidentPlacement(Resident*, const ActionDetails&);
+#endif
+bool TryStartMatchingEvent(void*, s32, s32, s32);
 }
 
 static inline ActionTargetData MakeActionTargetData(s32 target) {
@@ -66,6 +76,31 @@ static inline ActionTargetData MakeActionTargetData(s32 target) {
     return data;
 }
 
+#ifdef AWL_HOST
+extern "C" s32 HandleCarriedChildEvent(ResidentAction* self, const FieldStateEvent& event,
+                                       bool interactive) {
+    Resident* child = self->resident;
+    if (event.kind == 6 && event.field00 == 1) {
+        if (TryStartMatchingEvent(gEventManager, 2, child->id, 0)) return interactive ? 3 : 0;
+        ActionArgs args(MakeActionTargetData(0));
+        ReplaceResidentAction(7, child->secondaryStorage, child, &args);
+        return 0;
+    }
+    if (event.kind == 16 && event.data) {
+        const PlayerCommands::Placement& pose = *reinterpret_cast<const PlayerCommands::Placement*>(event.data);
+        const ActorRoomChange placement = {pose.room, pose.position, pose.heading, 0};
+        ActionArgs args;
+        ReplaceResidentAction(interactive ? 24 : 28, child->mainStorage, child, &args);
+        RestoreResidentPlacement(child, placement);
+        return 0;
+    }
+    return 3;
+}
+
+extern "C" s32 HandleChildCarryEvent(ResidentAction* self, const FieldStateEvent& event) {
+    return HandleCarriedChildEvent(self, event, false);
+}
+#else
 static inline bool TryTarget(void* self) {
     s32 id = Field<Resident*>(self, 8)->id;
     if (TryStartMatchingEvent(gEventManager, 2, id, 0)) {
@@ -113,3 +148,4 @@ extern "C" s32 HandleChildCarryEvent(void* self, const ActionEvent& event) {
     }
     return 3;
 }
+#endif

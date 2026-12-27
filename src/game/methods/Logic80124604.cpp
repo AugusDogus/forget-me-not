@@ -2,6 +2,11 @@
 #include "game/Random.h"
 #include "game/RoomActors.h"
 
+#ifdef AWL_HOST
+#include "game/EventInterpreter.h"
+#include "game/SaveGame.h"
+typedef Cast::Actor ActorAction;
+#else
 struct ActorAction;
 struct SaveGame;
 
@@ -13,17 +18,22 @@ struct EventManager {
     u8 field00[0x60];
     EventInterpreter script;
 };
+#endif
 
 extern "C" {
 extern DialogueTopic residentDialogueTopics[];
+#ifdef AWL_HOST
+extern bool residentDialogueBlocked;
+bool HasChildSeenTopicLine(ResidentSave* resident, s32 topic, s32 index);
+#else
 extern EventManager* gEventManager;
 extern SaveGame* gSaveGame;
 extern u8 residentDialogueBlocked;
-extern s32 residentDialogueEventId;
-
 u8 HasChildSeenTopicLine(ResidentSave* resident, s32 topic, s32 index);
-void MarkChildTopicLineSeen(ResidentSave*, s32 topic, s32 index);
 void IncrementResidentTalkCount(ResidentSave*);
+#endif
+extern s32 residentDialogueEventId;
+void MarkChildTopicLineSeen(ResidentSave*, s32 topic, s32 index);
 void OnChildDialogueTopicSelected(s32 topic);
 void ResetEventScene(EventInterpreter* script);
 bool TryStartEventById(EventManager* manager, s32 event, s32 first, s32 second);

@@ -195,7 +195,11 @@ void SetResident4Bedtime(RoomActors* self) {
         ResidentSave* save = GetResidentSave(resident);
         SetBedtime(save, now.Chapter(), now.YearInChapter(), now.Season(), now.Day());
         SetDefault(save);
+#ifdef AWL_HOST
+        resident->object.enabled = true;
+#else
         Field<bool>(resident, 0xD4) = true;
+#endif
         ChangeResidentActivity(resident, 3);
     }
 }

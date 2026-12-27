@@ -3,6 +3,23 @@
 #include "game/FrameEvents.h"
 #include "game/Directions.h"
 
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+#include "game/ResidentChild.h"
+extern "C" {
+bool IsDialogueWindowActive();
+bool IsResidentMotionFinishedOrHeld(Resident*);
+
+s32 TryFinishChildTurnDialogue(ChildTurnAction* self) {
+    if (self->entry.resume || !self->prompted || !IsResidentMotionFinishedOrHeld(self->resident) ||
+        self->turn.step != 0.0f || IsDialogueWindowActive()) return 0;
+    gClock->running = true;
+    NotifyFieldChange(self->resident);
+    self->entry.Start(self->resident, 19);
+    return 1;
+}
+}
+#else
 struct ActionData {
     s32 kind;
     s32 values[3];
@@ -75,3 +92,4 @@ s32 TryFinishChildTurnDialogue(void* self) {
     return 0;
 }
 }
+#endif

@@ -20,7 +20,11 @@ struct PreferenceList {
 };
 
 struct PreferenceView {
+#ifdef AWL_HOST
+    virtual ~PreferenceView() {}
+#else
     virtual ~PreferenceView();
+#endif
     const Preferences* record;
 };
 

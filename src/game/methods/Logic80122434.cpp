@@ -5,7 +5,11 @@
 
 inline DialogueProfile::~DialogueProfile() {}
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#else
 extern "C" void* gSaveGame;
+#endif
 
 static inline u32 RandomThreshold(const u32& low, const u32& high) {
     return low + NextRandom() % (high - low + 1);
@@ -17,7 +21,11 @@ extern "C" s32 PickChildPreferredResident(u32 threshold) {
     s32 actor;
     u32 count = 0;
     for (actor = 2; actor < 39; ++actor) {
+#ifdef AWL_HOST
+        if (actor != gSaveGame->spouse &&
+#else
         if (actor != Field<s32>(gSaveGame, 0x27E54) &&
+#endif
             ResidentProfileValue(SavedResident(gSaveGame, kChildActor), actor) >= threshold) {
             choices[count++] = actor;
         }

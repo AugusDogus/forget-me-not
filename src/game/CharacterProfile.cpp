@@ -3,12 +3,21 @@
 #include "game/FrameEvents.h"
 #include "game/ResidentRecord.h"
 
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+
+static inline s32 SavedActor() {
+    return gSaveGame->spouse;
+}
+#else
 extern void* gSaveGame;
 extern void* gRuntimeState;
 
 static inline s32 SavedActor() {
     return Field<s32>(gSaveGame, 0x27E54);
 }
+#endif
 
 CharacterProfile::CharacterProfile(s32 id) : values(NULL) {
     Select(id);
@@ -146,8 +155,13 @@ u32 ResidentRecord::ActorProfileValue() const {
 }
 
 u32 ResidentRecord::ConditionalProfileValue() const {
+#ifdef AWL_HOST
+    if (!gRuntimeState->field3F1) {
+        if (!gRuntimeState->field3F3) {
+#else
     if (!Field<u8>(gRuntimeState, 0x3F1)) {
         if (!Field<u8>(gRuntimeState, 0x3F3)) {
+#endif
             return 0;
         }
         return ReadProfile(this, 33);
@@ -215,10 +229,16 @@ u32 ResidentRecord::ProfileExcept4() const {
     return ExceptSavedActor(this, 4, 22);
 }
 
+#ifndef AWL_HOST
 extern "C" ProfileRecord* FindAnimalRecord(void* records, s32 id);
+#endif
 
 static inline s32 RecordIndex(s32 id) {
+#ifdef AWL_HOST
+    const AnimalRecord* record = FindAnimalRecord(&gSaveGame->animals, id);
+#else
     ProfileRecord* record = FindAnimalRecord(&Field<u8>(gSaveGame, 0x27E60), id);
+#endif
     if (record) {
         if (record->kind != 29) {
             switch (record->kind) {
@@ -235,7 +255,11 @@ static inline s32 RecordIndex(s32 id) {
                 return 44;
             }
         } else {
+#ifdef AWL_HOST
+            switch (record->variant) {
+#else
             switch (record->subtype) {
+#endif
             case 0: case 1: case 2:
                 return 50;
             case 3: case 4:

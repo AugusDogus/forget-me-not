@@ -7,6 +7,7 @@
 #include "game/Task.h"
 
 #ifdef AWL_HOST
+#include "game/ResidentChild.h"
 #include "game/ResidentRoomChange.h"
 extern "C" bool ProcessResidentRoomEntryEvents(ResidentRoomEntry* self, u32 flags) {
     return self->ProcessDoorEvents(flags);
@@ -79,6 +80,31 @@ extern "C" s32 ProcessResidentRoomEntryEvents(void* self, u32 flags) {
     return 0;
 }
 #endif
+#ifdef AWL_HOST
+struct Class_802A9598 : ChildTurnAction {
+    virtual ~Class_802A9598();
+    bool Handle(u32 flags);
+    bool Change(u32 flags);
+    bool Interrupt(u32 flags);
+    s32 Event(void* event);
+    void Query(void* result);
+};
+
+Class_802A9598::~Class_802A9598() {}
+
+extern "C" void* ReplaceResidentAction(s32, void*, void*, void*);
+
+void ChildWaitEntry::Start(Resident* child, s32 action) const {
+    ChildWaitArgs args = {6, *this};
+    ReplaceResidentAction(action, child->secondaryStorage, child, &args);
+}
+
+extern "C" s32 TryFinishChildTurnToPlayer(ChildTurnAction* self) {
+    if (!self->entry.resume || self->turn.step != 0.0f) return 0;
+    self->entry.Start(self->resident, 19);
+    return 1;
+}
+#else
 struct Class_802A00C8 {
     virtual ~Class_802A00C8() {}
 
@@ -141,3 +167,4 @@ s32 TryFinishChildTurnToPlayer(void* self) {
     return 0;
 }
 }
+#endif

@@ -3,12 +3,20 @@
 #include "game/Field.h"
 #include "game/Location.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#else
 extern void* gSaveGame;
+#endif
 extern "C" {
 bool CheckResidentActivityCondition(s32 condition, s32 id, s32 variant, s32 value);
 s32 GetResidentModelVariant(Resident*);
+#ifdef AWL_HOST
+ResidentSave* GetResidentSave(Resident*);
+#else
 const s8* GetResidentSave(Resident*);
 const s32* GetResidentMainAction(Resident*);
+#endif
 const s32* GetResidentActivity(Resident*);
 const s32* GetResidentMainActionType(Resident*);
 }
@@ -34,14 +42,22 @@ static inline s32 LocationRoom(s32 location) {
 
 bool RoomActors::FirstMode7() const {
     if (residents[1]) {
+#ifdef AWL_HOST
+        return GetResidentSave(residents[1])->taskType == 7;
+#else
         return GetResidentSave(residents[1])[6] == 7;
+#endif
     }
     return false;
 }
 
 bool RoomActors::FirstMode8() const {
     if (residents[1]) {
+#ifdef AWL_HOST
+        return GetResidentSave(residents[1])->taskType == 8;
+#else
         return GetResidentSave(residents[1])[6] == 8;
+#endif
     }
     return false;
 }
@@ -143,7 +159,11 @@ bool RoomActors::Check30_17() const {
 
 bool RoomActors::CheckSpouse() const {
     Resident* resident = residents[4];
+#ifdef AWL_HOST
+    if (resident && gSaveGame->spouse == 4 && resident->room == 4) {
+#else
     if (resident && Field<s32>(gSaveGame, 0x27E54) == 4 && resident->room == 4) {
+#endif
         return Test(resident, 11);
     }
     return false;
@@ -152,7 +172,11 @@ bool RoomActors::CheckSpouse() const {
 bool RoomActors::InState8(s32 actor) const {
     Resident* resident = residents[Slot(actor)];
     if (resident) {
+#ifdef AWL_HOST
+        return *GetResidentMainActionType(resident) == 8;
+#else
         return *GetResidentMainAction(resident) == 8;
+#endif
     }
     return false;
 }

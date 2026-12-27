@@ -7,7 +7,9 @@
 #include "game/SavedPositions.h"
 
 struct ResidentAction {
+#ifndef AWL_HOST
     ResidentAction(const ResidentAction&);
+#endif
     s32 value;
 };
 
@@ -64,8 +66,13 @@ extern const s8 lbl_8034A420[6];
 extern const s8 lbl_8034A438[6];
 extern const s8 lbl_8024EFC8[3][6];
 ResidentSave* GetResidentSave(Resident*);
+#ifdef AWL_HOST
+void GetResidentMotionFlags(s32*, Resident*);
+u32 GetChildMotionStatType(const u32*);
+#else
 ResidentAction GetResidentMotionFlags(Resident*);
 s32 GetChildMotionStatType(const ResidentAction*);
+#endif
 f32 GetChildMotionStatAmount(const ResidentAction*);
 s32 SpouseIndex(s32);
 u32 ResidentProfileValue(const ResidentSave*, s32);
@@ -141,14 +148,27 @@ static inline void IncreasePrimary(s32 type, f32 amount) {
 
 void UpdateChildStatsFromActivity(Resident* self) {
     ResidentSave* save = GetResidentSave(self);
+#ifdef AWL_HOST
+    ResidentAction action;
+    GetResidentMotionFlags(&action.value, self);
+    u32 flags = action.value;
+    s32 type = GetChildMotionStatType(&flags);
+    f32 mood = save->mood;
+    if (save->mood > NextRandom() % (lbl_80346C48 + 1)) {
+#else
     ResidentAction action(GetResidentMotionFlags(self));
     s32 type = GetChildMotionStatType(&action);
     f32 mood = Field<u8>(save, 7);
     if (Field<u8>(save, 7) > NextRandom() % (lbl_80346C48 + 1)) {
+#endif
         if (type) {
             IncreaseSecondary(type, mood, 1.0f);
         } else {
+#ifdef AWL_HOST
+            LocationInfo info(MapSelection(self->room, &self->position).Location());
+#else
             LocationInfo info(MapSelection(self->room, &Field<Vec>(self, 0x4C)).Location());
+#endif
             if (info.HasFlag(lbl_80346C4C)) {
                 IncreaseSecondary(1, mood, 1.0f);
             }

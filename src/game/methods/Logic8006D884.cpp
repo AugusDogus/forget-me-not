@@ -2,6 +2,10 @@
 #include "game/RoomActors.h"
 #include "game/FrameEvents.h"
 #include "game/Random.h"
+#ifdef AWL_HOST
+#include "game/FieldEvent.h"
+#include "game/ResidentChild.h"
+#endif
 
 extern "C" {
 extern void* gDialogTask;
@@ -18,12 +22,21 @@ static inline void* Manager() {
     return gDialogTask;
 }
 
+#ifdef AWL_HOST
+s32 HandleChildTurnToPlayerEvent(ChildTurnAction* self, const FieldStateEvent& event) {
+    if (!self->entry.resume && event.kind == 28) {
+        void* manager = Manager();
+        self->prompted = true;
+        gClock->running = false;
+        s32 group = IsResidentActivityScoreLow(self->resident) ? 1 : 0;
+#else
 s32 HandleChildTurnToPlayerEvent(void* self, const void* event) {
     if (!Field<u8>(self, 0xC) && Field<s32>(event, 4) == 28) {
         void* manager = Manager();
         Field<u8>(self, 0x40) = 1;
         gClock->running = false;
         s32 group = IsResidentActivityScoreLow(Field<Resident*>(self, 8)) ? 1 : 0;
+#endif
         u32 low = lbl_80346E00;
         u32 index = low + NextRandom() % (lbl_80346E04 - low + 1);
         TryOpenDialogueWindow(manager, 0, 0x30, lbl_8024F344[group][index], -1, 0x70, 0, 0);
@@ -33,6 +46,15 @@ s32 HandleChildTurnToPlayerEvent(void* self, const void* event) {
 }
 }
 
+#ifdef AWL_HOST
+extern "C" s32 CheckChildInteractionDialoguePriority(void*, u32);
+
+extern "C" s32 UpdateChildWaitForPlayer(ChildWaitAction* self, u32 flags) {
+    if (CheckChildInteractionDialoguePriority(self, flags)) return 1;
+    if (self->elapsed < 301) ++self->elapsed;
+    return 0;
+}
+#else
 struct ActionData {
     s32 kind;
     s32 values[3];
@@ -88,3 +110,4 @@ extern "C" s32 UpdateChildWaitForPlayer(void* self, u32 flags) {
     }
     return 1;
 }
+#endif

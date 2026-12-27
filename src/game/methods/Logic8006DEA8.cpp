@@ -1,6 +1,19 @@
 #include "game/Field.h"
 #include "game/RoomActors.h"
 
+#ifdef AWL_HOST
+#include "game/ResidentChild.h"
+extern "C" {
+ResidentSave* GetResidentSave(Resident*);
+u8 SetResidentMood(ResidentSave*, s32);
+
+void EndResidentWaitForPlayer(ChildWaitAction* self) {
+    ResidentSave* save = GetResidentSave(self->resident);
+    SetResidentMood(save, save->mood - 1);
+    self->entry.Start(self->resident, 20);
+}
+}
+#else
 struct ActionData {
     s32 kind;
     s32 values[3];
@@ -41,3 +54,4 @@ void EndResidentWaitForPlayer(void* self) {
     ReplaceResidentAction(20, resident + 0x2D8, resident, &args);
 }
 }
+#endif

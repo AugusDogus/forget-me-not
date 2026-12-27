@@ -2,6 +2,7 @@
 #include "game/RoomActors.h"
 
 #ifdef AWL_HOST
+#include "game/FrameEvents.h"
 #include "game/ResidentSequence.h"
 
 extern "C" {
@@ -66,6 +67,10 @@ Class_802A96F8::Class_802A96F8(Resident* actor, const ActionArgs& args)
 Class_802A9330::Class_802A9330(Resident* actor, const ActionArgs& args)
     : ResidentAction(29, actor), alternate(args.active), finalStep(args.alternate), target(-1) {}
 
+Class_802A92F8::Class_802A92F8(Resident* actor, const ActionArgs& args)
+    : ResidentAction(30, actor), alternateAction(args.active != 0), alternateDialog(args.alternate != 0),
+      index(0), state(0), next(*gClock) {}
+
 void* operator new(unsigned long, void*);
 
 extern "C" ResidentAction* ConstructResidentSequenceAction(s32 type, void* storage, Resident* actor,
@@ -76,6 +81,7 @@ extern "C" ResidentAction* ConstructResidentSequenceAction(s32 type, void* stora
     case 12: return new (storage) ResidentSequenceMotion(actor);
     case 13: return new (storage) ResidentSequenceExit(actor, args);
     case 29: return new (storage) ResidentPartnerSearch(actor, args);
+    case 30: return new (storage) ResidentPartnerDialogue(actor, args);
     default: return NULL;
     }
 }
