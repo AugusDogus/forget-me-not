@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify a GYWEE9 revision 0 GameCube ISO and extract only the four code files."""
+"""Verify a GYWEE9 revision 0 ISO, then link it for Linux or extract the four GameCube code files."""
 
 import argparse
 import hashlib
@@ -53,7 +53,7 @@ def module_ranges(table: bytes) -> dict[str, tuple[int, int]]:
     return result
 
 
-def extract(disc: BinaryIO) -> dict[str, bytes]:
+def verify(disc: BinaryIO) -> bytes:
     header = read_at(disc, 0, 0x440)
     if header[0x1C:0x20] != b"\xC2\x33\x9F\x3D":
         raise ValueError("Expected a GameCube ISO. Convert compressed images to ISO in Dolphin")
@@ -68,6 +68,23 @@ def extract(disc: BinaryIO) -> dict[str, bytes]:
         digest.update(block)
     if digest.hexdigest() != DISC_SHA1:
         raise ValueError(f"Disc SHA-1 {digest.hexdigest()} differs from {DISC_SHA1}. Check your dump")
+    return header
+
+
+def link_iso(source: Path, output: Path) -> None:
+    """Link the verified disc in place, preserving existing images and broken links."""
+    target = output / "game.iso"
+    source = source.resolve(strict=True)
+    output.mkdir(exist_ok=True, parents=True)
+    try:
+        target.symlink_to(source)
+    except FileExistsError:
+        if not target.exists() or not target.samefile(source):
+            raise ValueError(f"Preserved {target}. Move it aside or pass --iso to the game") from None
+
+
+def extract(disc: BinaryIO) -> dict[str, bytes]:
+    header = verify(disc)
     dol, fst, length = struct.unpack_from(">III", header, 0x420)
     ranges = module_ranges(read_at(disc, fst, length))
     # In this revision main.dol ends at the start of the file system table.
@@ -96,9 +113,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("iso", type=Path, nargs="?", default=ROOT / "orig/GYWEE9/game.iso")
     parser.add_argument("--out", type=Path, default=ROOT / "orig/GYWEE9")
+    parser.add_argument("--link-only", action="store_true", help="Link game.iso without extracting any files")
     args = parser.parse_args()
     try:
         with args.iso.open("rb") as disc:
+            if args.link_only:
+                verify(disc)
+                link_iso(args.iso, args.out)
+                print(f"Verified GYWEE9 revision 0 at {args.out / 'game.iso'}")
+                return
             files = extract(disc)
         install(files, args.out)
     except (OSError, ValueError) as error:

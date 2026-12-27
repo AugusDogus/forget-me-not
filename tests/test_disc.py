@@ -1,11 +1,37 @@
 import io
+import os
 import struct
+import tempfile
 import unittest
+from pathlib import Path
 
-from tools.setup_disc import extract, module_ranges
+from tools.setup_disc import extract, link_iso, module_ranges
 
 
 class DiscTests(unittest.TestCase):
+    def test_link_disc_without_replacing_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            source = folder / "my disc.iso"
+            source.write_bytes(b"source")
+            output = folder / "orig/GYWEE9"
+            link = output / "game.iso"
+            link_iso(Path(os.path.relpath(source)), output)
+            self.assertEqual(link.readlink(), source.resolve())
+            link_iso(source, output)
+            link_iso(link, output)
+            self.assertEqual(link.read_bytes(), b"source")
+            link.unlink()
+            link.symlink_to(folder / "missing.iso")
+            with self.assertRaisesRegex(ValueError, "Preserved"):
+                link_iso(source, output)
+            self.assertEqual(link.readlink(), folder / "missing.iso")
+            link.unlink()
+            link.write_bytes(b"other")
+            with self.assertRaisesRegex(ValueError, "Preserved"):
+                link_iso(source, output)
+            self.assertEqual(link.read_bytes(), b"other")
+
     def test_module_table(self):
         names = b"wlp2.rel\0wlp0.rel\0wlp1.rel\0"
         table = struct.pack(">III", 0x1000000, 0, 5)
