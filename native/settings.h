@@ -8,6 +8,8 @@
 #include <array>
 #include <cstddef>
 #include <filesystem>
+#include <optional>
+#include <string_view>
 
 namespace awl {
 
@@ -21,6 +23,8 @@ enum Control : std::size_t {
 };
 
 const char* controlName(std::size_t index);
+std::optional<gx::Aspect> parseAspect(std::string_view value);
+std::string_view formatAspect(gx::Aspect aspect);
 
 struct Controls {
     int rumble{100};

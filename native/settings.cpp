@@ -105,12 +105,10 @@ bool assign(Settings& settings, std::string_view key, std::string_view value) {
         return true;
     }
     if (key == "aspect") {
-        for (const auto& shape : shapes) {
-            if (value != shape.ratio) continue;
-            settings.aspect = shape.aspect;
-            return true;
-        }
-        return false;
+        const auto aspect = parseAspect(value);
+        if (!aspect) return false;
+        settings.aspect = *aspect;
+        return true;
     }
     if (key == "master") return percentage(value, settings.master);
     if (key == "music") return percentage(value, settings.music);
@@ -132,14 +130,14 @@ struct Field { std::string key, value; bool written{}; };
 
 std::vector<Field> encode(const Settings& settings) {
     const auto& controls = settings.controls;
-    const auto shape = std::ranges::find(shapes, settings.aspect, &Shape::aspect);
-    if (shape == std::end(shapes)) return {};
+    const auto shape = formatAspect(settings.aspect);
+    if (shape.empty()) return {};
     for (int value : {settings.master, settings.music, settings.effects, controls.rumble}) {
         if (value < 0 || value > 100) return {};
     }
 
     std::vector<Field> fields{
-        {"fullscreen", settings.fullscreen ? "on" : "off"}, {"aspect", shape->ratio},
+        {"fullscreen", settings.fullscreen ? "on" : "off"}, {"aspect", std::string(shape)},
         {"master", std::to_string(settings.master)}, {"music", std::to_string(settings.music)},
         {"effects", std::to_string(settings.effects)}, {"rumble", std::to_string(controls.rumble)}
     };
@@ -233,6 +231,20 @@ bool store(const fs::path& file, const Settings& settings) {
     return !error && commitGameFile(file, std::as_bytes(std::span(text)), doc->stamp);
 }
 } // namespace
+
+std::optional<gx::Aspect> parseAspect(std::string_view value) {
+    for (const auto& shape : shapes) {
+        if (value == shape.ratio) return shape.aspect;
+    }
+    return std::nullopt;
+}
+
+std::string_view formatAspect(gx::Aspect aspect) {
+    for (const auto& shape : shapes) {
+        if (aspect == shape.aspect) return shape.ratio;
+    }
+    return {};
+}
 
 const char* controlName(std::size_t index) {
     return index < std::size(actions) ? actions[index].label : "";
