@@ -30,8 +30,12 @@ Run `tools/mac --universal` to build both Apple Silicon and Intel into
 build directory. Set `JOBS` to change the default of four build jobs.
 
 The app is ad hoc signed for local use. Keep the whole bundle together.
-The launcher loads its FFmpeg decoders from `Contents/Frameworks`, and
-licenses are under `Contents/Resources`.
+The launcher loads its FFmpeg decoders from `Contents/Frameworks`. Alongside
+the licenses, `Contents/Resources/initial_pipeline_cache.db` contains the
+startup graphics settings generated from the [pipeline list](../tools/pipelines.txt).
+SDL uses this resource directory by default. The launcher still looks for
+discs beside the app. Aurora compiles pipelines for the local GPU and stores
+the writable cache under `~/Library/Caches/Forget-Me-Not` by default.
 
 ## Archive an existing Universal app
 
@@ -48,9 +52,11 @@ The ZIP stores fixed timestamps, Unix modes and relative link targets.
 
 The command uses `unzip` to compare the extracted app with the original
 before replacing any previous ZIP. It checks both architectures, decoder
-dependencies and signed resources. On a Mac it runs `codesign --verify
---strict --deep`. On Linux it uses LLVM and `rcodesign` to check the ad hoc
-code and resource hashes. Apple's signature check still requires a Mac.
+dependencies and signed resources. It verifies the startup database against
+the pipeline list and rejects runtime caches. On a Mac it runs
+`codesign --verify --strict --deep`. On Linux it uses LLVM and `rcodesign`
+to check the ad hoc code and resource hashes. Apple's signature check
+still requires a Mac.
 
 ## Check the player
 

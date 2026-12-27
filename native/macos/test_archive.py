@@ -7,7 +7,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from .archive import APP, ARCHIVE, archive, extract, snapshot, write_zip
+from ..tools import pipelines
+from .archive import APP, ARCHIVE, archive, check_app, check_layout, extract, snapshot, write_zip
 
 
 class ArchiveTests(unittest.TestCase):
@@ -46,7 +47,11 @@ class ArchiveTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "path"):
             snapshot(self.app)
 
-    def signed_layout(self):
+    def test_mac_plist_uses_sdl_resource_directory(self):
+        info = plistlib.loads(Path(__file__).with_name("Info.plist.in").read_bytes())
+        self.assertEqual(info.get("SDL_FILESYSTEM_BASE_DIR_TYPE", "resource"), "resource")
+
+    def signed_layout(self, *, seed: bytes | None = None):
         contents = self.app / "Contents"
         (contents / "Info.plist").write_bytes(plistlib.dumps({
             "CFBundleIdentifier": "org.forget-me-not.hmawl",
@@ -54,18 +59,64 @@ class ArchiveTests(unittest.TestCase):
             "CFBundleIconFile": "Forget-Me-Not.icns",
         }))
         files = {}
-        for name in ("Forget-Me-Not.icns", "LICENSE", "THIRD_PARTY.md", "licenses/Dawn/LICENSE",
-                     "licenses/FFmpeg/COPYING.LGPLv2.1", "licenses/FFmpeg/LICENSE.md"):
+        for name in ("Forget-Me-Not.icns", "initial_pipeline_cache.db", "LICENSE", "THIRD_PARTY.md",
+                     "licenses/Dawn/LICENSE", "licenses/FFmpeg/COPYING.LGPLv2.1", "licenses/FFmpeg/LICENSE.md"):
             resource = contents / "Resources" / name
             resource.parent.mkdir(parents=True, exist_ok=True)
-            resource.write_bytes(b"resource")
-            files[f"Resources/{name}"] = {"hash2": hashlib.sha256(b"resource").digest()}
+            data = b"resource"
+            if name == pipelines.NAME:
+                data = pipelines.seed() if seed is None else seed
+            resource.write_bytes(data)
+            files[f"Resources/{name}"] = {"hash2": hashlib.sha256(data).digest()}
         (contents / "Frameworks").mkdir()
         for name in ("libavcodec.63.dylib", "libavutil.61.dylib"):
             (contents / "Frameworks" / name).write_bytes(b"decoder")
             files[f"Frameworks/{name}"] = {"cdhash": bytes(20)}
         (contents / "_CodeSignature").mkdir()
         (contents / "_CodeSignature/CodeResources").write_bytes(plistlib.dumps({"files2": files}))
+
+    def test_signed_layout_requires_the_startup_seed(self):
+        self.signed_layout()
+        check_layout(self.app)
+        contents = self.app / "Contents"
+        manifest = contents / "_CodeSignature/CodeResources"
+        data = plistlib.loads(manifest.read_bytes())
+        name = "Resources/initial_pipeline_cache.db"
+        (contents / name).unlink()
+        del data["files2"][name]
+        manifest.write_bytes(plistlib.dumps(data))
+        with self.assertRaisesRegex(SystemExit, "initial_pipeline_cache"):
+            check_layout(self.app)
+
+    def test_rejects_signed_substitute_for_the_seed(self):
+        self.signed_layout(seed=b"runtime cache")
+        with self.assertRaisesRegex(SystemExit, "initial_pipeline_cache"):
+            check_layout(self.app)
+
+    def test_rejects_signed_runtime_cache_and_sidecars(self):
+        self.signed_layout()
+        contents = self.app / "Contents"
+        manifest = contents / "_CodeSignature/CodeResources"
+        original = manifest.read_bytes()
+        for extra in ("pipeline_cache.db", "initial_pipeline_cache.db-wal", "initial_pipeline_cache.db-shm",
+                      "initial_pipeline_cache.db-journal"):
+            name = f"Resources/{extra}"
+            (contents / name).write_bytes(b"runtime")
+            data = plistlib.loads(original)
+            data["files2"][name] = {"hash2": hashlib.sha256(b"runtime").digest()}
+            manifest.write_bytes(plistlib.dumps(data))
+            with self.subTest(name=name), self.assertRaisesRegex(SystemExit, extra):
+                check_layout(self.app)
+            (contents / name).unlink()
+
+    def test_rejects_bundle_that_looks_outside_resources_for_seed(self):
+        self.signed_layout()
+        path = self.app / "Contents/Info.plist"
+        info = plistlib.loads(path.read_bytes())
+        info["SDL_FILESYSTEM_BASE_DIR_TYPE"] = "parent"
+        path.write_bytes(plistlib.dumps(info))
+        with self.assertRaisesRegex(SystemExit, "Resources"):
+            check_app(self.app)
 
     def test_refuses_user_data_and_preserves_existing_archive(self):
         self.signed_layout()

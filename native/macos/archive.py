@@ -13,13 +13,15 @@ import zipfile
 from pathlib import Path
 from xml.parsers.expat import ExpatError
 
+from ..tools import pipelines
 from .package import APP, APPLE, LIPO, OTOOL, libraries, output
 
 ROOT = Path(__file__).resolve().parents[2]
 ARCHIVE = "Forget-Me-Not-macos-universal.zip"
 ARCHES = {"arm64", "x86_64"}
+SEED = f"Resources/{pipelines.NAME}"
 RESOURCES = {
-    "Resources/Forget-Me-Not.icns", "Resources/LICENSE", "Resources/THIRD_PARTY.md",
+    SEED, "Resources/Forget-Me-Not.icns", "Resources/LICENSE", "Resources/THIRD_PARTY.md",
     "Resources/licenses/Dawn/LICENSE", "Resources/licenses/FFmpeg/COPYING.LGPLv2.1",
     "Resources/licenses/FFmpeg/LICENSE.md",
 }
@@ -33,7 +35,7 @@ Snapshot = dict[str, tuple[int, bytes]]
 
 
 def check_layout(app: Path) -> None:
-    """Allow only the player, two signed decoders and signed icons and notices."""
+    """Allow only the player, its decoders, startup pipelines, icon and notices."""
     contents = app / "Contents"
     for path in (app, contents, contents / "_CodeSignature"):
         if path.is_symlink() or not path.is_dir():
@@ -52,7 +54,7 @@ def check_layout(app: Path) -> None:
         raise SystemExit("Expected signed libavcodec and libavutil in Frameworks. Rebuild the app.")
     for name in records.keys() - RESOURCES - decoders:
         if not NOTICES.fullmatch(name):
-            raise SystemExit(f"Unexpected signed file {name}. Only the player and notices may be archived.")
+            raise SystemExit(f"Unexpected signed file {name}. Rebuild the app from a clean bundle.")
     # Check names before loading file contents. A misplaced disc can be gigabytes.
     expected = {contents / name for name in (*records, MANIFEST, "Info.plist", "MacOS/hmawl")}
     directories = {parent for path in expected for parent in path.parents if parent.is_relative_to(contents)}
@@ -60,6 +62,7 @@ def check_layout(app: Path) -> None:
     if mismatch := actual ^ (expected | directories):
         names = sorted(str(p.relative_to(app)) for p in mismatch)
         raise SystemExit(f"Unexpected or missing app paths: {names}. Remove extra files or rebuild the app.")
+    pipelines.validate(contents / SEED)
     for name in records.keys() - decoders:
         path = contents / name
         if path.is_symlink():
@@ -154,6 +157,8 @@ def check_app(app: Path) -> None:
     }
     if not isinstance(info, dict) or not expected.items() <= info.items():
         raise SystemExit("Unexpected player identity, launcher or icon. Check the app's Info.plist.")
+    if info.get("SDL_FILESYSTEM_BASE_DIR_TYPE", "resource") != "resource":
+        raise SystemExit("SDL must use Contents/Resources to find the startup pipelines. Check Info.plist.")
     launcher = contents / "MacOS/hmawl"
     decoders = sorted((contents / "Frameworks").iterdir())
     names = {p.name for p in decoders}

@@ -27,6 +27,12 @@ foreach(target aurora_core aurora_gx)
 endforeach()
 
 install(FILES "${root}/assets/Forget-Me-Not.icns" DESTINATION . COMPONENT MacResources EXCLUDE_FROM_ALL)
+# Verify the generated seed before signing, including when packaging an existing build.
+string(CONFIGURE [=[
+    execute_process(COMMAND "@Python3_EXECUTABLE@" -B "@CMAKE_CURRENT_LIST_DIR@/../tools/pipelines.py"
+        stage "$<TARGET_FILE_DIR:hmawl>" "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}" COMMAND_ERROR_IS_FATAL ANY)
+]=] stage_pipelines @ONLY)
+install(CODE "${stage_pipelines}" COMPONENT MacResources EXCLUDE_FROM_ALL)
 awl_dependency_notices(MacResources)
 if(AWL_NOD)
     install(FILES "${CMAKE_CURRENT_LIST_DIR}/../nod-LICENSE" DESTINATION licenses/nod RENAME LICENSE-MIT
