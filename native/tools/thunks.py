@@ -2,7 +2,7 @@
 
 A translation unit declaring a virtual method can require an adjusting thunk
 from the unit defining that method. An extern "C" definition has no such
-compiler-generated entry. Use Clang's own LP64 offsets in the thunk name.
+compiler-generated entry. Use Clang's native offsets in the thunk name.
 """
 
 import re
@@ -17,20 +17,22 @@ def parse(name):
     return None
 
 
-def definitions(thunks, destructors):
+def definitions(thunks, destructors, *, return_this=False):
     """Forward remaining arguments unchanged, including floats and stack args."""
     lines = []
     declared = set()
     # A CodeWarrior destructor takes a signed flag deciding whether it also
     # frees storage. The Itanium D1/D2 variants must never free the object.
+    # On Apple Silicon both non-deleting variants also return this.
+    result = "ptr" if return_this else "void"
     for name, body in sorted(destructors.items()):
         if body not in declared:
             lines.append(f'declare ptr @"{body}"(ptr, i16 signext)')
             declared.add(body)
         lines.extend([
-            f'define void @"{name}"(ptr %this) {{',
+            f'define {result} @"{name}"(ptr %this) {{',
             f'  call ptr @"{body}"(ptr %this, i16 signext 0)',
-            '  ret void',
+            '  ret ptr %this' if return_this else '  ret void',
             '}',
         ])
     for name, (body, adjustment, slot) in sorted(thunks.items()):

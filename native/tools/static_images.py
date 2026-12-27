@@ -25,7 +25,7 @@ TRIPLE = re.compile(r'^target triple = "([^"]+)"', re.M)
 
 def kind(entry):
     attrs = (entry[2] or entry[5]).split()
-    if entry[1] == "declare" or "external" in attrs:
+    if entry[1] == "declare" or "external" in attrs or "available_externally" in attrs:
         return "U"
     if "internal" in attrs or "private" in attrs:
         return "d"
@@ -40,9 +40,12 @@ def read_ir(path):
     # Darwin suppresses its symbol prefix for __asm__ aliases. Our aliases
     # name C functions and data from other units and need the usual prefix.
     ir = re.sub(r'@"\\01([A-Za-z]\w*)"', r'@\1', path.read_text())
-    # Keep the ARM64 vtables requested by -fforce-emit-vtables. A strong
-    # out-of-line copy, if any, still wins at link time.
-    ir = re.sub(r"^(@_ZTV\w+ = )available_externally ", r"\1linkonce_odr ", ir, flags=re.M)
+    # Only emit a forced ARM64 vtable if the inline destructor belongs to
+    # this unit. Other tables (like ColorPass) still need import resolution.
+    if "available_externally" in ir:
+        owners = set(re.findall(r"^define linkonce_odr [^@\n]*@_ZN(\w+)D1Ev\(", ir, re.M))
+        ir = re.sub(r"^(@_ZTV(\w+) = )available_externally ",
+                    lambda m: m[1] + "linkonce_odr " if m[2] in owners else m[0], ir, flags=re.M)
     # Keep named pools visible to the binder while letting the Mach-O
     # linker discard unreachable console startup tables, as ELF does.
     return ir.replace("@llvm.used = ", "@llvm.compiler.used = ")
@@ -199,7 +202,7 @@ def write(image, folder, compiler):
     entries = {private.get(fn, fn): (private.get(body, body), delta, slot)
                for fn, (body, delta, slot) in image.thunks.items()}
     dtors = {private.get(fn, fn): private.get(body, body) for fn, body in image.destructors.items()}
-    sidecar += thunks.definitions(entries, dtors)
+    sidecar += thunks.definitions(entries, dtors, return_this=triple.startswith("arm64-apple-"))
     files.append(compile_unit(output / "adjustments.o", sidecar))
     (folder / (image.name + ".rsp")).write_text("".join(f'"{p.as_posix()}"\n' for p in files))
     print(image.name, len(image.files), "units,", len(entries), "thunks,",
