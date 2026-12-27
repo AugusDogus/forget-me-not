@@ -6,7 +6,8 @@ The game's own code handles farming, dialogue, weather and family life.
 The [story replay](tests/chapter.py) reaches the end of Chapter 6 and returns
 to the title screen. It advances much of the calendar by sleeping. Other
 routes and combinations of events can still fail, so keep backups. The GBA
-link cable reports a disconnected device. The in-game prompt can be canceled.
+link cable reports a disconnected device. The desktop prompt shows the
+current cancel button so you can return to the game.
 
 Sound comes from your disc at runtime. The port uses MusyX for effects,
 sequences, reverb and buffered streams. FFmpeg decodes THP movies, their
@@ -201,8 +202,21 @@ Q and E to change categories, Space to take the item and Shift to put it away.
 Press Enter to open the rucksack. The button guide, Town Map and Help icons
 follow the most recent keyboard or controller input. To hide the guide, use
 the game's own settings. Dialogue and menu instructions use the current
-bindings when they open. Long key names that cannot fit in the disc font
-keep the original instructions.
+bindings when they open. The alarm uses the right analog trigger, or T by
+default on a keyboard. The board tutorial shows the movement keys or stick.
+If a binding name is too long for the original text, the game keeps the
+disc instructions.
+
+The table shows a US keyboard. The default movement keys use the same
+physical positions on other layouts. The labels in the game and options
+follow the active layout when the font supports them. For example, on a
+French AZERTY keyboard, use Z Q S D to move.
+
+On a GameCube adapter with separate trigger clicks, the face buttons and
+Z match their printed letters. The L and R clicks work independently of
+analog pressure. Use Z + Start to open options, A to select and B to go
+back. The adapter layout requires SDL 3.4 or later, included in the
+desktop packages.
 
 If the controller in use disconnects, play pauses. Press Enter or Start to
 resume. This first press closes the prompt without triggering an action.
@@ -216,9 +230,9 @@ and wording. Live hints resume when you take over a recording.
 
 Press Esc, the Guide button, or Back + Start together during live play.
 The game pauses while you change settings. Use the arrows or WASD to
-navigate, Space or Enter to select and Esc to go back. On a controller use
-the D-pad or left stick, the south button to select and the east button to
-go back.
+navigate, Space or Enter to select and Esc to go back. On a standard
+controller use the D-pad or left stick, the south button to select and the
+east button to go back. The menu shows the buttons on the controller in use.
 
 - **Display** changes the picture and fullscreen mode. The camera widens
   for other aspect ratios while menus stay centered.
@@ -362,7 +376,8 @@ cold and warm launches, frame timings and scene transitions on Linux.
 For the statically linked builds, `static-bindings` checks the scene aliases
 and `static-abi` checks argument types and positions without running the
 target binary. The `modules` test exercises loading, teardown, and reopening
-the scenes on the target.
+the scenes on the target. The experimental [Android ARM64 runner](android/README.md)
+uses the same scene loader with a raw ISO and no display backend.
 
 The [Dolphin capture guide](reference/README.md) explains how to compare
 each frame against the original game. Native loading can take fewer video
