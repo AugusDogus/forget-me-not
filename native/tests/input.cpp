@@ -70,6 +70,12 @@ void keyboard(Input& input) {
     lost.type = SDL_EVENT_WINDOW_FOCUS_LOST;
     input.event(lost);
     check(input.poll() == PadInput{}, "Keys stayed held after losing focus");
+    key(input, SDL_SCANCODE_SPACE);
+    check(input.poll() == PadInput{}, "Background window accepted a key press");
+    SDL_Event gained{};
+    gained.type = SDL_EVENT_WINDOW_FOCUS_GAINED;
+    input.event(gained);
+    check(input.poll() == PadInput{}, "Background key press reached the game after switching back");
 }
 
 void pump(Input& input) {
@@ -123,7 +129,7 @@ void vibration(Input& input, const Motor& motor) {
     focus.type = SDL_EVENT_WINDOW_FOCUS_LOST;
     input.event(focus);
     check(!motor.low && !motor.high, "Losing focus left the motor running");
-    input.poll();
+    check(input.poll() == PadInput{}, "Background window accepted gamepad input");
     check(!motor.low && !motor.high, "A background window restarted rumble");
     focus.type = SDL_EVENT_WINDOW_FOCUS_GAINED;
     input.event(focus);

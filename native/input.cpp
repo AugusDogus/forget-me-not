@@ -72,7 +72,7 @@ void Input::event(const SDL_Event& event) {
     case SDL_EVENT_KEY_DOWN:
     case SDL_EVENT_KEY_UP: {
         const auto key = event.key.scancode;
-        if (key > SDL_SCANCODE_UNKNOWN && key < SDL_SCANCODE_COUNT) {
+        if (focused && key > SDL_SCANCODE_UNKNOWN && key < SDL_SCANCODE_COUNT) {
             keys[key] = event.type == SDL_EVENT_KEY_DOWN;
         }
         break;
@@ -101,7 +101,8 @@ void Input::event(const SDL_Event& event) {
 }
 
 PadInput Input::poll() {
-    rumble(focused && padMotorRunning());
+    if (!focused) return {};
+    rumble(padMotorRunning());
     PadInput input;
     auto* controller = gamepad.get();
     for (const auto& button : buttons) {
