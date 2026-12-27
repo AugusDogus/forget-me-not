@@ -2,8 +2,10 @@
 
 ## Play
 
-Extract the entire ZIP on Windows 10 or later. Keep the DLLs beside
-`hmawl.exe`. Use a current graphics driver with Direct3D or Vulkan support.
+Extract the entire ZIP on Windows 10 or later. Keep the DLLs and
+`initial_pipeline_cache.db` beside `hmawl.exe`. The game uses this file to
+prepare the startup and title graphics for your GPU. Use a current graphics
+driver with Direct3D or Vulkan support.
 
 Double-click `hmawl.exe` and select your own full US revision 0 GameCube
 disc image (GYWEE9). You can also put `game.iso` or `game.rvz` beside
@@ -36,9 +38,14 @@ to reuse an unpacked LLVM-MinGW release.
 The ZIP is `build/windows/Forget-Me-Not-windows-x86_64.zip`.
 The unstripped `build/windows/hmawl.exe` retains console diagnostics.
 The game and scene modules link into that executable. The movie decoders
-and packed disc reader remain separate DLLs. Packaging checks their
-imports and includes their license notices. The build also checks the bound
-scene signatures and dialogue calls on the host without a disc or Wine.
+and packed disc reader remain separate DLLs. Packaging checks DLL imports,
+license notices and the initial graphics database against the expected
+files and settings. If the database has changed, move it out of
+`build/windows` and rebuild the player to regenerate it. The build also
+checks scene signatures and dialogue calls on the host without a disc or Wine.
+
+To test the ZIP contents and graphics database without cross-compiling, run
+`python3 -B -m unittest native.windows.test_package native.tools.test_pipelines`.
 
 For an ISO-only build without a Rust Windows target, pass `-DAWL_NOD=OFF`
 when configuring. Cargo is still needed for the host demangler.

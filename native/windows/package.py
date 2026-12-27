@@ -4,12 +4,18 @@
 import argparse
 import re
 import shutil
+import stat
 import subprocess
+import sys
 import tempfile
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+if not __package__:  # build-windows.sh invokes this file directly.
+    sys.path.insert(0, str(ROOT))
+from native.tools import pipelines
+
 # These runtime libraries come with Windows 10. A new dependency must be
 # accounted for before shipping. Never grab arbitrary DLLs from the build.
 SYSTEM = re.compile(
@@ -20,9 +26,23 @@ SYSTEM = re.compile(
 )
 FFMPEG = {"avcodec-63.dll", "avutil-61.dll"}
 RUNTIME = FFMPEG | {"nod.dll"}
+NOTICES = {
+    "LICENSE", "THIRD_PARTY.md", "licenses/Dawn/LICENSE", "licenses/FFmpeg/COPYING.LGPLv2.1",
+    "licenses/FFmpeg/LICENSE.md", "licenses/Freetype/FTL.TXT", "licenses/Freetype/LICENSE.TXT",
+    "licenses/LLVM-MinGW/LICENSE.TXT", "licenses/PNG/LICENSE", "licenses/SDL/LICENSE.txt",
+    "licenses/ZLIB/LICENSE.md", "licenses/abseil-cpp/LICENSE", "licenses/aurora/LICENSE",
+    "licenses/bfbb/LICENSE", "licenses/bloodyroar/LICENSE", "licenses/doshin/LICENSE",
+    "licenses/fmt/LICENSE", "licenses/fzero/LICENSE", "licenses/imgui/LICENSE.txt",
+    "licenses/kar/LICENSE", "licenses/kar/THIRD_PARTY_NOTICES.md", "licenses/kero/LICENSE",
+    "licenses/mkdd/LICENSE", "licenses/musyx/LICENSE", "licenses/nlohmann_json/LICENSE.MIT",
+    "licenses/pikmin2/LICENSE.MD", "licenses/tracy/LICENSE", "licenses/ttyd/LICENSE",
+    "licenses/xd/LICENSE", "licenses/xxhash/LICENSE", "licenses/zstd/LICENSE",
+}
+NOD_NOTICES = {"licenses/nod/LICENSE-MIT", "licenses/nod/LICENSE-APACHE"}
 README = r"""Forget-Me-Not for Windows x64
 
-Unzip the entire folder. Keep the DLLs next to hmawl.exe.
+Unzip the entire folder. Keep the DLLs and initial_pipeline_cache.db
+next to hmawl.exe so the game can prepare graphics for your GPU.
 Use your own US revision 0 disc image of Harvest Moon: A Wonderful Life
 (GYWEE9). Place it beside hmawl.exe as {images}, or choose it at startup.
 
@@ -72,6 +92,26 @@ def runtime_dlls(build: Path, tools: Path) -> list[str]:
     return sorted(dlls)
 
 
+def install_notices(build: Path, folder: Path, nod: bool) -> set[str]:
+    subprocess.run(["cmake", "--install", build, "--prefix", folder, "--component", "WindowsNotices"],
+                   check=True)
+    expected = NOTICES | NOD_NOTICES if nod else NOTICES
+    installed = set()
+    for path in folder.rglob("*"):
+        name = path.relative_to(folder).as_posix()
+        info = path.lstat()
+        if stat.S_ISDIR(info.st_mode):
+            continue
+        if name not in expected:
+            raise SystemExit(f"Unexpected file {name}. Check the WindowsNotices install rules before packaging.")
+        if not stat.S_ISREG(info.st_mode) or not info.st_size:
+            raise SystemExit(f"Expected a nonempty regular file at {name}. Restore the dependency and rebuild.")
+        installed.add(name)
+    if missing := expected - installed:
+        raise SystemExit(f"Missing Windows notices {sorted(missing)}. Restore the dependencies and reconfigure.")
+    return expected
+
+
 def package(build: Path) -> None:
     cache = (build / "CMakeCache.txt").read_text()
     mingw = re.search(r"^LLVM_MINGW:PATH=(.*)$", cache, re.M)
@@ -79,34 +119,27 @@ def package(build: Path) -> None:
         raise SystemExit("Run ./build-windows.sh to configure a playable LLVM-MinGW build.")
     tools = Path(mingw[1]) / "bin"
     dlls = runtime_dlls(build, tools)
-    if ("AWL_NOD:BOOL=ON" in cache) != ("nod.dll" in dlls):
+    nod = "nod.dll" in dlls
+    if ("AWL_NOD:BOOL=ON" in cache) != nod:
         raise SystemExit("The disc reader differs from the configured build. Rebuild hmawl before packaging.")
     archive = build / "Forget-Me-Not-windows-x86_64.zip"
     with tempfile.TemporaryDirectory(dir=build) as tmp:
         folder = Path(tmp) / "Forget-Me-Not"
         folder.mkdir()
+        notices = install_notices(build, folder, nod)
+        seed = pipelines.stage(build, folder)
         # Keep the console and symbols in the developer build for diagnostics.
         subprocess.run([tools / "llvm-objcopy", "--strip-all", "--subsystem=windows",
                         build / "hmawl.exe", folder / "hmawl.exe"], check=True)
         for name in dlls:
             shutil.copyfile(build / name, folder / name)
-        images = "game.iso or game.rvz" if "nod.dll" in dlls else "game.iso"
+        images = "game.iso or game.rvz" if nod else "game.iso"
         (folder / "README.txt").write_text(README.format(images=images), encoding="utf-8", newline="\r\n")
-        subprocess.run(["cmake", "--install", build, "--prefix", folder, "--component", "WindowsNotices"],
-                       check=True)
-        notices = ["LICENSE", "THIRD_PARTY.md", "licenses/FFmpeg/COPYING.LGPLv2.1", "licenses/Dawn/LICENSE",
-                   "licenses/SDL/LICENSE.txt", "licenses/LLVM-MinGW/LICENSE.TXT", "licenses/Freetype/FTL.TXT",
-                   "licenses/PNG/LICENSE", "licenses/ZLIB/LICENSE.md", "licenses/zstd/LICENSE"]
-        if "nod.dll" in dlls:
-            notices.append("licenses/nod/LICENSE-MIT")
-        for name in notices:
-            if not (folder / name).is_file():
-                raise SystemExit(f"Missing {name}. Regenerate the Windows build before packaging.")
+        files = {"hmawl.exe", "README.txt", seed.name, *dlls, *notices}
         output = Path(tmp) / archive.name
         with zipfile.ZipFile(output, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as bundle:
-            for path in sorted(folder.rglob("*")):
-                if path.is_file():
-                    bundle.write(path, path.relative_to(tmp))
+            for name in sorted(files):
+                bundle.write(folder / name, f"{folder.name}/{name}")
         output.replace(archive)
     print(f"Built {archive} ({archive.stat().st_size / 1e6:.1f} MB)")
 
