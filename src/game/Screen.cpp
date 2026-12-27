@@ -3,6 +3,7 @@
 #include "game/Memory.h"
 #ifdef AWL_HOST
 #include "game/List.inl"
+#include "sdk/gx_display.h"
 
 template struct ListNode<SkySample>;
 template struct IntrusiveList<SkySample>;
@@ -60,9 +61,16 @@ void Screen::Init() {
     GXAdjustForOverscan(mode, &adjusted, 0, 16);
     mode = &adjusted;
     VIConfigure(mode);
+#ifdef AWL_HOST
+    const u32 width = awl::gx::display().width;
+    GXSetViewport(0, 0, width, mode->xfbHeight, 0, 1);
+    GXSetScissor(0, 0, width, mode->efbHeight);
+    GXSetDispCopySrc(0, 0, width, mode->efbHeight);
+#else
     GXSetViewport(0, 0, mode->fbWidth, mode->xfbHeight, 0, 1);
     GXSetScissor(0, 0, mode->fbWidth, mode->efbHeight);
     GXSetDispCopySrc(0, 0, mode->fbWidth, mode->efbHeight);
+#endif
     GXSetDispCopyDst(mode->fbWidth, mode->xfbHeight);
     u32 lines = GXSetDispCopyYScale(float(mode->xfbHeight) / mode->efbHeight);
     GXSetCopyFilter(mode->aa, mode->sample_pattern, GX_TRUE, mode->vfilter);
@@ -161,25 +169,38 @@ void Screen::SetProjection() {
 
 void Screen::UpdateViewport(float nearZ, float farZ) {
     GXRenderModeObj* current = mode;
+#ifdef AWL_HOST
+    // The 0xC001 pass follows ScreenProjection and begins the HUD, menus and movies.
+    GXSetViewport(awl::gx::display().margin, 0, current->fbWidth, current->xfbHeight, nearZ, farZ);
+#else
     if (current->field_rendering) {
         u32 field = VIGetNextField();
         GXSetViewportJitter(0, 0, current->fbWidth, current->xfbHeight, nearZ, farZ, field);
     } else {
         GXSetViewport(0, 0, current->fbWidth, current->xfbHeight, nearZ, farZ);
     }
+#endif
 }
 
 void Screen::UpdateViewport() {
     const float nearZ = 1.0f / 1024;
     GXRenderModeObj* current = mode;
+#ifdef AWL_HOST
+    GXSetViewport(0, 0, awl::gx::display().width, current->xfbHeight, nearZ, 1);
+#else
     if (current->field_rendering) {
         u32 field = VIGetNextField();
         GXSetViewportJitter(0, 0, current->fbWidth, current->xfbHeight, nearZ, 1, field);
     } else {
         GXSetViewport(0, 0, current->fbWidth, current->xfbHeight, nearZ, 1);
     }
+#endif
 }
 
 void Screen::Scissor() {
+#ifdef AWL_HOST
+    GXSetScissor(0, 0, awl::gx::display().width, mode->efbHeight);
+#else
     GXSetScissor(0, 0, mode->fbWidth, mode->efbHeight);
+#endif
 }

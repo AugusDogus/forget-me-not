@@ -6,12 +6,14 @@
 #include "dolphin/gx/GXFrameBuffer.h"
 #include "dolphin/gx/GXVert.h"
 #include "sdk/gx.h"
+#include "sdk/gx_display.h"
 
 #include <algorithm>
 #include <array>
 #include <cstring>
 #include <iostream>
 #include <stdexcept>
+#include <utility>
 
 extern "C" {
 void GXPeekZ(u16, u16, u32*);
@@ -24,6 +26,35 @@ void* GXGetTexObjUserData(const GXTexObj*);
 namespace {
 void check(bool condition, const char* message) {
     if (!condition) throw std::runtime_error(message);
+}
+
+void displayGeometry() {
+    using namespace awl::gx;
+    configureDisplay(640, 448);
+    check(display().width == 640 && display().height == 448 && display().scale() == 1,
+          "The original mode changed the game's overscan-adjusted frame");
+    for (const auto [aspect, width] : {std::pair{Aspect::Wide, 796u},
+                                       std::pair{Aspect::Wide16x10, 716u},
+                                       std::pair{Aspect::UltraWide, 1046u}}) {
+        setAspect(aspect);
+        const auto& view = display();
+        check(view.width == width && view.height == 448 && view.margin == (width - 640) / 2 &&
+                  view.contentWidth() == 640 && view.scale() == float(width) / 640,
+              "Widescreen must add equal margins and preserve the center, height and pixel scale");
+        GXSetViewport(view.margin, 0, 640, 448, .25f, .75f);
+        std::array<float, 6> viewport{};
+        {
+            FullFrame transition;
+            GXGetViewportv(viewport.data());
+            check(viewport == std::array<float, 6>{0, 0, float(width), 448, .25f, .75f},
+                  "A fade left uncovered edges or changed the depth range");
+        }
+        GXGetViewportv(viewport.data());
+        check(viewport == std::array<float, 6>{float(view.margin), 0, 640, 448, .25f, .75f},
+              "The UI still used the full viewport after a fade");
+    }
+    setAspect(Aspect::Original);
+    check(display().width == 640 && !display().margin, "Switching back left a widescreen margin");
 }
 
 void textureSizes() {
@@ -159,6 +190,7 @@ void clearDepth() {
 } // namespace
 
 int main() try {
+    displayGeometry();
     textureSizes();
     preloadedTexture();
     textureLookupMode();

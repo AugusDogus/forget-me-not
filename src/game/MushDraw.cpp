@@ -4,6 +4,9 @@
 #include "game/Screen.h"
 #include "game/TevSetup.h"
 #include "dolphin/mtx.h"
+#ifdef AWL_HOST
+#include "sdk/gx_display.h"
+#endif
 
 extern "C" {
 void DrawMushRippleGrid(int left, int top, int width, int height, int frame, f32 amount);
@@ -56,6 +59,9 @@ static inline void PrepareMush(GXTexObj* image) {
 
 s32 MushEffect::Draw(u32) {
     if (active) {
+#ifdef AWL_HOST
+        awl::gx::FullFrame viewport;
+#endif
         texture->capture.Begin();
         texture->capture.Copy(texture->data, texture->x, texture->y, texture->width, texture->height,
                               texture->copyFormat, true);

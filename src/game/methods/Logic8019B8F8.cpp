@@ -3,6 +3,7 @@
 
 #ifdef AWL_HOST
 #include "game/SkyTasks.h"
+#include "sdk/gx_display.h"
 typedef SkySample ScreenRequest;
 typedef Screen::Queue ScreenQueue;
 #else
@@ -29,7 +30,11 @@ extern "C" void ProcessScreenQueue(Screen::Queue* storage) {
     ScreenQueue* queue = reinterpret_cast<ScreenQueue*>(storage);
     ScreenRequest* request;
     GXRenderModeObj* mode = gScreen->mode;
+#ifdef AWL_HOST
+    u16 width = awl::gx::display().width;
+#else
     u16 width = mode->fbWidth;
+#endif
     u16 height = mode->efbHeight;
     IntrusiveList<ScreenRequest>& list = queue->requests;
     RequestCursor it = {list.head.next};

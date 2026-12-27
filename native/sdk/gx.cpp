@@ -12,13 +12,62 @@ Stats counters;
 
 Stats stats() { return counters; }
 
+namespace {
+Aspect aspect = Aspect::Original;
+Display picture{640, 448, 0};
+
+unsigned sideMargin(unsigned width, unsigned height) {
+    // Use whole pixels on both sides so the original image remains aligned.
+    auto margin = [&](unsigned across, unsigned down) {
+        const auto target = (height * across + down) / (2 * down);
+        return std::max(target, width / 2) - width / 2;
+    };
+    switch (aspect) {
+    case Aspect::Original: return 0;
+    case Aspect::Wide: return margin(16, 9);
+    case Aspect::Wide16x10: return margin(16, 10);
+    case Aspect::UltraWide: return margin(21, 9);
+    }
+    unsupported("setAspect", "Unknown display aspect ratio");
+}
+} // namespace
+
+const Display& display() { return picture; }
+
+FullFrame::FullFrame() {
+    if (!picture.margin) return;
+    GXGetViewportv(previous);
+    GXSetViewport(0, 0, picture.width, picture.height, previous[4], previous[5]);
+}
+
+FullFrame::~FullFrame() {
+    if (!picture.margin) return;
+    GXSetViewport(previous[0], previous[1], previous[2], previous[3], previous[4], previous[5]);
+}
+
+void configureDisplay(std::uint16_t width, std::uint16_t height) {
+    const auto margin = sideMargin(width, height);
+    picture = {width + 2 * margin, height, margin};
+#ifdef AWL_AURORA
+    renderer::resize(picture);
+#endif
+}
+
+void setAspect(Aspect value) {
+    if (aspect == value) return;
+    aspect = value;
+    configureDisplay(picture.contentWidth(), picture.height);
+}
+
 #ifndef AWL_AURORA
-void configure(Settings) {}
-void configureDisplay(std::uint16_t, std::uint16_t) {}
+void configure(Settings settings) { setAspect(settings.aspect); }
+void setFullscreen(bool) {}
+bool fullscreen() { return false; }
 void capture(const char*) {
     unsupported("capture", "Rebuild with AWL_AURORA=ON to capture a rendered frame");
 }
 bool shouldQuit() { return false; }
+void requestQuit() {}
 void shutdown() {}
 #endif
 

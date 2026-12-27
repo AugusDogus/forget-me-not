@@ -6,6 +6,9 @@
 #include "game/Task.h"
 #include "game/Memory.h"
 #include "game/VisibilityData.h"
+#ifdef AWL_HOST
+#include "sdk/gx_display.h"
+#endif
 
 struct VisibilityHits {
     u32 ids[4];
@@ -153,10 +156,19 @@ extern "C" void BuildOcclusionFrustum(OcclusionManager*, f32 fov, f32 aspect) {
     }
 }
 
+#ifdef AWL_HOST
+static inline bool InFrustum(const Vec* center, f32 limit, f32 width = awl::gx::display().scale()) {
+#else
 static inline bool InFrustum(const Vec* center, f32 limit) {
+#endif
     Vec delta;
     Vec position;
     PSMTXMultVec(GetCameraView(gCamera), center, &position);
+#ifdef AWL_HOST
+    // Test in the original frustum's coordinates. Keeping the sphere radius
+    // unchanged errs on the side of drawing at the widened left/right edges.
+    position.x /= width;
+#endif
     for (s32 i = 0; i < 6; i++) {
         PSVECSubtract(&position, &occlusionFrustumPlanes[i].point, &delta);
         if (!(PSVECDotProduct(&delta, &occlusionFrustumPlanes[i].normal) < limit))
@@ -164,6 +176,12 @@ static inline bool InFrustum(const Vec* center, f32 limit) {
     }
     return true;
 }
+
+#ifdef AWL_HOST
+extern "C" bool AwlInOriginalFrustum(const Bounds* bounds) {
+    return InFrustum(&bounds->center, bounds->radius, 1.0f);
+}
+#endif
 
 static inline bool IsVisible(const Vec* point, f32 height, f32 radius) {
     if (!visibilityMap.data)

@@ -2,6 +2,9 @@
 #include "game/Directions.h"
 #include "game/OrbitCamera.h"
 #include "dolphin/gx/GXTransform.h"
+#ifdef AWL_HOST
+#include "sdk/gx_display.h"
+#endif
 
 extern "C" {
 static CameraPreset defaultCamera = {
@@ -31,6 +34,9 @@ void ApplyOrbitCameraSettings(OrbitView* self, const CameraPreset* settings) {
     f32 projection[4][4];
     C_MTXPerspective(projection, self->settings.fieldOfView, self->settings.aspect,
                      self->settings.nearPlane, self->settings.farPlane);
+#ifdef AWL_HOST
+    projection[0][0] /= awl::gx::display().scale();
+#endif
     GXSetProjection(projection, GX_PERSPECTIVE);
     UpdateOrbitCameraView(self);
 }

@@ -3,6 +3,9 @@
 #include "game/FrameEvents.h"
 #include "game/Screen.h"
 #include "game/VectorMath.h"
+#ifdef AWL_HOST
+#include "sdk/gx_display.h"
+#endif
 
 // Blend between the previous and current weather states.
 extern const f32 weatherBrightness[6] = {1.0f, 0.8f, 0.5f, 0.3f, 0.3f, 0.2f};
@@ -174,12 +177,15 @@ f32 CalculateSunFlareFalloff(DayTimer*, const Vec* world, const Vec* screen) {
     GXRenderModeObj* mode = gScreen->mode;
 #ifdef AWL_HOST
     // Reject points outside the flare radius before squaring pixel distances.
-    const f32 dx = screen->x - mode->fbWidth / 2;
+    const f32 dx = screen->x - awl::gx::display().width / 2;
     const f32 dy = screen->y - mode->efbHeight / 2;
     if (!(dx > -240.0f && dx < 240.0f && dy > -240.0f && dy < 240.0f)) return 0.0f;
-#endif
+    s32 x = dx;
+    s32 y = dy;
+#else
     s32 x = screen->x - mode->fbWidth / 2;
     s32 y = screen->y - mode->efbHeight / 2;
+#endif
     f32 distance = SquareRoot(x * x + y * y);
     if (distance >= 240.0f) {
         return 0.0f;

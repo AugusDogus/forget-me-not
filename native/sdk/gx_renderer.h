@@ -1,6 +1,7 @@
 #pragma once
 
 #include "gx.h"
+#include "gx_display.h"
 
 namespace awl::gx {
 
@@ -23,6 +24,7 @@ struct Texture {
 // in different translation units. In particular their texture sizes differ.
 namespace renderer {
 void initialize();
+void resize(const Display& display);
 void copyDisplay(void* destination, std::uint8_t clear);
 void loadTexture(const Texture& texture, std::uint32_t map);
 void loadPalette(const void* data, std::uint32_t format, std::uint16_t entries, std::uint32_t index);

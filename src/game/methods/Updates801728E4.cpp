@@ -1,6 +1,7 @@
 #include "game/Field.h"
 #include "game/FishingMotion.h"
 #ifdef AWL_HOST
+#include "sdk/gx_display.h"
 #include "game/FishingManager.h"
 #include "game/SaveGame.h"
 #include "game/ScreenEffect.h"
@@ -124,6 +125,9 @@ void ApplyOrbitCameraProjection(ProjectionView* self) {
     const CameraPreset& settings = self->settings;
     BuildPerspectiveMatrix(projection, settings.fieldOfView, settings.aspect, settings.nearPlane,
                            settings.farPlane);
+#ifdef AWL_HOST
+    projection[0][0] /= awl::gx::display().scale();
+#endif
     GXSetProjection(projection, GX_PERSPECTIVE);
 }
 

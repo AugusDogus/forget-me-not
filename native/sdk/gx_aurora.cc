@@ -50,7 +50,7 @@ void beginFrame() {
             if (event->type != AURORA_SDL_EVENT) continue;
             if (event->sdl.type == SDL_EVENT_KEY_DOWN && event->sdl.key.scancode == SDL_SCANCODE_F11 &&
                 !event->sdl.key.repeat && !state.settings.headless)
-                VISetWindowFullscreen(!VIGetWindowFullscreen());
+                setFullscreen(!fullscreen());
             if (state.settings.event) state.settings.event(event->sdl);
         }
         state.frameOpen = aurora_begin_frame();
@@ -89,18 +89,26 @@ void saveFrame(u32 width, u32 height) {
 
 void configure(Settings settings) {
     if (state.started) unsupported("configure", "Configure Aurora before GXInit");
+    setAspect(settings.aspect);
     state.cache = settings.cachePath ? settings.cachePath : "";
     state.settings = std::move(settings);
 }
 
-void configureDisplay(std::uint16_t width, std::uint16_t height) {
+void setFullscreen(bool value) {
+    if (state.started && !state.settings.headless) VISetWindowFullscreen(value);
+}
+
+bool fullscreen() { return state.started && !state.settings.headless && VIGetWindowFullscreen(); }
+
+void renderer::resize(const Display& picture) {
     if (!state.started) return;
     GXRenderModeObj mode = GXNtsc480IntDf;
-    mode.fbWidth = width;
-    mode.efbHeight = height;
-    mode.xfbHeight = height;
+    mode.fbWidth = picture.width;
+    mode.efbHeight = mode.xfbHeight = picture.height;
     VIConfigure(&mode);
-    if (state.settings.headless) aurora_set_surface_size(width, height, 1);
+    if (state.settings.headless) aurora_set_surface_size(picture.width, picture.height, 1);
+    GXSetDispCopySrc(0, 0, picture.width, picture.height);
+    GXSetScissor(0, 0, picture.width, picture.height);
 }
 
 void capture(const char* path) {
@@ -110,6 +118,7 @@ void capture(const char* path) {
 }
 
 bool shouldQuit() { return state.quit; }
+void requestQuit() { state.quit = true; }
 
 void shutdown() {
     if (!state.started) return;
@@ -145,8 +154,8 @@ void initialize() {
     config.allowCpuAdapter = true;
     config.emulateXfb = true;
     config.vsync = !state.settings.headless;
-    config.windowWidth = 640;
-    config.windowHeight = 480;
+    config.windowWidth = display().width;
+    config.windowHeight = display().margin ? display().height : 480;
     if (state.settings.headless) {
         config.surface.type = AURORA_SURFACE_HEADLESS;
         config.surface.width = config.windowWidth;

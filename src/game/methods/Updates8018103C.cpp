@@ -1,5 +1,8 @@
 #include "dolphin/gx.h"
 #include "dolphin/mtx.h"
+#ifdef AWL_HOST
+#include "sdk/gx_display.h"
+#endif
 
 extern "C" {
 void GXSetChanCtrl(GXChannelID channel, GXBool enable, GXColorSrc ambient,
@@ -15,6 +18,9 @@ s32 BeginPerspectiveDrawPass() {
     GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
     GXGetProjectionv(lbl_80315600);
     BuildPerspectiveMatrix(projection, 30.2f, 4.0f / 3.0f, 1.0f, 10000.0f);
+#ifdef AWL_HOST
+    projection[0][0] /= awl::gx::display().scale();
+#endif
     GXSetProjection(projection, GX_PERSPECTIVE);
     GXSetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
     GXSetCullMode(GX_CULL_NONE);

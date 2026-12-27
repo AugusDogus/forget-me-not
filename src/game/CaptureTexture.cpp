@@ -7,6 +7,9 @@
 #include "game/Screen.h"
 #include "dolphin/gx/GXImmediate.h"
 #include "dolphin/mtx.h"
+#ifdef AWL_HOST
+#include "sdk/gx_display.h"
+#endif
 
 struct BlurFilter {};
 extern "C" void ConfigureScreenBlurFilter(BlurFilter* pass, GXTexObj* texture, int width, int height);
@@ -56,6 +59,16 @@ void FrameCapture::Copy(void* dest, u32 x, u32 y, u32 width, u32 height, GXTexFm
         w = 2 * width;
         h = 2 * height;
     }
+#ifdef AWL_HOST
+    // A blur pass draws the whole frame or its half-size intermediate.
+    // The shadow map shares this routine but has its own fixed-size viewport.
+    if (awl::gx::display().margin) {
+        f32 viewport[6];
+        GXGetViewportv(viewport);
+        if (viewport[2] == awl::gx::display().width)
+            w = w * awl::gx::display().width / awl::gx::display().contentWidth();
+    }
+#endif
     GXSetTexCopySrc(x, y, w, h);
     GXSetTexCopyDst(width, height, fmt, halfSize);
     GXCopyTex(dest, GX_FALSE);
@@ -91,6 +104,9 @@ static inline void DrawRect(f32 width, f32 height) {
 
 void ScreenBlur::Draw(int level) {
     if (level > 0) {
+#ifdef AWL_HOST
+        awl::gx::FullFrame viewport;
+#endif
         capture->capture.Begin();
         gScreen->GetProjection();
         f32 projection[4][4];

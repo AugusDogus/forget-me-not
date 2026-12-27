@@ -4,6 +4,9 @@
 #include "game/TevSetup.h"
 #include "dolphin/gx/GXVert.h"
 #include "dolphin/mtx.h"
+#ifdef AWL_HOST
+#include "sdk/gx_display.h"
+#endif
 
 extern "C" {
 void GXSetNumChans(u8 count);
@@ -63,7 +66,11 @@ s32 SunFlare::Draw(u32) {
         return 0;
     if (strength <= 0.0f)
         return 0;
+#ifdef AWL_HOST
+    u16 centerX = awl::gx::display().width / 2;
+#else
     u16 centerX = gScreen->mode->fbWidth / 2;
+#endif
     u16 centerY = gScreen->mode->efbHeight / 2;
     f32 dx = centerX - position.x;
     f32 dy = centerY - position.y;
@@ -129,7 +136,11 @@ s32 SunGlare::Draw(u32) {
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
     SetStageSwap(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_CLEAR);
+#ifdef AWL_HOST
+    u32 width = awl::gx::display().width;
+#else
     u32 width = gScreen->mode->fbWidth;
+#endif
     u32 height = gScreen->mode->efbHeight;
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     GXPosition2f32(0.0f, 0.0f);

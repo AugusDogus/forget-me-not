@@ -9,6 +9,9 @@
 #include "dolphin/mtx.h"
 #include "game/Directions.h"
 #include "game/Memory.h"
+#ifdef AWL_HOST
+#include "sdk/gx_display.h"
+#endif
 
 struct Billboard {
     Billboard();
@@ -214,7 +217,11 @@ s32 EndSkyOverlay::Draw(u32) {
 }
 
 s32 BeginSkyOverlay::Draw(u32) {
+#ifdef AWL_HOST
+    u32 width = awl::gx::display().width;
+#else
     u32 width = gScreen->mode->fbWidth;
+#endif
     u32 height = gScreen->mode->efbHeight;
     gScreen->GetProjection();
     f32 projection[4][4];

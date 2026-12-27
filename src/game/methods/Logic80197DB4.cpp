@@ -3,6 +3,9 @@
 #include "game/Geometry.h"
 #include "game/Task.h"
 #include "game/VisibilityData.h"
+#ifdef AWL_HOST
+#include "sdk/gx_display.h"
+#endif
 
 struct VisibilityHits {
     u32 ids[4];
@@ -76,6 +79,9 @@ struct VisibilityObject {
         Vec delta;
         Vec position;
         PSMTXMultVec(GetCameraView(gCamera), &center, &position);
+#ifdef AWL_HOST
+        position.x /= awl::gx::display().scale();
+#endif
         for (s32 i = 0; i < 6; i++) {
             PSVECSubtract(&position, &occlusionFrustumPlanes[i].point, &delta);
             if (!(PSVECDotProduct(&delta, &occlusionFrustumPlanes[i].normal) < limit))

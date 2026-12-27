@@ -5,6 +5,9 @@
 #include "dolphin/gx/GXTransform.h"
 #include "dolphin/gx/GXImmediate.h"
 #include "dolphin/mtx.h"
+#ifdef AWL_HOST
+#include "sdk/gx_display.h"
+#endif
 
 extern "C" {
 void GXSetNumChans(u8 count);
@@ -14,6 +17,9 @@ void GXSetChanCtrl(GXChannelID channel, GXBool enable, GXColorSrc ambient,
 }
 
 s32 ScreenFade::Draw(u32) {
+#ifdef AWL_HOST
+    awl::gx::FullFrame viewport;
+#endif
     GXSetNumChans(1);
     GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);

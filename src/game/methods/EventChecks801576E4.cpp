@@ -2,6 +2,9 @@
 #include "dolphin/gx/GXTransform.h"
 #include "dolphin/gx/GXPixel.h"
 #include "dolphin/mtx.h"
+#ifdef AWL_HOST
+#include "sdk/gx_display.h"
+#endif
 
 struct FadeOverlay {};
 static FadeOverlay fadeOverlay;
@@ -26,6 +29,9 @@ void BuildOrthographicMatrix(f32[4][4], f32, f32, f32, f32, f32, f32);
 extern Screen* gScreenAlias;
 
 void DrawBlackoutOverlay(f32 progress) {
+#ifdef AWL_HOST
+    awl::gx::FullFrame viewport;
+#endif
     u32 setup[sizeof(TevSetup) / sizeof(u32)];
     Mtx model;
     f32 projection[4][4];

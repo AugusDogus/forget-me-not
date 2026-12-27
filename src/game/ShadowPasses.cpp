@@ -1,4 +1,7 @@
 #include "game/CameraFrustum.h"
+#ifdef AWL_HOST
+#include "sdk/gx_display.h"
+#endif
 #include "game/Directions.h"
 #include "game/ShadowManager.h"
 #include "game/TaskCallbacks.inl"
@@ -101,6 +104,12 @@ void PrepareShadowPasses(ShadowManager* self, const Mtx view, const Vec& directi
         Mtx model, inverse;
         PSMTXInverse(camera, inverse);
         PSMTXConcat(look, inverse, model);
+#ifdef AWL_HOST
+        // Only camera-space bounds follow the view. Keep the map texture and
+        // any explicit world-space bounds at their original size.
+        for (int row = 0; row < 3; ++row)
+            model[row][0] *= awl::gx::display().scale();
+#endif
         PSMTXMultVecArray(model, shadowBoundsPoints, transformed, shadowBoundsPointCount);
     } else {
         PSMTXMultVecArray(look, shadowBoundsPoints, transformed, shadowBoundsPointCount);

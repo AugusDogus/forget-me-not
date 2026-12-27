@@ -153,6 +153,9 @@ struct OcclusionManager;
 extern "C" {
 extern OcclusionManager* gOcclusionManager;
 bool AreBoundsInFrustum(OcclusionManager*, const Bounds*);
+#ifdef AWL_HOST
+bool AwlInOriginalFrustum(const Bounds*);
+#endif
 
 void TrySpawnRandomLeaf(LeafEffect* self) {
     if ((s32)self->tree->data->format != ObjectTreeData::Positions) {
@@ -165,7 +168,13 @@ void TrySpawnRandomLeaf(LeafEffect* self) {
         ObjectNode* node = cursor.Current();
         Bounds bounds(node->bounds[0].x, node->bounds[0].y, node->bounds[0].z, node->bounds[1].x,
                       node->bounds[1].y, node->bounds[1].z);
+#ifdef AWL_HOST
+        // The candidate list determines when this effect consumes the shared
+        // gameplay RNG. Keep its spawn simulation independent of the display.
+        if (!AwlInOriginalFrustum(&bounds)) {
+#else
         if (!AreBoundsInFrustum(gOcclusionManager, &bounds)) {
+#endif
             cursor.Skip();
             continue;
         }
