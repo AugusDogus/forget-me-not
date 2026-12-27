@@ -1,6 +1,7 @@
 #ifdef AWL_HOST
 #include "game/BirdRecord.h"
 #include "game/EventInterpreter.h"
+#include "game/LinkManager.h"
 #include "game/RoomObjects.h"
 #include "game/RuntimeState.h"
 #include "game/SaveGame.h"
@@ -9,6 +10,12 @@
 // Native equivalents of the fixed-offset event accessors in Leaf8011.
 extern "C" {
 s32 GetEventTriggerType(const EventManager* manager) { return manager->type; }
+u32 GetEventLinkRank(LinkManager* manager) { return manager->rank; }
+u32 GetEventLinkResult(LinkManager* manager) { return manager->result; }
+bool IsEventLinkFinished(LinkManager* manager) { return manager->finished; }
+bool TestEventLinkCategory(LinkManager* manager, s32 index) {
+    return index >= 0 && index < 4 && manager->categories[index] != 0;
+}
 u8 GetUnlockedRecordCount(const ResidentRecord* resident) { return resident->field12; }
 u8 GetResidentScheduleIndex(const ResidentRecord* resident) { return resident->dailySchedule; }
 EventFlags* GetSavedEventFlags(SaveGame* save) { return &save->eventFlags; }
@@ -114,6 +121,8 @@ extern "C" void AdjustEventMoneyBalance(void* self, s32 delta) {
 #endif
 }
 
+#ifndef AWL_HOST
 extern "C" u8 TestEventLinkCategory(const u8* self, s32 index) {
     return self[index + 0x68];
 }
+#endif

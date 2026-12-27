@@ -4,6 +4,52 @@
 #include "game/Task.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/Horse.h"
+#include "game/SaveGame.h"
+
+extern "C" {
+bool HasCaughtAllFish(SaveGame*);
+u32 ResidentProfileValue(const ResidentSave*, s32);
+u32 GetAverageResidentAffinity(RoomActors*);
+bool HasFreeBirdSlot(AnimalData*);
+bool HasFreeLivestockSlot(AnimalData*);
+AnimalRecord* FindHorseRecord(AnimalData*);
+}
+
+static void UpdateLinkFlag(SaveGame& save, u32 index, bool active) {
+    if (!(save.claimedLinkFlags & (1u << (index - 39)))) {
+        save.eventFlags.greetings.Set(index, active);
+    }
+}
+
+extern "C" void UpdateLinkBonusFlags() {
+    SaveGame& save = *gSaveGame;
+    UpdateLinkFlag(save, 39, save.money.amount.value >= 1000000);
+    UpdateLinkFlag(save, 40, HasCaughtAllFish(&save));
+    UpdateLinkFlag(save, 41, save.eventFlags.greetings.Test(2) && gClock->Chapter() >= 1);
+    Horse* horse = static_cast<Horse*>(FindHorseRecord(&save.animals));
+    UpdateLinkFlag(save, 42, horse && horse->Affection() >= 1800 && horse->training.value >= 10);
+    UpdateLinkFlag(save, 43, !HasFreeBirdSlot(&save.animals) && !HasFreeLivestockSlot(&save.animals) &&
+                             save.dogId != -1 && save.catId != -1);
+    UpdateLinkFlag(save, 44, GetAverageResidentAffinity(roomActors) >= 80);
+    UpdateLinkFlag(save, 45, save.flag299AE);
+    UpdateLinkFlag(save, 46, save.spouse != -1 && ResidentProfileValue(SavedResident(&save, save.spouse), 0) >= 90);
+    UpdateLinkFlag(save, 47, gClock->Chapter() >= 3 && save.facility0 && save.facility1 &&
+                             save.facility2 && save.facility3 && save.flag299A9 && save.flag299AC);
+    UpdateLinkFlag(save, 48, save.linkPoints * 100u / 40 >= 90);
+}
+
+extern "C" void CommitLinkBonusFlags() {
+    SaveGame& save = *gSaveGame;
+    for (u32 i = 0; i < 49; ++i) {
+        if (i >= 39 && save.eventFlags.greetings.Test(i)) {
+            save.claimedLinkFlags |= 1u << (i - 39);
+        }
+        save.eventFlags.greetings.Set(i, false);
+    }
+}
+#else
 typedef Method0<0x20, 0x10, s32> LinkHorse;
 
 extern "C" {
@@ -141,3 +187,4 @@ extern "C" void CommitLinkBonusFlags() {
         ClearLinkBit(save.flags[i]);
     }
 }
+#endif

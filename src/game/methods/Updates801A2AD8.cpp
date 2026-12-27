@@ -3,6 +3,10 @@
 #include "game/LinkWorker.h"
 #include "game/LinkProtocol.h"
 
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#endif
+
 struct DialogWindow;
 struct EraseProjection;
 
@@ -17,7 +21,9 @@ extern GXTexObj* materialTextureSlots[8];
 LinkWorker linkWorker;
 extern Mtx lbl_803179C0;
 extern DialogWindow* gDialogTask;
+#ifndef AWL_HOST
 extern u8* gSaveGame;
+#endif
 
 s32 lbl_80349580;
 LinkWorker* gGbaLinkWorker;
@@ -38,11 +44,19 @@ void TransformLightToView(Light* light, Mtx view) {
 }
 
 void SetLinkPoints(LinkSource*, u32 points) {
+#ifdef AWL_HOST
+    gSaveGame->linkPoints = points;
+#else
     Field<u32>(gSaveGame, 0x299F8) = points;
+#endif
 }
 
 void SetLinkPeerId(LinkSource*, u32 peerId) {
+#ifdef AWL_HOST
+    gSaveGame->linkPeerId = peerId;
+#else
     Field<u32>(gSaveGame, 0x299F0) = peerId;
+#endif
 }
 
 void InitializeGbaLinkWorker() {

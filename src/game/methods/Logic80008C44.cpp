@@ -5,6 +5,7 @@
 #include "dolphin/types.h"
 #ifdef AWL_HOST
 #include "game/MapItemEntity.h"
+#include "game/SaveGame.h"
 #endif
 
 extern "C" {
@@ -42,9 +43,17 @@ extern "C" s32 PopMapItemId(ItemIdPool* pool) {
     return pool->ids[pool->count];
 }
 
+#ifdef AWL_HOST
+extern "C" bool HasCaughtAllFish(SaveGame* self) {
+#else
 extern "C" bool HasCaughtAllFish(void* self) {
+#endif
     for (s32 i = 0; i < 16; ++i) {
+#ifdef AWL_HOST
+        u32 flags = self->flags;
+#else
         u32 flags = Field<u32>(self, 0x299FC);
+#endif
         if (!(flags & (1u << i))) {
             return false;
         }

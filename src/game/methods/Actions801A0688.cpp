@@ -3,11 +3,16 @@
 #include "game/LinkProtocol.h"
 #include "game/LinkWorker.h"
 #include "game/PackedArray.h"
+#ifdef AWL_HOST
+#include "game/LinkManager.h"
+#include "game/SaveGame.h"
+#endif
 
 struct ActorModel;
 struct FrameArchive;
 struct LightHandle;
 
+#ifndef AWL_HOST
 struct NameSave {
     virtual ~NameSave();
 };
@@ -28,6 +33,7 @@ struct LinkSave {
     u8 dataAfterNames[FlagsOffset - NamesOffset - sizeof(Names)];
     PackedArray flags;
 };
+#endif
 
 struct MotionBlend {
     u32 elapsed, duration;
@@ -40,17 +46,22 @@ struct MotionBlend {
     virtual ~MotionBlend();
 };
 
+#ifndef AWL_HOST
 struct LinkPacket {
     u8* outgoing;
     u8* incoming;
     u8 header[12];
     LinkSource* source;
 };
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 u32 GetSaveLinkId(const void*);
 void SetSavedName(Names*, s32, const u8*);
 const u8* GetSavedName(const Names*, s32);
+extern LinkSave* gSaveGame;
+#endif
 u8* GetPackedArrayData(PackedArray*);
 void RewindPlayback(Playback*);
 void SetPlaybackRate(Playback*, f32);
@@ -61,7 +72,6 @@ void FreeDisplayMemory(void*);
 void ApplyMotionBlend(MotionBlend*, ActorModel*);
 bool AdvanceMotionBlend(MotionBlend*);
 FrameArchive* RelocateFrameArchive(void*);
-extern LinkSave* gSaveGame;
 
 void ReleaseDisplayLight(LightHandle** light) {
     FreeDisplayMemory(*light);
@@ -127,7 +137,11 @@ LinkPacket* DestroyLinkPacket(LinkPacket* packet, s16 deleteFlag) {
 }
 
 const u8* GetLocalLinkFlags(LinkSource*) {
+#ifdef AWL_HOST
+    return GetPackedArrayData(&gSaveGame->eventFlags.greetings);
+#else
     return GetPackedArrayData(&gSaveGame->flags);
+#endif
 }
 
 const u8* GetLocalLinkChildName(LinkSource*) {
@@ -143,7 +157,11 @@ const u8* GetLocalLinkFarmName(LinkSource*) {
 }
 
 u32 GetLocalLinkId(LinkSource*) {
+#ifdef AWL_HOST
+    return gSaveGame->seed;
+#else
     return GetSaveLinkId(gSaveGame);
+#endif
 }
 
 enum { PeerFarmName = 55, PeerPetName = 56, PeerName = 57 };

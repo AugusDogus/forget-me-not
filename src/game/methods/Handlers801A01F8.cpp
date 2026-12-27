@@ -67,12 +67,16 @@ void StartMotionBlend(MotionBlend* blend, ActorModel* model, AnimationBank* bank
 
 #include "game/LinkProtocol.h"
 
+#ifdef AWL_HOST
+#include "game/LinkManager.h"
+#else
 struct LinkPacket {
     u8* outgoing;
     u8* incoming;
     u8 header[12];
     LinkSource* source;
 };
+#endif
 
 extern "C" {
 void EnterLinkConnectStage(LinkProtocol* link) {

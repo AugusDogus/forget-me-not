@@ -1,20 +1,36 @@
 #include "disc.h"
 #include "game/EventCommands.h"
+#include "game/FileUpdater.h"
+#include "game/Frame.h"
 #include "game/FrameEvents.h"
+#include "game/LinkManager.h"
+#include "game/LinkWorker.h"
+#include "game/MessagePlayer.h"
+#include "game/Preload.h"
+#include "game/ResidentSlots.h"
 #include "game/RoomActors.h"
 #include "game/RuntimeState.h"
 #include "game/SaveGame.h"
 #include "game/Scene.h"
 #include "game/Weather.h"
+#include "pad.h"
 #include "sdk/aram.h"
 #include "sdk/boot.h"
 #include "sdk/dvd.h"
+#include "sdk/os.h"
 
 #include <cassert>
+#include <cstring>
 
 void InitializeGame();
+extern LinkManager* eventTask;
 
 extern "C" {
+extern awl::PadState padCopyStatus[4];
+extern LinkStage virtualCommandsTable6;
+extern ConversationWindow* gDialogTask;
+extern u32 lowArenaAllocationCount, highArenaAllocationCount;
+void CloseDialogueWindow(ConversationWindow*);
 bool CheckRequiredEventActors(u32, u32, u32, u32, u32);
 bool CheckEventRoomExclusions(u32, u32, u32, u32, u32, u32);
 bool CheckEventSpecificConditions(s32);
@@ -86,6 +102,93 @@ void checkFlags(SaveGame& save, EventInterpreter& script) {
     command(151, 49, 7, 117);
     command(152, 49, 7);
     assert(result() == 100 && SavedResident(&save, 7)->mood == 100);
+    SavedResident(&save, 7)->dailySchedule = 8;
+    command(132, 7);
+    assert(result() == 8);
+
+    // Moving out by one unit per frame must not finish a four-unit zoom immediately.
+    script.view.distance = 4.0f;
+    EventArgs zoom{};
+    zoom.values[0].number = 8.0f;
+    zoom.values[1].number = 30.0f;
+    assert(DispatchEventCommand(&script, 29, &zoom) == 0);
+    assert(result() == 0 && script.view.distance == 5.0f);
+
+    // Cancel from the event script after the connection prompt opens.
+    ResidentSlots residents;
+    RoomActors actors{};
+    auto* previous = roomActors;
+    roomActors = &actors;
+    const auto low = lowArenaAllocationCount, high = highArenaAllocationCount;
+    save.linkPoints = 36;
+    save.flags = 0xffff;
+    save.claimedLinkFlags = 1;
+    save.money.amount.value = 1000000;
+    command(153, 0);
+    command(154, 0);
+    assert(result() == 0 && !flags.greetings.Test(39) && flags.greetings.Test(40) && flags.greetings.Test(48));
+    const auto frame = [] {
+        gTasks->BeginUpdate(0);
+        gTasks->DrawQueue::Clear();
+        awl::os::waitForRetrace();
+        AdvanceFrame();
+    };
+    for (int i = 0; i < 12; ++i) frame();
+    assert(eventTask->link->shown && gGbaLinkWorker->running);
+    padCopyStatus[0].held = awl::PadB;
+    for (int i = 0; i < 5; ++i) frame();
+    padCopyStatus[0].held = 0;
+    command(154, 0);
+    assert(result() == 1 && !gGbaLinkWorker->running);
+    command(155, 0);
+    assert(result() == 1);
+    command(156, 0);
+    assert(result() == 0);
+    for (s32 i = 0; i < 4; ++i) {
+        command(157, i);
+        assert(result() == 0);
+    }
+    command(158, 0);
+    assert(!eventTask && save.claimedLinkFlags == 1 && save.linkPoints == 36 && flags.greetings.Test(48));
+    assert(gDialogTask->dialog.status == DialogContents::Idle);
+
+    // The native SDK reports a disconnected cable. Supply a completed reply to the real manager.
+    command(153, 0);
+    auto& packet = *eventTask->packet;
+    assert(!std::memcmp(packet.outgoing + 39, flags.greetings.Data(), 8));
+    packet.header[8] = 0x34;
+    packet.header[9] = 0x12;
+    packet.header[10] = packet.header[11] = 0;
+    std::memset(packet.incoming, 0, 43);
+    std::memset(packet.incoming, 1, 12);
+    packet.incoming[13] = 2;
+    packet.incoming[26] = 3;
+    packet.incoming[39] = 0x05;
+    packet.incoming[41] = 0x20;
+    eventTask->link->result = 0;
+    eventTask->link->next = &virtualCommandsTable6;
+    frame();
+    command(154, 0);
+    assert(result() == 1 && save.linkPeerId == 0x1234 && save.linkPoints == 40);
+    command(155, 0);
+    assert(result() == 0);
+    command(156, 0);
+    assert(result() == 5);
+    for (s32 i = 0; i < 4; ++i) {
+        command(157, i);
+        assert(result() == (i != 0));
+    }
+    assert(flags.pending.Test(0) && !flags.pending.Test(1) && flags.pending.Test(2) && flags.pending.Test(21));
+    assert((save.claimedLinkFlags & 0x203) == 0x203 && !flags.greetings.Test(40) && !flags.greetings.Test(48));
+    assert(save.names.names[57][13] == 0x0b && save.names.names[57][14] == 0 &&
+           save.names.names[55][1] == 0x0c && save.names.names[56][1] == 0x0d);
+    command(158, 0);
+    assert(gDialogTask->dialog.status != DialogContents::Idle);
+    CloseDialogueWindow(gDialogTask);
+    for (int i = 0; i < 20 && gDialogTask->dialog.status != DialogContents::Idle; ++i) frame();
+    assert(gDialogTask->dialog.status == DialogContents::Idle);
+    assert(!eventTask && lowArenaAllocationCount == low && highArenaAllocationCount == high);
+    roomActors = previous;
 }
 
 void checkConditions(SaveGame& save, SceneController& scenes) {
@@ -181,6 +284,18 @@ int main(int argc, char** argv) {
     ARInit(nullptr, 0);
     ARQInit();
     InitializeGame();
+    FileUpdater updater;
+    PreloadManager preloads;
+    SelectFileUpdate(gFileUpdater, 0);
+    updater.Start();
+    for (int i = 0; i < 10000 && !IsFileUpdateDone(&updater); ++i) {
+        gTasks->BeginUpdate(0);
+        gTasks->DrawQueue::Clear();
+        awl::os::waitForRetrace();
+        AdvanceFrame();
+    }
+    assert(IsFileUpdateDone(&updater));
+    updater.Finish();
     AwlCreateEraseManager("event_flags", 1);
     SceneController scenes;
     Weather weather;

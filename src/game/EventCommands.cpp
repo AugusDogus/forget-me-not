@@ -61,12 +61,17 @@ static inline ItemGroup59* ActorPlacement(void* actor) {
 #define ActorPlacement(actor) ((actor) + 0x30)
 #endif
 
+#ifdef AWL_HOST
+#include "game/LinkManager.h"
+typedef LinkManager EventTask;
+#else
 struct EventTask : Task {
     EventTask();
     virtual ~EventTask();
     s32 BeginUpdate(u32 events);
     u8 data[0x6C - 0x4C];
 };
+#endif
 
 struct RoomChange {
     s32 room;
@@ -287,7 +292,11 @@ void SetOrbitCameraAnglesFromEye(void*, f32, f32);
 bool MoveOrbitCameraEyeToward(void*, Vec*, f32);
 bool MoveOrbitCameraCenterToward(void*, Vec*, f32);
 f32 GetEventCameraDistance(void*);
+#ifdef AWL_HOST
+f64 CObjFabs(f64);
+#else
 f32 CObjFabs(f32);
+#endif
 void AdjustEventCameraDistance(void*, f32);
 bool StepOrbitCameraPitch(void*, f32, f32);
 bool StepOrbitCameraYaw(void*, f32, f32);
@@ -436,7 +445,11 @@ s32 SpouseIndex(s32);
 void* GetSavedPartnerAffection(void*, s32);
 void AdjustPartnerAffection(void*, s8);
 u8 GetEventAffectionPoints(void*);
+#ifdef AWL_HOST
+u8 GetResidentScheduleIndex(const ResidentSave*);
+#else
 u32 GetResidentScheduleIndex(ResidentSave*);
+#endif
 void* FindAnimalRecord(void*, s32);
 bool IsBarnActorId(s32);
 s32 GetEventAnimalKind(void*);
@@ -490,7 +503,11 @@ s32 RunFirstDialogueReplyAction(s32, s32, void*, void*);
 s32 RunSecondDialogueReplyAction(s32, s32, void*, void*);
 s32 RunThirdDialogueReplyAction(s32, s32, void*, void*);
 bool UpdateResidentDialogueAction(s32, s32, void*, void*);
+#ifdef AWL_HOST
+u8 HasHeldItemOrCarriedAnimal();
+#else
 s32 HasHeldItemOrCarriedAnimal();
+#endif
 s32 SelectChildGreeting(s32*, s32*);
 s32 SelectChildShopOrGiftDialogue(s32*, s32*);
 s32 SelectChildItemOrAnimalReaction(s32*, s32*);
@@ -504,7 +521,11 @@ s32 RunFirstChildReplyAction(s32, void*, void*);
 s32 RunSecondChildReplyAction(s32, void*, void*);
 s32 RunThirdChildReplyAction(s32, void*, void*);
 bool UpdateEventItemHandoff(s32, void*, void*);
+#ifdef AWL_HOST
+u8 CanStartResidentLocationInteraction(s32);
+#else
 bool CanStartResidentLocationInteraction(s32);
+#endif
 void AdjustResidentAffinity(s32, s32);
 s32 GetEventResidentAffinity(s32);
 void* GetEventMoneyAccount(void*);

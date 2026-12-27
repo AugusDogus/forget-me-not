@@ -1,6 +1,11 @@
 #include "game/Field.h"
 #include "game/LinkWorker.h"
 
+#ifdef AWL_HOST
+#include "game/LinkProtocol.h"
+#include "game/SaveGame.h"
+#endif
+
 struct Playback;
 struct ActorModel;
 #include "game/MotionSequence.h"
@@ -14,7 +19,9 @@ void CopyPlaybackState(const Playback*, Playback*);
 void LinkPlaybackBlend(Playback*, Playback*, f32);
 void UnlinkPlaybackChain(Playback*);
 Playback* GetActorModelPlayback(const ActorModel*);
+#ifndef AWL_HOST
 extern void* gSaveGame;
+#endif
 
 void ApplyMotionBlend(MotionBlend* blend, ActorModel* model) {
 #ifdef AWL_HOST
@@ -70,6 +77,15 @@ void ApplyMotionBlend(MotionBlend* blend, ActorModel* model) {
 #endif
 }
 
+#ifdef AWL_HOST
+u32 GetLinkPeerId(LinkSource*) {
+    return gSaveGame->linkPeerId;
+}
+
+u32 GetLinkPoints(LinkSource*) {
+    return gSaveGame->linkPoints;
+}
+#else
 s32 GetLinkPeerId() {
     return Field<s32>(gSaveGame, 0x299F0);
 }
@@ -77,6 +93,7 @@ s32 GetLinkPeerId() {
 s32 GetLinkPoints() {
     return Field<s32>(gSaveGame, 0x299F8);
 }
+#endif
 
 void UpdateGbaLinkWorker() {
     LinkWorker* worker = gGbaLinkWorker;

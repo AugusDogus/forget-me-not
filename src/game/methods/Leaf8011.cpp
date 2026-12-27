@@ -151,7 +151,6 @@ void SetEventChapterLoadBypass(void* self, u8 value) { Field<u8>(self, 0x56C) = 
 u32 GetEventSceneMode(const void* self) { return Field<u32>(self, 0x68); }
 
 u32 GetEventSceneId(const void* self) { return Field<u32>(self, 0x5C); }
-#endif
 
 u32 GetEventLinkRank(const void* self) { return Field<u32>(self, 0x60); }
 
@@ -159,7 +158,6 @@ u32 GetEventLinkResult(const void* self) { return Field<u32>(self, 0x5C); }
 
 u8 IsEventLinkFinished(const void* self) { return Field<u8>(self, 0x58); }
 
-#ifndef AWL_HOST
 u8 IsRoomObjectAnimationFinished(const void* self) { return Field<u8>(self, 0xA4); }
 
 u32 GetEventAnimalSex(const void* self) { return Field<u32>(self, 0xC); }
