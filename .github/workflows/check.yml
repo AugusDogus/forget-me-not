@@ -19,6 +19,11 @@ jobs:
         env:
           CXX: ${{ matrix.compiler }}
         run: uv run --locked ./tests/run.sh
+      - name: Check native source coverage and disc layouts
+        if: matrix.compiler == 'clang++'
+        run: |
+          uv run --locked python native/tools/units.py > /dev/null
+          uv run --locked python native/tools/layout.py --check
       - name: Check README code maps
         if: matrix.compiler == 'g++'
         run: |
