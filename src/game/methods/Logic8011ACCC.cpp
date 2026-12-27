@@ -33,7 +33,11 @@ u32 GetChildAthleticsInterestPercent();
 u32 GetChildMusicInterestPercent();
 u32 GetChildArtInterestPercent();
 u32 GetChildScholarshipInterestPercent();
+#ifdef AWL_HOST
+u8 ResidentAffinity(const ResidentSave* resident);
+#else
 u32 ResidentAffinity(const ResidentSave* resident);
+#endif
 ChildStats* GetChildStats(void* save);
 s32 GetSavedCatId(const void* data);
 s32 GetSavedDogId(const void* data);

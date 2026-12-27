@@ -17,6 +17,7 @@
 #include "game/RuntimeState.h"
 #include "game/SaveGame.h"
 #include "game/Scene.h"
+#include "game/ScreenEffect.h"
 #include "game/ScreenProjection.h"
 #include "game/Shortcut.h"
 #include "game/TargetEvent.h"
@@ -39,7 +40,9 @@ struct ItemMessage : FieldEvent {
 };
 
 void InitializeGame();
+struct Livestock;
 extern "C" {
+Livestock* CreateCowRecord(AnimalData*, s32, s32, s32);
 void LoadCommonFaceAnimations();
 void LoadChapterCharacterModel(s32);
 void LoadMotionSlot(s32, u8);
@@ -53,10 +56,12 @@ s32 SetActorLocation(ItemGroup59*, s32, Vec*);
 void AwlCreateRoomActors(const char*, s32);
 void AwlDestroyRoomActors();
 const MotionStep* SelectPlayerActionMotion(ActionState*, s32, s32, s32, s32, s32, u8);
+const MotionStep* SelectHorseActionMotion(ActionState*, s32, u8);
 s32 ReceivePlayerActorMessage(PlayerActor*, FieldEvent*);
 s32 ChangePlayerState(PlayerActor*, s32);
 void RefreshPlayerHeldItemModel(PlayerActor*);
 bool IsDialogueWindowActive();
+void CancelScreenFade(ScreenFade*);
 void BeginReportSession(ReportRecord*);
 void FinishReportSession(ReportRecord*);
 void SetAlarmTime(CalendarState*, u8, u8);
@@ -145,6 +150,9 @@ void checkMotions(PlayerActor& player) {
               motion(40, 1, 0, 2) == playerMotionSequences[motionActionTables.tool[5][10]] &&
               motion(34, 20, 0, 0) == playerMotionSequences[270],
           "Player motion selection used the wrong action row or held-item column");
+    check(SelectHorseActionMotion(&player.animation, 24, 0) == horseMotionSequences[34] &&
+              SelectHorseActionMotion(&player.animation, 24, 0xff) == horseMotionSequences[35],
+          "Horse motion selection used the wrong alternate column");
     s32 group = -1, rate = -1;
     ClassifyPlayerActionSkill(player.status, &group, &rate, nullptr, 27, 1087, 23, 1);
     check(group == 0 && rate == 0, "Gathering a wild plant should not award a skill rate");
@@ -334,6 +342,20 @@ void dismissDialogue() {
     check(!IsDialogueWindowActive(), "The dialogue did not close after pressing A");
 }
 
+// Exercise the bound virtual entries even in optimized builds.
+[[gnu::noinline]] void checkLivestockBell(PlayerActor& player, FieldActor80& bell) {
+    check(CreateCowRecord(&gSaveGame->animals, 1, -1, 6), "Could not add a cow to the barn");
+    ItemMessage ring(bell.id, 10, player.id), confirm(bell.id, 28, player.id);
+    check(bell.Receive(&ring) == 0 && bell.Receive(&confirm) == 0 && IsDialogueWindowActive(),
+          "Ringing the livestock bell did not open the transfer prompt");
+    dismissDialogue();
+    bell.Tick(0);
+    check(bell.state == 3 && gScreenEffects->fade.IsFading() &&
+              player.display->playback.first == playerMotionSequences[124],
+          "Accepting the livestock transfer did not play the bell motion during the fade");
+    CancelScreenFade(&gScreenEffects->fade);
+}
+
 void checkReport(PlayerActor& player) {
     auto& report = gSaveGame->report;
     auto& finds = gSaveGame->digFindBox;
@@ -451,6 +473,10 @@ void checkCommands() {
     checkMotions(player);
     checkTools(player);
     checkTargets(player);
+    {
+        FieldActor80 bell({177.25f, 0, 137.09f}, axisEast, 1.76f, 0.37f);
+        checkLivestockBell(player, bell);
+    }
     checkHarvest(player);
     checkMovement(player);
     checkReport(player);

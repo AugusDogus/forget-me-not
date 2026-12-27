@@ -1,7 +1,12 @@
 #include "game/PackedArray.h"
 
 struct ObjectFarm;
+#ifdef AWL_HOST
+struct CropSave;
+typedef CropSave FarmPlot;
+#else
 struct FarmPlot;
+#endif
 struct CropTile;
 
 struct CropGroup {
@@ -23,8 +28,13 @@ void UpdateMidCropGrowth(ObjectFarm*, u32);
 void UpdateCropGrowthAndSoil(ObjectFarm*, u32);
 u32 ConsumeCropWater(FarmPlot*, u32);
 u32 ConsumeCropFertilizer(FarmPlot*, u32);
+#ifdef AWL_HOST
+u8 GetTilledPlotDays(const FarmPlot*);
+u8 SetTilledPlotDays(FarmPlot*, u8);
+#else
 s32 GetTilledPlotDays(const FarmPlot*);
 u8 SetTilledPlotDays(FarmPlot*, s32);
+#endif
 u32 GetPackedArrayValue(const PackedArray*, u32);
 
 CropGroup* ConstructCropGroup(CropGroup* group) {

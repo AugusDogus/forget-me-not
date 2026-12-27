@@ -26,11 +26,12 @@ extern "C" {
 bool IsPointInFarm(MapWorld*, s32, const Vec*);
 #ifdef AWL_HOST
 #include "game/DialoguePrompt.h"
+bool CanInteractWithDog(const TimedMotionStates*);
 #else
 s32 TryOpenDialogueWindow(MessageWindow*, s32, s32, s32, s32, s32, s32, s32);
+s32 CanInteractWithDog(TimedMotionStates*);
 #endif
 void BeginTimedDogMotion(TimedMotionStates*, s32, u32, u32);
-s32 CanInteractWithDog(TimedMotionStates*);
 u32 NextRandomWord();
 extern const s32 lbl_80256A40[];
 extern s32 lbl_803488F8;

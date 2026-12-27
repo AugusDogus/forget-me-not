@@ -6,6 +6,7 @@
 #include "game/Item.h"
 #ifdef AWL_HOST
 #include "game/FieldEvent.h"
+#include "game/ResidentSlots.h"
 #include "game/SaveGame.h"
 #include "game/Scene.h"
 #endif
@@ -93,9 +94,9 @@ struct Save {
 extern "C" {
 #ifndef AWL_HOST
 extern Save* gSaveGame;
+extern void* gResidentManager;
 #endif
 extern void* gDialogTask;
-extern void* gResidentManager;
 s32 GetBaseToolId(s32);
 void SetActorLocation(void*, s32, Vec*);
 #ifndef AWL_HOST
@@ -108,9 +109,15 @@ void SetDialogueArgument(void*, s32, s32);
 #else
 s32 TryOpenDialogueWindow(void*, s32, s32, s32, s32, s32, s32, s32);
 #endif
+#ifdef AWL_HOST
+ResidentSlot* FindSelectedResidentModel(ResidentSlots*, s32, bool);
+const MotionStep* GetActorMotionForChapter(s32, s32);
+void PlayActorMotionSequence(ResidentSlot*, const MotionStep*);
+#else
 void* FindSelectedResidentModel(void*, s32, s32);
 s32 GetActorMotionForChapter(s32, s32);
 void PlayActorMotionSequence(void*, s32);
+#endif
 
 s32 HandleWaterSourceInteraction(States8008932C* self, StateEvent* event) {
     switch (event->kind) {
@@ -182,7 +189,11 @@ s32 OpenCalfFeedDialogue(States8008B098*) {
     return TryOpenDialogueWindow(dialogue, 1, 51, message, -1, 112, 0, 0);
 }
 
+#ifdef AWL_HOST
+static inline void SetMotion(ResidentSlot* model) {
+#else
 static inline void SetMotion(void* model) {
+#endif
     PlayActorMotionSequence(model, GetActorMotionForChapter(0, 124));
 }
 

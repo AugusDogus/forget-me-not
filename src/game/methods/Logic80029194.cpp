@@ -6,7 +6,11 @@ struct ActionState {
 };
 
 extern "C" {
+#ifdef AWL_HOST
+bool GetHorseMotionColumn(ActionState*, u8);
+#else
 s32 GetHorseMotionColumn(ActionState*, u8);
+#endif
 s32 GetDogMotionAction(ActionState*, s32);
 const MotionStep* SelectDogActionMotion(ActionState*, s32, s32);
 

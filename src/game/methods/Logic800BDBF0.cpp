@@ -100,14 +100,15 @@ void ResetAnimalMovement(void*);
 f32 GetPoultryModelHeight(s32);
 #ifdef AWL_HOST
 void PlayBirdActionMotion(AnimalModel*, s32, s32, u8, u8);
+bool IsBirdInFieldObstacles(Controller*, s32, const Vec*);
 #else
 void PlayBirdActionMotion(void*, s32, s32, s32, s32);
+s32 IsBirdInFieldObstacles(Controller*, s32, const Vec*);
 #endif
 void SetBirdModelTextureFrame(void*, s32, s32);
 #ifndef AWL_HOST
 void PlayAnimalSoundInCurrentRoom(u16, s32, const Vec*, s32, s32, s32, f32);
 #endif
-s32 IsBirdInFieldObstacles(Controller*, s32, const Vec*);
 void CreateObjectIconForRoom(void*, s32, s32, const Vec*, s32, f32, f32);
 
 void DispatchBirdCommand(Controller* self, s32 command) {

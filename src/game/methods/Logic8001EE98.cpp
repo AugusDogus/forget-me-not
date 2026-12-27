@@ -3,9 +3,15 @@
 #include "game/MapResources.h"
 #include "game/MapWorld.h"
 #include "game/VectorMath.h"
+#ifdef AWL_HOST
+#include "game/MotionActor.h"
+#include "game/RuntimeState.h"
+#endif
 
 extern "C" {
+#ifndef AWL_HOST
 extern void* gRuntimeState;
+#endif
 double atan2(double y, double x);
 u8 IsPlacementBlockedByBarnStall(MapWorld*, s32 room, const Vec* point);
 }
@@ -14,11 +20,19 @@ extern s32 groundKind;
 #include "game/MapObject.inl"
 
 static inline Vec PlayerPosition() {
+#ifdef AWL_HOST
+    return gRuntimeState->start;
+#else
     return Field<Vec>(gRuntimeState, 0x3C0);
+#endif
 }
 
 static inline Vec ActorPosition() {
+#ifdef AWL_HOST
+    return gRuntimeState->field3FC->pose.position;
+#else
     return Field<Vec>(Field<void*>(gRuntimeState, 0x3FC), 0x100);
+#endif
 }
 
 static inline bool InPlacementArea(s32 room, const Vec* point) {

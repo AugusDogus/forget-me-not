@@ -73,11 +73,12 @@ void SetActorDisplayHeldItem(ActorDisplay*, GplInstance*);
 void SetActorDisplayHeldModel(ActorDisplay*, ActorModel*);
 void UpdateCommandSlotIcon(CommandSlots*, s32 slot, s32 command);
 void SetReportResult(ReportRecord*, s32);
-s32 TryStartEventIfAllowed(EventManager*, s32, s32, s32);
 s32 PlaySoundEffect(SoundManager*, s32, s32);
 #ifdef AWL_HOST
+bool TryStartEventIfAllowed(EventManager*, s32, s32, s32);
 void ResetWaypointPath(Cast::Path*);
 #else
+s32 TryStartEventIfAllowed(EventManager*, s32, s32, s32);
 void ResetWaypointPath(WaypointPath*);
 #endif
 void MoveMapObject(MapObjectBase*, Vec*, const Vec*, const Vec*);

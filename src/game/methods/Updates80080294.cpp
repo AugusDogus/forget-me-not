@@ -97,7 +97,11 @@ s32 GetMapChangeRoom(const MapChangePointStorage*);
 void SetActorDisplayHeldModel(ActorDisplay*, ActorModel*);
 void SetEventActorItemModel(EventActor*, s32);
 void SetEventActorAttachment(EventActor*, s32, ActorModel*);
+#ifdef AWL_HOST
+bool StartDoorSwing(DoorActor*, bool, f32, f32);
+#else
 s32 StartDoorSwing(DoorActor*, bool, f32, f32);
+#endif
 void CreateWorldEffect(EffectManager*, s32, const Vec*, const Vec*, Vec*, Vec*, f32);
 f32 WrapAngleRadians(f32);
 void PlayPositionalSoundEffect(SoundSystem*, s32, const Vec*, s32, s32, s32, f32);

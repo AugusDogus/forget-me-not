@@ -11,7 +11,11 @@ CropLedger::CropLedger()
 CropLedger::~CropLedger() {}
 
 extern "C" const s32 seasonalFactor[4] = {10, 10, 10, 10};
+#ifdef AWL_HOST
+extern "C" s16 GetCropSpecies(const CropItem* crop);
+#else
 extern "C" s32 GetCropSpecies(const CropItem* crop);
+#endif
 
 extern "C" void UpdateSeasonalHybridPoints(CropLedger* self, u32 events) {
     if (events & 4) {
