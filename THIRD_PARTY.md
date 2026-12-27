@@ -60,10 +60,17 @@ of Aurora so a shared dependency checkout stays unchanged.
 
 The [controller and keyboard pictures](native/button_pictures.cpp) adapt
 [Jibolba's button artwork generator](https://github.com/AugusDogus/jibolba/blob/f82d7d34678258dcf86b76d0fd1c7e8b7a61876a/src/options/button_pictures.cpp).
+The keyboard layout and GameCube trigger handling follow
+[Jibolba's SDL input code](https://github.com/AugusDogus/jibolba/blob/f82d7d34678258dcf86b76d0fd1c7e8b7a61876a/src/shell/input.cpp).
 The [startup pipeline generator](native/tools/pipelines.py) adapts
 [Jibolba's pipeline tool](https://github.com/AugusDogus/jibolba/blob/66df166aa5522a7f8c35ac600e22b1089ba638c2/extern/pipelines.py).
-Both use the [GPL-3.0 license](LICENSE). The [draw settings](native/tools/pipelines.txt)
+These use the [GPL-3.0 license](LICENSE). The [draw settings](native/tools/pipelines.txt)
 come from this game's boot sequence and title screen.
+
+The [Android scheduler](native/android/context.h) uses
+[minicoro](https://github.com/edubart/minicoro/tree/02dad0f8b7cbb12fe6e216ae7a76db15ca55cd7b)
+(Unlicense or MIT-0) to switch stacks. The [Android build](native/android/dependencies.cmake)
+pins the same revision used by Jibolba.
 
 The [render worker patch](native/patches/aurora-idle.patch) follows
 [Jibolba's work on idle waits](https://github.com/AugusDogus/jibolba/commit/33727155ec005c03d86e016dd14212e9f1f93825).
