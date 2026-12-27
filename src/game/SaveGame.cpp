@@ -9,6 +9,9 @@ SaveGame::SaveGame()
       flag299AE(false), calfAreaActive(false), calfFeedPending(false), linkPeerId(0), claimedLinkFlags(0),
       linkPoints(0), flags(0), rumbleEnabled(false), flag29A01(true), field29A04(1), dogId(-1),
       catId(-1), pendingDishes(10), dialogueCounter(10) {
+#ifdef AWL_HOST
+    petFoodItem = NoItem;
+#endif
     for (u32 i = 0; i < 4; ++i) {
         counts[i] = 0;
     }

@@ -111,7 +111,12 @@ MotionRoute* ConstructMotionRoute(MotionRoute* self, s32 index) {
 }
 }
 
-Wind::Manager::Manager() : Singleton<Wind::Manager, &gWind>(this) {
+Wind::Manager::Manager() : Singleton<Wind::Manager, &gWind>(this)
+#ifdef AWL_HOST
+    // The diary includes interpolation state even before the first wind change.
+    , speed(), direction()
+#endif
+{
     SetWindSwayMode(&plantWindSway, SwayPeriodic);
     SetWindSwayMode(&grassWindSway, SwaySpatial);
 }

@@ -85,7 +85,11 @@ inline void ReportStock::Add(ReportStock& other) {
     }
 }
 
-DailyStatement::DailyStatement() : income(0), expenses(0), total(0) {}
+DailyStatement::DailyStatement() : income(0), expenses(0), total(0) {
+#ifdef AWL_HOST
+    ticks = 0;
+#endif
+}
 
 DailyStatement::~DailyStatement() {}
 

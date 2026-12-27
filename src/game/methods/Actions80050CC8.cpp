@@ -98,6 +98,10 @@ bool IsAnimalInBreedingOrder(const OrderList* orders, s8 slot) {
 }
 
 void OrderList::Clear() {
+#ifdef AWL_HOST
+    // The ledger transfers the whole record, including alignment gaps.
+    __builtin_memset(&data, 0, sizeof(data));
+#endif
     ClearAnimalPurchaseOrder(this);
     ClearBreedingOrder(this);
     for (s32 slot = 0; slot < 3; ++slot) {

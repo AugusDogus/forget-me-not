@@ -8,6 +8,10 @@ inline OrderList::OrderList() {
 inline OrderList::~OrderList() {}
 
 OrderSelection::OrderSelection() {
+#ifdef AWL_HOST
+    // The diary keeps the two alignment bytes after each quantity.
+    memset(slots, 0, sizeof(slots));
+#endif
     ClearOrderSelectionSlots(this);
 }
 

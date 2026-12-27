@@ -560,6 +560,10 @@ s32 UpdateEventManager(EventManager* self, u32 events) {
 
 EventFlags::EventFlags() {
     Clear();
+#ifdef AWL_HOST
+    // Later resets preserve these counters, but a new farm has no history.
+    for (u32 i = ResetCounterCount; i < CounterCount; ++i) counters[i] = 0;
+#endif
 }
 
 EventFlags::~EventFlags() {}

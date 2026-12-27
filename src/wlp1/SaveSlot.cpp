@@ -23,6 +23,8 @@ static inline void CopyHeader(const SaveDataManager* self, u8* data) {
     SaveSlot::Name* dest;
     GameClock* clock;
 #ifdef AWL_HOST
+    // The checksum includes the two alignment bytes between names and ticks.
+    memset(&header, 0, sizeof(header));
     const SavedNames* names = &gSaveGame->names;
 #else
     const SavedNames* names = reinterpret_cast<const SavedNames*>(gSaveGame + 0x11D00);

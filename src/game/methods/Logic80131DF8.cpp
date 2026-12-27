@@ -104,6 +104,10 @@ inline void AnimalOrders::Data::ClearSales() {
 }
 
 AnimalOrders::AnimalOrders() {
+#ifdef AWL_HOST
+    // Names and delivery dates share one padded record on the card.
+    memset(&data, 0, sizeof(data));
+#endif
     data.ClearPending();
     data.ClearPair();
     data.ClearSales();

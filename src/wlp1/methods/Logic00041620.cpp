@@ -39,6 +39,10 @@ s32 FinishDreamMovie(void* self) {
 extern "C" void* memset(void*, int, size_t);
 
 SaveDataManager::SaveDataManager() : buffer(NULL), cursor(NULL) {
+#ifdef AWL_HOST
+    // SetCardIcons updates only the low three bits of the banner format.
+    cardStatus.bannerFormat = 0;
+#endif
     buffer = new ("SaveDataManager.cpp", 99) u8[SaveSlot::FileSize];
     memset(buffer, 0, SaveSlot::FileSize);
     header.checksum = 0;

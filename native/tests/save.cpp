@@ -21,6 +21,8 @@
 #include <cstdlib>
 #include <cstring>
 #include <filesystem>
+#include <new>
+#include <unistd.h>
 #include <vector>
 
 void InitializeGame();
@@ -72,11 +74,16 @@ void write(MemoryCards::Manager& card, s32 offset, const u8* data, s32 size) {
 void populate(SaveGame& save) {
     InitializeFirstChapterSave();
     save.cropLedger.timer = 2;
+    save.eventFlags.counters[EventFlags::CounterCount - 1] = 42;
+    save.childStats.entries[5].previousAbility = 345;
+    save.ledger.days[9].ticks = 2468;
     TickCropLedgerCooldown(&save.cropLedger, MinuteEvent);
     assert(save.cropLedger.timer == 1);
     assert(save.cropLedger.species.Size() == sizeof(save.cropLedger.species.storage));
     gWind->SetSpeed(2);
     gWind->SetDirection(7);
+    assert(!gWind->speed.begin && !gWind->speed.end);
+    assert(!gWind->direction.begin && !gWind->direction.end && !gWind->direction.turn);
     auto& cow = *static_cast<Livestock*>(save.animals.livestock[0].Record());
     cow.birthday.ticks = 654321;
     cow.calving.ticks = 123456;
@@ -121,6 +128,7 @@ void writeSlots(MemoryCards::Manager& card, SaveDataManager& file, SaveGame& sav
     assert(MeasureSaveSlotSize(&file) > measured); // Animal records vary by species.
     assert(SaveSlot::TransferSize(&file) == 20 * SaveSlot::BlockSize);
     assert(InitializeEmptySaveFile(&file) && AreSaveSlotsEmpty(&file));
+    assert(file.cardStatus.bannerFormat == 5);
     wait(card, CreateMemoryCardFileAsync(&card, 0, filename, SaveSlot::FileSize, nullptr));
     MarkCreatedCardFileOpen(&card, 0);
     write(card, 0, file.buffer, SaveSlot::FileSize);
@@ -162,6 +170,9 @@ void checkSlot(SaveDataManager& file, SaveGame& restored, int i, s32 used) {
     assert(quantities.Get(Stock::Count - 1) == 1023);
     assert(quantities.storage[sizeof(quantities.storage) - 1] == 0x03);
     assert(restored.report.total == 82 && restored.crops[209].seed == 271);
+    assert(restored.eventFlags.counters[EventFlags::CounterCount - 1] == 42);
+    assert(restored.childStats.entries[5].previousAbility == 345);
+    assert(restored.ledger.days[9].ticks == 2468);
     assert(restored.cropLedger.timer == 1 && restored.recordPlayer.recordIndex == (i == 0 ? 3 : -1));
     assert(gWind->speed.target == 2 && gWind->direction.target == 7);
     assert(restored.savedFlags[63].value == -2 && restored.shelf.Quantity(FirstSeed) == 2);
@@ -194,6 +205,29 @@ void checkSlot(SaveDataManager& file, SaveGame& restored, int i, s32 used) {
     assert(next && next->id == 15 && next->room == 8 && next->expiry.ticks == 0xffffffff);
     assert(drop && drop->id == 12 && drop->room == 5 && drop->position.z == 30);
     assert(!GetMapItemRecord(&items, 2) && !GetMapDropRecord(&items, 1));
+}
+
+// A new diary must not inherit data from an earlier occupant of the heap.
+std::vector<u8> freshSlot(u8 fill) {
+    alignas(SaveGame) std::byte storage[sizeof(SaveGame)];
+    std::memset(storage, fill, sizeof(storage));
+    auto* save = ::new (storage) SaveGame;
+    // Hold time and randomized grass and pet values constant between runs.
+    save->seed = 123;
+    for (auto& patch : save->grass) patch.growth = 1;
+    save->pet.limit = 12;
+    save->pet.variant = 1;
+    save->dogMotion.hourLimit = 12;
+    save->dogMotion.delay = 2;
+    save->dogMotion.interval = 5;
+    save->dogMotion.choice = 1;
+    SaveDataManager file;
+    assert(InitializeEmptySaveFile(&file));
+    assert(SerializeSaveSlot(&file, 0));
+    const auto* data = GetSaveSlotBuffer(&file, 0);
+    std::vector<u8> slot(data, data + SaveSlot::TransferSize(&file));
+    save->~SaveGame();
+    return slot;
 }
 
 void checkBarnStalls() {
@@ -294,5 +328,6 @@ int main(int argc, char** argv) {
     }
     checkBarnStalls();
     checkInvalidRecords(bytes, used);
+    assert(freshSlot(0x55) == freshSlot(0xaa));
     gDayTimer = nullptr;
 }
