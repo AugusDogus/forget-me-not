@@ -5,11 +5,11 @@
 #include "sdk/os.h"
 
 #include <SDL3/SDL_error.h>
-#include <math.h>
 
 #include <algorithm>
 #include <array>
 #include <atomic>
+#include <cmath>
 #include <cstdio>
 #include <cstring>
 #include <optional>
