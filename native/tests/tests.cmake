@@ -81,8 +81,8 @@ endif()
 foreach(name disc dvd particles)
     awl_test(${name} DISC)
 endforeach()
-foreach(name act anm boot choice cooking event_actors event_flags farm_orders files fishing formats gpl lighting map_items
-             map_objects musyx_effects musyx_game number_picker object_tree pets player_commands preload resident_actors routes
+foreach(name act anm boot choice cooking disc_stream event_actors event_flags farm_orders files fishing formats gpl lighting map_items
+             map_objects musyx_effects musyx_game musyx_streams number_picker object_tree pets player_commands preload resident_actors routes
              rucksack script shortcut skn slot_display tam wild_plants)
     awl_test(${name} GAME DISC)
 endforeach()

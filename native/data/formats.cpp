@@ -62,9 +62,29 @@ Buffer compressed(Bytes data) {
     return image;
 }
 
+Buffer streamHeader(Bytes data) {
+    static_assert(sizeof(StreamHeader) == Layout<StreamHeader>::size);
+    static_assert(sizeof(StreamInfo) == Layout<DspHeader>::size);
+    const auto header = record<StreamHeader>(data);
+    if ((header.count != 2 && header.count != 4) || header.blockSize != 0x4000 ||
+        data.size() != sizeof(header) + header.count * sizeof(StreamInfo))
+        throw std::runtime_error("Invalid IDSP channel count, block size or header length");
+    Buffer image(data.size());
+    write(image, 0, header);
+    for (int i = 0; i < header.count; ++i) {
+        const auto at = sizeof(header) + i * sizeof(StreamInfo);
+        const auto track = record<DspHeader>(data, at);
+        if (!track.samples || track.rate != 48000 || track.format || track.loop ||
+            track.pan > 128 || track.nibbles != track.samples + 2 * ((u64(track.samples) + 13) / 14))
+            throw std::runtime_error("Invalid IDSP channel " + std::to_string(i));
+        write(image, at, track);
+    }
+    return image;
+}
+
 // The FST stores offsets, not pointers. Rebuild payloads in entry order so
 // ARCInitHandle and ArchiveManager::Contains can still use the native image.
-Buffer archive(Bytes data, unsigned depth) {
+Buffer archive(Bytes data, unsigned depth, bool streamHeaders) {
     static_assert(Layout<ARCHeader>::size == sizeof(ARCHeader));
     static_assert(Layout<ARCEntry>::size == sizeof(ARCEntry));
     const auto header = record<ARCHeader>(data);
@@ -108,7 +128,8 @@ Buffer archive(Bytes data, unsigned depth) {
             auto payload = slice(data, entry.parentOrPosition, entry.nextOrLength);
             end = std::size_t(entry.parentOrPosition) + entry.nextOrLength;
             const std::string_view child(reinterpret_cast<const char*>(names.data() + name));
-            auto converted = convertResource(payload, child, depth + 1);
+            // All entries in StreamHeader.arc have the same anonymous name.
+            auto converted = streamHeaders ? streamHeader(payload) : convertResource(payload, child, depth + 1);
             if (converted) payload = *converted;
             const auto position = (image.size() + 31) & ~std::size_t(31);
             if (position + payload.size() > std::numeric_limits<u32>::max()) {
@@ -138,7 +159,7 @@ std::optional<Buffer> convertResource(Bytes data, std::string_view path, unsigne
     if (hasExtension(path, ".sb")) return convertScript(data);
     if (data.size() < 4) return std::nullopt;
     switch (be32(data, 0)) {
-    case 0x55aa382d: return archive(data, depth);
+    case 0x55aa382d: return archive(data, depth, hasExtension(path, "streamheader.arc"));
     case 0x434c5a00: return compressed(data);
     case 0xc1c7c3c6: return convertAgc(data);
     case 0x0020af30: return convertTpl(data);

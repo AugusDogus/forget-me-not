@@ -5,6 +5,7 @@ set(musyx_units
     hardware hw_aramdma hw_dspctrl hw_memory hw_volconv
     hw_pc hw_pc_assets hw_pc_decode hw_pc_output hw_pc_rate hw_pc_samples
     hw_pc_sdl hw_pc_song hw_pc_vsample
+    StdReverb/reverb StdReverb/reverb_fx
     s_data seq seq_api snd3d snd_init snd_math snd_midictrl snd_service snd_synthapi stream
     synth synth_ac synth_adsr synth_dbtab synth_vsamples synthdata synthmacros synthvoice)
 list(TRANSFORM musyx_units PREPEND "${musyx}/src/musyx/runtime/")

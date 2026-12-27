@@ -16,6 +16,9 @@ u32 GetGameTimeMinute(const GameTime*);
 extern GameClock* gClockAlias;
 s32 FindChildDialogueActorIndex(s32 actor);
 bool RequestDiscStreamPlayback(DiscStream*, const char*, u32, u32, const char*, u32, u32);
+#ifdef AWL_HOST
+DiscStream* GetEventDiscStream(SoundManager*);
+#endif
 extern const StreamBlocks lbl_802545B8[];
 extern const char* discStreamFiles[];
 
@@ -75,9 +78,16 @@ bool MatchesEventHourWindow(u32 startHour, u32 duration) {
 }
 
 bool RequestDiscStreamByIndex(SoundManager* manager, s32 index) {
+#ifdef AWL_HOST
+    if (!manager || index < 0 || index >= 24) return false;
+#endif
     const char* file = discStreamFiles[index];
     const StreamBlocks& blocks = lbl_802545B8[index];
+#ifdef AWL_HOST
+    DiscStream* stream = GetEventDiscStream(manager);
+#else
     DiscStream* stream = &Field<DiscStream>(manager, 0x80);
+#endif
     return RequestDiscStreamPlayback(stream, file, blocks.firstLength << 15, blocks.firstOffset << 15,
                                      file, blocks.secondLength << 15, blocks.secondOffset << 15);
 }

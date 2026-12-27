@@ -134,7 +134,7 @@ void checkStreams(TaskManager* tasks, SoundManager* sound) {
     for (int attempt = 0; attempt < 9; ++attempt) {
         const auto before = awl::musyx::stats().streams;
         u32 output{};
-        check(PlaySoundStream(sound, 0, 2048, &output, nullptr) == -1 &&
+        check(PlaySoundStream(sound, 0, 0x8000, &output, nullptr) == -1 &&
                   output == awl::musyx::invalidId && awl::musyx::stats().streams > before,
               "The silent SDK did not reject a stream channel cleanly");
         auto* group = FindNextStreamGroupByName(sound->voices, name, nullptr);

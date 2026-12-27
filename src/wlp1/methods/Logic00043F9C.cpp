@@ -1,5 +1,8 @@
 #include "dolphin/thread.h"
 #include "wlp1/MoviePlayer.h"
+#ifdef AWL_HOST
+#include "sdk/thp.h"
+#endif
 
 extern "C" {
 extern MovieDmaBuffer movieDmaBuffers[2];
@@ -79,6 +82,25 @@ static inline u16 NextMovieVolume() {
     }
     return movieVolumeTable[static_cast<s32>(moviePlayer.volume)];
 }
+
+#ifdef AWL_HOST
+// The host queues one PCM block at the same retrace as its video frame.
+// The sink consumes the block before it goes back to the decoder.
+extern "C" BOOL AwlPlayMovieAudioFrame(s32 frame) {
+    MovieAudioBuffer* audio = PopDecodedMovieAudioBuffer(0);
+    if (!audio || audio->number != frame) return FALSE;
+    for (u32 i = 0; i < audio->samples; ++i) {
+        const u16 gain = NextMovieVolume();
+        audio->data[i * 2] = (gain * audio->data[i * 2]) >> 15;
+        audio->data[i * 2 + 1] = (gain * audio->data[i * 2 + 1]) >> 15;
+    }
+    THPSubmitAudio(audio->data, audio->samples, moviePlayer.audio.frequency);
+    moviePlayer.audioSamples += audio->samples;
+    ++moviePlayer.audioFrame;
+    PushFreeMovieAudioBuffer(audio);
+    return TRUE;
+}
+#endif
 
 static inline void ConsumeMovieSamples(s16* cursor, u32 count) {
     moviePlayer.playing->samples -= count;

@@ -3,6 +3,9 @@
 #include "game/Frame.h"
 #include "game/Memory.h"
 #include "game/ResourceArchive.h"
+#ifdef AWL_HOST
+#include "game/SoundStream.h"
+#endif
 #include "game/Task.h"
 
 extern "C" {
@@ -331,6 +334,9 @@ s32 SoundManager::BeginUpdate(u32 events) {
 struct SequenceInfo {
     u16 sequence;
     u16 group;
+#ifdef AWL_HOST
+    u32 bytes;
+#endif
     void* data;
 };
 
@@ -363,11 +369,18 @@ struct AudioGroup;
 extern "C" {
 bool FindLoadedSong(SoundArchives*, u16, SequenceInfo*);
 SequenceVoice* CreateSequenceVoice(SoundControl*, SequenceInfo*, u32*);
+#ifdef AWL_HOST
+bool StartSongSequence(SequenceVoice*, u32);
+#else
 bool StartSongSequence(SequenceVoice*);
+#endif
 const char* GetSoundStreamPrefix(s32);
 AudioGroup* CreateAudioStreamGroup(SoundControl*, const char*, const StreamHeader*, u32*);
 void AllocateStreamChannels(AudioGroup*, s32, void**);
 bool StartStreamChannels(AudioGroup*);
+#ifdef AWL_HOST
+bool StopStreamChannels(AudioGroup*);
+#endif
 s32 GetFirstStreamId(AudioGroup*);
 
 s32 PlaySoundSequenceWithVolume(SoundManager* self, u16 song, s32 volume, u8 active, u32* output) {
@@ -392,19 +405,41 @@ s32 PlaySoundSequenceWithVolume(SoundManager* self, u16 song, s32 volume, u8 act
         voice->count = 64;
         voice->levels = levels;
     }
+#ifdef AWL_HOST
+    StartSongSequence(voice, info.bytes);
+#else
     StartSongSequence(voice);
+#endif
     return voice->id;
 }
 
 s32 StartBufferedSoundStream(SoundManager* self, s32 index, s32 size, s32, u32* output, void** buffers) {
+#ifdef AWL_HOST
+    if (output) *output = 0xFFFFFFFF;
+    const char* name = GetSoundStreamPrefix(index);
+    ARCHandle* handle = self->archive.Handle();
+    if (!name || !handle || index + 1 >= handle->entryNum) return -1;
+    const StreamHeader* header = static_cast<const StreamHeader*>(self->archive.At(index + 1));
+    if (!header || size != 2 * header->blockSize) return -1;
+    AudioGroup* group = CreateAudioStreamGroup(self->voices, name, header, output);
+#else
     AudioGroup* group =
         CreateAudioStreamGroup(self->voices, GetSoundStreamPrefix(index),
                     static_cast<const StreamHeader*>(self->archive.At(index + 1)), output);
+#endif
     if (!group) {
         return -1;
     }
     AllocateStreamChannels(group, size, buffers);
+#ifdef AWL_HOST
+    if (!StartStreamChannels(group)) {
+        StopStreamChannels(group);
+        if (output) *output = 0xFFFFFFFF;
+        return -1;
+    }
+#else
     StartStreamChannels(group);
+#endif
     return GetFirstStreamId(group);
 }
 

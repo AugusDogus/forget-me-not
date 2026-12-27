@@ -18,6 +18,7 @@ RECORDS = {
                    "GplDisplay", "GplCommand"),
     "game/Animation.h": ("AnimationClip", "AnimationSection"),
     "game/Skeleton.h": ("Skeleton", "SkeletonBone"),
+    "game/SoundStream.h": ("StreamHeader", "DspHeader"),
     "charPipeline/SKNControl.h": ("SKNFile", "SKN1List", "SKN2List", "SKNAccList"),
 }
 

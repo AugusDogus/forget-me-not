@@ -1,6 +1,7 @@
 #ifdef AWL_HOST
 #include "game/ConsoleMovie.h"
 #include "game/ScreenFade.h"
+#include "wlp1/MoviePlayer.h"
 #else
 #include "game/Field.h"
 #endif
@@ -23,6 +24,7 @@ extern TaskManager* gTasksAlias;
 
 s32 UpdateConsoleMovie(Movie* movie, u32) {
     TaskManager* tasks = gTasksAlias;
+    if (movie->state < 5 && GetMoviePlayerState() == MoviePlayer::Error) movie->state = 5;
     if ((u8)DispatchConsoleMovieState(movie, movie->state)) {
         RegisterDrawTask(static_cast<DrawQueue*>(tasks), static_cast<DrawTask*>(movie), 0xC002);
 #else

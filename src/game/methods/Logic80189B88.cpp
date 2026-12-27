@@ -80,6 +80,9 @@ void ResetSoundAuxBuses(SoundStudio* studios) {
 
 bool SetStudioReverb(SoundStudio* studios, u8 index, s32 bus, f32 time, f32 preDelay, f32 damping,
                  f32 coloration, f32 crosstalk, f32 mix) {
+#ifdef AWL_HOST
+    if (!studios || bus < 0) return false;
+#endif
     SoundEffect* effect;
     if (index < 1U && bus < 2) {
         effect = &studios[index].buses[bus];
@@ -92,7 +95,11 @@ bool SetStudioReverb(SoundStudio* studios, u8 index, s32 bus, f32 time, f32 preD
         sndSetAuxProcessingCallbacks(index, GetSoundAuxCallback(&studio->buses[0]), studio->buses[0].data,
                                      0xFF, 0, GetSoundAuxCallback(&studio->buses[1]), studio->buses[1].data,
                                      0xFF, 0);
+#ifdef AWL_HOST
+        return effect->mode == 1;
+#else
         return true;
+#endif
     }
     return false;
 }
@@ -129,7 +136,11 @@ void InitSoundArchivePools() {
 
 u32 sndFXStartEx(u16, u8, u8, u8);
 u8 sndFXKeyOff(u32);
+#ifdef AWL_HOST
+u32 sndSeqPlayEx(u16, u16, void*, void*, u8, u32);
+#else
 u32 sndSeqPlayEx(u16, u16, void*, void*, u8);
+#endif
 void sndStreamMixParameterEx(u32, u8, u8, u8, u8, u8);
 
 bool StartSoundEffectVoice(void* self, u8 volume, u8 pan, u8 studio) {
@@ -157,13 +168,22 @@ u8 ReleaseSoundEffectVoice(void* self) {
     return stopped;
 }
 
+#ifdef AWL_HOST
+bool StartSongSequence(u8* self, u32 bytes) {
+#else
 bool StartSongSequence(u8* self) {
+#endif
     using namespace SoundVoiceLayout;
     if (Field<u32>(self, Id) != 0xFFFFFFFF) {
         return false;
     }
+#ifdef AWL_HOST
+    u32 sequence = sndSeqPlayEx(Field<u16>(self, Effect), Field<u16>(self, Song),
+                                Field<void*>(self, Data), self + Parameters, 0, bytes);
+#else
     u32 sequence = sndSeqPlayEx(Field<u16>(self, Effect), Field<u16>(self, Song),
                                 Field<void*>(self, Data), self + Parameters, 0);
+#endif
     Field<u32>(self, Id) = sequence;
     *Field<u32*>(self, Output) = sequence;
     return Field<u32>(self, Id) != 0xFFFFFFFF;

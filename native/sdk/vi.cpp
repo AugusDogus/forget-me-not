@@ -1,10 +1,12 @@
 #include "sdk/vi.h"
 
 #include "dolphin/gx/GXStruct.h"
+#include "sdk/ai.h"
 #include "sdk/aram.h"
 #include "sdk/card.h"
 #include "sdk/dvd.h"
 #include "sdk/gx.h"
+#include "sdk/musyx.h"
 #include "sdk/os.h"
 
 #include <utility>
@@ -39,6 +41,8 @@ void retrace() {
     aram::pump();
     card::pump();
     dvd::pump();
+    ai::retrace();
+    musyx::pump();
     if (before) before(frame.retraces);
     shown = flushed;
     if (std::exchange(pendingFlip, false) && shown.buffer) {

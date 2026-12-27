@@ -75,8 +75,26 @@ Dream::Dream() {
     PrepareConsoleMovie(this, path, MoviePlayer::Loop);
 }
 
+#ifdef AWL_HOST
+static bool PrepareMovie(Movie* movie, const char* path, s32 loop) {
+    if (!InitializeMoviePlayer(2)) return false;
+    SetMovieReadWaitCallback(CheckMovieDvdErrors);
+    if (!OpenMovieFile(path, FALSE) && !OpenMovieFile(lbl_2_data_41D8, FALSE)) return false;
+    movie->buffer = new ("ConsoleMovie.cpp", 126) u8[CalculateMovieBufferSize()];
+    return SetMovieBuffer(movie->buffer) && PrepareMoviePlayback(0, loop, 0);
+}
+#endif
+
 extern "C" void PrepareConsoleMovie(Movie* movie, const char* path, s32 loop) {
     ReleaseConsoleMovie(movie);
+#ifdef AWL_HOST
+    if (!PrepareMovie(movie, path, loop)) {
+        // Leave through the normal fade instead of polling a stopped movie.
+        ReleaseConsoleMovie(movie);
+        movie->state = 5;
+        return;
+    }
+#else
     InitializeMoviePlayer(2);
     SetMovieReadWaitCallback(CheckMovieDvdErrors);
     if (!OpenMovieFile(path, FALSE)) {
@@ -85,6 +103,7 @@ extern "C" void PrepareConsoleMovie(Movie* movie, const char* path, s32 loop) {
     movie->buffer = new ("ConsoleMovie.cpp", 126) u8[CalculateMovieBufferSize()];
     SetMovieBuffer(movie->buffer);
     PrepareMoviePlayback(0, loop, 0);
+#endif
     MovieVideoInfo info;
     GetMovieVideoInfo(&info);
     movie->x = (movie->renderMode.fbWidth - static_cast<s32>(info.width)) / 2;

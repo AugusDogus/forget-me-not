@@ -9,6 +9,7 @@
 #include "game/Collision.h"
 #include "game/Gpl.h"
 #include "game/Skeleton.h"
+#include "game/SoundStream.h"
 
 #include <cstring>
 #include <type_traits>

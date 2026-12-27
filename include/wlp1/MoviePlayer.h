@@ -65,6 +65,9 @@ struct MovieAudioBuffer {
     s16* data;
     s16* cursor;
     u32 samples;
+#ifdef AWL_HOST
+    s32 number;
+#endif
 };
 
 struct MoviePlayer {
@@ -109,6 +112,10 @@ struct MoviePlayer {
     MovieReadBuffer reads[ReadBufferCount];
     MovieFrame frames[VideoBufferCount];
     MovieAudioBuffer buffers[AudioBufferCount];
+#ifdef AWL_HOST
+    u64 audioSamples;
+    BOOL audioError;
+#endif
 };
 
 const u32 MovieDmaSamples = 160;
@@ -125,6 +132,8 @@ extern BOOL movieInitialized;
 extern MovieReadWaitCallback movieReadWaitCallback;
 #ifdef AWL_HOST
 BOOL AwlReadMovieFrameHeader(u8* data, u32 size);
+void AwlCancelMovieThreads();
+BOOL AwlPlayMovieAudioFrame(s32 frame);
 #endif
 
 extern BOOL movieReadThreadCreated;

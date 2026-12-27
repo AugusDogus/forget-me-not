@@ -2,6 +2,7 @@
 #include "game/DvdErrorScreen.h"
 #include "game/LoadQueue.h"
 #include "game/Memory.h"
+#include "game/RecordPlayer.h"
 #include "game/SoundPlayback.h"
 #include "game/Task.h"
 #include "sdk/boot.h"
@@ -14,6 +15,10 @@
 
 extern "C" {
 s32 PlayPositionalSoundEffect(SoundManager*, u16, const Vec*, u8, u8, u32*, f32);
+s32 PlaySoundSequenceWithVolume(SoundManager*, u16, s32, u8, u32*);
+bool SetStudioReverb(void*, u8, s32, f32, f32, f32, f32, f32, f32);
+bool LoadSelectedRecordArchive(RecordPlayer*);
+u16 GetSelectedRecordSong(const RecordPlayer*);
 s32 PushSoundArchiveGroup(void*, u16, void*);
 u16 PopSoundArchiveGroup(void*);
 }
@@ -59,6 +64,27 @@ Energy positional(TaskManager* tasks, SoundManager* sound, f32 x) {
     check(voice == awl::musyx::invalidId, "The sound manager did not release the emitter");
     return result;
 }
+
+void checkRecordSwaps(TaskManager* tasks, SoundManager* sound) {
+    // The record player reuses one archive buffer. Only inspect handles here,
+    // without advancing the offline mixer.
+    RecordPlayerSelection selection;
+    RecordPlayer player{};
+    ConstructRecordPlayer(&player, &selection);
+    u32 handle = awl::musyx::invalidId;
+    for (int i = 0; i < 12; ++i) {
+        selection.recordIndex = i;
+        check(LoadSelectedRecordArchive(&player), "Could not replace the record archive");
+        update(tasks);
+        check(handle == awl::musyx::invalidId, "The previous record survived an archive change");
+        check(PlaySoundSequence(sound, GetSelectedRecordSong(&player), 0, &handle) != -1 &&
+                  sndSeqGetValid(handle), "The current record was unavailable");
+        sndSeqPause(handle);
+    }
+    DestroyRecordPlayer(&player, 0);
+    update(tasks);
+    check(handle == awl::musyx::invalidId, "The record player left a live sequence");
+}
 } // namespace
 
 int main(int argc, char** argv) {
@@ -74,6 +100,11 @@ int main(int argc, char** argv) {
     auto* sound = AwlCreateSoundManager("test", 2);
     void* archives = AwlGetSoundArchives(sound);
     check(awl::musyx::stats().output == awl::musyx::Output::Offline, "Offline mixer initialization failed");
+    auto* studio = AwlGetSoundStudio(sound);
+    check(!SetStudioReverb(studio, 0, -1, 1.5f, 0, 0.5f, 0.5f, 0, 0.8f) &&
+              !SetStudioReverb(studio, 0, 0, 0, 0, 0.5f, 0.5f, 0, 0.8f) &&
+              SetStudioReverb(studio, 0, 0, 1.5f, 0, 0.5f, 0.5f, 0, 0.8f),
+          "The game could not reject an invalid bus or replace a failed reverb");
     using awl::musyx::invalidId;
     check(sndFXStartEx(1, 127, 64, 0) == invalidId, "An unloaded effect created a voice");
     check(PushSoundArchiveGroup(archives, 21, nullptr), "Cannot load the common effects");
@@ -104,10 +135,16 @@ int main(int argc, char** argv) {
     // The title's song and effects are separate groups in one archive.
     check(PushSoundArchiveGroup(archives, 41, nullptr) && PushSoundArchiveGroup(archives, 36, nullptr),
           "Cannot load both title groups");
-    const auto cue = PlaySoundSequence(sound, 0x1d, 127, nullptr);
+    check(PlaySoundSequenceWithVolume(sound, 0x1d, 32, 0, nullptr) == -1,
+          "An out-of-range track volume group reached the sequencer");
+    update(tasks);
+    // Inspect its handle without rendering the disc sequence.
+    const auto cue = PlaySoundSequence(sound, 0x1d, 0, nullptr);
+    check(cue != -1 && sndSeqGetValid(cue), "The loaded sequence did not get a handle");
+    sndSeqPause(cue);
     const auto silent = mix(20);
-    check(cue != -1 && sndSeqGetValid(cue) && !silent.left && !silent.right,
-          "A silent cue must be visible to scripts without reaching the effects mixer");
+    check(sndSeqGetValid(cue) && !silent.left && !silent.right,
+          "A paused sequence must be silent and remain visible to scripts");
     check(PlaySoundEffect(sound, 168, &voice) != -1 && mix(10).left, "Missing title effect");
     check(PopSoundArchiveGroup(archives) == 36 && sndFXCheck(voice) == invalidId &&
               sndFXStartEx(168, 127, 64, 0) == invalidId, "Popping the title effects left a live voice");
@@ -125,5 +162,6 @@ int main(int argc, char** argv) {
     update(tasks);
     check(voice == invalidId && PopSoundArchiveGroup(archives) == 21 && !awl::musyx::stats().groups,
           "The effect stack or voice pool stayed occupied");
+    checkRecordSwaps(tasks, sound);
     sndQuit();
 }

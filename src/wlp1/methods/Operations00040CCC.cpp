@@ -72,6 +72,9 @@ extern s32 lbl_2_bss_FF0; // movieAudioMode
 extern BOOL movieReadPending;
 
 BOOL InitializeMoviePlayer(s32 audioMode) {
+#ifdef AWL_HOST
+    if (moviePlayer.open) return FALSE;
+#endif
     memset(&moviePlayer, 0, sizeof(moviePlayer));
     LCEnable();
     OSInitMessageQueue(&usedFrameQueue, lbl_2_bss_AC4, MoviePlayer::VideoBufferCount);

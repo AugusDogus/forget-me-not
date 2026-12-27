@@ -84,6 +84,23 @@ void archives(const Disc& disc) {
               font->Entry(0)->image->height == 648, "Preload font atlas did not unpack");
     auto* water = static_cast<TexturePalette*>(member(preload, "mapwater-bump.tpl"))->Unpack();
     check(water->Count() && water->Entry(0)->image->data, "Later ARC offsets did not follow expanded TPLs");
+    auto streams = load(disc, "sound/StreamHeader.arc");
+    ARCHandle arc{};
+    check(ARCInitHandle(streams.data(), &arc) && arc.entryNum == 7, "Missing stream headers");
+    for (int i = 1; i < 7; ++i) {
+        ARCFileInfo file{};
+        check(ARCFastOpen(&arc, i, &file), "Missing indexed stream header");
+        const auto* header = static_cast<const StreamHeader*>(ARCGetStartAddrInMem(&file));
+        const auto raw = disc.entry("sound/StreamHeader.arc", i);
+        check(header->count == (i == 6 ? 4 : 2) && header->blockSize == 16384, "Wrong IDSP block layout");
+        for (int channel = 0; channel < header->count; ++channel) {
+            const auto& track = header->tracks[channel];
+            const auto at = 64 + channel * 96;
+            check(track.rate == 48000 && track.samples == awl::be32(raw, at) &&
+                      u16(track.coefficients[1][1]) == awl::be16(raw, at + 34) &&
+                      track.pan == (i == 6 ? 64 : channel * 128), "Wrong DSP word order or channel pan");
+        }
+    }
 }
 
 void collision(const Disc& disc) {
@@ -140,6 +157,9 @@ void malformed(const Disc& disc) {
     reject("card_icon.tpl", 36 + 8); // Color data outside the file.
     reject("Message.arc", 32 + 12 + 4); // Invalid first member position.
     reject("Message.arc!string.mes", 8); // Invalid first string offset.
+    const auto stream = awl::be32(disc.file("sound/StreamHeader.arc"), 32 + 12 + 4);
+    reject("sound/StreamHeader.arc", stream + 6); // Channel count outside the entry.
+    reject("sound/StreamHeader.arc", stream + 64 + 8); // Invalid DSP sample rate.
     reject("preload.arc.clz", 16); // Backreference before the first output byte.
     reject("jimen-move.col", 20); // First child outside the quadtree.
     reject("jimen-move.col", 228328 + 52 + 2); // Invalid vertex in a field triangle.

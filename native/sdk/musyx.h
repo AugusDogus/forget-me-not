@@ -1,6 +1,7 @@
 #pragma once
 
 #include "dolphin/types.h"
+#include "game/HighQualityReverb.h"
 
 #include <span>
 
@@ -23,12 +24,14 @@ struct Stats {
 Stats stats();
 void configure(Output output);
 bool render(std::span<s16> stereo);
+void pump();
 
 } // namespace awl::musyx
 
-struct SND_AUX_INFO;
+struct SND_AUX_INFO {
+    std::span<s32, 160> left, right, surround;
+};
 struct SoundHooks;
-struct HighQualityReverb;
 using SndAuxCallback = void (*)(u8, SND_AUX_INFO*, void*);
 using SndUploadCallback = void* (*)(u32, u32);
 using SndRefillCallback = u32 (*)(void*, u32, void*, u32, uaddr);
@@ -54,7 +57,7 @@ u32 sndFXStartEx(u16, u8, u8, u8);
 u32 sndFXCheck(u32);
 u8 sndFXKeyOff(u32);
 u8 sndFXCtrl(u32, u8, u8);
-u32 sndSeqPlayEx(u16, u16, void*, void*, u8);
+u32 sndSeqPlayEx(u16 group, u16 song, void* data, void* parameters, u8 studio, u32 bytes);
 u8 sndSeqGetValid(u32);
 void sndSeqStop(u32);
 void sndSeqPause(u32);

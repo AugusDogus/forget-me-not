@@ -328,10 +328,17 @@ void PopEventSoundGroup(void*);
 void GetEventSoundGroupPath(void*, u16, char*);
 s32 ReadEventDvdFile(DvdFile*, void*);
 u8 LoadEventSoundGroup(void*, u16, void*);
+#ifdef AWL_HOST
+s32 PlaySoundEffect(void*, u16, u32*);
+s32 PlaySoundSequence(void*, u16, u8, u32*);
+s32 PlaySoundSequenceWithVolume(void*, u16, s32, u8, u32*);
+s32 PlaySoundStream(void*, s32, s32, u32*, void**);
+#else
 u32 PlaySoundEffect(void*, u16, u32);
 u32 PlaySoundSequence(void*, u16, u8, u32);
 u32 PlaySoundSequenceWithVolume(void*, u16, s32, u8, u32);
 u32 PlaySoundStream(void*, s32, u32, u32, u32);
+#endif
 bool RequestDiscStreamByIndex(void*, s32);
 void* GetEventDiscStream(void*);
 void SetDiscStreamVolume(void*, u8, s32);

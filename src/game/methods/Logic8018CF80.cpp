@@ -1,4 +1,5 @@
 #include "game/Memory.h"
+#include "game/SoundStream.h"
 #ifdef AWL_HOST
 #include "game/List.h"
 #endif
@@ -19,20 +20,6 @@ void DetachStreamGroupNode(void*);
 void AwlSetMonoStreamPan(void*, u8);
 #endif
 }
-
-struct StreamInfo {
-    u8 header[0x4A];
-    u8 pan;
-    u8 tail[0x15];
-};
-
-struct StreamHeader {
-    u8 data[6];
-    s16 count;
-
-    u8 reserved[0x38];
-    StreamInfo tracks[];
-};
 
 struct AudioGroup;
 
@@ -132,16 +119,9 @@ struct AudioGroup : GroupLink, StreamList {
     AudioGroup(const char* file, const StreamHeader* header, u32* output)
         : GroupLink(this), name(file), type(4) {
         char* path = FormatSoundStreamPath(file, 4);
-#ifdef AWL_HOST
-        const s16 count = __builtin_bswap16(header->count);
-        for (s16 i = 0; i < count; ++i) {
-            AudioStream* track = new ("SoundControlManager.cpp", 368)
-                AudioStream(path, this, &header->tracks[i], count, i, output);
-#else
         for (s16 i = 0; i < header->count; ++i) {
             AudioStream* track = new ("SoundControlManager.cpp", 368)
                 AudioStream(path, this, &header->tracks[i], header->count, i, output);
-#endif
             output = NULL;
             if (track) {
                 track->SetPan(header->tracks[i].pan);
@@ -162,8 +142,7 @@ extern "C" AudioGroup* CreateAudioStreamGroup(u8* self, const char* name, const 
 #ifdef AWL_HOST
     // Reject a partial group before committing any of the shared channel slots.
     if (output) *output = 0xFFFFFFFF;
-    if (!header || !header->count ||
-        __builtin_bswap16(header->count) > CountFreeRingBufferSlots(lbl_8031571C)) {
+    if (!header || header->count <= 0 || header->count > CountFreeRingBufferSlots(lbl_8031571C)) {
         return NULL;
     }
 #endif

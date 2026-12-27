@@ -3,6 +3,9 @@
 #include "game/Field.h"
 #include "wlp1/MoviePlayer.h"
 #include "wlp1/SaveSlot.h"
+#ifdef AWL_HOST
+#include "sdk/thp.h"
+#endif
 
 extern "C" {
 MovieDmaCallback AIRegisterDMACallback(MovieDmaCallback);
@@ -33,6 +36,11 @@ void StoreSaveFileChecksum(SaveDataManager* file) {
 }
 
 void ShutdownMoviePlayer() {
+#ifdef AWL_HOST
+    if (!movieInitialized) return;
+    StopMoviePlayback();
+    CloseMovieFile();
+#endif
     LCDisable();
     BOOL interrupts = OSDisableInterrupts();
     if (lbl_2_bss_FE4) {
@@ -42,15 +50,31 @@ void ShutdownMoviePlayer() {
     movieInitialized = FALSE;
 }
 
+#ifdef AWL_HOST
+// Preparation can fail before the player installs a retrace callback.
+void AwlCancelMovieThreads() {
+    if (movieReadThreadCreated) {
+        DVDCancel(&moviePlayer.file.cb);
+        CancelMovieReadThread();
+    }
+    CancelMovieVideoThread();
+    CancelMovieAudioThread();
+    if (moviePlayer.hasAudio) THPStopAudio();
+}
+#endif
+
 void StopMoviePlayback() {
     if (moviePlayer.open && moviePlayer.state != MoviePlayer::Stopped) {
         moviePlayer.state = moviePlayer.internalState = MoviePlayer::Stopped;
 #ifdef AWL_HOST
         VISetPostRetraceCallback(lbl_2_bss_AD0);
+        AwlCancelMovieThreads();
+        moviePlayer.display = NULL;
+        moviePlayer.playing = NULL;
+        moviePlayer.audioError = FALSE;
 #else
         // This module imports the post-retrace setter under the pre-retrace name.
         VISetPreRetraceCallback(lbl_2_bss_AD0);
-#endif
         if (!moviePlayer.preload) {
             DVDCancel(&moviePlayer.file.cb);
             CancelMovieReadThread();
@@ -59,6 +83,7 @@ void StopMoviePlayback() {
         if (moviePlayer.hasAudio) {
             CancelMovieAudioThread();
         }
+#endif
         while (PopUsedMovieFrame()) {
         }
         moviePlayer.volumeFrames = 0;

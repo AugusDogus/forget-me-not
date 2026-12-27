@@ -2,6 +2,7 @@
 
 #include "disc.h"
 #include "dolphin/arc.h"
+#include "sdk/ai.h"
 
 #include <algorithm>
 #include <cstring>
@@ -27,7 +28,6 @@ struct Drive {
     std::vector<Request> requests;
     u64 serial{};
     unsigned polls{};
-    bool streaming{};
 };
 
 Drive drive;
@@ -114,9 +114,11 @@ void finish(std::vector<Request>::iterator position) {
             result = static_cast<s32>(block->length);
             break;
         case Seek: break;
-        case PrepareStream: drive.streaming = true; break;
-        case CancelStream: drive.streaming = false; break;
-        case StreamStatus: result = drive.streaming; break;
+        case PrepareStream:
+            awl::ai::prepareDisc(drive.data.subspan(block->offset, block->length));
+            break;
+        case CancelStream: awl::ai::stopDisc(); break;
+        case StreamStatus: result = awl::ai::discActive(); break;
         }
     }
     if (block->callback) block->callback(result, block);
@@ -135,7 +137,7 @@ void mount(const Disc& disc) {
     if (!drive.requests.empty()) throw std::logic_error("Cannot change discs during a DVD transfer");
     drive.data = disc.bytes();
     drive.table = disc.filesystem();
-    drive.streaming = false;
+    ai::stopDisc();
     drive.polls = 0;
 }
 
@@ -294,7 +296,7 @@ s32 DVDCancel(DVDCommandBlock* block) {
 }
 
 BOOL DVDPrepareStreamAsync(DVDFileInfo* file, u32 length, u32 offset, DVDCallback callback) {
-    if (!file || offset > file->length) return FALSE;
+    if (!file || offset >= file->length) return FALSE;
     if (!length) length = file->length - offset;
     if ((file->startAddr + offset) % 32768 || length % 32768) return FALSE;
     return submitFile(file, PrepareStream, offset, length, nullptr, callback, 1);

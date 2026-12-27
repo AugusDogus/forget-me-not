@@ -35,6 +35,10 @@ u32 ComputeSaveFileChecksum(SaveDataManager* self) {
 
 BOOL CloseMovieFile() {
     if (moviePlayer.open && moviePlayer.state == MoviePlayer::Stopped) {
+#ifdef AWL_HOST
+        moviePlayer.work = NULL;
+        moviePlayer.movie = NULL;
+#endif
         moviePlayer.open = FALSE;
         DVDClose(&moviePlayer.file);
         return TRUE;

@@ -82,6 +82,9 @@ struct SequenceLink {
 struct SequenceInfo {
     u16 sequence;
     u16 group;
+#ifdef AWL_HOST
+    u32 bytes;
+#endif
     void* data;
 };
 
@@ -105,7 +108,11 @@ struct SequenceVoice : SequenceLink {
     u32 field38;
 #endif
     u8 field3C;
+#ifdef AWL_HOST
+    u8* field40;
+#else
     u32 field40;
+#endif
 
 #ifdef AWL_HOST
     void* operator new(size_t, const char* file, s32 line) throw() {

@@ -302,6 +302,40 @@ template<> struct Layout<SkeletonBone> {
     }
 };
 
+template<> struct Layout<StreamHeader> {
+    static constexpr std::size_t size = 64;
+    static void read(StreamHeader& out, Bytes data) {
+        readField(out.data, data, 0);
+        readField(out.count, data, 6);
+        readField(out.blockSize, data, 8);
+        readField(out.reserved, data, 12);
+    }
+};
+
+template<> struct Layout<DspHeader> {
+    static constexpr std::size_t size = 96;
+    static void read(DspHeader& out, Bytes data) {
+        readField(out.samples, data, 0);
+        readField(out.nibbles, data, 4);
+        readField(out.rate, data, 8);
+        readField(out.loop, data, 12);
+        readField(out.format, data, 14);
+        readField(out.loopStart, data, 16);
+        readField(out.loopEnd, data, 20);
+        readField(out.current, data, 24);
+        readField(out.coefficients, data, 28);
+        readField(out.gain, data, 60);
+        readField(out.predictor, data, 62);
+        readField(out.hist1, data, 64);
+        readField(out.hist2, data, 66);
+        readField(out.loopPredictor, data, 68);
+        readField(out.loopHist1, data, 70);
+        readField(out.loopHist2, data, 72);
+        readField(out.pan, data, 74);
+        readField(out.reserved, data, 75);
+    }
+};
+
 template<> struct Layout<SKNFile> {
     static constexpr std::size_t size = 36;
     static void read(SKNFile& out, Bytes data) {

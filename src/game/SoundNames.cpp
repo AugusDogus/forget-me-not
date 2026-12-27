@@ -38,6 +38,9 @@ const char* discStreamFiles[] = {
 };
 
 const char* GetSoundStreamPrefix(s32 index) {
+#ifdef AWL_HOST
+    if (index < 0 || index >= sizeof(streamPrefixes) / sizeof(*streamPrefixes) - 1) return NULL;
+#endif
     return streamPrefixes[index];
 }
 }

@@ -4,6 +4,7 @@
 #include "game/Field.h"
 #include "game/List.h"
 #include "game/Memory.h"
+#include "game/SoundStream.h"
 
 enum StreamState {
     STREAM_FAILED = -1,
@@ -17,26 +18,6 @@ enum StreamState {
 
 struct StreamList;
 struct STMControlMono;
-
-struct DspHeader {
-    u32 samples;
-    u32 nibbles;
-    u32 rate;
-    u16 loop;
-    u16 format;
-    u32 loopStart;
-    u32 loopEnd;
-    u32 current;
-    s16 coefficients[8][2];
-    u16 gain;
-    u16 predictor;
-    s16 hist1;
-    s16 hist2;
-    u16 loopPredictor;
-    s16 loopHist1;
-    s16 loopHist2;
-    u16 reserved[11];
-};
 
 extern "C" {
 void* memset(void*, int, size_t);
@@ -143,7 +124,11 @@ struct STMControlMono : ListNode<STMControlMono>, DvdCallback {
         BOOL enabled = OSDisableInterrupts();
         if (current >= dataLength) {
             if (length >= dataLength) {
+#ifdef AWL_HOST
+                OSRestoreInterrupts(enabled);
+#else
                 // The original exits here without restoring interrupts.
+#endif
                 return true;
             }
             current = loopOffset;
@@ -155,6 +140,14 @@ struct STMControlMono : ListNode<STMControlMono>, DvdCallback {
         }
         file.SetCallback(this);
         bool result = file.ReadAsync(dst, half, FileOffset());
+#ifdef AWL_HOST
+        if (!result) {
+            file.SetCallback(NULL);
+            state = STREAM_FAILED;
+            error = true;
+            sndStreamDeactivate(stream);
+        }
+#endif
         current += half;
         OSRestoreInterrupts(enabled);
         return result;
@@ -205,7 +198,15 @@ inline void StreamList::StartReady() {
         }
     }
     for (ListNode<STMControlMono>* node = first; node != end; node = node->next) {
+#ifdef AWL_HOST
+        if (!ActivateMonoStream(node->value)) {
+            for (ListNode<STMControlMono>* other = first; other != end; other = other->next)
+                AbortMonoStream(other->value);
+            return;
+        }
+#else
         ActivateMonoStream(node->value);
+#endif
     }
 }
 
@@ -316,6 +317,10 @@ STMControlMono::STMControlMono(char* path, StreamList* owner, DspHeader* dsp, s1
 
 STMControlMono::~STMControlMono() {
     StopMonoStream(this);
+#ifdef AWL_HOST
+    // DVDClose may cancel an outstanding transfer during file destruction.
+    file.SetCallback(NULL);
+#endif
     sndStreamFree(stream);
     ReleaseMonoStreamBuffer(this);
     stream = -1;
@@ -324,8 +329,11 @@ STMControlMono::~STMControlMono() {
 
 extern "C" void AllocateMonoStream(STMControlMono* self, s32 size, void* buffer) {
 #ifdef AWL_HOST
-    if (!self->file.IsOpen() || size <= 0 ||
-        self->file.DataSize() <= 0x40 + self->channels * sizeof(DspHeader)) {
+    const u32 half = size / 2;
+    const u64 headerSize = sizeof(StreamHeader) + self->channels * sizeof(DspHeader);
+    if (!self->file.IsOpen() || size <= 0 || (size & 63) || (reinterpret_cast<uaddr>(buffer) & 31) ||
+        !self->dataLength || headerSize + u64((self->dataLength + half - 1) / half) * half * self->channels >
+                                 self->file.DataSize()) {
         self->state = STREAM_FAILED;
         self->error = true;
         *self->output = 0xFFFFFFFF;
@@ -413,8 +421,15 @@ extern "C" u32 RefillMonoStream(void*, u32 len1, void*, u32 len2, uaddr user) {
     return played;
 }
 
-bool STMControlMono::Complete(DvdFile* dvd, s32, DvdCommand) {
+bool STMControlMono::Complete(DvdFile* dvd, s32 result, DvdCommand) {
+#ifdef AWL_HOST
+    // A native DvdFile starts with a vptr. Use the completion result supplied
+    // by the DVD callback instead of reading a command block at offset zero.
+    switch (result >= 0 ? DVD_STATE_END :
+            result == DVD_RESULT_CANCELED ? DVD_STATE_CANCELED : DVD_STATE_FATAL_ERROR) {
+#else
     switch (DVDGetCommandBlockStatus(&Field<DVDCommandBlock>(dvd, 0))) {
+#endif
     case DVD_STATE_END:
         switch (state) {
         case STREAM_QUEUED:
@@ -483,8 +498,12 @@ extern "C" bool ActivateMonoStream(STMControlMono* self) {
     self->Update();
     if (sndStreamActivate(self->stream)) {
         self->state = STREAM_PLAYING;
+#ifdef AWL_HOST
+        return self->ReadNext();
+#else
         self->ReadNext();
         return true;
+#endif
     }
     return false;
 }

@@ -1,5 +1,6 @@
 #include "dolphin/mtx.h"
 #include "game/Dvd.h"
+#include "game/HighQualityReverb.h"
 #include "game/IdMapController.h"
 #include "game/List.h"
 
@@ -8,17 +9,6 @@ struct VolumeFade {
     u16 duration;
     u8 target;
     u8 initial;
-};
-
-struct HighQualityReverb {
-    u8 work[0x1C4];
-    bool disabled;
-    f32 coloration;
-    f32 mix;
-    f32 time;
-    f32 damping;
-    f32 preDelay;
-    f32 crosstalk;
 };
 
 struct SoundEffect {
@@ -86,7 +76,14 @@ void PrepareHighQualityReverb(SoundEffect* self, f32 time, f32 preDelay, f32 dam
     self->reverb.coloration = coloration;
     self->reverb.crosstalk = crosstalk;
     self->reverb.mix = mix;
+#ifdef AWL_HOST
+    if (!sndAuxCallbackPrepareReverbHI(&self->reverb)) {
+        self->mode = 4;
+        self->reverb.disabled = true;
+    }
+#else
     sndAuxCallbackPrepareReverbHI(&self->reverb);
+#endif
 }
 
 s32 GetFirstStreamId(const StreamList* self) {

@@ -7,8 +7,10 @@
 extern "C" {
 extern BOOL movieFirstVideoFrame;
 s32 DVDReadPrio(DVDFileInfo*, void*, s32, s32, s32);
+#ifndef AWL_HOST
 s32 THPVideoDecode(void*, void*, void*, void*, void*);
 u32 THPAudioDecode(s16*, u8*, s32);
+#endif
 MovieReadBuffer* PopFreeMovieReadBuffer();
 MovieReadBuffer* PopMovieReadBufferAfterAudio();
 void DecodeMovieVideoFrame(MovieReadBuffer*);
@@ -45,13 +47,14 @@ void* RunMovieReadThread(void*) {
             }
         }
         if (result < 0 || result != length) {
+            moviePlayer.readError = result < 0 ? result : DVD_RESULT_FATAL_ERROR;
 #else
         s32 result = DVDReadPrio(&moviePlayer.file, read->data, length, offset, 2);
         if (result != length) {
-#endif
             if (result == DVD_RESULT_FATAL_ERROR) {
                 moviePlayer.readError = DVD_RESULT_FATAL_ERROR;
             }
+#endif
             if (frame == 0) {
                 SignalMoviePrepareResult(FALSE);
             }
@@ -149,6 +152,12 @@ void DecodeMovieVideoFrame(MovieReadBuffer* read) {
     u8* data = read->data + sizeof(MovieFrameHeader) + moviePlayer.components.count * sizeof(u32);
     frame = PopFreeMovieFrame();
     for (i = 0; i < moviePlayer.components.count; ++i) {
+#ifdef AWL_HOST
+        if (moviePlayer.components.type[i] == MovieComponents::Audio) {
+            data += *sizes++ * moviePlayer.audio.tracks;
+            continue;
+        }
+#endif
         switch (moviePlayer.components.type[i]) {
         case MovieComponents::Video:
 #ifdef AWL_HOST
@@ -199,7 +208,20 @@ void DecodeMovieAudioFrame(MovieReadBuffer* read) {
     for (u32 i = 0; i < moviePlayer.components.count; ++i) {
         switch (moviePlayer.components.type[i]) {
         case MovieComponents::Audio:
+#ifdef AWL_HOST
+            THPAudioWork work = {*sizes, moviePlayer.header.maxSamples, moviePlayer.audio.channels,
+                                 moviePlayer.audio.frequency};
+            audio->samples = THPAudioDecode(audio->data, data + *sizes * moviePlayer.track, &work);
+            if (!audio->samples) {
+                moviePlayer.audioError = TRUE;
+                if (!read->frame) SignalMoviePrepareResult(FALSE);
+                OSSuspendThread(&movieAudioThread);
+                return;
+            }
+            audio->number = read->frame;
+#else
             audio->samples = THPAudioDecode(audio->data, data + *sizes * moviePlayer.track, 0);
+#endif
             audio->cursor = audio->data;
             PushDecodedMovieAudioBuffer(audio);
             return;

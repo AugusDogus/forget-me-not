@@ -30,7 +30,7 @@ The [startup routine](libs/pikmin2/src/Dolphin/os/__start.c) comes from Pikmin 2
 
 AxioDL's [MusyX](libs/musyx) supplies 367 matched PowerPC functions. The twelve C sources and two headers in [the DSP directory](libs/musyx/src/musyx/dsp) are unchanged from the revision above. The build compiles them in MusyX 2.0.0 link order and [embeds the result](src/sdk/musyx/DspSlave.s) in the main executable.
 
-The Linux port uses the same CC0 revision's [PC renderer](libs/musyx/include/musyx/pc.h) and [SDL3 output](libs/musyx/src/musyx/runtime/hw_pc_sdl.c) for sound effects. Local PC changes discard disabled debug arguments and use a promoted count for the variadic effect API. The [host build](native/sdk/musyx.cmake) renames overlapping entry points. The [SDK adapter](native/sdk/musyx.cpp) validates the game's archive sections, stores native listener records and routes only effect groups to the renderer. Samples come from the user's disc at runtime.
+The Linux port uses the same CC0 revision's [PC renderer](libs/musyx/include/musyx/pc.h) and [SDL3 output](libs/musyx/src/musyx/runtime/hw_pc_sdl.c) for sound effects, sequences, high-quality reverb and buffered streams. Local PC changes discard disabled debug arguments and use a promoted count for the variadic effect API. The [host build](native/sdk/musyx.cmake) renames overlapping entry points. The [SDK adapter](native/sdk/musyx.cpp) validates the game's archive sections, stores native listener records and passes refill requests to the game thread. All sound data comes from the user's disc at runtime.
 
 The [memory card status layout](include/game/MemoryCards.h) follows the [Pikmin 2 SDK header](libs/pikmin2/include/Dolphin/card.h). Its [CARDGetStatus implementation](libs/pikmin2/src/Dolphin/card/CARDStat.c) explains the distinction between the stored comment address and the calculated banner offset at 0x3C.
 
@@ -52,7 +52,7 @@ The character pipeline in doshin-decomp informed the ACT skeleton layout. Its BÃ
 
 The Linux port follows the approach used for [Tak 2](https://github.com/AugusDogus/tak2). It compiles the recovered game and scene code with native pointers and replaces the console services underneath them. The [renderer configuration](native/aurora.cmake) pins [Aurora](https://github.com/encounter/aurora/tree/f77492f74b0a81895511220bafa6bdc7e8bb9734) (MIT) for GX rendering and window management. The [linker helper](native/tools/cw) uses [cwdemangle 1.0.0](https://github.com/encounter/cwdemangle) (MIT or Apache 2.0) to read CodeWarrior names.
 
-The port links the system copies of [SDL3](https://www.libsdl.org/) for controllers and sound output, [FFmpeg](https://ffmpeg.org/) for THP video, [libpng](http://www.libpng.org/pub/png/libpng.html) for frame captures and [OpenSSL](https://www.openssl.org/) for disc verification. The [reference tools](native/reference) use [Dolphin](https://dolphin-emu.org/) to compare gameplay with the GameCube build.
+The port links the system copies of [SDL3](https://www.libsdl.org/) for controllers and sound output, [FFmpeg](https://ffmpeg.org/) for THP video, movie audio and DVD audio (ADPCM DTK), [libpng](http://www.libpng.org/pub/png/libpng.html) for frame captures and [OpenSSL](https://www.openssl.org/) for disc verification. The [reference tools](native/reference) use [Dolphin](https://dolphin-emu.org/) to compare gameplay with the GameCube build.
 
 ## Build and analysis
 

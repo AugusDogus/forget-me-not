@@ -33,6 +33,9 @@ struct BankInfo {
 struct SongInfo {
     u16 song;
     u16 group;
+#ifdef AWL_HOST
+    u32 bytes;
+#endif
     void* data;
 
     // Lookups write the result only when the song is present.
@@ -71,11 +74,22 @@ struct SoundGroup : ListNode<SoundGroup> {
     virtual ~SoundGroup();
 
     bool Find(u16 song, SongInfo* out) const {
+#ifdef AWL_HOST
+        const s32 index = FindSongIndexInGroup(info, song);
+        ARCFileInfo file;
+        if (index == -1 || !ARCFastOpen(&archive->handle, index + 4, &file)) return false;
+        out->song = song;
+        out->group = info->id;
+        out->data = ARCGetStartAddrInMem(&file);
+        out->bytes = ARCGetLength(&file);
+        ARCClose(&file);
+#else
         if (!HasSong(song)) {
             return false;
         }
         *out = SongInfo(song, info->id);
         out->data = Address(song);
+#endif
         return true;
     }
 
@@ -193,6 +207,9 @@ s32 PushSoundArchiveGroup(SoundArchives* self, u16 id, void* memory) {
     BankInfo* entry;
     if (!bank) {
         entry = FindSoundBankInfo(self, id);
+#ifdef AWL_HOST
+        if (!entry) return false;
+#endif
         bank = new (filename, 593) SoundBank(entry);
         bool loaded = memory ? bank->archive.Open(memory) : OpenBank(bank);
         if (!loaded) {
@@ -214,8 +231,7 @@ s32 PushSoundArchiveGroup(SoundArchives* self, u16 id, void* memory) {
 #endif
     }
 #ifdef AWL_HOST
-    // The title bank shares an archive between a song and sound effects.
-    // Only the effects group uploads samples on the host.
+    // The PC runtime imports each group separately, including shared banks.
     BeginSampleUpload(bank);
 #endif
 

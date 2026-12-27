@@ -1,16 +1,23 @@
 #pragma once
 
+#include "bytes.h"
 #include "dolphin/types.h"
 
 namespace awl::ai {
 
 struct Stats {
     u64 calls{}, dmaStarts{}, streamStarts{};
+    u64 discSamples{}, discLoops{};
     u32 dmaBytes{}, sampleRate{}, playState{};
     u8 left{}, right{};
 };
 
 Stats stats();
+// The drive validates the range and keeps its memory mapped until stopDisc().
+void prepareDisc(Bytes range);
+bool discActive();
+void retrace();
+void stopDisc();
 
 } // namespace awl::ai
 

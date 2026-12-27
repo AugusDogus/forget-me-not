@@ -1,8 +1,11 @@
 #include "sdk/ai.h"
 #include "sdk/musyx.h"
 
+#include <algorithm>
+#include <array>
 #include <cstdio>
 #include <cstdlib>
+#include <limits>
 #include <string_view>
 
 namespace {
@@ -14,6 +17,133 @@ void check(bool ok, const char* message) {
 }
 
 void unexpectedDma() { check(false, "The silent device requested audio samples"); }
+
+void* unexpectedUpload(u32, u32) {
+    check(false, "An empty sequence group requested samples");
+    return nullptr;
+}
+
+void checkSequences() {
+    // One setup, with empty program pages, reference lists and sample directory.
+    std::array<u8, 136> project{};
+    project[3] = 132;
+    project[5] = 2;
+    for (int i = 11; i <= 27; i += 4) project[i] = 40;
+    project[31] = project[35] = 42;
+    project[39] = 48;
+    project[40] = project[41] = project[46] = 0xff;
+    project[49] = 7;
+    std::fill(project.end() - 4, project.end(), 0xff);
+    u8 directory[]{0xff, 0xff};
+    u8 pool[16]{};
+    sndSetSampleDataUploadCallback(unexpectedUpload, 4096);
+    check(sndPushGroup(project.data(), 2, nullptr, directory, pool, project.size(), sizeof(directory),
+                       sizeof(pool)), "Could not push an empty sequence group");
+    sndSetSampleDataUploadCallback(nullptr, 0);
+
+    // One empty pattern followed by a track end. No notes or sample data.
+    std::array<u8, 388> data{};
+    const auto put = [&](int offset, u16 value) {
+        data[offset] = value >> 8;
+        data[offset + 1] = value;
+    };
+    put(2, 24);
+    put(6, 344);
+    put(10, 280);
+    put(18, 120);
+    put(26, 348);
+    put(346, 372);
+    put(350, 48);
+    put(352, 0xffff);
+    put(362, 96);
+    put(368, 0xffff);
+    put(374, 8);
+    put(386, 0xffff);
+    check(sndSeqPlayEx(2, 7, data.data(), nullptr, 0, data.size() - 1) == awl::musyx::invalidId,
+          "A truncated arrangement reached the sequencer");
+    check(sndSeqPlayEx(2, 9, data.data(), nullptr, 0, data.size()) == awl::musyx::invalidId,
+          "A missing setup created a sequence handle");
+    const auto play = [&] { return sndSeqPlayEx(2, 7, data.data(), nullptr, 0, data.size()); };
+    const auto advance = [] {
+        std::array<s16, 320> silence{};
+        for (int i = 0; i < 100; ++i) {
+            check(awl::musyx::render(silence) &&
+                      std::all_of(silence.begin(), silence.end(), [](s16 sample) { return sample == 0; }),
+                  "The empty sequence did not render silence");
+        }
+    };
+    const auto once = play();
+    check(sndSeqGetValid(once), "Could not start an empty sequence");
+    sndSeqPause(once);
+    advance();
+    check(sndSeqGetValid(once), "A paused sequence expired");
+    sndSeqContinue(once);
+    sndSeqSpeed(once, 0);
+    advance();
+    check(sndSeqGetValid(once), "A zero-speed sequence advanced");
+    sndSeqSpeed(once, 0x100);
+    advance();
+    check(!sndSeqGetValid(once), "A finished sequence kept its handle");
+
+    put(368, 0xfffe); // Jump back to track entry zero.
+    const auto fading = play();
+    sndSeqVolume(0, 100, fading, 1);
+    check(sndSeqGetValid(fading), "A stop fade released its handle immediately");
+    advance();
+    check(!sndSeqGetValid(fading), "A stop fade left the loop running");
+    const auto stopped = play();
+    sndSeqStop(stopped);
+    check(stopped != awl::musyx::invalidId && !sndSeqGetValid(stopped), "Immediate stop failed");
+    const auto loop = play();
+    data.fill(0);
+    sndSeqSpeed(stopped, 0);
+    sndSeqContinue(stopped);
+    sndSeqStop(stopped);
+    advance();
+    check(sndSeqGetValid(loop), "A loop lost its private copy of the arrangement");
+    sndSeqPause(loop);
+    check(sndPopGroup() && !sndSeqGetValid(loop), "Popping a sequence group left a paused handle");
+}
+
+void checkReverb() {
+    HighQualityReverb effect{};
+    effect.time = 1.5f;
+    effect.coloration = effect.damping = 0.5f;
+    effect.mix = 0.8f;
+    check(sndAuxCallbackPrepareReverbHI(&effect), "Could not prepare the high-quality reverb");
+    std::array<s32, 160> left{}, right{}, surround{};
+    SND_AUX_INFO buffers{left, right, surround};
+    left[0] = 24000;
+    sndAuxCallbackReverbHI(0, &buffers, &effect);
+    check(left[0] > 0 && left[0] < 24000 && !right[0] && !surround[0],
+          "Reverb did not preserve the dry component of a left-channel impulse");
+    sndSetAuxProcessingCallbacks(0, sndAuxCallbackReverbHI, &effect, 0xff, 0, nullptr, nullptr, 0xff, 0);
+    std::array<s16, 320> pcm{};
+    bool tail = false;
+    for (int tick = 0; tick < 24; ++tick) {
+        check(awl::musyx::render(pcm), "Could not advance the auxiliary bus");
+        for (std::size_t i = 0; i < pcm.size(); i += 2) {
+            tail |= pcm[i] != 0;
+            check(!pcm[i + 1], "Reverb crossed channels with crosstalk disabled");
+        }
+    }
+    check(tail, "The mixer dropped the reverb tail");
+    effect.preDelay = std::numeric_limits<f32>::quiet_NaN();
+    check(!sndAuxCallbackPrepareReverbHI(&effect), "Reverb accepted a non-finite delay");
+    effect.preDelay = 0.01f;
+    effect.crosstalk = 1;
+    check(sndAuxCallbackPrepareReverbHI(&effect), "Could not replace a live reverb");
+    check(awl::musyx::render(pcm) && std::all_of(pcm.begin(), pcm.end(), [](s16 v) { return !v; }),
+          "Replacing reverb preserved the previous delay lines");
+    left[0] = 24000;
+    sndAuxCallbackReverbHI(0, &buffers, &effect);
+    check(left[0] && left[0] == right[0], "Full crosstalk did not share the impulse");
+    sndSetAuxProcessingCallbacks(0, nullptr, nullptr, 0xff, 0, nullptr, nullptr, 0xff, 0);
+    for (int tick = 0; tick < 24; ++tick) {
+        check(awl::musyx::render(pcm) && std::all_of(pcm.begin(), pcm.end(), [](s16 v) { return !v; }),
+              "A detached reverb reached the mixer");
+    }
+}
 } // namespace
 
 int main() {
@@ -42,7 +172,7 @@ int main() {
           "Group tracking underflowed");
     check(sndFXStartEx(1, 127, 64, 0) == awl::musyx::invalidId &&
           sndFXCheck(0) == awl::musyx::invalidId, "Unavailable effect created a live voice");
-    check(sndSeqPlayEx(0, 0, nullptr, nullptr, 0) == awl::musyx::invalidId && !sndSeqGetValid(0),
+    check(sndSeqPlayEx(0, 0, nullptr, nullptr, 0, 0) == awl::musyx::invalidId && !sndSeqGetValid(0),
           "Unavailable sequence created a live voice");
     const auto state = awl::musyx::stats();
     check(state.musicVolume == 80 && state.effectsVolume == 60 && state.unavailable == 2 &&
@@ -61,5 +191,7 @@ int main() {
     s16 partialFrame[]{123};
     check(!awl::musyx::render(partialFrame) && partialFrame[0] == 123,
           "The mixer wrote a partial stereo frame");
+    checkSequences();
+    checkReverb();
     sndQuit();
 }

@@ -30,7 +30,13 @@ void* memset(void*, int, size_t);
 
 s32 CancelScreenFade(void*);
 void BeginScreenFade(void*, void*, void*, s8, u8, f32);
+#ifdef AWL_HOST
+void* AwlGetSoundStudio(void*);
+DiscStream* GetEventDiscStream(void*);
+void SetMusicAndEffectsVolume(void*, s32, s32);
+#else
 void SetMusicAndEffectsVolume(s32, s32, s32);
+#endif
 void SetDiscStreamVolume(DiscStream*, u8, u16);
 void StopAllRumble();
 }
@@ -59,8 +65,13 @@ void StartResetAfterRelease(bool enabled) {
             GXColor black = {0, 0, 0, 255};
             BeginResetFade(resetFade, resetFade->target, black);
             gTasks->Register(resetFade, 0x10000);
+#ifdef AWL_HOST
+            SetMusicAndEffectsVolume(AwlGetSoundStudio(gSoundManager), 0, 800);
+            SetDiscStreamVolume(GetEventDiscStream(gSoundManager), 0, 800);
+#else
             SetMusicAndEffectsVolume(Field<s32>(gSoundManager, 0x4C), 0, 800);
             SetDiscStreamVolume(&Field<DiscStream>(gSoundManager, 0x80), 0, 800);
+#endif
         }
         StopAllRumble();
         resetPhase = FinishReset;
