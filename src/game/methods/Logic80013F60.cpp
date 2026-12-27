@@ -184,14 +184,18 @@ extern "C" {
 extern WorldState* gRuntimeState;
 extern SavedWorld* gSaveGame;
 extern void* gEventManager;
+extern void* gMapSoundListener;
+void SetMapSoundRoom(void*, bool);
 #else
+struct MapSoundListener;
+extern MapSoundListener* gMapSoundListener;
+void SetMapSoundRoom(MapSoundListener*, s32);
 void EndWorldSceneFrame(Scene*, u32);
 s32 UpdateWorldScene();
 #endif
 extern void* gEraseManager;
 extern void* gShadowManager;
 extern void* gOcclusionManager;
-extern void* gMapSoundListener;
 extern void* gSoundManager;
 extern SceneController* gSceneController;
 extern void* gCropField;
@@ -219,7 +223,6 @@ void SpawnRoomMapItems(void*);
 void SpawnRoomMapDrops(void*);
 void AttachCropPlotCollisions(void*);
 void CreateEnvironmentTasks(DayTimer*, s32);
-void SetMapSoundRoom(void*, bool);
 bool TryStartMatchingEvent(void*, s32, s32, s32);
 #ifdef AWL_HOST
 void SetMusicAndEffectsVolume(void*, s32, s32);
@@ -374,7 +377,11 @@ WorldScene::WorldScene(u32 flags) : SceneState(4) {
     tasks->Register(activeActor, 0xB000);
     AttachCropPlotCollisions(gCropField);
     CreateEnvironmentTasks(gDayTimer, 0xFFF);
+#ifdef AWL_HOST
+    SetMapSoundRoom(gMapSoundListener, 1);
+#else
     SetMapSoundRoom(gMapSoundListener, true);
+#endif
 
     SceneController* scene = gSceneController;
     switch (scene->lastScene) {
