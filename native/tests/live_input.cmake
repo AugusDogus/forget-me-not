@@ -11,5 +11,6 @@ if(AWL_XVFB_RUN)
     awl_export_scene_symbols(test-live-input)
     add_test(NAME live_input COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/live_input.py"
              "${AWL_XVFB_RUN}" "$<TARGET_FILE:test-live-input>" "${AWL_TEST_ISO}")
-    set_tests_properties(live_input PROPERTIES TIMEOUT 300 LABELS integration)
+    # Two complete launcher sessions can each need several minutes on software Vulkan.
+    set_tests_properties(live_input PROPERTIES TIMEOUT 900 LABELS integration)
 endif()
