@@ -6,6 +6,7 @@
 #include "game/Frame.h"
 #include "game/Preload.h"
 #include "game/Screen.h"
+#include "hints.h"
 #include "input.h"
 #include "sdk/audio.h"
 #include "sdk/gx_display.h"
@@ -54,7 +55,7 @@ int glyph(char c) {
     case '(': return 245;
     case ')': return 246;
     case ',': return 252;
-    case '.': return 261;
+    case '.': return 200;
     case ':': return 262;
     default: return 202; // Question mark
     }
@@ -107,14 +108,30 @@ void window(float x, float y, float width, float height) {
 // The disc fonts omit several punctuation marks found in SDL key names.
 // Keep the longest labels within the 15-character binding column.
 std::string keyLabel(SDL_Scancode code) {
+    std::string name(hints::keyName(code));
+    if (name.size() == 1) {
+        switch (name.front()) {
+        case '=': return "Equals";
+        case '[': return "Left bracket";
+        case ']': return "Right bracket";
+        case '\\': return "Backslash";
+        case '#': return "Hash";
+        case ';': return "Semicolon";
+        case '`': return "Grave";
+        case '"': return "Quote";
+        case '$': return "Dollar";
+        case '*': return "Asterisk";
+        case '@': return "At";
+        case '^': return "Caret";
+        case '_': return "Underscore";
+        case '{': return "Left brace";
+        case '|': return "Bar";
+        case '}': return "Right brace";
+        case '~': return "Tilde";
+        default: return name;
+        }
+    }
     switch (code) {
-    case SDL_SCANCODE_EQUALS: return "Equals";
-    case SDL_SCANCODE_LEFTBRACKET: return "Left bracket";
-    case SDL_SCANCODE_RIGHTBRACKET: return "Right bracket";
-    case SDL_SCANCODE_BACKSLASH: return "Backslash";
-    case SDL_SCANCODE_NONUSHASH: return "Non-US hash";
-    case SDL_SCANCODE_SEMICOLON: return "Semicolon";
-    case SDL_SCANCODE_GRAVE: return "Grave";
     case SDL_SCANCODE_KP_MULTIPLY: return "KP multiply";
     case SDL_SCANCODE_KP_EQUALS: return "KP equals";
     case SDL_SCANCODE_KP_EQUALSAS400: return "KP equals AS400";
@@ -132,7 +149,6 @@ std::string keyLabel(SDL_Scancode code) {
     case SDL_SCANCODE_MEDIA_PREVIOUS_TRACK: return "Previous track";
     default: break;
     }
-    std::string name = SDL_GetScancodeName(code);
     if (name.starts_with("Keypad ")) name.replace(0, 7, "KP ");
     return name;
 }

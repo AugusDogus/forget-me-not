@@ -53,6 +53,8 @@ endfunction()
 foreach(name aram card gx hints input math mtx musyx os settings tape vi)
     awl_test(${name})
 endforeach()
+# Exercise layout changes without changing the build machine's keyboard.
+target_link_options(test-hints PRIVATE "-Wl,--wrap=SDL_GetKeyFromScancode")
 # A missed wakeup at device shutdown would otherwise block the suite.
 set_tests_properties(musyx PROPERTIES TIMEOUT 15)
 foreach(name animal_actors arena crop_save gba inventory residents room_variants script_vm)

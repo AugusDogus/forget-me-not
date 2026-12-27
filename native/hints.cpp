@@ -6,6 +6,8 @@
 #include <SDL3/SDL_keyboard.h>
 #include <SDL3/SDL_version.h>
 
+#include <string>
+
 extern "C" {
 Agc* GetOperationGuideGraphics();
 extern AgcHeader* rucksackHeader;
@@ -14,7 +16,7 @@ extern AgcHeader* rucksackHeader;
 namespace awl::hints {
 namespace {
 Family current = Family::Keyboard;
-std::array<std::string_view, ControlCLeft> labels;
+std::array<std::string, ControlCLeft> labels;
 std::array<const void*, 4> buttons;
 
 Family style(SDL_GamepadType type) {
@@ -101,12 +103,23 @@ bool bind(AgcQuadData& quad, Control control, int x, int y) {
 }
 } // namespace
 
+std::string_view keyName(SDL_Scancode code) {
+    // Keep physical bindings portable. Only their legends follow the active
+    // keyboard layout, and both the keycaps and menu need printable ASCII.
+    const auto key = SDL_GetKeyFromScancode(code, SDL_KMOD_NONE, false);
+    if (key >= '!' && key <= '~') {
+        const std::string_view name = SDL_GetKeyName(key);
+        if (name.size() == 1) return name;
+    }
+    return SDL_GetScancodeName(code);
+}
+
 void update(const Controls& controls, SDL_Gamepad* pad) {
     const auto type = pad ? SDL_GetGamepadType(pad) : SDL_GAMEPAD_TYPE_UNKNOWN;
     const auto family = pad ? style(type) : Family::Keyboard;
     for (std::size_t i = 0; i < labels.size(); ++i) {
         std::string_view name;
-        if (!pad) name = SDL_GetScancodeName(controls.keys[i]);
+        if (!pad) name = keyName(controls.keys[i]);
         else if (i < controls.buttons.size()) name = padLabel(pad, type, controls.buttons[i]);
         if (family == current && labels[i] == name) continue;
         labels[i] = name;
@@ -118,7 +131,7 @@ void update(const Controls& controls, SDL_Gamepad* pad) {
 bool usingKeyboard() { return current == Family::Keyboard; }
 
 std::string_view label(Control control) {
-    return control < labels.size() ? labels[control] : std::string_view{};
+    return control < labels.size() ? std::string_view(labels[control]) : std::string_view{};
 }
 
 // The alarm reads analog pressure. Only the keyboard sends both the
