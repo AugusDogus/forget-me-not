@@ -19,9 +19,10 @@ set(CMAKE_CXX_COMPILER_TARGET x86_64-linux-gnu)
 set(CMAKE_C_COMPILER_EXTERNAL_TOOLCHAIN "${CMAKE_SYSROOT}/${AWL_LINUX_GCC}")
 set(CMAKE_CXX_COMPILER_EXTERNAL_TOOLCHAIN "${CMAKE_C_COMPILER_EXTERNAL_TOOLCHAIN}")
 set(CMAKE_BUILD_RPATH_USE_ORIGIN ON)
+# Scene modules still need the Aurora exports in the player's static archives.
 foreach(type EXE MODULE SHARED)
     set(CMAKE_${type}_LINKER_FLAGS_INIT
-        "-fuse-ld=lld --start-no-unused-arguments -static-libstdc++ -static-libgcc --end-no-unused-arguments -Wl,--exclude-libs,ALL")
+        "-fuse-ld=lld --start-no-unused-arguments -static-libstdc++ -static-libgcc --end-no-unused-arguments -Wl,--exclude-libs=libstdc++.a:libgcc.a:libgcc_eh.a")
 endforeach()
 
 # SDL probes desktop libraries here and loads the player's copies at runtime.

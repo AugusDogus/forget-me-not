@@ -13,8 +13,7 @@ Save at the diary beside the bed. Both diary entries share GYWEE9.awlcard
 under $XDG_DATA_HOME/forget-me-not or ~/.local/share/forget-me-not.
 Back up that file before updating the game.
 
-Use a Vulkan driver and a compatible Linux distribution providing SDL3,
-FreeType, libpng, zlib, SQLite, zstd, glibc ({GLIBC}) and libstdc++ ({GLIBCXX}).
+{requirements}
 The two replaceable FFmpeg libraries in lib provide the disc decoders.
 Their LGPL v2.1 or later terms, source URL and build flags are in
 licenses/FFmpeg.

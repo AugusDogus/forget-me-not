@@ -13,7 +13,7 @@ ExternalProject_Add(linux-ffmpeg
     SOURCE_DIR "${CMAKE_BINARY_DIR}/decoder/src"
     BINARY_DIR "${CMAKE_BINARY_DIR}/decoder"
     CONFIGURE_COMMAND ./src/configure --cc=clang --prefix=../ffmpeg ${AWL_FFMPEG_OPTIONS}
-    BUILD_COMMAND "${AWL_MAKE}" -j4 install-libs
+    BUILD_COMMAND "${AWL_MAKE}" -j2 install-libs
     INSTALL_COMMAND "")
 
 # The prebuilt Dawn archive contains the library and headers only.
