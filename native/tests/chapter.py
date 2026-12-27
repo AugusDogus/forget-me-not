@@ -46,11 +46,15 @@ def verify_later_chapters(executable: str, disc: str, path: Path, card: Path, lo
             end: dict(scene=6, room=3, chapter=chapter, status=0, spouse=2, partner=3),
         })
 
-    # A visitor interrupts the usual wake-up in the second chapter.
-    visit = sleep * 80 + CONFIRM * 111 + WAIT + FACE_DIARY + sleep * 100 + WAIT + morning.SAVE
+    # Rain delays the autumn cat visit until the 85th wake-up. Spend one
+    # extra in-game minute at the diary to keep the next year's wake times.
+    visit = (sleep * 85 + CONFIRM * 111 + WAIT + FACE_DIARY +
+             sleep * 95 + WAIT + ((30, IDLE),) + morning.SAVE)
     checkpoint(34744360, 1, visit, {
-        42685: dict(event=324, status=1),
-        44684: dict(event=324, status=0),
+        42685: dict(ticks=52113000, event=-1, status=0),
+        45270: dict(ticks=53193000, event=324, status=1),
+        46464: dict(scene=40, event=324, status=1),
+        47286: dict(scene=6, event=324, status=0),
     })
     checkpoint(73719300, 1, sleep * 135 + WAIT + morning.SAVE)
     checkpoint(102884700, 2, opening(238), {

@@ -179,7 +179,7 @@ temporary card directories and leave personal saves untouched.
 | `opening` | Complete all four names and walk across the farmhouse. |
 | `morning` | Reload the first diary entry for each activity. Cook, buy seeds, trade with Van, fish, dig with Carter, play territory and drink milk with Rock. Hatch a chick, ride the horse, order supplies and livestock, ship milk and collect payment. Check both diary entries and settings. |
 | `harvest` | Tend a tomato through ripening, pick the fruit, save and inspect the plant after reloading. |
-| `chapter` | Reach marriage and the first Chapter 2 diary, pick up and put down the child, visit Galen and meet Tartan. |
+| `chapter` | Reach marriage and the first Chapter 2 diary. Carry the child, help Galen clean the grave and meet Tartan. Cross tomato and watermelon seeds, then equip the Gretoma Seed. |
 | `breeding`, `digsite`, `room_menus`, `seed_maker` | Load the actual scene modules and exercise selection, cancellation, item counts and transitions back to the room. |
 | `cooking` | Load 93 recipes from the disc. Check successful and failed combinations, animations, dish history, experience and level requirements. |
 | `number_picker` | Check quantity limits, arrow visibility, confirmation and cancellation. |
@@ -187,8 +187,9 @@ temporary card directories and leave personal saves untouched.
 | `hoe` | Equip the hoe, leave the shed and check the use count and soil change on separate frames. |
 
 For the longer story check, run the command below. It starts with a fresh
-temporary card, reloads diary entries between chapters, plays the credits
-and checks that the last save stays unchanged. It can take a while.
+temporary card, reloads diary entries between chapters, checks the autumn
+cat visit and plays the credits. After the title returns it checks that the
+last save stayed unchanged. It can take a while.
 
 ```sh
 python3 -B native/tests/chapter.py build/port/debug/hmawl orig/GYWEE9/game.iso --all
