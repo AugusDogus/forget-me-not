@@ -269,11 +269,17 @@ int main(int argc, char** argv) try {
         .event = [&](const SDL_Event& event) {
             if (!input) return;
             input->event(event);
-            if (tape) return;
+            // SDL can complete a fullscreen transition several event pumps later.
+            // Toggle the requested value, then reconcile OS-initiated transitions.
+            const bool previous = settings.fullscreen;
             if (event.type == SDL_EVENT_KEY_DOWN && !event.key.repeat && event.key.scancode == SDL_SCANCODE_F11) {
-                settings.fullscreen = awl::gx::fullscreen();
-                if (!menu.active()) awl::saveSettings(preferences, settings);
+                settings.fullscreen = !settings.fullscreen;
+                awl::gx::setFullscreen(settings.fullscreen);
+            } else if (event.type == SDL_EVENT_WINDOW_ENTER_FULLSCREEN || event.type == SDL_EVENT_WINDOW_LEAVE_FULLSCREEN) {
+                settings.fullscreen = event.type == SDL_EVENT_WINDOW_ENTER_FULLSCREEN;
             }
+            if (tape) return;
+            if (previous != settings.fullscreen && !menu.active()) awl::saveSettings(preferences, settings);
             menu.event(event);
         }});
     awl::PadInput sample;

@@ -52,9 +52,6 @@ void beginFrame() {
         for (const auto* event = aurora_update(); event && event->type != AURORA_NONE; ++event) {
             if (event->type == AURORA_EXIT) state.quit = true;
             if (event->type != AURORA_SDL_EVENT) continue;
-            if (event->sdl.type == SDL_EVENT_KEY_DOWN && event->sdl.key.scancode == SDL_SCANCODE_F11 &&
-                !event->sdl.key.repeat && !state.settings.headless)
-                setFullscreen(!fullscreen());
             if (state.settings.event) state.settings.event(event->sdl);
         }
         state.frameOpen = aurora_begin_frame();
