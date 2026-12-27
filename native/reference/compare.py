@@ -36,7 +36,7 @@ def coordinate(value: str) -> float:
     return number
 
 
-def compare(reference: Path, native: Path) -> str:
+def compare(reference: Path, native: Path, *, expected_frames: int | None = None) -> str:
     count = drift = max_drift = 0
     for expected, actual in zip_longest(frames(reference), frames(native)):
         if expected is None or actual is None:
@@ -57,6 +57,8 @@ def compare(reference: Path, native: Path) -> str:
         max_drift = max(max_drift, abs(drift))
     if not count:
         raise ValueError("Both traces are empty. Use --trace and redirect stdout to the native log.")
+    if expected_frames is not None and count != expected_frames:
+        raise ValueError(f"Both traces span {count} frames. Expected {expected_frames} for this route.")
     return f"Matched {count} game frames. Native VI difference {drift:+d} at end, maximum absolute difference {max_drift}."
 
 

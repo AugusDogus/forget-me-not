@@ -334,7 +334,8 @@ def order_state(debug: Debugger, route: Route) -> dict[str, int]:
     return dict(money=money, order_item=item, order_qty=quantity)
 
 
-def capture(debug: Debugger, output: Path, route: Route = Route.BEACH) -> None:
+def capture(debug: Debugger, output: Path, route: Route = Route.BEACH, *,
+            checkpoints: set[int] | None = None) -> None:
     opening = route is not Route.BEACH
     stops = STOPS | OPENING_STOPS if opening else STOPS
     shots = SHOTS.copy()
@@ -436,8 +437,12 @@ def capture(debug: Debugger, output: Path, route: Route = Route.BEACH) -> None:
                     if movement_origin is not None and position != movement_origin:
                         moved = True
             print(" ".join(f"{name}={value}" for name, value in fields.items()), file=trace)
-            opening_shot = frame % 150 == 0 or frame in OPENING_SHOTS or "set_name" in times or "choice" in times
-            if frame in shots or (opening and opening_shot):
+            if checkpoints is None:
+                opening_shot = frame % 150 == 0 or frame in OPENING_SHOTS or "set_name" in times or "choice" in times
+                take_picture = frame in shots or (opening and opening_shot)
+            else:
+                take_picture = frame in checkpoints
+            if take_picture:
                 save_xfb(debug, current, output / f"{frame:06}.png")
 
     with (output / "new-game.tape").open("w") as tape:

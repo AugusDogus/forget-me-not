@@ -16,6 +16,57 @@ no host controllers, no network and no audio output or dumps. A generated DTM
 sets the clock to 2004-01-01 UTC, selects New Game and continues without saving.
 All outputs, especially game images, belong in ignored `build/` directories.
 
+## Check native pictures against Dolphin
+
+Build the [playable Aurora target](../../README.md) first. The following commands
+capture six routes from the original disc, then replay each tape offscreen with
+a fresh native card. Reuse the Dolphin directory across builds. Give each check
+a new output directory to preserve the previous pictures and report.
+
+```sh
+python3 -B -m native.reference.visual capture build/visual/dolphin
+python3 -B -m native.reference.visual check build/visual/dolphin build/visual/native \
+    --binary build/linux/hmawl
+```
+
+For a short cold boot, add `--route beach` to both commands. This checks 13
+pictures and 1,800 game frames. Repeat `--route` to select multiple routes.
+Both commands accept `--iso PATH`. Keep these captures private.
+
+| Route | Game frames | Pictures | What to inspect |
+| --- | ---: | ---: | --- |
+| `field` | 17,600 | 311 | Logos, title, opening, names, tools, watering and planting |
+| `shipping` | 16,800 | 85 | Milking, foreground transparency, ledger and dairy bin |
+| `orders` | 17,300 | 30 | Medicine, quantity, price, confirmation and cancellation |
+| `stall` | 17,500 | 25 | Sheep selection, stall plan, reservation and refund |
+| `farm` | 15,200 | 15 | Takakura conversation and movement |
+| `sleep` | 14,243 | 16 | Bedside choices, save prompt, dream and waking up |
+| Total | 98,643 | 482 | Shared opening pictures counted once |
+
+Each replay must match the original game state throughout the route. The
+picture check compares the same completed frame at 640x448. The native PNG
+comes from the embedded framebuffer before the display copy. [xfb.py](xfb.py)
+applies the NTSC vertical filter and Dolphin 2609's YUV 4:2:2 conversion before
+decoding to RGB. There is no cropping, image alignment or frame search.
+
+`results.tsv` reports three limits on the absolute differences in 8-bit RGB.
+The mean must be at most 3 across the image and at most 8.5 in every 80x64
+tile. At most 1.5% of pixels can differ by more than 32 in any channel.
+The local limit catches errors such as the striped foreground mask on the
+walk to the stockroom, even when most of the picture matches. A failing
+picture writes `diff-NNNNNN.png` with Dolphin, native scanout and six times
+the absolute difference from left to right. Missing pictures, incomplete
+traces and failed comparisons return a nonzero exit status.
+
+The tests for conversion, thresholds and incomplete inputs need only Python,
+NumPy and Pillow.
+
+```sh
+python3 -B -m unittest native.reference.test_xfb native.reference.test_visual
+```
+
+## Reading a capture
+
 `trace.txt` records decimal fields after each `HSD_PadRenewStatus`. The first
 completed frame is 1. `scene`, `mode` and `next` come from the scene controller.
 `events` is the mask passed to its update. `elapsed_ms` comes from the game
