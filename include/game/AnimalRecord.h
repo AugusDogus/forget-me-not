@@ -272,7 +272,7 @@ void ReleaseAnimalActorId(AnimalActors*, s32 actor);
 s32 HandleAnimalLifecycleEvent(AnimalActor*, AnimalMessage*, s32 id);
 s32 HandleAnimalPlacementEvent(AnimalActor*, AnimalMessage*, s32 id);
 bool IsActorControlledByEvent(void*, s32 id);
-s32 PlayAnimalSoundInCurrentRoom(u16, s32, const Vec*, s32, s32, s32, f32);
+s32 PlayAnimalSoundInCurrentRoom(u16, s32, const Vec*, s32, s32, u32*, f32);
 
 AnimalModel* GetAnimalModelSlot(ResidentSlots*, s32 id);
 void LoadBirdModelSlot(AnimalModel*, s32 variant);

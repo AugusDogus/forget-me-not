@@ -192,7 +192,7 @@ s32 GetGrassVariant(const void*);
 void SetGrassVariant(GrassRecord*, s32);
 s32 GetGrassGrowthStage(const void*);
 s32 SetGrassGrowthStage(void*, s32);
-void CreateWorldEffect(void*, s32, Vec*, const Vec*, const Vec*, s32, f32);
+void CreateWorldEffect(void*, s32, Vec*, const Vec*, const Vec*, Vec*, f32);
 void RegisterScheduledTask(TaskManager*, FieldManager*, u32);
 bool AreBoundsVisible(void*, const Bounds*);
 void InitVisibilityObject(FieldEffect*, const Bounds*);

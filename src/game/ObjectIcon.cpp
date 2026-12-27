@@ -277,7 +277,7 @@ static const u16 iconSounds[] = {
 struct SoundSystem;
 extern "C" {
 extern SoundSystem* gSoundManager;
-s32 PlayPositionalSoundEffect(SoundSystem*, u16, const Vec*, s32, s32, s32, f32);
+s32 PlayPositionalSoundEffect(SoundSystem*, u16, const Vec*, s32, s32, u32*, f32);
 }
 
 ObjectIcon::ObjectIcon(s32 type, const Vec* point, bool sound, f32 offset, f32 duration)

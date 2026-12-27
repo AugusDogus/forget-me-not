@@ -54,7 +54,7 @@ extern s32 lbl_80349120, lbl_80349124;
 #else
 s32 TryOpenDialogueWindow(void*, s32, s32, s32, s32, s32, s32, s32);
 #endif
-void PlayPositionalSoundEffect(void*, s32, const Vec*, s32, s32, s32, f32);
+void PlayPositionalSoundEffect(void*, s32, const Vec*, s32, s32, u32*, f32);
 void SetMapMotionTarget(const void*, u32, f32, f32);
 void ResetMapMotionTarget(const void*, u32);
 void SetMapMotionSpeed(const void*, u32, f32);

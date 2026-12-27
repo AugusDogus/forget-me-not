@@ -426,7 +426,7 @@ void SetEventActorMouth(void*, s32);
 f32 GetCharacterModelHeight(s32);
 void* EventEffectManager();
 void* EventIconManager();
-void CreateWorldEffect(void*, s32, Vec*, Vec*, Vec*, s32, f32);
+void CreateWorldEffect(void*, s32, Vec*, Vec*, Vec*, Vec*, f32);
 void CreateCurrentRoomObjectIcon(void*, s32, Vec*, s32, f32, f32);
 void SetEventActorHeldItem(void*, s32);
 void SetCarriedEventActor(void*, void*);
@@ -464,7 +464,11 @@ void* EventRoomObjects();
 void* FindRoomObjectById(void*, s32);
 bool TestEventRoomObjectFlag(void*, s32);
 void SetEventRoomObjectFlag(void*, s32, u8);
+#ifdef AWL_HOST
+void SetRoomObjectAnimationRate(void*, f32, u8);
+#else
 void SetRoomObjectAnimationRate(void*, s32, f32);
+#endif
 bool IsRoomObjectAnimationFinished(void*);
 void PlaceEventItemModel(EventState*, s32, s32, Vec*, f32);
 void ResetEventItemModel(EventState*, s32);
@@ -1957,7 +1961,11 @@ extern "C" s32 DispatchEventCommand(EventState* event, s32 command, const EventA
         void* object = FindRoomObjectById(EventRoomObjects(), id);
         bool result;
         if (object) {
+#ifdef AWL_HOST
+            SetRoomObjectAnimationRate(object, value, 0);
+#else
             SetRoomObjectAnimationRate(object, 0, value);
+#endif
             SetEventRoomObjectFlag(object, 5, 1);
             result = IsRoomObjectAnimationFinished(object);
         } else {

@@ -20,7 +20,7 @@ struct CurrentRoom {
 #endif
 
 extern "C" {
-s32 PlayPositionalSoundEffect(u8*, s32, const Vec*, s32, s32, s32, f32);
+s32 PlayPositionalSoundEffect(u8*, s32, const Vec*, s32, s32, u32*, f32);
 extern u8* gSoundManager;
 #ifndef AWL_HOST
 extern SoundPositions* gSaveGame;

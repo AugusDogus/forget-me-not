@@ -65,7 +65,7 @@ extern s32 lbl_80348944;
 extern s32 lbl_80348948;
 extern s32 lbl_8034894C;
 void SetActorPathHeading(void*, s32);
-void CreateWorldEffect(void*, s32, Vec*, const Vec*, const Vec*, s32, f32);
+void CreateWorldEffect(void*, s32, Vec*, const Vec*, const Vec*, Vec*, f32);
 void PrepareFishingReturnPath(FishBehavior*);
 void PlayFishSplashSound(FishBehavior*);
 #ifdef AWL_HOST

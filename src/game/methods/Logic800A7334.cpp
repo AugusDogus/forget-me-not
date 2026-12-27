@@ -106,7 +106,7 @@ void RefreshFieldCameraPlane(RidingCamera*);
 void AdjustFieldCameraForTerrain(RidingCamera*);
 void UpdateFieldCameraPointPlane(RidingCamera*, const Vec*);
 #ifndef AWL_HOST
-void PlayAnimalSoundInCurrentRoom(u16, s32, const Vec*, s32, s32, s32, f32);
+void PlayAnimalSoundInCurrentRoom(u16, s32, const Vec*, s32, s32, u32*, f32);
 #endif
 void CreateObjectIconForRoom(void*, s32, s32, const Vec*, s32, f32, f32);
 void SetHorseState(RideAnimal*, s32);

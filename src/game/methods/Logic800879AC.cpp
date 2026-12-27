@@ -108,7 +108,7 @@ extern void* gSceneController;
 #endif
 u8 FindNearestActorTarget(ItemGroups*, s32*, s32*, TargetId*, Vec*, Vec*, s32*, s32, u32, const Vec*,
                const Vec*, f32, f32, f32);
-s32 PlayPositionalSoundEffect(void*, u16, const Vec*, s32, s32, s32, f32);
+s32 PlayPositionalSoundEffect(void*, u16, const Vec*, s32, s32, u32*, f32);
 
 void AdvanceLivestockGuide(Transition* self, MapObjectBase* body, Vec* outPosition, Vec* outDirection,
                  const Vec* position, const Vec* direction) {
@@ -196,7 +196,7 @@ void TurnLivestockGuide(Transition* self, Vec* output, const Vec* heading) {
     ++self->elapsed;
 }
 
-s32 PlayAnimalSoundInCurrentRoom(u16 sound, s32 room, const Vec* point, s32 volume, s32 pan, s32 mode, f32 range) {
+s32 PlayAnimalSoundInCurrentRoom(u16 sound, s32 room, const Vec* point, s32 volume, s32 pan, u32* output, f32 range) {
 #ifdef AWL_HOST
     if (!gEventManager->script.Idle() || room != gSceneController->currentMode) {
         return -1;
@@ -222,6 +222,6 @@ s32 PlayAnimalSoundInCurrentRoom(u16 sound, s32 room, const Vec* point, s32 volu
     case 39:
         return -1;
     }
-    return PlayPositionalSoundEffect(gSoundManager, sound, point, volume, pan, mode, range);
+    return PlayPositionalSoundEffect(gSoundManager, sound, point, volume, pan, output, range);
 }
 }

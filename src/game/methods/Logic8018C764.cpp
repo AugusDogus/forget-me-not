@@ -1,15 +1,16 @@
 #include "dolphin/types.h"
 #ifdef AWL_HOST
-#include "game/Memory.h"
-#include "game/RingBuffer.h"
+#include "game/ObjectPool.h"
 #endif
 
 extern "C" {
 void __register_global_object(void*, void (*)(void*, s32), void*);
 void DestroyObjectPool(void*, s32);
 void* ConstructRingBuffer(void*);
+#ifndef AWL_HOST
 void InitializeRingBuffer(void*, void*, s32, s32, s32);
 void ReleaseRingBufferStorage(void*);
+#endif
 void InsertEffectVoiceNodeAfter(void*, void*);
 void InsertSequenceVoiceNodeAfter(void*, void*);
 void InsertStreamGroupNodeAfter(void*, void*);

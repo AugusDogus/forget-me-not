@@ -104,7 +104,7 @@ s32 StartDoorSwing(DoorActor*, bool, f32, f32);
 #endif
 void CreateWorldEffect(EffectManager*, s32, const Vec*, const Vec*, Vec*, Vec*, f32);
 f32 WrapAngleRadians(f32);
-void PlayPositionalSoundEffect(SoundSystem*, s32, const Vec*, s32, s32, s32, f32);
+void PlayPositionalSoundEffect(SoundSystem*, s32, const Vec*, s32, s32, u32*, f32);
 void FadeMapSoundsToRoom(MapSoundListener*, s32);
 void ClearMotionChildAttachment(ActorAnimation*);
 void StartScreenFadeBetweenColors(ScreenFade*, GXColor, GXColor, f32, bool, bool);

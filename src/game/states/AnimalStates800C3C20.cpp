@@ -158,7 +158,7 @@ f32 GetPoultryModelHeight(s32);
 void PlayBirdActionMotion(AnimalDisplay*, s32, s32, bool, u8);
 void PlayBirdActionMotionAtSpeed(AnimalDisplay*, s32, s32, bool, u8, f32);
 void SetBirdModelTextureFrame(AnimalDisplay*, s32, s32);
-void PlayAnimalSoundInCurrentRoom(u16, s32, const Vec*, s32, s32, s32, f32);
+void PlayAnimalSoundInCurrentRoom(u16, s32, const Vec*, s32, s32, u32*, f32);
 void SpawnAnimalMedicineEffect(Controller*, s32, const Vec*, const Vec*);
 void SetBirdState(Controller*, s32);
 void DispatchBirdCommand(Controller*, s32);

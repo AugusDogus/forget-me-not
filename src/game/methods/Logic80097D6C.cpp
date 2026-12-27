@@ -18,7 +18,7 @@ void BeginFarmAction(ObjectFarm*, s32);
 void ClearFarmAction(ObjectFarm*);
 void DropCropProduce(ObjectFarm*);
 void ResetCropGraphic(CropVisual*);
-void CreateWorldEffect(void*, s32, Vec*, Vec*, s32, s32, f32);
+void CreateWorldEffect(void*, s32, Vec*, Vec*, Vec*, Vec*, f32);
 void TryStartEventById(void*, s32, u8, s32);
 extern void* gEffectManager;
 extern void* gEventManager;
