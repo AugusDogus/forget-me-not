@@ -7,9 +7,10 @@ import tempfile
 from pathlib import Path
 
 
-def reject(*options: str | Path, reason: str, window: bool = False, **env: str) -> None:
+def reject(*options: str | Path, reason: str, window: bool = False,
+           disc: str | Path = "missing.iso", **env: str) -> None:
     mode = [] if window else ["--headless"]
-    run = subprocess.run([sys.argv[1], *mode, "--iso", "missing.iso", *options],
+    run = subprocess.run([sys.argv[1], *mode, "--iso", disc, *options],
                          capture_output=True, text=True, env={**os.environ, **env})
     if run.returncode != 1 or reason not in run.stderr:
         sys.exit(f"Expected {reason!r} for {options}, got {run.returncode} and {run.stderr!r}")
@@ -32,6 +33,49 @@ with tempfile.TemporaryDirectory(dir=Path(sys.argv[1]).resolve().parent) as dire
         if run.returncode != 1 or expected not in run.stderr:
             sys.exit(f"Disc lookup for {args} expected {expected!r}, got {run.stderr!r}")
 
+    # A packaged launcher can live anywhere. Include spaces and non-ASCII names.
+    elsewhere = root / "elsewhere"
+    elsewhere.mkdir()
+    disc.unlink()
+    for name in ("game.iso", "A Wonderful Life 牧場.GCM"):
+        adjacent = binary.parent / name
+        adjacent.write_bytes(b"beside binary")
+        run = subprocess.run([binary, "--headless", "--frames", "1"], cwd=elsewhere,
+                             capture_output=True, text=True)
+        if run.returncode != 1 or "got 13 bytes" not in run.stderr:
+            sys.exit(f"Did not find {name} beside the launcher: {run.stderr!r}")
+        adjacent.unlink()
+
+    # Only an interactive game should read the saved disc selection. A
+    # frame limit prevents a picker or window if the file is unavailable.
+    profile = root / "user data"
+    profile.mkdir()
+    saved = profile / "disc.path"
+    selected = elsewhere / "My game 牧場.iso"
+    selected.write_bytes(b"selected")
+    adjacent = binary.parent / "game.iso"
+    adjacent.write_bytes(b"beside binary")
+    for content, expected in (
+        (f"{selected}\n".encode(), "got 8 bytes"),
+        (b"relative.iso\n", "got 13 bytes"),
+        (f"{selected}\nextra\n".encode(), "got 13 bytes"),
+        (f"{selected}\0\n".encode(), "got 13 bytes"),
+        (b"X" * 32769, "got 13 bytes"),
+        (f"{elsewhere / 'missing.iso'}\n".encode(), "got 13 bytes"),
+    ):
+        saved.write_bytes(content)
+        for mode in ([], ["--headless"]):
+            run = subprocess.run([binary, *mode, "--frames", "1", "--card", profile],
+                                 cwd=elsewhere, capture_output=True, text=True)
+            if not mode and "This build has no renderer" in run.stderr:
+                continue
+            reason = "got 13 bytes" if mode else expected
+            if run.returncode != 1 or reason not in run.stderr or saved.read_bytes() != content:
+                sys.exit(f"Unexpected disc lookup with {mode} and {content[:60]!r}: {run.stderr!r}")
+    run = subprocess.run([binary, selected, "--headless", "--frames", "1"],
+                         cwd=elsewhere, capture_output=True, text=True)
+    if run.returncode != 1 or "got 8 bytes" not in run.stderr:
+        sys.exit(f"Did not respect the positional disc path: {run.stderr!r}")
 
 with tempfile.TemporaryDirectory() as directory:
     card = Path(directory)
@@ -49,9 +93,10 @@ with tempfile.TemporaryDirectory() as directory:
             reject("--card", card, option, target, reason="slot A")
         reject("--card", card, option, sound, reason="sound mode")
         reject("--card", card, option, card / "settings.ini", reason="settings")
+        reject("--card", card, option, card / "disc.path", reason="disc selection")
     if image.read_bytes() != b"original save":
         sys.exit("Rejected output modified the card")
-    reject("--iso", image, "--record", symlink, reason="input file")
+    reject("--record", symlink, disc=image, reason="input file")
     reject("--replay", hardlink, "--record", image, reason="input file")
     reject("--record", hardlink, "--screenshot", image, reason="different files")
     reject("--frames", "0", reason="positive whole number")
@@ -60,6 +105,10 @@ with tempfile.TemporaryDirectory() as directory:
         reject("--aspect", aspect, "--frames", "1", reason="Cannot open ISO")
     reject("--take-over", reason="requires --replay")
     reject("--fullscreen", reason="either --headless or --fullscreen")
+    reject("--choose-disc", reason="--choose-disc requires")
+    reject("--choose-disc", window=True, reason="either --iso or --choose-disc")
+    reject("--iso", image, reason="only one disc")
+    reject(image, reason="only one disc")
     reject("--no-card", "--card", card, reason="either --card or --no-card")
     reject("--card", card, "--no-card", reason="either --card or --no-card")
 

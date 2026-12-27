@@ -70,6 +70,12 @@ foreach(image game wlp0 wlp1 wlp2)
          CONTENT "$<JOIN:$<TARGET_OBJECTS:${image}-objects>,\n>\n")
 endforeach()
 set_source_files_properties("${root}/src/game/Main.cpp" PROPERTIES COMPILE_DEFINITIONS main=awl_main)
+# Keep installation paths out of __FILE__ in packaged game diagnostics.
+get_filename_component(source_root "${root}" ABSOLUTE)
+set_source_files_properties("${root}/src/game/methods/Logic800D45D0.cpp"
+                            "${root}/src/game/methods/Logic800D4FF4.cpp"
+                            "${root}/src/wlp1/methods/Logic00013E3C.cpp"
+    PROPERTIES COMPILE_OPTIONS "-fmacro-prefix-map=${source_root}/=")
 
 set(kernels "${sdk}/src/mtx/quat.c" "${root}/libs/doshin/src/charPipeline/skinning/SKNControl.c")
 set_source_files_properties(${kernels} PROPERTIES LANGUAGE CXX)
@@ -81,13 +87,13 @@ set_source_files_properties(sdk/math.cpp PROPERTIES
     INCLUDE_DIRECTORIES "${root}/libs/fzero/include;${CMAKE_CURRENT_SOURCE_DIR}/sdk/math")
 include(nod.cmake)
 file(GLOB platform CONFIGURE_DEPENDS sdk/*.cpp data/*.cpp)
-add_library(awl-platform OBJECT ${platform} disc.cpp disc_image.cpp input.cpp options.cpp options_draw.cpp settings.cpp tape.cpp
+add_library(awl-platform OBJECT ${platform} disc.cpp disc_image.cpp input.cpp launch.cpp options.cpp options_draw.cpp settings.cpp tape.cpp
             "${sdk}/src/support/List.c" "${root}/src/sdk/Arc.cpp" ${kernels})
 awl_enable_aurora(awl-platform)
 target_link_libraries(awl-platform PUBLIC PkgConfig::THP SDL3::SDL3 ${CMAKE_DL_LIBS})
 if(AWL_NOD)
     target_link_libraries(awl-platform PUBLIC awl-nod)
-    set_source_files_properties(disc_image.cpp PROPERTIES COMPILE_DEFINITIONS AWL_NOD=1)
+    set_source_files_properties(disc_image.cpp launch.cpp PROPERTIES COMPILE_DEFINITIONS AWL_NOD=1)
 endif()
 include(sdk/musyx.cmake)
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/sdk/hsd.cmake")
@@ -98,6 +104,9 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/sdk/particles.cmake")
 endif()
 
 include(bind.cmake)
+if(WIN32)
+    target_link_options(hmawl PRIVATE -municode)
+endif()
 if(AWL_AURORA)
     target_compile_definitions(hmawl PRIVATE AWL_AURORA=1)
 endif()

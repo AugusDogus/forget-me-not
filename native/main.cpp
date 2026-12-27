@@ -2,6 +2,7 @@
 #include "game/Frame.h"
 #include "game/Scene.h"
 #include "input.h"
+#include "launch.h"
 #include "options.h"
 #include "paths.h"
 #include "sdk/audio.h"
@@ -44,22 +45,8 @@ struct Options {
     std::vector<u32> captures;
     std::optional<awl::gx::Aspect> aspect;
     u32 frames{};
-    bool headless{}, fullscreen{}, trace{}, takeOver{};
+    bool headless{}, fullscreen{}, trace{}, takeOver{}, chooseDisc{};
 };
-
-fs::path defaultDisc() {
-    constexpr auto disc = "orig/GYWEE9/game.iso";
-    if (fs::exists(disc)) return disc;
-    // Both build/linux and build/port/<mode> can be launched outside the checkout.
-    std::error_code error;
-    auto dir = fs::read_symlink("/proc/self/exe", error).parent_path();
-    while (dir.has_relative_path() && dir.filename() != "build") dir = dir.parent_path();
-    if (dir.filename() == "build") {
-        const auto candidate = dir.parent_path() / disc;
-        if (fs::exists(candidate)) return candidate;
-    }
-    return disc;
-}
 
 bool sameFile(const fs::path& first, const fs::path& second) {
     if (first.empty() || second.empty()) return false;
@@ -87,43 +74,38 @@ std::vector<u32> readCaptures(const fs::path& path) {
     return frames;
 }
 
-fs::path defaultCard() {
-    if (const char* data = std::getenv("XDG_DATA_HOME"); data && fs::path(data).is_absolute())
-        return fs::path(data) / "forget-me-not";
-    if (const char* home = std::getenv("HOME"); home && fs::path(home).is_absolute())
-        return fs::path(home) / ".local/share/forget-me-not";
-    throw std::runtime_error("Cannot locate slot A. Please set HOME, specify --card DIRECTORY or use --no-card.");
-}
-
-Options parse(int argc, char** argv) {
+Options parse(const std::vector<std::string>& args) {
     Options opts;
     bool noCard = false;
-    for (int i = 1; i < argc; ++i) {
-        const std::string_view arg = argv[i];
+    for (std::size_t i = 1; i < args.size(); ++i) {
+        const std::string_view arg = args[i];
         auto value = [&]() -> std::string_view {
-            if (++i >= argc || !*argv[i]) throw std::runtime_error("Missing value for " + std::string(arg));
-            return argv[i];
+            if (++i >= args.size() || args[i].empty()) throw std::runtime_error("Missing value for " + std::string(arg));
+            return args[i];
         };
         if (arg == "--help" || arg == "-h") {
-            std::puts("Usage: hmawl [--iso PATH] [--headless | --fullscreen] [--frames N] [--trace]\n"
+            std::puts("Usage: hmawl [PATH | --iso PATH | --choose-disc] [--headless | --fullscreen] [--frames N] [--trace]\n"
                       "             [--replay TAPE [--take-over]] [--record TAPE] [--screenshot PNG]\n"
                       "             [--screenshots NEW_DIRECTORY --capture-frames LIST]\n"
                       "             [--card DIRECTORY | --no-card] [--aspect 4:3|16:9|16:10|21:9]\n"
-                      "Looks for orig/GYWEE9/game.iso in the working directory, then the build's project.\n"
+                      "Place a disc image beside the launcher, or choose it in the system file picker.\n"
                       "Use --screenshot for the final frame or list increasing frame numbers, one per line.\n"
-                      "Live play saves to $XDG_DATA_HOME/forget-me-not or ~/.local/share/forget-me-not.\n"
+                      "Live play uses the system data directory unless you specify --card DIRECTORY.\n"
                       "Headless runs and replays use an empty card slot unless you specify --card.\n"
                       "Use --take-over to switch to live controls after a windowed replay.\n"
                       "Press Escape for options or F11 to toggle fullscreen.");
             std::_Exit(std::fflush(stdout) == 0 ? 0 : 1);
-        } else if (arg == "--iso") opts.disc = value();
-        else if (arg == "--replay") opts.replay = value();
-        else if (arg == "--record") opts.record = value();
-        else if (arg == "--card") opts.card = value();
+        } else if (arg == "--iso" || (!arg.empty() && arg.front() != '-')) {
+            if (!opts.disc.empty()) throw std::runtime_error("Specify only one disc image.");
+            opts.disc = awl::fromUtf8(arg == "--iso" ? value() : arg);
+        } else if (arg == "--replay") opts.replay = awl::fromUtf8(value());
+        else if (arg == "--record") opts.record = awl::fromUtf8(value());
+        else if (arg == "--card") opts.card = awl::fromUtf8(value());
         else if (arg == "--no-card") noCard = true;
-        else if (arg == "--screenshot") opts.screenshot = value();
-        else if (arg == "--screenshots") opts.screenshots = value();
-        else if (arg == "--capture-frames") opts.captureList = value();
+        else if (arg == "--choose-disc") opts.chooseDisc = true;
+        else if (arg == "--screenshot") opts.screenshot = awl::fromUtf8(value());
+        else if (arg == "--screenshots") opts.screenshots = awl::fromUtf8(value());
+        else if (arg == "--capture-frames") opts.captureList = awl::fromUtf8(value());
         else if (arg == "--trace") opts.trace = true;
         else if (arg == "--headless") opts.headless = true;
         else if (arg == "--fullscreen") opts.fullscreen = true;
@@ -139,6 +121,10 @@ Options parse(int argc, char** argv) {
                 throw std::runtime_error("--frames needs a positive whole number");
         } else throw std::runtime_error("Unknown option " + std::string(arg) + ". See --help.");
     }
+    if (opts.chooseDisc && (opts.headless || !opts.replay.empty()))
+        throw std::runtime_error("--choose-disc requires a window without replay input.");
+    if (opts.chooseDisc && !opts.disc.empty())
+        throw std::runtime_error("Choose either --iso or --choose-disc.");
     if (opts.headless && opts.fullscreen)
         throw std::runtime_error("Choose either --headless or --fullscreen.");
     if (opts.takeOver && (opts.headless || opts.replay.empty()))
@@ -161,17 +147,18 @@ Options parse(int argc, char** argv) {
             throw std::runtime_error("The capture list requests a screenshot past the last frame.");
         if (!opts.frames && opts.replay.empty()) opts.frames = opts.captures.back();
     }
-    if (opts.disc.empty()) opts.disc = defaultDisc();
     // A recording can contain a diary overwrite. Only mount personal saves for live play.
     if (!noCard && opts.card.empty() && !opts.headless && opts.replay.empty())
-        opts.card = defaultCard();
+        opts.card = awl::launch::cardDirectory();
     for (const auto& output : {opts.record, opts.screenshot}) {
         if (sameFile(output, opts.disc) || sameFile(output, opts.replay) || sameFile(output, opts.captureList))
-            throw std::runtime_error("Output would overwrite an input file. Choose a different path for " + output.string());
+            throw std::runtime_error("Output would overwrite an input file. Choose a different path for " + awl::utf8(output));
         if (!opts.card.empty() && sameFile(output, opts.card / awl::card::imageFilename))
-            throw std::runtime_error("Output would overwrite slot A. Choose a different path for " + output.string());
+            throw std::runtime_error("Output would overwrite slot A. Choose a different path for " + awl::utf8(output));
         if (!opts.card.empty() && sameFile(output, opts.card / awl::os::soundModeFilename))
-            throw std::runtime_error("Output would overwrite the sound mode. Choose a different path for " + output.string());
+            throw std::runtime_error("Output would overwrite the sound mode. Choose a different path for " + awl::utf8(output));
+        if (!opts.card.empty() && sameFile(output, opts.card / awl::launch::discFilename))
+            throw std::runtime_error("Output would overwrite the disc selection. Choose another output path.");
         if (!opts.card.empty() && sameFile(output, opts.card / awl::settingsFilename))
             throw std::runtime_error("Output would overwrite the settings. Choose a different path for " + awl::utf8(output));
     }
@@ -204,8 +191,14 @@ extern "C" void AwlObserveFrame(unsigned events) {
     captureFrames = captureFrames.subspan(1);
 }
 
+#ifdef _WIN32
+int wmain(int argc, wchar_t** argv) try {
+#else
 int main(int argc, char** argv) try {
-    auto opts = parse(argc, argv);
+#endif
+    std::vector<std::string> args;
+    for (int i = 0; i < argc; ++i) args.push_back(awl::utf8(fs::path(argv[i])));
+    auto opts = parse(args);
     std::optional<awl::Tape> tape;
     if (!opts.replay.empty()) {
         tape.emplace(opts.replay);
@@ -217,17 +210,29 @@ int main(int argc, char** argv) try {
     }
     if (!opts.frames && (opts.headless || !opts.screenshot.empty()))
         throw std::runtime_error("Use --frames N or --replay TAPE to set the last frame.");
-    const awl::Disc disc(opts.disc);
-    disc.verify();
-    awl::dvd::mount(disc);
+    const bool live = !opts.headless && !tape;
+    const auto profile = live ? opts.card : fs::path{};
+    std::vector<fs::path> candidates;
+    if (!opts.disc.empty()) candidates.push_back(opts.disc);
+    else if (!opts.chooseDisc) candidates = awl::launch::discCandidates(profile);
+    auto protectDisc = [&](const fs::path& path) {
+        if (sameFile(opts.record, path) || sameFile(opts.screenshot, path))
+            throw std::runtime_error("Output would overwrite an input file. Choose another output path.");
+    };
+    for (const auto& path : candidates) protectDisc(path);
+    const bool interactive = live && opts.disc.empty() && (!opts.frames || opts.chooseDisc);
+    const auto selection = awl::launch::openDisc(candidates, interactive);
+    if (!selection.disc) return 0;
+    protectDisc(selection.path);
+    awl::dvd::mount(*selection.disc);
     if (!opts.card.empty()) {
         awl::card::mount(opts.card);
         awl::os::loadSoundMode(opts.card);
+        if (selection.picked) awl::launch::rememberDisc(profile, selection.path);
     }
 
     // Replays are independent of local control bindings, audio levels and display preferences.
-    const auto preferences = !opts.headless && !tape && !opts.card.empty()
-        ? opts.card / awl::settingsFilename : fs::path{};
+    const auto preferences = profile.empty() ? fs::path{} : profile / awl::settingsFilename;
     auto settings = awl::loadSettings(preferences);
     if (opts.fullscreen) settings.fullscreen = true;
     if (opts.aspect) settings.aspect = *opts.aspect;
@@ -255,13 +260,10 @@ int main(int argc, char** argv) try {
     if (!opts.record.empty()) recorder.emplace(opts.record);
     std::string cache;
 #ifdef AWL_AURORA
-    const auto* xdg = std::getenv("XDG_CACHE_HOME");
-    const auto* home = std::getenv("HOME");
-    fs::path base = xdg && *xdg ? fs::path(xdg) :
-                    home && *home ? fs::path(home) / ".cache" : fs::current_path();
     // Only warm pipelines compiled with the current GX material bindings.
-    cache = (base / "hmawl" / "gx-v1" / "").string();
-    fs::create_directories(cache);
+    const auto pipelineDirectory = awl::launch::cacheDirectory() / "gx-v1" / "";
+    fs::create_directories(pipelineDirectory);
+    cache = awl::utf8(pipelineDirectory);
 #endif
     awl::gx::configure({
         .headless = opts.headless, .fullscreen = settings.fullscreen, .aspect = settings.aspect,
@@ -323,6 +325,7 @@ int main(int argc, char** argv) try {
     throw std::runtime_error("The console main loop returned unexpectedly.");
 } catch (const std::exception& error) {
     sndQuit();
+    if (argc == 1) awl::launch::showError(error.what());
     std::fprintf(stderr, "hmawl: %s\n", error.what());
     std::fflush(nullptr);
     std::_Exit(1);
