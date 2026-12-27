@@ -1,14 +1,16 @@
 """Check launcher safety before opening a disc or any output file."""
 
+import os
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 
-def reject(*options: str | Path, reason: str) -> None:
-    run = subprocess.run([sys.argv[1], "--headless", "--iso", "missing.iso", *options],
-                         capture_output=True, text=True)
+def reject(*options: str | Path, reason: str, window: bool = False, **env: str) -> None:
+    mode = [] if window else ["--headless"]
+    run = subprocess.run([sys.argv[1], *mode, "--iso", "missing.iso", *options],
+                         capture_output=True, text=True, env={**os.environ, **env})
     if run.returncode != 1 or reason not in run.stderr:
         sys.exit(f"Expected {reason!r} for {options}, got {run.returncode} and {run.stderr!r}")
 
@@ -35,3 +37,22 @@ with tempfile.TemporaryDirectory() as directory:
     reject("--record", hardlink, "--screenshot", image, reason="different files")
     reject("--frames", "0", reason="positive whole number")
     reject("--take-over", reason="requires --replay")
+    reject("--no-card", "--card", card, reason="either --card or --no-card")
+    reject("--card", card, "--no-card", reason="either --card or --no-card")
+
+    # Resolve the normal play directory before opening any outputs or the window.
+    data = card / "data" / "forget-me-not"
+    fallback = card / ".local/share/forget-me-not"
+    reject("--record", data / image.name, reason="slot A", window=True, XDG_DATA_HOME=str(data.parent))
+    for xdg in ("", "relative"):
+        reject("--record", fallback / sound.name, reason="sound mode", window=True,
+               HOME=directory, XDG_DATA_HOME=xdg)
+    reject(reason="set HOME", window=True, HOME="", XDG_DATA_HOME="")
+    # Test runs and scripted inputs must never implicitly use personal saves.
+    reject("--frames", "1", reason="Cannot open ISO", HOME="", XDG_DATA_HOME="")
+    reject("--no-card", "--record", image, "--screenshot", image, reason="different files",
+           window=True, HOME="", XDG_DATA_HOME="")
+    reject("--replay", symlink, "--record", image, reason="input file",
+           window=True, HOME="", XDG_DATA_HOME="")
+    if data.exists() or fallback.exists():
+        sys.exit("Validating launcher arguments created a personal save directory")

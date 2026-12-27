@@ -44,8 +44,17 @@ bool sameFile(const fs::path& first, const fs::path& second) {
            (fs::exists(first) && fs::exists(second) && fs::equivalent(first, second));
 }
 
+fs::path defaultCard() {
+    if (const char* data = std::getenv("XDG_DATA_HOME"); data && fs::path(data).is_absolute())
+        return fs::path(data) / "forget-me-not";
+    if (const char* home = std::getenv("HOME"); home && fs::path(home).is_absolute())
+        return fs::path(home) / ".local/share/forget-me-not";
+    throw std::runtime_error("Cannot locate slot A. Please set HOME, specify --card DIRECTORY or use --no-card.");
+}
+
 Options parse(int argc, char** argv) {
     Options opts;
+    bool noCard = false;
     for (int i = 1; i < argc; ++i) {
         const std::string_view arg = argv[i];
         auto value = [&]() -> std::string_view {
@@ -54,15 +63,18 @@ Options parse(int argc, char** argv) {
         };
         if (arg == "--help" || arg == "-h") {
             std::puts("Usage: hmawl [--iso PATH] [--headless] [--frames N] [--trace]\n"
-                      "             [--replay TAPE [--take-over]] [--record TAPE] [--card DIRECTORY]\n"
-                      "             [--screenshot PNG]\n"
+                      "             [--replay TAPE [--take-over]] [--record TAPE] [--screenshot PNG]\n"
+                      "             [--card DIRECTORY | --no-card]\n"
                       "The default input is orig/GYWEE9/game.iso. Screenshots use the last requested frame.\n"
+                      "Live play saves to $XDG_DATA_HOME/forget-me-not or ~/.local/share/forget-me-not.\n"
+                      "Headless runs and replays use an empty card slot unless you specify --card.\n"
                       "Use --take-over to switch to live controls after a windowed replay.");
             std::_Exit(std::fflush(stdout) == 0 ? 0 : 1);
         } else if (arg == "--iso") opts.disc = value();
         else if (arg == "--replay") opts.replay = value();
         else if (arg == "--record") opts.record = value();
         else if (arg == "--card") opts.card = value();
+        else if (arg == "--no-card") noCard = true;
         else if (arg == "--screenshot") opts.screenshot = value();
         else if (arg == "--trace") opts.trace = true;
         else if (arg == "--headless") opts.headless = true;
@@ -79,6 +91,11 @@ Options parse(int argc, char** argv) {
         throw std::runtime_error("--take-over requires --replay TAPE in a window with live input.");
     if (opts.takeOver && !opts.screenshot.empty() && !opts.frames)
         throw std::runtime_error("Use --frames N to select the screenshot frame after taking over.");
+    if (noCard && !opts.card.empty())
+        throw std::runtime_error("Choose either --card or --no-card.");
+    // A recording can contain a diary overwrite. Only mount personal saves for live play.
+    if (!noCard && opts.card.empty() && !opts.headless && opts.replay.empty())
+        opts.card = defaultCard();
     for (const auto& output : {opts.record, opts.screenshot}) {
         if (sameFile(output, opts.disc) || sameFile(output, opts.replay))
             throw std::runtime_error("Output would overwrite an input file. Choose a different path for " + output.string());
