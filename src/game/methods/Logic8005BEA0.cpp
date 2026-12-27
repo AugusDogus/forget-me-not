@@ -28,7 +28,9 @@ struct ResidentMode {
 inline ResidentTraits::~ResidentTraits() {}
 
 struct ResidentAction {
+#ifndef AWL_HOST
     ResidentAction(const ResidentAction&);
+#endif
     s32 value;
 };
 
@@ -42,7 +44,11 @@ extern u32 lbl_80346C30, lbl_80346C34;
 extern u32 lbl_80346C38, lbl_80346C3C;
 extern u32 lbl_80346C40, lbl_80346C44;
 bool IsChildPastFirstChapter(Resident*);
+#ifdef AWL_HOST
+void GetResidentMotionFlags(s32*, Resident*);
+#else
 ResidentAction GetResidentMotionFlags(Resident*);
+#endif
 TravelSave* GetResidentSave(Resident*);
 #ifdef AWL_HOST
 const s32* GetResidentActivity(Resident*);
@@ -127,7 +133,12 @@ static inline void ApplyEnergyDelta(TravelSave* save, const ResidentAction& acti
 void UpdateResidentActionEffects(ScheduledResident* self, u32 events, s32 other) {
     bool child = IsChildPastFirstChapter(self);
     bool paired = other != -1;
+#ifdef AWL_HOST
+    ResidentAction action;
+    GetResidentMotionFlags(&action.value, self);
+#else
     ResidentAction action(GetResidentMotionFlags(self));
+#endif
     TravelSave* save = GetResidentSave(self);
 #ifdef AWL_HOST
     if (*GetResidentActivity(self) != 1) {

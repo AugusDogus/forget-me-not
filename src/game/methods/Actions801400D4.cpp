@@ -33,6 +33,7 @@ void ClosePathDataArchive(ResourceArchive* archive) {
 
 #ifdef AWL_HOST
 #include "game/EraseManager.h"
+#include "game/ResidentRecordView.h"
 typedef EraseManager EraseView;
 #else
 struct EraseView : Task {
@@ -68,7 +69,14 @@ struct DefaultRoom {
     const ResidentLocationData::Home* home;
 };
 
+#ifdef AWL_HOST
+typedef ResidentRecordView<ResidentSchedules::Day> ScheduleDay;
+typedef ResidentRecordView<ResidentSchedules::Visit> ScheduleVisit;
+typedef ResidentRecordView<ResidentLocationData::Home> ResidentHome;
+typedef ResidentRecordView<ResidentLocationData::List> LocationList;
+#else
 struct LocationList;
+#endif
 
 struct MotionSchedule {
     virtual ~MotionSchedule();
@@ -219,11 +227,20 @@ s32 UsesLowInteractionCamera(s32 actor, u32 chapter) {
     return 0;
 }
 
+#ifdef AWL_HOST
+// The native C++ callers return these views by value. On ARM64 the
+// compiler passes the result in x8, separate from the explicit arguments.
+ScheduleDay GetResidentScheduleDay(const ScheduleList* self, u32 index) {
+    const ResidentSchedules::Schedule* schedule = self->schedule;
+    return ScheduleDay(schedule->count > index ? &schedule->days[index] : NULL);
+}
+#else
 void GetResidentScheduleDay(ResidentSchedule* result, ScheduleList* self, u32 index) {
     const ResidentSchedules::Schedule* schedule = self->schedule;
     const ResidentSchedules::Day* day = schedule->count > index ? &schedule->days[index] : NULL;
     InitResidentScheduleDay(result, day);
 }
+#endif
 
 bool MatchesResidentScheduleChapter(const ResidentSchedule* self, s32 chapter) {
     return (self->day->chapters & static_cast<u8>(1 << chapter)) != 0;
@@ -233,16 +250,32 @@ bool HasResidentScheduleFlag(const ResidentSchedule* self, s32 bit) {
     return (self->day->flags & static_cast<u16>(1 << bit)) != 0;
 }
 
+#ifdef AWL_HOST
+ScheduleVisit GetResidentScheduleVisit(const ResidentSchedule* self, u32 index) {
+    const ResidentSchedules::Day* day = self->day;
+    return ScheduleVisit(day->count > index ? &day->visits[index] : NULL);
+}
+#else
 void GetResidentScheduleVisit(ScheduleEntry* result, ResidentSchedule* self, u32 index) {
     const ResidentSchedules::Day* day = self->day;
     const ResidentSchedules::Visit* visit = day->count > index ? &day->visits[index] : NULL;
     InitResidentScheduleVisit(result, visit);
 }
+#endif
 
 s32 GetResidentVisitLocation(const ScheduleEntry* self) {
     return self->visit->location;
 }
 
+#ifdef AWL_HOST
+ResidentHome GetResidentHome(const Residence* self) {
+    return ResidentHome(self->home);
+}
+
+LocationList GetResidentLocationList(const Residence* self) {
+    return LocationList(self->locations);
+}
+#else
 void GetResidentHome(DefaultRoom* result, Residence* self) {
     InitResidentHome(result, self->home);
 }
@@ -250,6 +283,7 @@ void GetResidentHome(DefaultRoom* result, Residence* self) {
 void GetResidentLocationList(LocationList* result, Residence* self) {
     InitResidentLocationList(result, self->locations);
 }
+#endif
 
 bool IsResidentHomeRoom(const DefaultRoom* self, s32 room) {
     return self->home->room == room;

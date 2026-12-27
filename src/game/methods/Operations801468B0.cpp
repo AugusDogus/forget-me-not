@@ -2,21 +2,12 @@
 #include "game/ResidentGifts.h"
 #include "game/ResidentLocations.h"
 #include "game/ResidentMotion.h"
+#include "game/ResidentRecordView.h"
 #include "game/ResidentSchedules.h"
 #include "game/ResidentTargetActions.h"
 #ifdef AWL_HOST
 #include <new>
 #endif
-
-template <class T> struct ResidentRecordView {
-#ifdef AWL_HOST
-    explicit ResidentRecordView(const T* value = NULL) : record(value) {}
-    virtual ~ResidentRecordView() {}
-#else
-    s32* vtable;
-#endif
-    const T* record;
-};
 
 typedef ResidentRecordView<ResidentSchedules::Schedule> ScheduleList;
 typedef ResidentRecordView<ResidentSchedules::Day> ScheduleDay;
