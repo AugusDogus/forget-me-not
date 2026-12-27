@@ -153,6 +153,11 @@ exits at the last recorded frame. `--frames N` sets an explicit end frame,
 saves the final rendered frame. A recording contains input only. Replays
 need the same initial card contents.
 
+To capture several frames in one replay, pass `--screenshots NEW_DIRECTORY`
+and `--capture-frames LIST`. List one positive frame number per line, in
+increasing order. Frame 1 produces `000001.png`. The launcher requires a
+new directory to protect earlier captures.
+
 Substitute `native/tests/barn.py` for `native/tests/opening.py` to start
 in the barn holding the first bottle of milk. Use `native/tests/hoe.py`
 to begin in the field with the hoe equipped and one square tilled.

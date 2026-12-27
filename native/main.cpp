@@ -2,6 +2,7 @@
 #include "game/Frame.h"
 #include "game/Scene.h"
 #include "input.h"
+#include "paths.h"
 #include "sdk/boot.h"
 #include "sdk/card.h"
 #include "sdk/dvd.h"
@@ -19,10 +20,13 @@
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
+#include <fstream>
 #include <optional>
+#include <span>
 #include <stdexcept>
 #include <string_view>
 #include <thread>
+#include <vector>
 
 // The only renamed entry point in src/game/Main.cpp.
 void awl_main();
@@ -33,7 +37,8 @@ using Clock = std::chrono::steady_clock;
 
 struct Options {
     fs::path disc;
-    fs::path replay, record, screenshot, card;
+    fs::path replay, record, screenshot, card, screenshots, captureList;
+    std::vector<u32> captures;
     u32 frames{};
     bool headless{}, fullscreen{}, trace{}, takeOver{};
 };
@@ -58,6 +63,26 @@ bool sameFile(const fs::path& first, const fs::path& second) {
            (fs::exists(first) && fs::exists(second) && fs::equivalent(first, second));
 }
 
+std::vector<u32> readCaptures(const fs::path& path) {
+    std::ifstream file(path);
+    if (!file) throw std::runtime_error("Cannot open capture list " + awl::utf8(path));
+    std::vector<u32> frames;
+    std::string line;
+    for (; std::getline(file, line);) {
+        if (line.ends_with('\r')) line.pop_back();
+        u32 frame{};
+        const auto end = line.data() + line.size();
+        const auto result = std::from_chars(line.data(), end, frame);
+        if (result.ec != std::errc{} || result.ptr != end || !frame || (!frames.empty() && frame <= frames.back()))
+            throw std::runtime_error(awl::utf8(path) + ":" + std::to_string(frames.size() + 1) +
+                                     ": Expected increasing positive frame numbers, one per line.");
+        frames.push_back(frame);
+    }
+    if (file.bad()) throw std::runtime_error("Cannot read capture list " + awl::utf8(path));
+    if (frames.empty()) throw std::runtime_error("The capture list needs positive frame numbers.");
+    return frames;
+}
+
 fs::path defaultCard() {
     if (const char* data = std::getenv("XDG_DATA_HOME"); data && fs::path(data).is_absolute())
         return fs::path(data) / "forget-me-not";
@@ -78,9 +103,10 @@ Options parse(int argc, char** argv) {
         if (arg == "--help" || arg == "-h") {
             std::puts("Usage: hmawl [--iso PATH] [--headless | --fullscreen] [--frames N] [--trace]\n"
                       "             [--replay TAPE [--take-over]] [--record TAPE] [--screenshot PNG]\n"
+                      "             [--screenshots NEW_DIRECTORY --capture-frames LIST]\n"
                       "             [--card DIRECTORY | --no-card]\n"
                       "Looks for orig/GYWEE9/game.iso in the working directory, then the build's project.\n"
-                      "Screenshots use the last requested frame.\n"
+                      "Use --screenshot for the final frame or list increasing frame numbers, one per line.\n"
                       "Live play saves to $XDG_DATA_HOME/forget-me-not or ~/.local/share/forget-me-not.\n"
                       "Headless runs and replays use an empty card slot unless you specify --card.\n"
                       "Use --take-over to switch to live controls after a windowed replay.\n"
@@ -92,6 +118,8 @@ Options parse(int argc, char** argv) {
         else if (arg == "--card") opts.card = value();
         else if (arg == "--no-card") noCard = true;
         else if (arg == "--screenshot") opts.screenshot = value();
+        else if (arg == "--screenshots") opts.screenshots = value();
+        else if (arg == "--capture-frames") opts.captureList = value();
         else if (arg == "--trace") opts.trace = true;
         else if (arg == "--headless") opts.headless = true;
         else if (arg == "--fullscreen") opts.fullscreen = true;
@@ -112,12 +140,26 @@ Options parse(int argc, char** argv) {
         throw std::runtime_error("Use --frames N to select the screenshot frame after taking over.");
     if (noCard && !opts.card.empty())
         throw std::runtime_error("Choose either --card or --no-card.");
+    if (opts.screenshots.empty() != opts.captureList.empty())
+        throw std::runtime_error("Use --screenshots DIRECTORY and --capture-frames FILE together.");
+    if (!opts.screenshots.empty()) {
+        if (!opts.screenshot.empty())
+            throw std::runtime_error("Choose either --screenshot or --screenshots.");
+        if (fs::exists(opts.screenshots))
+            throw std::runtime_error("Choose a new directory for --screenshots to preserve existing files.");
+        if (!opts.record.empty() && sameFile(fs::absolute(opts.record).parent_path(), opts.screenshots))
+            throw std::runtime_error("Save the recording outside the screenshot directory.");
+        opts.captures = readCaptures(opts.captureList);
+        if (opts.frames && opts.captures.back() > opts.frames)
+            throw std::runtime_error("The capture list requests a screenshot past the last frame.");
+        if (!opts.frames && opts.replay.empty()) opts.frames = opts.captures.back();
+    }
     if (opts.disc.empty()) opts.disc = defaultDisc();
     // A recording can contain a diary overwrite. Only mount personal saves for live play.
     if (!noCard && opts.card.empty() && !opts.headless && opts.replay.empty())
         opts.card = defaultCard();
     for (const auto& output : {opts.record, opts.screenshot}) {
-        if (sameFile(output, opts.disc) || sameFile(output, opts.replay))
+        if (sameFile(output, opts.disc) || sameFile(output, opts.replay) || sameFile(output, opts.captureList))
             throw std::runtime_error("Output would overwrite an input file. Choose a different path for " + output.string());
         if (!opts.card.empty() && sameFile(output, opts.card / awl::card::imageFilename))
             throw std::runtime_error("Output would overwrite slot A. Choose a different path for " + output.string());
@@ -127,21 +169,30 @@ Options parse(int argc, char** argv) {
     if (sameFile(opts.record, opts.screenshot))
         throw std::runtime_error("Choose different files for the recording and screenshot.");
 #ifndef AWL_AURORA
-    if (!opts.headless || !opts.screenshot.empty())
+    if (!opts.headless || !opts.screenshot.empty() || !opts.screenshots.empty())
         throw std::runtime_error("This build has no renderer. Use --headless or rebuild with -DAWL_AURORA=ON.");
 #endif
     return opts;
 }
 
 u32 frameEvents;
-const char* capturePath;
-u32 captureFrame;
+fs::path capturePath;
+std::span<const u32> captureFrames;
+bool batch;
 
 } // namespace
 
 extern "C" void AwlObserveFrame(unsigned events) {
     frameEvents = events;
-    if (capturePath && captureFrame == GetFrameCount() + 1) awl::gx::capture(capturePath);
+    if (captureFrames.empty() || captureFrames.front() != GetFrameCount() + 1) return;
+    if (batch) {
+        char name[16];
+        std::snprintf(name, sizeof(name), "%06u.png", captureFrames.front());
+        awl::gx::capture(awl::utf8(capturePath / name).c_str());
+    } else {
+        awl::gx::capture(awl::utf8(capturePath).c_str());
+    }
+    captureFrames = captureFrames.subspan(1);
 }
 
 int main(int argc, char** argv) try {
@@ -152,6 +203,8 @@ int main(int argc, char** argv) try {
         if (opts.takeOver && opts.frames && opts.frames <= tape->frames())
             throw std::runtime_error("Set --frames past the end of the replay, or omit it to keep playing.");
         if (!opts.frames && !opts.takeOver) opts.frames = tape->frames();
+        if (opts.frames && !opts.captures.empty() && opts.captures.back() > opts.frames)
+            throw std::runtime_error("The capture list requests a screenshot past the end of the replay.");
     }
     if (!opts.frames && (opts.headless || !opts.screenshot.empty()))
         throw std::runtime_error("Use --frames N or --replay TAPE to set the last frame.");
@@ -169,12 +222,18 @@ int main(int argc, char** argv) try {
         input.emplace();
         awl::musyx::configure(awl::musyx::Output::Device);
     }
+    if (!opts.screenshots.empty()) {
+        if (!fs::create_directories(opts.screenshots))
+            throw std::runtime_error("Cannot create a new screenshot directory " + awl::utf8(opts.screenshots));
+        capturePath = opts.screenshots;
+        batch = true;
+    } else if (!opts.screenshot.empty()) {
+        capturePath = opts.screenshot;
+        opts.captures.push_back(opts.frames);
+    }
+    captureFrames = opts.captures;
     std::optional<awl::Recorder> recorder;
     if (!opts.record.empty()) recorder.emplace(opts.record);
-    if (!opts.screenshot.empty()) {
-        capturePath = opts.screenshot.c_str();
-        captureFrame = opts.frames;
-    }
     std::string cache;
 #ifdef AWL_AURORA
     const auto* xdg = std::getenv("XDG_CACHE_HOME");

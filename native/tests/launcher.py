@@ -59,6 +59,29 @@ with tempfile.TemporaryDirectory() as directory:
     reject("--no-card", "--card", card, reason="either --card or --no-card")
     reject("--card", card, "--no-card", reason="either --card or --no-card")
 
+    frames = card / "frames.txt"
+    pngs = card / "capture"
+    batch = ("--screenshots", pngs, "--capture-frames", frames)
+    reject("--screenshots", pngs, reason="together")
+    reject("--capture-frames", frames, reason="together")
+    reject(*batch, "--screenshot", card / "frame.png", reason="either --screenshot")
+    reject(*batch, reason="Cannot open capture list")
+    for invalid in ("", "0\n", "2\n1\n", "1\n1\n", "2 3", "4294967296", "-1", "7\n\n"):
+        frames.write_text(invalid)
+        reject(*batch, reason="positive frame numbers")
+    frames.write_bytes(b"1\r\n12\r\n")
+    reject(*batch, "--frames", "11", reason="past the last frame")
+    reject(*batch, "--record", frames, reason="input file")
+    reject(*batch, "--record", pngs / "000012.png", reason="screenshot directory")
+    if pngs.exists():
+        sys.exit("Validating the capture list created a directory")
+    pngs.mkdir()
+    sentinel = pngs / "000001.png"
+    sentinel.write_bytes(b"preserve")
+    reject(*batch, reason="new directory")
+    if sentinel.read_bytes() != b"preserve":
+        sys.exit("An existing capture was overwritten")
+
     # Resolve the normal play directory before opening any outputs or the window.
     data = card / "data" / "forget-me-not"
     fallback = card / ".local/share/forget-me-not"
