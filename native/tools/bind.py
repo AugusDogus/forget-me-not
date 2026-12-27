@@ -42,11 +42,18 @@ def key(name):
     return re.sub(r"\s+|(?<=\d)u(?=[,>])", "", name)
 
 
-def choose(candidates):
+def choose(candidates, requested=None):
     if len(candidates) == 1:
         return next(iter(candidates))
-    # Clang may emit several Itanium constructor/destructor variants. The
-    # console constructor and non-deleting destructor act on complete objects.
+    # A recovered alias can change the class name. Keep the native
+    # constructor/destructor variant across that rename. On Darwin the
+    # complete destructor of an abstract class is a trap, and only the
+    # base variant accepts the caller's hidden VTT argument.
+    if requested and (variant := re.search(r"([CD][012])E", requested)):
+        matches = {n for n in candidates if variant[0] in n}
+        if len(matches) == 1:
+            return next(iter(matches))
+    # Calls recovered as plain C functions have no native variant.
     if candidates:
         primary = {n for n in candidates if not re.search(r"([CD]2|D0)E", n)}
         if len(primary) == 1:
@@ -164,10 +171,10 @@ class Image:
                     self.targets[alias].update(self.names.get(cw[original], ()))
             self.imports[src] = by_key
 
-    def resolve(self, alias, cw):
+    def resolve(self, alias, cw, requested):
         if alias in self.defs:
             return alias
-        result = choose(self.targets.get(alias, set())) or choose(self.names.get(cw[alias], set()))
+        result = choose(self.targets.get(alias, set()), requested) or choose(self.names.get(cw[alias], set()), requested)
         if not result and alias.startswith(("GX", "GD", "HSD_", "ps", "C_MTX", "PSMTX", "PSVEC", "C_QUAT")):
             return alias
         return result
@@ -190,12 +197,12 @@ class Image:
                            or game.edges.get(normalized))
                 candidates = set()
                 for alias in aliases or (symbol,):
-                    target = self.resolve(alias, cw)
+                    target = self.resolve(alias, cw, symbol)
                     if not target and game is not self:
-                        target = game.resolve(alias, cw)
+                        target = game.resolve(alias, cw, symbol)
                     if target:
                         candidates.add(target)
-                target = extra.get(symbol) or choose(candidates) or symbol
+                target = extra.get(symbol) or choose(candidates, symbol) or symbol
                 if re.search(r"D[12]Ev$", symbol) and target.startswith("Destroy"):
                     self.destructors[symbol] = target
                     target = symbol
