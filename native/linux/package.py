@@ -15,6 +15,9 @@ import sysroot
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE.parent / "tools"))
+import pipelines
+
 OUTPUT = ROOT / "build"
 APP = "Forget-Me-Not"
 CODECS = {"libavcodec.so.63", "libavutil.so.61"}
@@ -212,6 +215,7 @@ def package(build: Path, disc: Path | None) -> Path:
     with tempfile.TemporaryDirectory(dir=OUTPUT) as tmp:
         folder = Path(tmp) / APP
         folder.mkdir()
+        pipelines.stage(build, folder)
         if baseline:
             check_sdl(Path(cache.get("FETCHCONTENT_BASE_DIR", build / "_deps")))
             portable_notices(build, folder, nod)

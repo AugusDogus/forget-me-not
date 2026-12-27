@@ -117,6 +117,7 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/sdk/particles.cmake")
 endif()
 
 include(bind.cmake)
+awl_prepare_pipelines(hmawl)
 if(WIN32)
     target_link_options(hmawl PRIVATE -municode)
     add_custom_command(OUTPUT "${out}/player-icon.obj"
