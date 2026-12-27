@@ -2,6 +2,7 @@
 # libraries. Linux uses the distribution's packages.
 include(FetchContent)
 include(ExternalProject)
+include("${CMAKE_CURRENT_LIST_DIR}/ffmpeg.cmake")
 
 set(BUILD_SHARED_LIBS OFF)
 set(SDL_SHARED OFF)
@@ -22,16 +23,19 @@ file(MAKE_DIRECTORY "${ffmpeg}/include")
 if(WIN32)
     set(ffmpeg_target windows-ffmpeg)
     set(ffmpeg_jobs "${AWL_WINDOWS_JOBS}")
-    set(ffmpeg_options --cc=${CMAKE_C_COMPILER} --cross-prefix=${LLVM_MINGW}/bin/x86_64-w64-mingw32-
+    set(ffmpeg_toolchain "${LLVM_MINGW}")
+    set(ffmpeg_options --cc=toolchain/bin/x86_64-w64-mingw32-clang --cross-prefix=toolchain/bin/x86_64-w64-mingw32-
         --enable-cross-compile --target-os=mingw64 --arch=x86_64)
     set(ffmpeg_libraries "${ffmpeg}/lib/libavcodec.dll.a" "${ffmpeg}/lib/libavutil.dll.a")
     set(ffmpeg_runtime "${ffmpeg}/bin/avcodec-63.dll" "${ffmpeg}/bin/avutil-61.dll")
 else()
     set(ffmpeg_target macos-ffmpeg)
-    set(ffmpeg_jobs 4)
+    set(AWL_MACOS_JOBS 4 CACHE STRING "Parallel jobs in macOS dependency builds")
+    set(ffmpeg_jobs "${AWL_MACOS_JOBS}")
+    set(ffmpeg_toolchain "${CMAKE_OSX_SYSROOT}")
     set(ffmpeg_options --target-os=darwin --arch=${mac_arch} --install-name-dir=@rpath
-        "--cc=${CMAKE_C_COMPILER} -target ${mac_arch}-apple-macos${CMAKE_OSX_DEPLOYMENT_TARGET} -isysroot ${CMAKE_OSX_SYSROOT}"
-        --ar=${CMAKE_AR} --ranlib=${CMAKE_RANLIB})
+        "--cc=${CMAKE_C_COMPILER} -target ${mac_arch}-apple-macos${CMAKE_OSX_DEPLOYMENT_TARGET} -isysroot toolchain"
+        --ar=${CMAKE_AR} --ranlib=${CMAKE_RANLIB} --nm=${CMAKE_NM})
     if(CMAKE_CROSSCOMPILING)
         list(APPEND ffmpeg_options --enable-cross-compile --extra-ldflags=-fuse-ld=lld)
     elseif(NOT mac_arch STREQUAL CMAKE_SYSTEM_PROCESSOR)
@@ -44,15 +48,15 @@ endif()
 set(ffmpeg_outputs ${ffmpeg_runtime})
 list(TRANSFORM ffmpeg_outputs REPLACE "^.*/" "${CMAKE_BINARY_DIR}/")
 ExternalProject_Add(${ffmpeg_target}
-    URL https://ffmpeg.org/releases/ffmpeg-9.0.3.tar.xz
-    URL_HASH SHA256=ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da
+    URL "${AWL_FFMPEG_URL}"
+    URL_HASH SHA256=${AWL_FFMPEG_SHA256}
     DOWNLOAD_EXTRACT_TIMESTAMP FALSE
-    CONFIGURE_COMMAND <SOURCE_DIR>/configure --prefix=${ffmpeg} ${ffmpeg_options}
-        --disable-everything --enable-decoder=thp,adpcm_thp,adpcm_dtk
-        --disable-autodetect --disable-programs --disable-doc --disable-network
-        --disable-avdevice --disable-avformat --disable-avfilter --disable-swscale --disable-swresample
-        --disable-pthreads --disable-w32threads --disable-asm --disable-debug --disable-stripping
-        --enable-shared --disable-static
+    # FFmpeg's configure script and makefiles split paths containing spaces.
+    # Use relative paths even for the SDK or toolchain inside the checkout.
+    SOURCE_DIR "${ffmpeg}-build/src"
+    BINARY_DIR "${ffmpeg}-build"
+    CONFIGURE_COMMAND "${CMAKE_COMMAND}" -E create_symlink "${ffmpeg_toolchain}" toolchain
+        COMMAND ./src/configure --prefix=../ffmpeg ${ffmpeg_options} ${AWL_FFMPEG_OPTIONS}
     BUILD_COMMAND "${AWL_MAKE}" -j${ffmpeg_jobs} install-libs install-headers
         COMMAND "${CMAKE_COMMAND}" -E copy_if_different ${ffmpeg_runtime} "${CMAKE_BINARY_DIR}"
     BUILD_BYPRODUCTS ${ffmpeg_libraries} ${ffmpeg_outputs}
