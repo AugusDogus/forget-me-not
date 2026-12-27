@@ -4,6 +4,10 @@ game _ZN10MenuMarker4MoveERK9MenuPoint SetConsoleIconPosition
 game _ZN12DialogMarker4DrawEv _ZN11ConsoleIcon4DrawEv
 game _ZN12DialogMarker4MoveERK11WindowPoint SetConsoleIconPosition
 
+# The dialogue call sites pass placement before both colors.
+game _ZN10DialogTextC1Eiffffjj _ZN13MessageLayoutC1Eiffffjj
+game _ZN12MenuRendererC1Eiffffjj _ZN13MessageLayoutC1Eiffffjj
+
 # Alternate names for the complete object destructor.
 game _ZN11MenuPictureD1Ev _ZN11ConsoleItemD1Ev
 game _ZN11SlotDisplay6SpriteD1Ev _ZN11ConsoleItemD1Ev

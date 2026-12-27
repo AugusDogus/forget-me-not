@@ -38,6 +38,9 @@ struct TextLayout {
 struct MessageLayout : TextLayout {
     MessageLayout(s32 font, u32 primary, u32 secondary);
     MessageLayout(s32 font, u32 primary, u32 secondary, f32 x, f32 y, f32 z, f32 spacing);
+#ifdef AWL_HOST
+    MessageLayout(s32 font, f32 x, f32 y, f32 z, f32 spacing, u32 primary, u32 secondary);
+#endif
     virtual ~MessageLayout();
 
     s32 defaultFont;
@@ -69,6 +72,15 @@ MessageLayout::MessageLayout(s32 font, u32 primary, u32 secondary)
 MessageLayout::MessageLayout(s32 font, u32 primary, u32 secondary, f32 x, f32 y, f32 z, f32 spacing)
     : TextLayout(primary, secondary, x, y, z, spacing), defaultFont(font), font(defaultFont),
       advance(0.0f) {}
+
+#ifdef AWL_HOST
+// DialogText and MenuRenderer put the coordinates before the colors.
+// Win64 assigns registers by argument position, so this is a distinct
+// constructor even though the console passes both signatures identically.
+MessageLayout::MessageLayout(s32 font, f32 x, f32 y, f32 z, f32 spacing, u32 primary, u32 secondary)
+    : TextLayout(primary, secondary, x, y, z, spacing), defaultFont(font), font(defaultFont),
+      advance(0.0f) {}
+#endif
 
 extern "C" {
 extern const GlyphSize fontGlyphSizes[];
