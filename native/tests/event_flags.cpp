@@ -313,6 +313,20 @@ int main(int argc, char** argv) {
     state.field3F0 = false;
     assert(IsEventGroupEnabled(0) && !TryStartEventById(&manager, 0, 0, 0));
 
+    // Refusing the proposal returns to the title. Continue reuses this scene
+    // controller and must run the player and room tasks again.
+    manager.state = 4;
+    state.field56C = true;
+    scenes.restrictTasks = true;
+    Scheduler& scheduler = *gTasks;
+    scenes.Enter(6);
+    assert(scheduler.IsBlocked(0x5000) && scheduler.IsBlocked(0x8000));
+    assert(UpdateEventManager(&manager, 0) == 0);
+    scenes.Enter(6);
+    assert(!scenes.restrictTasks && !scheduler.IsBlocked(0x5000) && !scheduler.IsBlocked(0x8000));
+    state.field56C = false;
+    manager.state = 2;
+
     gClock->running = true;
     PrepareChapterOpening(&scenes);
     assert(scenes.restrictTasks && manager.state == 0);

@@ -4,6 +4,7 @@
 #include "game/Preload.h"
 #include "game/FishingManager.h"
 #include "game/FishingSession.h"
+#include "game/Scene.h"
 #endif
 
 extern "C" {
@@ -114,7 +115,11 @@ PreloadTexture* GetPreloadedWaterBumpTexture(PreloadManager* self) { return &sel
 u8* GetPreloadedWaterBumpTexture(u8* self) { return self + 0x3C; }
 #endif
 
+#ifdef AWL_HOST
+void ClearSceneTaskRestriction(SceneController* self) { self->restrictTasks = false; }
+#else
 void ClearSceneTaskRestriction(void* self) { Field<u8>(self, 0x79) = 0; }
+#endif
 
 void IgnoreSceneTaskUnlink() {}
 
