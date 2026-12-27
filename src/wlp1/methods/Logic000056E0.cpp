@@ -1,3 +1,103 @@
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#include "game/SoundPlayback.h"
+#include "wlp1/SeedMakerMenus.h"
+
+extern "C" {
+extern u32 padCopyStatus[];
+bool IsPreviewMotionFinished(ModelPreview*);
+s32 SetMenuItemSelection(void*, s32, s32);
+}
+
+s32 SeedInMenu::SelectSlot() {
+    const bool existing = bag->HasItem(item);
+    if (!bag->CanChange(item, 1)) {
+        Queue(existing ? 0x1000001 : 0x1000002, item, 0);
+        return -1;
+    }
+    const s32 slot = bag->FindPosition(existing ? item : NoItem, group);
+    if (slot >= 0) {
+        page = slot / 25;
+        UpdateItems();
+        Select(slot % 25);
+    }
+    return slot;
+}
+
+void SeedInMenu::SelectItem() {
+    s32 selectedItem, count;
+    position = selected->id + page * 25;
+    bag->Read(&selectedItem, &count, group, position);
+    if (bag->HasItem(item) || selectedItem != NoItem) {
+        position = SelectSlot();
+        if (position < 0) {
+            PlaySoundEffect(sound, 2, NULL);
+            return;
+        }
+        bag->Read(&selectedItem, &count, group, position);
+    }
+    const s32 limit = amount < 99 - count ? amount : 99 - count;
+    quantity.SetRange(limit, 1, limit);
+    quantity.enabled = true;
+    Queue(2, 0, 0);
+    PlaySoundEffect(sound, 3, NULL);
+}
+
+void SeedInMenu::ConfirmQuantity() {
+    Close();
+    if (bag->ChangeAt(item, quantity.current, -1, group, position)) {
+        amount -= quantity.current;
+        Queue(3, 0, 0);
+    } else {
+        Queue(bag->HasItem(item) ? 0x1000001 : 0x1000002, item, 0);
+    }
+    UpdateItems();
+}
+
+s32 SeedInMenu::UpdateSelectionInput() {
+    const u32 repeat = padCopyStatus[3], pressed = padCopyStatus[2];
+    UpdateTabs(repeat, pressed);
+    if (IsPreviewMotionFinished(&model)) PlayStaminaMotion();
+    Dispatch();
+    switch (quantity.Update(repeat, pressed)) {
+    case 0:
+        if (!HandleInput(repeat, pressed)) HandleControls(repeat, pressed);
+        break;
+    case 2:
+        UpdateItems();
+        break;
+    case 3:
+        ConfirmQuantity();
+        break;
+    case 4:
+        UpdateItems();
+        Close();
+        break;
+    }
+    return 0;
+}
+
+void SeedInMenu::FinishRequest(const s32& type, s32 offset) {
+    switch (type) {
+    case 1: Show(0x5D, 0, 0, offset); break;
+    case 2: Show(0x5E, 1, 1, offset); break;
+    case 3: Show(0x59, 0, 0, offset); break;
+    }
+}
+
+void SeedInMenu::FinishClear(const s32& type) {
+    if (type == 3) {
+        SetMenuItemSelection(gRuntimeState, item, amount);
+        ReturnToShelf(10);
+    }
+}
+
+void SeedInMenu::CancelSelection() {
+    SetMenuItemSelection(gRuntimeState, item, amount);
+    ReturnToShelf(10);
+    PlaySoundEffect(sound, 2, NULL);
+}
+#else
 #include "game/Field.h"
 #include "game/Rucksack.h"
 #include "game/Task.h"
@@ -302,3 +402,4 @@ void BeginSeedInQuantitySelection(StorageMenu* self) {
     PlaySoundEffect(self->audio, 3, 0);
 }
 }
+#endif

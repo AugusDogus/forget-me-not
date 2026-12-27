@@ -8,7 +8,11 @@ extern "C" {
 
 s32 DrawSeedShelf() { return 0; }
 
+#ifdef AWL_HOST
+void BeginSeedShelfInput(SeedShelf* self) { self->state = 3; }
+#else
 void BeginSeedShelfInput(void* self) { Field<u32>(self, 0x21E0) = 3; }
+#endif
 
 void IgnoreSeedShelfButton() {}
 

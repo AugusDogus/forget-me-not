@@ -1,3 +1,126 @@
+#ifdef AWL_HOST
+#include "game/FrameSelection.h"
+#include "game/Agc.inl"
+#include "game/FrameEvents.h"
+#include "game/SaveGame.h"
+#include "wlp1/SeedMakerMenus.h"
+
+extern AgcKeys<34> frameKeys_Wlp1_0478;
+extern "C" {
+extern Agc seedInputGraphics;
+extern const u32 labelWhite, labelBlack;
+void ConfigureConsoleItem(ConsoleItem*, Agc*, u16, u16, u8, AgcFrame*);
+void ConfigureIconElement(IconElement*, Agc*, u16, u16, u8, AgcFrame*);
+void PositionMenuPageLabels(PairLabel*, const Point*, const Point*);
+void SetMoneyCounterColors(MoneyCounter*, u32, u32);
+MoneyCounter* SetMoneyCounterValue(MoneyCounter*, s32);
+void SetClockLabelTime(ClockLabel*, const GameTime*);
+void PlayPreviewCharacterMotion(ModelPreview*, s32, f32);
+void SetPreviewCharacterExpression(ModelPreview*, s32);
+void SetMenuSeasonLabel(CounterLabel*, s32);
+void SetMenuDayLabel(SplitLabel*, u16);
+void IgnoreRucksackScroll(void*, s32, RucksackButton*);
+MenuIcon* SetMenuIconSpinning(MenuIcon*, bool);
+void SetConsoleItemMovement(ConsoleItem*, bool, f32);
+}
+
+namespace {
+Point Position(Agc& graphics, const AgcKey& key) {
+    const AgcFrameData* frame = graphics.Frame(key.root, key.group, key.frame);
+    Point point = {static_cast<f32>(frame->x), static_cast<f32>(frame->y)};
+    return point;
+}
+
+void Place(ConsoleElement& element, const Point& point, f32 depth) {
+    element.SetPosition(&point);
+    element.SetDepth(depth);
+}
+
+void SetIcon(MenuIcon& icon, const Point& point, f32 depth) {
+    SetMenuIconItem(&icon, NoItem);
+    Place(icon, point, depth);
+    SetMenuIconRotation(&icon, -0.5235988f, 0.2617994f, 0.0f);
+    icon.showBackground = false;
+}
+
+void SetArrow(IconElement& arrow, Agc& graphics, const AgcKey& key, const Point& point) {
+    ConfigureIconElement(&arrow, &graphics, key.root, key.group, key.frame, NULL);
+    Place(arrow, point, 900.0f);
+}
+} // namespace
+
+void SeedMakerMenu::BuildGrid(Agc& graphics, const AgcKey* keys, s32 category) {
+    ConfigureConsoleItem(&panel, &graphics, keys[0].root, keys[0].group, keys[0].frame, NULL);
+    panel.SetDepth(1000.0f);
+    SetArrow(left, graphics, keys[16], Position(graphics, keys[8]));
+    SetArrow(right, graphics, keys[17], Position(graphics, keys[9]));
+    const Point first = Position(graphics, keys[14]), last = Position(graphics, keys[15]);
+    PositionMenuPageLabels(&pageLabel, &first, &last);
+    pageLabel.SetDepth(900.0f);
+
+    Place(money, Position(graphics, keys[5]), 900.0f);
+    money.visible = false;
+    SetMoneyCounterColors(&money, labelWhite, labelBlack);
+    SetMoneyCounterValue(&money, gSaveGame->money.amount.value);
+    SetClockLabelTime(&clock, gClock);
+    const Point period = Position(graphics, keys[13]);
+    const Point hour = Position(graphics, keys[6]), minute = Position(graphics, keys[7]);
+    clock.periodLabel.SetPosition(&period);
+    clock.hourLabel.SetPosition(&hour);
+    clock.minuteLabel.SetPosition(&minute);
+    clock.SetDepth(900.0f);
+
+    Place(equipped, Position(graphics, keys[10]), 900.0f);
+    equipped.showBackground = false;
+    SetMenuIconSelected(&equipped, 1);
+    const Point zero = {0.0f, 0.0f};
+    SetIcon(preview, zero, 640.0f);
+    SetMenuIconSpinning(&preview, true);
+    const Point grid = Position(graphics, keys[11]);
+    for (int i = 0; i < 25; ++i) {
+        const Point cell = {grid.x + 24.0f + (i % 5) * 48, grid.y + 24.0f + (i / 5) * 48};
+        SetIcon(items[i], cell, 720.0f);
+    }
+
+    const Point start = Position(graphics, keys[1]), end = Position(graphics, keys[2]);
+    const int width = end.x - start.x, height = end.y - start.y;
+    const Point center = {start.x + (width >> 1), start.y + (height >> 1)};
+    SetActorModelPreview(&model, 0);
+    model.radius = width >= height ? width : height;
+    Place(model, center, 720.0f);
+    PlayPreviewCharacterMotion(&model, 0, 0.5f);
+    SetPreviewCharacterExpression(&model, GetPlayerExpression(player));
+    LoadModelPreviewGround(&model);
+    SetMenuSeasonLabel(&season, gClock->Season());
+    Place(season, Position(graphics, keys[3]), 900.0f);
+    SetMenuDayLabel(&day, gClock->Day());
+    Place(day, Position(graphics, keys[4]), 900.0f);
+
+    for (int i = 0; i < RucksackButton::Count; ++i) {
+        slots[i] = rucksackNavigation[i];
+        slots[i].icon = i < 25 ? &items[i] : NULL;
+        slots[i].scroll = IgnoreRucksackScroll;
+    }
+    slots[RucksackButton::Hand].icon = &equipped;
+    for (int i = 0; i < 7; ++i) {
+        tabs[i].Set(&graphics, 3, i * 2);
+        tabs[i].SetDepth(900.0f);
+    }
+    group = category;
+    SelectMenuTab(&categories, group);
+    selected = &slots[0];
+    SetConsoleItemMovement(&cursor, true, 0.3f);
+    Place(cursor, items[0].position, 660.0f);
+}
+
+void SeedInMenu::BuildSlots() {
+    const AgcKey* keys = frameKeys_Wlp1_0478.entries;
+    BuildGrid(seedInputGraphics, keys, 2);
+    SetNumberPickerIcon(&quantity, &seedInputGraphics, keys[32].root, keys[32].group, keys[32].frame);
+    quantity.centered = true;
+    Place(quantity, Position(seedInputGraphics, keys[33]), 680.0f);
+}
+#else
 #include "game/Directions.h"
 #include "game/Field.h"
 #include "game/FrameSelection.h"
@@ -282,3 +405,4 @@ extern "C" void BuildSeedInMenuSlots(StorageLayout* self) {
     reinterpret_cast<SetPosition*>(self->cursor)->Invoke(&position);
     reinterpret_cast<SetDepth*>(self->cursor)->Invoke(660.0f);
 }
+#endif

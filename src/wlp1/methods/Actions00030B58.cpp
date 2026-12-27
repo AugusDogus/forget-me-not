@@ -4,6 +4,7 @@
 #include "game/Agc.h"
 #include "game/FileManager.h"
 #include "sdk/modules.h"
+#include "wlp1/StatusBook.h"
 #endif
 
 struct AgcHeader;
@@ -30,16 +31,20 @@ struct MenuTransition {
     s32 arguments[3];
 };
 
+#ifndef AWL_HOST
 struct AssetsMenu {
     u8 data[0x3B5C];
     s32 state, top, count, tab;
     MenuTransition transition;
     u8 finished;
 };
+#endif
 
 extern "C" {
 void RenderDiaryPage(DiaryPage*);
+#ifndef AWL_HOST
 void SelectAssetsMenuTab(AssetsMenu*, s32);
+#endif
 void DestroyConsoleAgc(void*, s32);
 void* RegisterConsoleModuleDestructor(void*, void (*)(void*, s32), DestructorEntry*);
 void UnblockSystemReset();
@@ -121,6 +126,12 @@ void LoadAssetsMenuGraphics() {
     }
 }
 
+#ifdef AWL_HOST
+u8 GetAssetsMenuResult(StatusBook::Menu* self, StatusBook::Result* result) {
+    if (result) *result = self->result;
+    return self->finished;
+}
+#else
 u8 GetAssetsMenuResult(AssetsMenu* self, MenuTransition* result) {
     if (result) {
         Field<s32>(result, 0) = Field<s32>(self, 0x3B6C);
@@ -143,6 +154,7 @@ void ChangeAssetsMenuTab(AssetsMenu* self, s32 delta) {
     }
     SelectAssetsMenuTab(self, tab);
 }
+#endif
 
 void InitializeAssetsMenuAgc() {
     RegisterConsoleModuleDestructor(ConstructAgcResource(&assetsGraphics), &DestroyConsoleAgc, &lbl_2_bss_388);

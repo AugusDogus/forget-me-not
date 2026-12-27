@@ -1,3 +1,59 @@
+#ifdef AWL_HOST
+#include "wlp1/StatusBook.h"
+
+namespace StatusBook {
+extern "C" {
+void SetConsoleItemMovement(ConsoleItem*, bool, f32);
+s32 ShowClippedLabel(ClippedLabel*);
+void SetMenuCaptionName(NamedLabel*, const MenuTextBuffer*);
+void ApplyMenuCaptionName(NamedLabel*);
+
+void PositionVisibleStatusRows(Menu* menu, s32 first) {
+    for (s32 i = 0; i < 4 && first + i < menu->count; ++i) {
+        Row& row = menu->rows[first + i];
+        const Point point = Position(8 + i);
+        const Point name = {point.x + 60.0f, point.y - 12.0f};
+        const Point detail = {point.x + 288.0f, point.y};
+        row.icon.SetPosition(&point);
+        row.name.SetPosition(&name);
+        row.detail.SetPosition(&detail);
+        row.icon.SetDepth(900.0f);
+        row.name.SetDepth(900.0f);
+        row.detail.SetDepth(900.0f);
+    }
+}
+
+void SelectAssetsMenuTab(Menu* menu, s32 tab) {
+    SetSprite(menu->tabs[menu->tab], 75 + menu->tab);
+    Place(menu->tabs[menu->tab], 1 + menu->tab);
+    menu->tab = tab;
+    SetSprite(menu->tabs[tab], 70 + tab);
+    Place(menu->tabs[tab], 1 + tab);
+    switch (tab) {
+    case 0: BuildFamilyStatusRows(menu); break;
+    case 1: BuildBuildingStatusRows(menu); break;
+    case 2: BuildBarnStatusRows(menu); break;
+    case 3: BuildCoopStatusRows(menu); break;
+    case 4: BuildPetStatusRows(menu); break;
+    }
+    Point point = menu->tabs[tab].position;
+    point.y -= 16.0f;
+    NamedLabel& tooltip = menu->tooltip;
+    tooltip.SetPosition(&point);
+    TemporaryMenuText text(GetMessageText(gMessageBank, 0x41, 0x14D + tab));
+    SetMenuCaptionName(&tooltip, &text);
+    ApplyMenuCaptionName(&tooltip);
+    tooltip.enabled = true;
+    ShowClippedLabel(&tooltip);
+    SetConsoleItemMovement(&tooltip, false, 0.3f);
+}
+}
+
+void Menu::ChangeTab(s32 delta) {
+    SelectAssetsMenuTab(this, (tab + delta + 5) % 5);
+}
+} // namespace StatusBook
+#else
 #include "game/Directions.h"
 #include "game/FrameSelection.h"
 
@@ -181,3 +237,4 @@ extern "C" void SetupAssetsMenuTooltip(Menu* menu, Tab tab) {
     SetConsoleItemMovement(&menu->tooltip, 0, 0.3f);
 }
 } // namespace StatusPages
+#endif

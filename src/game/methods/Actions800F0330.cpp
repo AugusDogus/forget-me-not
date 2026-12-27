@@ -195,9 +195,16 @@ bool PollRucksackMenuResult(void* menu, MenuTransition* result) {
 }
 #endif
 
+#ifdef AWL_HOST
+u32 GetRucksackPageCount(RucksackMenu* menu) {
+    // WLP1 imports this symbol for the base Pages entry in derived menu vtables.
+    return menu->RucksackMenu::Pages();
+}
+#else
 u32 GetRucksackPageCount(void* menu) {
     return (GetRucksackPageCapacity(Field<Rucksack*>(menu, 0x547C), Field<u32>(menu, 0x548C)) + 24) / 25;
 }
+#endif
 
 void ReleaseRucksackResources() {
     if (rucksackTextures) {

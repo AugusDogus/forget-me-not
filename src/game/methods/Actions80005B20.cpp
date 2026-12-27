@@ -7,6 +7,7 @@
 #ifdef AWL_HOST
 #include "game/MapItemEntity.h"
 #include "game/MapItemObjectManager.h"
+#include "game/RuntimeState.h"
 #else
 struct ItemMotion {
     Vec position;
@@ -157,14 +158,26 @@ s32 UpdateMapItemMotion(MapItemEntity* self, StateEvent*) {
 }
 
 s32 SetMenuItemSelection(void* state, s32 item, s32 quantity) {
+#ifdef AWL_HOST
+    RuntimeState* menu = static_cast<RuntimeState*>(state);
+    menu->field38 = item;
+    menu->field30 = quantity;
+#else
     Field<s32>(state, 0x38) = item;
     Field<s32>(state, 0x30) = quantity;
+#endif
     return 1;
 }
 
 void* GetMenuItemSelection(void* state, s32* item, s32* quantity) {
+#ifdef AWL_HOST
+    const RuntimeState* menu = static_cast<RuntimeState*>(state);
+    *item = menu->field38;
+    *quantity = menu->field30;
+#else
     *item = Field<s32>(state, 0x38);
     *quantity = Field<s32>(state, 0x30);
+#endif
     return state;
 }
 }

@@ -1,3 +1,35 @@
+#ifdef AWL_HOST
+#include "game/FrameEvents.h"
+#include "game/SaveGame.h"
+#include "wlp1/StatusBook.h"
+
+namespace StatusBook {
+static void ShowFamilyMember(Row& row, s32 icon, s32 id, s32 detail) {
+    row.present = 7;
+    SetIcon(row, icon);
+    row.name.SetText(GetDialogueSpeakerName(id));
+    SetSprite(row.detail, detail);
+}
+
+extern "C" void BuildFamilyStatusRows(Menu* menu) {
+    MenuFormatter formatter;
+    TemporaryMenuText source(GetMessageText(gMessageBank, 0x41, 0x125));
+    TemporaryMenuText text;
+    menu->rows[0].present = 2;
+    menu->rows[0].name.SetText(formatter.Format(text, source));
+    ShowFamilyMember(menu->rows[1], 17, 0, 87);
+    const u32 chapter = gClock->Chapter();
+    if (chapter >= 1) {
+        // Spouse IDs 2 through 4 select the matching parent and child portraits.
+        const s32 spouse = gSaveGame->spouse;
+        const s32 child = chapter == 1 ? 21 : chapter == 2 ? 24 : 27;
+        ShowFamilyMember(menu->rows[2], 18 + spouse - 2, spouse, 88);
+        ShowFamilyMember(menu->rows[3], child + spouse - 2, 1, 87);
+    }
+    ShowRows(menu, chapter >= 1 ? 4 : 2);
+}
+} // namespace StatusBook
+#else
 #include "game/Directions.h"
 #include "game/FrameSelection.h"
 #include "game/Field.h"
@@ -220,3 +252,4 @@ extern "C" void BuildFamilyStatusRows(Menu* menu) {
 }
 
 } // namespace StatusLists
+#endif

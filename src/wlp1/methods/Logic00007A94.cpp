@@ -1,3 +1,72 @@
+#ifdef AWL_HOST
+#include "game/MessagePlayer.h"
+#include "game/RuntimeState.h"
+#include "game/SoundPlayback.h"
+#include "wlp1/SeedMakerMenus.h"
+
+extern "C" {
+extern ConversationWindow* gDialogTask;
+s32 GetEventMessageAnswer(const ConversationWindow*);
+void QueueMenuLightingUpdate(TaskManager*);
+void QueueMenuBlending(TaskManager*);
+void QueueMenuAgcPass(TaskManager*);
+}
+
+void SeedMakerMenu::DrawGrid(NumberPicker* picker) {
+    TaskManager* tasks = TaskManager::Instance();
+    QueueMenuLightingUpdate(tasks);
+    model.Register(tasks);
+    QueueMenuBlending(tasks);
+    QueueMenuAgcPass(tasks);
+    if (!picker || !picker->enabled) cursor.Register(tasks);
+    if (picker) picker->Register(tasks);
+    season.Register(tasks);
+    day.Register(tasks);
+    left.Register(tasks);
+    right.Register(tasks);
+    pageLabel.Register(tasks);
+    money.Register(tasks);
+    clock.Register(tasks);
+    if (preview.item != NoItem) preview.Register(tasks);
+    for (int i = 0; i < 25; ++i) items[i].Register(tasks);
+    equipped.Register(tasks);
+    tabs[group].Register(tasks);
+    panel.Register(tasks);
+}
+
+void CropOutMenu::SelectItem() {
+    s32 item, count;
+    bag->Read(&item, &count, group, selected->id + page * 25);
+    PlaySoundEffect(sound, item != NoItem ? 3 : 2, NULL);
+    Queue(item != NoItem ? 1 : 0, 0, 0);
+}
+
+void CropOutMenu::FinishRequest(const s32& type, s32 offset) {
+    switch (type) {
+    case 0: Show(0x5C, 0, 0, offset); break;
+    case 1: Show(0x5A, 0, 0, offset); break;
+    }
+}
+
+void CropOutMenu::FinishClear(const s32& type) {
+    if (type != 1 || GetEventMessageAnswer(gDialogTask) != 0) return;
+    s32 item, count;
+    bag->Read(&item, &count, group, selected->id + page * 25);
+    if (!bag->Change(item, -1)) {
+        Queue(0, 0, 0);
+        return;
+    }
+    gRuntimeState->field34 = item;
+    UpdateItems();
+    ReturnToShelf(9);
+}
+
+void CropOutMenu::CancelSelection() {
+    gRuntimeState->field34 = NoItem;
+    ReturnToShelf(9);
+    PlaySoundEffect(sound, 2, NULL);
+}
+#else
 #include "game/Field.h"
 #include "game/Rucksack.h"
 #include "game/Task.h"
@@ -197,3 +266,4 @@ void HandleCropOutMessageClose(InventoryMenu* self, const s32* event) {
     }
 }
 }
+#endif

@@ -77,4 +77,29 @@ struct MoneyCounter : ConsoleElement {
     MenuDrawTask<MoneyCounter> iconTask;
     MenuDrawTask<MoneyCounter, 1> textTask;
 };
+
+#ifdef AWL_HOST
+struct NumberCounter : ConsoleElement {
+    NumberCounter();
+    virtual ~NumberCounter();
+    virtual bool Register(TaskManager*);
+    virtual DrawTask* MarkerPass() { return &iconTask; }
+    virtual DrawTask* TextPass() { return &textTask; }
+    virtual void SetPosition(const Point* point) {
+        position = *point;
+        renderer.SetPosition(point->x, point->y);
+        if (icon) icon->SetPosition(point);
+    }
+    virtual void GetPosition(Point* point) { *point = position; }
+    virtual void SetDepth(f32);
+
+    MenuRenderer renderer;
+    ConsoleItem* icon;
+    Point position;
+    f32 depth;
+    s32 value, target, step, frames;
+    MenuDrawTask<NumberCounter> iconTask;
+    MenuDrawTask<NumberCounter, 1> textTask;
+};
+#endif
 #endif

@@ -7,6 +7,11 @@
 #include "game/ScreenEffect.h"
 #include "game/ConsoleItem.h"
 #include "wlp1/ToolShelf.h"
+#ifdef AWL_HOST
+#include "game/MessagePlayer.h"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#endif
 
 inline void SeedShelf::CloseShelf() {
     result.current = SeedMakerPage;
@@ -36,13 +41,19 @@ struct ShelfState {
 
 extern "C" {
 extern u32 padCopyStatus[];
+#ifdef AWL_HOST
+extern ConversationWindow* gDialogTask;
+#else
 extern ShelfState* gRuntimeState;
 extern void* gDialogTask;
 extern u8* gSaveGame;
+#endif
 
 void QueueMenuBlending(TaskManager*);
 void QueueMenuAgcPass(TaskManager*);
+#ifndef AWL_HOST
 s32 PlaySoundEffect(void*, u16, s32);
+#endif
 void HandleSeedShelfNavigation(SeedShelf*, u32, u32);
 void SelectSeedShelfSlot(SeedShelf*, u32);
 void RefreshSeedShelfCaption(SeedShelf*);
@@ -59,7 +70,16 @@ s32 UpdateSeedShelfInput(SeedShelf* self) {
 
 s32 FinishSeedShelfExit(SeedShelf* self) {
     if (!gScreenEffects->fade.IsFading()) {
+#ifdef AWL_HOST
+        gRuntimeState->field04 = self->result.current;
+        gRuntimeState->field08 = self->result.next;
+        gRuntimeState->field0C = self->result.status;
+        gRuntimeState->coordinates.x = self->result.field0C;
+        gRuntimeState->coordinates.y = self->result.field10;
+        gRuntimeState->coordinates.z = self->result.field14;
+#else
         gRuntimeState->result = self->result;
+#endif
         self->finished = true;
         self->state = 6;
         return 1;
@@ -139,7 +159,11 @@ void SelectSeedShelfSlot(SeedShelf* self, u32 id) {
 }
 
 void PromptSeedShelfAction(SeedShelf* self, ShelfSlot*) {
+#ifdef AWL_HOST
+    Rucksack& rucksack = gSaveGame->rucksack;
+#else
     Rucksack& rucksack = Field<Rucksack>(gSaveGame, 0x50);
+#endif
     s32 id = self->selected->id;
     if (IsSeedMakerSlotEmpty(self->storage, id)) {
         if (rucksack.Count(3) != 0U) {
@@ -201,7 +225,11 @@ void ShowSeedShelfMessage(SeedShelf* self, const ShelfMessage* message) {
         break;
     case Description:
         if (self->selected->help != 0) {
+#ifdef AWL_HOST
+            gDialogTask->dialog.kind = 2;
+#else
             Field<s32>(gDialogTask, 0x58) = 2;
+#endif
             self->Open(self->selected->help, 0, 0, 0x70);
         }
         break;
@@ -301,6 +329,18 @@ extern const Vec unitScaleVector;
 extern Agc seedShelfGraphics;
 extern AgcKeys<16> frameKeys_Wlp1_2658;
 
+#ifdef AWL_HOST
+struct ShelfFrame {
+    explicit ShelfFrame(Agc* agc) : resource(agc), entry(NULL) {}
+    Agc* resource;
+    AgcFrameData* entry;
+};
+
+static inline void SelectSeedShelfFrame(ShelfFrame* frame, u32 index) {
+    const AgcKey& key = frameKeys_Wlp1_2658.entries[index];
+    frame->entry = frame->resource->Frame(key.root, key.group, key.frame);
+}
+#else
 struct ShelfNode {
     virtual ~ShelfNode() {}
 
@@ -336,17 +376,26 @@ struct ShelfFrame : ShelfElement {
 
     void Draw();
 };
+#endif
 
 extern "C" {
 extern ShelfSlot lbl_2_data_23B8[12];
 extern const f32 lbl_2_rodata_135C[];
 extern const f32 lbl_2_rodata_1370[];
+#ifdef AWL_HOST
+void ConfigureConsoleItem(ConsoleItem*, Agc*, u16, u16, u8, AgcFrame*);
+void SetConsoleItemMovement(ConsoleItem*, bool, f32);
+void SetModelPreviewRotation(ModelPreview*, f32, f32, f32);
+void SetItemModelPreview(ModelPreview*, s32);
+void ClearModelPreview(ModelPreview*);
+#else
 void SelectSeedShelfFrame(ShelfFrame*, u32);
 void ConfigureConsoleItem(MenuPicture*, Agc*, u16, u16, u8, void*);
 void SetConsoleItemMovement(void*, u8, f32);
 void SetModelPreviewRotation(ShelfNumber*, f32, f32, f32);
 void SetItemModelPreview(ShelfNumber*, s32);
 void ClearModelPreview(ShelfNumber*);
+#endif
 void RefreshSeedShelfIcons(SeedShelf*);
 void RefreshSeedShelfModels(SeedShelf*);
 

@@ -40,7 +40,7 @@ struct RucksackMenu : Task, virtual MenuDialog {
     u8 TryPlayFatigueWarning();
     s32 GetStaminaMotion();
     u8 PlayStaminaMotion();
-    u32 Pages();
+    virtual u32 Pages();
     void UpdateItems();
     void UpdatePageArrows();
     void UpdatePageNumber();

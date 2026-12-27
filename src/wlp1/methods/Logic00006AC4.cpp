@@ -1,3 +1,14 @@
+#ifdef AWL_HOST
+#include "game/FrameSelection.h"
+#include "wlp1/SeedMakerMenus.h"
+
+extern AgcKeys<32> frameKeys_Wlp1_0668;
+extern "C" Agc cropOutputGraphics;
+
+void CropOutMenu::BuildSlots() {
+    BuildGrid(cropOutputGraphics, frameKeys_Wlp1_0668.entries, 3);
+}
+#else
 #include "game/Directions.h"
 #include "game/FrameEvents.h"
 #include "game/FrameSelection.h"
@@ -256,3 +267,4 @@ extern "C" void BuildCropOutMenuSlots(InventoryLayout* self) {
     reinterpret_cast<SetPosition*>(self->cursor)->Invoke(&position);
     reinterpret_cast<SetDepth*>(self->cursor)->Invoke(660.0f);
 }
+#endif

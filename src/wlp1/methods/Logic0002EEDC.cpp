@@ -1,6 +1,23 @@
 #include "game/ScreenEffect.h"
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#include "wlp1/Alarm.h"
+
+void AlarmScreen::Finish() {
+    phase = Closing;
+    transition.current = 17;
+    transition.savedCursor = setting;
+    gRuntimeState->field390 = setting;
+    gRuntimeState->field04 = transition.current;
+    gRuntimeState->field08 = transition.destination;
+    gRuntimeState->field0C = transition.exitMode;
+    gRuntimeState->coordinates.x = transition.savedCursor;
+    gRuntimeState->coordinates.y = transition.field10;
+    gRuntimeState->coordinates.z = transition.field14;
+}
+#else
 extern "C" u8* gRuntimeState;
 
 extern "C" s32 PollAlarmMenuFadeOut(u8* self) {
@@ -22,3 +39,4 @@ extern "C" s32 PollAlarmMenuFadeOut(u8* self) {
     }
     return 0;
 }
+#endif

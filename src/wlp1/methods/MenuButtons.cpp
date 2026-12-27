@@ -315,7 +315,10 @@ Button orderButtons[] = {
 #undef ORDER_ACTIONS
 
 #ifdef AWL_HOST
-Action SelectSeed;
+void SelectSeed(SeedShelf*, ShelfSlot*);
+static void IgnoreSeedButton(SeedShelf*, ShelfSlot*) {}
+static void IgnoreSeedScroll(SeedShelf*, s32, ShelfSlot*) {}
+static void IgnoreSeedFocus(SeedShelf*, ConsoleElement*, bool) {}
 void SelectStall(BarnMenu*, BarnButton*);
 #else
 Action SelectSeed, SelectStall;
@@ -325,20 +328,31 @@ Action SelectSeed, SelectStall;
     {confirm, IgnoreButton, IgnoreButton, IgnoreButton, IgnoreButton, IgnoreButton, IgnoreButton,    \
      IgnoreScroll, IgnoreFocus}
 
+#ifdef AWL_HOST
+#define SEED_SLOT(id, up, down, left, right)                                                       \
+    {id, NULL, up, down, left, right, SelectSeed, IgnoreSeedButton, IgnoreSeedButton,                \
+     IgnoreSeedButton, IgnoreSeedButton, IgnoreSeedButton, IgnoreSeedButton, IgnoreSeedScroll,       \
+     IgnoreSeedFocus, 1, 338, 241}
+ShelfSlot seedShelfButtons[] = {
+#else
+#define SEED_SLOT(id, up, down, left, right)                                                       \
+    {id, NULL, {up, down, left, right}, CONFIRM_ONLY(SelectSeed), 1, 338, 241}
 Button seedShelfButtons[] = {
-    {0, NULL, {8, 4, 3, 1}, CONFIRM_ONLY(SelectSeed), 1, 338, 241},
-    {1, NULL, {9, 5, 0, 2}, CONFIRM_ONLY(SelectSeed), 1, 338, 241},
-    {2, NULL, {10, 6, 1, 3}, CONFIRM_ONLY(SelectSeed), 1, 338, 241},
-    {3, NULL, {11, 7, 2, 0}, CONFIRM_ONLY(SelectSeed), 1, 338, 241},
-    {4, NULL, {0, 8, 7, 5}, CONFIRM_ONLY(SelectSeed), 1, 338, 241},
-    {5, NULL, {1, 9, 4, 6}, CONFIRM_ONLY(SelectSeed), 1, 338, 241},
-    {6, NULL, {2, 10, 5, 7}, CONFIRM_ONLY(SelectSeed), 1, 338, 241},
-    {7, NULL, {3, 11, 6, 4}, CONFIRM_ONLY(SelectSeed), 1, 338, 241},
-    {8, NULL, {4, 0, 11, 9}, CONFIRM_ONLY(SelectSeed), 1, 338, 241},
-    {9, NULL, {5, 1, 8, 10}, CONFIRM_ONLY(SelectSeed), 1, 338, 241},
-    {10, NULL, {6, 2, 9, 11}, CONFIRM_ONLY(SelectSeed), 1, 338, 241},
-    {11, NULL, {7, 3, 10, 8}, CONFIRM_ONLY(SelectSeed), 1, 338, 241},
+#endif
+    SEED_SLOT(0, 8, 4, 3, 1),
+    SEED_SLOT(1, 9, 5, 0, 2),
+    SEED_SLOT(2, 10, 6, 1, 3),
+    SEED_SLOT(3, 11, 7, 2, 0),
+    SEED_SLOT(4, 0, 8, 7, 5),
+    SEED_SLOT(5, 1, 9, 4, 6),
+    SEED_SLOT(6, 2, 10, 5, 7),
+    SEED_SLOT(7, 3, 11, 6, 4),
+    SEED_SLOT(8, 4, 0, 11, 9),
+    SEED_SLOT(9, 5, 1, 8, 10),
+    SEED_SLOT(10, 6, 2, 9, 11),
+    SEED_SLOT(11, 7, 3, 10, 8),
 };
+#undef SEED_SLOT
 
 // Tool IDs start at one. The first row has no tool or action.
 #ifdef AWL_HOST

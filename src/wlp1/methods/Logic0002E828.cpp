@@ -3,6 +3,52 @@
 #include "game/Virtual.h"
 #include "dolphin/mtx.h"
 
+#ifdef AWL_HOST
+#include "dolphin/pad.h"
+#include "game/SoundPlayback.h"
+#include "wlp1/Alarm.h"
+
+struct AlarmPad {
+    u32 held, previous, pressed, repeat, released;
+    s32 repeatCount;
+    s8 stickX, stickY, cStickX, cStickY;
+    u8 leftTrigger, rightTrigger;
+};
+
+extern "C" {
+extern AlarmPad padCopyStatus;
+void SetAlarmTime(CalendarState*, u8, u8);
+void SetAlarmEnabled(CalendarState*, u8);
+}
+
+void AlarmScreen::UpdateHands() {
+    const u32 hour = gClock->Hour(), minute = gClock->Minute();
+    const f32 radians = 0.017453292f;
+    isMorning = hour < 12;
+    hourHand.rotation.z = radians * (5.0f * (minute / 10) + 30.0f * (hour % 12));
+    minuteHand.rotation.z = radians * (6.0f * minute);
+    alarmHand.rotation.z = radians * (6.0f * setting);
+}
+
+void AlarmScreen::HandleControls() {
+    const u32 repeat = padCopyStatus.repeat, pressed = padCopyStatus.pressed;
+    Dispatch();
+    if (HandleInput(repeat, pressed)) return;
+    if ((pressed | repeat) & PAD_BUTTON_A) {
+        setting = setting == 0 ? 59 : setting - 1;
+        UpdateHands();
+        PlaySoundEffect(gSoundManager, 1, NULL);
+    } else if (pressed & (PAD_BUTTON_START | PAD_BUTTON_B)) {
+        SetAlarmTime(alarm, setting / 5, setting % 5 * 12);
+        SetAlarmEnabled(alarm, enabled);
+        phase = StartFadeOut;
+        PlaySoundEffect(gSoundManager, 3, NULL);
+    } else if ((pressed & 0x2000000) || ((repeat & 0x2000000) && padCopyStatus.rightTrigger >= 145)) {
+        SetEnabled(!enabled);
+        PlaySoundEffect(gSoundManager, 5, NULL);
+    }
+}
+#else
 struct ClockPrompt : VirtualSlots<0, 0x14> {
     virtual void Update() = 0;
     virtual bool HandleInput(u32 repeat, u32 pressed) = 0;
@@ -74,3 +120,4 @@ s32 HandleAlarmMenuInput(u8* self) {
     return 0;
 }
 }
+#endif

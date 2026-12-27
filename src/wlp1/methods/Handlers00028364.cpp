@@ -4,6 +4,7 @@
 #include "game/ScreenEffect.h"
 #include "wlp1/Calendar.h"
 #include "wlp1/StallMenu.h"
+#include "wlp1/ToolShelf.h"
 #endif
 
 enum MenuState {
@@ -71,27 +72,41 @@ extern u8* gSaveGame;
 extern SoundManager* gSoundManager;
 
 void StartSeedShelfFadeIn(SeedShelf* self) {
+#ifdef AWL_HOST
+    gScreenEffects->fade.Start(opaqueBlack, transparentBlack, 0.25f, false, false);
+    self->state = FadingIn;
+#else
     PackedColor from, to;
     to = lbl_2_rodata_1344;
     from = lbl_2_rodata_1340;
     StartScreenFadeBetweenColors(gScreenEffectsAlias, from, to, 0.25f, false, false);
     Field<MenuState>(self, 0x21E0) = FadingIn;
+#endif
 }
 
 bool PollSeedShelfFadeIn(SeedShelf* self) {
     if (!IsScreenFading(gScreenEffectsAlias)) {
+#ifdef AWL_HOST
+        self->state = BeginInput;
+#else
         Field<MenuState>(self, 0x21E0) = BeginInput;
+#endif
         return true;
     }
     return false;
 }
 
 void StartSeedShelfFadeOut(SeedShelf* self) {
+#ifdef AWL_HOST
+    gScreenEffects->fade.Start(transparentBlack, opaqueBlack, 0.25f, true, false);
+    self->state = FadingOut;
+#else
     PackedColor from, to;
     to = lbl_2_rodata_1350;
     from = lbl_2_rodata_134C;
     StartScreenFadeBetweenColors(gScreenEffectsAlias, from, to, 0.25f, true, false);
     Field<MenuState>(self, 0x21E0) = FadingOut;
+#endif
 }
 
 ModelPreview* ConstructSeedLabel(ModelPreview* label) {
@@ -100,7 +115,9 @@ ModelPreview* ConstructSeedLabel(ModelPreview* label) {
 
 }
 
+#ifndef AWL_HOST
 #include "wlp1/ToolShelf.h"
+#endif
 
 extern "C" {
 void StartToolShelfFadeIn(ToolShelf* self) {
@@ -230,6 +247,7 @@ bool PollStallMenuFadeOut(StallMenu* self) {
 
 #endif
 
+#ifndef AWL_HOST
 void StartAlarmMenuFadeIn(AlarmMenu* self) {
     PackedColor from, to;
     to = lbl_2_rodata_149C;
@@ -258,6 +276,7 @@ void StartAlarmMenuFadeOut(AlarmMenu* self) {
     StartScreenFadeBetweenColors(gScreenEffectsAlias, from, to, 0.25f, true, false);
     Field<MenuState>(self, 0xC34) = FadingOut;
 }
+#endif
 
 void StartCalendarFadeIn(CalendarMenu* self) {
 #ifdef AWL_HOST

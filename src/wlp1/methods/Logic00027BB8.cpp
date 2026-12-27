@@ -3,6 +3,30 @@
 #include "game/Task.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#include "wlp1/ToolShelf.h"
+
+extern "C" {
+extern SoundManager* gSoundManager;
+void* GetMenuItemSelection(void*, s32*, s32*);
+void ResetMenuAudio();
+void InitializeSeedShelfWidgets(SeedShelf*);
+void SelectSeedShelfSlot(SeedShelf*, u32);
+void RefreshSeedShelfCaption(SeedShelf*);
+void RefreshSeedShelfIcons(SeedShelf*);
+void RefreshSeedShelfModels(SeedShelf*);
+}
+
+SeedShelf::SeedShelf()
+    : entries(slots), count(12), selected(NULL), audio(gSoundManager), storage(&gSaveGame->seedMaker),
+      state(0), finished(false) {
+    result.current = result.next = Exit;
+    result.status = result.field0C = result.field10 = result.field14 = 0;
+    s32 action = gRuntimeState->field04;
+    SeedMaker* maker = storage;
+#else
 struct SeedMenu;
 
 struct SeedMenuInput {
@@ -93,22 +117,36 @@ SeedMenu::SeedMenu()
     offsets[0] = offsets[1] = offsets[2] = 0;
     active = 0;
     s32 action = gRuntimeState->action;
+#endif
     ResetMenuAudio();
     InitializeSeedShelfWidgets(this);
     s32 item, quantity;
     if (action == 9) {
+#ifdef AWL_HOST
+        s32 slot = gRuntimeState->field28;
+        item = gRuntimeState->field34;
+#else
         s32 slot = gRuntimeState->source;
         item = gRuntimeState->item;
+#endif
         if (item != 0) {
             StartSeedMakerSlot(maker, slot, item);
             RefreshSeedShelfIcons(this);
             SelectSeedShelfSlot(this, slot);
             RefreshSeedShelfCaption(this);
+#ifdef AWL_HOST
+            Queue(7, 0, 0);
+#else
             Show(7, 0, 0);
+#endif
             return;
         }
     } else if (action == 10) {
+#ifdef AWL_HOST
+        s32 slot = gRuntimeState->field2C;
+#else
         s32 slot = gRuntimeState->destination;
+#endif
         GetMenuItemSelection(gRuntimeState, &item, &quantity);
         if (item != 0) {
             if (quantity <= 0) {

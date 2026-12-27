@@ -1,3 +1,10 @@
+#ifdef AWL_HOST
+#include "game/RucksackWindow.h"
+
+extern "C" s32 GetRucksackStaminaMotion(RucksackMenu* menu) {
+    return menu->GetStaminaMotion();
+}
+#else
 #include "game/Field.h"
 
 extern "C" {
@@ -16,3 +23,4 @@ s32 GetRucksackStaminaMotion(void* self) {
     return 0;
 }
 }
+#endif

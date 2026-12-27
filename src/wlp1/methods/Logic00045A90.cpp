@@ -47,10 +47,14 @@ struct SceneConsoleKitchen : Scene {
 };
 #endif
 
+#ifdef AWL_HOST
+#include "wlp1/DigsiteScene.h"
+#else
 struct SceneConsoleDigsite : Scene {
     SceneConsoleDigsite(int scene, int mode);
     u8 fields[0x8];
 };
+#endif
 
 #ifdef AWL_HOST
 Scene* CreateDiaryScene(s32 scene);
@@ -180,7 +184,11 @@ void CreateConsoleScene() {
         break;
 #endif
     case 0x26:
+#ifdef AWL_HOST
+        controller->current = new ("RelocationConsole.cpp", 115) SceneConsoleDigsite(0x26);
+#else
         controller->current = new ("RelocationConsole.cpp", 115) SceneConsoleDigsite(0x26, 0);
+#endif
         break;
     case 0x27:
 #ifdef AWL_HOST

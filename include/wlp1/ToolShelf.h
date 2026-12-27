@@ -9,6 +9,7 @@
 #include "game/FrameSelection.h"
 #include "game/IconElement.h"
 #include "game/MenuTab.h"
+#include "game/ModelPreview.h"
 #endif
 
 struct MenuRequest;
@@ -155,14 +156,23 @@ struct ShelfResult {
     s32 field0C, field10, field14;
 };
 
+#ifdef AWL_HOST
+struct ShelfNumber : ModelPreview {
+    ShelfNumber() : ModelPreview(500.0f) {}
+};
+#else
 struct ShelfNumber : ShelfWidget {
     ~ShelfNumber();
     u8 data[0xC8 - 8];
     f32 radius;
     bool active, fieldCD, visible;
 };
+#endif
 
 struct SeedShelf : Task, virtual ShelfDialog {
+#ifdef AWL_HOST
+    SeedShelf();
+#endif
     virtual ~SeedShelf();
     virtual s32 BeginUpdate(u32);
     virtual s32 Draw(u32);
@@ -177,7 +187,11 @@ struct SeedShelf : Task, virtual ShelfDialog {
     ShelfSlot* entries;
     u32 count;
     ShelfSlot* selected;
+#ifdef AWL_HOST
+    struct SoundManager* audio;
+#else
     void* audio;
+#endif
     SeedMaker* storage;
     s32 state;
     ShelfResult result;

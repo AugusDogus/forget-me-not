@@ -2,6 +2,7 @@
 
 #ifdef AWL_HOST
 #include "game/ScreenFade.h"
+#include "wlp1/StatusBook.h"
 #else
 struct ScreenFade;
 #endif
@@ -15,12 +16,16 @@ struct RecordsScreen {
 
 enum { FadingIn = 1, FadeInComplete = 2, FadingOut = 5, FadeOutComplete = 6 };
 
+#ifdef AWL_HOST
+typedef StatusBook::Menu AssetsMenu;
+#else
 struct AssetsMenu {
     u8 data[0x3B5C];
     s32 phase;
     u8 field3B60[0x24];
     bool finished;
 };
+#endif
 } // namespace
 
 extern "C" {

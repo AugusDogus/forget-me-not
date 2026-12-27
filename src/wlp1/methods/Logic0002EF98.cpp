@@ -5,9 +5,11 @@ struct MessageHandler : VirtualSlots<0, 0x1C> {
     virtual void Invoke(s32 id, s32, s32, s32) = 0;
 };
 
+#ifndef AWL_HOST
 extern "C" void ShowAlarmMenuMessage(void* self, const s32* id) {
     Field<MessageHandler*>(self, 0x4C)->Invoke(*id, 0, 0, 0x70);
 }
+#endif
 
 extern "C" void ShowAssetsMenuMessage(void* self, const s32* id) {
     Field<MessageHandler*>(self, 0x4C)->Invoke(*id, 0, 0, 0x70);

@@ -30,11 +30,13 @@ struct DigsiteWidgets : MenuWidgets {
     u8 prompt[0x5484 - 0x53AC];
 };
 
+#ifndef AWL_HOST
 struct StorageWidgets : MenuWidgets {
     u8 field491C[0x4A4C - 0x491C];
     u8 left[0x190];
     u8 right[0x190];
 };
+#endif
 
 extern "C" {
 void* __nw__FUlPCcl(u32 size, const char* file, s32 line);
@@ -47,7 +49,9 @@ void DetachConsoleUpdateTask(UpdateTask*);
 void DetachConsoleDrawTask(DrawTask*);
 void DetachConsoleScheduledTask(ScheduledTask*);
 void* RegisterConsoleModuleDestructor(void*, Destructor, DestructorEntry*);
+#ifndef AWL_HOST
 s32 SetMenuItemSelection(void*, s32 item, s32 count);
+#endif
 void ConstructSceneState(void*, s32 scene);
 EffectManager* ConstructEffectManager(void*);
 void OnMenuGraphicsLoaded();
@@ -80,10 +84,13 @@ extern Agc cropOutputGraphics;
 extern DestructorEntry lbl_2_bss_8;
 extern s32 lbl_2_data_1E0[];
 extern s32 lbl_2_data_244[];
+#ifndef AWL_HOST
 extern void* gRuntimeState;
+#endif
 extern FileManager* gFilesAlias;
 extern TaskManager* gTasksAlias;
 
+#ifndef AWL_HOST
 DigsiteScene* ConstructDigsiteScene(DigsiteScene* self, s32 scene) {
     ConstructSceneState(self, scene);
     Field<void*>(self, 0x14) = lbl_2_data_1E0;
@@ -102,7 +109,6 @@ DigsiteScene* ConstructDigsiteScene(DigsiteScene* self, s32 scene) {
     return self;
 }
 
-#ifndef AWL_HOST
 NameEntryScene* ConstructNameEntryScene(NameEntryScene* self, s32 scene) {
     ConstructSceneState(self, scene);
     Field<void*>(self, 0x14) = lbl_2_data_244;
@@ -188,6 +194,7 @@ void ReleaseSeedInMenuResources() {
     ReleaseMenuShadows();
 }
 
+#ifndef AWL_HOST
 void UpdateSeedInMenuWidgets(StorageWidgets* menu) {
     UpdateMenuArrowAnimation(menu->left);
     UpdateMenuArrowAnimation(menu->right);
@@ -206,6 +213,7 @@ s32 CancelSeedInSelection(void* menu) {
     Field<s32>(menu, 0x5488) = 4;
     return PlaySoundEffect(Field<void*>(menu, 0x5484), 2, 0);
 }
+#endif
 
 void InitializeSeedInMenuAgc() {
     RegisterConsoleModuleDestructor(ConstructAgcResource(&seedInputGraphics), DestroyConsoleAgc,
@@ -223,11 +231,13 @@ void LoadCropOutMenuResources() {
     }
 }
 
+#ifndef AWL_HOST
 void UpdateCropOutMenuWidgets(StorageWidgets* menu) {
     UpdateMenuArrowAnimation(menu->left);
     UpdateMenuArrowAnimation(menu->right);
     UpdateConsoleItemAnimation(menu->cursor);
 }
+#endif
 }
 
 typedef void (*ModuleInitializer)();

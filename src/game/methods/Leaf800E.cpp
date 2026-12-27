@@ -101,6 +101,10 @@ void SetMenuDaySuffixColors(SplitLabel* self, u32 first, u32 second) {
 void SetMoneyCounterColors(MoneyCounter* self, u32 first, u32 second) {
     SetCounterColors(self->renderer, first, second);
 }
+
+void SetNumberCounterColors(NumberCounter* self, u32 first, u32 second) {
+    SetCounterColors(self->renderer, first, second);
+}
 #else
 void SetMenuSeasonLabelColors(void* self, u32 first, u32 second) {
     Field<u32>(self, 0x34) = first;
@@ -125,13 +129,13 @@ void SetMoneyCounterColors(void* self, u32 first, u32 second) {
     Field<u32>(self, 0xCC) = first;
     Field<u32>(self, 0xC8) = second;
 }
-#endif
 
 void SetNumberCounterColors(void* self, u32 first, u32 second) {
     Field<u32>(self, 0x28) = first;
     Field<u32>(self, 0x30) = first;
     Field<u32>(self, 0x2C) = second;
 }
+#endif
 
 void SetMenuPanelTextColors(void* self, u32 first, u32 second) {
     Field<u32>(self, 0x178) = first;

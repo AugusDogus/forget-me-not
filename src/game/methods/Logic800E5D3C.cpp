@@ -158,7 +158,6 @@ struct MoneyCounter : ConsoleElement {
     MenuDrawTask<MoneyCounter> iconTask;
     MenuDrawTask<MoneyCounter, 1> textTask;
 };
-#endif
 
 struct NumberCounter : ConsoleElement {
     NumberCounter();
@@ -178,6 +177,7 @@ struct NumberCounter : ConsoleElement {
     MenuDrawTask<NumberCounter> iconTask;
     MenuDrawTask<NumberCounter, 1> textTask;
 };
+#endif
 
 extern "C" void SetMoneyCounterColors(MoneyCounter*, u32, u32);
 extern "C" void SetMoneyCounterDigits(MoneyCounter*, s32);

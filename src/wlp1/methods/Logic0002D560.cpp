@@ -4,6 +4,78 @@
 #include "game/GameTime.h"
 #include "game/Field.h"
 
+#ifdef AWL_HOST
+#include "game/Agc.inl"
+#include "game/RuntimeState.h"
+#include "game/SaveGame.h"
+#include "wlp1/Alarm.h"
+
+extern AgcKeys<24> frameKeys_Wlp1_3170;
+extern "C" {
+extern Agc alarmGraphics;
+void ResetMenuAudio();
+void GetNextAlarmTime(const void*, GameTime*);
+u8 IsAlarmEnabled(const CalendarState*);
+}
+
+static void Place(ConsoleElement& widget, u32 index, f32 depth) {
+    const AgcKey& key = frameKeys_Wlp1_3170.entries[index];
+    const AgcFrameData* frame = alarmGraphics.Frame(key.root, key.group, key.frame);
+    const Point point = {static_cast<f32>(frame->x), static_cast<f32>(frame->y)};
+    widget.SetPosition(&point);
+    widget.SetDepth(depth);
+}
+
+static void SetSprite(ConsoleItem& item, u32 index) {
+    const AgcKey& key = frameKeys_Wlp1_3170.entries[index];
+    item.Select(&alarmGraphics, key.root, key.group, key.frame);
+}
+
+static void SetControl(MenuTab& control, u32 index, u32 position, f32 depth) {
+    const AgcKey& key = frameKeys_Wlp1_3170.entries[index];
+    control.Set(&alarmGraphics, key.root, key.group);
+    Place(control, position, depth);
+}
+
+AlarmScreen::AlarmScreen()
+    : alarm(&gSaveGame->calendar), phase(StartFadeIn), setting(gRuntimeState->field390) {
+    ResetMenuAudio();
+    SetSprite(background, 0);
+    background.SetDepth(1000.0f);
+    SetSprite(face, 23);
+    Place(face, 1, 720.0f);
+    SetSprite(hourHand, 8);
+    Place(hourHand, 1, 790.0f);
+    SetSprite(minuteHand, 9);
+    Place(minuteHand, 1, 795.0f);
+    SetSprite(alarmHand, 10);
+    Place(alarmHand, 1, 800.0f);
+    SetControl(panel, 11, 2, 1000.0f);
+    SetSprite(am, 13);
+    Place(am, 3, 900.0f);
+    SetSprite(pm, 14);
+    Place(pm, 3, 900.0f);
+    SetControl(first, 15, 4, 900.0f);
+    SetControl(second, 17, 5, 900.0f);
+    SetControl(optionA, 19, 6, 900.0f);
+    SetControl(optionB, 21, 7, 900.0f);
+
+    SetEnabled(IsAlarmEnabled(alarm));
+    if (enabled) {
+        GameTime time;
+        GetNextAlarmTime(alarm, &time);
+        setting = (time.Hour() % 12) * 5 + time.Minute() / 12;
+    }
+    UpdateHands();
+}
+
+void AlarmScreen::SetEnabled(bool value) {
+    enabled = value;
+    panel.SetSelected(value);
+    optionA.SetSelected(value);
+    optionB.SetSelected(!value);
+}
+#else
 namespace AlarmMenu {
 
 struct Point {
@@ -257,3 +329,4 @@ extern "C" void InitializeAlarmMenuLayout(Screen* menu) {
     }
     menu->enabled = IsAlarmEnabled(menu->alarm);
 }
+#endif

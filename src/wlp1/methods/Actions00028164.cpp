@@ -101,6 +101,16 @@ void LoadSeedShelfGraphics() {
     }
 }
 
+#ifdef AWL_HOST
+u8 GetSeedShelfResult(SeedShelf* menu, ShelfResult* result) {
+    if (result) *result = menu->result;
+    return menu->finished;
+}
+
+void UpdateSeedShelfLabelAnimation(SeedShelf* shelf) {
+    UpdateConsoleItemAnimation(&shelf->label);
+}
+#else
 u8 GetSeedShelfResult(void* menu, Transition* result) {
     if (result != NULL) {
         Field<s32>(result, 0) = Field<s32>(menu, 0x21E4);
@@ -116,6 +126,7 @@ u8 GetSeedShelfResult(void* menu, Transition* result) {
 void UpdateSeedShelfLabelAnimation(u8* shelf) {
     UpdateConsoleItemAnimation(shelf + 0x12E8);
 }
+#endif
 
 void InitializeSeedShelfAgc() {
     RegisterConsoleModuleDestructor(ConstructAgcResource(&seedShelfGraphics), &DestroyConsoleAgc, &lbl_2_bss_25C);
@@ -289,6 +300,7 @@ void ReleaseAlarmMenuGraphics() {
     ReleaseAlternateMenuGraphics();
 }
 
+#ifndef AWL_HOST
 u8 GetAlarmMenuResult(void* menu, Transition* result) {
     if (result) {
         *result = Field<Transition>(menu, 0xC40);
@@ -308,6 +320,7 @@ void RefreshAlarmToggle(u8* menu) {
         menu[0x570] = 1;
     }
 }
+#endif
 
 void InitializeAlarmMenuAgc() {
     RegisterConsoleModuleDestructor(ConstructAgcResource(&alarmGraphics), &DestroyConsoleAgc, &lbl_2_bss_2FC);

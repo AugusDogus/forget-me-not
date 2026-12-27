@@ -148,14 +148,24 @@ MoneyCounter* SetMoneyCounterValue(MoneyCounter* self, s32 target) {
 }
 
 NumberCounter* SetNumberCounterValue(NumberCounter* self, s32 target) {
+#ifdef AWL_HOST
+    self->target = target;
+    self->step = (target - self->value) / 45;
+    self->frames = 45;
+#else
     Field<s32>(self, 0x68) = target;
     Field<s32>(self, 0x6C) = (Field<s32>(self, 0x68) - Field<s32>(self, 0x64)) / 45;
     Field<s32>(self, 0x70) = 45;
+#endif
     return self;
 }
 
 void DrawNumberCounterIcon(NumberCounter* self) {
+#ifdef AWL_HOST
+    ConsoleItem* icon = self->icon;
+#else
     ConsoleItem* icon = Field<ConsoleItem*>(self, 0x54);
+#endif
     if (icon) {
         DrawConsoleItemIcon(icon);
     }

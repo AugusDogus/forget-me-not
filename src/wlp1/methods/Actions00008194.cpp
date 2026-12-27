@@ -15,10 +15,12 @@ struct FileManager;
 struct Label;
 struct TexturePalette;
 
+#ifndef AWL_HOST
 struct RuntimeState {
     u8 data[0x34];
     s32 cropItem;
 };
+#endif
 
 struct ConsoleResult {
     s32 current, next, status;
@@ -84,9 +86,12 @@ extern AgcHeader* breedHeader;
 extern TexturePalette* breedTextures;
 extern DestructorEntry lbl_2_bss_A8;
 extern Agc breedGraphics;
+#ifndef AWL_HOST
 extern RuntimeState* gRuntimeState;
+#endif
 extern FileManager* gFilesAlias;
 
+#ifndef AWL_HOST
 s32 RejectCropOutHeldItemSelection(RucksackMenu* self) {
     return PlaySoundEffect(self->sound, 2, 0);
 }
@@ -99,6 +104,7 @@ s32 CancelCropOutSelection(RucksackMenu* self) {
     self->phase = StartFadeOut;
     return PlaySoundEffect(self->sound, 2, 0);
 }
+#endif
 
 void InitializeCropOutMenuAgc() {
     RegisterConsoleModuleDestructor(ConstructAgcResource(&cropOutputGraphics), &DestroyConsoleAgc, &lbl_2_bss_58);
@@ -187,12 +193,9 @@ void InitializeBreedingMenuAgc() {
     RegisterConsoleModuleDestructor(ConstructAgcResource(&breedGraphics), &DestroyConsoleAgc, &lbl_2_bss_A8);
 }
 
+#ifndef AWL_HOST
 void UpdateBreedingWidgets(RucksackMenu* self) {
-#ifdef AWL_HOST
-    UpdateControls(self);
-#else
     self->UpdateControls();
-#endif
     UpdateModelPreviewActors(&self->model);
 }
 
@@ -201,6 +204,7 @@ void BeginBreedingSelection(RucksackMenu* self) {
     RefreshBreedingStep(self);
     self->phase = Input;
 }
+#endif
 
 void LoadBreedingMenuResources() {
     if (!breedHeader) {

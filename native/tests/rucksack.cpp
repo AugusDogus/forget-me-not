@@ -33,6 +33,7 @@ s32 GetChapterMotionBank(s32);
 void ReleaseChapterCharacterModel(s32);
 void ReleaseMotionSlot(s32);
 void ReleaseSharedFaceAnimations();
+s32 GetRucksackStaminaMotion(RucksackMenu*);
 extern ConversationWindow* gDialogTask;
 extern awl::PadState padCopyStatus[4];
 extern u32 lowArenaAllocationCount, highArenaAllocationCount;
@@ -79,6 +80,12 @@ void checkControls(RucksackMenu& menu, SaveGame& save) {
           "Backpack or player preview failed to draw");
     check(menu.phase == Input && menu.items[0].item == 1075 && menu.items[0].count == 3,
           "Backpack did not finish opening on the first item");
+    const auto stamina = save.player.stamina.value;
+    save.player.stamina.value = 20000;
+    check(GetRucksackStaminaMotion(&menu) == 20, "The preview ignored critical stamina");
+    save.player.stamina.value = 40000;
+    check(GetRucksackStaminaMotion(&menu) == 22, "The preview ignored low stamina");
+    save.player.stamina.value = stamina;
     check(menu.pageLabel.firstNumber == 14 && menu.pageLabel.secondNumber == 1 &&
               menu.money.target == 12345,
           "Backpack showed the wrong page count or account balance");

@@ -1,11 +1,23 @@
 #include "game/Field.h"
 #ifdef AWL_HOST
+#include "game/ScreenEffect.h"
+#include "wlp1/Alarm.h"
 #include "wlp1/Calendar.h"
 #include "wlp1/StallMenu.h"
 #include "wlp1/ToolShelf.h"
 #endif
 
 extern "C" {
+#ifdef AWL_HOST
+void StartSeedShelfFadeIn(SeedShelf*);
+bool PollSeedShelfFadeIn(SeedShelf*);
+void BeginSeedShelfInput(SeedShelf*);
+s32 UpdateSeedShelfInput(SeedShelf*);
+void StartSeedShelfFadeOut(SeedShelf*);
+s32 FinishSeedShelfExit(SeedShelf*);
+void UpdateSeedShelfLabelAnimation(SeedShelf*);
+void RegisterSeedShelfWidgets(SeedShelf*);
+#else
 s32 StartSeedShelfFadeIn(void*);
 s32 PollSeedShelfFadeIn(void*);
 s32 BeginSeedShelfInput(void*);
@@ -14,6 +26,7 @@ s32 StartSeedShelfFadeOut(void*);
 u8 FinishSeedShelfExit(void*);
 void UpdateSeedShelfLabelAnimation(void*);
 void RegisterSeedShelfWidgets(void*);
+#endif
 s32 StartToolShelfFadeIn(void*);
 s32 PollToolShelfFadeIn(void*);
 s32 BeginToolShelfInput(void*);
@@ -39,6 +52,9 @@ u8 PollStallMenuFadeOut(void*);
 void UpdateStallMenuCursor(void*);
 void QueueStallMenuDraw(void*);
 #endif
+#ifdef AWL_HOST
+extern const GXColor opaqueBlack, transparentBlack;
+#else
 void QueueAlarmMenuDraw(void*);
 s32 StartAlarmMenuFadeIn(void*);
 s32 PollAlarmMenuFadeIn(void*);
@@ -46,6 +62,7 @@ s32 BeginAlarmMenuInput(void*);
 s32 HandleAlarmMenuInput(void*);
 s32 StartAlarmMenuFadeOut(void*);
 u8 PollAlarmMenuFadeOut(void*);
+#endif
 #ifdef AWL_HOST
 void StartCalendarFadeIn(CalendarScreen*);
 bool PollCalendarFadeIn(CalendarScreen*);
@@ -63,13 +80,21 @@ u8 PollCalendarFadeOut(void*);
 void QueueCalendarDraw(void*);
 #endif
 
+#ifdef AWL_HOST
+s32 UpdateSeedShelf(SeedShelf* self) {
+#else
 s32 UpdateSeedShelf(void* self) {
+#endif
     u32 value;
     u8 value2;
 
     value2 = 1;
     UpdateSeedShelfLabelAnimation(self);
+#ifdef AWL_HOST
+    value = self->state;
+#else
     value = Field<u32>(self, 0x21E0);
+#endif
     switch (value) {
     case 0:
         StartSeedShelfFadeIn(self);
@@ -199,8 +224,39 @@ s32 UpdateStallMenu(void* self) {
 }
 
 #ifdef AWL_HOST
-extern "C" {
-#endif
+s32 AlarmScreen::BeginUpdate(u32) {
+    switch (phase) {
+    case StartFadeIn:
+        gScreenEffects->fade.Start(opaqueBlack, transparentBlack, 0.25f, false, false);
+        phase = FadingIn;
+        return 0;
+    case FadingIn:
+        if (!gScreenEffects->fade.IsFading()) phase = StartInput;
+        break;
+    case StartInput:
+        Queue(0xF0, 0, 0);
+        phase = Input;
+        /* fallthrough */
+    case Input:
+        HandleControls();
+        break;
+    case StartFadeOut:
+        gScreenEffects->fade.Start(transparentBlack, opaqueBlack, 0.25f, true, false);
+        phase = FadingOut;
+        /* fallthrough */
+    case FadingOut:
+        if (!gScreenEffects->fade.IsFading()) {
+            Finish();
+            return 0;
+        }
+        break;
+    case Closing:
+        return 0;
+    }
+    QueueDraw();
+    return 0;
+}
+#else
 s32 UpdateAlarmMenu(void* self) {
     u32 value;
     u8 value2;
@@ -240,9 +296,8 @@ s32 UpdateAlarmMenu(void* self) {
     return 0;
 }
 
+#endif
 #ifdef AWL_HOST
-}
-
 s32 CalendarScreen::BeginUpdate(u32) {
     CalendarScreen* self = this;
 #else

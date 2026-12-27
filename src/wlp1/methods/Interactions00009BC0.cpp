@@ -4,7 +4,6 @@
 #endif
 
 extern "C" {
-void ChangeRucksackItem(s32, s32, s32, s32);
 #ifdef AWL_HOST
 MenuIcon* SetMenuIconOverlayVisible(MenuIcon*, bool);
 
@@ -20,6 +19,7 @@ void BeginThirdCookingIngredient(CookingMenu* self) {
     SetMenuIconItem(&third, NoItem);
 }
 #else
+void ChangeRucksackItem(s32, s32, s32, s32);
 void SetMenuIconItem(void*, s32);
 void SetMenuIconOverlayVisible(void*, s32);
 extern u8 itemTableBytes[];
@@ -43,7 +43,6 @@ void BeginThirdCookingIngredient(u8* self) {
     SetMenuIconOverlayVisible(self + 0x5C88, 1);
     SetMenuIconItem(self + 0x5C88, 0);
 }
-#endif
 
 void BeginSecondBreedingInput(u8* self) {
     s32 value;
@@ -53,11 +52,7 @@ void BeginSecondBreedingInput(u8* self) {
     value2 = 0;
     value3 = 0;
     do {
-#ifdef AWL_HOST
-        SetMenuIconOverlayVisible(&Field<MenuIcon>(self, 0x54B4 + value3), false);
-#else
         SetMenuIconOverlayVisible((self + 0x54B4) + value3, 0);
-#endif
         value2 += 1;
         value3 += 0x250;
     } while (value2 < 2);
@@ -65,13 +60,8 @@ void BeginSecondBreedingInput(u8* self) {
     if (value != 0) {
         ChangeRucksackItem(Field<s32>(self, 0x547C), value, 1, -1);
     }
-#ifdef AWL_HOST
-    MenuIcon& second = Field<MenuIcon>(self, 0x5704);
-    SetMenuIconItem(&second, NoItem);
-    SetMenuIconOverlayVisible(&second, true);
-#else
     SetMenuIconItem(self + 0x5704, 0);
     SetMenuIconOverlayVisible(self + 0x5704, 1);
-#endif
 }
+#endif
 }

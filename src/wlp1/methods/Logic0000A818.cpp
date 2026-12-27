@@ -6,6 +6,208 @@
 #include "game/Field.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "dolphin/pad.h"
+#include "game/Agc.inl"
+#include "game/MessagePlayer.h"
+#include "game/RuntimeState.h"
+#include "game/SoundPlayback.h"
+#include "wlp1/BreedingMenu.h"
+
+struct MenuPad {
+    u32 held, previous, pressed, repeat;
+};
+
+extern AgcKeys<13> frameKeys_Wlp1_09B0;
+extern "C" {
+extern MenuPad padCopyStatus;
+extern ConversationWindow* gDialogTask;
+extern Agc breedGraphics;
+void QueueMenuLightingUpdate(TaskManager*);
+void QueueMenuBlending(TaskManager*);
+void QueueMenuAgcPass(TaskManager*);
+void IgnoreRucksackScroll(void*, s32, RucksackButton*);
+void ConfigureConsoleItem(ConsoleItem*, Agc*, u16, u16, u8, AgcFrame*);
+void ConfigureIconElement(IconElement*, Agc*, u16, u16, u8, AgcFrame*);
+void PositionMenuPageLabels(PairLabel*, const Point*, const Point*);
+void PlayPreviewActorMotion(ModelPreview*, s32, f32);
+MenuIcon* SetMenuIconOverlayVisible(MenuIcon*, bool);
+MenuIcon* SetMenuIconSpinning(MenuIcon*, bool);
+void SetConsoleItemMovement(ConsoleItem*, bool, f32);
+}
+
+BreedingMenu::BreedingMenu() : step(First) {
+    BuildSlots();
+    UpdateItems();
+    UpdatePageArrows();
+    Select(0);
+}
+
+static Point BreedingPosition(u32 index) {
+    const AgcKey& key = frameKeys_Wlp1_09B0.entries[index];
+    const AgcFrameData* frame = breedGraphics.Frame(key.root, key.group, key.frame);
+    Point position = {static_cast<f32>(frame->x), static_cast<f32>(frame->y)};
+    return position;
+}
+
+static void SetArrow(IconElement& arrow, u32 index, const Point& position) {
+    const AgcKey& key = frameKeys_Wlp1_09B0.entries[index];
+    ConfigureIconElement(&arrow, &breedGraphics, key.root, key.group, key.frame, NULL);
+    arrow.SetPosition(&position);
+    arrow.SetDepth(900.0f);
+}
+
+static void SetIcon(MenuIcon& icon, const Point& position, f32 depth) {
+    SetMenuIconItem(&icon, NoItem);
+    icon.SetPosition(&position);
+    SetMenuIconRotation(&icon, -0.5235988f, 0.2617994f, 0.0f);
+    icon.SetDepth(depth);
+    icon.showBackground = false;
+}
+
+void BreedingMenu::BuildSlots() {
+    const AgcKey& key = frameKeys_Wlp1_09B0.entries[0];
+    ConfigureConsoleItem(&panel, &breedGraphics, key.root, key.group, key.frame, NULL);
+    panel.SetDepth(1000.0f);
+    SetArrow(left, 11, BreedingPosition(5));
+    SetArrow(right, 12, BreedingPosition(6));
+    const Point first = BreedingPosition(9), second = BreedingPosition(10);
+    PositionMenuPageLabels(&pageLabel, &first, &second);
+    pageLabel.SetDepth(900.0f);
+
+    for (int i = 0; i < 2; ++i) {
+        SetIcon(inputs[i], BreedingPosition(i + 3), 900.0f);
+        SetMenuIconSelected(&inputs[i], 1);
+    }
+    const Point zero = {0.0f, 0.0f};
+    SetIcon(preview, zero, 640.0f);
+    SetMenuIconSpinning(&preview, true);
+    const Point grid = BreedingPosition(7);
+    for (int i = 0; i < 25; ++i) {
+        const Point cell = {grid.x + 24.0f + (i % 5) * 48, grid.y + 24.0f + (i / 5) * 48};
+        SetIcon(items[i], cell, 720.0f);
+    }
+
+    const Point start = BreedingPosition(1), end = BreedingPosition(2);
+    const int width = end.x - start.x, height = end.y - start.y;
+    const Point center = {start.x + (width >> 1), start.y + (height >> 1)};
+    SetActorModelPreview(&model, 0x26);
+    model.radius = width >= height ? width : height;
+    model.SetPosition(&center);
+    model.SetDepth(720.0f);
+    PlayPreviewActorMotion(&model, 0, 0.5f);
+    LoadModelPreviewGround(&model);
+
+    for (int i = 0; i < RucksackButton::Count; ++i) {
+        slots[i] = rucksackNavigation[i];
+        slots[i].icon = i < 25 ? &items[i] : NULL;
+        slots[i].scroll = IgnoreRucksackScroll;
+    }
+    selected = &slots[0];
+    SetConsoleItemMovement(&cursor, true, 0.3f);
+    cursor.enabled = false;
+    cursor.SetDepth(660.0f);
+}
+
+void BreedingMenu::DrawWidgets() {
+    TaskManager* tasks = TaskManager::Instance();
+    QueueMenuLightingUpdate(tasks);
+    model.Register(tasks);
+    QueueMenuBlending(tasks);
+    QueueMenuAgcPass(tasks);
+    cursor.Register(tasks);
+    for (int i = 0; i < 2; ++i) inputs[i].Register(tasks);
+    for (int i = 0; i < 25; ++i) items[i].Register(tasks);
+    if (preview.item != NoItem || preview.actor != -1) preview.Register(tasks);
+    left.Register(tasks);
+    right.Register(tasks);
+    pageLabel.Register(tasks);
+    panel.Register(tasks);
+}
+
+u8 BreedingMenu::BeginSelection() {
+    SetStep(First);
+    phase = Input;
+    return 0;
+}
+
+s32 BreedingMenu::UpdateSelectionInput() {
+    const u32 repeat = padCopyStatus.repeat, pressed = padCopyStatus.pressed;
+    UpdateTabs(repeat, pressed);
+    Dispatch();
+    if (!HandleInput(repeat, pressed)) {
+        // This grid has no map, hand or Start shortcut.
+        HandleControls(repeat, pressed & ~(PAD_BUTTON_X | PAD_TRIGGER_Z | PAD_BUTTON_START));
+    }
+    return 0;
+}
+
+void BreedingMenu::SetStep(Step index) {
+    step = index;
+    // Keep earlier parents reserved when returning to the second input.
+    for (int i = 0; i < 2; ++i) {
+        if (i >= step && inputs[i].item != NoItem) {
+            bag->Change(inputs[i].item, 1);
+            SetMenuIconItem(&inputs[i], NoItem);
+        }
+        SetMenuIconOverlayVisible(&inputs[i], i == step);
+    }
+    Refresh();
+}
+
+void BreedingMenu::SelectItem() {
+    const s32 item = items[selected->id].item;
+    if (item == NoItem || !bag->Change(item, -1)) return;
+    SetMenuIconItem(&inputs[step], item);
+    PlaySoundEffect(sound, 3, NULL);
+    if (!gRuntimeState->field48 && step == First) {
+        SetStep(Second);
+    } else {
+        Queue(0, 0, 0);
+        UpdateItems();
+    }
+}
+
+void BreedingMenu::CancelSelection() {
+    if (step == First) {
+        Queue(1, 0, 0);
+    } else {
+        SetStep(First);
+    }
+    PlaySoundEffect(sound, 2, NULL);
+}
+
+void BreedingMenu::FinishRequest(const s32& type, s32 offset) {
+    const bool inspect = gRuntimeState->field48;
+    if (type == 0) Show(inspect ? 0x6C : 0x6B, 0, 0, offset);
+    if (type == 1) Show(inspect ? 0x6E : 0x6D, 0, 0, offset);
+}
+
+void BreedingMenu::FinishClear(const s32& type) {
+    if (type != 0 && type != 1) return;
+    if (gDialogTask->dialog.playback.menu.result == 0) {
+        transition.exitMode = type;
+        transition.destination = 0x20;
+        transition.savedCursor = selected->id;
+        phase = StartFadeOut;
+    } else if (type == 0) {
+        Queue(1, 0, 0);
+    } else {
+        SetStep(step);
+    }
+}
+
+void BreedingMenu::OnClose() {
+    if (transition.exitMode == 0) {
+        gRuntimeState->field3C = inputs[0].item;
+        gRuntimeState->field40 = inputs[1].item;
+    } else {
+        for (int i = 0; i < 2; ++i) {
+            if (inputs[i].item != NoItem) bag->Change(inputs[i].item, 1);
+        }
+    }
+}
+#else
 struct BreedingIcon {
     u8 data[0x1E8];
     s32 item;
@@ -499,3 +701,4 @@ void ResolveBreedingPrompt(BreedingMenu* self, const s32* choice) {
     }
 }
 }
+#endif

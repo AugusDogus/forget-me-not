@@ -1,6 +1,7 @@
 #include "game/Texture.h"
 #ifdef AWL_HOST
 #include "wlp1/OrderScreen.h"
+#include "wlp1/ToolShelf.h"
 #endif
 
 struct Agc;
@@ -9,8 +10,13 @@ struct DestructorEntry;
 struct FileManager;
 
 namespace SeedShelfMenu {
+#ifdef AWL_HOST
+using ::SeedShelf;
+using ::ShelfSlot;
+#else
 struct SeedShelf;
 struct ShelfSlot;
+#endif
 }
 
 extern "C" {

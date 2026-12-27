@@ -2,9 +2,11 @@
 #include "game/Virtual.h"
 #ifdef AWL_HOST
 #include "wlp1/CardConsole.h"
+#include "wlp1/StatusBook.h"
 #endif
 
 extern "C" {
+#ifndef AWL_HOST
 s32 StartAssetsMenuFadeIn(void*);
 s32 PollAssetsMenuFadeIn(void*);
 s32 BeginAssetsMenuInput(void*);
@@ -13,6 +15,7 @@ s32 StartAssetsMenuFadeOut(void*);
 u8 PollAssetsMenuFadeOut(void*);
 void UpdateAssetsMenuWidgets(void*);
 void RegisterAssetsMenuControls(void*);
+#endif
 s32 StartCardMenuFadeIn(void*);
 s32 PollCardMenuFadeIn(void*);
 s32 BeginCardMenuActions(void*);
@@ -21,13 +24,22 @@ s32 StartCardMenuFadeOut(void*);
 u8 PollCardMenuFadeOut(void*);
 void UpdateCardMenuCursor(void*);
 
+#ifdef AWL_HOST
+s32 UpdateAssetsMenu(StatusBook::Menu* self) {
+#else
 s32 UpdateAssetsMenu(void* self) {
+#endif
     u32 value;
     u8 value2;
 
     value2 = 1;
+#ifdef AWL_HOST
+    self->Update();
+    value = self->phase;
+#else
     UpdateAssetsMenuWidgets(self);
     value = Field<u32>(self, 0x3B5C);
+#endif
     switch (value) {
     case 0:
         StartAssetsMenuFadeIn(self);
@@ -37,7 +49,11 @@ s32 UpdateAssetsMenu(void* self) {
         PollAssetsMenuFadeIn(self);
         break;
     case 2:
+#ifdef AWL_HOST
+        self->phase = 3;
+#else
         BeginAssetsMenuInput(self);
+#endif
         /* fallthrough */
     case 3:
         UpdateAssetsMenuInput(self);
@@ -56,7 +72,11 @@ s32 UpdateAssetsMenu(void* self) {
         break;
     }
     if (value2 != 0) {
+#ifdef AWL_HOST
+        self->RegisterControls();
+#else
         RegisterAssetsMenuControls(self);
+#endif
     }
     return 0;
 }

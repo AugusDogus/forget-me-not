@@ -73,7 +73,6 @@ struct MoneyCounter : ConsoleElement {
     f32 depth;
     bool visible;
 };
-#endif
 
 struct NumberCounter : ConsoleElement {
     MenuRenderer renderer;
@@ -81,6 +80,7 @@ struct NumberCounter : ConsoleElement {
     Point position;
     f32 depth;
 };
+#endif
 
 #ifdef AWL_HOST
 #include "game/ClockLabel.h"

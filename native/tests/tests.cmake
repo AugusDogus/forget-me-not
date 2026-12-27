@@ -57,11 +57,13 @@ target_sources(test-room_variants PRIVATE "${root}/src/shared/methods/Logic80380
 
 # Load the exact same scene libraries with the same exports as the launcher.
 awl_test(modules GAME)
-foreach(target test-modules test-room_variants)
+function(awl_export_scene_symbols target)
     target_sources(${target} PRIVATE "${exports}")
     target_link_options(${target} PRIVATE "-Wl,--export-dynamic-symbol-list=${exports}")
     set_property(TARGET ${target} APPEND PROPERTY LINK_DEPENDS "${exports}")
-endforeach()
+endfunction()
+awl_export_scene_symbols(test-modules)
+awl_export_scene_symbols(test-room_variants)
 
 # The board search test supplies its own deterministic clock and allocator.
 awl_test(wlp0)
@@ -92,6 +94,10 @@ set(wlp1_test_object "${out}/wlp1-test.o")
 add_custom_command(OUTPUT "${wlp1_test_object}"
     COMMAND "${tool_llvm-objcopy}" --remove-section=.init_array "${out}/wlp1.o" "${wlp1_test_object}"
     DEPENDS "${out}/wlp1.o" VERBATIM)
+foreach(name breeding digsite room_menus seed_maker)
+    awl_test(${name} GAME DISC)
+    awl_export_scene_symbols(test-${name})
+endforeach()
 awl_test(calendar GAME DISC WLP1)
 awl_test(name_entry GAME DISC WLP1)
 awl_test(save GAME DISC WLP1)

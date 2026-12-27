@@ -16,9 +16,9 @@ struct NumberPicker;
 struct ScreenFade;
 struct SoundManager;
 
+#ifndef AWL_HOST
 typedef Method3<0, 0xC, s32, s32, s32, s32> MenuAction;
 
-#ifndef AWL_HOST
 struct StorageInventory : VirtualSlots<4, 0x1C> {
     virtual bool Change(s32 item, s32 amount, s32 slot) = 0;
 };
@@ -33,13 +33,13 @@ struct StorageWindow : VirtualSlots<0x10, 0x7C> {
     virtual void Select(u32 id) = 0;
     virtual void UpdateCaption() = 0;
 };
-#endif
 
 struct CropOutInventory {
     Rucksack* rucksack;
     void* field5480;
     SoundManager* audio;
 };
+#endif
 
 extern "C" {
 s32 BeginCookingCategorySelection(CookingMenu*);
@@ -68,6 +68,7 @@ extern u32 lbl_2_rodata_7D8;
 extern ScreenFade* gScreenEffectsAlias;
 #endif
 
+#ifndef AWL_HOST
 s32 SelectCropOutItem(CropOutMenu* self) {
     CropOutInventory& inventory = Field<CropOutInventory>(self, 0x547C);
     MenuAction*& action = Field<MenuAction*>(self, 0x4C);
@@ -82,6 +83,7 @@ s32 SelectCropOutItem(CropOutMenu* self) {
     PlaySoundEffect(inventory.audio, 2, 0);
     return action->Invoke(0, 0, 0);
 }
+#endif
 
 void ConstructDefaultConsoleIconPanel(MenuIconPanel* self) {
     ConstructMenuIconPanel(self, 500.0f);
@@ -136,6 +138,7 @@ s32 CancelCookingSelection(CookingMenu* self) {
 #endif
 }
 
+#ifndef AWL_HOST
 s32 RefreshBreedingStep(BreedingMenu* self) {
     switch (Field<s32>(self, 0x5954)) {
     case 0:
@@ -148,6 +151,7 @@ s32 RefreshBreedingStep(BreedingMenu* self) {
     reinterpret_cast<Method0<0x10, 0x64, void>*>(self)->Invoke();
     return reinterpret_cast<Method0<0x10, 0x68, s32>*>(self)->Invoke();
 }
+#endif
 
 void StartStorageFadeIn(StorageWindow* self) {
 #ifdef AWL_HOST

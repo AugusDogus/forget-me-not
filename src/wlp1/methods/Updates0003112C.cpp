@@ -6,14 +6,17 @@
 #include "game/Scene.h"
 #include "sdk/modules.h"
 #include "wlp1/CardConsole.h"
+#include "wlp1/StatusBook.h"
 #endif
 
 extern "C" {
-void HandleAssetsMenuInput(void*, s32, s32);
-void UpdateAssetsMenuArrows(void*, s32, s32);
 #ifdef AWL_HOST
+extern u8 padCopyStatus[];
 void PlayMenuSequence(void*, u16);
 #else
+extern s32 padCopyStatus;
+void HandleAssetsMenuInput(void*, s32, s32);
+void UpdateAssetsMenuArrows(void*, s32, s32);
 void PlayMenuSequence(s32, s32);
 void RequestSceneChange(s32, s32, s32);
 #endif
@@ -28,7 +31,6 @@ extern u32 diaryHeader;
 extern u32 diaryTextures;
 extern u32 calendarDayTextures;
 #endif
-extern s32 padCopyStatus;
 extern void* gRuntimeState;
 #ifndef AWL_HOST
 extern s32 gFilesAlias;
@@ -62,6 +64,16 @@ void ReleaseRecordsScreenGraphics() {
 #endif
 }
 
+#ifdef AWL_HOST
+s32 UpdateAssetsMenuInput(StatusBook::Menu* self) {
+    const u32 repeat = Field<u32>(padCopyStatus, 0xC);
+    const u32 pressed = Field<u32>(padCopyStatus, 8);
+    self->UpdateArrows(repeat, pressed);
+    self->Dispatch();
+    if (!self->HandleInput(repeat, pressed)) self->HandleControls(repeat, pressed);
+    return 0;
+}
+#else
 s32 UpdateAssetsMenuInput(void* self) {
     s32 value2;
     s32 value;
@@ -83,6 +95,7 @@ s32 UpdateAssetsMenuInput(void* self) {
 void HideAssetsMenuMessage() {
     Field<s32>((void*)gDialogTask, 0x58) = 0;
 }
+#endif
 
 #ifdef AWL_HOST
 void BeginCardMenuActions(CardConsole::Menu* self) {

@@ -20,9 +20,13 @@ u8 SelectFoodStockRoomPage(void*, s32);
 u8 PollStorageWindowResult(s32, void*);
 u8 PollRoomTelevisionResult(void*, void*);
 void SetGameFrameCallback(s32);
+#ifndef AWL_HOST
 void ChangeRucksackItemAtPosition(s32, s32, s32, s32, s32, s32);
+#endif
 void OnConsoleSceneExit();
+#ifndef AWL_HOST
 s32 GetNumberPickerValue(void*);
+#endif
 u8 PollRucksackMenuResult(void*, void*);
 u8 IsFileUpdateDone(s32);
 void RequestSceneChange(s32, s32, s32);
@@ -300,6 +304,7 @@ u8 BeginDigsiteSelection(void* self) {
     return value;
 }
 
+#ifndef AWL_HOST
 u8 BeginSeedInSelection(void* self) {
     u8 value;
 
@@ -337,4 +342,5 @@ u8 BeginCropOutSelection(void* self) {
     Field<s32>(self, 0x5488) = 3;
     return value;
 }
+#endif
 }

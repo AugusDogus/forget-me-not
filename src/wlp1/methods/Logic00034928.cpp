@@ -1,3 +1,26 @@
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#include "wlp1/StatusBook.h"
+
+namespace StatusBook {
+static void ShowPet(Row& row, s32 id, s32 icon) {
+    row.present = 3;
+    SetIcon(row, icon);
+    row.name.SetText(GetDialogueSpeakerName(id));
+}
+
+extern "C" void BuildPetStatusRows(Menu* menu) {
+    s32 count = 0;
+    const s32 dog = gSaveGame->dogId;
+    if (dog == 39 || dog == 40) {
+        ShowPet(menu->rows[count++], dog, dog == 39 ? 66 : 65);
+    }
+    const s32 cat = gSaveGame->catId;
+    if (cat != -1) ShowPet(menu->rows[count++], cat, 67);
+    ShowRows(menu, count);
+}
+} // namespace StatusBook
+#else
 #include "game/Directions.h"
 #include "game/FrameSelection.h"
 #include "game/Field.h"
@@ -126,3 +149,4 @@ extern "C" void BuildPetStatusRows(Menu* menu) {
 }
 
 } // namespace StatusLists
+#endif

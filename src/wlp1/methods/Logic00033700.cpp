@@ -1,9 +1,102 @@
+#ifdef AWL_HOST
+#include "game/SaveGame.h"
+#include "game/SoundPlayback.h"
+#include "wlp1/StatusBook.h"
+
+namespace StatusBook {
+extern "C" {
+extern const s32 assetRowIcons[5], assetRowMessages[5];
+extern const u8 assetRowMessageGroups[5];
+const u8* GetStringMessage(u16);
+}
+
+static void AnimalRows(Menu* menu, s32 firstId) {
+    Record entries[8];
+    s32 ids[8], count = 0;
+    AnimalData* animals = &gSaveGame->animals;
+    for (s32 i = 0; i < 8; ++i) {
+        const s32 id = firstId + i;
+        const AnimalRecord* animal = FindAnimalRecord(animals, id);
+        if (animal) {
+            entries[count].id = id;
+            entries[count++].time.ticks = animal->created.ticks;
+        }
+    }
+    OrderStatusIdsByTime(menu, ids, entries, count);
+    for (s32 i = 0; i < count; ++i) {
+        const s32 id = ids[i];
+        Row& row = menu->rows[i];
+        row.present = 7;
+        SetIcon(row, GetAnimalStatusIcon(menu, id));
+        row.name.SetText(GetDialogueSpeakerName(id));
+        SetSprite(row.detail, FindAnimalRecord(animals, id)->sex ? 88 : 87);
+    }
+    ShowRows(menu, count);
+}
+
+extern "C" void BuildBarnStatusRows(Menu* menu) { AnimalRows(menu, 49); }
+extern "C" void BuildCoopStatusRows(Menu* menu) { AnimalRows(menu, 57); }
+
+void Menu::Scroll(s32 delta) {
+    const s32 last = count > 4 ? count - 4 : 0;
+    const s32 index = first + delta;
+    if (index < 0 || index > last) {
+        PlaySoundEffect(sound, 2, NULL);
+        return;
+    }
+    first = index;
+    PlaySoundEffect(sound, 7, NULL);
+    PositionVisibleStatusRows(this, first);
+}
+
+extern "C" void BuildBuildingStatusRows(Menu* menu) {
+    const SaveGame& save = *gSaveGame;
+    struct Building {
+        bool active;
+        u32 ticks;
+        s32 icon, group, message;
+    };
+    const Building buildings[] = {
+        {save.flag299AC, save.seventh.ticks, 38, 0x42, 0x2E},
+        {save.facility2, save.third.ticks, 39, 0x42, 0xF},
+        {save.facility3, save.fourth.ticks, 37, 0x42, 0},
+        {save.facility1, save.second.ticks, 41, 0x42, 0xE},
+        {save.facility0, save.first.ticks, 42, 0x42, 0xD},
+        {save.flag299A9, save.sixth.ticks, 43, 0x41, 0x126},
+    };
+    for (s32 i = 0; i < 5; ++i) {
+        Row& row = menu->rows[i];
+        row.present = 3;
+        SetIcon(row, assetRowIcons[i]);
+        row.name.SetText(GetMessageText(gMessageBank, assetRowMessageGroups[i], assetRowMessages[i]));
+    }
+    Record entries[6];
+    s32 ids[6], count = 0;
+    for (s32 i = 0; i < 6; ++i) {
+        if (!buildings[i].active) continue;
+        entries[count].id = i;
+        entries[count++].time.ticks = buildings[i].ticks;
+    }
+    OrderStatusIdsByTime(menu, ids, entries, count);
+    for (s32 i = 0; i < 6; ++i) {
+        Row& row = menu->rows[5 + i];
+        row.present = 3;
+        if (i < count) {
+            const Building& building = buildings[ids[i]];
+            SetIcon(row, building.icon);
+            row.name.SetText(GetMessageText(gMessageBank, building.group, building.message));
+        } else {
+            SetIcon(row, 68, 3);
+            row.name.SetText(GetStringMessage(0x40));
+        }
+    }
+    ShowRows(menu, 11);
+}
+} // namespace StatusBook
+#else
 #include "game/Directions.h"
 #include "game/FrameSelection.h"
 #include "game/Field.h"
-#ifdef AWL_HOST
-#include "game/GameTime.h"
-#endif
 
 extern AgcKeys<89> frameKeys_Wlp1_34E8;
 extern Agc assetsGraphics;
@@ -50,9 +143,6 @@ struct Menu {
 
 #include "game/AgcElement.h"
 
-#ifdef AWL_HOST
-typedef GameTime Time;
-#else
 struct TimeBase {
     TimeBase() : ticks(0) {}
 
@@ -66,7 +156,6 @@ struct Time : TimeBase {
 
     virtual void Update();
 };
-#endif
 
 struct Record {
     s32 id;
@@ -150,13 +239,8 @@ template <s32 First> static void AnimalRows(Menu* menu) {
     ShowRows(menu, count);
 }
 
-#ifdef AWL_HOST
-extern "C" void BuildBarnStatusRows(Menu* menu) { AnimalRows<49>(menu); }
-extern "C" void BuildCoopStatusRows(Menu* menu) { AnimalRows<57>(menu); }
-#else
 template void AnimalRows<49>(Menu*);
 template void AnimalRows<57>(Menu*);
-#endif
 
 static inline s32 RowCount(Menu* menu) {
     s32 count = 11;
@@ -283,3 +367,4 @@ extern "C" void BuildBuildingStatusRows(Menu* menu) {
     ShowRows(menu, 11);
 }
 } // namespace StatusLists
+#endif

@@ -4,6 +4,35 @@
 #include "game/Rucksack.h"
 #include "game/Virtual.h"
 
+#ifdef AWL_HOST
+#include "game/MessagePlayer.h"
+#include "game/SaveGame.h"
+#include "wlp1/StatusBook.h"
+
+extern "C" ConversationWindow* gDialogTask;
+
+namespace StatusBook {
+void Menu::ShowHelp(s32 page) {
+    gDialogTask->dialog.kind = 2;
+    Queue(0xEB + page, 0, 0);
+}
+
+void Menu::OnStart(const MenuRequest& request) { Open(request.type, 0, 0, 0x70); }
+
+void Menu::OnFinish(const s32&) { gDialogTask->dialog.kind = 0; }
+
+extern "C" {
+bool IsBarnActorId(s32);
+bool IsCoopActorId(s32);
+
+s32 CountAssetsMenuFodder(Menu*) {
+    return gSaveGame->rucksack.Quantity(3) + gSaveGame->shelf.Quantity(3) + gSaveGame->field27E40.value;
+}
+
+s32 CountAssetsMenuFertilizer(Menu*) {
+    return gSaveGame->rucksack.Quantity(1) + gSaveGame->shelf.Quantity(1);
+}
+#else
 extern u8* gSaveGame;
 extern void* gDialogTask;
 
@@ -45,6 +74,7 @@ s32 CountAssetsMenuFertilizer(Menu*) {
     count += Field<Inventory>(gSaveGame, 0x14D0).Quantity(1);
     return count;
 }
+#endif
 
 void OrderStatusIdsByTime(Menu*, s32* ids, const Record* entries, s32 count) {
     for (s32 i = 0; i < count; ++i) {
@@ -61,7 +91,11 @@ void OrderStatusIdsByTime(Menu*, s32* ids, const Record* entries, s32 count) {
 }
 
 s32 GetAnimalStatusIcon(Menu*, s32 id) {
+#ifdef AWL_HOST
+    AnimalData* records = &gSaveGame->animals;
+#else
     void* records = gSaveGame + 0x27E60;
+#endif
     s32 icon = 0;
     if (IsBarnActorId(id)) {
         switch (FindAnimalRecord(records, id)->kind) {
@@ -125,11 +159,16 @@ s32 GetAnimalStatusIcon(Menu*, s32 id) {
             break;
         }
     } else if (IsCoopActorId(id)) {
+#ifdef AWL_HOST
+        icon = 0x3C + FindAnimalRecord(records, id)->variant;
+#else
         icon = 0x3C + FindAnimalRecord(records, id)->subtype;
+#endif
     }
     return icon;
 }
 
+#ifndef AWL_HOST
 void ShowAssetsMenuHelp(Menu* menu, s32 page) {
     switch (page) {
     case 0:
@@ -151,5 +190,6 @@ void ShowAssetsMenuHelp(Menu* menu, s32 page) {
     Field<s32>(gDialogTask, 0x58) = 2;
     menu->dialog->Show(page, 0, 0);
 }
+#endif
 }
-} // namespace StatusMenu
+}
