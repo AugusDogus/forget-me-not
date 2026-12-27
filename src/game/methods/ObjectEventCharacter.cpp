@@ -107,6 +107,7 @@ f32 WrapAngleRadians(f32);
 s32 SetActorPosition(ItemGroup59&, Vec*);
 void SetItemDisplayModel(const ItemInfo**, GplInstance**);
 #ifdef AWL_HOST
+Model* PlayEventActor37DefaultMotion(Actor*, f32);
 const MotionStep* GetMotionBankEntry(s32, s32);
 void PlayDogActionMotionAtSpeed(Model*, s32, f32, s32);
 void PlayIndexedActorMotionAtSpeed(Model*, s32, s32, s32, f32);
@@ -528,6 +529,13 @@ s32 Actor::UpdateTurn(u32 events) {
     CopyVector(&direction, &dir);
     return 0;
 }
+
+#ifdef AWL_HOST
+// This vtable slot receives the selected clip, but actor 37 has one motion.
+void Actor::PlayGroup16(s32, f32 speed) {
+    PlayEventActor37DefaultMotion(this, speed);
+}
+#endif
 
 void Actor::PlayAnimation(s32 clip) {
     suppress = false;

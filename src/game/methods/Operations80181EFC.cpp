@@ -120,6 +120,12 @@ AgcWindow* ConstructAgcWindow(AgcWindow* window, u32 color, u32 root, WindowStat
 }
 
 #ifdef AWL_HOST
+// The LabelFrame constructor puts geometry before the window attributes.
+void AwlConstructLabelFrame(AgcWindow* window, f32 left, f32 top, f32 width, f32 height, f32 depth,
+                            u32 color, u32 root, WindowState state, u32 duration, u8 alignment) {
+    ConstructAgcWindow(window, color, root, state, duration, alignment, left, top, width, height, depth);
+}
+
 void AwlCreateWindowAtlas(const char* source, int line) {
     WindowAtlas* atlas = new (source, line) WindowAtlas;
 #else

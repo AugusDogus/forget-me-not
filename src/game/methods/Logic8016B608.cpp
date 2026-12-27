@@ -228,7 +228,11 @@ void SetActorPathCollider(ActorPath*, void*);
 s32 CalculateActorPathHeading(ActorPath*, Vec);
 ActorDestination* GetDogMotionSpawn(s32);
 bool CanDogReachTarget(MovingActor*);
+#ifdef AWL_HOST
+s32 ClassifyDogTargetDistance(MovingActor*, f32, bool);
+#else
 s32 ClassifyDogTargetDistance(MovingActor*, s32, f32);
+#endif
 void BeginTimedDogMotion(MovingActor*, s32, s32, s32);
 u8 TryStartDogReaction(MovingActor*);
 bool IsDogWithinActiveHours(MovingActor*);
@@ -452,7 +456,11 @@ extern "C" s32 UpdateDogTargetTracking(MovingActor* self, StateEvent*) {
     Turn(&self->pose, delta);
     SetHeading(&self->pose, delta);
     if (CanDogReachTarget(self)) {
+#ifdef AWL_HOST
+        if (ClassifyDogTargetDistance(self, PSVECDistance(&position, &target), false) != 2 &&
+#else
         if (ClassifyDogTargetDistance(self, 0, PSVECDistance(&position, &target)) != 2 &&
+#endif
             AdvanceActorPath(&self->pose, 0)) {
             return 0;
         }

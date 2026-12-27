@@ -7,6 +7,7 @@ game _ZN12DialogMarker4MoveERK11WindowPoint SetConsoleIconPosition
 # The dialogue call sites pass placement before both colors.
 game _ZN10DialogTextC1Eiffffjj _ZN13MessageLayoutC1Eiffffjj
 game _ZN12MenuRendererC1Eiffffjj _ZN13MessageLayoutC1Eiffffjj
+game _ZN10LabelFrameC1Efffffiiiih AwlConstructLabelFrame
 
 # Alternate names for the complete object destructor.
 game _ZN11MenuPictureD1Ev _ZN11ConsoleItemD1Ev

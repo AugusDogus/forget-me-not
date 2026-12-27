@@ -46,7 +46,11 @@ u8 CanGuideLargeAnimal(const LargeAnimal*);
 void PrepareCowForNightRest(Livestock*);
 u8 IsCowMilkingWindowOpen(Livestock*);
 void ResetWaypointPath(AnimalRoute*);
+#ifdef AWL_HOST
+AnimalRoute* SetWaypointPathData(AnimalRoute*, const Vec*, u32, f32);
+#else
 void SetWaypointPathData(AnimalRoute*, f32, const Vec*, s32);
+#endif
 void StartWaypointPath(AnimalRoute*, const Vec*);
 void CreateObjectIconForRoom(void*, s32, s32, const Vec*, s32, f32, f32);
 void FreeRingBufferSlot(void*, void*);
@@ -172,7 +176,11 @@ s32 DispatchLargeAnimalEvent(LargeAnimal* self, AnimalMessage* event) {
         const RouteRequest* request = Field<const RouteRequest*>(event, 8);
 #endif
         ResetWaypointPath(&self->route);
+#ifdef AWL_HOST
+        SetWaypointPathData(&self->route, request->route, request->point, 30.0f * self->data->movement.speed);
+#else
         SetWaypointPathData(&self->route, 30.0f * self->data->movement.speed, request->route, request->point);
+#endif
         StartWaypointPath(&self->route, request->route);
         if (request->mode == 1) {
             SetLargeAnimalState(self, 15);
