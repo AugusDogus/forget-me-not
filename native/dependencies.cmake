@@ -1,5 +1,5 @@
-# The Windows and macOS packages include static SDL3 and replaceable FFmpeg
-# libraries. Linux uses the distribution's packages.
+# Desktop packages include static SDL3 and replaceable FFmpeg libraries.
+# A regular Linux development build uses the distribution's packages.
 include(FetchContent)
 include(ExternalProject)
 include("${CMAKE_CURRENT_LIST_DIR}/ffmpeg.cmake")
@@ -32,6 +32,16 @@ if(WIN32)
         --enable-cross-compile --target-os=mingw64 --arch=x86_64)
     set(ffmpeg_libraries "${ffmpeg}/lib/libavcodec.dll.a" "${ffmpeg}/lib/libavutil.dll.a")
     set(ffmpeg_runtime "${ffmpeg}/bin/avcodec-63.dll" "${ffmpeg}/bin/avutil-61.dll")
+elseif(AWL_LINUX_SYSROOT)
+    set(ffmpeg_target linux-ffmpeg)
+    set(AWL_LINUX_JOBS 2 CACHE STRING "Parallel jobs in Linux dependency builds")
+    set(ffmpeg_jobs "${AWL_LINUX_JOBS}")
+    set(ffmpeg_toolchain "${CMAKE_SYSROOT}")
+    set(ffmpeg_options --target-os=linux --arch=x86_64 --enable-cross-compile
+        "--cc=clang --sysroot=toolchain --gcc-install-dir=toolchain/${AWL_LINUX_GCC}"
+        "--extra-ldflags=-fuse-ld=lld -static-libgcc")
+    set(ffmpeg_libraries "${ffmpeg}/lib/libavcodec.so.63" "${ffmpeg}/lib/libavutil.so.61")
+    set(ffmpeg_runtime ${ffmpeg_libraries})
 else()
     set(ffmpeg_target macos-ffmpeg)
     set(AWL_MACOS_JOBS 4 CACHE STRING "Parallel jobs in macOS dependency builds")
