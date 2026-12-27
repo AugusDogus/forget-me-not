@@ -52,6 +52,8 @@ for arch in "${arches[@]}"; do
     # FFmpeg runs its own parallel make.
     cmake --build "$build" --target macos-ffmpeg -j 1
     cmake --build "$build" --target awl-tests -j "$jobs"
+    # This checks generated LLVM IR on the build host, including cross-builds.
+    ctest --test-dir "$build" -R '^static-bindings$' --no-tests=error --output-on-failure
 done
 python3 native/macos/package.py "${builds[@]}"
 

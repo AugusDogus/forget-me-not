@@ -13,11 +13,17 @@ root.
 
 ```sh
 tools/mac
-build/mac-$(uname -m)/Forget-Me-Not.app/Contents/MacOS/hmawl --iso "/path/to/Harvest Moon.rvz"
+open "build/mac-$(uname -m)/Forget-Me-Not.app"
 ```
 
-ISO files also work. See the [native guide](../README.md) for controls,
-saves and replay options.
+Put your ISO or RVZ beside the app, or choose it when prompted. The player
+remembers a selected image. To choose another, run
+`open "build/mac-$(uname -m)/Forget-Me-Not.app" --args --choose-disc` after
+quitting the game.
+
+The default save directory is `~/Library/Application Support/Forget-Me-Not`.
+An absolute `XDG_DATA_HOME` overrides it with `$XDG_DATA_HOME/forget-me-not`.
+See the [native guide](../README.md) for controls, saves and replay options.
 
 Run `tools/mac --universal` to build both Apple Silicon and Intel into
 `build/mac-universal/Forget-Me-Not.app`. Each architecture has its own
@@ -50,5 +56,6 @@ SDKROOT=/path/to/MacOSX.sdk tools/mac --universal
 ```
 
 Omit `--universal` for Apple Silicon alone. The cross-build checks the
-architectures, library dependencies and runtime search paths. Running the
-player and verifying its signature with Apple's tools require a Mac.
+generated scene bindings, architectures, library dependencies and runtime
+search paths. Running the player and verifying its signature with Apple's
+tools require a Mac.
