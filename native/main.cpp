@@ -2,7 +2,9 @@
 #include "game/Frame.h"
 #include "game/Scene.h"
 #include "input.h"
+#include "options.h"
 #include "paths.h"
+#include "sdk/audio.h"
 #include "sdk/boot.h"
 #include "sdk/card.h"
 #include "sdk/dvd.h"
@@ -10,6 +12,7 @@
 #include "sdk/musyx.h"
 #include "sdk/os.h"
 #include "sdk/vi.h"
+#include "settings.h"
 #include "tape.h"
 #include "trace.h"
 
@@ -39,6 +42,7 @@ struct Options {
     fs::path disc;
     fs::path replay, record, screenshot, card, screenshots, captureList;
     std::vector<u32> captures;
+    std::optional<awl::gx::Aspect> aspect;
     u32 frames{};
     bool headless{}, fullscreen{}, trace{}, takeOver{};
 };
@@ -104,13 +108,13 @@ Options parse(int argc, char** argv) {
             std::puts("Usage: hmawl [--iso PATH] [--headless | --fullscreen] [--frames N] [--trace]\n"
                       "             [--replay TAPE [--take-over]] [--record TAPE] [--screenshot PNG]\n"
                       "             [--screenshots NEW_DIRECTORY --capture-frames LIST]\n"
-                      "             [--card DIRECTORY | --no-card]\n"
+                      "             [--card DIRECTORY | --no-card] [--aspect 4:3|16:9|16:10|21:9]\n"
                       "Looks for orig/GYWEE9/game.iso in the working directory, then the build's project.\n"
                       "Use --screenshot for the final frame or list increasing frame numbers, one per line.\n"
                       "Live play saves to $XDG_DATA_HOME/forget-me-not or ~/.local/share/forget-me-not.\n"
                       "Headless runs and replays use an empty card slot unless you specify --card.\n"
                       "Use --take-over to switch to live controls after a windowed replay.\n"
-                      "Press F11 to toggle fullscreen.");
+                      "Press Escape for options or F11 to toggle fullscreen.");
             std::_Exit(std::fflush(stdout) == 0 ? 0 : 1);
         } else if (arg == "--iso") opts.disc = value();
         else if (arg == "--replay") opts.replay = value();
@@ -124,7 +128,10 @@ Options parse(int argc, char** argv) {
         else if (arg == "--headless") opts.headless = true;
         else if (arg == "--fullscreen") opts.fullscreen = true;
         else if (arg == "--take-over") opts.takeOver = true;
-        else if (arg == "--frames") {
+        else if (arg == "--aspect") {
+            opts.aspect = awl::parseAspect(value());
+            if (!opts.aspect) throw std::runtime_error("--aspect requires 4:3, 16:9, 16:10 or 21:9.");
+        } else if (arg == "--frames") {
             const auto text = value();
             const auto end = text.data() + text.size();
             const auto number = std::from_chars(text.data(), end, opts.frames);
@@ -165,6 +172,8 @@ Options parse(int argc, char** argv) {
             throw std::runtime_error("Output would overwrite slot A. Choose a different path for " + output.string());
         if (!opts.card.empty() && sameFile(output, opts.card / awl::os::soundModeFilename))
             throw std::runtime_error("Output would overwrite the sound mode. Choose a different path for " + output.string());
+        if (!opts.card.empty() && sameFile(output, opts.card / awl::settingsFilename))
+            throw std::runtime_error("Output would overwrite the settings. Choose a different path for " + awl::utf8(output));
     }
     if (sameFile(opts.record, opts.screenshot))
         throw std::runtime_error("Choose different files for the recording and screenshot.");
@@ -216,10 +225,20 @@ int main(int argc, char** argv) try {
         awl::os::loadSoundMode(opts.card);
     }
 
+    // Replays are independent of local control bindings, audio levels and display preferences.
+    const auto preferences = !opts.headless && !tape && !opts.card.empty()
+        ? opts.card / awl::settingsFilename : fs::path{};
+    auto settings = awl::loadSettings(preferences);
+    if (opts.fullscreen) settings.fullscreen = true;
+    if (opts.aspect) settings.aspect = *opts.aspect;
+    awl::Options menu(settings, preferences);
     std::optional<awl::Input> input;
     if (!opts.headless) {
         if (!SDL_InitSubSystem(SDL_INIT_GAMEPAD)) throw std::runtime_error(SDL_GetError());
         input.emplace();
+        input->configure(settings.controls);
+        if (tape) input->suspend(true);
+        awl::audio::setLevels(settings.master, settings.music, settings.effects);
         awl::musyx::configure(awl::musyx::Output::Device);
     }
     if (!opts.screenshots.empty()) {
@@ -244,13 +263,29 @@ int main(int argc, char** argv) try {
     cache = (base / "hmawl" / "gx-v1" / "").string();
     fs::create_directories(cache);
 #endif
-    awl::gx::configure({.headless = opts.headless, .fullscreen = opts.fullscreen, .cachePath = cache.c_str(),
-                        .event = [&](const SDL_Event& event) { if (input) input->event(event); }});
+    awl::gx::configure({
+        .headless = opts.headless, .fullscreen = settings.fullscreen, .aspect = settings.aspect,
+        .cachePath = cache.c_str(),
+        .event = [&](const SDL_Event& event) {
+            if (!input) return;
+            input->event(event);
+            if (tape) return;
+            if (event.type == SDL_EVENT_KEY_DOWN && !event.key.repeat && event.key.scancode == SDL_SCANCODE_F11) {
+                settings.fullscreen = awl::gx::fullscreen();
+                if (!menu.active()) awl::saveSettings(preferences, settings);
+            }
+            menu.event(event);
+        }});
     awl::PadInput sample;
     auto deadline = Clock::now();
     awl::vi::configure({
         .input = [&](u32 index) {
-            if (opts.takeOver && tape && index == tape->frames()) tape.reset();
+            if (opts.takeOver && tape && index == tape->frames()) {
+                tape.reset();
+                input->suspend(false);
+                settings.fullscreen = awl::gx::fullscreen();
+            }
+            if (input && !tape) menu.run(*input);
             sample = tape ? tape->at(index) : input ? input->poll() : awl::PadInput{};
             return sample;
         },
@@ -272,7 +307,9 @@ int main(int argc, char** argv) try {
             if (!opts.headless) {
                 const auto now = Clock::now();
                 if (frame.number == 1 || deadline + std::chrono::milliseconds(100) < now) deadline = now;
-                deadline += std::chrono::nanoseconds(1000000000ULL * gSceneController->interval / 60);
+                // Match the NTSC retrace clock used by the disc and audio callbacks.
+                using Fields = std::chrono::duration<std::int64_t, std::ratio<1001, 60000>>;
+                deadline += std::chrono::duration_cast<Clock::duration>(Fields(gSceneController->interval));
                 std::this_thread::sleep_until(deadline);
             }
         }});

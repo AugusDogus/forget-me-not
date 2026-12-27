@@ -80,7 +80,7 @@ set_source_files_properties(sdk/mtx.cpp PROPERTIES INCLUDE_DIRECTORIES "${CMAKE_
 set_source_files_properties(sdk/math.cpp PROPERTIES
     INCLUDE_DIRECTORIES "${root}/libs/fzero/include;${CMAKE_CURRENT_SOURCE_DIR}/sdk/math")
 file(GLOB platform CONFIGURE_DEPENDS sdk/*.cpp data/*.cpp)
-add_library(awl-platform OBJECT ${platform} disc.cpp input.cpp settings.cpp tape.cpp
+add_library(awl-platform OBJECT ${platform} disc.cpp input.cpp options.cpp options_draw.cpp settings.cpp tape.cpp
             "${sdk}/src/support/List.c" "${root}/src/sdk/Arc.cpp" ${kernels})
 awl_enable_aurora(awl-platform)
 target_link_libraries(awl-platform PUBLIC PkgConfig::THP SDL3::SDL3 ${CMAKE_DL_LIBS})

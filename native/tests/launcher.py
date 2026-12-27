@@ -48,12 +48,16 @@ with tempfile.TemporaryDirectory() as directory:
         for target in (image, symlink, hardlink):
             reject("--card", card, option, target, reason="slot A")
         reject("--card", card, option, sound, reason="sound mode")
+        reject("--card", card, option, card / "settings.ini", reason="settings")
     if image.read_bytes() != b"original save":
         sys.exit("Rejected output modified the card")
     reject("--iso", image, "--record", symlink, reason="input file")
     reject("--replay", hardlink, "--record", image, reason="input file")
     reject("--record", hardlink, "--screenshot", image, reason="different files")
     reject("--frames", "0", reason="positive whole number")
+    reject("--aspect", "16:8", reason="--aspect requires")
+    for aspect in ("4:3", "16:9", "16:10", "21:9"):
+        reject("--aspect", aspect, "--frames", "1", reason="Cannot open ISO")
     reject("--take-over", reason="requires --replay")
     reject("--fullscreen", reason="either --headless or --fullscreen")
     reject("--no-card", "--card", card, reason="either --card or --no-card")

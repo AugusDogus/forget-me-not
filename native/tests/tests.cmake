@@ -84,7 +84,7 @@ foreach(name disc dvd particles)
     awl_test(${name} DISC)
 endforeach()
 foreach(name act anm boot choice cooking courtship disc_stream event_actors event_flags farm_orders files fishing formats gpl lighting map_items
-             map_objects musyx_effects musyx_game musyx_streams number_picker object_tree pets player_commands preload resident_actors routes
+             map_objects musyx_effects musyx_game musyx_streams number_picker object_tree options pets player_commands preload resident_actors routes
              rucksack script shortcut skn slot_display tam wild_plants)
     awl_test(${name} GAME DISC)
 endforeach()
@@ -119,10 +119,14 @@ endforeach()
 # These two routes each run hundreds of thousands of frames. Allow for
 # instrumented builds and Vulkan drivers rendering well below real time.
 set_tests_properties(morning chapter PROPERTIES TIMEOUT 7200)
+add_test(NAME widescreen COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/widescreen.py"
+         "$<TARGET_FILE:hmawl>" "${AWL_TEST_ISO}" "$<$<BOOL:${AWL_AURORA}>:--aurora>" COMMAND_EXPAND_LISTS)
+set_tests_properties(widescreen PROPERTIES ENVIRONMENT "LD_BIND_NOW=1" TIMEOUT 1800 LABELS integration)
 if(AWL_AURORA)
+    include(tests/live_input.cmake)
     # Aurora writes its pipeline cache throughout a session. Keep parallel
     # launcher tests independent of each other and of the player's cache.
-    foreach(route new_game ${launcher_routes})
+    foreach(route new_game widescreen ${launcher_routes})
         set_property(TEST ${route} APPEND PROPERTY ENVIRONMENT "XDG_CACHE_HOME=${out}/test-cache/${route}")
     endforeach()
     # The new-game check starts four separate renderer sessions.
