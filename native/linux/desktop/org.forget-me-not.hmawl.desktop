@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Forget-Me-Not
+Comment=Play your own copy of Harvest Moon: A Wonderful Life
+Exec=hmawl %f
+Icon=org.forget-me-not.hmawl
+Terminal=false
+Categories=Game;Simulation;
+StartupWMClass=org.forget-me-not.hmawl
+PrefersNonDefaultGPU=true

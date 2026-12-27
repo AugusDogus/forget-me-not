@@ -1,0 +1,86 @@
+#!/bin/sh
+# Optional per-user launcher adapted from Jibolba's Linux AppRun.
+set -eu
+launcher=$(readlink -f -- "$0")
+here=${launcher%/*}
+
+# A file manager or terminal may itself be running from an unrelated AppImage.
+image=${APPIMAGE:-}
+if [ "${image#/}" = "$image" ] || [ ! -f "$image" ] || [ ! -x "$image" ] || ! [ "${APPDIR:-}" -ef "$here" ]; then
+    unset APPIMAGE APPDIR
+fi
+
+fail() {
+    printf 'Forget-Me-Not: %s\n' "$1" >&2
+    exit 1
+}
+
+case ${1:-} in
+    --help|-h)
+        "$here/hmawl" "$@"
+        printf '%s\n' '  --add-to-menu       Add a shortcut for this user. Repeat after moving the game.' \
+                      '  --remove-from-menu  Remove the shortcut and its icon. Keep settings and saved games.'
+        exit 0 ;;
+    --add-to-menu|--remove-from-menu)
+        [ "$#" = 1 ] || fail "Run $1 by itself." ;;
+    *) exec "$here/hmawl" "$@" ;;
+esac
+
+data=${XDG_DATA_HOME:-}
+if [ "${data#/}" = "$data" ]; then
+    case ${HOME:-} in
+        /*) data=$HOME/.local/share ;;
+        *) fail "Set HOME or XDG_DATA_HOME to an absolute directory." ;;
+    esac
+fi
+id=org.forget-me-not.hmawl
+entry=$data/applications/$id.desktop
+icon=$data/icons/hicolor/32x32/apps/$id.png
+marker=X-Forget-Me-Not-Menu=true
+
+# Only replace shortcuts installed by this script and copies of our own artwork.
+for file in "$entry" "$icon"; do
+    if [ -L "$file" ] || { [ -e "$file" ] && [ ! -f "$file" ]; }; then
+        fail "Cannot change $file. Move the existing link or directory first."
+    fi
+done
+if [ -f "$entry" ] && ! grep -Fxq "$marker" "$entry"; then
+    fail "A different shortcut already uses $entry. Move it first."
+fi
+if [ -f "$icon" ] && ! cmp -s "$here/$id.png" "$icon"; then
+    fail "Cannot verify the existing icon at $icon. Check the game folder and move any custom icon first."
+fi
+if [ "$1" = --remove-from-menu ]; then
+    rm -f -- "$entry" "$icon"
+    echo "Forget-Me-Not removed from the menu. Settings and saved games are unchanged."
+    exit 0
+fi
+
+target=${APPIMAGE:-$launcher}
+case $target in *[[:cntrl:]]*) fail "Move the game to a path without control characters and try again." ;; esac
+[ -x "$here/hmawl" ] && [ -r "$here/$id.desktop" ] && [ -r "$here/$id.png" ] ||
+    fail "The player, desktop file or icon is missing. Extract the complete package and try again."
+
+# Exec has its own quoting rules inside the desktop file's string escaping.
+escaped=$(printf %s "$target" | sed 's/[\\"`$]/\\&/g; s/\\/\\\\/g; s/%/%%/g')
+# GIO checks the executable before expanding %% and Exec disallows '=' in
+# the program name. In those paths, pass it as an argument to a fixed command.
+prefix=
+case $target in *[%=]*) prefix='sh -c "exec \\"\\$@\\"" sh ' ;; esac
+mkdir -p "${entry%/*}" "${icon%/*}"
+tmp_entry=$(mktemp "$entry.XXXXXX")
+tmp_icon=
+trap 'rm -f -- "$tmp_entry" "$tmp_icon"' EXIT
+tmp_icon=$(mktemp "$icon.XXXXXX")
+cp "$here/$id.png" "$tmp_icon"
+while IFS= read -r line; do
+    case $line in
+        Exec=*) printf 'Exec=%s"%s" %%f\n' "$prefix" "$escaped" ;;
+        *) printf '%s\n' "$line" ;;
+    esac
+done < "$here/$id.desktop" > "$tmp_entry"
+printf '%s\n' "$marker" >> "$tmp_entry"
+chmod 644 "$tmp_entry" "$tmp_icon"
+mv -T "$tmp_icon" "$icon"
+mv -T "$tmp_entry" "$entry"
+printf 'Added Forget-Me-Not to the menu at %s\n' "$entry"
