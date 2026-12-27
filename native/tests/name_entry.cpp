@@ -146,6 +146,10 @@ void checkEditor(Subject subject) {
               after.unsupported == before.unsupported, "Name keyboard or model preview failed to draw");
     check(entry.input.length == 1 && entry.input.text[0] == 0x80 && entry.input.text[1] == 11 &&
               !entry.input.text[2] && entry.input.widths[0] == 2, "Incorrect letter encoding");
+    step();
+    check(entry.letters[0].rotation.z == 0 && entry.letters[1].rotation.z > 0 &&
+              entry.letters[1].rotation.z == entry.letters[1].angularStep.z,
+          "Only the next empty name slot should rotate after entering a letter");
     if (subject.index == 3) {
         // The digit zero has a zero low byte. It must not terminate the encoded name.
         for (int i = 0; i < 3; ++i) step(0, awl::PadDown);

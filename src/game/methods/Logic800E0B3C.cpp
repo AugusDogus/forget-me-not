@@ -1,5 +1,9 @@
 #include "game/ConsoleIcon.h"
+#ifdef AWL_HOST
+#include "game/ConsoleItem.h"
+#else
 #include "game/Field.h"
+#endif
 
 MenuIconKey menuIconKeys[] = {
     {0, 0, 1},  {1, 0, 1},  {2, 0, 1},  {3, 0, 1},  {4, 0, 1},  {5, 0, 1},
@@ -95,6 +99,15 @@ static inline void AdvanceAngle(f32& angle, f32 step) {
     }
 }
 
+#ifdef AWL_HOST
+void UpdateConsoleItemSpinZ(ConsoleItem* self) {
+    AdvanceAngle(self->rotation.z, self->angularStep.z);
+}
+
+void UpdateConsoleItemSpinY(ConsoleItem* self) {
+    AdvanceAngle(self->rotation.y, self->angularStep.y);
+}
+#else
 void UpdateConsoleItemSpinZ(void* self) {
     AdvanceAngle(Field<f32>(self, 0xbc), Field<f32>(self, 0xc8));
 }
@@ -102,6 +115,7 @@ void UpdateConsoleItemSpinZ(void* self) {
 void UpdateConsoleItemSpinY(void* self) {
     AdvanceAngle(Field<f32>(self, 0xb8), Field<f32>(self, 0xc4));
 }
+#endif
 }
 
 static Agc primary;

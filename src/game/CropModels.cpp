@@ -328,6 +328,14 @@ union PackedColor {
     GXColor color;
 };
 
+#ifdef AWL_HOST
+// CropAppearance stores numeric 0xRRGGBBAA words, independent of host byte order.
+static inline GXColor CropTint(u32 value) {
+    GXColor tint = {u8(value >> 24), u8(value >> 16), u8(value >> 8), u8(value)};
+    return tint;
+}
+#endif
+
 struct ItemModel {
     explicit ItemModel(s32 id) : info(itemTable) {
         info = &itemTable[id];
@@ -595,7 +603,11 @@ void CropGraphic::SetFoliageCropFruit(const PackedArray& values) {
         PackedColor tint;
         ItemModel fruitModel(GetCropProduceId(crop));
         SetItemSymbolModel(&fruitModel, fruitObjects);
+#ifdef AWL_HOST
+        tint.color = CropTint(lbl_8025002C[FruitState(values)]);
+#else
         tint.packed = lbl_8025002C[FruitState(values)];
+#endif
         fruitObjects[0]->SetColor(tint.color);
         SetActorModelFirstObject(model, fruitObjects[0], 1);
         ItemModel item(GetCropProduceId(crop));
@@ -724,7 +736,11 @@ void PlotGraphic::Draw(Mtx view, const Vec& position) {
     PSMTXScale(scale, endX - x, 1.0f, endZ - z);
     PSMTXTransApply(scale, object->Matrix(), x, position.y, z);
     PackedColor tint;
+#ifdef AWL_HOST
+    tint.color = CropTint(GetPlotTint(color));
+#else
     tint.packed = GetPlotTint(color);
+#endif
     object->SetColor(tint.color);
     object->Draw(view, 0);
     object->ClearColor();
