@@ -2,10 +2,24 @@
 #include "disc.h"
 #include "dolphin/gx/GXEnum.h"
 #include "game/Gpl.h"
+#include "game/GplModifier.h"
+#include "game/ResidentSlot.h"
+#include "sdk/aram.h"
+#include "sdk/dvd.h"
+#include "sdk/gx.h"
 
 #include <cstring>
 #include <iostream>
+#include <iterator>
 #include <stdexcept>
+
+void InitializeGame();
+extern "C" {
+void LoadChapterCharacterModel(s32);
+void CreateCharacterModel(ResidentResources*, s32, void*);
+void ReleaseCharacterModel(ResidentResources*);
+void ReleaseChapterCharacterModel(s32);
+}
 
 namespace {
 using awl::Bytes;
@@ -119,6 +133,47 @@ void scenery(const awl::Disc& disc) {
           "Constant RGBA6 color lost its halfword or third byte");
 }
 
+void openingTextures(const awl::Disc& disc) {
+    awl::dvd::mount(disc);
+    ARInit(nullptr, 0);
+    ARQInit();
+    InitializeGame();
+
+    // Retail tries every face slot, even on the three Koro models with only a base texture.
+    // Dar has eyes and mouth but also warns when the loader tries the absent slot 2.
+    for (s32 id : {32, 33, 34, 37}) {
+        LoadChapterCharacterModel(id);
+        ResidentResources assets{};
+        CreateCharacterModel(&assets, id, nullptr);
+        const auto* modifiers = assets.model->geometry->modifiers;
+        check(modifiers->count == 1, "Unexpected opening model section count");
+        const auto& section = modifiers->sections[0];
+        const struct {
+            u8 slot;
+            TexturePalette* palette;
+        } expected[] = {{0, assets.eyes}, {1, assets.mouth}, {255, assets.base}};
+        std::size_t next = id == 37 ? 0 : 2;
+        for (u32 i = 0; i < section.count; ++i) {
+            const auto& item = section.items[i];
+            if (item.command->type != 1) continue;
+            check(next < std::size(expected) && item.command->slot == expected[next].slot,
+                  "Opening model texture slots changed");
+            const auto* palette = expected[next++].palette;
+            check(palette && palette->count && item.texture && item.texture == palette->entries &&
+                      item.list.words && item.list.length,
+                  "Opening model lost its texture binding or texture display list");
+        }
+        check(next == std::size(expected), "Opening model lost a texture slot");
+        const auto before = awl::gx::stats();
+        assets.model->Render();
+        const auto after = awl::gx::stats();
+        check(after.displayLists > before.displayLists && after.unsupported == before.unsupported,
+              "Opening model failed to submit its display lists");
+        ReleaseCharacterModel(&assets);
+        ReleaseChapterCharacterModel(id);
+    }
+}
+
 void malformed(Bytes raw) {
     auto rejects = [](Bytes data) {
         try {
@@ -149,6 +204,7 @@ int main(int argc, char** argv) try {
     skinned(boy);
     scenery(disc);
     malformed(boy);
+    openingTextures(disc);
 } catch (const std::exception& error) {
     std::cerr << "GPL test failed. " << error.what() << '\n';
     return 1;
