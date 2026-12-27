@@ -9,6 +9,7 @@ namespace awl::gx {
 
 struct Settings {
     bool headless{};
+    bool fullscreen{};
     const char* cachePath{};
     std::function<void(const SDL_Event&)> event;
 };

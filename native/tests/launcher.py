@@ -37,6 +37,7 @@ with tempfile.TemporaryDirectory() as directory:
     reject("--record", hardlink, "--screenshot", image, reason="different files")
     reject("--frames", "0", reason="positive whole number")
     reject("--take-over", reason="requires --replay")
+    reject("--fullscreen", reason="either --headless or --fullscreen")
     reject("--no-card", "--card", card, reason="either --card or --no-card")
     reject("--card", card, "--no-card", reason="either --card or --no-card")
 

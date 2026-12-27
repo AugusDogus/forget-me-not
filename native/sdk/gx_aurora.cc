@@ -47,8 +47,11 @@ void beginFrame() {
     do {
         for (const auto* event = aurora_update(); event && event->type != AURORA_NONE; ++event) {
             if (event->type == AURORA_EXIT) state.quit = true;
-            if (event->type == AURORA_SDL_EVENT && state.settings.event)
-                state.settings.event(event->sdl);
+            if (event->type != AURORA_SDL_EVENT) continue;
+            if (event->sdl.type == SDL_EVENT_KEY_DOWN && event->sdl.key.scancode == SDL_SCANCODE_F11 &&
+                !event->sdl.key.repeat && !state.settings.headless)
+                VISetWindowFullscreen(!VIGetWindowFullscreen());
+            if (state.settings.event) state.settings.event(event->sdl);
         }
         state.frameOpen = aurora_begin_frame();
         if (state.frameOpen || state.quit) return;
@@ -134,7 +137,7 @@ namespace renderer {
 void initialize() {
     if (state.started) return;
     AuroraConfig config{};
-    config.appName = "Harvest Moon";
+    config.appName = "Harvest Moon: A Wonderful Life";
     config.userPath = config.cachePath = state.cache.empty() ? nullptr : state.cache.c_str();
     config.logCallback = logMessage;
     config.logLevel = LOG_WARNING;
@@ -153,6 +156,7 @@ void initialize() {
     auto info = aurora_initialize(0, nullptr, &config);
     if (info.backend == BACKEND_NULL)
         unsupported("GXInit", "Aurora found no usable graphics adapter. Check the graphics driver");
+    if (state.settings.fullscreen) VISetWindowFullscreen(true);
     GXInit(nullptr, 0);
     AuroraSetViewportPolicy(AURORA_VIEWPORT_FIT);
     AuroraSetDrawsBlocking(true);

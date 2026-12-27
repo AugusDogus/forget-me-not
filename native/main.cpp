@@ -35,7 +35,7 @@ struct Options {
     fs::path disc = "orig/GYWEE9/game.iso";
     fs::path replay, record, screenshot, card;
     u32 frames{};
-    bool headless{}, trace{}, takeOver{};
+    bool headless{}, fullscreen{}, trace{}, takeOver{};
 };
 
 bool sameFile(const fs::path& first, const fs::path& second) {
@@ -62,13 +62,14 @@ Options parse(int argc, char** argv) {
             return argv[i];
         };
         if (arg == "--help" || arg == "-h") {
-            std::puts("Usage: hmawl [--iso PATH] [--headless] [--frames N] [--trace]\n"
+            std::puts("Usage: hmawl [--iso PATH] [--headless | --fullscreen] [--frames N] [--trace]\n"
                       "             [--replay TAPE [--take-over]] [--record TAPE] [--screenshot PNG]\n"
                       "             [--card DIRECTORY | --no-card]\n"
                       "The default input is orig/GYWEE9/game.iso. Screenshots use the last requested frame.\n"
                       "Live play saves to $XDG_DATA_HOME/forget-me-not or ~/.local/share/forget-me-not.\n"
                       "Headless runs and replays use an empty card slot unless you specify --card.\n"
-                      "Use --take-over to switch to live controls after a windowed replay.");
+                      "Use --take-over to switch to live controls after a windowed replay.\n"
+                      "Press F11 to toggle fullscreen.");
             std::_Exit(std::fflush(stdout) == 0 ? 0 : 1);
         } else if (arg == "--iso") opts.disc = value();
         else if (arg == "--replay") opts.replay = value();
@@ -78,6 +79,7 @@ Options parse(int argc, char** argv) {
         else if (arg == "--screenshot") opts.screenshot = value();
         else if (arg == "--trace") opts.trace = true;
         else if (arg == "--headless") opts.headless = true;
+        else if (arg == "--fullscreen") opts.fullscreen = true;
         else if (arg == "--take-over") opts.takeOver = true;
         else if (arg == "--frames") {
             const auto text = value();
@@ -87,6 +89,8 @@ Options parse(int argc, char** argv) {
                 throw std::runtime_error("--frames needs a positive whole number");
         } else throw std::runtime_error("Unknown option " + std::string(arg) + ". See --help.");
     }
+    if (opts.headless && opts.fullscreen)
+        throw std::runtime_error("Choose either --headless or --fullscreen.");
     if (opts.takeOver && (opts.headless || opts.replay.empty()))
         throw std::runtime_error("--take-over requires --replay TAPE in a window with live input.");
     if (opts.takeOver && !opts.screenshot.empty() && !opts.frames)
@@ -165,7 +169,7 @@ int main(int argc, char** argv) try {
     cache = (base / "hmawl" / "gx-v1" / "").string();
     fs::create_directories(cache);
 #endif
-    awl::gx::configure({.headless = opts.headless, .cachePath = cache.c_str(),
+    awl::gx::configure({.headless = opts.headless, .fullscreen = opts.fullscreen, .cachePath = cache.c_str(),
                         .event = [&](const SDL_Event& event) { if (input) input->event(event); }});
     awl::PadInput sample;
     auto deadline = Clock::now();
