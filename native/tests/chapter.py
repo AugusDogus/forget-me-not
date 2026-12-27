@@ -10,7 +10,7 @@ import hybrids
 import morning
 import tomb
 from new_game import check_frames, replay_card
-from pad import A, IDLE, UP, runs
+from pad import A, IDLE, RIGHT, UP, runs
 
 FACE_DIARY = ((6, UP), (10, IDLE))
 CONFIRM = ((2, A), (15, IDLE))
@@ -85,10 +85,11 @@ def verify_later_chapters(executable: str, disc: str, path: Path, card: Path, lo
     })
     checkpoint(311221980, 5, first_year)
 
-    # Finish the final day, then leave the controller neutral through the credits.
+    # Let the credits finish, then use Continue without restarting the process.
     image = card / "GYWEE9.awlcard"
     saved = image.read_bytes()
-    path.write_text(load + runs(sleep * 4 + CONFIRM * 484 + ((12300, IDLE),)))
+    ending = sleep * 4 + CONFIRM * 484 + ((12300, IDLE),)
+    path.write_text(load + runs(ending) + load + runs(((20, RIGHT), (30, IDLE))))
     check_frames(replay_card(executable, disc, path, card), {
         1385: dict(scene=6, room=3, ticks=344796900, chapter=5, spouse=2, partner=3),
         3392: dict(event=252, status=1, ticks=345599400),
@@ -98,6 +99,9 @@ def verify_later_chapters(executable: str, disc: str, path: Path, card: Path, lo
         23329: dict(scene=45, next=1),
         23330: dict(scene=1, next=42),
         24062: dict(scene=42, next=-1),
+        25447: dict(scene=6, room=3, ticks=344796900, chapter=5, spouse=2, partner=3),
+        25528: dict(scene=6, room=3, ticks=344797900, x=-1),
+        25578: dict(scene=6, room=3, ticks=344798900, x=2.59975696, z=-6.32084322),
     })
     if image.read_bytes() != saved:
         sys.exit("Finishing the story changed the card without saving")

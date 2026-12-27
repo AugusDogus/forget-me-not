@@ -192,8 +192,9 @@ temporary card directories and leave personal saves untouched.
 
 For the longer story check, run the command below. It starts with a fresh
 temporary card, reloads diary entries between chapters, checks the autumn
-cat visit and plays the credits. After the title returns it checks that the
-last save stayed unchanged. It can take a while.
+cat visit and plays the credits. When the title returns, it loads the last
+diary again, walks across the farmhouse and checks that the save stayed
+unchanged. It can take a while.
 
 ```sh
 python3 -B native/tests/chapter.py build/port/debug/hmawl orig/GYWEE9/game.iso --all
