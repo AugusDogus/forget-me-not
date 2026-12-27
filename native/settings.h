@@ -25,6 +25,8 @@ enum Control : std::size_t {
 const char* controlName(std::size_t index);
 std::optional<gx::Aspect> parseAspect(std::string_view value);
 std::string_view formatAspect(gx::Aspect aspect);
+std::optional<unsigned> parseResolution(std::string_view value);
+std::string_view formatResolution(unsigned scale);
 
 struct Controls {
     int rumble{100};
@@ -51,6 +53,9 @@ struct Controls {
 struct Settings {
     bool fullscreen{};
     gx::Aspect aspect{gx::Aspect::Original};
+    unsigned resolution{}; // Zero fits the window. Fixed render scales run from 1 to 4.
+    bool interpolate{};
+    bool filtering{};
     int master{100}, music{100}, effects{100};
     Controls controls{};
     bool operator==(const Settings&) const = default;

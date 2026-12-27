@@ -54,11 +54,28 @@ void bindings() {
     }
 }
 
+void resolutions() {
+    constexpr std::string_view values[]{"auto", "1", "2", "3", "4"};
+    for (unsigned scale = 0; scale < std::size(values); ++scale) {
+        check(parseResolution(values[scale]) == scale && formatResolution(scale) == values[scale],
+              "Resolution parsing and formatting disagree");
+    }
+    for (const auto invalid : {"", "0", "5", "01", "3x", "-1", "AUTO"}) {
+        check(!parseResolution(invalid), "Invalid render scale accepted");
+    }
+    check(formatResolution(5).empty(), "Invalid render scale formatted as a valid setting");
+}
+
 void roundTrip(const fs::path& file) {
     Settings settings;
     check(loadSettings(file) == settings && !fs::exists(file.parent_path()),
           "Reading absent settings should use defaults without creating a directory");
+    check(settings.resolution == 0 && !settings.interpolate && !settings.filtering,
+          "Default display settings must use automatic resolution and original motion and filtering");
     settings.fullscreen = true;
+    settings.resolution = 4;
+    settings.interpolate = true;
+    settings.filtering = true;
     settings.master = 0;
     settings.music = 18;
     settings.effects = 93;
@@ -80,22 +97,32 @@ void roundTrip(const fs::path& file) {
               "A display, sound or control setting failed to round-trip");
     }
     const auto saved = contents(file);
+    check(saved.find("resolution = 4\n") != saved.npos && saved.find("interpolate = on\n") != saved.npos &&
+          saved.find("filtering = on\n") != saved.npos, "Missing saved display settings");
     auto invalid = settings;
+    invalid.resolution = 5;
+    check(!saveSettings(file, invalid) && contents(file) == saved, "An invalid resolution overwrote settings");
+    invalid = settings;
     invalid.music = -1;
     check(!saveSettings(file, invalid), "An invalid volume was saved");
     invalid = settings;
     invalid.controls.keys[ControlB] = invalid.controls.keys[ControlA];
     check(!saveSettings(file, invalid) && contents(file) == saved, "Invalid input overwrote valid settings");
     check(saveSettings(file, {}) && loadSettings(file) == Settings{}, "Reset did not restore every default");
+    const auto reset = contents(file);
+    check(reset.find("resolution = auto\n") != reset.npos && reset.find("interpolate = off\n") != reset.npos &&
+          reset.find("filtering = off\n") != reset.npos, "Missing display defaults after reset");
 }
 
 void editedFile(const fs::path& file) {
     std::ofstream(file, std::ios::binary) <<
         "\xef\xbb\xbf# personal setup\r\nfullscreen = on\r\n aspect=21:9 # display\r\n"
+        "resolution = 2\ninterpolate=on\nfiltering=off\nresolution=0\ninterpolate=1\nfiltering=yes\n"
         "master = 101\nmusic=45\neffects=16x\nrumble=-1\nkey_a=Escape\n"
         "key_b = Backspace\nbutton_start=guide\nbutton_x = south\nfuture_option = saved\n";
     auto settings = loadSettings(file);
     check(settings.fullscreen && settings.aspect == gx::Aspect::UltraWide &&
+          settings.resolution == 2 && settings.interpolate && !settings.filtering &&
           settings.master == 100 && settings.music == 45 && settings.effects == 100 &&
           settings.controls.rumble == 100 && settings.controls.keys[ControlA] == SDL_SCANCODE_SPACE &&
           settings.controls.keys[ControlB] == SDL_SCANCODE_BACKSPACE &&
@@ -135,6 +162,7 @@ void preserveOtherFiles(const fs::path& file) {
 
 int main() try {
     bindings();
+    resolutions();
     Directory directory;
     const auto file = directory.path / u8"Ferme d'été" / settingsFilename;
     roundTrip(file);

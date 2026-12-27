@@ -35,6 +35,7 @@ constexpr Shape shapes[] = {
     {gx::Aspect::Original, "4:3"}, {gx::Aspect::Wide, "16:9"},
     {gx::Aspect::Wide16x10, "16:10"}, {gx::Aspect::UltraWide, "21:9"}
 };
+constexpr std::string_view resolutions[]{"auto", "1", "2", "3", "4"};
 
 // SDL names containing the comment marker, the second "Return", and the
 // platform-dependent GUI key names need stable spellings in a portable file.
@@ -98,18 +99,28 @@ bool percentage(std::string_view text, int& field) {
     return true;
 }
 
+bool onOff(std::string_view value, bool& field) {
+    if (value != "on" && value != "off") return false;
+    field = value == "on";
+    return true;
+}
+
 bool assign(Settings& settings, std::string_view key, std::string_view value) {
-    if (key == "fullscreen") {
-        if (value != "on" && value != "off") return false;
-        settings.fullscreen = value == "on";
-        return true;
-    }
+    if (key == "fullscreen") return onOff(value, settings.fullscreen);
     if (key == "aspect") {
         const auto aspect = parseAspect(value);
         if (!aspect) return false;
         settings.aspect = *aspect;
         return true;
     }
+    if (key == "resolution") {
+        const auto scale = parseResolution(value);
+        if (!scale) return false;
+        settings.resolution = *scale;
+        return true;
+    }
+    if (key == "interpolate") return onOff(value, settings.interpolate);
+    if (key == "filtering") return onOff(value, settings.filtering);
     if (key == "master") return percentage(value, settings.master);
     if (key == "music") return percentage(value, settings.music);
     if (key == "effects") return percentage(value, settings.effects);
@@ -131,13 +142,16 @@ struct Field { std::string key, value; bool written{}; };
 std::vector<Field> encode(const Settings& settings) {
     const auto& controls = settings.controls;
     const auto shape = formatAspect(settings.aspect);
-    if (shape.empty()) return {};
+    const auto resolution = formatResolution(settings.resolution);
+    if (shape.empty() || resolution.empty()) return {};
     for (int value : {settings.master, settings.music, settings.effects, controls.rumble}) {
         if (value < 0 || value > 100) return {};
     }
 
     std::vector<Field> fields{
         {"fullscreen", settings.fullscreen ? "on" : "off"}, {"aspect", std::string(shape)},
+        {"resolution", std::string(resolution)}, {"interpolate", settings.interpolate ? "on" : "off"},
+        {"filtering", settings.filtering ? "on" : "off"},
         {"master", std::to_string(settings.master)}, {"music", std::to_string(settings.music)},
         {"effects", std::to_string(settings.effects)}, {"rumble", std::to_string(controls.rumble)}
     };
@@ -244,6 +258,17 @@ std::string_view formatAspect(gx::Aspect aspect) {
         if (aspect == shape.aspect) return shape.ratio;
     }
     return {};
+}
+
+std::optional<unsigned> parseResolution(std::string_view value) {
+    for (unsigned scale = 0; scale < std::size(resolutions); ++scale) {
+        if (value == resolutions[scale]) return scale;
+    }
+    return std::nullopt;
+}
+
+std::string_view formatResolution(unsigned scale) {
+    return scale < std::size(resolutions) ? resolutions[scale] : std::string_view{};
 }
 
 const char* controlName(std::size_t index) {
