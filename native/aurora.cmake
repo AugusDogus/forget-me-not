@@ -53,7 +53,7 @@ function(awl_stage_aurora source destination)
     foreach(path IN LISTS files)
         configure_file("${source}/${path}" "${work}/${path}" COPYONLY)
     endforeach()
-    foreach(name IN ITEMS aurora-lighting.patch aurora-filtering.patch)
+    foreach(name IN ITEMS aurora-lighting.patch aurora-filtering.patch aurora-idle.patch)
         set(patch "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/patches/${name}")
         set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${patch}")
         execute_process(COMMAND "${AWL_PATCH}" -s -f -F 0 -p1 -i "${patch}"
