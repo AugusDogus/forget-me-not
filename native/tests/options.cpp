@@ -101,6 +101,26 @@ void displayAndSound() {
     check(!menu.active(), "Back did not resume play");
 }
 
+void comparison() {
+    Settings settings;
+    settings.interpolate = true;
+    Options menu(settings, {});
+    for (unsigned scale : {0u, 1u, 3u}) {
+        settings.resolution = scale;
+        settings.filtering = scale == 3;
+        const auto original = settings;
+        key(menu, SDL_SCANCODE_F9);
+        check(!menu.active() && settings == original, "F9 paused the game or edited display preferences");
+        key(menu, SDL_SCANCODE_F9, true);
+        key(menu, SDL_SCANCODE_F9);
+        check(!menu.active() && settings == original, "Leaving comparison changed preferences");
+        key(menu, SDL_SCANCODE_F9);
+        button(menu, SDL_GAMEPAD_BUTTON_GUIDE);
+        check(menu.active() && settings == original, "Guide opened options with the comparison settings");
+        key(menu, SDL_SCANCODE_ESCAPE);
+    }
+}
+
 void saveFailure() {
     Settings settings;
     // Saving to an existing directory must fail without writing any files.
@@ -175,6 +195,7 @@ void remap() {
 
 void options(SceneController&, SaveGame&) {
     displayAndSound();
+    comparison();
     saveFailure();
     remap();
 }

@@ -16,12 +16,13 @@ int __real_main(int argc, char** argv);
 }
 
 namespace {
-void send(Uint32 type, SDL_Scancode key = SDL_SCANCODE_UNKNOWN) {
+void send(Uint32 type, SDL_Scancode key = SDL_SCANCODE_UNKNOWN, bool repeat = false) {
     SDL_Event event{};
     event.type = type;
     if (key != SDL_SCANCODE_UNKNOWN) {
         event.key.down = type == SDL_EVENT_KEY_DOWN;
         event.key.scancode = key;
+        event.key.repeat = repeat;
     }
     if (!SDL_PushEvent(&event)) {
         std::fprintf(stderr, "Could not inject menu input. %s\n", SDL_GetError());
@@ -68,11 +69,29 @@ void update() {
     const auto ratio = step / shots.size();
     const auto frame = step++ % shots.size();
     if (ratio >= ratios.size()) {
-        // Save all four enhancements in one event pump, including both Back presses.
-        if (frame == 0) {
+        constexpr auto compare = SDL_SCANCODE_F9;
+        switch (frame) {
+        case 0:
+            // Save all four enhancements in one event pump, including both Back presses.
             for (auto key : {back, ok, down, down, right, right, down, ok, down, ok, down, ok, back, back}) tap(key);
-        } else {
-            send(SDL_EVENT_QUIT);
+            break;
+        case 1:
+            send(SDL_EVENT_KEY_DOWN, compare);
+            awl::gx::capture("original.png");
+            break;
+        case 2:
+            send(SDL_EVENT_KEY_DOWN, compare, true);
+            send(SDL_EVENT_KEY_UP, compare);
+            awl::gx::capture("repeat.png");
+            break;
+        case 3: tap(compare); awl::gx::capture("restored.png"); break;
+        case 4: tap(compare); tap(back); awl::gx::capture("reopened.png"); break;
+        case 5:
+            // Bind F9 to B. The new binding must take precedence over comparison.
+            for (auto key : {down, down, ok, down, ok, compare, back, back}) tap(key);
+            break;
+        case 6: tap(compare); awl::gx::capture("bound.png"); break;
+        default: send(SDL_EVENT_QUIT); break;
         }
         return;
     }

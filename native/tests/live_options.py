@@ -47,6 +47,10 @@ def virtual_display(root: Path, xvfb: Path, command: list[str | Path], *, picker
 
 def verify(root: Path) -> None:
     enhancements = ("resolution", "motion", "filtering", "lighting")
+    for frame, scale in (("original", 1), ("repeat", 1), ("restored", 2), ("reopened", 2), ("bound", 2)):
+        with Image.open(root / f"{frame}.png") as image:
+            if image.size != (640 * scale, 448 * scale):
+                sys.exit(f"F9 comparison expected {scale}x on {frame}, got {image.size}")
 
     # Aurora fits the render target to the existing window on each aspect
     # change. Map the result back to the game's coordinates for region checks.
@@ -126,7 +130,7 @@ def main() -> None:
             for image in root.glob("*.png"):
                 shutil.copyfile(image, args.screenshots / image.name)
         settings = (root / "card/settings.ini").read_text().splitlines()
-        for entry in ("key_a = =", "aspect = 4:3", "resolution = 2", "interpolate = on",
+        for entry in ("key_a = =", "key_b = F9", "aspect = 4:3", "resolution = 2", "interpolate = on",
                       "filtering = on", "pixel_lighting = on"):
             if entry not in settings:
                 sys.exit(f"Options did not save {entry!r}.")

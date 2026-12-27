@@ -42,6 +42,7 @@ private:
     void close(bool save = true);
     void adjustDisplay(int direction);
     void applyDisplay(const Settings& next);
+    void toggleComparison();
     void button(const SDL_GamepadButtonEvent& press);
     void key(const SDL_KeyboardEvent& press);
     void axis(const SDL_GamepadAxisEvent& motion);
@@ -58,6 +59,7 @@ private:
     SDL_JoystickID back{}, start{};
     bool focused = true;
     bool usingPad{};
+    bool comparing{};
 };
 
 } // namespace awl

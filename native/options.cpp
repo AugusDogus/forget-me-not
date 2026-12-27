@@ -59,6 +59,17 @@ void Options::applyDisplay(const Settings& next) {
     apply(settings.pixelLighting, next.pixelLighting, gx::setPixelLighting);
 }
 
+void Options::toggleComparison() {
+    // Override only the renderer. A fullscreen shortcut can save preferences
+    // while comparing, and must keep the user's own display settings.
+    comparing = !comparing;
+    const bool enhance = settings.resolution <= 1 && !settings.filtering && !settings.pixelLighting;
+    const unsigned scale = enhance ? 0 : 1;
+    gx::setResolution(comparing ? scale : settings.resolution);
+    gx::setFiltering(comparing ? enhance : settings.filtering);
+    gx::setPixelLighting(comparing ? enhance : settings.pixelLighting);
+}
+
 void Options::reset() {
     const Settings defaults;
     switch (page) {
@@ -95,6 +106,7 @@ void Options::close(bool save) {
 void Options::command(Command action) {
     if (!active()) {
         if (action == Command::Back) {
+            if (comparing) toggleComparison();
             saved = settings;
             horizontal = vertical = 0;
             page = Page::Home;
@@ -171,6 +183,9 @@ void Options::key(const SDL_KeyboardEvent& press) {
             break;
         default: break;
         }
+    } else if (press.scancode == SDL_SCANCODE_F9 && !press.repeat &&
+               std::ranges::find(settings.controls.keys, press.scancode) == settings.controls.keys.end()) {
+        toggleComparison();
     }
 }
 
