@@ -3,7 +3,10 @@
 The native x86-64 build runs the US GameCube game's original
 [entry point](../src/game/Main.cpp), game loop and three scene modules.
 It runs the game's own farming, dialogue, weather and family systems.
-Testing is ongoing. Some routes can still crash, so keep backups.
+The [story replay](tests/chapter.py) reaches the end of Chapter 6 and returns
+to the title screen. It advances much of the calendar by sleeping. Other
+routes and combinations of events can still fail, so keep backups. The GBA
+link cable reports a disconnected device. The in-game prompt can be canceled.
 
 Sound comes from your disc at runtime. The port uses MusyX for effects,
 sequences, reverb and buffered streams. FFmpeg decodes THP movies, their
@@ -12,9 +15,11 @@ audio tracks and DVD audio. Headless replays have no audio output.
 ## Build and play
 
 Start at the repository root. You need a full [US revision 0 ISO](../docs/contributing.md#disc-image).
-Put it at `orig/GYWEE9/game.iso` or pass its path with `--iso`. The launcher
-checks the disc and opens it read-only. The native build can compile without
-the ISO.
+The [Linux build script](../build-linux.sh) takes a path to the ISO, verifies
+it and links it at `orig/GYWEE9/game.iso`. It preserves existing files and
+links. The launcher checks the disc and opens it read-only. To keep the image
+elsewhere without creating a link, build without an argument and launch
+with `--iso PATH`.
 
 Install Clang and LLVM (including LLD, llvm-nm, llvm-cxxfilt and llvm-objcopy),
 CMake 3.25 or later, Ninja, Cargo, Python 3.10 or later, pkg-config and the
@@ -24,15 +29,26 @@ The first build downloads [Aurora](https://github.com/encounter/aurora), its
 graphics dependencies and the Rust demangler. Use a Vulkan-capable driver.
 
 ```sh
+./build-linux.sh "/path/to/Harvest Moon.iso"
+build/linux/hmawl
+```
+
+Set `JOBS` to change the default of six parallel build jobs. To configure
+the renderer and build with CMake directly, use the following commands.
+
+```sh
 CC=clang CXX=clang++ cmake -S . -B build/linux -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
 cmake --build build/linux --target hmawl -j 6
-build/linux/hmawl --card "${XDG_DATA_HOME:-$HOME/.local/share}/forget-me-not"
 ```
 
 Keep the three `libwlp*.so` files beside `hmawl`. The game loads them as it
-changes scenes. A custom `--card` directory holds the native slot A image
-`GYWEE9.awlcard`. Omitting `--card` simulates an empty card slot. This image
-has a port-specific container. Keep it separate from Dolphin memory cards.
+changes scenes. Live play keeps the slot A image `GYWEE9.awlcard` in
+`${XDG_DATA_HOME:-$HOME/.local/share}/forget-me-not`. Use `--card DIRECTORY`
+for a separate card or `--no-card` to leave the slot empty. Headless runs and
+replays, including `--take-over`, leave the slot empty unless you specify
+`--card`. This protects your regular saves from recorded input. Keep the
+port's card file separate from Dolphin memory cards.
+
 Choosing Yes to create a file at New Game leaves both slots empty. Use Save
 in the diary to write your progress. The button guide and rumble settings
 belong to each diary entry. Changing the sound setting writes a separate
@@ -90,6 +106,7 @@ build/linux/hmawl --card "$field" --replay build/linux/field.tape --take-over
 
 Press X to open the shortcut menu. Use A and D to move between items,
 Q and E to change categories, Space to take the item and Shift to put it away.
+F11 toggles fullscreen. Pass `--fullscreen` to start in fullscreen mode.
 
 ### Sell milk and order supplies
 
@@ -137,10 +154,12 @@ to begin in the field with the hoe equipped and one square tilled.
 
 ## Test without a window
 
-The default build uses a synchronous GX backend that checks draw commands
-without rasterizing them. Use `-DAWL_AURORA=ON` with `--headless` to render
-offscreen and capture a PNG. Set `-DAWL_TEST_ISO=/absolute/path/game.iso` at
-configure time if your disc is outside the default location.
+The repository root builds the playable Aurora renderer by default. It can
+render offscreen with `--headless` and save a PNG with `--screenshot PATH`.
+Configuring `native/` directly enables tests and uses a faster synchronous
+GX backend that checks draw commands without rasterizing them. Set
+`-DAWL_TEST_ISO=/absolute/path/game.iso` at configure time if your disc is
+outside the default location.
 
 ```sh
 CC=clang CXX=clang++ cmake -S native -B build/port/debug -G Ninja \
@@ -157,11 +176,27 @@ temporary card directories and leave personal saves untouched.
 | `attract` | Let the title movie finish, interrupt its next playback and enter the card screen. |
 | `new_game` | Reach the beach dialogue with no card, a blank card and an existing card file. |
 | `opening` | Complete all four names and walk across the farmhouse. |
-| `morning` | Save and reload. Visit the village, cook, ship milk and collect payment once. Cancel and fulfill supply and sheep orders on separate reloads. Reach the Blue Feather event and check that a planted tomato survives a second save. |
+| `morning` | Reload the first diary entry for each activity. Cook, buy seeds, trade with Van, fish, dig with Carter, play territory and drink milk with Rock. Hatch a chick, ride the horse, order supplies and livestock, ship milk and collect payment. Check both diary entries and settings. |
+| `harvest` | Tend a tomato through ripening, pick the fruit, save and inspect the plant after reloading. |
+| `chapter` | Reach marriage and the first Chapter 2 diary, pick up and put down the child, visit Galen and meet Tartan. |
+| `breeding`, `digsite`, `room_menus`, `seed_maker` | Load the actual scene modules and exercise selection, cancellation, item counts and transitions back to the room. |
 | `cooking` | Load 93 recipes from the disc. Check successful and failed combinations, animations, dish history, experience and level requirements. |
 | `number_picker` | Check quantity limits, arrow visibility, confirmation and cancellation. |
 | `barn` | Receive milk on frame 14,500, store both bottles, talk to the cow twice and fill the trough. |
 | `hoe` | Equip the hoe, leave the shed and check the use count and soil change on separate frames. |
+
+For the longer story check, run the command below. It starts with a fresh
+temporary card, reloads diary entries between chapters, plays the credits
+and checks that the last save stays unchanged. It can take a while.
+
+```sh
+python3 -B native/tests/chapter.py build/port/debug/hmawl orig/GYWEE9/game.iso --all
+```
+
+To test the playable build, add `-DBUILD_TESTING=ON` when configuring the
+repository root and run the same build and CTest commands with `build/linux`.
+The launcher replays render offscreen in this configuration. The smaller
+component tests still inspect the synchronous GX command stream.
 
 The [Dolphin capture guide](reference/README.md) explains how to compare
 each frame against the original game. Native loading can take fewer video
@@ -176,6 +211,10 @@ and add `-DAWL_SANITIZE=ON`. A nonzero sanitizer report stops the run.
   the GameCube manifests and checks for missing source files.
   [bind.py](tools/bind.py) uses the same symbol maps to connect their native
   functions. Clang supplies the host class layouts and pointer adjustments.
+- After a native build, run `python3 native/tools/check_abi.py build/linux` to
+  check for incompatible scalar return types across linked source files.
+  It checks direct calls whose results are used. It also accepts
+  `build/port/debug` for a build configured from the native subdirectory.
 - [layout.py](tools/layout.py) reads the compiler's 32-bit PowerPC record
   layouts to generate field readers for [disc resources](data). Run
   `python3 native/tools/layout.py --check` after changing a resource header.

@@ -11,7 +11,7 @@ A native Linux port of *Harvest Moon: A Wonderful Life* for GameCube. Forget-Me-
 > [!IMPORTANT]
 > You need your own US revision 0 disc image (`GYWEE9`) to play. The game, disc image, movies and sound data are not included. The launcher reads the ISO in place and checks it before starting.
 
-**Playable, still in development.** You can start a new farm, use the diary, grow and sell produce, raise animals and start a family. Some events and minigames are still being checked. Keep a backup of your saves. The matching badge covers the GameCube build only.
+**Playable, still in development.** A controller replay has gone from a blank memory card through all six chapters, the credits and back to the title screen. Separate tests cover growing crops, raising animals, shipping milk, fishing, excavation and all three minigames. These are selected routes through the game. Keep a backup of your saves. The matching badge covers the GameCube build only.
 
 ## Play on Linux
 
@@ -20,18 +20,17 @@ Install Clang and LLVM tools (LLD, llvm-nm, llvm-cxxfilt and llvm-objcopy), CMak
 From this directory, run the following commands. Replace the quoted ISO path with your own.
 
 ```sh
-CC=clang CXX=clang++ cmake -S . -B build/linux -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
-cmake --build build/linux --target hmawl -j 6
-build/linux/hmawl --iso "/path/to/Harvest Moon.iso" --card "${XDG_DATA_HOME:-$HOME/.local/share}/forget-me-not"
+./build-linux.sh "/path/to/Harvest Moon.iso"
+build/linux/hmawl
 ```
 
-You can put the ISO at `orig/GYWEE9/game.iso` and omit `--iso`. Keep the three `libwlp*.so` files beside the executable. The game loads them as you move between scenes.
+The script checks your disc, links it at `orig/GYWEE9/game.iso` and builds the game. Run `./build-linux.sh` again to rebuild. You can also pass `--iso PATH` directly to the game. Keep the three `libwlp*.so` files beside the executable. The game loads them as you move between scenes.
 
-**Start with a gamepad or keyboard.** Move with WASD, press Space to confirm and Shift to cancel. X opens the shortcut menu, Q and E change categories, and Enter presses Start. See [all controls](native/README.md#controls).
+**Start with a gamepad or keyboard.** Move with WASD, press Space to confirm and Shift to cancel. X opens the shortcut menu, Q and E change categories, and Enter presses Start. F11 toggles fullscreen. See [all controls](native/README.md#controls).
 
-**Save from the diary by the bed.** Creating a file at New Game prepares the card. The first diary entry records your progress. Use the same `--card` directory next time and choose Continue. Omitting `--card` simulates an empty slot. The port stores its two diary entries together in `GYWEE9.awlcard`, separate from Dolphin cards.
+**Save from the diary by the bed.** Creating a file at New Game prepares the card. The first diary entry records your progress. Choose Continue next time. Both diary entries live in `~/.local/share/forget-me-not/GYWEE9.awlcard` (under `$XDG_DATA_HOME` if set). To use another card, pass `--card DIRECTORY`. Keep native saves separate from Dolphin cards.
 
-To skip the introduction on a test farm, follow [Start on the first morning](native/README.md#start-on-the-first-morning). It uses recorded controller inputs to create a save from scratch.
+To skip the introduction on a test farm, follow [Start on the first morning](native/README.md#start-on-the-first-morning). It uses recorded controller inputs to create a separate save from scratch.
 
 ## How it works
 
