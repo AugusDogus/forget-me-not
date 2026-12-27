@@ -55,6 +55,17 @@ with tempfile.TemporaryDirectory(dir=Path(sys.argv[1]).resolve().parent) as dire
     selected.write_bytes(b"selected")
     adjacent = binary.parent / "game.iso"
     adjacent.write_bytes(b"beside binary")
+    # An AppImage must find a disc beside the outer file, even when the
+    # launcher works from somewhere else. Ignore a parent's mount variables.
+    image = root / "build/portable/Forget Me Not.AppImage"
+    image.parent.mkdir()
+    image.touch()
+    (image.parent / "game.iso").write_bytes(b"external")
+    for mount, expected in ((binary.parent, "got 8 bytes"), (elsewhere, "got 13 bytes")):
+        run = subprocess.run([binary, "--headless", "--frames", "1"], cwd=root, capture_output=True,
+                             text=True, env={**os.environ, "APPDIR": str(mount), "APPIMAGE": str(image)})
+        if run.returncode != 1 or expected not in run.stderr:
+            sys.exit(f"Wrong disc directory for APPDIR={mount}: {run.stderr!r}")
     for content, expected in (
         (f"{selected}\n".encode(), "got 8 bytes"),
         (b"relative.iso\n", "got 13 bytes"),

@@ -6,6 +6,13 @@ Use a system with glibc 2.28 or newer and a Vulkan graphics driver.
 Extract the entire folder and run `hmawl`. Choose your own complete US
 revision 0 GameCube image (GYWEE9) or place `game.iso` or `game.rvz` beside
 the executable. Keep the three scene libraries and the `lib` folder in place.
+Keep `initial_pipeline_cache.db` beside the player to prepare the title
+screen graphics during startup.
+
+To add the game to your applications menu, run `./AppRun --add-to-menu`
+in the extracted folder. Repeat after moving the folder. Use
+`./AppRun --remove-from-menu` to remove the shortcut and icon. Neither
+command touches saved games.
 
 See the [native guide](../README.md) for controls and saves. Back up
 `GYWEE9.awlcard` before changing versions.

@@ -20,6 +20,7 @@ import pipelines
 
 OUTPUT = ROOT / "build"
 APP = "Forget-Me-Not"
+DESKTOP_ID = "org.forget-me-not.hmawl"
 CODECS = {"libavcodec.so.63", "libavutil.so.61"}
 SCENES = ("libwlp0.so", "libwlp1.so", "libwlp2.so")
 GLIBC = {"libc.so.6", "libm.so.6", "libpthread.so.0", "libdl.so.2", "librt.so.1", "ld-linux-x86-64.so.2"}
@@ -216,6 +217,10 @@ def package(build: Path, disc: Path | None) -> Path:
         folder = Path(tmp) / APP
         folder.mkdir()
         pipelines.stage(build, folder)
+        shutil.copy(HERE / "desktop/AppRun", folder / "AppRun")
+        (folder / "AppRun").chmod(0o755)
+        shutil.copyfile(HERE / f"desktop/{DESKTOP_ID}.desktop", folder / f"{DESKTOP_ID}.desktop")
+        shutil.copyfile(ROOT / "assets/Forget-Me-Not.png", folder / f"{DESKTOP_ID}.png")
         if baseline:
             check_sdl(Path(cache.get("FETCHCONTENT_BASE_DIR", build / "_deps")))
             portable_notices(build, folder, nod)

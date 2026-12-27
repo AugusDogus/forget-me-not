@@ -5,6 +5,10 @@ disc image of Harvest Moon: A Wonderful Life (GYWEE9). You can also put
 {images} beside hmawl or run ./hmawl --iso "/path/to/game.iso"
 in a terminal. Use ./hmawl --choose-disc to switch images.
 
+To add the player to your applications menu, run ./AppRun --add-to-menu
+from the extracted folder. Use ./AppRun --remove-from-menu to remove
+the shortcut and icon. Both commands leave your saves and settings alone.
+
 Move with WASD or the left stick. Space confirms, Shift cancels and
 Enter presses Start. Use Esc or Back + Start for options. Under Display,
 choose widescreen, resolution, smooth motion, filtering and lighting.

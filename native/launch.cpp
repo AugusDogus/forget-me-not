@@ -36,10 +36,19 @@ Path applicationDirectory() {
     Path dir = fromUtf8(path);
     if (dir.filename().empty()) dir = dir.parent_path();
 #ifdef __APPLE__
-    // SDL normally returns Contents/Resources unless the app requests its parent.
+    // Find the disc outside the bundle. Aurora still needs Contents/Resources.
     if (dir.filename() == "Resources" && dir.parent_path().filename() == "Contents")
         dir = dir.parent_path().parent_path();
     if (dir.extension() == ".app") dir = dir.parent_path();
+#elif defined(__linux__)
+    // The AppImage mount is temporary. Only use the outer file's folder
+    // when this executable actually belongs to the advertised mount.
+    const auto* image = std::getenv("APPIMAGE");
+    const auto* mount = std::getenv("APPDIR");
+    std::error_code error;
+    if (image && mount && Path(image).is_absolute() && Path(mount).is_absolute() &&
+        fs::equivalent(dir, mount, error) && fs::is_regular_file(image, error))
+        return Path(image).parent_path();
 #endif
     return dir;
 }
@@ -178,6 +187,11 @@ std::vector<Path> discCandidates(const Path& profile) {
 }
 
 Selection openDisc(const std::vector<Path>& candidates, bool interactive) {
+#ifdef __linux__
+    // SDL uses this identifier for both the Wayland app ID and X11 class.
+    if (!SDL_SetAppMetadata(title, nullptr, "org.forget-me-not.hmawl"))
+        std::fprintf(stderr, "Could not set the desktop application name. %s\n", SDL_GetError());
+#endif
     std::string failure;
     for (const auto& path : candidates) {
         try {
