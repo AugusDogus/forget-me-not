@@ -14,6 +14,7 @@ APP = "Forget-Me-Not.app"
 APPLE = sys.platform == "darwin"
 LIPO = "lipo" if APPLE else "llvm-lipo"
 OTOOL = "otool" if APPLE else "llvm-otool"
+STRIP = "strip" if APPLE else "llvm-strip"
 
 
 def output(*args: str | Path) -> str:
@@ -74,6 +75,9 @@ def package(builds: list[Path]) -> Path:
                 shutil.copy(primary / name, dest)
             else:
                 subprocess.run([LIPO, "-create", *(build / name for build in builds), "-output", dest], check=True)
+            # Mach-O debug maps contain absolute object paths, including libnod.a.
+            # Strip only the staged copies and keep their external symbols.
+            subprocess.run([STRIP, "-S", dest], check=True)
             if set(output(LIPO, "-archs", dest).split()) != expected:
                 raise SystemExit(f"{dest.name} has the wrong architectures. Expected {sorted(expected)}.")
             if missing := libraries(dest) - dylibs:

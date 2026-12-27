@@ -46,8 +46,8 @@ Metal, temporary cards and a private cache. The check requires
 
 ## Cross-compile from Linux
 
-Install Clang and LLVM (including LLD, `llvm-lipo`, `llvm-otool` and
-`llvm-install-name-tool`), Make, CMake, Ninja, Cargo, Python and
+Install Clang and LLVM (including LLD, `llvm-lipo`, `llvm-otool`,
+`llvm-strip` and `llvm-install-name-tool`), Make, CMake, Ninja, Cargo, Python and
 [`rcodesign`](https://github.com/indygreg/apple-platform-rs/tree/main/apple-codesign).
 Point `SDKROOT` at your local macOS SDK.
 
