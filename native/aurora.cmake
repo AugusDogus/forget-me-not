@@ -7,6 +7,33 @@ function(awl_enable_aurora target)
     endif()
 endfunction()
 
+# Aurora reads this file next to the launcher and compiles for the local GPU.
+function(awl_prepare_pipelines target)
+    if(NOT AWL_AURORA)
+        return()
+    endif()
+    set(tools "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/tools")
+    set(aurora "${CMAKE_CURRENT_BINARY_DIR}/aurora-src")
+    set(directory "${CMAKE_CURRENT_BINARY_DIR}")
+    if(CMAKE_RUNTIME_OUTPUT_DIRECTORY)
+        set(directory "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}")
+    endif()
+    if(CMAKE_CONFIGURATION_TYPES AND NOT directory MATCHES "[$]<")
+        string(APPEND directory "/$<CONFIG>")
+    endif()
+    set(seed "${directory}/initial_pipeline_cache.db")
+    add_custom_command(OUTPUT "${seed}"
+        COMMAND "${Python3_EXECUTABLE}" -B "${tools}/pipelines.py" make "${seed}" "${aurora}"
+        DEPENDS "${tools}/pipelines.py" "${tools}/pipelines.txt" "${aurora}/lib/gfx/pipeline_cache.cpp"
+                "${aurora}/lib/gfx/clear.hpp" "${aurora}/lib/gx/pipeline.hpp" VERBATIM)
+    add_custom_target(${target}-pipelines DEPENDS "${seed}")
+    add_dependencies(${target} ${target}-pipelines)
+    if(BUILD_TESTING)
+        add_test(NAME pipelines COMMAND "${Python3_EXECUTABLE}" -B -m unittest native.tools.test_pipelines
+                 WORKING_DIRECTORY "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/..")
+    endif()
+endfunction()
+
 if(NOT AWL_AURORA)
     return()
 endif()
