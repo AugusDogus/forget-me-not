@@ -6,16 +6,25 @@
 extern "C" {
 #endif
 
-double sin(double) __asm__("AwlGameSin");
-double cos(double) __asm__("AwlGameCos");
-double tan(double) __asm__("AwlGameTan");
-double acos(double) __asm__("AwlGameAcos");
-double asin(double) __asm__("AwlGameAsin");
-double atan2(double, double) __asm__("AwlGameAtan2");
-double pow(double, double) __asm__("AwlGamePow");
-double floor(double) __asm__("AwlGameFloor");
-double sqrt(double) __asm__("AwlGameSqrt");
-float sqrtf(float) __asm__("AwlGameSqrtf");
+// An asm label suppresses the C symbol prefix that Mach-O needs.
+#define AWL_QUOTE_PREFIX_IMPL(prefix) #prefix
+#define AWL_QUOTE_PREFIX(prefix) AWL_QUOTE_PREFIX_IMPL(prefix)
+#define AWL_MATH_SYMBOL(name) __asm__(AWL_QUOTE_PREFIX(__USER_LABEL_PREFIX__) #name)
+
+double sin(double) AWL_MATH_SYMBOL(AwlGameSin);
+double cos(double) AWL_MATH_SYMBOL(AwlGameCos);
+double tan(double) AWL_MATH_SYMBOL(AwlGameTan);
+double acos(double) AWL_MATH_SYMBOL(AwlGameAcos);
+double asin(double) AWL_MATH_SYMBOL(AwlGameAsin);
+double atan2(double, double) AWL_MATH_SYMBOL(AwlGameAtan2);
+double pow(double, double) AWL_MATH_SYMBOL(AwlGamePow);
+double floor(double) AWL_MATH_SYMBOL(AwlGameFloor);
+double sqrt(double) AWL_MATH_SYMBOL(AwlGameSqrt);
+float sqrtf(float) AWL_MATH_SYMBOL(AwlGameSqrtf);
+
+#undef AWL_MATH_SYMBOL
+#undef AWL_QUOTE_PREFIX
+#undef AWL_QUOTE_PREFIX_IMPL
 
 #ifdef __cplusplus
 }
