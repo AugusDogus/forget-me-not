@@ -22,3 +22,15 @@ set(CMAKE_DISABLE_FIND_PACKAGE_PkgConfig ON)
 set(CMAKE_BUILD_WITH_INSTALL_RPATH ON)
 set(CMAKE_INSTALL_RPATH "@executable_path/../Frameworks;@executable_path")
 include("${CMAKE_CURRENT_LIST_DIR}/../dependencies.cmake")
+
+# Verify the Metal binaries before Aurora imports its prebuilt Dawn package.
+set(mac_dawn_version v20260807.225922)
+if(AWL_AURORA AND NOT AURORA_DAWN_PACKAGE_URL AND
+   (NOT AURORA_DAWN_VERSION OR AURORA_DAWN_VERSION STREQUAL mac_dawn_version))
+    set(mac_dawn_arm64 c36e2ef9c7b9d395462973dbb62076c246b9e550ec7bcfc224171e8d42b02b83)
+    set(mac_dawn_x86_64 50372516823ae5d701249bd0c21f0b1a0f18c1d568b21c068fdc202deea00dc4)
+    FetchContent_Declare(dawn_prebuilt
+        URL "https://github.com/encounter/dawn/releases/download/${mac_dawn_version}/dawn-darwin-${mac_arch}.tar.gz"
+        URL_HASH "SHA256=${mac_dawn_${mac_arch}}"
+        DOWNLOAD_EXTRACT_TIMESTAMP FALSE)
+endif()
