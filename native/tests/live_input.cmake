@@ -7,7 +7,7 @@ if(AWL_XVFB_RUN)
     add_dependencies(awl-tests test-live-input)
     target_compile_definitions(test-live-input PRIVATE AWL_AURORA=1)
     target_link_libraries(test-live-input PRIVATE awl-platform)
-    target_link_options(test-live-input PRIVATE "-Wl,--wrap=main,--wrap=SDL_PollEvent")
+    target_link_options(test-live-input PRIVATE "-Wl,--wrap=main,--wrap=SDL_PollEvent,--wrap=SDL_SetWindowFullscreen")
     awl_export_scene_symbols(test-live-input)
     add_test(NAME live_input COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/live_input.py"
              "${AWL_XVFB_RUN}" "$<TARGET_FILE:test-live-input>" "${AWL_TEST_ISO}")

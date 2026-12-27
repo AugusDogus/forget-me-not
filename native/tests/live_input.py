@@ -22,9 +22,9 @@ def verify(tape: Path, replay: bool) -> None:
     if count >= 1800:
         sys.exit("Closing the window from options did not quit the game")
     # Z (or eight taped D-pad frames), Space, West, Shift, rebound V, South,
-    # Y and the new controller's East. No intervening menu keys should appear.
+    # Y, the new controller's East and ordinary Enter. No intervening menu keys should appear.
     expected = [(8, 2) if replay else (1, 0x10)]
-    expected += [(1, button) for button in (0x100, 0x400, 0x200, 0x100, 0x100, 0x800, 0x200)]
+    expected += [(1, button) for button in (0x100, 0x400, 0x200, 0x100, 0x100, 0x800, 0x200, 0x1000)]
     if runs != expected:
         sys.exit(f"{tape.name} expected {expected}, got {runs}\n{tape.read_text()}")
 
@@ -32,7 +32,7 @@ def verify(tape: Path, replay: bool) -> None:
 def run(root: Path, replay: bool) -> None:
     xvfb, binary, iso = (Path(arg).resolve() for arg in sys.argv[1:])
     env = {key: os.environ[key] for key in ("LD_LIBRARY_PATH", "VK_DRIVER_FILES", "VK_ICD_FILENAMES",
-                                           "ASAN_OPTIONS", "UBSAN_OPTIONS") if key in os.environ}
+                                           "ASAN_OPTIONS", "UBSAN_OPTIONS", "LP_NUM_THREADS") if key in os.environ}
     for name in ("HOME", "XDG_RUNTIME_DIR", "XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_CONFIG_HOME", "TMPDIR"):
         directory = root / name
         directory.mkdir(mode=0o700, exist_ok=True)
@@ -49,6 +49,7 @@ def run(root: Path, replay: bool) -> None:
             "--card", card, "--record", record, "--frames", "1800"]
     if replay:
         # A replay must use defaults even with an explicit card and live handoff.
+        env["AWL_TEST_REPLAY"] = "1"
         original = settings.read_bytes()
         tape = root / "short.tape"
         tape.write_text("8 0x2 0 0 0 0 0 0\n")
