@@ -5,6 +5,7 @@
 #include "game/TextureBlocks.h"
 
 #ifdef AWL_HOST
+#include "sdk/gx_between.h"
 #include "sdk/water.h"
 typedef WaterSurface IndirectMaterial;
 #else
@@ -131,7 +132,13 @@ void ConfigureWaterSurfaceMaterial(MaterialState*) {
     GXSetTexCoordGen(coord2, GX_TG_MTX2x4, GX_TG_POS, matrix2);
     SetTexCoordScale(coord2, waterBaseTextureSize.width, waterBaseTextureSize.height);
     GXLoadTexMtxImm(materialTextureMatrices[0], matrix0, GX_MTX2x4);
+#ifdef AWL_HOST
+    awl::gx::between::wave(materialTextureMatrices[0], matrix0);
+#endif
     GXLoadTexMtxImm(materialTextureMatrices[1], matrix1, GX_MTX2x4);
+#ifdef AWL_HOST
+    awl::gx::between::wave(materialTextureMatrices[1], matrix1);
+#endif
     GXLoadTexMtxImm(materialTextureMatrices[2], matrix2, GX_MTX2x4);
     LoadTexture(materialTextureSlots[0], displacement);
     LoadTexture(materialTextureSlots[1], base);

@@ -5,6 +5,9 @@
 #include "dolphin/gx/GXGeometry.h"
 #include "dolphin/gx/GXTransform.h"
 #include "dolphin/os.h"
+#ifdef AWL_HOST
+#include "sdk/gx_between.h"
+#endif
 
 extern "C" {
 void* memcpy(void* dest, const void* source, size_t size);
@@ -234,12 +237,18 @@ void RenderObject(GplInstance* object) {
     Mtx modelView;
     PSMTXConcat(matrices[1], object->transform, modelView);
     GXLoadPosMtxImm(modelView, GX_PNMTX0);
+#ifdef AWL_HOST
+    const bool interpolate = awl::gx::between::model(object, object->section, matrices[1], object->transform);
+#endif
     GXSetCurrentMtx(GX_PNMTX0);
 
     bool vertexColors;
     SelectVertexColors(object, vertexColors);
     if (object->section->normals && object->section->colors) {
         GXLoadNrmMtxImm(modelView, GX_PNMTX0);
+#ifdef AWL_HOST
+        awl::gx::between::normal();
+#endif
         ConfigureDisplayLightChannels(true, vertexColors);
     } else {
         ConfigureDisplayLightChannels(false, vertexColors);
@@ -247,11 +256,19 @@ void RenderObject(GplInstance* object) {
     CallList(&object->modifiers->setup);
     // Skinned vertices interleave a signed XYZ position and a normal.
     u8* vertices = DisplayVertices();
+#ifdef AWL_HOST
+    // The player deforms the palette in place. Rebind its interleaved array
+    // in the FIFO so the halfway pose can leave the setup display list alone.
+    if (interpolate && !vertices && object->section->positions->components == 6) {
+        vertices = static_cast<u8*>(object->section->positions->data);
+    }
+#endif
     if (vertices) {
 #ifdef AWL_HOST
         const u32 bytes = object->section->positions->count * 12;
         AWLGXSetArray(GX_VA_POS, vertices, bytes, 12);
         AWLGXSetArray(GX_VA_NRM, vertices + 6, bytes > 6 ? bytes - 6 : 0, 12);
+        awl::gx::between::skin(vertices, object->section->positions->count);
 #else
         GXSetArray(GX_VA_POS, vertices, 12);
         GXSetArray(GX_VA_NRM, vertices + 6, 12);
@@ -402,7 +419,14 @@ void DrawInstance(const Mtx matrix) {
     Mtx modelView;
     PSMTXConcat(matrices[1], matrix, modelView);
     GXLoadPosMtxImm(modelView, GX_PNMTX0);
+#ifdef AWL_HOST
+    // A batch shares a display object across many independently culled plants.
+    awl::gx::between::model(0, currentInstance->section, matrices[1], matrix);
+#endif
     GXLoadNrmMtxImm(modelView, GX_PNMTX0);
+#ifdef AWL_HOST
+    awl::gx::between::normal();
+#endif
     for (u32 i = 0; i < currentInstance->modifiers->count; ++i) {
         GplCommand* command = currentInstance->modifiers->items[i].command;
         if (command->data) {

@@ -21,6 +21,7 @@ void DispatchReset(bool enabled);
 #ifdef AWL_HOST
 #include "game/Preload.h"
 #include "sdk/boot.h"
+#include "sdk/gx_between.h"
 struct Environment { Environment(); void* table; };
 #else
 struct Task801548A4 : Task {
@@ -97,9 +98,15 @@ void main() {
         tasks->UpdateQueue::Clear();
 
         screen->ReadDrawSync(0);
+#ifdef AWL_HOST
+        awl::gx::between::begin(scenes->currentScene, scenes->currentMode, scenes->interval);
+#endif
         screen->BeginFrame();
         QueueDrawPasses();
         tasks->DrawQueue::Draw(events);
+#ifdef AWL_HOST
+        awl::gx::between::end();
+#endif
         tasks->DrawQueue::Clear();
         screen->SetDrawSync();
         if (GetFrameCallback()) {

@@ -1,5 +1,6 @@
 // Compiled with Aurora's Dolphin headers, separately from the original game.
 #include "gx_renderer.h"
+#include "gx_between_renderer.h"
 #ifdef _WIN32
 #include "../paths.h"
 #endif
@@ -89,7 +90,7 @@ void beginFrame() {
     } while (!state.quit);
 }
 
-void saveFrame(u32 width, u32 height) {
+void saveFrame(const char* path, u32 width, u32 height) {
     std::vector<u8> rgba(std::size_t(width) * height * 4);
     AuroraReadbackDest result{state.captureNumber, rgba.data(), u32(rgba.size()), GX_FALSE};
     aurora::gfx::synchronize();
@@ -109,20 +110,40 @@ void saveFrame(u32 width, u32 height) {
     image.height = height;
     image.format = PNG_FORMAT_RGBA;
 #ifdef _WIN32
-    auto* output = _wfopen(fromUtf8(state.screenshot).c_str(), L"wb");
+    auto* output = _wfopen(fromUtf8(path).c_str(), L"wb");
 #else
-    auto* output = std::fopen(state.screenshot.c_str(), "wb");
+    auto* output = std::fopen(path, "wb");
 #endif
     const bool written = output && png_image_write_to_stdio(&image, output, false, rgba.data(), 0, nullptr);
     const bool closed = output && std::fclose(output) == 0;
     if (!written || !closed) {
         const char* reason = image.message[0] ? image.message : std::strerror(errno);
-        std::fprintf(stderr, "Could not save %s. %s\n", state.screenshot.c_str(), reason);
+        std::fprintf(stderr, "Could not save %s. %s\n", path, reason);
         unsupported("capture", "Check the destination directory and available disk space");
     }
-    state.screenshot.clear();
+}
+
+void finishFrame(void* destination, u8 clear, const char* path) {
+    u32 width{}, height{};
+    if (*path && !AuroraReadbackCaptureColor(state.color, ++state.captureNumber, &width, &height))
+        unsupported("GXCopyDisp", "Aurora could not read the embedded framebuffer");
+    GXCopyDisp(destination, clear);
+    aurora_end_frame();
+    if (*path) saveFrame(path, width, height);
 }
 } // namespace
+
+bool between::waitForMidpoint() {
+    return state.frameOpen && !state.quit && state.settings.midpoint && state.settings.midpoint();
+}
+
+void between::presentMidpoint(const char* path) {
+    finishFrame(nullptr, GX_TRUE, path);
+    // Event pumping, depth samples and pending game captures belong to the
+    // original frame. Only pump again if the surface needs to be restored.
+    state.frameOpen = aurora_begin_frame();
+    if (!state.frameOpen) beginFrame();
+}
 
 void configure(Settings settings) {
     if (state.started) unsupported("configure", "Configure Aurora before GXInit");
@@ -227,15 +248,9 @@ void initialize() {
 void copyDisplay(void* destination, std::uint8_t clear) {
     if (!state.started) unsupported("GXCopyDisp", "GXInit has not run");
     if (!state.frameOpen && state.quit) return;
-    u32 width{}, height{};
-    if (!state.screenshot.empty()) {
-        GXDrawDone();
-        if (!AuroraReadbackCaptureColor(state.color, ++state.captureNumber, &width, &height))
-            unsupported("GXCopyDisp", "Aurora could not read the embedded framebuffer");
-    }
-    GXCopyDisp(destination, clear);
-    aurora_end_frame();
-    if (!state.screenshot.empty()) saveFrame(width, height);
+    if (!state.screenshot.empty()) GXDrawDone();
+    finishFrame(destination, clear, state.screenshot.c_str());
+    state.screenshot.clear();
     state.peek = 0;
     beginFrame();
 }
