@@ -4,6 +4,9 @@
 #include "dolphin/types.h"
 #include "game/LoadQueue.h"
 #include "game/Message.h"
+#ifdef AWL_HOST
+#include "data/desktop_messages.h"
+#endif
 
 struct MapTree;
 
@@ -115,7 +118,11 @@ extern "C" const u8* GetMessageText(Text* self, u8 page, u32 index) {
     TextBlock* block = LoadMessagePage(self, page);
     TextPage reader;
     reader.block = block;
+#ifdef AWL_HOST
+    return awl::desktopMessage(page, index, reader.Entry(index));
+#else
     return reader.Entry(index);
+#endif
 }
 
 extern "C" TextBlock* LoadMessagePage(Text* self, u8 page) {
