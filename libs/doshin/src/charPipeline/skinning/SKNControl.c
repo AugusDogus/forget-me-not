@@ -3,6 +3,8 @@
 #include <charPipeline/SKNMath.h>
 #ifdef __MWERKS__
 #include <dolphin/base/PPCArch.h>
+// The console SDK's types.h predates the native pointer-width alias.
+typedef unsigned long uaddr;
 #endif
 #include <dolphin/os/OSCache.h>
 
