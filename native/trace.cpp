@@ -19,6 +19,7 @@
 #include "wlp0/states/SceneTomb.h"
 
 #include <algorithm>
+#include <cinttypes>
 #include <cstdio>
 
 extern "C" AnimalRecord* GetCowRecordByIndex(AnimalData*, u32);
@@ -39,7 +40,8 @@ void awl::trace(const vi::Frame& frame, u32 frameEvents) {
     const auto gx = awl::gx::stats();
     const auto& pad = frame.pad;
     std::printf("frame=%u vi=%u scene=%d mode=%d next=%d events=%u elapsed_ms=%u buttons=%u "
-                "pressed=%u released=%u repeat=%u interval=%u flips=%u draws=%zu vertices=%zu copies=%zu rng=%u",
+                "pressed=%u released=%u repeat=%u interval=%u flips=%u draws=%" PRIu64
+                " vertices=%" PRIu64 " copies=%" PRIu64 " rng=%u",
                 GetFrameCount(), frame.retraces, scene.currentScene, scene.currentMode, scene.nextScene,
                 frameEvents, GetFrameTime(), pad.held, pad.pressed, pad.released, pad.repeat, scene.interval,
                 frame.flips, gx.draws, gx.vertices, gx.copies, AwlRandomState());
