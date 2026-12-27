@@ -136,6 +136,7 @@ add_test(NAME widescreen COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_LIST_D
 set_tests_properties(widescreen PROPERTIES ENVIRONMENT "LD_BIND_NOW=1" TIMEOUT 1800 LABELS integration)
 if(AWL_AURORA)
     include(tests/live_input.cmake)
+    include(tests/live_options.cmake)
     # Aurora writes its pipeline cache throughout a session. Keep parallel
     # launcher tests independent of each other and of the player's cache.
     foreach(route new_game widescreen ${launcher_routes})
