@@ -100,6 +100,6 @@ if(APPLE)
     include(macos/app.cmake)
 endif()
 # The component tests use ld.lld to link individual functions out of ELF files.
-if(BUILD_TESTING AND CMAKE_SYSTEM_NAME STREQUAL "Linux")
+if(BUILD_TESTING AND CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT AWL_STATIC_MODULES)
     include(tests/tests.cmake)
 endif()
