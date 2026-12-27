@@ -53,12 +53,12 @@ void roundTrip(const std::string& path) {
 
 void handwritten(const std::string& path) {
     std::ofstream(path) << "\n   # GameCube inputs\r\n"
-                           "1 256 0 1 0 0 0 0 # A\r\n"
+                           "1 256 -.5 1. 5e-1 0 1E+0 0 # A\r\n"
                            "4294967294\t0X200 -1 0 0 0 0 1";
     const Tape tape(path);
     const auto last = std::numeric_limits<std::uint32_t>::max();
     check(tape.frames() == last && tape.at(last) == PadInput{}, "Frame count overflowed");
-    check(tape.at(0) == PadInput{.buttons = PadA, .stickY = 1}, "Decimal mask or CRLF parsing failed");
+    check(tape.at(0) == PadInput{PadA, -0.5f, 1, 0.5f, 0, 1, 0}, "Decimal mask, axes or CRLF parsing failed");
     check(tape.at(last - 1) == PadInput{.buttons = PadB, .stickX = -1, .triggerR = 1},
           "Final unterminated run was lost");
 }
@@ -69,6 +69,8 @@ void malformed(const std::string& path) {
              "4294967296 0 0 0 0 0 0 0", "4294967295 0 0 0 0 0 0 0\n1 0 0 0 0 0 0 0",
              "1 0x10000 0 0 0 0 0 0", "1 0x 0 0 0 0 0 0", "1 256x 0 0 0 0 0 0",
              "1 0 0 0 0 0 0", "1 0 0 0 0 0 0 0 extra", "1 0 nan 0 0 0 0 0",
+             "1 0 +1 0 0 0 0 0", "1 0 -0x1p-1 0 0 0 0 0", "1 0 1e-999 0 0 0 0 0",
+             "1 0 .1x 0 0 0 0 0", "1 0 0,4 0 0 0 0 0", "1 0 1e 0 0 0 0 0",
              "1 0 0 0 inf 0 0 0", "1 0 0 0 0 -1.1 0 0", "1 0 0 0 0 0 -0.1 0",
          }) {
         std::ofstream(path) << text;

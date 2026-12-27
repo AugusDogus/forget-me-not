@@ -1,5 +1,7 @@
 #include "tape.h"
 
+#include "paths.h"
+
 #include <algorithm>
 #include <charconv>
 #include <iomanip>
@@ -8,6 +10,12 @@
 #include <sstream>
 #include <stdexcept>
 #include <string_view>
+
+#ifdef __APPLE__
+#include <cerrno>
+#include <cstdlib>
+#include <xlocale.h>
+#endif
 
 namespace awl {
 namespace {
@@ -26,12 +34,24 @@ bool number(std::string_view token, auto& value, auto... options) {
     return result.ec == std::errc{} && result.ptr == end;
 }
 
+#ifdef __APPLE__
+// Xcode 16's libc++ has no floating-point from_chars. Use the C locale
+// explicitly and keep the same decimal syntax and underflow checks.
+bool number(const std::string& token, float& value) {
+    if (token.empty() || token.front() == '+' || token.find_first_of("xX") != std::string::npos) return false;
+    char* end;
+    errno = 0;
+    value = strtof_l(token.c_str(), &end, LC_C_LOCALE);
+    return end == token.data() + token.size() && !(errno == ERANGE && value == 0);
+}
+#endif
+
 } // namespace
 
 Tape::Tape(const std::filesystem::path& path) {
     std::ifstream input(path);
     if (!input) {
-        throw std::runtime_error("Cannot open input tape " + path.string());
+        throw std::runtime_error("Cannot open input tape " + utf8(path));
     }
     std::string line;
     std::size_t index = 0;
@@ -44,7 +64,7 @@ Tape::Tape(const std::filesystem::path& path) {
             continue;
         }
         auto error = [&](const char* reason) {
-            return std::runtime_error(path.string() + ":" + std::to_string(index) + ": " + reason);
+            return std::runtime_error(utf8(path) + ":" + std::to_string(index) + ": " + reason);
         };
         std::uint32_t count;
         if (!number(token, count) || !count || count > maxFrames - frames()) {
@@ -73,10 +93,10 @@ Tape::Tape(const std::filesystem::path& path) {
         runs.push_back({frames() + count, pad});
     }
     if (input.bad()) {
-        throw std::runtime_error("Cannot read input tape " + path.string());
+        throw std::runtime_error("Cannot read input tape " + utf8(path));
     }
     if (runs.empty()) {
-        throw std::runtime_error("No controller frames in input tape " + path.string());
+        throw std::runtime_error("No controller frames in input tape " + utf8(path));
     }
 }
 
@@ -91,7 +111,7 @@ PadInput Tape::at(std::uint32_t frame) const {
 
 Recorder::Recorder(const std::filesystem::path& path) : path(path), output(path) {
     if (!output) {
-        throw std::runtime_error("Cannot create input tape " + path.string());
+        throw std::runtime_error("Cannot create input tape " + utf8(path));
     }
     output.imbue(std::locale::classic());
     output << "# frames buttons stickX stickY cStickX cStickY triggerL triggerR\n"
@@ -103,10 +123,10 @@ void Recorder::append(const PadInput& input) {
         throw std::logic_error("Cannot append to a finished input tape");
     }
     if (!valid(input)) {
-        throw std::runtime_error("Invalid controller buttons or axes while recording " + path.string());
+        throw std::runtime_error("Invalid controller buttons or axes while recording " + utf8(path));
     }
     if (total == maxFrames) {
-        throw std::runtime_error("Input tape reached the 4294967295 frame limit at " + path.string());
+        throw std::runtime_error("Input tape reached the 4294967295 frame limit at " + utf8(path));
     }
     if (duration && input != previous) {
         writeRun();
@@ -122,21 +142,21 @@ void Recorder::writeRun() {
            << ' ' << previous.cStickX << ' ' << previous.cStickY
            << ' ' << previous.triggerL << ' ' << previous.triggerR << '\n';
     if (!output) {
-        throw std::runtime_error("Cannot write input tape " + path.string() + ". Check free space.");
+        throw std::runtime_error("Cannot write input tape " + utf8(path) + ". Check free space.");
     }
     duration = 0;
 }
 
 void Recorder::finish() {
     if (!total) {
-        throw std::runtime_error("No frames recorded in " + path.string() + ". Run at least one game frame.");
+        throw std::runtime_error("No frames recorded in " + utf8(path) + ". Run at least one game frame.");
     }
     if (duration) {
         writeRun();
     }
     output.close();
     if (!output) {
-        throw std::runtime_error("Cannot finish input tape " + path.string() + ". Check free space.");
+        throw std::runtime_error("Cannot finish input tape " + utf8(path) + ". Check free space.");
     }
 }
 
