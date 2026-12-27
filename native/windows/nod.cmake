@@ -18,6 +18,11 @@ function(awl_windows_nod)
         URL_HASH SHA256=e696c90d37cbf9f1daf9edafca021c2a4006a9b9d7261af6f573f602522aa5cc
         DOWNLOAD_EXTRACT_TIMESTAMP FALSE SOURCE_SUBDIR nod-ffi)
     FetchContent_MakeAvailable(awl_nod)
+    # Rust panic diagnostics otherwise embed the developer's registry path.
+    set(cargo_home "$ENV{CARGO_HOME}")
+    if(NOT cargo_home)
+        set(cargo_home "$ENV{HOME}/.cargo")
+    endif()
     set(out "${CMAKE_CURRENT_BINARY_DIR}/nod")
     set(lib "${out}/${target}/release")
     set(dll "${CMAKE_BINARY_DIR}/nod.dll")
@@ -26,6 +31,7 @@ function(awl_windows_nod)
             "CC_x86_64_pc_windows_gnullvm=${CMAKE_C_COMPILER}"
             "AR_x86_64_pc_windows_gnullvm=${CMAKE_AR}"
             "CARGO_TARGET_X86_64_PC_WINDOWS_GNULLVM_LINKER=${CMAKE_C_COMPILER}"
+            "CARGO_ENCODED_RUSTFLAGS=--remap-path-prefix=${cargo_home}/registry/src=registry"
             "${CARGO}" rustc --locked --release -j "${AWL_WINDOWS_JOBS}" --crate-type cdylib
             --target "${target}" --target-dir "${out}" --manifest-path "${awl_nod_SOURCE_DIR}/nod-ffi/Cargo.toml"
             --no-default-features --features compress-bzip2-static,compress-lzma-static,compress-zlib-static,compress-zstd-static,threading

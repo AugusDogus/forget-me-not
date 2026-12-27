@@ -108,6 +108,11 @@ endif()
 include(bind.cmake)
 if(WIN32)
     target_link_options(hmawl PRIVATE -municode)
+    add_custom_command(OUTPUT "${out}/player-icon.obj"
+        COMMAND "${CMAKE_RC_COMPILER}" -I "${root}/assets" -O coff
+                -i "${CMAKE_CURRENT_SOURCE_DIR}/windows/player.rc" -o "${out}/player-icon.obj"
+        DEPENDS windows/player.rc "${root}/assets/Forget-Me-Not.ico" VERBATIM)
+    target_sources(hmawl PRIVATE "${out}/player-icon.obj")
 endif()
 if(AWL_AURORA)
     target_compile_definitions(hmawl PRIVATE AWL_AURORA=1)
