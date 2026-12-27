@@ -33,6 +33,25 @@ The app is ad hoc signed for local use. Keep the whole bundle together.
 The launcher loads its FFmpeg decoders from `Contents/Frameworks`, and
 licenses are under `Contents/Resources`.
 
+## Archive an existing Universal app
+
+From the repository root, run
+
+```sh
+python3 -B -m native.macos.archive
+```
+
+This writes `build/mac-universal/Forget-Me-Not-macos-universal.zip` and
+prints its SHA-256 digest. It reads the existing app without rebuilding
+or signing it. Keep discs, saves and other local files outside the app.
+The ZIP stores fixed timestamps, Unix modes and relative link targets.
+
+The command uses `unzip` to compare the extracted app with the original
+before replacing any previous ZIP. It checks both architectures, decoder
+dependencies and signed resources. On a Mac it runs `codesign --verify
+--strict --deep`. On Linux it uses LLVM and `rcodesign` to check the ad hoc
+code and resource hashes. Apple's signature check still requires a Mac.
+
 ## Check the player
 
 ```sh
