@@ -228,7 +228,7 @@ class Image:
         for src in self.files:
             yield from visit(src, ())
 
-    def write(self, folder):
+    def write(self, folder, target):
         output = folder / "bound" / self.name
         output.mkdir(parents=True, exist_ok=True)
 
@@ -249,7 +249,7 @@ class Image:
         response = output / "inputs"
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
             files = list(pool.map(transform, self.link_order()))
-        thunks.emit(output / "adjustments.o", self.thunks, self.destructors)
+        thunks.emit(output / "adjustments.o", self.thunks, self.destructors, target)
         files.append(output / "adjustments.o")
         response.write_text("".join(f'"{f}"\n' for f in files))
         run("ld.lld", "-r", "@" + str(response), "-o", folder / (self.name + ".o"))
@@ -262,6 +262,7 @@ def main():
     parser.add_argument("--cw", required=True)
     parser.add_argument("--cxxfilt", default="llvm-cxxfilt")
     parser.add_argument("--compiler", help="Lower relocatable LLVM IR for statically linked scenes")
+    parser.add_argument("--target", help="Clang target triple for ELF adjustment thunks")
     parser.add_argument("--coff-nm", help="Read required game symbols from the native COFF objects")
     args = parser.parse_args()
     read_symbols = object_symbols
@@ -288,7 +289,7 @@ def main():
                             raise ValueError(f"Conflicting {image.name} binding for {source} in {path}")
         image.bind(host, cw, images[0], extra)
         if not args.compiler:
-            image.write(args.folder)
+            image.write(args.folder, args.target)
     if args.compiler:
         static_images.write(images, args.folder, args.compiler, args.coff_nm)
 

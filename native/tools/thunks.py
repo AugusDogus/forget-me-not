@@ -56,8 +56,9 @@ def definitions(thunks, destructors, *, return_this=False):
     return "\n".join(lines) + "\n"
 
 
-def emit(path, thunks, destructors):
+def emit(path, thunks, destructors, target):
     ir = path.with_suffix(".ll")
     ir.write_text(definitions(thunks, destructors))
-    subprocess.run(["clang", "-x", "ir", "-O2", "-fPIC", "-ffunction-sections",
+    flags = [f"--target={target}"] if target else []
+    subprocess.run(["clang", *flags, "-x", "ir", "-O2", "-fPIC", "-ffunction-sections",
                     "-Wno-override-module", "-c", ir, "-o", path], check=True)

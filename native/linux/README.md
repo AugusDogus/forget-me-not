@@ -1,6 +1,6 @@
-# Linux x86-64 archive
+# Linux builds
 
-## Play
+## Play the x86-64 archive
 
 Use a system with glibc 2.28 or newer and a Vulkan graphics driver.
 Extract the entire folder and run `hmawl`. Choose your own complete US
@@ -37,3 +37,32 @@ The output is `build/Forget-Me-Not-linux-x86_64.tar.gz`. To package an
 existing development build, run `tools/package-linux build/linux`. This
 requires FFmpeg 9 and produces an archive for systems with compatible
 libraries. Both commands replace the same archive after successful checks.
+
+## Cross-check headless replays on Linux ARM64
+
+Use a Debian 13 ARM64 sysroot with the dynamic loader, libc6-dev,
+linux-libc-dev, libgcc-14-dev and libstdc++-14-dev. The host needs
+Clang, LLVM with LLD, CMake 3.25+, Ninja, GNU Make, Cargo, Python 3.10+,
+pkg-config and QEMU user mode. Clang builds the game, SDL and FFmpeg
+for ARM64. The binder and Python tests run on the host.
+
+```sh
+export AWL_LINUX_SYSROOT=/path/to/arm64-sysroot
+cmake -S . -B build/linux-arm64 -G Ninja \
+    -DCMAKE_TOOLCHAIN_FILE=native/linux/arm64.cmake -DCMAKE_BUILD_TYPE=Release \
+    -DAWL_AURORA=OFF -DAWL_NOD=OFF
+cmake --build build/linux-arm64 --target hmawl
+
+cat > build/linux-arm64/run-qemu <<'SH'
+#!/bin/sh
+exec qemu-aarch64 -L "$AWL_LINUX_SYSROOT" -E LD_BIND_NOW=1 "$(dirname "$0")/hmawl" "$@"
+SH
+chmod +x build/linux-arm64/run-qemu
+python3 -B native/tests/portability.py build/linux-arm64/run-qemu orig/GYWEE9/game.iso
+```
+
+Repeat the last command with a headless x86-64 executable in place of
+`run-qemu`. The [farm replay](../README.md#test-without-a-window)
+prints six hashes covering 22,156 frames and three saves. All six
+should match. This build uses ISO input and checks GX commands
+without a window.

@@ -37,9 +37,15 @@ elseif(AWL_LINUX_SYSROOT)
     set(AWL_LINUX_JOBS 2 CACHE STRING "Parallel jobs in Linux dependency builds")
     set(ffmpeg_jobs "${AWL_LINUX_JOBS}")
     set(ffmpeg_toolchain "${CMAKE_SYSROOT}")
-    set(ffmpeg_options --target-os=linux --arch=x86_64 --enable-cross-compile
-        "--cc=clang --sysroot=toolchain --gcc-toolchain=toolchain/${AWL_LINUX_GCC}"
-        "--extra-ldflags=-fuse-ld=lld -static-libgcc")
+    if(CMAKE_SYSTEM_PROCESSOR STREQUAL "aarch64")
+        set(ffmpeg_options --target-os=linux --arch=aarch64 --enable-cross-compile
+            "--cc=clang --target=${CMAKE_C_COMPILER_TARGET} --sysroot=toolchain"
+            --ar=${CMAKE_AR} --ranlib=${CMAKE_RANLIB} --nm=${CMAKE_NM} --extra-ldflags=-fuse-ld=lld)
+    else()
+        set(ffmpeg_options --target-os=linux --arch=x86_64 --enable-cross-compile
+            "--cc=clang --sysroot=toolchain --gcc-toolchain=toolchain/${AWL_LINUX_GCC}"
+            "--extra-ldflags=-fuse-ld=lld -static-libgcc")
+    endif()
     set(ffmpeg_libraries "${ffmpeg}/lib/libavcodec.so.63" "${ffmpeg}/lib/libavutil.so.61")
     set(ffmpeg_runtime ${ffmpeg_libraries})
 else()
