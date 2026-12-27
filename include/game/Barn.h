@@ -51,8 +51,8 @@ struct Barn {
 
     Barn() : feed(36000, 36000), stalls(), maximum(36000) {}
 #else
-    // FeedBarn's SaveRecord vtable and three feed counters precede its stalls.
-    u8 field00[sizeof(void*) + 3 * sizeof(s32)];
+    // The console save view includes a 32-bit vtable pointer and three counters.
+    u8 field00[0x10];
     Stall stalls[8];
     s32 fieldD0;
 #endif
