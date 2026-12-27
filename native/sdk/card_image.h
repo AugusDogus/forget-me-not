@@ -1,13 +1,13 @@
 #pragma once
 
 #include "dolphin/types.h"
+#include "sdk/atomic_file.h"
 
 #include <array>
 #include <filesystem>
 #include <memory>
 #include <optional>
 #include <string_view>
-#include <sys/stat.h>
 
 namespace awl::card {
 inline constexpr s32 sector = 0x2000;
@@ -45,6 +45,6 @@ public:
 
 private:
     std::filesystem::path path;
-    std::optional<struct stat> previous;
+    std::optional<FileStamp> previous;
 };
 } // namespace awl::card

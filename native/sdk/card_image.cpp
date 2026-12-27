@@ -1,14 +1,8 @@
 #include "sdk/card_image.h"
-#include "sdk/atomic_file.h"
+#include "paths.h"
 #include "sdk/card.h"
 
-#include <fcntl.h>
-#include <sys/stat.h>
-#include <unistd.h>
-
 #include <bit>
-#include <cerrno>
-#include <cstdio>
 #include <cstring>
 #include <stdexcept>
 #include <type_traits>
@@ -63,18 +57,12 @@ std::unique_ptr<Image> Storage::load(const std::filesystem::path& directory) {
     path = std::filesystem::absolute(directory) / imageFilename;
     previous.reset();
     auto image = std::make_unique<Image>();
-    int fd = open(path.c_str(), O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
-    if (fd < 0) {
-        if (errno == ENOENT) return image;
-        throw std::runtime_error("Cannot open slot A at " + path.string() + ". " + std::strerror(errno));
-    }
-    struct stat info{};
-    const bool loaded = fstat(fd, &info) == 0 && S_ISREG(info.st_mode) &&
-                        info.st_size == sizeof(Image) && read(fd, image.get(), sizeof(Image)) == sizeof(Image);
-    close(fd);
-    if (!loaded || !image->valid()) {
-        throw std::runtime_error("Invalid AWL card at " + path.string() +
-                                 ". The file was preserved. Choose another --card directory.");
+    FileStamp info{};
+    const auto result = readGameFile(path, std::as_writable_bytes(std::span(image.get(), 1)), info);
+    if (result == FileRead::Missing) return image;
+    if (result == FileRead::Error || info.size != sizeof(Image) || !image->valid()) {
+        throw std::runtime_error("Invalid or unreadable AWL card at " + utf8(path) +
+                                 ". The file was preserved. Check permissions or choose another --card directory.");
     }
     previous = info;
     return image;

@@ -1,11 +1,15 @@
+#ifdef __APPLE__
+// Darwin exposes the cooperative context API only in X/Open mode.
+#define _XOPEN_SOURCE 700
+#define _DARWIN_C_SOURCE
+#endif
+
 #include "sdk/os.h"
+#include "paths.h"
 #include "sdk/atomic_file.h"
 #include "sdk/vi.h"
 
-#include <fcntl.h>
-
 #include <algorithm>
-#include <cerrno>
 #include <cstdarg>
 #include <cstdio>
 #include <cstdlib>
@@ -205,7 +209,7 @@ constexpr std::string_view monoMode = "mono\n", stereoMode = "stereo\n";
 struct SoundMode {
     bool stereo = true;
     std::filesystem::path path;
-    std::optional<struct stat> previous;
+    std::optional<awl::FileStamp> previous;
 };
 SoundMode sound;
 
@@ -217,29 +221,23 @@ void loadSoundMode(const std::filesystem::path& directory) {
     sound = {};
     if (directory.empty()) return;
     const auto path = std::filesystem::absolute(directory) / soundModeFilename;
-    const int fd = open(path.c_str(), O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
-    if (fd < 0 && errno == ENOENT) {
+    FileStamp stamp{};
+    char buffer[stereoMode.size()];
+    const auto result = readGameFile(path, std::as_writable_bytes(std::span(buffer)), stamp);
+    if (result == FileRead::Missing) {
         sound.path = path;
         return;
     }
-    if (fd >= 0) {
-        struct stat info{};
-        char buffer[stereoMode.size()];
-        const bool valid = fstat(fd, &info) == 0 && S_ISREG(info.st_mode) &&
-                           (info.st_size == std::ssize(monoMode) || info.st_size == std::ssize(stereoMode)) &&
-                           read(fd, buffer, sizeof(buffer)) == info.st_size;
-        close(fd);
-        if (valid) {
-            const std::string_view mode(buffer, info.st_size);
-            if (mode == monoMode || mode == stereoMode) {
-                sound = {mode == stereoMode, path, info};
-                return;
-            }
+    if (result == FileRead::Loaded) {
+        const std::string_view mode(buffer, stamp.size);
+        if (mode == monoMode || mode == stereoMode) {
+            sound = {mode == stereoMode, path, stamp};
+            return;
         }
     }
     std::fprintf(stderr, "Cannot read sound mode from %s. The file was preserved. "
                          "Using stereo for this session. Check the file or choose another --card directory.\n",
-                 path.c_str());
+                 utf8(path).c_str());
 }
 
 OSTime now() { return scheduler().now; }
@@ -397,7 +395,7 @@ void OSSetSoundMode(s32 mode) {
     if (!awl::commitGameFile(sound.path, std::as_bytes(std::span(text)), sound.previous)) {
         std::fprintf(stderr, "Could not save sound mode to %s. The change only applies to this session. "
                              "Check directory permissions or close other running copies of the game.\n",
-                     sound.path.c_str());
+                     awl::utf8(sound.path).c_str());
     }
 }
 
