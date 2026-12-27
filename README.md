@@ -34,7 +34,7 @@ build/linux/hmawl
 
 **Start a farm.** Use W and S or the left stick to select New Game. Space confirms, Shift cancels and WASD moves. Press X for the shortcut menu and Q or E to change categories. Press Esc or Back + Start for display, sound and [control settings](native/README.md#controls). F11 toggles fullscreen.
 
-**Save at the diary by the bed.** Creating a file when you start prepares the memory card. The first diary entry saves your progress. Choose Continue next time. Both entries share one [card file](native/README.md#saves-and-settings). Back it up before updating.
+**Save at the diary by the bed.** Creating a file when you start prepares the memory card. The first diary entry saves your progress. Choose Continue next time. Both entries share one [card file](native/README.md#saves-and-settings). Back it up before updating. You can [transfer a farm to or from Dolphin](native/README.md#transfer-a-farm-with-dolphin) with a GCI file.
 
 For a quicker test, [start on the first morning](native/README.md#start-on-the-first-morning) with a recorded introduction and a separate card.
 

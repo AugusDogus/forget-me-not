@@ -1,5 +1,6 @@
 """Exercise the village, kitchen, shipping, seasons and field by reloading a temporary save."""
 
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -43,6 +44,20 @@ SUMMER = (
 
 def tape() -> str:
     return opening.tape(walk=False) + runs(ROUTE)
+
+
+def check_transfer(image: Path, work: Path) -> Path:
+    """Check the converter against a real save produced by this build."""
+    original = image.read_bytes()
+    root = Path(__file__).resolve().parents[2]
+    gci = work / "tomato.gci"
+    copy = work / "imported"
+    for action, source, target in (("export", image, gci), ("import", gci, copy)):
+        subprocess.run([sys.executable, "-B", "-m", "native.diary", action, source.resolve(), target.resolve()],
+                       cwd=root, check=True)
+    if image.read_bytes() != original or (copy / image.name).read_bytes() != original:
+        sys.exit("The planted farm changed during the GCI transfer")
+    return copy
 
 
 def verify(executable: str, disc: str) -> None:
@@ -125,6 +140,8 @@ def verify(executable: str, disc: str) -> None:
         field.verify_reload(replay_card(executable, disc, path, card))
         if image.read_bytes() != planted:
             sys.exit("Reloading the planted crop changed the saved card image")
+        imported = check_transfer(image, Path(work))
+        field.verify_reload(replay_card(executable, disc, path, imported))
 
 
 if __name__ == "__main__":

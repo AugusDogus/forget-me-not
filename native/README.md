@@ -97,6 +97,35 @@ profile or `--no-card` to leave the slot empty for the session.
   a card unless given `--card`. They ignore desktop preferences. Recorded
   input can overwrite a diary, so give replays a disposable card.
 
+### Transfer a farm with Dolphin
+
+Close the game and back up your card first. In Dolphin, export the US
+`GYWEE9` save as a single 47-block GCI, or copy the GCI from its slot A
+folder. The [diary converter](diary) moves both entries together. It reads
+the original and creates a new file. It never merges or replaces saves.
+
+With Python 3.10 or newer, run these commands from the repository root
+to import a GCI and play from a separate profile.
+
+```sh
+python3 -m native.diary import "/path/to/farm.gci" "my-farm"
+build/linux/hmawl --card "my-farm"
+```
+
+Select Continue and check your farm. To export a card, use its full
+`GYWEE9.awlcard` path and a new GCI filename.
+
+```sh
+python3 -m native.diary export "my-farm/GYWEE9.awlcard" "farm-copy.gci"
+```
+
+Import the result into a spare card in Dolphin's Memory Card Manager.
+Raw card images, emulator save states and other regions are unsupported.
+The converter checks the file, header and occupied diary checksums.
+Desktop controls and volume settings stay on the computer. See the
+[original game test](reference/README.md#first-morning-diary-transfer)
+for the controller replay used to verify transfers.
+
 ### Start on the first morning
 
 You can run the introduction once without a window. This recording names
@@ -248,7 +277,7 @@ temporary card directories and leave personal saves untouched.
 | `attract` | Let the title movie finish, interrupt its next playback and enter the card screen. |
 | `new_game` | Reach the beach dialogue with no card, a blank card and an existing card file. |
 | `opening` | Complete all four names and walk across the farmhouse. |
-| `morning` | Reload the first diary entry for each activity. Cook, buy seeds, trade with Van, fish, dig with Carter, play territory and drink milk with Rock. Hatch a chick, ride the horse, order supplies and livestock, ship milk and collect payment. Check both diary entries and settings. |
+| `morning` | Reload the first diary entry for each activity. Cook, buy seeds, trade with Van, fish, dig with Carter, play territory and drink milk with Rock. Hatch a chick, ride the horse, order supplies and livestock, ship milk and collect payment. Check both diary entries and reload a planted farm after a GCI transfer. |
 | `harvest` | Tend a tomato through ripening, pick the fruit, save and inspect the plant after reloading. |
 | `chapter` | Reach marriage and the first Chapter 2 diary. Carry the child, help Galen clean the grave and meet Tartan. Cross tomato and watermelon seeds, then equip the Gretoma Seed. |
 | `breeding`, `digsite`, `room_menus`, `seed_maker` | Load the actual scene modules and exercise selection, cancellation, item counts and transitions back to the room. |
