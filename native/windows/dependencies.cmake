@@ -14,6 +14,9 @@ if(NOT dawn)
     find_program(AWL_PATCH patch REQUIRED)
     set(dawn "${CMAKE_CURRENT_BINARY_DIR}/dawn")
     file(MAKE_DIRECTORY "${dawn}/include")
+    # Dawn and Tint include __FILE__ in release diagnostics, including
+    # generated files under the external project's build directory.
+    set(dawn_paths "-fmacro-prefix-map=\"${CMAKE_CURRENT_BINARY_DIR}/\"=")
     ExternalProject_Add(windows-dawn
         URL https://github.com/encounter/dawn/archive/1155e0ed531126f33a1279afa029349651ca1c93.tar.gz
         URL_HASH SHA256=d0d291936d02a56b3b7e92e84e8b8c71db04a9c9e2b3a41cc6d7540cf13b4167
@@ -21,7 +24,7 @@ if(NOT dawn)
         PATCH_COMMAND "${AWL_PATCH}" -p1 -i "${CMAKE_CURRENT_LIST_DIR}/dawn-mingw.patch"
         CMAKE_ARGS -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}
             -DLLVM_MINGW=${LLVM_MINGW} -DCMAKE_INSTALL_PREFIX=${dawn}
-            "-DCMAKE_CXX_FLAGS=-isystem \"${CMAKE_CURRENT_LIST_DIR}/include\" -D_WIN32_WINNT=0x0A00 -DO_NONBLOCK=0"
+            "-DCMAKE_CXX_FLAGS=${dawn_paths} -isystem \"${CMAKE_CURRENT_LIST_DIR}/include\" -D_WIN32_WINNT=0x0A00 -DO_NONBLOCK=0"
             -DDAWN_FETCH_DEPENDENCIES=ON -DDAWN_BUILD_MONOLITHIC_LIBRARY=STATIC
             -DDAWN_ENABLE_INSTALL=ON -DDAWN_BUILD_PROTOBUF=OFF -DDAWN_BUILD_SAMPLES=OFF
             -DDAWN_BUILD_TESTS=OFF -DDAWN_USE_GLFW=OFF -DDAWN_USE_WINDOWS_UI=OFF
