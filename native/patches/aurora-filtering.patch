@@ -1,7 +1,10 @@
 diff --git a/lib/gfx/texture.cpp b/lib/gfx/texture.cpp
 --- a/lib/gfx/texture.cpp
 +++ b/lib/gfx/texture.cpp
-@@ -20,3 +20,7 @@
+@@ -17,6 +17,10 @@
+ #include <tracy/Tracy.hpp>
+ #include <webgpu/webgpu_cpp.h>
+
 +namespace awl::gx {
 +bool filteringEnabled() noexcept;
 +}
