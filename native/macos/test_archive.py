@@ -6,6 +6,7 @@ import plistlib
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from ..tools import pipelines
 from .archive import APP, ARCHIVE, archive, check_app, check_layout, extract, snapshot, write_zip
@@ -46,6 +47,15 @@ class ArchiveTests(unittest.TestCase):
         self.launcher.write_bytes(b"debug\0" + os.fsencode(Path.home() / "player.o"))
         with self.assertRaisesRegex(SystemExit, "path"):
             snapshot(self.app)
+
+    @patch.object(Path, "home", return_value=Path("/Users/runner"))
+    def test_runner_only_allows_public_dependency_paths(self, _home):
+        self.launcher.write_bytes(b"/Users/runner/work/dawn/dawn/src/a.cpp\0/Users/runner/.cargo/registry/src/b.rs")
+        snapshot(self.app)
+        for name in ("work/forget-me-not/player.o", ".cargo/config.toml", "Documents/card"):
+            self.launcher.write_bytes(os.fsencode(Path.home() / name))
+            with self.subTest(name=name), self.assertRaisesRegex(SystemExit, "path"):
+                snapshot(self.app)
 
     def test_mac_plist_uses_sdl_resource_directory(self):
         info = plistlib.loads(Path(__file__).with_name("Info.plist.in").read_bytes())

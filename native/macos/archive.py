@@ -29,8 +29,8 @@ NOTICES = re.compile(
     r"Resources/licenses/[\w+-]+/(?:LICENSE(?:[.-](?:TXT|MD|MIT))?|FTL\.TXT|THIRD_PARTY_NOTICES\.md)", re.I
 )
 MANIFEST = "_CodeSignature/CodeResources"
-# The prebuilt Metal libraries contain public CI source paths.
-PERSONAL = re.compile(rb"/home/|/Users/(?!runner/(?:work/dawn/dawn/|\.cargo/))")
+# Prebuilt Dawn and nod contain public CI source paths, even when archiving on that same runner.
+PERSONAL = re.compile(rb"/home/|/Users/(?!runner/(?:work/dawn/dawn/|\.cargo/registry/src/))")
 Snapshot = dict[str, tuple[int, bytes]]
 
 
@@ -76,6 +76,7 @@ def snapshot(app: Path) -> Snapshot:
     """Capture bytes, link targets and Unix modes, excluding machine-specific metadata."""
     if not app.is_dir() or app.is_symlink():
         raise SystemExit(f"Missing app directory {app}. Run tools/mac --universal first.")
+    home = os.fsencode(Path.home()) + b"/"
     result = {}
     for path in [app, *sorted(app.rglob("*"))]:
         name = path.relative_to(app.parent).as_posix()
@@ -92,7 +93,7 @@ def snapshot(app: Path) -> Snapshot:
             data = path.read_bytes()
         else:
             raise SystemExit(f"Unexpected file type for {name}. Rebuild the app before archiving.")
-        if PERSONAL.search(data) or os.fsencode(ROOT) in data or os.fsencode(Path.home()) + b"/" in data:
+        if PERSONAL.search(data) or os.fsencode(ROOT) in data or (home != b"/Users/runner/" and home in data):
             raise SystemExit(f"Personal or build path in {name}. Rebuild with tools/mac --universal.")
         result[name] = mode, data
     return result

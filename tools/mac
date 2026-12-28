@@ -33,6 +33,7 @@ export CMAKE_BUILD_PARALLEL_LEVEL=$jobs CARGO_BUILD_JOBS=$jobs
 if [ "$(uname -s)" = Darwin ]; then
     if [ ${#arches[@]} -eq 0 ]; then arches=("$(uname -m)"); fi
     flags=(-DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
+           "-DCMAKE_OSX_SYSROOT=$(xcrun --sdk macosx --show-sdk-path)"
            -DCMAKE_OBJC_COMPILER=/usr/bin/clang -DCMAKE_OBJCXX_COMPILER=/usr/bin/clang++)
 else
     if [ -n "$disc" ]; then
