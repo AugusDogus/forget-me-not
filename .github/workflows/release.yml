@@ -5,6 +5,11 @@ on:
     tags: ['v*.*.*']
   workflow_dispatch:
     inputs:
+      platform:
+        description: Build one platform for testing or all platforms for a release
+        type: choice
+        options: [all, windows, macos, linux]
+        default: all
       publish:
         description: Create the tag from VERSION and publish this build from main
         type: boolean
@@ -14,7 +19,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: desktop-release
+  group: desktop-release-${{ inputs.platform || 'all' }}
   cancel-in-progress: false
 
 jobs:
@@ -32,6 +37,7 @@ jobs:
       - id: version
         env:
           PUBLISH: ${{ inputs.publish }}
+          PLATFORM: ${{ inputs.platform }}
         run: |
           tag="v$(cat VERSION)"
           if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
@@ -42,8 +48,8 @@ jobs:
             echo "::error::The tag must match VERSION ($tag)"
             exit 1
           fi
-          if [[ "$PUBLISH" == true && "$GITHUB_REF" != refs/heads/main ]]; then
-            echo "::error::Manual publishing requires the main branch"
+          if [[ "$PUBLISH" == true && ( "$GITHUB_REF" != refs/heads/main || "$PLATFORM" != all ) ]]; then
+            echo "::error::Manual publishing requires all platforms from the main branch"
             exit 1
           fi
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
@@ -54,6 +60,7 @@ jobs:
 
   linux:
     name: Linux x86-64 and diary converter
+    if: github.event_name == 'push' || inputs.platform == 'all' || inputs.platform == 'linux'
     needs: version
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -91,6 +98,7 @@ jobs:
 
   windows:
     name: Cross-build Windows x64
+    if: github.event_name == 'push' || inputs.platform == 'all' || inputs.platform == 'windows'
     needs: version
     runs-on: ubuntu-24.04
     timeout-minutes: 150
@@ -141,6 +149,7 @@ jobs:
 
   mac:
     name: Universal macOS
+    if: github.event_name == 'push' || inputs.platform == 'all' || inputs.platform == 'macos'
     needs: version
     runs-on: macos-15
     timeout-minutes: 120

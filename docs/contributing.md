@@ -107,9 +107,9 @@ Separate tests cover [resident and child data](../tests/profiles.cpp), [farm rec
 
 ## Publish a desktop release
 
-Update [VERSION](../VERSION) and the [release notes](../.github/release-notes.md) on `main`. Open [Actions → Release](https://github.com/AugusDogus/forget-me-not/actions/workflows/release.yml) and select **Run workflow**. Leave **publish** unchecked to build and test packages without releasing them. The run keeps its artifacts for seven days.
+Update [VERSION](../VERSION) and the [release notes](../.github/release-notes.md) on `main`. Open [Actions → Release](https://github.com/AugusDogus/forget-me-not/actions/workflows/release.yml) and select **Run workflow**. Leave **publish** unchecked to test one platform or all three without releasing them. The run keeps its artifacts for seven days.
 
-To publish, run the workflow on `main` with **publish** checked. After the checks pass, it tags the tested commit as `v<version>` and publishes all five downloads with `SHA256SUMS`. Pushing a matching version tag directly also triggers publication. Use a new version for each release. The workflow never moves a tag or replaces an existing release.
+To publish, run the workflow on `main` with **all** platforms and **publish** checked. After the checks pass, it tags the tested commit as `v<version>` and publishes all five downloads with `SHA256SUMS`. Pushing a matching version tag directly also triggers publication. Use a new version for each release. The workflow never moves a tag or replaces an existing release.
 
 Runners have no disc. Test gameplay locally with your own image before releasing. Keep the disc, private saves and signing credentials out of the repository and build artifacts.
 
