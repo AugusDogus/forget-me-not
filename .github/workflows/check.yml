@@ -1,5 +1,9 @@
 name: check
-on: [push, pull_request]
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_call:
 
 permissions:
   contents: read
@@ -11,10 +15,10 @@ jobs:
       matrix:
         compiler: [g++, clang++]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Run host tests without a disc
         env:
           CXX: ${{ matrix.compiler }}
@@ -25,6 +29,11 @@ jobs:
           uv run --locked python native/tools/units.py > /dev/null
           uv run --locked python native/tools/layout.py --check
           uv run --locked python -B -m unittest discover -s native/diary -t .
+      - name: Test desktop packaging
+        if: matrix.compiler == 'clang++'
+        run: |
+          uv run --locked python -B -m unittest native.linux.desktop.test_menu native.linux.appimage_test \
+            native.tools.test_pipelines native.windows.test_package native.macos.test_archive
       - name: Check README code maps
         if: matrix.compiler == 'g++'
         run: |

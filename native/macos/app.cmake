@@ -44,6 +44,8 @@ file(DOWNLOAD "https://raw.githubusercontent.com/encounter/dawn/${AURORA_DAWN_RE
     EXPECTED_HASH SHA256=0493f897193af1796d5054659f45ec7d4c5af648fa67a99f01d30e55cc805abc)
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/Dawn/LICENSE" DESTINATION licenses/Dawn COMPONENT MacResources EXCLUDE_FROM_ALL)
 
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${root}/VERSION")
+file(STRINGS "${root}/VERSION" AWL_VERSION LIMIT_COUNT 1)
 configure_file("${CMAKE_CURRENT_LIST_DIR}/Info.plist.in" "${CMAKE_BINARY_DIR}/Info.plist" @ONLY)
 add_custom_target(app
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/package.py" "${CMAKE_BINARY_DIR}"

@@ -105,6 +105,14 @@ The [memory card tests](../tests/card_artwork.cpp) cover insertion and removal, 
 
 Separate tests cover [resident and child data](../tests/profiles.cpp), [farm records](../tests/farm_save.cpp), [orders](../tests/order_list.cpp), [event flags](../tests/event_flags.cpp), [seasonal choices](../tests/child_schedule.cpp) and [wind](../tests/wind.cpp).
 
+## Publish a desktop release
+
+Update [VERSION](../VERSION) and the [release notes](../.github/release-notes.md) on `main`. Open [Actions → Release](https://github.com/AugusDogus/forget-me-not/actions/workflows/release.yml) and select **Run workflow**. Leave **publish** unchecked to build and test packages without releasing them. The run keeps its artifacts for seven days.
+
+To publish, run the workflow on `main` with **publish** checked. After the checks pass, it tags the tested commit as `v<version>` and publishes all five downloads with `SHA256SUMS`. Pushing a matching version tag directly also triggers publication. Use a new version for each release. The workflow never moves a tag or replaces an existing release.
+
+Runners have no disc. Test gameplay locally with your own image before releasing. Keep the disc, private saves and signing credentials out of the repository and build artifacts.
+
 ## Known warnings
 
 The matching build retains six CodeWarrior warnings. Five concern missing returns in [display allocation](../src/game/DisplayBuffers.cpp) and a [minigame search](../src/wlp0/methods/Logic00015BAC.cpp). The sixth concerns an unset [translation offset](../src/game/AnimationSample.cpp) for interpolation modes 2 and 3. All translation tracks on this disc use modes 0 and 1. Objdiff also warns about the pooled CodeWarrior symbol flags `0x18`.

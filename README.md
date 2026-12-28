@@ -3,6 +3,7 @@
 # Forget-Me-Not
 
 [![Check](https://github.com/AugusDogus/forget-me-not/actions/workflows/check.yml/badge.svg)](https://github.com/AugusDogus/forget-me-not/actions/workflows/check.yml)
+[![Latest release](https://img.shields.io/github/v/release/AugusDogus/forget-me-not?label=download)](https://github.com/AugusDogus/forget-me-not/releases/latest)
 [![Linux](https://img.shields.io/badge/Linux-x86__64-35745e)](native/linux/README.md)
 [![Windows](https://img.shields.io/badge/Windows-x64-2264ae)](native/windows/README.md)
 [![macOS](https://img.shields.io/badge/macOS-Intel%20%2B%20Apple%20Silicon-555a62)](native/macos/README.md)
@@ -16,27 +17,15 @@ A native desktop port of *Harvest Moon: A Wonderful Life* for GameCube. It runs 
 > [!IMPORTANT]
 > Bring your own US revision 0 disc image (`GYWEE9`). A complete ISO or lossless RVZ works. The launcher verifies the disc and reads the game data in place. The disc, movies and audio are not included.
 
-## Build and play
+## Download and play
 
-Clone the source and follow the build guide for your system.
+Pick a build below. The [latest release](https://github.com/AugusDogus/forget-me-not/releases/latest) includes SHA-256 checksums and the optional [Dolphin save converter](https://github.com/AugusDogus/forget-me-not/releases/latest/download/Forget-Me-Not-Diary.pyz).
 
-```sh
-git clone https://github.com/AugusDogus/forget-me-not.git
-cd forget-me-not
-```
-
-| System | Launch | Build guide |
+| System | Download | Launch |
 | --- | --- | --- |
-| Linux x86-64 | Run the [AppImage](native/linux/APPIMAGE.md) or extract the archive and open `hmawl`. Requires Vulkan. | [Development build](native/README.md#build-on-linux) · [Portable archive](native/linux/README.md) |
-| Windows x64 | Extract the ZIP and open `hmawl.exe`. Keep the DLLs beside it. | [Cross-build on Linux](native/windows/README.md) |
-| macOS 13+ | Open `Forget-Me-Not.app`. Use the Universal build for both Intel and Apple Silicon. | [Mac and Universal builds](native/macos/README.md) |
-
-On Linux with the [development packages](native/README.md#build-on-linux) installed, build and launch the game with these commands.
-
-```sh
-./build-linux.sh
-build/linux/hmawl
-```
+| Windows 10+ x64 | [Windows ZIP](https://github.com/AugusDogus/forget-me-not/releases/latest/download/Forget-Me-Not-windows-x86_64.zip) | Extract the ZIP and open `hmawl.exe`. Keep the DLLs beside it. The build is unsigned. |
+| macOS 13+ | [Universal ZIP](https://github.com/AugusDogus/forget-me-not/releases/latest/download/Forget-Me-Not-macos-universal.zip) | Extract and open `Forget-Me-Not.app` on Intel or Apple Silicon. The app is ad hoc signed and has not been notarized. |
+| Linux x86-64 | [AppImage](https://github.com/AugusDogus/forget-me-not/releases/latest/download/Forget-Me-Not-linux-x86_64.AppImage) · [tar.gz](https://github.com/AugusDogus/forget-me-not/releases/latest/download/Forget-Me-Not-linux-x86_64.tar.gz) | [Make the AppImage executable](native/linux/APPIMAGE.md) or extract the archive and run `hmawl`. Requires Vulkan and glibc 2.28+. |
 
 Choose the disc image when prompted. You can also put `game.iso` or `game.rvz` beside the executable or Mac app. Leave the rest of the package together.
 
@@ -65,7 +54,23 @@ The [Android ARM64 build](native/android/README.md) links the game and all three
 - [Code map](docs/code_map.md) locates the farm, valley, menus and engine. [How the game runs](docs/how_the_game_runs.md) follows a frame, a resident's schedule and a trip to the memory card.
 - [Contributing](docs/contributing.md) explains how to test a change on desktop and check the original GameCube binaries.
 
-## GameCube build
+## Build from source
+
+Follow the guides for [Linux](native/README.md#build-on-linux), [portable Linux](native/linux/README.md), [Windows](native/windows/README.md) or [macOS](native/macos/README.md). [GitHub Actions](.github/workflows/release.yml) uses the same packaging scripts for releases.
+
+```sh
+git clone https://github.com/AugusDogus/forget-me-not.git
+cd forget-me-not
+```
+
+On Linux with the development packages installed, build and launch the game with these commands.
+
+```sh
+./build-linux.sh
+build/linux/hmawl
+```
+
+### GameCube build
 
 The same source still builds the US disc's main executable and all three loadable modules byte for byte. This optional check uses [uv](https://docs.astral.sh/uv/) on x86-64 Linux.
 
